@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p039_threatinspector",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add three artifacts and read scan/ranking output."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quarantine, rank, aggregate and undo one step."
+    },
+    {
+      "id": "03_func_add_scan",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_scan.in",
+      "out_file": "cases/03_func_add_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threat scoring across all five classes and flag masks."
+    },
+    {
+      "id": "04_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_remove.in",
+      "out_file": "cases/04_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update/remove transitions with inverses replayed by undo."
+    },
+    {
+      "id": "05_func_quarantine_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_quarantine_undo.in",
+      "out_file": "cases/05_func_quarantine_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quarantine guards, duplicate guard and journal replay."
+    },
+    {
+      "id": "06_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_top_ranking.in",
+      "out_file": "cases/06_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking with duplicate threats and ids."
+    },
+    {
+      "id": "07_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filters.in",
+      "out_file": "cases/07_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Class and score filters including empty results."
+    },
+    {
+      "id": "08_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregates.in",
+      "out_file": "cases/08_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor mean, median and class census over changing sizes."
+    },
+    {
+      "id": "09_func_multi_undo",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_undo.in",
+      "out_file": "cases/09_func_multi_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five-step journal unwind and re-ranking."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained add/quarantine/update/remove/undo state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verdict band sweeps at 85/65/40/15 boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, maximum and negative literal rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, three-way tie and one-row top."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, arity short-circuits and quit boundary."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter continues and top limit break across eight rows."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax/type/arity errors followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors, duplicate/quarantine guards, then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "650 deterministic commands over 280 registered artifacts."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved add/update/remove/undo/query churn."
+    },
+    {
+      "id": "21_edge_flag_sweep",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_flag_sweep.in",
+      "out_file": "cases/21_edge_flag_sweep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All sixteen flag masks plus size-bonus boundaries."
+    }
+  ]
+}

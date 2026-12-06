@@ -1,0 +1,21 @@
+SCAN ghost
+UPDATE ghost 50 malware 0
+REMOVE ghost
+QUARANTINE ghost
+ADD d1 twice.bin 50 10 malware 0
+ADD d1 twice.bin 60 10 malware 0
+ADD d2 mild.bin 30 10 pup 0
+QUARANTINE d2
+QUARANTINE d2
+UNDO
+UNDO
+UNDO
+STATS
+UPDATE d1 99 ransomware 15
+QUARANTINE d1
+SCAN d1
+REMOVE d1
+UNDO
+SCAN d1
+STATS
+QUIT

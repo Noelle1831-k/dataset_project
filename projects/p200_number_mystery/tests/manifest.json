@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p200_number_mystery",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one linear puzzle, render it and query stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hint, solve and rank one geometric puzzle"
+    },
+    {
+      "id": "03_func_level_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_level_show.in",
+      "out_file": "cases/03_func_level_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four sequence generators rendered via SHOW"
+    },
+    {
+      "id": "04_func_answer_ops",
+      "tag": "functional",
+      "in_file": "cases/04_func_answer_ops.in",
+      "out_file": "cases/04_func_answer_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Each reduction operator solved correctly"
+    },
+    {
+      "id": "05_func_wrong_then_correct",
+      "tag": "functional",
+      "in_file": "cases/05_func_wrong_then_correct.in",
+      "out_file": "cases/05_func_wrong_then_correct.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three failed attempts reduce solve points"
+    },
+    {
+      "id": "06_func_hints_three",
+      "tag": "functional",
+      "in_file": "cases/06_func_hints_three.in",
+      "out_file": "cases/06_func_hints_three.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Progressive hints capped at three per level"
+    },
+    {
+      "id": "07_func_undo_level",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_level.in",
+      "out_file": "cases/07_func_undo_level.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo removes the most recent level, then recreate"
+    },
+    {
+      "id": "08_func_undo_answer",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_answer.in",
+      "out_file": "cases/08_func_undo_answer.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores attempts, solve state and score"
+    },
+    {
+      "id": "09_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/09_func_list_filters.in",
+      "out_file": "cases/09_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status and generator filters with mixed solving"
+    },
+    {
+      "id": "10_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_top_ties.in",
+      "out_file": "cases/10_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores ordered by ascending identifier"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines ignored, padded tokens"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive parameter bounds versus just-out-of-range"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero sequences, negative and oversized values"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element sequences and identical scores"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard-clause errors and QUIT short-circuiting later lines"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop-driven generation with skip/continue style branches"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, bad types and unknown commands then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, hint limits, solved guards, range errors"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 mixed commands over a bounded live level pool"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, hint, undo and query churn"
+    }
+  ]
+}

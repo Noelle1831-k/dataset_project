@@ -1,0 +1,16 @@
+ADD z1 zero.bin 0 0 clean 0
+ADD z2 huge.bin 100 1000000 ransomware 15
+SCAN z1
+SCAN z2
+UPDATE z1 -1 clean 0
+ADD z3 x.bin 101 0 malware 0
+ADD z4 x.bin 50 -1 malware 0
+ADD z5 x.bin 50 1000001 malware 0
+ADD z6 x.bin 50 10 clean -1
+ADD z7 x.bin 50 10 clean 16
+ADD bad!id x.bin 50 10 clean 0
+ADD  toolongidentifier_abcdefghijklmnop x.bin 50 10 clean 0
+UPDATE z1 100 clean 15
+SCAN z1
+STATS
+QUIT

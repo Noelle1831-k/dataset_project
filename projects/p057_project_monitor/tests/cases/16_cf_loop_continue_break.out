@@ -1,0 +1,30 @@
+OK INIT budget=6000 tick=0
+OK ADD L1 cost=100 deadline=6 priority=1
+OK ADD L2 cost=100 deadline=6 priority=1
+OK ADD L3 cost=100 deadline=6 priority=3
+OK ALLOC L1 units=5
+OK ALLOC L2 units=40
+OK ALLOC L3 units=100
+OK TICK tick=1
+OK TICK tick=2
+OK TICK tick=3
+STATE L1 cost=100 deadline=6 priority=1 units=5 progress=45 spent=30 status=ACTIVE
+STATE L2 cost=100 deadline=6 priority=1 units=40 progress=360 spent=100 status=ACTIVE
+STATE L3 cost=100 deadline=6 priority=3 units=100 progress=900 spent=100 status=ACTIVE
+OK TICK tick=4
+STATE L1 cost=100 deadline=6 priority=1 units=5 progress=60 spent=40 status=ACTIVE
+STATE L2 cost=100 deadline=6 priority=1 units=40 progress=480 spent=100 status=ACTIVE
+STATE L3 cost=100 deadline=6 priority=3 units=100 progress=1000 spent=100 status=DONE
+OK TICK tick=5
+STATE L1 cost=100 deadline=6 priority=1 units=5 progress=75 spent=50 status=ACTIVE
+STATE L2 cost=100 deadline=6 priority=1 units=40 progress=600 spent=100 status=ACTIVE
+STATE L3 cost=100 deadline=6 priority=3 units=100 progress=1000 spent=100 status=DONE
+OK TICK tick=6
+STATE L1 cost=100 deadline=6 priority=1 units=5 progress=90 spent=60 status=ACTIVE
+STATE L2 cost=100 deadline=6 priority=1 units=40 progress=720 spent=100 status=ACTIVE
+STATE L3 cost=100 deadline=6 priority=3 units=100 progress=1000 spent=100 status=DONE
+STATS projects=3 active=2 done=1 late=0 avg_progress=603 total_spent=260 budget_left=5700
+RANK 0 count=3
+1 L3 score=1000 progress=1000 status=DONE
+2 L2 score=144 progress=720 status=ACTIVE
+3 L1 score=18 progress=90 status=ACTIVE

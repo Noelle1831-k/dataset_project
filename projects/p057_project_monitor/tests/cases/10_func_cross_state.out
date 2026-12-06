@@ -1,0 +1,17 @@
+OK INIT budget=1500 tick=0
+OK ADD C1 cost=400 deadline=6 priority=2
+OK ALLOC C1 units=25
+OK ADD C2 cost=400 deadline=6 priority=2
+OK ALLOC C2 units=25
+OK TICK tick=2
+OK DROP C1 refund=400
+STATS projects=1 active=1 done=0 late=0 avg_progress=150 total_spent=100 budget_left=1100
+OK UNDO tick=2 projects=2
+STATS projects=2 active=2 done=0 late=0 avg_progress=150 total_spent=200 budget_left=700
+RANK 1 count=1
+1 C1 score=60 progress=150 status=ACTIVE
+OK TICK tick=5
+RANK 0 count=2
+1 C1 score=150 progress=375 status=ACTIVE
+2 C2 score=150 progress=375 status=ACTIVE
+STATS projects=2 active=2 done=0 late=0 avg_progress=375 total_spent=500 budget_left=700

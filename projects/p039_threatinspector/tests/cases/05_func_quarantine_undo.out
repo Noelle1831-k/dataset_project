@@ -1,0 +1,17 @@
+OK ADD q1 74
+OK ADD q2 12
+OK QUARANTINE q1 74
+ERR ALREADY_QUAR
+ERR LOW_THREAT
+RANK 1 q1 74 high
+RANK 2 q2 12 benign
+STATS count=2 avg=65 median=65 max=90 min=40 quarantined=1
+CLASS clean=0 pup=1 suspicious=0 malware=1 ransomware=0
+OK UNDO QUARANTINE q1
+STATS count=2 avg=65 median=65 max=90 min=40 quarantined=0
+CLASS clean=0 pup=1 suspicious=0 malware=1 ransomware=0
+OK UNDO ADD q2
+STATS count=1 avg=90 median=90 max=90 min=90 quarantined=0
+CLASS clean=0 pup=0 suspicious=0 malware=1 ransomware=0
+OK QUARANTINE q1 74
+SCAN q1 74 high isolate

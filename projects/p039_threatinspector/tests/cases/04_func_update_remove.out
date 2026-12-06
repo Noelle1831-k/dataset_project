@@ -1,0 +1,16 @@
+OK ADD u1 12
+OK ADD u2 35
+SCAN u1 12 benign allow
+OK UPDATE u1 89
+SCAN u1 89 critical quarantine
+OK UPDATE u2 4
+SCAN u2 4 benign allow
+OK REMOVE u1
+ERR NOT_FOUND
+ITEM u2 second.exe 12 clean 0 4
+OK UNDO REMOVE u1
+SCAN u1 89 critical quarantine
+OK UNDO UPDATE u2
+SCAN u2 35 low monitor
+STATS count=2 avg=78 median=78 max=91 min=65 quarantined=0
+CLASS clean=0 pup=0 suspicious=1 malware=0 ransomware=1

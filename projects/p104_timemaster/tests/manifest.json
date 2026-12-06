@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p104_timemaster",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Insert two tasks, list them and report totals."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full add/update/schedule/top/undo workflow."
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority filter keeps the descending priority / ascending id order."
+    },
+    {
+      "id": "04_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_delete.in",
+      "out_file": "cases/04_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates mutate only priority/duration/slot; deletes shrink the count."
+    },
+    {
+      "id": "05_func_schedule_packing",
+      "tag": "functional",
+      "in_file": "cases/05_func_schedule_packing.in",
+      "out_file": "cases/05_func_schedule_packing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy packing pushes late requests behind the running cursor."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K applies priority desc, duration desc then id asc."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replays inverse transitions for add, update and delete."
+    },
+    {
+      "id": "08_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregate.in",
+      "out_file": "cases/08_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median, spread, busiest-slot ties and basis-point load."
+    },
+    {
+      "id": "09_func_filter_levels",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_levels.in",
+      "out_file": "cases/09_func_filter_levels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every legal minPriority level is scanned against the same store."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations keep schedule, ranking and analytics coherent."
+    },
+    {
+      "id": "11_func_topk_overcount",
+      "tag": "functional",
+      "in_file": "cases/11_func_topk_overcount.in",
+      "out_file": "cases/11_func_topk_overcount.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "K larger than the store size returns every task exactly once."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exit code 0."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact duration/slot/priority/k boundaries and off-by-one rejects."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed tokens, oversized integers and leading zeros."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-element median and a fully tied multiset."
+    },
+    {
+      "id": "16_cf_early_exit_quit",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exit_quit.in",
+      "out_file": "cases/16_cf_early_exit_quit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop immediately; blank lines are skipped."
+    },
+    {
+      "id": "17_cf_loop_churn",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_churn.in",
+      "out_file": "cases/17_cf_loop_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Forty mutations then batched undo drain the history stack."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity, unknown commands and malformed words are rejected."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing-id and capacity errors are followed by valid work."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred plus deterministic mutations and reports."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn over twenty blocks."
+    },
+    {
+      "id": "22_err_capacity_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_capacity_recovery.in",
+      "out_file": "cases/22_err_capacity_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceiling triggers ERR FULL, then deletes and undo recover."
+    }
+  ]
+}

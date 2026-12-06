@@ -1,0 +1,14 @@
+OK INIT budget=101 tick=0
+OK ADD T1 cost=100 deadline=100 priority=1
+OK ADD T2 cost=1 deadline=100 priority=5
+OK ALLOC T1 units=100
+OK TICK tick=3
+STATE T1 cost=100 deadline=100 priority=1 units=100 progress=900 spent=100 status=ACTIVE
+OK TICK tick=4
+STATE T1 cost=100 deadline=100 priority=1 units=100 progress=1000 spent=100 status=DONE
+ERR LOCKED
+OK TICK tick=103
+STATE T2 cost=1 deadline=100 priority=5 units=0 progress=0 spent=0 status=LATE
+OK TICK tick=104
+STATE T2 cost=1 deadline=100 priority=5 units=0 progress=0 spent=0 status=LATE
+STATS projects=2 active=0 done=1 late=1 avg_progress=500 total_spent=100 budget_left=0

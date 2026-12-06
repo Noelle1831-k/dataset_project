@@ -1,0 +1,16 @@
+OK INIT budget=3000 tick=0
+OK ADD S1 cost=100 deadline=3 priority=1
+OK ADD S2 cost=100 deadline=20 priority=2
+OK ADD S3 cost=100 deadline=20 priority=3
+OK ALLOC S1 units=100
+OK ALLOC S2 units=50
+OK ALLOC S3 units=0
+OK TICK tick=4
+STATE S1 cost=100 deadline=3 priority=1 units=100 progress=1000 spent=100 status=DONE
+STATE S2 cost=100 deadline=20 priority=2 units=50 progress=600 spent=100 status=ACTIVE
+STATE S3 cost=100 deadline=20 priority=3 units=0 progress=0 spent=0 status=ACTIVE
+STATS projects=3 active=2 done=1 late=0 avg_progress=533 total_spent=200 budget_left=2700
+RANK 0 count=3
+1 S1 score=600 progress=1000 status=DONE
+2 S2 score=240 progress=600 status=ACTIVE
+3 S3 score=0 progress=0 status=ACTIVE

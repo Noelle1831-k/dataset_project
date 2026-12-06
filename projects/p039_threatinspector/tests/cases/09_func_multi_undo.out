@@ -1,0 +1,21 @@
+OK ADD h1 2
+OK ADD h2 15
+OK ADD h3 30
+OK UPDATE h1 100
+OK UPDATE h2 81
+OK REMOVE h3
+RANK 1 h1 100 critical
+RANK 2 h2 81 high
+OK UNDO REMOVE h3
+OK UNDO UPDATE h2
+OK UNDO UPDATE h1
+OK UNDO ADD h3
+RANK 1 h2 15 low
+RANK 2 h1 2 benign
+STATS count=2 avg=30 median=30 max=40 min=20 quarantined=0
+CLASS clean=1 pup=1 suspicious=0 malware=0 ransomware=0
+OK UNDO ADD h2
+OK UNDO ADD h1
+ERR EMPTY_HISTORY
+STATS count=0 avg=0 median=0 max=0 min=0 quarantined=0
+CLASS clean=0 pup=0 suspicious=0 malware=0 ransomware=0

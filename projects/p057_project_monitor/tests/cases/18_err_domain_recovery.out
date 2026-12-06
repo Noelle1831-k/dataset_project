@@ -1,0 +1,21 @@
+OK INIT budget=700 tick=0
+ERR EMPTY
+ERR NOENT
+ERR NOENT
+ERR NOENT
+OK ADD G1 cost=400 deadline=3 priority=2
+ERR DUP
+OK ADD G2 cost=300 deadline=3 priority=2
+ERR BUDGET
+OK ALLOC G1 units=100
+OK TICK tick=3
+STATE G1 cost=400 deadline=3 priority=2 units=100 progress=900 spent=400 status=ACTIVE
+OK ALLOC G1 units=10
+ERR BUDGET
+OK DROP G2 refund=300
+OK ADD G5 cost=300 deadline=3 priority=2
+STATS projects=2 active=2 done=0 late=0 avg_progress=450 total_spent=400 budget_left=0
+RANK 0 count=2
+1 G1 score=360 progress=900 status=ACTIVE
+2 G5 score=0 progress=0 status=ACTIVE
+STATE G5 cost=300 deadline=3 priority=2 units=0 progress=0 spent=0 status=ACTIVE

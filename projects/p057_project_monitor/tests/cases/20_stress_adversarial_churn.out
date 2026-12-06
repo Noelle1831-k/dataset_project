@@ -1,0 +1,504 @@
+OK INIT budget=5000000 tick=0
+RANK 2 count=0
+OK TICK tick=4
+OK TICK tick=7
+RANK 2 count=0
+ERR NOENT
+ERR ARG
+OK TICK tick=8
+RANK 1 count=0
+ERR ARG
+ERR NOENT
+RANK 3 count=0
+OK UNDO tick=7 projects=0
+OK TICK tick=10
+OK ADD P10 cost=328 deadline=4 priority=5
+ERR NOENT
+OK TICK tick=14
+STATS projects=1 active=0 done=0 late=1 avg_progress=0 total_spent=0 budget_left=4999672
+OK TICK tick=18
+ERR NOENT
+ERR ARG
+ERR NOENT
+ERR NOENT
+OK ADD P09 cost=758 deadline=32 priority=5
+ERR NOENT
+OK TICK tick=23
+ERR ARG
+OK TICK tick=26
+OK DROP P10 refund=328
+ERR NOENT
+ERR NOENT
+OK TICK tick=27
+ERR NOENT
+OK UNDO tick=26 projects=1
+RANK 3 count=1
+1 P09 score=0 progress=0 status=ACTIVE
+OK ADD P11 cost=813 deadline=15 priority=4
+OK ALLOC P09 units=38
+OK ADD P12 cost=354 deadline=24 priority=5
+OK TICK tick=29
+OK TICK tick=30
+RANK 0 count=3
+1 P09 score=456 progress=456 status=ACTIVE
+2 P11 score=0 progress=0 status=LATE
+3 P12 score=0 progress=0 status=LATE
+RANK 2 count=2
+1 P09 score=456 progress=456 status=ACTIVE
+2 P11 score=0 progress=0 status=LATE
+ERR NOENT
+ERR NOENT
+OK UNDO tick=29 projects=3
+ERR DUP
+ERR NOENT
+RANK 4 count=3
+1 P09 score=342 progress=342 status=ACTIVE
+2 P11 score=0 progress=0 status=LATE
+3 P12 score=0 progress=0 status=LATE
+ERR NOENT
+ERR ARG
+ERR NOENT
+OK TICK tick=30
+ERR NOENT
+RANK 0 count=3
+1 P09 score=456 progress=456 status=ACTIVE
+2 P11 score=0 progress=0 status=LATE
+3 P12 score=0 progress=0 status=LATE
+OK TICK tick=34
+OK UNDO tick=30 projects=3
+OK ADD P05 cost=520 deadline=18 priority=3
+ERR NOENT
+OK DROP P12 refund=354
+RANK 4 count=3
+1 P09 score=456 progress=456 status=ACTIVE
+2 P05 score=0 progress=0 status=ACTIVE
+3 P11 score=0 progress=0 status=LATE
+OK ALLOC P11 units=26
+OK ADD P12 cost=214 deadline=29 priority=2
+ERR NOENT
+OK TICK tick=34
+OK UNDO tick=30 projects=4
+OK ADD P07 cost=467 deadline=11 priority=2
+STATS projects=5 active=4 done=0 late=1 avg_progress=91 total_spent=304 budget_left=4997228
+ERR NOENT
+OK ADD P02 cost=891 deadline=12 priority=3
+STATE P12 cost=214 deadline=29 priority=2 units=0 progress=0 spent=0 status=ACTIVE
+OK TICK tick=34
+STATS projects=6 active=0 done=0 late=6 avg_progress=204 total_spent=816 budget_left=4996337
+ERR DUP
+ERR ARG
+ERR DUP
+ERR NOENT
+OK ALLOC P12 units=78
+OK TICK tick=36
+OK ADD P01 cost=495 deadline=42 priority=3
+ERR DUP
+OK UNDO tick=36 projects=6
+OK TICK tick=37
+OK ADD P01 cost=818 deadline=34 priority=2
+OK ALLOC P12 units=80
+OK ADD P06 cost=612 deadline=50 priority=3
+OK ADD P10 cost=102 deadline=16 priority=5
+ERR DUP
+ERR NOENT
+OK TICK tick=39
+OK UNDO tick=37 projects=9
+OK TICK tick=39
+OK DROP P12 refund=214
+ERR DUP
+ERR DUP
+OK ADD P03 cost=250 deadline=35 priority=4
+ERR NOENT
+STATS projects=9 active=2 done=1 late=6 avg_progress=189 total_spent=1152 budget_left=4994769
+OK DROP P11 refund=813
+RANK 3 count=3
+1 P09 score=1400 progress=1000 status=DONE
+2 P01 score=0 progress=0 status=LATE
+3 P02 score=0 progress=0 status=LATE
+ERR NOENT
+OK UNDO tick=39 projects=9
+OK ALLOC P07 units=72
+OK TICK tick=40
+OK ALLOC P03 units=68
+RANK 2 count=2
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=224 progress=780 status=LATE
+ERR NOENT
+ERR DUP
+STATE P03 cost=250 deadline=35 priority=4 units=68 progress=0 spent=0 status=LATE
+OK UNDO tick=40 projects=9
+OK DROP P02 refund=891
+ERR CMD
+RANK 3 count=3
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=224 progress=780 status=LATE
+3 P07 score=0 progress=216 status=LATE
+OK TICK tick=45
+ERR ARG
+ERR DUP
+RANK 3 count=3
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P07 score=800 progress=1000 status=DONE
+OK ADD P08 cost=151 deadline=22 priority=3
+RANK 3 count=3
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P07 score=800 progress=1000 status=DONE
+STATE P11 cost=813 deadline=15 priority=4 units=26 progress=1000 spent=676 status=DONE
+OK ALLOC P06 units=52
+OK TICK tick=50
+OK TICK tick=55
+OK TICK tick=58
+STATE P08 cost=151 deadline=22 priority=3 units=0 progress=0 spent=0 status=LATE
+RANK 3 count=3
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P06 score=1000 progress=1000 status=DONE
+OK TICK tick=60
+RANK 1 count=1
+1 P09 score=1400 progress=1000 status=DONE
+ERR DUP
+ERR DUP
+OK ALLOC P10 units=52
+ERR DUP
+OK DROP P08 refund=151
+RANK 1 count=1
+1 P09 score=1400 progress=1000 status=DONE
+STATE P11 cost=813 deadline=15 priority=4 units=26 progress=1000 spent=676 status=DONE
+OK TICK tick=64
+OK DROP P10 refund=102
+ERR NOENT
+ERR DUP
+OK DROP P05 refund=520
+RANK 2 count=2
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+RANK 4 count=4
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P06 score=1000 progress=1000 status=DONE
+4 P07 score=800 progress=1000 status=DONE
+ERR DUP
+OK TICK tick=69
+RANK 4 count=4
+1 P09 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P06 score=1000 progress=1000 status=DONE
+4 P07 score=800 progress=1000 status=DONE
+ERR ARG
+ERR NOENT
+OK TICK tick=70
+OK ADD P05 cost=367 deadline=38 priority=1
+STATS projects=7 active=1 done=4 late=2 avg_progress=571 total_spent=2439 budget_left=4995915
+STATS projects=7 active=1 done=4 late=2 avg_progress=571 total_spent=2439 budget_left=4995915
+OK ADD P02 cost=629 deadline=55 priority=2
+ERR DUP
+OK DROP P05 refund=367
+ERR NOENT
+OK DROP P03 refund=250
+OK TICK tick=72
+ERR NOENT
+ERR NOENT
+OK DROP P09 refund=758
+STATS projects=5 active=0 done=3 late=2 avg_progress=600 total_spent=1755 budget_left=4996661
+ERR NOENT
+OK TICK tick=77
+ERR ARG
+OK ADD P09 cost=606 deadline=49 priority=4
+OK TICK tick=79
+OK ALLOC P09 units=39
+OK ADD P10 cost=68 deadline=27 priority=4
+OK DROP P10 refund=68
+OK TICK tick=80
+OK DROP P11 refund=813
+STATE P01 cost=818 deadline=34 priority=2 units=0 progress=0 spent=0 status=LATE
+OK UNDO tick=80 projects=6
+ERR NOENT
+OK UNDO tick=79 projects=6
+ERR DUP
+ERR NOENT
+OK ADD P08 cost=617 deadline=14 priority=4
+RANK 1 count=1
+1 P11 score=1200 progress=1000 status=DONE
+ERR NOENT
+OK UNDO tick=79 projects=6
+ERR NOENT
+OK UNDO tick=79 projects=7
+ERR LOCKED
+RANK 0 count=7
+1 P11 score=1200 progress=1000 status=DONE
+2 P06 score=1000 progress=1000 status=DONE
+3 P07 score=800 progress=1000 status=DONE
+4 P01 score=0 progress=0 status=LATE
+5 P02 score=0 progress=0 status=LATE
+6 P09 score=0 progress=0 status=LATE
+7 P10 score=0 progress=0 status=ACTIVE
+OK TICK tick=84
+ERR NOENT
+ERR LOCKED
+OK TICK tick=85
+STATE P06 cost=612 deadline=50 priority=3 units=52 progress=1000 spent=612 status=DONE
+RANK 1 count=1
+1 P11 score=1200 progress=1000 status=DONE
+OK DROP P07 refund=467
+OK TICK tick=88
+ERR DUP
+OK TICK tick=90
+RANK 0 count=6
+1 P09 score=1200 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P06 score=1000 progress=1000 status=DONE
+4 P01 score=0 progress=0 status=LATE
+5 P02 score=0 progress=0 status=LATE
+6 P10 score=0 progress=0 status=LATE
+OK DROP P06 refund=612
+OK TICK tick=94
+OK ADD P07 cost=810 deadline=29 priority=4
+ERR DUP
+ERR DUP
+ERR NOENT
+OK DROP P07 refund=810
+OK ALLOC P01 units=68
+ERR NOENT
+ERR NOENT
+ERR NOENT
+ERR NOENT
+OK ADD P12 cost=267 deadline=27 priority=5
+RANK 4 count=4
+1 P09 score=1200 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P01 score=0 progress=0 status=LATE
+4 P02 score=0 progress=0 status=LATE
+ERR DUP
+ERR DUP
+ERR LOCKED
+OK ADD P06 cost=520 deadline=46 priority=4
+OK DROP P09 refund=606
+ERR DUP
+RANK 3 count=3
+1 P11 score=1200 progress=1000 status=DONE
+2 P01 score=0 progress=0 status=LATE
+3 P02 score=0 progress=0 status=LATE
+STATE P12 cost=267 deadline=27 priority=5 units=0 progress=0 spent=0 status=ACTIVE
+OK ALLOC P01 units=28
+ERR NOENT
+RANK 0 count=6
+1 P11 score=1200 progress=1000 status=DONE
+2 P01 score=0 progress=0 status=LATE
+3 P02 score=0 progress=0 status=LATE
+4 P06 score=0 progress=0 status=ACTIVE
+5 P10 score=0 progress=0 status=LATE
+6 P12 score=0 progress=0 status=ACTIVE
+OK ADD P08 cost=585 deadline=58 priority=2
+ERR NOENT
+OK ADD P05 cost=368 deadline=45 priority=3
+OK TICK tick=95
+ERR ARG
+RANK 1 count=1
+1 P11 score=1200 progress=1000 status=DONE
+ERR NOENT
+RANK 0 count=8
+1 P11 score=1200 progress=1000 status=DONE
+2 P01 score=0 progress=84 status=LATE
+3 P02 score=0 progress=0 status=LATE
+4 P05 score=0 progress=0 status=LATE
+5 P06 score=0 progress=0 status=LATE
+6 P08 score=0 progress=0 status=LATE
+7 P10 score=0 progress=0 status=LATE
+8 P12 score=0 progress=0 status=LATE
+OK DROP P10 refund=68
+STATE P11 cost=813 deadline=15 priority=4 units=26 progress=1000 spent=676 status=DONE
+OK ALLOC P05 units=14
+RANK 1 count=1
+1 P11 score=1200 progress=1000 status=DONE
+STATE P05 cost=368 deadline=45 priority=3 units=14 progress=0 spent=0 status=LATE
+ERR NOENT
+OK TICK tick=100
+OK TICK tick=103
+OK DROP P08 refund=585
+OK ADD P08 cost=273 deadline=16 priority=3
+STATE P08 cost=273 deadline=16 priority=3 units=0 progress=0 spent=0 status=ACTIVE
+OK TICK tick=104
+OK ALLOC P06 units=16
+OK ALLOC P12 units=61
+ERR ARG
+OK ALLOC P01 units=65
+OK TICK tick=109
+RANK 1 count=1
+1 P11 score=1200 progress=1000 status=DONE
+OK TICK tick=113
+OK DROP P06 refund=520
+OK ADD P09 cost=442 deadline=35 priority=3
+OK TICK tick=118
+ERR NOENT
+OK TICK tick=121
+ERR DUP
+OK TICK tick=126
+OK TICK tick=129
+OK TICK tick=132
+OK ALLOC P09 units=4
+OK TICK tick=133
+OK TICK tick=135
+ERR LOCKED
+ERR LOCKED
+RANK 0 count=7
+1 P12 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P05 score=1000 progress=1000 status=DONE
+4 P01 score=800 progress=1000 status=DONE
+5 P09 score=0 progress=36 status=LATE
+6 P02 score=0 progress=0 status=LATE
+7 P08 score=0 progress=0 status=LATE
+ERR NOENT
+OK UNDO tick=133 projects=7
+STATS projects=7 active=0 done=4 late=3 avg_progress=573 total_spent=2009 budget_left=4996390
+STATS projects=7 active=0 done=4 late=3 avg_progress=573 total_spent=2009 budget_left=4996390
+OK ALLOC P08 units=89
+ERR LOCKED
+OK TICK tick=137
+ERR NOENT
+OK TICK tick=138
+ERR NOENT
+OK TICK tick=141
+OK UNDO tick=138 projects=7
+ERR NOENT
+OK DROP P02 refund=629
+ERR DUP
+OK ALLOC P09 units=62
+ERR NOENT
+STATE P08 cost=273 deadline=16 priority=3 units=89 progress=1000 spent=273 status=DONE
+OK ADD P03 cost=145 deadline=8 priority=2
+OK DROP P09 refund=442
+OK UNDO tick=138 projects=7
+STATE P11 cost=813 deadline=15 priority=4 units=26 progress=1000 spent=676 status=DONE
+OK UNDO tick=138 projects=6
+OK ADD P07 cost=487 deadline=52 priority=1
+ERR ARG
+ERR NOENT
+ERR ARG
+ERR LOCKED
+STATE P08 cost=273 deadline=16 priority=3 units=89 progress=1000 spent=273 status=DONE
+ERR CMD
+OK TICK tick=142
+OK UNDO tick=138 projects=7
+OK ADD P06 cost=449 deadline=28 priority=5
+ERR DUP
+OK TICK tick=141
+ERR DUP
+ERR ARG
+OK TICK tick=142
+ERR NOENT
+ERR NOENT
+ERR NOENT
+RANK 4 count=4
+1 P12 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P05 score=1000 progress=1000 status=DONE
+4 P08 score=1000 progress=1000 status=DONE
+OK UNDO tick=141 projects=8
+OK TICK tick=146
+ERR LOCKED
+ERR DUP
+ERR NOENT
+ERR NOENT
+OK TICK tick=151
+ERR NOENT
+OK UNDO tick=146 projects=8
+ERR LOCKED
+STATE P12 cost=267 deadline=27 priority=5 units=61 progress=1000 spent=267 status=DONE
+STATE P01 cost=818 deadline=34 priority=2 units=65 progress=1000 spent=690 status=DONE
+OK DROP P06 refund=449
+OK UNDO tick=146 projects=8
+OK ALLOC P07 units=20
+STATE P06 cost=449 deadline=28 priority=5 units=0 progress=0 spent=0 status=LATE
+ERR DUP
+OK ALLOC P06 units=61
+ERR LOCKED
+ERR DUP
+OK ALLOC P07 units=59
+ERR NOENT
+OK UNDO tick=146 projects=8
+RANK 1 count=1
+1 P12 score=1400 progress=1000 status=DONE
+OK TICK tick=149
+ERR NOENT
+OK UNDO tick=146 projects=8
+OK UNDO tick=146 projects=8
+ERR LOCKED
+OK ADD P04 cost=504 deadline=17 priority=2
+ERR NOENT
+ERR LOCKED
+ERR LOCKED
+ERR LOCKED
+OK ALLOC P07 units=100
+ERR LOCKED
+ERR NOENT
+OK ADD P03 cost=383 deadline=5 priority=5
+ERR ARG
+ERR DUP
+ERR NOENT
+STATE P06 cost=449 deadline=28 priority=5 units=0 progress=0 spent=0 status=LATE
+ERR NOENT
+ERR DUP
+OK ALLOC P04 units=39
+OK TICK tick=147
+ERR DUP
+ERR LOCKED
+OK UNDO tick=146 projects=10
+ERR DUP
+OK TICK tick=150
+OK TICK tick=152
+OK TICK tick=154
+OK TICK tick=155
+ERR LOCKED
+OK ALLOC P03 units=31
+OK TICK tick=157
+ERR NOENT
+ERR NOENT
+OK ALLOC P03 units=21
+OK TICK tick=162
+OK TICK tick=163
+OK TICK tick=165
+ERR DUP
+RANK 2 count=2
+1 P12 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+ERR CMD
+ERR ARG
+STATE P04 cost=504 deadline=17 priority=2 units=39 progress=1000 spent=504 status=DONE
+OK TICK tick=168
+OK ADD P10 cost=57 deadline=28 priority=1
+ERR DUP
+ERR LOCKED
+ERR LOCKED
+OK TICK tick=173
+ERR DUP
+ERR LOCKED
+ERR DUP
+OK UNDO tick=168 projects=11
+OK TICK tick=172
+OK UNDO tick=168 projects=11
+ERR LOCKED
+RANK 4 count=4
+1 P12 score=1400 progress=1000 status=DONE
+2 P11 score=1200 progress=1000 status=DONE
+3 P05 score=1000 progress=1000 status=DONE
+4 P08 score=1000 progress=1000 status=DONE
+OK ALLOC P03 units=49
+ERR LOCKED
+STATE P10 cost=57 deadline=28 priority=1 units=0 progress=0 spent=0 status=ACTIVE
+OK TICK tick=169
+ERR DUP
+OK DROP P07 refund=487
+OK TICK tick=171
+OK ADD P07 cost=598 deadline=24 priority=3
+OK UNDO tick=171 projects=10
+ERR NOENT
+RANK 2 count=2
+1 P03 score=1400 progress=1000 status=DONE
+2 P12 score=1400 progress=1000 status=DONE
+OK TICK tick=176
+OK UNDO tick=171 projects=10
+ERR NOENT
+STATS projects=10 active=0 done=8 late=2 avg_progress=800 total_spent=3603 budget_left=4995626

@@ -1,0 +1,20 @@
+OK ADD r1
+ERR DUP_ID
+OK ADD r2
+ERR SELF_DEP
+ERR NO_SUCH r3
+OK DEP r1 > r2
+ERR DUP_EDGE
+ERR NO_SUCH r3
+ERR NO_SUCH r3
+ERR NO_SUCH r9
+OK DEL r2 1
+ERR NO_SUCH r2
+OK UNDO
+LIST 2
+r1 r1 MOD 10 0 1
+r2 r2 CLASS 20 1 0
+OK ADD r3
+OK DEP r3 > r1
+IMPACT 1 r3
+STATS modules=3 edges=2 mod=2 class=1 lines=60 mean=20 max=30 isolated=0

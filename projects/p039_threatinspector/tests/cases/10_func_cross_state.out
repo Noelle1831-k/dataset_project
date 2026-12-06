@@ -1,0 +1,16 @@
+OK ADD x1 56
+ERR LOW_THREAT
+OK UPDATE x1 4
+SCAN x1 4 benign allow
+OK REMOVE x1
+OK ADD x2 56
+OK ADD x1 12
+RANK 1 x2 56 medium
+RANK 2 x1 12 benign
+ITEM x1 gate.exe 30 pup 2 12
+ITEM x2 gate.exe 64 malware 1 56
+OK UNDO ADD x1
+OK UNDO ADD x2
+EMPTY
+STATS count=0 avg=0 median=0 max=0 min=0 quarantined=0
+CLASS clean=0 pup=0 suspicious=0 malware=0 ransomware=0

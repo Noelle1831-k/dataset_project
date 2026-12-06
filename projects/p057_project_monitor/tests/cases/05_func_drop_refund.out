@@ -1,0 +1,13 @@
+OK INIT budget=900 tick=0
+OK ADD R1 cost=300 deadline=5 priority=2
+OK ADD R2 cost=300 deadline=5 priority=2
+OK ADD R3 cost=300 deadline=6 priority=3
+OK DROP R2 refund=300
+OK ADD R4 cost=300 deadline=7 priority=1
+STATS projects=3 active=3 done=0 late=0 avg_progress=0 total_spent=0 budget_left=0
+ERR NOENT
+OK DROP R1 refund=300
+STATS projects=2 active=2 done=0 late=0 avg_progress=0 total_spent=0 budget_left=300
+ERR BUDGET
+ERR NOENT
+STATS projects=2 active=2 done=0 late=0 avg_progress=0 total_spent=0 budget_left=300

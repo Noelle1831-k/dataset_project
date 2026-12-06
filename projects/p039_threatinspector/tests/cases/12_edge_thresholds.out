@@ -1,0 +1,24 @@
+OK ADD t1 85
+OK ADD t2 84
+OK ADD t3 65
+OK ADD t4 64
+OK ADD t5 40
+OK ADD t6 39
+OK ADD t7 15
+OK ADD t8 14
+SCAN t1 85 critical quarantine
+SCAN t2 84 high isolate
+SCAN t3 65 high isolate
+SCAN t4 64 medium review
+SCAN t5 40 medium review
+SCAN t6 39 low monitor
+SCAN t7 15 low monitor
+SCAN t8 14 benign allow
+OK QUARANTINE t3 65
+ERR LOW_THREAT
+ERR ALREADY_QUAR
+RANK 1 t1 85 critical
+RANK 2 t2 84 high
+RANK 3 t3 65 high
+STATS count=8 avg=54 median=55 max=90 min=15 quarantined=1
+CLASS clean=0 pup=0 suspicious=0 malware=0 ransomware=8

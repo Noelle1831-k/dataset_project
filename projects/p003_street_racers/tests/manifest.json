@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p003_street_racers",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialise a race, add two cars and inspect state"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short race with boost, finish and stats"
+    },
+    {
+      "id": "03_func_roster_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_roster_crud.in",
+      "out_file": "cases/03_func_roster_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, duplicate detection, eval and query"
+    },
+    {
+      "id": "04_func_boost_heat",
+      "tag": "functional",
+      "in_file": "cases/04_func_boost_heat.in",
+      "out_file": "cases/04_func_boost_heat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Boost distance, nitro decay and heat busting"
+    },
+    {
+      "id": "05_func_finish_order",
+      "tag": "functional",
+      "in_file": "cases/05_func_finish_order.in",
+      "out_file": "cases/05_func_finish_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finish ordering across three cars"
+    },
+    {
+      "id": "06_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_rollback.in",
+      "out_file": "cases/06_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot stack undo and clamped over-undo"
+    },
+    {
+      "id": "07_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_filters.in",
+      "out_file": "cases/07_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range scans with status predicates"
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie-breaking by heat then id then finish order"
+    },
+    {
+      "id": "09_func_stats_mixed",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_mixed.in",
+      "out_file": "cases/09_func_stats_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate stats over racing, finished and busted cars"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations, queries and undo"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact heat, fuel, nitro and finish thresholds"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero values, negatives and integer extremes"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single car roster, odd median and top rank"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guards before INIT and recovery afterwards"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT halts the stream, blanks skipped, alternating flags"
+    },
+    {
+      "id": "17_cf_guard_shortcircuit",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guard_shortcircuit.in",
+      "out_file": "cases/17_cf_guard_shortcircuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compound guard order for spent cars"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax followed by valid recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors and continued valid play"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "579 commands across 18 cars with mixed queries"
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "550 churn commands with add, move, undo and query"
+    }
+  ]
+}

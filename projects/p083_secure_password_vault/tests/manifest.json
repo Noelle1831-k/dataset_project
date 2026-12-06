@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p083_secure_password_vault",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create a vault, add two entries, search, rank and report stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two vaults, edit, delete, undo and ranked listing."
+    },
+    {
+      "id": "03_func_vault_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_vault_lifecycle.in",
+      "out_file": "cases/03_func_vault_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Vault creation, duplicates, invalid names and the eight-vault limit."
+    },
+    {
+      "id": "04_func_strength_grades",
+      "tag": "functional",
+      "in_file": "cases/04_func_strength_grades.in",
+      "out_file": "cases/04_func_strength_grades.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Grade coverage across F, D, C, B and A passwords with stats rollup."
+    },
+    {
+      "id": "05_func_search_rank",
+      "tag": "functional",
+      "in_file": "cases/05_func_search_rank.in",
+      "out_file": "cases/05_func_search_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive substring search and score/id ordered ranking."
+    },
+    {
+      "id": "06_func_edit_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_edit_undo.in",
+      "out_file": "cases/06_func_edit_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Edit and delete transitions rolled back through the undo stack."
+    },
+    {
+      "id": "07_func_generation_modes",
+      "tag": "functional",
+      "in_file": "cases/07_func_generation_modes.in",
+      "out_file": "cases/07_func_generation_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seeded password generation for every character-class mode."
+    },
+    {
+      "id": "08_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_report.in",
+      "out_file": "cases/08_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer average, lower median, extremes, weak count and grade buckets."
+    },
+    {
+      "id": "09_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command_state.in",
+      "out_file": "cases/09_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Edits and deletes propagate consistently to search, rank and stats."
+    },
+    {
+      "id": "10_func_capacity_limits",
+      "tag": "functional",
+      "in_file": "cases/10_func_capacity_limits.in",
+      "out_file": "cases/10_func_capacity_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-vault capacity guard and cap recovery."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only lines are ignored before a valid command."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact score-grade boundaries around 36, 53, 69/70/71 and 92."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, overlong and out-of-range numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entry vault plus equal-score ties resolved by ascending id."
+    },
+    {
+      "id": "21_edge_gen_bounds",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_gen_bounds.in",
+      "out_file": "cases/21_edge_gen_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Generation length bounds, mode casing and duplicate mode letters."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates immediately, trailing commands stay unread."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Substring scans with prefix, suffix, miss and wildcard branches."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verbs, wrong arity, lowercase commands and malformed integers."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery commands."
+    },
+    {
+      "id": "22_err_undo_empty",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_undo_empty.in",
+      "out_file": "cases/22_err_undo_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo on an empty history and after exhausting the recorded stack."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "690 mixed mutations and queries over three vaults."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved add/edit/delete/undo churn with stack replay."
+    }
+  ]
+}
