@@ -1,0 +1,35 @@
+RULES 6
+  R1_long_line sev=2 line length over 60 characters
+  R2_forbidden sev=3 forbidden token for the language
+  R3_duplicate sev=1 token repeated three or more times
+  R4_deep_nest sev=2 brace depth of four or more
+  R5_group_missing sev=2 missing identifier inside a group range
+  R6_naming sev=1 identifier without lowercase letters
+HELP
+  ADD <text...>
+  UPDATE <id> <text...>
+  DEL <id>
+  REVIEW <id>
+  SCORE <id>
+  RULES
+  TOP <n>
+  HISTORY <id>
+  UNDO <k>
+  STATS
+  QUIT
+ERR EMPTY
+OK 1
+OK 2
+OK 3
+SCORE 1 score=100.00 grade=A total=0
+REVIEW 2 score=100.00 grade=A lines=1 viol=0
+REVIEW 3 score=90.00 grade=A lines=1 viol=2
+  R3 line=0 token=cfg n=3
+  R3 line=0 token=val n=3
+TOP 3
+  #1 id=1 score=100.00 grade=A rev=1
+  #2 id=2 score=100.00 grade=A rev=1
+  #3 id=3 score=90.00 grade=A rev=1
+HISTORY 1 revs=1
+  r1 chars=25 score=100.00
+STATS entries=3 best=1 worst=3 avg=96.67 letters=3/0/0/0/0

@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p009_warlords",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, create two provinces, filter, rank and recruit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full add-build-raid-query-undo gameplay path."
+    },
+    {
+      "id": "03_func_create_and_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_and_query.in",
+      "out_file": "cases/03_func_create_and_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Creation, owner and terrain filtering, ranking and one undo."
+    },
+    {
+      "id": "04_func_build_partial",
+      "tag": "functional",
+      "in_file": "cases/04_func_build_partial.in",
+      "out_file": "cases/04_func_build_partial.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recruit bounded by capacity, treasury and exact remaining room."
+    },
+    {
+      "id": "05_func_raid_capture",
+      "tag": "functional",
+      "in_file": "cases/05_func_raid_capture.in",
+      "out_file": "cases/05_func_raid_capture.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Successful capture transfers owner, survivors and all gold."
+    },
+    {
+      "id": "06_func_raid_loss",
+      "tag": "functional",
+      "in_file": "cases/06_func_raid_loss.in",
+      "out_file": "cases/06_func_raid_loss.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failed raid destroys sent troops and applies integer defender losses."
+    },
+    {
+      "id": "07_func_query_terrain",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_terrain.in",
+      "out_file": "cases/07_func_query_terrain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Terrain-filtered listings and absent-owner empty result."
+    },
+    {
+      "id": "08_func_rank_tie",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tie.in",
+      "out_file": "cases/08_func_rank_tie.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five-way integer score tie resolved by ascending id."
+    },
+    {
+      "id": "09_func_undo_single",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_single.in",
+      "out_file": "cases/09_func_undo_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-step undo restores recruits and failed raid losses."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step snapshot replay removes build, raid and later entities."
+    },
+    {
+      "id": "11_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_command.in",
+      "out_file": "cases/11_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state carries through failed raids, builds and undo."
+    },
+    {
+      "id": "12_func_owner_filters",
+      "tag": "functional",
+      "in_file": "cases/12_func_owner_filters.in",
+      "out_file": "cases/12_func_owner_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Owner filters, terrain intersection and owner-scoped statistics."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact capacity, exact treasury and attack equal to defense."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero resources, signed extremes, id limits and recovery."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, empty filters, oversized top-k and empty stats."
+    },
+    {
+      "id": "17_edge_capacity_duplicate",
+      "tag": "boundary",
+      "in_file": "cases/17_edge_capacity_duplicate.in",
+      "out_file": "cases/17_edge_capacity_duplicate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, id bounds and the hard 256-province capacity."
+    },
+    {
+      "id": "18_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_early_exits.in",
+      "out_file": "cases/18_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject malformed commands before state changes."
+    },
+    {
+      "id": "19_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_loop_continue_break.in",
+      "out_file": "cases/19_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops, continue paths and QUIT breaking the input loop."
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity and unknown commands followed by a clean quit."
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors do not corrupt state and valid commands recover."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic commands exercising scale and snapshot bounds."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creation, recruiting, raids, listings and rollback."
+    }
+  ]
+}

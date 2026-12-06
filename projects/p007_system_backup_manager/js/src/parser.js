@@ -1,68 +1,104 @@
 "use strict";
 
+const ERR_ARGS = "ERR ARGS";
+const ERR_RANGE = "ERR RANGE";
+const ERR_DUP = "ERR DUP";
+const ERR_NOTFOUND = "ERR NOTFOUND";
+const ERR_KIND = "ERR KIND";
+const ERR_STATE = "ERR STATE";
+const ERR_SNAP = "ERR SNAP";
+const ERR_CMD = "ERR CMD";
+
+const MAX_NAME = 24;
 const MAX_SIZE = 1000000000;
 const MAX_ITEMS = 2000000000;
+const MIN_LIMIT = 1;
+const MAX_LIMIT = 50;
 
-function parseUint(text) {
-  if (text === undefined || text === null) {
+function splitTokens(line) {
+  return line.split(/\s+/).filter((token) => token.length > 0);
+}
+
+function commandOf(tokens) {
+  if (tokens.length === 0) {
+    return "";
+  }
+  return tokens[0].toUpperCase();
+}
+
+function validInt(text) {
+  if (typeof text !== "string" || text.length === 0) {
     return null;
   }
-  let s = String(text);
-  if (s.length === 0) {
+  let body = text;
+  if (body[0] === "+") {
+    body = body.slice(1);
+  }
+  if (body.length === 0) {
     return null;
   }
-  if (s[0] === "+") {
-    s = s.slice(1);
-  }
-  if (s.length === 0) {
-    return null;
-  }
-  for (const ch of s) {
+  for (let i = 0; i < body.length; i += 1) {
+    const ch = body[i];
     if (ch < "0" || ch > "9") {
       return null;
     }
   }
-  return parseInt(s, 10);
+  return parseInt(body, 10);
 }
 
-function tokenize(line) {
-  const tokens = [];
-  let idx = 0;
-  const text = line.replace(/\r/g, "");
-  while (idx < text.length) {
-    while (idx < text.length && (text[idx] === " " || text[idx] === "\t")) {
-      idx += 1;
-    }
-    if (idx >= text.length) {
-      break;
-    }
-    let start = idx;
-    while (idx < text.length && text[idx] !== " " && text[idx] !== "\t") {
-      idx += 1;
-    }
-    tokens.push(text.slice(start, idx));
-  }
-  return tokens;
-}
-
-function isBlank(line) {
-  for (const ch of line) {
-    if (ch !== " " && ch !== "\t" && ch !== "\r") {
-      return false;
-    }
-  }
-  return true;
-}
-
-function parseVolumeId(token) {
+function numericId(token, prefix) {
   if (typeof token !== "string" || token.length < 2) {
     return null;
   }
-  const head = token[0];
-  if (head !== "V" && head !== "v") {
+  if (token[0].toUpperCase() !== prefix) {
     return null;
   }
-  return parseUint(token.slice(1));
+  return validInt(token.slice(1));
 }
 
-module.exports = { MAX_SIZE, MAX_ITEMS, parseUint, tokenize, isBlank, parseVolumeId };
+function clampLimit(limit) {
+  if (limit === null) {
+    return null;
+  }
+  if (limit < MIN_LIMIT) {
+    return null;
+  }
+  return Math.min(limit, MAX_LIMIT);
+}
+
+function validName(name) {
+  if (typeof name !== "string" || name.length === 0) {
+    return false;
+  }
+  return name.length <= MAX_NAME;
+}
+
+function inSizeRange(size) {
+  if (size === null) {
+    return false;
+  }
+  return size >= 0 && size <= MAX_SIZE;
+}
+
+module.exports = {
+  ERR_ARGS,
+  ERR_RANGE,
+  ERR_DUP,
+  ERR_NOTFOUND,
+  ERR_KIND,
+  ERR_STATE,
+  ERR_SNAP,
+  ERR_CMD,
+  MAX_NAME,
+  MAX_SIZE,
+  MAX_ITEMS,
+  MIN_LIMIT,
+  MAX_LIMIT,
+  splitTokens,
+  commandOf,
+  validInt,
+  numericId,
+  clampLimit,
+  validName,
+  inSizeRange,
+};

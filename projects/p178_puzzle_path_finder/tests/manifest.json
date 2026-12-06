@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p178_puzzle_path_finder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, place a straight arrow chain, win, and evaluate."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rotate an arrow, win, undo the winning step, and replay it."
+    },
+    {
+      "id": "03_func_walls_optimal",
+      "tag": "functional",
+      "in_file": "cases/03_func_walls_optimal.in",
+      "out_file": "cases/03_func_walls_optimal.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wall detour, BFS optimal distance, and an incomplete chain."
+    },
+    {
+      "id": "04_func_rotate_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_rotate_chain.in",
+      "out_file": "cases/04_func_rotate_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A broken arrow chain repaired by four clockwise rotations."
+    },
+    {
+      "id": "05_func_step_score",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_score.in",
+      "out_file": "cases/05_func_step_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A three-step winning run with the exact integer score."
+    },
+    {
+      "id": "06_func_undo_crud",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_crud.in",
+      "out_file": "cases/06_func_undo_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo removes rotations and placements, then the cell is reusable."
+    },
+    {
+      "id": "07_func_undo_step",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_step.in",
+      "out_file": "cases/07_func_undo_step.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Step undo restores cursor, move count, and unfinished status."
+    },
+    {
+      "id": "08_func_cycle_detection",
+      "tag": "functional",
+      "in_file": "cases/08_func_cycle_detection.in",
+      "out_file": "cases/08_func_cycle_detection.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cycle detection followed by repairs into a valid six-arrow chain."
+    },
+    {
+      "id": "09_func_multilevel_session",
+      "tag": "functional",
+      "in_file": "cases/09_func_multilevel_session.in",
+      "out_file": "cases/09_func_multilevel_session.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT clears level history but preserves session counters and wins."
+    },
+    {
+      "id": "10_func_rotation_cycle",
+      "tag": "functional",
+      "in_file": "cases/10_func_rotation_cycle.in",
+      "out_file": "cases/10_func_rotation_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four rotations return an arrow to its original direction."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches EOF without producing output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum dimensions, edge coordinates, boundary blocks, and exact wins."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, signed, and out-of-range integers stay controlled."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A one-column board, repeated rotations, blocked exits, and a one-cell rejection."
+    },
+    {
+      "id": "15_edge_wall_packing",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_wall_packing.in",
+      "out_file": "cases/15_edge_wall_packing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and occupied walls, an enclosed start, and blocked movement."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init guards, unknown commands, missing arrows, winning, and already-won guards."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long chains, break at the goal, undo replay, and repeated drain guards."
+    },
+    {
+      "id": "18_cf_state_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_state_recovery.in",
+      "out_file": "cases/18_cf_state_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guard failures and valid actions preserve coherent state."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, bad numbers, bad directions, extra arguments, and recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Occupied cells, absent arrows, empty history, blocked exits, and valid recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Forty-eight repeated solved levels with placements, steps, EVAL, and periodic STATS."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred forty interleaved placements, rotations, steps, undos, evaluations, and resets."
+    }
+  ]
+}

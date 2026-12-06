@@ -1,59 +1,61 @@
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "core.h"
-#include "algo.h"
+#include "app.h"
 
-static int line_is_blank(const char *s) {
-    int i;
-    for (i = 0; s[i] != '\0'; i++) {
-        char ch = s[i];
-        if (ch != ' ' && ch != '\t' && ch != '\r' && ch != '\n') {
-            return 0;
-        }
+void dispatch(Store *store, History *history, const TokenList *tokens) {
+    const char *command = tokens->tokens[0];
+    if (strcmp(command, "ADD") == 0) {
+        cmd_add(store, history, tokens);
+    } else if (strcmp(command, "SET") == 0) {
+        cmd_set(store, history, tokens);
+    } else if (strcmp(command, "DEL") == 0) {
+        cmd_del(store, history, tokens);
+    } else if (strcmp(command, "ALLOC") == 0) {
+        cmd_alloc(store, history, tokens);
+    } else if (strcmp(command, "PROGRESS") == 0) {
+        cmd_progress(store, history, tokens);
+    } else if (strcmp(command, "RECOMMEND") == 0) {
+        cmd_recommend(store, tokens);
+    } else if (strcmp(command, "QUERY") == 0) {
+        cmd_query(store, tokens);
+    } else if (strcmp(command, "STATS") == 0) {
+        cmd_stats(store, tokens);
+    } else if (strcmp(command, "REPORT") == 0) {
+        cmd_report(store, tokens);
+    } else if (strcmp(command, "UNDO") == 0) {
+        cmd_undo(store, history, tokens);
+    } else {
+        printf("ERR UNKNOWN\n");
     }
-    return 1;
 }
 
 int main(void) {
     Store store;
     History history;
-    store.count = 0;
-    store.capacity = MAX_TASKS;
-    store.tasks = calloc((size_t)store.capacity, sizeof(Task));
-    if (store.tasks == NULL) {
+    char line[LINE_BUF];
+    if (!store_init(&store)) {
         return 1;
     }
-    history_init(&history);
-    for (int i = 0; i < MAX_HISTORY; i++) {
-        history.entries[i].tasks = calloc((size_t)store.capacity, sizeof(Task));
-        history.entries[i].count = 0;
-        if (history.entries[i].tasks == NULL) {
-            return 1;
-        }
+    if (!history_init(&history, store.capacity)) {
+        store_destroy(&store);
+        return 1;
     }
-    char line[LINE_BUF];
     while (fgets(line, sizeof(line), stdin) != NULL) {
-        char *nl = strchr(line, '\n');
-        if (nl != NULL) {
-            *nl = '\0';
+        char *newline = strchr(line, '\n');
+        TokenList tokens;
+        if (newline != NULL) {
+            *newline = '\0';
         }
         if (line_is_blank(line)) {
             continue;
         }
-        TokenList tl;
-        int n = split_tokens(line, &tl);
-        if (n == 0) {
+        if (split_tokens(line, &tokens) == 0) {
             continue;
         }
-        if (strcmp(tl.tokens[0], "QUIT") == 0 || strcmp(tl.tokens[0], "EOF") == 0) {
+        if (strcmp(tokens.tokens[0], "QUIT") == 0 || strcmp(tokens.tokens[0], "EOF") == 0) {
             break;
         }
-        dispatch_line(&store, &history, &tl);
+        dispatch(&store, &history, &tokens);
     }
-    for (int i = 0; i < MAX_HISTORY; i++) {
-        free(history.entries[i].tasks);
-    }
-    free(store.tasks);
+    history_destroy(&history);
+    store_destroy(&store);
     return 0;
 }

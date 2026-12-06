@@ -2,41 +2,60 @@
 
 const ID_RE = /^[A-Za-z0-9_.\-]{1,32}$/;
 const TAG_RE = /^[a-z][a-z0-9_]{0,15}$/;
+const INT_RE = /^[+-]?\d+$/;
 
 function tokenize(line) {
-  const trimmed = line.trim();
-  if (trimmed.length === 0) {
+  const parts = line.trim().split(/\s+/);
+  if (parts.length === 1 && parts[0] === "") {
     return [];
   }
-  return trimmed.split(/\s+/);
+  return parts;
 }
 
-function parseIntStrict(tok) {
-  if (tok === undefined) {
+function parseInteger(token) {
+  if (token === undefined || token === null || !INT_RE.test(token)) {
     return null;
   }
-  if (!/^[-+]?[0-9]+$/.test(tok)) {
+  const value = Number(token);
+  if (!Number.isSafeInteger(value)) {
     return null;
   }
-  const val = parseInt(tok, 10);
-  if (!Number.isSafeInteger(val)) {
+  return value;
+}
+
+function parseRange(token, low, high) {
+  const value = parseInteger(token);
+  if (value === null || value < low || value > high) {
     return null;
   }
-  return val;
+  return value;
 }
 
-function isId(tok) {
-  if (typeof tok !== "string") {
-    return false;
+function validId(text) {
+  return typeof text === "string" && ID_RE.test(text);
+}
+
+function validTag(text) {
+  return typeof text === "string" && TAG_RE.test(text);
+}
+
+function parseSevConf(sevToken, confToken) {
+  const sev = parseInteger(sevToken);
+  const conf = parseInteger(confToken);
+  if (sev === null || conf === null) {
+    return null;
   }
-  return ID_RE.test(tok);
-}
-
-function isTag(tok) {
-  if (typeof tok !== "string") {
-    return false;
+  if (sev < 1 || sev > 5 || conf < 0 || conf > 100) {
+    return null;
   }
-  return TAG_RE.test(tok);
+  return { sev, conf };
 }
 
-module.exports = { tokenize, parseIntStrict, isId, isTag };
+module.exports = {
+  tokenize,
+  parseInteger,
+  parseRange,
+  validId,
+  validTag,
+  parseSevConf,
+};

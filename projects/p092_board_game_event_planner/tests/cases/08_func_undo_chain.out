@@ -1,0 +1,30 @@
+OK PLAYER p1
+OK PLAYER p2
+OK EVENT e1
+OK GAME g1
+OK JOIN e1 p1 1
+OK JOIN e1 p2 2
+OK ASSIGN e1 g1
+ROSTER e1 count=2 cap=3
+P p2 B 4 2
+P p1 A 3 0
+OK UNDO ASSIGN
+STATE events=1 players=2 games=1
+OK UNDO JOIN
+STATE events=1 players=2 games=1
+ROSTER e1 count=1 cap=3
+P p1 A 3 0
+OK UNDO JOIN
+STATE events=1 players=2 games=1
+OK UNDO GAME
+STATE events=1 players=2 games=0
+OK UNDO EVENT
+STATE events=0 players=2 games=0
+OK UNDO PLAYER
+STATE events=0 players=1 games=0
+OK UNDO PLAYER
+STATE events=0 players=0 games=0
+ERR NO_UNDO
+STATS events=0 players=0 games=0 sessions=0 attendees=0
+MEAN party_milli=0 top_event=- top_count=0 undo_depth=0
+TIERS -

@@ -1,0 +1,27 @@
+OK INIT w=6 h=2 start=1,1 goal=6,1 walls=0
+OK PLACE 1 1 R arrows=1
+OK PLACE 2 1 R arrows=2
+OK PLACE 3 1 R arrows=3
+OK PLACE 4 1 R arrows=4
+OK PLACE 5 1 R arrows=5
+OK STEP pos=2,1 moves=1
+OK STEP pos=3,1 moves=2
+OK STEP pos=4,1 moves=3
+OK STEP pos=5,1 moves=4
+OK STEP pos=6,1 moves=5 WIN
+EVAL reachable=1 path=5 won=1 pos=6,1 moves=5 arrows=5 optimal=5 score=975
+OK UNDO STEP moves=4 arrows=5 pos=5,1
+EVAL reachable=1 path=5 won=0 pos=5,1 moves=4 arrows=5 optimal=5 score=0
+OK STEP pos=6,1 moves=5 WIN
+OK UNDO STEP moves=4 arrows=5 pos=5,1
+OK UNDO STEP moves=3 arrows=5 pos=4,1
+EVAL reachable=1 path=5 won=0 pos=4,1 moves=3 arrows=5 optimal=5 score=0
+OK STEP pos=5,1 moves=4
+OK STEP pos=6,1 moves=5 WIN
+ERR OCCUPIED
+OK ROTATE 1 1 R->D arrows=5
+OK ROTATE 1 1 D->L arrows=5
+OK ROTATE 1 1 L->U arrows=5
+OK ROTATE 1 1 U->R arrows=5
+EVAL reachable=1 path=5 won=1 pos=6,1 moves=5 arrows=5 optimal=5 score=975
+STATS commands=27 ok=25 err=1 levels=1 places=5 rotates=4 steps=8 undos=3 wins=3 arrows=5 moves=5 walls=0 optimal=5 score=975

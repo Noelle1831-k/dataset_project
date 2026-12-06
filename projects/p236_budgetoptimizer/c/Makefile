@@ -8,5 +8,5 @@ $(TARGET): $(SRCS) $(wildcard src/*.h)
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET) $(LDFLAGS)
 clean:
-	@rm -rf build
+	rm -rf build
 .PHONY: all clean

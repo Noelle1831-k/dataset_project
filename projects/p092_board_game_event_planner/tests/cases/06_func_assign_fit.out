@@ -1,0 +1,35 @@
+OK PLAYER p1
+OK PLAYER p2
+OK PLAYER p3
+OK PLAYER p4
+OK PLAYER p5
+OK EVENT e1
+OK GAME g1
+OK GAME g2
+OK GAME g3
+OK GAME g4
+OK JOIN e1 p1 1
+OK JOIN e1 p2 2
+OK ASSIGN e1 g1
+ERR SESSION_EXISTS
+OK UNDO ASSIGN
+STATE events=1 players=5 games=4
+OK JOIN e1 p3 3
+OK ASSIGN e1 g2
+OK UNDO ASSIGN
+STATE events=1 players=5 games=4
+OK UNDO JOIN
+STATE events=1 players=5 games=4
+OK JOIN e1 p4 3
+OK JOIN e1 p5 4
+ERR GAME_FIT
+OK ASSIGN e1 g4
+ERR SESSION_EXISTS
+STATS events=1 players=5 games=4 sessions=1 attendees=4
+MEAN party_milli=4000 top_event=e1 top_count=4 undo_depth=15
+TIERS NOVICE:0,CASUAL:2,REGULAR:0,VETERAN:1,EXPERT:1
+ROSTER e1 count=4 cap=8
+P p5 E 5 0
+P p4 D 4 0
+P p1 A 2 0
+P p2 B 2 0
