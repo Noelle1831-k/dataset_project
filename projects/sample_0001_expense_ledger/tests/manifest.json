@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "sample_0001_expense_ledger",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic add, summary, list"
+    },
+    {
+      "id": "02_smoke_budget_undo",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_budget_undo.in",
+      "out_file": "cases/02_smoke_budget_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget alert, top, and undo smoke"
+    },
+    {
+      "id": "03_func_crud_monotonic_ids",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_monotonic_ids.in",
+      "out_file": "cases/03_func_crud_monotonic_ids.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ID monotonicity across deletes and re-adds"
+    },
+    {
+      "id": "04_func_undo_chains",
+      "tag": "functional",
+      "in_file": "cases/04_func_undo_chains.in",
+      "out_file": "cases/04_func_undo_chains.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step interleaved ADD/DEL undo chains"
+    },
+    {
+      "id": "05_func_range_filtering",
+      "tag": "functional",
+      "in_file": "cases/05_func_range_filtering.in",
+      "out_file": "cases/05_func_range_filtering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range sum/min/max filtering"
+    },
+    {
+      "id": "06_func_stats_odd_even_outliers",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats_odd_even_outliers.in",
+      "out_file": "cases/06_func_stats_odd_even_outliers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd/even median and strict >2*mean outlier counting"
+    },
+    {
+      "id": "07_func_top_tiebreak_update",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_tiebreak_update.in",
+      "out_file": "cases/07_func_top_tiebreak_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic lexicographical tie-breaks in TOP and SUMMARY"
+    },
+    {
+      "id": "08_func_budget_updates",
+      "tag": "functional",
+      "in_file": "cases/08_func_budget_updates.in",
+      "out_file": "cases/08_func_budget_updates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updating existing budget upward/downward and alert triggering"
+    },
+    {
+      "id": "09_func_multi_category_list",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_category_list.in",
+      "out_file": "cases/09_func_multi_category_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIST isolation across categories after delete and undo"
+    },
+    {
+      "id": "10_func_quit_early",
+      "tag": "functional",
+      "in_file": "cases/10_func_quit_early.in",
+      "out_file": "cases/10_func_quit_early.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops command processing immediately"
+    },
+    {
+      "id": "11_edge_empty_whitespace",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty_whitespace.in",
+      "out_file": "cases/11_edge_empty_whitespace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_exact_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_exact_thresholds.in",
+      "out_file": "cases/12_edge_exact_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact < vs <= vs == boundaries for budget, range, and outliers"
+    },
+    {
+      "id": "13_edge_large_safe_ints",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_large_safe_ints.in",
+      "out_file": "cases/13_edge_large_safe_ints.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large >32-bit integers within 53-bit safe range"
+    },
+    {
+      "id": "14_edge_empty_state_ops",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_empty_state_ops.in",
+      "out_file": "cases/14_edge_empty_state_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All queries on empty state and after deleting all items"
+    },
+    {
+      "id": "15_cf_guard_shortcircuit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_guard_shortcircuit.in",
+      "out_file": "cases/15_cf_guard_shortcircuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercises && short-circuit, early returns, and compound range checks"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved active/deleted entries stressing skip-deleted loops and top-K break"
+    },
+    {
+      "id": "17_cf_alternating_undo_redo_state",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating_undo_redo_state.in",
+      "out_file": "cases/17_cf_alternating_undo_redo_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating ADD/DEL/UNDO verifying category zeroing and budget re-checks"
+    },
+    {
+      "id": "18_err_syntax_and_types",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_and_types.in",
+      "out_file": "cases/18_err_syntax_and_types.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown cmds, bad arg counts, non-numeric, zero/negative values + recovery"
+    },
+    {
+      "id": "19_err_not_found_and_double_del",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_not_found_and_double_del.in",
+      "out_file": "cases/19_err_not_found_and_double_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deleting missing/already-deleted IDs does not pollute undo stack"
+    },
+    {
+      "id": "20_err_recovery_under_budget",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_recovery_under_budget.in",
+      "out_file": "cases/20_err_recovery_under_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors interspersed with valid state transitions preserve exact totals"
+    },
+    {
+      "id": "21_stress_scale_700",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale_700.in",
+      "out_file": "cases/21_stress_scale_700.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "700-command deterministic mixed workload"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Adversarial ADD/DEL/UNDO churn workload"
+    }
+  ]
+}

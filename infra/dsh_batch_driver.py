@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""
+4-Worker DeepSeek Harness (`dsh`) Batch Code-Data Production Dispatcher.
+
+Directly commands 4 concurrent `dsh --profile headless` subagent processes in a
+zero-barrier sliding-window pool over all 500 SRDD tasks.
+
+Key engineering guarantees:
+  1. True 4-worker concurrency (`--concurrency 4`) with zero cross-language barriers.
+  2. Fresh cold-start `dsh --profile headless` process per task (zero context rot!).
+  3. Byte-identical KV-cache-optimized IMMUTABLE_PREFIX piped via stdin.
+  4. Independent post-generation verification via `infra/smoke_runner.py --all-langs --audit-wm`
+     (never trusts LLM self-reporting alone!).
+  5. Optional automatic targeted repair pass (`--max-retries 1`) feeding exact failure
+     JSON from `smoke_runner.py` into a fresh `dsh` subagent.
+  6. 100% crash-safe checkpointing (`reports/generation_status.jsonl`), per-task logs
+     (`reports/worker_logs/<task_id>.log`), and real-time `reports/live_progress.json`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+DEFAULT_DSH_BIN = "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+
+
+def extract_immutable_prefix(prompt_md_path: Path) -> str:
+    text = prompt_md_path.read_text(encoding="utf-8")
+    m = re.search(r"## PART 1: `IMMUTABLE_PREFIX`.*?```text\n(.*?)\n```", text, flags=re.S)
+    if not m:
+        raise ValueError(f"Could not locate IMMUTABLE_PREFIX ```text block in {prompt_md_path}")
+    return m.group(1).strip()
+
+
+def load_queue(queue_path: Path) -> list[dict[str, Any]]:
+    tasks: list[dict[str, Any]] = []
+    with queue_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                tasks.append(json.loads(line))
+    return tasks
+
+
+def load_completed_ids(status_path: Path) -> set[str]:
+    done: set[str] = set()
+    if not status_path.is_file():
+        return done
+    with status_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+                if row.get("status") == "PASS":
+                    done.add(str(row["task_id"]))
+            except json.JSONDecodeError:
+                continue
+    return done
+
+
+def build_worker_prompt(prefix: str, workspace_root: Path, task: dict[str, Any], repair_context: str = "") -> str:
+    payload = {
+        "task_id": task["task_id"],
+        "source": task.get("source", "SRDD"),
+        "category": task.get("category", "General"),
+        "subcategory": task.get("subcategory", "General"),
+        "name": task.get("name", task["task_id"]),
+        "raw_description": task.get("raw_description", ""),
+        "cli_adaptation_hint": task.get("cli_adaptation_hint", ""),
+        "tier": task.get("tier", 1),
+    }
+    parts = [
+        prefix,
+        "",
+        "[TASK PAYLOAD]",
+        f"WORKSPACE_ROOT: {workspace_root}",
+        f"TARGET_DIR: projects/{task['task_id']}",
+        "IMPORTANT ISOLATION RULE: ONLY create or modify files inside `projects/" + task["task_id"] + "/`. Never touch any other project directory or `infra/` scripts.",
+        "TASK_JSON:",
+        json.dumps(payload, ensure_ascii=False, indent=2),
+    ]
+    if repair_context:
+        parts += [
+            "",
+            "[TARGETED REPAIR MODE]",
+            "An existing partial implementation is already in TARGET_DIR, but independent verification failed.",
+            "Fix ONLY the failing language(s) / missing files / low case count (< 18 cases) shown below, WITHOUT weakening tests:",
+            repair_context,
+            "Re-run `python3 infra/smoke_runner.py --project projects/" + task["task_id"] + " --all-langs --audit-wm` until `all_passed: true`, then return the strict JSON result.",
+        ]
+    else:
+        parts.append("Execute the 5-Turn Protocol now and return the strict JSON result.")
+    return "\n".join(parts)
+
+
+def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int) -> dict[str, Any]:
+    proj_dir = workspace_root / "projects" / task_id
+    if not proj_dir.is_dir():
+        return {"verified_pass": False, "reason": "missing_project_dir", "gate": None}
+
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(workspace_root / "infra" / "smoke_runner.py"),
+            "--project",
+            str(proj_dir),
+            "--all-langs",
+            "--audit-wm",
+        ],
+        cwd=workspace_root,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    try:
+        gate = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return {
+            "verified_pass": False,
+            "reason": f"runner_output_not_json: {(proc.stderr or proc.stdout)[:400]}",
+            "gate": None,
+        }
+
+    langs = gate.get("languages") or {}
+    cases_per_lang = int(gate.get("cases_total", 0)) // max(1, len(langs))
+    all_passed = bool(gate.get("all_passed"))
+    langs_passed = [lg for lg, info in langs.items() if info.get("verdict") == "AC"]
+    langs_failed = [lg for lg, info in langs.items() if info.get("verdict") != "AC"]
+    wm_sites = {lg: info.get("wm_candidate_sites", 0) for lg, info in langs.items()}
+    wm_fams = {lg: info.get("wm_active_families", 0) for lg, info in langs.items()}
+    locs = {lg: info.get("loc", 0) for lg, info in langs.items()}
+
+    if all_passed and len(langs_passed) == 4 and cases_per_lang >= min_cases:
+        return {
+            "verified_pass": True,
+            "reason": "ok",
+            "cases_per_lang": cases_per_lang,
+            "langs_passed": langs_passed,
+            "langs_failed": langs_failed,
+            "wm_sites": wm_sites,
+            "wm_families": wm_fams,
+            "locs": locs,
+            "gate": gate,
+        }
+
+    reason_parts = []
+    if not all_passed:
+        reason_parts.append(f"failed_langs={langs_failed}")
+    if cases_per_lang < min_cases:
+        reason_parts.append(f"cases_per_lang={cases_per_lang}<{min_cases}")
+    return {
+        "verified_pass": False,
+        "reason": "; ".join(reason_parts) or "gate_failed",
+        "cases_per_lang": cases_per_lang,
+        "langs_passed": langs_passed,
+        "langs_failed": langs_failed,
+        "wm_sites": wm_sites,
+        "wm_families": wm_fams,
+        "locs": locs,
+        "gate": gate,
+    }
+
+
+def invoke_dsh_once(
+    dsh_bin: str,
+    patch_path: Path,
+    workspace_root: Path,
+    prompt_text: str,
+    timeout_sec: int,
+    log_path: Path,
+    append_log: bool = False,
+    on_event: Any = None,
+) -> dict[str, Any]:
+    cmd = [
+        dsh_bin,
+        "--profile",
+        "headless",
+        "--patch",
+        str(patch_path),
+        "--permission-mode",
+        "workspace-write",
+        "--approval-policy",
+        "never",
+        "--json",
+        "-",
+    ]
+    t0 = time.perf_counter()
+    mode = "a" if append_log else "w"
+    timed_out = False
+    steps = 0
+    cache_read_total = 0
+    output_tokens_total = 0
+
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=workspace_root,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+            start_new_session=True,
+        )
+        assert proc.stdin is not None and proc.stdout is not None
+        proc.stdin.write(prompt_text)
+        proc.stdin.close()
+
+        def _watchdog() -> None:
+            nonlocal timed_out
+            timed_out = True
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+
+        timer = threading.Timer(timeout_sec, _watchdog)
+        timer.daemon = True
+        timer.start()
+        try:
+            with log_path.open(mode, encoding="utf-8") as lf:
+                lf.write(f"=== DSH STREAM START ({datetime.now(timezone.utc).isoformat()}) ===\n")
+                lf.flush()
+                for line in proc.stdout:
+                    lf.write(line)
+                    lf.flush()
+                    s = line.strip()
+                    if s.startswith("{") and s.endswith("}"):
+                        try:
+                            ev = json.loads(s)
+                            et = ev.get("type")
+                            if et == "status" and ev.get("phase") == "step_end":
+                                steps = int(ev.get("step", steps))
+                                usage = ev.get("usage") or {}
+                                cache_read_total += int(usage.get("cacheReadTokens", 0))
+                                output_tokens_total += int(usage.get("outputTokens", 0))
+                                if on_event:
+                                    on_event(steps=steps, last_tool="step_end", cache_read=cache_read_total)
+                            elif et == "tool_call":
+                                if on_event:
+                                    on_event(steps=steps + 1, last_tool=str(ev.get("tool", "?")), cache_read=cache_read_total)
+                        except json.JSONDecodeError:
+                            pass
+            proc.wait(timeout=10)
+        finally:
+            timer.cancel()
+
+        elapsed = round(time.perf_counter() - t0, 2)
+        with log_path.open("a", encoding="utf-8") as lf:
+            lf.write(
+                f"=== DSH STREAM END (rc={proc.returncode}, timed_out={timed_out}, "
+                f"elapsed={elapsed}s, steps={steps}, out_tok={output_tokens_total}, cache_read={cache_read_total}) ===\n"
+            )
+        return {
+            "timed_out": timed_out,
+            "returncode": proc.returncode,
+            "elapsed_sec": elapsed,
+            "steps": steps,
+            "output_tokens": output_tokens_total,
+            "cache_read_tokens": cache_read_total,
+        }
+    except Exception as exc:
+        elapsed = round(time.perf_counter() - t0, 2)
+        with log_path.open("a", encoding="utf-8") as lf:
+            lf.write(f"\n=== DSH LAUNCH EXCEPTION: {exc} ===\n")
+        return {
+            "timed_out": timed_out,
+            "returncode": -1,
+            "elapsed_sec": elapsed,
+            "steps": steps,
+            "output_tokens": output_tokens_total,
+            "cache_read_tokens": cache_read_total,
+        }
+
+
+def process_one_task(
+    worker_slot: int,
+    task: dict[str, Any],
+    prefix: str,
+    workspace_root: Path,
+    dsh_bin: str,
+    patch_path: Path,
+    log_dir: Path,
+    timeout_sec: int,
+    max_retries: int,
+    min_cases: int,
+    on_event: Any = None,
+) -> dict[str, Any]:
+    task_id = task["task_id"]
+    log_path = log_dir / f"{task_id}.jsonl"
+    t_start = time.perf_counter()
+
+    # Fast check: if directory already exists and passes gate, skip invoking LLM!
+    pre = run_independent_gate(workspace_root, task_id, min_cases)
+    if pre["verified_pass"]:
+        return {
+            "task_id": task_id,
+            "category": task.get("category", "Unknown"),
+            "status": "PASS",
+            "worker": worker_slot,
+            "attempts": 0,
+            "elapsed_sec": round(time.perf_counter() - t_start, 2),
+            "cases_per_lang": pre["cases_per_lang"],
+            "langs_passed": pre["langs_passed"],
+            "langs_failed": [],
+            "wm_sites": pre["wm_sites"],
+            "wm_families": pre["wm_families"],
+            "locs": pre["locs"],
+            "notes": "already_verified_on_disk",
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        }
+
+    repair_context = ""
+    # Smart resume: if partial work already exists on disk (with py passing or tests present),
+    # jump straight into targeted repair mode instead of regenerating from scratch!
+    if pre.get("gate") is not None and (pre.get("langs_passed") or []):
+        gate_json = json.dumps(pre["gate"], ensure_ascii=False, indent=2)
+        repair_context = f"Reason: {pre.get('reason')}\nSmoke runner output:\n{gate_json[:3000]}"
+
+    attempts = 0
+    last_gate: dict[str, Any] = {}
+    last_dsh: dict[str, Any] = {}
+
+    for attempt in range(max_retries + 1):
+        attempts = attempt + 1
+        prompt = build_worker_prompt(prefix, workspace_root, task, repair_context=repair_context)
+        last_dsh = invoke_dsh_once(
+            dsh_bin=dsh_bin,
+            patch_path=patch_path,
+            workspace_root=workspace_root,
+            prompt_text=prompt,
+            timeout_sec=timeout_sec,
+            log_path=log_path,
+            append_log=(attempt > 0),
+            on_event=on_event,
+        )
+        last_gate = run_independent_gate(workspace_root, task_id, min_cases)
+        if last_gate["verified_pass"]:
+            return {
+                "task_id": task_id,
+                "category": task.get("category", "Unknown"),
+                "status": "PASS",
+                "worker": worker_slot,
+                "attempts": attempts,
+                "elapsed_sec": round(time.perf_counter() - t_start, 2),
+                "cases_per_lang": last_gate["cases_per_lang"],
+                "langs_passed": last_gate["langs_passed"],
+                "langs_failed": [],
+                "wm_sites": last_gate["wm_sites"],
+                "wm_families": last_gate["wm_families"],
+                "locs": last_gate["locs"],
+                "notes": "verified_ok",
+                "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            }
+        # Prepare concise targeted repair context for retry
+        gate_json = json.dumps(last_gate.get("gate"), ensure_ascii=False, indent=2) if last_gate.get("gate") else last_gate.get("reason", "")
+        repair_context = f"Reason: {last_gate.get('reason')}\nSmoke runner output:\n{gate_json[:3000]}"
+
+    status = "PARTIAL_FAIL" if (last_gate.get("langs_passed") or []) else "ERROR"
+    return {
+        "task_id": task_id,
+        "category": task.get("category", "Unknown"),
+        "status": status,
+        "worker": worker_slot,
+        "attempts": attempts,
+        "elapsed_sec": round(time.perf_counter() - t_start, 2),
+        "cases_per_lang": last_gate.get("cases_per_lang", 0),
+        "langs_passed": last_gate.get("langs_passed", []),
+        "langs_failed": last_gate.get("langs_failed", ["py", "js", "cpp", "c"]),
+        "wm_sites": last_gate.get("wm_sites", {}),
+        "wm_families": last_gate.get("wm_families", {}),
+        "locs": last_gate.get("locs", {}),
+        "notes": f"{last_gate.get('reason', 'unknown')} | dsh_rc={last_dsh.get('returncode')} timeout={last_dsh.get('timed_out')}",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="4-Worker DeepSeek Harness Batch Code-Data Driver")
+    parser.add_argument("--workspace", type=Path, default=Path.cwd(), help="dsh-code-factory root directory")
+    parser.add_argument("--queue", type=Path, default=Path("tasks/tasks_queue_500.jsonl"), help="Task queue JSONL")
+    parser.add_argument("--dsh-bin", type=str, default=DEFAULT_DSH_BIN, help="Path to dsh CLI binary")
+    parser.add_argument("--patch", type=Path, default=Path("infra/dsh_model_patch.yml"), help="dsh --patch overlay")
+    parser.add_argument("--concurrency", type=int, default=4, help="Parallel dsh subagent workers (default: 4)")
+    parser.add_argument("--limit", type=int, default=0, help="Process at most N pending tasks (0 = all)")
+    parser.add_argument("--task-timeout", type=int, default=480, help="Per-attempt wall timeout in seconds")
+    parser.add_argument("--max-retries", type=int, default=1, help="Automatic targeted repair retries on failure")
+    parser.add_argument("--min-cases", type=int, default=18, help="Minimum verified test cases per language")
+    parser.add_argument("--status-file", type=Path, default=Path("reports/generation_status.jsonl"))
+    parser.add_argument("--progress-file", type=Path, default=Path("reports/live_progress.json"))
+    args = parser.parse_args()
+
+    ws = args.workspace.resolve()
+    queue_path = (ws / args.queue) if not args.queue.is_absolute() else args.queue
+    patch_path = (ws / args.patch) if not args.patch.is_absolute() else args.patch
+    status_path = (ws / args.status_file) if not args.status_file.is_absolute() else args.status_file
+    progress_path = (ws / args.progress_file) if not args.progress_file.is_absolute() else args.progress_file
+    log_dir = ws / "reports" / "worker_logs"
+
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    log_dir.mkdir(parents=True, exist_ok=True)
+
+    prefix = extract_immutable_prefix(ws / "prompts" / "02_dsh_subagent_worker_prompt.md")
+    all_tasks = load_queue(queue_path)
+    already_done = load_completed_ids(status_path)
+    pending = [t for t in all_tasks if t["task_id"] not in already_done]
+    if args.limit > 0:
+        pending = pending[: args.limit]
+
+    print(
+        f"[DSH-DRIVER] total_queue={len(all_tasks)} already_pass={len(already_done)} "
+        f"pending_this_run={len(pending)} concurrency={args.concurrency}",
+        flush=True,
+    )
+    if not pending:
+        print("[DSH-DRIVER] Nothing pending — all queued tasks already PASS!", flush=True)
+        return 0
+
+    lock = threading.Lock()
+    cursor = {"idx": 0}
+    stats = {
+        "started_at_utc": datetime.now(timezone.utc).isoformat(),
+        "total_queue": len(all_tasks),
+        "already_pass_before_run": len(already_done),
+        "target_this_run": len(pending),
+        "completed_this_run": 0,
+        "pass_this_run": 0,
+        "partial_fail_this_run": 0,
+        "error_this_run": 0,
+        "active_tasks": {},
+        "avg_sec_per_task": 0.0,
+        "eta_minutes": 0.0,
+    }
+    run_t0 = time.perf_counter()
+
+    def write_progress() -> None:
+        elapsed = time.perf_counter() - run_t0
+        done_n = stats["completed_this_run"]
+        if done_n > 0:
+            wall_per_task = elapsed / done_n
+            remaining = stats["target_this_run"] - done_n
+            stats["avg_sec_per_task"] = round(wall_per_task, 1)
+            stats["eta_minutes"] = round((remaining * wall_per_task) / 60.0, 1)
+        stats["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+        tmp = progress_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(progress_path)
+
+    write_progress()
+
+    def worker_loop(slot_id: int) -> None:
+        while True:
+            with lock:
+                if cursor["idx"] >= len(pending):
+                    stats["active_tasks"].pop(f"W{slot_id}", None)
+                    write_progress()
+                    return
+                idx = cursor["idx"]
+                cursor["idx"] += 1
+                task = pending[idx]
+                stats["active_tasks"][f"W{slot_id}"] = {
+                    "task_id": task["task_id"],
+                    "seq": f"{idx + 1}/{len(pending)}",
+                    "started_at": datetime.now(timezone.utc).isoformat(),
+                }
+                write_progress()
+            print(f"[W{slot_id}] START ({idx + 1}/{len(pending)}) {task['task_id']}", flush=True)
+
+            def _on_ev(steps: int, last_tool: str, cache_read: int) -> None:
+                with lock:
+                    cur = stats["active_tasks"].get(f"W{slot_id}")
+                    if cur:
+                        cur["steps"] = steps
+                        cur["last_tool"] = last_tool
+                        cur["cache_read_tokens"] = cache_read
+                        write_progress()
+
+            res = process_one_task(
+                worker_slot=slot_id,
+                task=task,
+                prefix=prefix,
+                workspace_root=ws,
+                dsh_bin=args.dsh_bin,
+                patch_path=patch_path,
+                log_dir=log_dir,
+                timeout_sec=args.task_timeout,
+                max_retries=args.max_retries,
+                min_cases=args.min_cases,
+                on_event=_on_ev,
+            )
+            with lock:
+                with status_path.open("a", encoding="utf-8") as sf:
+                    sf.write(json.dumps(res, ensure_ascii=False) + "\n")
+                stats["completed_this_run"] += 1
+                if res["status"] == "PASS":
+                    stats["pass_this_run"] += 1
+                elif res["status"] == "PARTIAL_FAIL":
+                    stats["partial_fail_this_run"] += 1
+                else:
+                    stats["error_this_run"] += 1
+                stats["active_tasks"].pop(f"W{slot_id}", None)
+                write_progress()
+            print(
+                f"[W{slot_id}] DONE  ({stats['completed_this_run']}/{len(pending)}) {res['task_id']} "
+                f"status={res['status']} elapsed={res['elapsed_sec']}s cases={res['cases_per_lang']} "
+                f"wm_sites={res['wm_sites']} notes={res['notes'][:80]}",
+                flush=True,
+            )
+
+    with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+        futs = [pool.submit(worker_loop, slot) for slot in range(args.concurrency)]
+        for fut in as_completed(futs):
+            fut.result()
+
+    total_wall = round(time.perf_counter() - run_t0, 1)
+    print(
+        f"[DSH-DRIVER] FINISHED in {total_wall}s | PASS={stats['pass_this_run']} "
+        f"PARTIAL_FAIL={stats['partial_fail_this_run']} ERROR={stats['error_this_run']}",
+        flush=True,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
