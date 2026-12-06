@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p493_quickbite_plus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add one restaurant, dish, user and inspect the menu."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full browse, order, cancel and undo workflow."
+    },
+    {
+      "id": "03_func_menu_filtering",
+      "tag": "functional",
+      "in_file": "cases/03_func_menu_filtering.in",
+      "out_file": "cases/03_func_menu_filtering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Menu filtering by price window, limit and score ordering."
+    },
+    {
+      "id": "04_func_order_fees",
+      "tag": "functional",
+      "in_file": "cases/04_func_order_fees.in",
+      "out_file": "cases/04_func_order_fees.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delivery fee threshold and pickup exemption."
+    },
+    {
+      "id": "05_func_capacity",
+      "tag": "functional",
+      "in_file": "cases/05_func_capacity.in",
+      "out_file": "cases/05_func_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Restaurant capacity gate and recovery after cancellation."
+    },
+    {
+      "id": "06_func_recommend_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_recommend_ties.in",
+      "out_file": "cases/06_func_recommend_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores must break ties by dish id, then by price."
+    },
+    {
+      "id": "07_func_kit_budget",
+      "tag": "functional",
+      "in_file": "cases/07_func_kit_budget.in",
+      "out_file": "cases/07_func_kit_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weekly kit greedy fill skips unaffordable dishes."
+    },
+    {
+      "id": "08_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_stack.in",
+      "out_file": "cases/08_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain including cancel replay and empty-stack guard."
+    },
+    {
+      "id": "09_func_stats_aggregation",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregation.in",
+      "out_file": "cases/09_func_stats_aggregation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate revenue, floored average and leaderboards."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries react to later mutations and undo restores menus."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, whitespace and a bare quit produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive windows plus one-past-the-edge rejects."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative values must be rejected by their windows."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single records and three-way identical ranking keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses return early, later commands still recover."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kit loop continues past expensive dishes and menu loop breaks at limit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, unknown verbs, malformed numbers and invalid ids."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations are followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six restaurants, thirty dishes and 520 mixed command rounds."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, order, cancel, undo, query and stats churn."
+    }
+  ]
+}

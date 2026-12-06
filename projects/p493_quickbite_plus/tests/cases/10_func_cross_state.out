@@ -1,0 +1,21 @@
+OK RESTAURANT R1
+OK USER U1
+OK DISH D1
+DISH D1 R1 First 800 50 100
+END 1
+OK ORDER O1 1600 250 1850
+STATS orders=1 active=1 revenue=1850 avg=1850 top_restaurant=R1 top_dish=D1 actions=4
+END 1
+OK UNDO ORDER O1
+OK DISH D2
+DISH D2 R1 Second 1400 88 200
+DISH D1 R1 First 800 50 100
+END 2
+REC D2 1740 1400 88
+REC D1 1380 800 50
+END 2
+OK UNDO DISH D2
+DISH D1 R1 First 800 50 100
+END 1
+STATS orders=1 active=0 revenue=0 avg=0 top_restaurant=- top_dish=- actions=3
+END 1

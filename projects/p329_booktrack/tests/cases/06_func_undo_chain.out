@@ -1,0 +1,20 @@
+OK ADD u1
+OK ADD u2
+OK LOG u1 30 reading
+OK EDIT u2 PRIORITY 95
+OK DEL u1
+STATS books=1 unread=1 reading=0 read=0 pages_read=0 pages_total=200 completion_bps=0 goal=1000 goal_bps=0
+METRIC avg_total=200 median_total=200 avg_progress=0
+RECOMMEND genre=art score=105
+OK UNDO 5
+OK UNDO 4
+OK UNDO 3
+OK UNDO 2
+BOOK u1 U1 art 0 100 40 unread
+BOOK u2 U2 art 0 200 60 unread
+STATS books=2 unread=2 reading=0 read=0 pages_read=0 pages_total=300 completion_bps=0 goal=0 goal_bps=0
+METRIC avg_total=150 median_total=150 avg_progress=0
+RECOMMEND genre=art score=120
+OK UNDO 1
+OK UNDO 0
+ERR EMPTY

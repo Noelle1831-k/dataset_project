@@ -1,0 +1,17 @@
+OK ADD t1
+OK LOG t1 1 read
+OK ADD t2
+OK LOG t2 99 reading
+OK LOG t2 100 read
+ERR STATE
+OK ADD t3
+OK LOG t3 1000000 read
+RANK 1 t2 10000 100
+RANK 2 t3 10000 100
+RANK 3 t1 10000 0
+STATS books=3 unread=0 reading=0 read=3 pages_read=1000101 pages_total=1000101 completion_bps=10000 goal=10000000 goal_bps=1000
+METRIC avg_total=333367 median_total=100 avg_progress=333367
+RECOMMEND genre=y score=2000410
+OK EDIT t2 PRIORITY 0
+OK EDIT t2 TOTAL 1
+ERR SYNTAX

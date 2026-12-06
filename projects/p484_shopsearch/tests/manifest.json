@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p484_shopsearch",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic catalog adds plus search and ranking"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full workflow: review, offer, filter, undo, delete"
+    },
+    {
+      "id": "03_func_add_review",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_review.in",
+      "out_file": "cases/03_func_add_review.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Review counters and blended effective ratings"
+    },
+    {
+      "id": "04_func_offer_compare",
+      "tag": "functional",
+      "in_file": "cases/04_func_offer_compare.in",
+      "out_file": "cases/04_func_offer_compare.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Retailer price comparison, replacement and spread"
+    },
+    {
+      "id": "05_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_fields.in",
+      "out_file": "cases/05_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field updates across all five mutable fields"
+    },
+    {
+      "id": "06_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_undo.in",
+      "out_file": "cases/06_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete then undo restores reviews, offers and prices"
+    },
+    {
+      "id": "07_func_search_rank",
+      "tag": "functional",
+      "in_file": "cases/07_func_search_rank.in",
+      "out_file": "cases/07_func_search_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive substring search with rating ties"
+    },
+    {
+      "id": "08_func_filter_range",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_range.in",
+      "out_file": "cases/08_func_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range bounds, categories and wildcards"
+    },
+    {
+      "id": "09_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/09_func_top_ranking.in",
+      "out_file": "cases/09_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "TOP truncation, composite scores and tie-breaks"
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median parity, integer mean and offer coverage"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for every numeric domain"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zeros, negatives, leading zeros and overflow tokens"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single product, offer price ties and identical scores"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and QUIT terminating the input loop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines skipped, errors recovered, visibility toggles"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, numeric syntax and unknown commands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors leave state intact and later commands recover"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands over a 120 product catalog"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "270 interleaved mutations, deletes and undos"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p090_sports_referee_simulator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, one score, state and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basket workflow with foul, team view and stats"
+    },
+    {
+      "id": "03_func_soccer_scoring",
+      "tag": "functional",
+      "in_file": "cases/03_func_soccer_scoring.in",
+      "out_file": "cases/03_func_soccer_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "soccer accepts only one point per play"
+    },
+    {
+      "id": "04_func_basket_scoring",
+      "tag": "functional",
+      "in_file": "cases/04_func_basket_scoring.in",
+      "out_file": "cases/04_func_basket_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basket one to three point plays and rank"
+    },
+    {
+      "id": "05_func_hockey_penalties",
+      "tag": "functional",
+      "in_file": "cases/05_func_hockey_penalties.in",
+      "out_file": "cases/05_func_hockey_penalties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hockey penalty table 2/4/6 and ejection"
+    },
+    {
+      "id": "06_func_foul_escalation",
+      "tag": "functional",
+      "in_file": "cases/06_func_foul_escalation.in",
+      "out_file": "cases/06_func_foul_escalation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "second yellow becomes red and undo restores"
+    },
+    {
+      "id": "07_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_rollback.in",
+      "out_file": "cases/07_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo beyond the start then continue"
+    },
+    {
+      "id": "08_func_team_query",
+      "tag": "functional",
+      "in_file": "cases/08_func_team_query.in",
+      "out_file": "cases/08_func_team_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "team roster filtering and name ordering"
+    },
+    {
+      "id": "09_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_ranking_ties.in",
+      "out_file": "cases/09_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "points then fouls then name tie-breaking"
+    },
+    {
+      "id": "10_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregates.in",
+      "out_file": "cases/10_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean, lower median and foul basis points"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only input produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact range boundaries for points, severity and rank"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed text, leading zeros and huge integers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single player team and four-way scoring tie"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "no-init guards, reinit guard, duplicate and bad names"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, invalid branches, quit break"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command and wrong arities then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad team, player, points, severity then valid play"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "599-command continuous match with periodic queries"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "521 interleaved score foul undo query churn"
+    }
+  ]
+}

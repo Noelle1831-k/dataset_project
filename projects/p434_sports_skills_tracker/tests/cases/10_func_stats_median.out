@@ -1,0 +1,23 @@
+OK ADD q1
+OK ADD q2
+OK ADD q3
+OK ADD q4
+OK LOG q1 10
+OK LOG q2 20
+OK LOG q3 30
+OK LOG q4 45
+STATS n=4 active=4 points=105 reps=4 avg=26 median=20 top=q4
+OK SET q2 status paused
+OK SET q4 status done
+STATS n=4 active=2 points=105 reps=4 avg=26 median=20 top=q4
+OK ADD q5
+OK LOG q5 60
+STATS n=5 active=3 points=165 reps=5 avg=33 median=30 top=q5
+OK DEL q1
+STATS n=4 active=2 points=155 reps=4 avg=38 median=30 top=q5
+OK DEL q5
+STATS n=3 active=1 points=95 reps=3 avg=31 median=30 top=q4
+R 1 q4 45 45 45
+R 2 q3 30 30 30
+R 3 q2 20 20 20
+END TOP 3

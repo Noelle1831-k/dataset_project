@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p144_metal_assault",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, spawn one contact, fire, report state."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two contacts, kill, reload, upgrade, rank."
+    },
+    {
+      "id": "03_func_init_reset",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_reset.in",
+      "out_file": "cases/03_func_init_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated INIT rebuilds squad and drops history."
+    },
+    {
+      "id": "04_func_spawn_validation",
+      "tag": "functional",
+      "in_file": "cases/04_func_spawn_validation.in",
+      "out_file": "cases/04_func_spawn_validation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Spawn success, duplicate id and range rejects."
+    },
+    {
+      "id": "05_func_engage_damage",
+      "tag": "functional",
+      "in_file": "cases/05_func_engage_damage.in",
+      "out_file": "cases/05_func_engage_damage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Armor clamp, overkill cap and kill bonus points."
+    },
+    {
+      "id": "06_func_reload_funds",
+      "tag": "functional",
+      "in_file": "cases/06_func_reload_funds.in",
+      "out_file": "cases/06_func_reload_funds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reload pricing, ammo cap and insufficient funds."
+    },
+    {
+      "id": "07_func_upgrade_tiers",
+      "tag": "functional",
+      "in_file": "cases/07_func_upgrade_tiers.in",
+      "out_file": "cases/07_func_upgrade_tiers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four upgrades reach the tier cap then MAX_TIER."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stack of mutations undone one snapshot at a time."
+    },
+    {
+      "id": "09_func_query_reports",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_reports.in",
+      "out_file": "cases/09_func_query_reports.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every read-only report shape on a small world."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Funds, ammo and score interact across commands."
+    },
+    {
+      "id": "21_func_armor_penetration",
+      "tag": "functional",
+      "in_file": "cases/21_func_armor_penetration.in",
+      "out_file": "cases/21_func_armor_penetration.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tier versus armor floor of one damage per shot."
+    },
+    {
+      "id": "22_edge_undo_after_init",
+      "tag": "functional",
+      "in_file": "cases/22_edge_undo_after_init.in",
+      "out_file": "cases/22_edge_undo_after_init.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT clears the undo stack and bounded history."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input with no commands."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for every numeric argument."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative values rejected by range checks."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One soldier, equal scores and id tie-breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity guards, unknown commands and bad subcommands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Shot loops break on kill, blank lines skipped."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Non-numeric and malformed argument tokens."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic mixed commands at squad scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "440 interleaved add/update/delete/undo commands."
+    }
+  ]
+}

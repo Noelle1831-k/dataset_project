@@ -1,0 +1,22 @@
+OK ADD s1
+OK ADD s2
+OK ADD s3
+OK SET s1 difficulty 9
+OK SET s2 target 25
+OK SET s3 status paused
+OK SET s1 status done
+OK LOG s2 40
+L s1 core 9 0 done
+L s2 core 5 40 active
+L s3 legs 8 0 paused
+END LIST 3
+STATS n=3 active=1 points=10 reps=7 avg=3 median=0 top=s2
+OK SET s3 target 10
+OK LOG s3 100
+R 1 s3 25 25 100
+R 2 s2 10 10 40
+R 3 s1 0 0 0
+END TOP 3
+L s3 legs 8 100 paused
+END LIST 1
+STATS n=3 active=1 points=35 reps=11 avg=11 median=10 top=s3

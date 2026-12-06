@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p497_socialskills",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create members, log practice, rank and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full lifecycle including delete and rollback."
+    },
+    {
+      "id": "03_func_user_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_user_crud.in",
+      "out_file": "cases/03_func_user_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, duplicate rejection, delete and restore."
+    },
+    {
+      "id": "04_func_score_clamp",
+      "tag": "functional",
+      "in_file": "cases/04_func_score_clamp.in",
+      "out_file": "cases/04_func_score_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed score deltas clamp at both bounds."
+    },
+    {
+      "id": "05_func_log_progress",
+      "tag": "functional",
+      "in_file": "cases/05_func_log_progress.in",
+      "out_file": "cases/05_func_log_progress.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minutes convert to score gains and xp."
+    },
+    {
+      "id": "06_func_goal_tracking",
+      "tag": "functional",
+      "in_file": "cases/06_func_goal_tracking.in",
+      "out_file": "cases/06_func_goal_tracking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Goal definition, achievement and clearing."
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking with xp and uid tie breaks."
+    },
+    {
+      "id": "08_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_replay.in",
+      "out_file": "cases/08_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stacked undo replays inverse states newest first."
+    },
+    {
+      "id": "09_func_delete_restore",
+      "tag": "functional",
+      "in_file": "cases/09_func_delete_restore.in",
+      "out_file": "cases/09_func_delete_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete removes derived aggregates and undo rebuilds."
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Averages use floor division over live members."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty input and blank-only input terminate silently."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality at goal, clamp, arity and range bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero deltas, negatives, extremes and clearing goals."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single member and fully tied members."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT and quit stop the stream mid-input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank, tab and padded lines are skipped or split."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, arity and numeric literals."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands over a 40 member pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/delete/undo/query churn."
+    }
+  ]
+}

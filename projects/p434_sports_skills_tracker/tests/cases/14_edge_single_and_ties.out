@@ -1,0 +1,33 @@
+OK ADD solo
+OK LOG solo 100
+STATS n=1 active=1 points=40 reps=3 avg=40 median=40 top=solo
+R 1 solo 40 40 100
+END TOP 1
+OK ADD Zed
+OK ADD alpha
+OK ADD a_b
+OK ADD A_1
+OK LOG Zed 15
+OK LOG alpha 15
+OK LOG a_b 15
+OK LOG A_1 15
+R 1 solo 40 40 100
+R 2 A_1 15 15 15
+R 3 Zed 15 15 15
+R 4 a_b 15 15 15
+END TOP 4
+R 1 solo 40 40 100
+R 2 A_1 15 15 15
+END TOP 2
+STATS n=5 active=5 points=100 reps=11 avg=20 median=15 top=solo
+S A_1 tie core
+S Zed tie core
+S a_b tie core
+S alpha tie core
+END SEARCH 4
+L A_1 core 4 15 active
+L Zed core 4 15 active
+L a_b core 4 15 active
+L alpha core 4 15 active
+L solo core 5 100 active
+END LIST 5

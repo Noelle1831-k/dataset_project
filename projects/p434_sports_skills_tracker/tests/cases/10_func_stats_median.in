@@ -1,0 +1,20 @@
+ADD q1 one core 1 100
+ADD q2 two core 1 100
+ADD q3 three core 1 100
+ADD q4 four core 1 100
+LOG q1 1 10
+LOG q2 1 20
+LOG q3 1 30
+LOG q4 1 45
+STATS
+SET q2 status paused
+SET q4 status done
+STATS
+ADD q5 five core 1 100
+LOG q5 1 60
+STATS
+DEL q1
+STATS
+DEL q5
+STATS
+TOP 100

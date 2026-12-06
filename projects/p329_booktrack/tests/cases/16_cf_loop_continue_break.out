@@ -1,0 +1,31 @@
+OK ADD l1
+OK ADD l2
+OK ADD l3
+OK ADD l4
+OK LOG l1 1 reading
+OK LOG l2 19 reading
+OK LOG l3 30 read
+OK LOG l4 1 reading
+OK LOG l1 10 read
+OK LOG l2 20 read
+BOOK l4 D h 1 40 4 reading
+BOOK l1 A g 10 10 1 read
+BOOK l2 B g 20 20 2 read
+BOOK l3 C h 30 30 3 read
+BOOK l1 A g 10 10 1 read
+BOOK l2 B g 20 20 2 read
+RANK 1 l3 10000 3
+RANK 2 l2 10000 2
+RANK 3 l1 10000 1
+STATS books=4 unread=0 reading=1 read=3 pages_read=61 pages_total=100 completion_bps=6100 goal=50 goal_bps=12200
+METRIC avg_total=25 median_total=25 avg_progress=15
+RECOMMEND genre=g score=683
+OK UNDO 10
+STATS books=4 unread=0 reading=1 read=3 pages_read=61 pages_total=100 completion_bps=6100 goal=0 goal_bps=0
+METRIC avg_total=25 median_total=25 avg_progress=15
+RECOMMEND genre=g score=683
+OK UNDO 9
+RANK 1 l3 10000 3
+RANK 2 l1 10000 1
+RANK 3 l2 9500 2
+RANK 4 l4 250 4
