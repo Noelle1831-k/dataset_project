@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p488_shopping_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one list, add three items and read aggregate totals."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full trip: route, ranking, check, reroute, receipt and undo."
+    },
+    {
+      "id": "03_func_crud_lists",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lists.in",
+      "out_file": "cases/03_func_crud_lists.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two independent lists, duplicate list and duplicate item guards."
+    },
+    {
+      "id": "04_func_item_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/04_func_item_lifecycle.in",
+      "out_file": "cases/04_func_item_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, update, check, remove and rewind each transition."
+    },
+    {
+      "id": "05_func_total_discount",
+      "tag": "functional",
+      "in_file": "cases/05_func_total_discount.in",
+      "out_file": "cases/05_func_total_discount.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bulk discount only for lines of five or more units."
+    },
+    {
+      "id": "06_func_route_order",
+      "tag": "functional",
+      "in_file": "cases/06_func_route_order.in",
+      "out_file": "cases/06_func_route_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Route ties resolved by zone, then priority, then ascending id."
+    },
+    {
+      "id": "07_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ranking.in",
+      "out_file": "cases/07_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ordering by cost, then priority, then id."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median, floor average and distinct category counts."
+    },
+    {
+      "id": "09_func_filter_scan",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_scan.in",
+      "out_file": "cases/09_func_filter_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category filters, wildcard matching and checked-item exclusion."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five stacked mutations unwound one at a time down to empty history."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin must terminate silently at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive limits and one-past-the-limit rejections."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero prices, leading zeros, negative tokens and oversized ids."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-slot capacity, single stop route and a fully tied pair."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses return before later validation and state changes."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty scans, repeated checks and a QUIT that stops the stream."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arities, unknown verbs, lowercase verbs and non-numeric arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing list, capacity, repeat check and undo recovery interleaved."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven lists, 420 items and about 600 interleaved commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Churn of add/update/remove/check/undo mixed with every query."
+    },
+    {
+      "id": "21_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_state.in",
+      "out_file": "cases/21_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-list isolation across three lists with repeated totals."
+    },
+    {
+      "id": "22_edge_capacity_full",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity_full.in",
+      "out_file": "cases/22_edge_capacity_full.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity boundary, removal and refill with a duplicate id guard."
+    },
+    {
+      "id": "23_cf_mixed_guards",
+      "tag": "control_flow",
+      "in_file": "cases/23_cf_mixed_guards.in",
+      "out_file": "cases/23_cf_mixed_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid and invalid lines with compound filter guards."
+    }
+  ]
+}

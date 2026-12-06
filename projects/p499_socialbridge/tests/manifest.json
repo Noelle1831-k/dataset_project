@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p499_socialbridge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create two profiles, run a search, and inspect empty activity."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete mentor request, message, rank, and undo workflow."
+    },
+    {
+      "id": "03_func_profile_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_profile_crud.in",
+      "out_file": "cases/03_func_profile_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Profile create, update, delete, and inverse restoration."
+    },
+    {
+      "id": "04_func_search_rank",
+      "tag": "functional",
+      "in_file": "cases/04_func_search_rank.in",
+      "out_file": "cases/04_func_search_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtered profiles and multi-key professional ranking."
+    },
+    {
+      "id": "05_func_requests_capacity",
+      "tag": "functional",
+      "in_file": "cases/05_func_requests_capacity.in",
+      "out_file": "cases/05_func_requests_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity guard, decline recovery, and capacity update rejection."
+    },
+    {
+      "id": "06_func_messaging",
+      "tag": "functional",
+      "in_file": "cases/06_func_messaging.in",
+      "out_file": "cases/06_func_messaging.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Connection-scoped messages, inbox scans, and undo."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO journal invalidation across mixed mutation types."
+    },
+    {
+      "id": "08_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregate.in",
+      "out_file": "cases/08_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer averages, field tie-break, rates, and capacity fill."
+    },
+    {
+      "id": "09_func_update_ranking",
+      "tag": "functional",
+      "in_file": "cases/09_func_update_ranking.in",
+      "out_file": "cases/09_func_update_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Accepted-count priority and deterministic id tie-break."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcards, busy deletion guards, and cross-command restoration."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive score thresholds, zero, maximum capacity, and rank limit."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and zero extremes, invalid limits, and oversized undo."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entity operations and full ordering ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and early exits on malformed or duplicate state."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rejected iterations, continue-style recovery, and bounded scans."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type, identifier, role, and argument errors followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain conflicts and busy-state errors with valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic commands over many entities."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creates, updates, deletes, undo, and queries."
+    }
+  ]
+}

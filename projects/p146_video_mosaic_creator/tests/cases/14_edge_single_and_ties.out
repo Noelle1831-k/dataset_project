@@ -1,0 +1,22 @@
+OK CREATE solo 1 1
+PROJECT solo 1 1 0 0 0
+END 0
+STATS solo clips=0 raw=0 eff=0 mean=0 median=0 min=0 max=0 coverage=0
+RANK solo 0
+END 0
+OK ADD one 0
+PROJECT solo 1 1 1 1 10000
+CLIP one 0 2500 5000 5000
+END 1
+RANK solo 1
+1 one 5000 0
+END 1
+OK REMOVE one
+STATS solo clips=0 raw=0 eff=0 mean=0 median=0 min=0 max=0 coverage=0
+PROJECT solo 1 1 0 0 0
+END 0
+OK UNDO REMOVE
+RANK solo 1
+1 one 5000 0
+END 1
+STATS solo clips=1 raw=2500 eff=5000 mean=5000 median=5000 min=5000 max=5000 coverage=10000

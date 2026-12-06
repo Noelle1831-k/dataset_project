@@ -1,0 +1,18 @@
+CREATE bad 0 2
+CREATE bad 2 9
+ADD bad c 0 0 10000
+ADD bad c 0 1000 100
+MOVE c -1
+QUERY bad cell -5 2
+QUERY bad duration 900 100
+CREATE good 2 2
+ADD good neg 0 100 250
+UPDATE neg 600000 40000
+QUERY good duration 0 1000000000
+STATS good
+UNDO
+QUERY good
+UNDO
+QUERY good
+UNDO
+QUERY good

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p270_survival_showdown",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, spawn two units, list and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full loop: kills, ticks, listing, stats and one undo."
+    },
+    {
+      "id": "03_func_kill_chain",
+      "tag": "functional",
+      "in_file": "cases/03_func_kill_chain.in",
+      "out_file": "cases/03_func_kill_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combo damage scaling and score bonus chaining."
+    },
+    {
+      "id": "04_func_shrink_sweep",
+      "tag": "functional",
+      "in_file": "cases/04_func_shrink_sweep.in",
+      "out_file": "cases/04_func_shrink_sweep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zone shrink between interval boundaries and sweep removal."
+    },
+    {
+      "id": "05_func_filter_kinds",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_kinds.in",
+      "out_file": "cases/05_func_filter_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kind predicate filtering with limit truncation."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ordering: bounty desc, hp desc, id asc."
+    },
+    {
+      "id": "07_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_stack.in",
+      "out_file": "cases/07_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated rollback of spawn mutations down to the empty roster."
+    },
+    {
+      "id": "08_func_tick_death",
+      "tag": "functional",
+      "in_file": "cases/08_func_tick_death.in",
+      "out_file": "cases/08_func_tick_death.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Contact damage kills the player and DEAD guards engage."
+    },
+    {
+      "id": "09_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command_state.in",
+      "out_file": "cases/09_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo rewinds tick, attack and spawn in reverse order."
+    },
+    {
+      "id": "10_func_ammo_economy",
+      "tag": "functional",
+      "in_file": "cases/10_func_ammo_economy.in",
+      "out_file": "cases/10_func_ammo_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ammo depletion, ERR AMMO recovery and tick regeneration."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact radius, interval, hp and limit boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed and extreme numeric tokens with zero bounty kills."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entity statistics and equal-key tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses before INIT, empty undo and QUIT short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed per-tick bites, periodic shrink and death loop break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, type, kind and command-name syntax errors with recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range, duplicate, capacity-free domain errors then valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven-hundred-plus mixed scale commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved spawn/attack/tick/undo churn."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p115_sportsplayer_connect",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create three profiles and read a first match report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, book two sessions, search and roll one booking back"
+    },
+    {
+      "id": "03_func_add_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update.in",
+      "out_file": "cases/03_func_add_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update skill, sport and window then re-rank partners"
+    },
+    {
+      "id": "04_func_find_ranking",
+      "tag": "functional",
+      "in_file": "cases/04_func_find_ranking.in",
+      "out_file": "cases/04_func_find_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking weights, equal-score ties and top-K truncation"
+    },
+    {
+      "id": "05_func_book_flow",
+      "tag": "functional",
+      "in_file": "cases/05_func_book_flow.in",
+      "out_file": "cases/05_func_book_flow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Session booking, conflict detection and id assignment"
+    },
+    {
+      "id": "06_func_delete_cascade",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_cascade.in",
+      "out_file": "cases/06_func_delete_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deleting a player cancels sessions and unwinds undo history"
+    },
+    {
+      "id": "07_func_undo_add_update",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_add_update.in",
+      "out_file": "cases/07_func_undo_add_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO undo replays window, skill, add and final removal"
+    },
+    {
+      "id": "08_func_undo_delete_book",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_delete_book.in",
+      "out_file": "cases/08_func_undo_delete_book.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo a delete then undo bookings whose sessions were cancelled"
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, lower median, minute totals and pair counts"
+    },
+    {
+      "id": "10_func_multi_sport_mix",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_sport_mix.in",
+      "out_file": "cases/10_func_multi_sport_mix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed-sport roster keeps searches and bookings separated"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace and comment-only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Skill 1/10, clock 0/1440 and exact window boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed tokens, leading zeros and out-of-range integers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lone player, then three identical candidates tie-broken by id"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verb, then QUIT stops the loop immediately"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conflict scan skips unrelated sessions and honours touching slots"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, id, sport, field and verb syntax errors with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, same-id, mismatch and capacity errors keep engine alive"
+    },
+    {
+      "id": "22_cf_guard_ordering",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_guard_ordering.in",
+      "out_file": "cases/22_cf_guard_ordering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Validation guard order decides which error code wins"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "120 profiles with 300 mixed searches, bookings, updates, undos"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 interleaved add/update/delete/undo/query operations"
+    },
+    {
+      "id": "21_func_capacity_reuse",
+      "tag": "functional",
+      "in_file": "cases/21_func_capacity_reuse.in",
+      "out_file": "cases/21_func_capacity_reuse.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Player capacity 200 rejects overflow and accepts a freed slot"
+    }
+  ]
+}

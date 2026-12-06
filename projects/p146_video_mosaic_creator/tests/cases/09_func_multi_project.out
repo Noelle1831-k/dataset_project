@@ -1,0 +1,24 @@
+OK CREATE left 2 2
+OK CREATE right 2 2
+OK ADD l0 0
+OK ADD l1 1
+OK ADD r0 0
+OK ADD r1 3
+OK MOVE l1 3
+PROJECT left 2 2 2 2 5000
+CLIP l0 0 1000 10000 1000
+END 1
+PROJECT right 2 2 2 2 5000
+CLIP r0 0 3000 10000 3000
+CLIP r1 3 4000 10000 4000
+END 2
+RANK left 2
+1 l1 2000 3
+2 l0 1000 0
+END 2
+RANK right 2
+1 r1 4000 3
+2 r0 3000 0
+END 2
+STATS left clips=2 raw=3000 eff=3000 mean=1500 median=1500 min=1000 max=2000 coverage=5000
+STATS right clips=2 raw=7000 eff=7000 mean=3500 median=3500 min=3000 max=4000 coverage=5000

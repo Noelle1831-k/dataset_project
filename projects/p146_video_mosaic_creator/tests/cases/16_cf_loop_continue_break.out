@@ -1,0 +1,31 @@
+OK CREATE scan 5 5
+OK ADD a 0
+OK ADD b 3
+OK ADD c 7
+OK ADD d 11
+OK ADD e 18
+OK ADD f 24
+PROJECT scan 5 5 6 6 2400
+CLIP c 7 1400 10000 1400
+END 1
+PROJECT scan 5 5 6 6 2400
+END 0
+PROJECT scan 5 5 6 6 2400
+END 0
+PROJECT scan 5 5 6 6 2400
+CLIP f 24 3500 10000 3500
+END 1
+PROJECT scan 5 5 6 6 2400
+END 0
+RANK scan 6
+1 f 3500 24
+2 e 2800 18
+3 d 2100 11
+4 c 1400 7
+5 b 700 3
+6 a 100 0
+END 6
+STATS scan clips=6 raw=10600 eff=10600 mean=1766 median=1750 min=100 max=3500 coverage=2400
+OK UNDO ADD
+OK UNDO ADD
+STATS scan clips=4 raw=4300 eff=4300 mean=1075 median=1050 min=100 max=2100 coverage=1600

@@ -1,0 +1,15 @@
+OK ADD u1
+OK UPDATE u1|title|Old Title|New Title Here
+OK UPDATE u1|author|Old Author|New Author
+OK UPDATE u1|year|1999|2020
+OK UPDATE u1|pages|200|640
+OK UPDATE u1|rating|4000|10000
+OK UPDATE u1|tags|alpha|alpha,beta,zeta
+OK UPDATE u1|tags|alpha,beta,zeta|-
+RESULT 1
+BOOK u1|New Title Here|New Author|2020|10000|640|-|20120
+RESULT 0
+STATS 1|640|10000|640|2020|2020|-
+OK UNDO UPDATE|u1
+OK UNDO UPDATE|u1
+STATS 1|640|10000|640|2020|2020|alpha

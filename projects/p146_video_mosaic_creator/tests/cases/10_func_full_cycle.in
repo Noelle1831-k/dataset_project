@@ -1,0 +1,19 @@
+CREATE cycle 3 3
+ADD cycle k1 0 2400 4000
+ADD cycle k2 4 3600 6000
+ADD cycle k3 8 4800 8000
+MOVE k1 1
+UPDATE k2 3000 12000
+QUERY cycle duration 2000 4000
+RANK cycle 3
+REMOVE k3
+UNDO
+MOVE k3 0
+STATS cycle
+REMOVE k3
+QUERY cycle cell 0 2
+UNDO
+UNDO
+UNDO
+UNDO
+QUERY cycle

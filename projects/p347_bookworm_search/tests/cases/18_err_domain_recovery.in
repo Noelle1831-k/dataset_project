@@ -1,0 +1,23 @@
+ADD d1|Domain One|A|2000|100|5000|d
+ADD d1|Dup|B|2001|100|5000|d
+UPDATE missing|title|Nope
+UPDATE d1|isbn|123
+UPDATE d1|year|99
+UPDATE d1|rating|-5
+UPDATE d1|tags|Bad Tag
+DEL missing
+SEARCH mode|x
+TOP 200
+ADD d2|Domain Two|B|2001|200|6000|d
+UPDATE d2|title|Domain Two Revised
+SEARCH title|revised
+TOP 5|d
+STATS d
+UNDO
+DEL d2
+SEARCH any|domain
+UNDO
+UNDO
+UNDO
+STATS
+QUIT
