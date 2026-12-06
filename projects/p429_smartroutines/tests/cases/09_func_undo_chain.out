@@ -1,0 +1,19 @@
+OK EX ADD e1
+OK EX UPD e1
+OK USER SET u1
+PLAN p1 u1 1 30 180
+ITEM e1 30 4
+LOG p1 45 270
+STATS ex=1 users=1 plans=1 completed=1 minutes=45 calories=270
+OK UNDO LOG p1
+STATS ex=1 users=1 plans=1 completed=0 minutes=45 calories=270
+OK UNDO GEN p1
+EXLIST 1
+EX e1 Press strength 30 4 gym 180 0
+OK UNDO PROFILE u1
+ERR USER_NOT_FOUND
+OK UNDO EXUPD e1
+EXLIST 1
+EX e1 Press strength 20 3 gym 100 0
+OK UNDO EXADD e1
+EXLIST 0

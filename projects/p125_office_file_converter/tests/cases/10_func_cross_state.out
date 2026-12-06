@@ -1,0 +1,24 @@
+OK ADD x1 PENDING
+OK SET x1 77
+OK RUN x1 61 98
+OK DEL x1
+LIST 0
+STATS jobs=0 pending=0 done=0
+BYTES total=0 mean=0
+COST total=0 mean=0
+QUALITY mean=0 median=0
+OUTLIERS 0
+RANK 0
+OK UNDO DEL x1
+LIST 1
+JOB x1 DOCX PDF DONE 77 300
+OK UNDO RUN x1
+LIST 1
+JOB x1 DOCX PDF PENDING 77 300
+OK RUN x1 61 98
+ERR DUP
+STATS jobs=1 pending=0 done=1
+BYTES total=300 mean=300
+COST total=61 mean=61
+QUALITY mean=98 median=98
+OUTLIERS 0

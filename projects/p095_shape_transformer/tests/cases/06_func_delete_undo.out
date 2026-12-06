@@ -1,0 +1,17 @@
+OK DEF a
+OK DEF b
+OK DEF c
+OK DELETE b
+OK LIST 2
+SHAPE a rect 0 0 30 20 0 0 600
+SHAPE c tri 90 90 20 20 0 0 200
+OK UNDO DELETE b
+OK LIST 3
+SHAPE a rect 0 0 30 20 0 0 600
+SHAPE b circle 40 40 20 20 0 0 300
+SHAPE c tri 90 90 20 20 0 0 200
+OK UNDO DEF c
+OK UNDO DEF b
+OK LIST 1
+SHAPE a rect 0 0 30 20 0 0 600
+STATS count=1 total_area=600 avg_area=600 max_area=600 min_area=600 rect=1 circle=0 tri=0 rotated=0 skewed=0 undo=1

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p125_office_file_converter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one job, list it, aggregate stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two jobs, prioritise, convert, rank."
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtered listings across four target formats."
+    },
+    {
+      "id": "04_func_matrix",
+      "tag": "functional",
+      "in_file": "cases/04_func_matrix.in",
+      "out_file": "cases/04_func_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All seventeen supported conversion pairs."
+    },
+    {
+      "id": "05_func_cost_quality",
+      "tag": "functional",
+      "in_file": "cases/05_func_cost_quality.in",
+      "out_file": "cases/05_func_cost_quality.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer cost and quality model at size thresholds."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority ties broken by bytes then id."
+    },
+    {
+      "id": "07_func_set_priority",
+      "tag": "functional",
+      "in_file": "cases/07_func_set_priority.in",
+      "out_file": "cases/07_func_set_priority.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority update reorders ranking."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replays add, set, run and delete snapshots."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median parity for even and odd done counts."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, restore and re-register the same id."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds and one-past-bound rejections."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and malformed numeric extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single job plus a four-way tie with same id length."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits the remaining input."
+    },
+    {
+      "id": "16_cf_guard_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guard_recovery.in",
+      "out_file": "cases/16_cf_guard_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved guards and listings keep the loop alive."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arities, malformed tokens and unknown commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "21_func_del_readd",
+      "tag": "functional",
+      "in_file": "cases/21_func_del_readd.in",
+      "out_file": "cases/21_func_del_readd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Re-add after delete with full undo unwind."
+    },
+    {
+      "id": "22_err_undo_empty_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_undo_empty_recovery.in",
+      "out_file": "cases/22_err_undo_empty_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated domain errors and undo-empty recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed operations over 40 ids."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "420 churn operations with heavy undo pressure."
+    }
+  ]
+}

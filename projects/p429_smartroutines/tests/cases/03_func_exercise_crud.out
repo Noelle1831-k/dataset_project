@@ -1,0 +1,21 @@
+OK EX ADD e1
+OK EX ADD e2
+EXLIST 2
+EX e1 Press strength 20 3 gym 120 0
+EX e2 Bike cardio 30 2 home 200 0
+OK EX UPD e1
+EXLIST 2
+EX e1 Press strength 25 4 gym 160 0
+EX e2 Bike cardio 30 2 home 200 0
+ERR EXISTS
+OK EX DEL e2
+EXLIST 1
+EX e1 Press strength 25 4 gym 160 0
+OK UNDO EXDEL e2
+EXLIST 2
+EX e1 Press strength 25 4 gym 160 0
+EX e2 Bike cardio 30 2 home 200 0
+OK UNDO EXUPD e1
+EXLIST 2
+EX e1 Press strength 20 3 gym 120 0
+EX e2 Bike cardio 30 2 home 200 0

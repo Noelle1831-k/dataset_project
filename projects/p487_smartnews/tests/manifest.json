@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p487_smartnews",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two articles, list a topic, recommend and print stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Preference-driven recommendation, touch, decay and undo."
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate add, delete, re-add and topic listings."
+    },
+    {
+      "id": "04_func_pref_upsert",
+      "tag": "functional",
+      "in_file": "cases/04_func_pref_upsert.in",
+      "out_file": "cases/04_func_pref_upsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Preference upsert changes ranking deterministically."
+    },
+    {
+      "id": "05_func_recommend_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_recommend_ties.in",
+      "out_file": "cases/05_func_recommend_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full tie-break chain over equal scores and touch break."
+    },
+    {
+      "id": "06_func_decay_touch",
+      "tag": "functional",
+      "in_file": "cases/06_func_decay_touch.in",
+      "out_file": "cases/06_func_decay_touch.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Freshness decay steps and the touch freshness cap."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep rollback of add/pref/touch/tick/delete then empty stack."
+    },
+    {
+      "id": "08_func_list_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_list_stats.in",
+      "out_file": "cases/08_func_list_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-topic listings and aggregate counters."
+    },
+    {
+      "id": "09_func_score_formula",
+      "tag": "functional",
+      "in_file": "cases/09_func_score_formula.in",
+      "out_file": "cases/09_func_score_formula.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact integer score formula across extreme weights."
+    },
+    {
+      "id": "10_func_delete_restore",
+      "tag": "functional",
+      "in_file": "cases/10_func_delete_restore.in",
+      "out_file": "cases/10_func_delete_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, rollback, re-delete cycle keeps catalog consistent."
+    },
+    {
+      "id": "11_func_topk_selection",
+      "tag": "functional",
+      "in_file": "cases/11_func_topk_selection.in",
+      "out_file": "cases/11_func_topk_selection.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bounded top-K insertion for many k and user weights."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin produces no output."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 0/10000 acceptance and 10001 rejection sweeps."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed tokens, zero forms and oversized integers."
+    },
+    {
+      "id": "15_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_ties.in",
+      "out_file": "cases/15_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-article catalog and tie handling on delete."
+    },
+    {
+      "id": "16_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_capacity.in",
+      "out_file": "cases/16_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Article and preference capacity boundaries."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop and ignores trailing commands."
+    },
+    {
+      "id": "18_cf_tokenizer_blanks",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_tokenizer_blanks.in",
+      "out_file": "cases/18_cf_tokenizer_blanks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace variants, blank lines and unknown command recovery."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed argument counts, identifiers and numbers with recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids and range faults followed by valid commands."
+    },
+    {
+      "id": "21_err_recovery_undo",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_recovery_undo.in",
+      "out_file": "cases/21_err_recovery_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failed mutations must not consume undo history."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands over 70 articles."
+    },
+    {
+      "id": "23_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_churn.in",
+      "out_file": "cases/23_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/delete/touch/undo/query churn."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p275_personalized_sleep_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic coverage: user, log, list, stats, rank, rec"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two-user workflow with update, delete, undo, rec"
+    },
+    {
+      "id": "03_func_scoring",
+      "tag": "functional",
+      "in_file": "cases/03_func_scoring.in",
+      "out_file": "cases/03_func_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chronotype timing component drives per-log score"
+    },
+    {
+      "id": "04_func_list_sorting",
+      "tag": "functional",
+      "in_file": "cases/04_func_list_sorting.in",
+      "out_file": "cases/04_func_list_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all four sort keys with asc/desc and limits"
+    },
+    {
+      "id": "05_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_fields.in",
+      "out_file": "cases/05_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "field updates incl date change and duration revalidation"
+    },
+    {
+      "id": "06_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_undo.in",
+      "out_file": "cases/06_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete/update history replay across two users"
+    },
+    {
+      "id": "07_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_aggregates.in",
+      "out_file": "cases/07_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "averages, bed spread, streak and best log"
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie-break by streak then uid ascending"
+    },
+    {
+      "id": "09_func_user_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/09_func_user_lifecycle.in",
+      "out_file": "cases/09_func_user_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate user and duplicate lid rejection"
+    },
+    {
+      "id": "10_func_recommendations",
+      "tag": "functional",
+      "in_file": "cases/10_func_recommendations.in",
+      "out_file": "cases/10_func_recommendations.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "issue ordering for multi-factor users"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank/tab-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact duration/quality/caffeine/exercise limits"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, signed, out-of-era dates and extreme times"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single user then undo to empty"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT after mutating state stops the loop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "limit truncation and repeated undo drains"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, token, id and command errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain rejections followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500 logs plus aggregate queries across five users"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/update/delete/undo/query churn"
+    }
+  ]
+}

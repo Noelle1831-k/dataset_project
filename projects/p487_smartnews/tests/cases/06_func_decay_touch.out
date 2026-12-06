@@ -1,0 +1,13 @@
+OK ADD d1
+OK ADD d2
+OK TICK now=100 articles=2
+LIST d1:5000:9999 d2:5000:999
+OK TICK now=600 articles=2
+LIST d1:5000:9994 d2:5000:994
+OK TOUCH d2 reads=1 fresh=1244
+OK TICK now=2600 articles=2
+LIST d1:5000:9974 d2:5000:1224
+OK TOUCH d2 reads=2 fresh=1474
+OK TICK now=902600 articles=2
+LIST d1:5000:974 d2:5000:0
+STATS articles=2 topics=1 authors=2 prefs=0 reads=2 avg_quality=5000 avg_fresh=487 top_topic=tech top_author=w0

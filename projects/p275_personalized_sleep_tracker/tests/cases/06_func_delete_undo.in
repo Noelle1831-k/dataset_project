@@ -1,0 +1,22 @@
+USER d1 jo 450 neutral
+USER d2 kim 390 night
+LOG d1 1 2024-07-01 1320 420 75 100 30
+LOG d1 2 2024-07-02 1330 430 85 60 60
+LOG d2 1 2024-07-01 1380 450 65 220 5
+DEL d1 1
+LIST d1 date asc 5
+UNDO d1
+UPD d1 2 quality 20
+UNDO d1
+UPD d1 2 date 2024-07-09
+LIST d1 date asc 5
+UNDO d1
+LIST d1 date asc 5
+DEL d2 1
+STATS d1
+STATS d2
+UNDO d2
+REC d2
+UNDO d1
+UNDO d1
+QUIT

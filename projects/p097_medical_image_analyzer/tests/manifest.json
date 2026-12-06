@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p097_medical_image_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one study, two lesions, query plus aggregate stats and a top-2 rank"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "measure, update, report, delete and a two-frame undo"
+    },
+    {
+      "id": "03_func_study_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_study_crud.in",
+      "out_file": "cases/03_func_study_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "study creation, duplicate id, bad modality, age range, reset"
+    },
+    {
+      "id": "04_func_lesion_severity",
+      "tag": "functional",
+      "in_file": "cases/04_func_lesion_severity.in",
+      "out_file": "cases/04_func_lesion_severity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "severity basis points and tier boundaries across four lesions"
+    },
+    {
+      "id": "05_func_measure_clamp",
+      "tag": "functional",
+      "in_file": "cases/05_func_measure_clamp.in",
+      "out_file": "cases/05_func_measure_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "clamping of area and contrast in both directions plus missing lesion"
+    },
+    {
+      "id": "06_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/06_func_update_fields.in",
+      "out_file": "cases/06_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "each updatable field, count clamp, bad field and missing lesion"
+    },
+    {
+      "id": "07_func_delete_and_empty",
+      "tag": "functional",
+      "in_file": "cases/07_func_delete_and_empty.in",
+      "out_file": "cases/07_func_delete_and_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deleting lesions down to an empty study and double delete error"
+    },
+    {
+      "id": "08_func_query_ordering",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_ordering.in",
+      "out_file": "cases/08_func_query_ordering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie broken by ascending id, worst lesion first, unknown study"
+    },
+    {
+      "id": "09_func_rank_topk",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_topk.in",
+      "out_file": "cases/09_func_rank_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "global top-k with equal-severity tie-break by area then id"
+    },
+    {
+      "id": "10_func_undo_multi",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_multi.in",
+      "out_file": "cases/10_func_undo_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-frame undo including create/delete inverse replay"
+    },
+    {
+      "id": "11_func_batch_atomic",
+      "tag": "functional",
+      "in_file": "cases/11_func_batch_atomic.in",
+      "out_file": "cases/11_func_batch_atomic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "atomic batch commit and rollback plus batch size overflow"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin yields no output"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact boundaries for malignant flag, tiers and range limits"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero and negative deltas clamp to the legal minima"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single lesion, identical scores, lexicographic id ordering L10 vs L2"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "early exits via quit, guard clauses and arity checks"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "batch loop with mixed successes, continue on failures and rollback"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every arity and integer-parse failure followed by recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain and range errors each followed by a valid recovery command"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic mixed commands at scale"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/update/delete/undo/query churn"
+    },
+    {
+      "id": "22_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/22_func_stats_report.in",
+      "out_file": "cases/22_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean/median/max/min and region rollup before and after mutation"
+    }
+  ]
+}

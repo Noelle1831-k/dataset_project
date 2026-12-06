@@ -1,0 +1,17 @@
+OK EX ADD e1
+OK EX ADD e2
+OK USER SET u1
+PLAN p1 u1 2 35 300
+ITEM e2 15 3
+ITEM e1 20 4
+OK EX DEL e1
+LOG p1 20 171
+USER u1 3 weight 40 home 1 20 171
+TOP 1
+RANK 1 e2 1 3 100
+OK UNDO LOG p1
+OK UNDO EXDEL e1
+EXLIST 2
+EX e1 Run cardio 20 4 none 200 0
+EX e2 Row strength 15 3 home 100 0
+STATS ex=2 users=1 plans=1 completed=0 minutes=20 calories=171

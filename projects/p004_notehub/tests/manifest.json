@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p004_notehub",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, inspect, and rank a minimal notebook."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD followed by stats and an undo."
+    },
+    {
+      "id": "03_func_add_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update.in",
+      "out_file": "cases/03_func_add_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated updates preserve the latest score and line count."
+    },
+    {
+      "id": "04_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_query_filters.in",
+      "out_file": "cases/04_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every predicate combination, including two wildcards."
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie-break score, then lines, then lexical id."
+    },
+    {
+      "id": "06_func_undo_delete",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_delete.in",
+      "out_file": "cases/06_func_undo_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete and add inverses are replayed in LIFO order."
+    },
+    {
+      "id": "07_func_batch_clamp",
+      "tag": "functional",
+      "in_file": "cases/07_func_batch_clamp.in",
+      "out_file": "cases/07_func_batch_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bulk score movement clamps at both integer boundaries."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even medians use exact floor arithmetic."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Batch, edit, undo, and queries share one state machine."
+    },
+    {
+      "id": "10_func_priority_sort",
+      "tag": "functional",
+      "in_file": "cases/10_func_priority_sort.in",
+      "out_file": "cases/10_func_priority_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ordering remains stable under equal keys."
+    },
+    {
+      "id": "11_func_undo_batch_replay",
+      "tag": "functional",
+      "in_file": "cases/11_func_undo_batch_replay.in",
+      "out_file": "cases/11_func_undo_batch_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested bulk changes unwind one atomic transaction at a time."
+    },
+    {
+      "id": "12_func_wildcard_matrix",
+      "tag": "functional",
+      "in_file": "cases/12_func_wildcard_matrix.in",
+      "out_file": "cases/12_func_wildcard_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcards interact with exact topics and score ranges."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive query bounds and batch delta extremes."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero scores and signed deltas never divide negative values."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One note exercises every singular and repeated tie path."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard failures alternate with valid commands and recovery."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter scans must skip non-matches and stop at the K boundary."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, unknown verbs, and malformed tokens keep the loop alive."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain conflicts are followed by valid recovery mutations."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Large deterministic mixed workload over hundreds of notes."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved creates, deletes, edits, undo, batch, and queries."
+    }
+  ]
+}

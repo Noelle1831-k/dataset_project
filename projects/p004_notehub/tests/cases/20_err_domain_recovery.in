@@ -1,0 +1,13 @@
+ADD dup first py err 5 5
+ADD dup second js err 5 5
+UPDATE ghost 10 10
+DEL ghost
+QUERY * * 90 10
+BATCH nope 1
+UNDO
+UNDO
+UPDATE dup 100 1
+QUERY * err 0 100
+BATCH py 5
+UNDO
+STATS

@@ -1,0 +1,22 @@
+OK DEF a
+OK DEF b
+OK DEF c
+OK LIST 1
+SHAPE a rect 0 0 10 10 0 0 100
+OK DELETE b
+OK LIST 0
+OK UNDO DELETE b
+OK LIST 1
+SHAPE b circle 20 20 10 10 0 0 75
+OK APPLY c MOVE
+OK LIST 1
+SHAPE c tri 41 41 10 10 0 0 50
+OK DELETE c
+OK UNDO DELETE c
+OK DELETE a
+OK UNDO DELETE a
+STATS count=3 total_area=225 avg_area=75 max_area=100 min_area=50 rect=1 circle=1 tri=1 rotated=0 skewed=0 undo=4
+OK RANK 3
+RANK 1 a 100
+RANK 2 b 75
+RANK 3 c 50
