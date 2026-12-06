@@ -1,0 +1,44 @@
+OK ADD p1
+OK ADD p2
+OK ADD p3
+OK ADD p4
+OK GEN mixA 4
+OK GEN mixB 1
+ERR EMPTY
+PLAYLIST mixA MixA 4
+TRACK 1 p2 Beat edm energetic 90 200 95 463
+TRACK 2 p4 Drive rock angry 70 210 65 343
+TRACK 3 p1 Air pop happy 30 180 40 173
+TRACK 4 p3 Cloud folk calm 20 240 30 124
+END
+PLAYLIST mixB MixB 1
+TRACK 1 p1 Air pop happy 30 180 40 173
+END
+ERR NOTFOUND
+OK UPD p2 energy
+PLAYLIST mixA MixA 4
+TRACK 1 p2 Beat edm energetic 10 200 95 223
+TRACK 2 p4 Drive rock angry 70 210 65 343
+TRACK 3 p1 Air pop happy 30 180 40 173
+TRACK 4 p3 Cloud folk calm 20 240 30 124
+END
+ERR NOTFOUND
+OK DEL p1
+PLAYLIST mixA MixA 3
+TRACK 1 p2 Beat edm energetic 10 200 95 223
+TRACK 2 p4 Drive rock angry 70 210 65 343
+TRACK 3 p3 Cloud folk calm 20 240 30 124
+END
+PLAYLIST mixB MixB 0
+END
+OK UNDO DEL
+PLAYLIST mixA MixA 4
+TRACK 1 p2 Beat edm energetic 10 200 95 223
+TRACK 2 p4 Drive rock angry 70 210 65 343
+TRACK 3 p1 Air pop happy 30 180 40 173
+TRACK 4 p3 Cloud folk calm 20 240 30 124
+END
+PLAYLIST mixB MixB 1
+TRACK 1 p1 Air pop happy 30 180 40 173
+END
+STATS songs=4 playlists=2 mean_energy=32 median_dur=205 top_genre=edm

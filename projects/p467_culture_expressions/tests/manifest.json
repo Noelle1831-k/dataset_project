@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p467_culture_expressions",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two traditions, list them, rank, and report statistics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, filter, undo, rank, and summarize a working catalogue."
+    },
+    {
+      "id": "03_func_add_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update.in",
+      "out_file": "cases/03_func_add_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise textual and numeric updates followed by listing and stats."
+    },
+    {
+      "id": "04_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_list_filters.in",
+      "out_file": "cases/04_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combine every LIST predicate and verify range boundaries."
+    },
+    {
+      "id": "05_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_ties.in",
+      "out_file": "cases/05_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Resolve equal ratings by duration and equal durations by identifier."
+    },
+    {
+      "id": "06_func_remove_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_undo.in",
+      "out_file": "cases/06_func_remove_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove a record, verify absence, restore it, and re-rank."
+    },
+    {
+      "id": "07_func_multi_undo",
+      "tag": "functional",
+      "in_file": "cases/07_func_multi_undo.in",
+      "out_file": "cases/07_func_multi_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo add, update, and remove operations in strict LIFO order."
+    },
+    {
+      "id": "08_func_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats.in",
+      "out_file": "cases/08_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check totals, lower median, distinct cultures, and top-form tie break."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleave update, remove, ranking, undo, listing, and aggregation."
+    },
+    {
+      "id": "10_func_rank_order",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_order.in",
+      "out_file": "cases/10_func_rank_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank beyond the match count and across all forms."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep exact duration and rating thresholds at zero, one, and maxima."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject zero/negative numeric extremes, then recover at valid minima."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One record plus three exact ties exercise stable ordering."
+    },
+    {
+      "id": "15_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_capacity.in",
+      "out_file": "cases/15_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fill the 200-record store, reject overflow, and confirm state is intact."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early validation guards reject bad requests before later recovery."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long filter and rank scans with nonmatching records skipped."
+    },
+    {
+      "id": "18_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating.in",
+      "out_file": "cases/18_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternate mutations and queries while guards choose distinct branches."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, command, filter, and quit forms stay recoverable."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recover from bad tokens, ranges, duplicates, and missing records."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic mixed mutations, scans, ranks, and stats."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred forty interleaved add/update/remove/undo/query operations."
+    }
+  ]
+}

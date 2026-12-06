@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p118_financial_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add, query and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budget, workflow and rollback"
+    },
+    {
+      "id": "03_func_add_update_delete",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update_delete.in",
+      "out_file": "cases/03_func_add_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD lifecycle with rollback"
+    },
+    {
+      "id": "04_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_query_filters.in",
+      "out_file": "cases/04_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "kind, category, amount and day filters"
+    },
+    {
+      "id": "05_func_report_ranking",
+      "tag": "functional",
+      "in_file": "cases/05_func_report_ranking.in",
+      "out_file": "cases/05_func_report_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top category ordering"
+    },
+    {
+      "id": "06_func_budget_thresholds",
+      "tag": "functional",
+      "in_file": "cases/06_func_budget_thresholds.in",
+      "out_file": "cases/06_func_budget_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact alert boundaries"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multiple snapshots restore old state"
+    },
+    {
+      "id": "08_func_duplicate_guard",
+      "tag": "functional",
+      "in_file": "cases/08_func_duplicate_guard.in",
+      "out_file": "cases/08_func_duplicate_guard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate ids and recovery"
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "query/report state interaction"
+    },
+    {
+      "id": "10_func_signed_total",
+      "tag": "functional",
+      "in_file": "cases/10_func_signed_total.in",
+      "out_file": "cases/10_func_signed_total.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed query totals"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive numeric and day limits"
+    },
+    {
+      "id": "13_edge_zero_negative",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_negative.in",
+      "out_file": "cases/13_edge_zero_negative.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero values and invalid negatives"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one row and equal ranking ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guards and short-circuit validation"
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter loops and repeated updates"
+    },
+    {
+      "id": "17_cf_break_undo",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_break_undo.in",
+      "out_file": "cases/17_cf_break_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "loop boundaries and repeated undo"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity and malformed tokens"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid work"
+    },
+    {
+      "id": "20_err_no_undo",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_no_undo.in",
+      "out_file": "cases/20_err_no_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty rollback and full recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 mixed commands"
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn and rollback"
+    }
+  ]
+}

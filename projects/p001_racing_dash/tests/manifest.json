@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p001_racing_dash",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic init, roster, step, standings and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end race workflow with traffic and boost"
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Roster construction, duplicate detection and state projection"
+    },
+    {
+      "id": "04_func_step_finish",
+      "tag": "functional",
+      "in_file": "cases/04_func_step_finish.in",
+      "out_file": "cases/04_func_step_finish.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finish detection, position clamping and tick accounting"
+    },
+    {
+      "id": "05_func_traffic_crash",
+      "tag": "functional",
+      "in_file": "cases/05_func_traffic_crash.in",
+      "out_file": "cases/05_func_traffic_crash.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Traffic density thresholds, crash status and lane filtering"
+    },
+    {
+      "id": "06_func_boost_nos",
+      "tag": "functional",
+      "in_file": "cases/06_func_boost_nos.in",
+      "out_file": "cases/06_func_boost_nos.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nitro stock consumption and per-tick boost arithmetic"
+    },
+    {
+      "id": "07_func_standings_order",
+      "tag": "functional",
+      "in_file": "cases/07_func_standings_order.in",
+      "out_file": "cases/07_func_standings_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key standings: finish ticks, position and id tie-breaks"
+    },
+    {
+      "id": "08_func_undo_basic",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_basic.in",
+      "out_file": "cases/08_func_undo_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo stack after step, add car and exhausted history"
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained undo of traffic, step and boost transitions"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state interaction with crash and undo"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive range boundaries for every numeric argument"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative extremes rejected on every field"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-car race plus three-way position ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT exits immediately and EOF terminates cleanly"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick loop skips finished and crashed cars via continue"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity and unknown-command failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic 700-command mixed workload"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adversarial churn with interleaved add, undo and query"
+    }
+  ]
+}

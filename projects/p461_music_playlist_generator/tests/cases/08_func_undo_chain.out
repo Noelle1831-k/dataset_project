@@ -1,0 +1,22 @@
+OK ADD h1
+OK GEN hp 1
+OK ADD h2
+OK UPD h1 energy
+OK DEL h2
+PLAYLIST hp HpMix 1
+TRACK 1 h1 First pop happy 95 100 40 366
+END
+OK UNDO DEL
+PLAYLIST hp HpMix 1
+TRACK 1 h1 First pop happy 95 100 40 366
+END
+OK UNDO UPD
+OK UNDO ADD
+PLAYLIST hp HpMix 1
+TRACK 1 h1 First pop happy 30 100 40 171
+END
+OK UNDO GEN
+STATS songs=1 playlists=0 mean_energy=30 median_dur=100 top_genre=pop
+OK UNDO ADD
+STATS songs=0 playlists=0 mean_energy=0 median_dur=0 top_genre=-
+ERR EMPTY

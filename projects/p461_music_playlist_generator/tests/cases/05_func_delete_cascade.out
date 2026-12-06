@@ -1,0 +1,28 @@
+OK ADD d1
+OK ADD d2
+OK ADD d3
+OK GEN listA 2
+OK GEN listB 3
+OK DEL d2
+PLAYLIST listA Mix 1
+TRACK 1 d1 One pop happy 80 200 90 423
+END
+PLAYLIST listB Mix 2
+TRACK 1 d1 One pop happy 80 200 90 423
+TRACK 2 d3 Three rock sad 40 220 50 223
+END
+LIST 2
+SONG d1 One pop happy 80 200 90 423
+SONG d3 Three rock sad 40 220 50 223
+END
+OK UNDO DEL
+PLAYLIST listA Mix 2
+TRACK 1 d1 One pop happy 80 200 90 423
+TRACK 2 d2 Two pop happy 60 210 70 323
+END
+PLAYLIST listB Mix 3
+TRACK 1 d1 One pop happy 80 200 90 423
+TRACK 2 d2 Two pop happy 60 210 70 323
+TRACK 3 d3 Three rock sad 40 220 50 223
+END
+STATS songs=3 playlists=2 mean_energy=60 median_dur=210 top_genre=pop

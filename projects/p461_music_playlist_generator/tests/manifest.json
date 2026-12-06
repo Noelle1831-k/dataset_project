@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p461_music_playlist_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three adds, filtered listing and integer stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Generate, inspect, update, filter and undo in one flow."
+    },
+    {
+      "id": "03_func_add_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_show.in",
+      "out_file": "cases/03_func_add_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add six songs across genres and inspect a generated playlist."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field is updated and reflected by query output."
+    },
+    {
+      "id": "05_func_delete_cascade",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_cascade.in",
+      "out_file": "cases/05_func_delete_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete removes every playlist reference and undo repairs it."
+    },
+    {
+      "id": "06_func_gen_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_gen_ranking.in",
+      "out_file": "cases/06_func_gen_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties resolved by popularity then ascending id, plus top-K cut."
+    },
+    {
+      "id": "07_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_filters.in",
+      "out_file": "cases/07_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Genre, mood and energy range combinations including empty results."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five mutations unwound in reverse order with verification queries."
+    },
+    {
+      "id": "09_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_report.in",
+      "out_file": "cases/09_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even/odd medians, floored mean and a lexicographic genre tie-break."
+    },
+    {
+      "id": "10_func_genre_matrix",
+      "tag": "functional",
+      "in_file": "cases/10_func_genre_matrix.in",
+      "out_file": "cases/10_func_genre_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcard matrix across genres and moods with ascending id ordering."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exits zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact numeric boundaries and just-outside values on both ends."
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative numerics, zero counts and oversized integers are rejected."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-song library, repeated generation and duplicate ids."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early exits, ignored trailing commands and quit token handling."
+    },
+    {
+      "id": "16_cf_loop_paths",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_paths.in",
+      "out_file": "cases/16_cf_loop_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter continues, repeated generation, deletion and undo loops."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, unknown commands and recovery afterwards."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, field, range and empty-domain errors then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic adds, filters, stats, updates and generations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred interleaved add/update/delete/generate/list/undo steps."
+    },
+    {
+      "id": "21_func_multi_playlist",
+      "tag": "functional",
+      "in_file": "cases/21_func_multi_playlist.in",
+      "out_file": "cases/21_func_multi_playlist.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overlapping playlists, update propagation and delete rollback."
+    },
+    {
+      "id": "22_boundary_capacity",
+      "tag": "boundary",
+      "in_file": "cases/22_boundary_capacity.in",
+      "out_file": "cases/22_boundary_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "Library and playlist capacity limits with reuse after deletion."
+    }
+  ]
+}

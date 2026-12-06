@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p048_character_development_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, register two skills, allocate points and print statistics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create-filter-rank-stat-undo workflow with an explicit quit."
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Catalog creation, duplicate rejection and ascending-id listing."
+    },
+    {
+      "id": "04_func_plan_scaling",
+      "tag": "functional",
+      "in_file": "cases/04_func_plan_scaling.in",
+      "out_file": "cases/04_func_plan_scaling.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank increases, replacement allocation and a full refund to rank zero."
+    },
+    {
+      "id": "05_func_undo_catalog",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_catalog.in",
+      "out_file": "cases/05_func_undo_catalog.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo registration and allocation while preserving earlier state."
+    },
+    {
+      "id": "06_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filters.in",
+      "out_file": "cases/06_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive tier and cost filters with empty and multi-row results."
+    },
+    {
+      "id": "07_func_top_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_tiebreak.in",
+      "out_file": "cases/07_func_top_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ranking with equal-score ascending-id tie-breaks."
+    },
+    {
+      "id": "08_func_stats_synergy",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_synergy.in",
+      "out_file": "cases/08_func_stats_synergy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tier bonus and set synergy across multiple learned skills."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A second INIT clears catalog, builds, points and history."
+    },
+    {
+      "id": "10_func_multi_undo",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_undo.in",
+      "out_file": "cases/10_func_multi_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain beyond the registration point and empty recovery."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only stream terminates at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact requirement, exact point budget, exact maximum rank and cap."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and upper-bound parse failures followed by valid extremes."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row filters, k beyond population, k zero and three-way ties."
+    },
+    {
+      "id": "15_edge_growth_bounds",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_growth_bounds.in",
+      "out_file": "cases/15_edge_growth_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum legal identifiers, cost and 31-character name at growth bounds."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits all remaining input after committed work."
+    },
+    {
+      "id": "17_cf_recovery_loop",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_recovery_loop.in",
+      "out_file": "cases/17_cf_recovery_loop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid and valid commands alternate before a terminating quit."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verbs, arity errors, malformed integers and invalid names."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery and undo."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred deterministic plan, filter, rank, stats and undo operations."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four hundred interleaved adds, up/down allocation, undo and queries."
+    }
+  ]
+}

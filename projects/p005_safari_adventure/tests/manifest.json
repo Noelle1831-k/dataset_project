@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p005_safari_adventure",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add, track, photograph, and inspect a single animal."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-animal workflow with ranking and one undo."
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization and additions across habitats."
+    },
+    {
+      "id": "04_func_tracking",
+      "tag": "functional",
+      "in_file": "cases/04_func_tracking.in",
+      "out_file": "cases/04_func_tracking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tracking accumulations and terrain water multipliers."
+    },
+    {
+      "id": "05_func_photography",
+      "tag": "functional",
+      "in_file": "cases/05_func_photography.in",
+      "out_file": "cases/05_func_photography.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Photography requires tracking and consumes quality-scaled supplies."
+    },
+    {
+      "id": "06_func_remove_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_undo.in",
+      "out_file": "cases/06_func_remove_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal followed by nested undo restores exact prior states."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking resolves equal scores by rarity then ascending identifier."
+    },
+    {
+      "id": "08_func_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_filters.in",
+      "out_file": "cases/08_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "List filters combine habitat and tracking predicates."
+    },
+    {
+      "id": "09_func_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats.in",
+      "out_file": "cases/09_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, median, rare count, and deterministic common habitat."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A chain of undo operations replays snapshots in reverse order."
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state after undo, re-add, and later mutations."
+    },
+    {
+      "id": "12_func_rank_limits",
+      "tag": "functional",
+      "in_file": "cases/12_func_rank_limits.in",
+      "out_file": "cases/12_func_rank_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ranking clamps to population and follows removals."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input produces no output and exits cleanly."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact resource thresholds, maximum distance, and quality boundaries."
+    },
+    {
+      "id": "15_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg.in",
+      "out_file": "cases/15_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero resources and signed extreme values fail without crashing."
+    },
+    {
+      "id": "16_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_ties.in",
+      "out_file": "cases/16_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single animal and then an exact score/rarity tie."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses before initialization and commands after QUIT."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line skipping, alternating branches, and repeated undo draining."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, non-integers, unknown commands, then valid recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors for terrain, duplicates, ranges, resources, and undo."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty animals and 560 mixed tracking, photo, and list operations."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Highly interleaved adds, updates, removals, undo, and filter queries."
+    }
+  ]
+}
