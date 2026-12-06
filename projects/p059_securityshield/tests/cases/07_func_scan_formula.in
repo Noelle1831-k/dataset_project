@@ -1,0 +1,19 @@
+DEV gw1 edge_gateway gateway 5
+DEV cam1 front_cam cam 1
+DEV sen1 temp_probe sensor 3
+DEV hub1 living_hub hub 4
+DEV lock1 door_lock lock 2
+VULN gw1 g1 5 10000
+VULN gw1 g2 3 250
+VULN cam1 c1 1 9999
+ACCESS gw1 BLOCK
+ACCESS gw1 BLOCK
+ACCESS cam1 DENY
+PATCH g2
+SCAN gw1
+SCAN cam1
+SCAN sen1
+SCAN hub1
+SCAN lock1
+RANK 5
+STATS

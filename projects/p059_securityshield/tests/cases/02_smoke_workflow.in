@@ -1,0 +1,15 @@
+DEV gw1 edge_gateway gateway 4
+DEV lock1 door_lock lock 5
+VULN gw1 v101 4 8500
+VULN lock1 v102 2 4100
+PATCH v101
+ACCESS gw1 BLOCK
+ACCESS gw1 DENY
+ACCESS lock1 ALLOW
+SCAN gw1
+SCAN lock1
+RANK 2
+STATS
+UNDO
+STATS
+QUIT

@@ -1,0 +1,16 @@
+OK DEV gw1
+OK DEV lock1
+OK VULN v101 open=1 cost=40
+OK VULN v102 open=1 cost=20
+OK PATCH v101 left=460
+OK ACCESS gw1 BLOCK
+OK ACCESS gw1 DENY
+OK ACCESS lock1 ALLOW
+SCAN gw1 205 0 1 1
+SCAN lock1 281 1 0 0
+RANK 2
+lock1 281
+gw1 205
+STATS dev=2 vuln=2 open=1 patched=1 blocked=1 total=486 mean=243 median=205 top=lock1
+OK UNDO ACCESS
+STATS dev=2 vuln=2 open=1 patched=1 blocked=1 total=486 mean=243 median=205 top=lock1

@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p108_scheduleplus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three adds, full listing and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, update, undo and re-aggregate"
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "window filtering across four listing ranges"
+    },
+    {
+      "id": "04_func_update_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_undo.in",
+      "out_file": "cases/04_func_update_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update replay restores previous slots"
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete removes and undo re-inserts"
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score collisions tie by start then id"
+    },
+    {
+      "id": "07_func_conflict_pairs",
+      "tag": "functional",
+      "in_file": "cases/07_func_conflict_pairs.in",
+      "out_file": "cases/07_func_conflict_pairs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested, chained and touching intervals"
+    },
+    {
+      "id": "08_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregate.in",
+      "out_file": "cases/08_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean, utilisation and priority buckets"
+    },
+    {
+      "id": "09_func_plan_weighted",
+      "tag": "functional",
+      "in_file": "cases/09_func_plan_weighted.in",
+      "out_file": "cases/09_func_plan_weighted.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "weighted interval selection beats greedy"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved commands keep one coherent state"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty stdin and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact boundary acceptance and rejection"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative and non-numeric fields rejected"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single task plus full tie ladders"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command, quit barrier and recovery"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guards skip entries inside long scans"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, arity and type failures then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate and missing ids recover cleanly"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hundreds of deterministic chained operations"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/update/del/undo/query churn"
+    },
+    {
+      "id": "21_edge_plan_boundaries",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_plan_boundaries.in",
+      "out_file": "cases/21_edge_plan_boundaries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "plan windows clipped at task edges"
+    },
+    {
+      "id": "22_edge_stats_empty",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_stats_empty.in",
+      "out_file": "cases/22_edge_stats_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stats and queries on an empty store"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hundreds of deterministic chained operations"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/update/del/undo/query churn"
+    }
+  ]
+}

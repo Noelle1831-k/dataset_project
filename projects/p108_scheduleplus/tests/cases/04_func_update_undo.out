@@ -1,0 +1,14 @@
+OK ADD k1
+OK ADD k2
+OK UPDATE k1
+LIST 2
+TASK k2 build 4 200 290
+TASK k1 draft 5 300 420
+STATS n=2 minutes=210 mean=105 util=1458 hi=1 lo=0
+OK UNDO k1 UPDATE
+LIST 2
+TASK k1 draft 2 100 160
+TASK k2 build 4 200 290
+OK UPDATE k2
+OK UNDO k2 UPDATE
+STATS n=2 minutes=150 mean=75 util=1041 hi=0 lo=1

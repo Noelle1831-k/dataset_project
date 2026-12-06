@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p374_budgetoptimizerplus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add two expenses, list and rank them."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget alert, savings goal, undo and recommendation workflow."
+    },
+    {
+      "id": "03_func_setup_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_setup_add_list.in",
+      "out_file": "cases/03_func_setup_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Listing sorts by day then id and totals correctly."
+    },
+    {
+      "id": "04_func_update_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_delete_undo.in",
+      "out_file": "cases/04_func_update_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update then undo, delete then undo restores exact records."
+    },
+    {
+      "id": "05_func_budget_alerts",
+      "tag": "functional",
+      "in_file": "cases/05_func_budget_alerts.in",
+      "out_file": "cases/05_func_budget_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget caps warn on overspend and can be raised or removed."
+    },
+    {
+      "id": "06_func_goals_save",
+      "tag": "functional",
+      "in_file": "cases/06_func_goals_save.in",
+      "out_file": "cases/06_func_goals_save.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Goal months, progress basis points and DONE transitions."
+    },
+    {
+      "id": "07_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_tiebreak.in",
+      "out_file": "cases/07_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking orders by total desc then category asc, top K."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median switches between odd and even integer conventions."
+    },
+    {
+      "id": "09_func_recs_overspend",
+      "tag": "functional",
+      "in_file": "cases/09_func_recs_overspend.in",
+      "out_file": "cases/09_func_recs_overspend.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recommendations rank overspend and total potential savings."
+    },
+    {
+      "id": "10_func_multi_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_undo_chain.in",
+      "out_file": "cases/10_func_multi_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five mutations unwound one by one across expense and goal state."
+    },
+    {
+      "id": "11_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_command_state.in",
+      "out_file": "cases/11_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, delete and undo interact with caps and statistics."
+    },
+    {
+      "id": "12_func_filter_and_extremes",
+      "tag": "functional",
+      "in_file": "cases/12_func_filter_and_extremes.in",
+      "out_file": "cases/12_func_filter_and_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category filters include dash/underscore tokens; extremes reported."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input and immediate QUIT yield no output."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact limits for balance, amount, day, id and rank are inclusive."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, signed and zero tokens are rejected without crashing."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, equal-rank totals and equal-ratio goals tie-break by id."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guards before setup, duplicate setup and QUIT-ending input."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid lines are skipped mid-stream and undo drains until empty."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax and arity errors for every command followed by recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors, duplicates and cap overflows leave state usable."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620-plus deterministic mixed operations with periodic reports."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/budget churn over 480 steps."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p043_profiler_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single session, one frame, one metric record, stats echo."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two sessions, call tree, list, rank, hot path, undo."
+    },
+    {
+      "id": "03_func_open_frame",
+      "tag": "functional",
+      "in_file": "cases/03_func_open_frame.in",
+      "out_file": "cases/03_func_open_frame.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Session creation, duplicate ids, parent linkage, hierarchy depth."
+    },
+    {
+      "id": "04_func_rec_accumulate",
+      "tag": "functional",
+      "in_file": "cases/04_func_rec_accumulate.in",
+      "out_file": "cases/04_func_rec_accumulate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated REC calls accumulate instead of overwriting."
+    },
+    {
+      "id": "05_func_del_subtree",
+      "tag": "functional",
+      "in_file": "cases/05_func_del_subtree.in",
+      "out_file": "cases/05_func_del_subtree.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cascading deletion removes the whole subtree and reports its size."
+    },
+    {
+      "id": "06_func_list_range",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_range.in",
+      "out_file": "cases/06_func_list_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range scans with descending self time and id tie breaks."
+    },
+    {
+      "id": "07_func_rank_metrics",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_metrics.in",
+      "out_file": "cases/07_func_rank_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking across every metric with truncation and tie handling."
+    },
+    {
+      "id": "08_func_stats_multi",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_multi.in",
+      "out_file": "cases/08_func_stats_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate statistics with floor mean, lower median and depth."
+    },
+    {
+      "id": "09_func_hot_path",
+      "tag": "functional",
+      "in_file": "cases/09_func_hot_path.in",
+      "out_file": "cases/09_func_hot_path.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hot path picks the largest inclusive chain, ties by ascending id."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo stack replay across frame, record and delete actions."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only stdin yields no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bound sweeps for self time, rank limits and list ranges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zeros, negative parents and negative numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single frame session plus fully tied metrics."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, short-circuit validation and QUIT stopping the stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rejected commands sit between accepted ones; loops skip bad rows."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, wrong arity and non numeric tokens."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "605 command mixed workload over two sessions."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "220 interleaved add/update/delete/undo/query ops."
+    }
+  ]
+}

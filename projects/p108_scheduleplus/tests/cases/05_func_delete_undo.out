@@ -1,0 +1,17 @@
+OK ADD p1
+OK ADD p2
+OK ADD p3
+OK DEL p2
+LIST 2
+TASK p1 one 3 60 90
+TASK p3 three 5 200 260
+STATS n=2 minutes=90 mean=45 util=625 hi=1 lo=0
+OK UNDO p2 DEL
+LIST 3
+TASK p1 one 3 60 90
+TASK p2 two 4 120 165
+TASK p3 three 5 200 260
+CONFLICT 0
+RANK 2
+TOP 1 p3 6240
+TOP 2 p2 5320

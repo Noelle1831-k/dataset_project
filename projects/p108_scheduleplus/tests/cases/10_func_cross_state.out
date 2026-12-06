@@ -1,0 +1,17 @@
+OK ADD q1
+OK ADD q2
+RANK 2
+TOP 1 q2 6410
+TOP 2 q1 3440
+OK UPDATE q1
+CONFLICT 1
+PAIR q1 q2
+LIST 2
+TASK q1 a 4 15 60
+TASK q2 b 5 30 60
+OK UNDO q1 UPDATE
+OK DEL q2
+PLAN 2 1 q1
+STATS n=1 minutes=30 mean=30 util=208 hi=0 lo=1
+OK UNDO q2 DEL
+STATS n=2 minutes=60 mean=30 util=416 hi=1 lo=1

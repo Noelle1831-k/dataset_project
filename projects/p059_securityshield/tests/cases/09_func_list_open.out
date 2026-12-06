@@ -1,0 +1,27 @@
+OK DEV cam1
+OK DEV cam2
+OK DEV lock1
+OK VULN a1 open=1 cost=10
+OK VULN a2 open=2 cost=50
+OK VULN a3 open=3 cost=30
+OK VULN a4 open=1 cost=20
+OK VULN a5 open=1 cost=40
+OK PATCH a2 left=450
+LIST 3
+cam1 cam 3 266 2
+cam2 cam 3 190 1
+lock1 lock 1 200 1
+LIST 2
+cam1 cam 3 266 2
+cam2 cam 3 190 1
+LIST 1
+lock1 lock 1 200 1
+LIST 0
+OPEN 2
+a3 3 5000
+a1 1 100
+OPEN 1
+a4 2 2000
+OPEN 1
+a5 4 4000
+STATS dev=3 vuln=5 open=4 patched=1 blocked=0 total=656 mean=218 median=200 top=cam1

@@ -1,0 +1,25 @@
+OK DEV cam1
+ERR DUP_ID
+OK VULN v1 open=1 cost=30
+ERR DUP_ID
+ERR NO_DEVICE
+OK PATCH v1 left=470
+ERR ALREADY
+ERR NO_VULN
+ERR NO_DEVICE
+OK ACCESS cam1 BLOCK
+ERR NO_DEVICE
+LIST 1
+cam1 cam 2 120 0
+ERR NO_DEVICE
+RANK 1
+cam1 120
+OK DEV cam_2
+OK VULN v2 open=1 cost=40
+SCAN cam_2 280 1 0 0
+RANK 2
+cam_2 280
+cam1 120
+STATS dev=2 vuln=2 open=1 patched=1 blocked=1 total=400 mean=200 median=120 top=cam_2
+OK UNDO VULN
+STATS dev=2 vuln=1 open=0 patched=1 blocked=1 total=280 mean=140 median=120 top=cam_2

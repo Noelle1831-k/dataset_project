@@ -1,0 +1,24 @@
+OK DEV gw1
+OK DEV cam1
+OK DEV sen1
+OK DEV hub1
+OK DEV lock1
+OK VULN g1 open=1 cost=50
+OK VULN g2 open=2 cost=30
+OK VULN c1 open=1 cost=10
+OK ACCESS gw1 BLOCK
+OK ACCESS gw1 BLOCK
+OK ACCESS cam1 DENY
+OK PATCH g2 left=470
+SCAN gw1 445 1 1 2
+SCAN cam1 194 1 0 0
+SCAN sen1 110 0 0 0
+SCAN hub1 150 0 0 0
+SCAN lock1 110 0 0 0
+RANK 5
+gw1 445
+cam1 194
+hub1 150
+lock1 110
+sen1 110
+STATS dev=5 vuln=3 open=2 patched=1 blocked=2 total=1009 mean=201 median=150 top=gw1
