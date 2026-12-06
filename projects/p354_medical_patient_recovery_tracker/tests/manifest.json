@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p354_medical_patient_recovery_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two patients, one stats report, clean quit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, milestone, update, rank, undo, stats"
+    },
+    {
+      "id": "03_func_add_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_query.in",
+      "out_file": "cases/03_func_add_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtered queries across plans and score"
+    },
+    {
+      "id": "04_func_milestone_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_milestone_update.in",
+      "out_file": "cases/04_func_milestone_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Milestone rewrites and text/age updates"
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete then undo restores the record"
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties resolved by ascending id"
+    },
+    {
+      "id": "07_func_stats_tiers",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_tiers.in",
+      "out_file": "cases/07_func_stats_tiers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tier buckets and medians over four plans"
+    },
+    {
+      "id": "08_func_query_ops",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_ops.in",
+      "out_file": "cases/08_func_query_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All five comparison operators"
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain rewinds every mutation"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved commands share one evolving store"
+    },
+    {
+      "id": "21_func_plan_stats",
+      "tag": "functional",
+      "in_file": "cases/21_func_plan_stats.in",
+      "out_file": "cases/21_func_plan_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-plan stats after plan migration"
+    },
+    {
+      "id": "22_func_rebuild",
+      "tag": "functional",
+      "in_file": "cases/22_func_rebuild.in",
+      "out_file": "cases/22_func_rebuild.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rebuild store after mixed deletions"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact tier cuts and 0/10000/130 limits"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and out-of-range values rejected"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, empty selections and tie groups"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early exits, QUIT short-circuit and guard clauses"
+    },
+    {
+      "id": "16_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break.in",
+      "out_file": "cases/16_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop skipping, clamping and continued scanning"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, type, field, op and plan errors"
+    },
+    {
+      "id": "18_err_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_recovery.in",
+      "out_file": "cases/18_err_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 deterministic interleaved operations"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "420 adversarial add/update/del/undo cycles"
+    }
+  ]
+}

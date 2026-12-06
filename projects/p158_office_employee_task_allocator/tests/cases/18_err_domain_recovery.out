@@ -1,0 +1,20 @@
+ERR NO_TASK
+ERR NO_TASK
+ERR NO_TASK
+ERR UNDO_EMPTY
+OK EMP 1 alice cap=4 skills=1
+OK EMP 2 bob cap=4 skills=1
+OK TASK 10 title=job skill=code h=4 p=5 d=3
+ERR NO_EMP
+OK ASSIGN T10 -> E1 util=10000
+ERR ALREADY
+OK ASSIGN T10 -> E2 util=10000
+OK PROG T10 pct=60 state=OPEN
+OK MOVE T10 free
+OK ASSIGN T10 -> E2 util=10000
+OK PROG T10 pct=100 state=DONE
+ERR STATE
+OK UNDO PROG
+EMP 1 alice cap=4 load=0 free=4 tasks=0 util=0
+EMP 2 bob cap=4 load=4 free=0 tasks=1 util=10000
+TASK 10 job code h=4 p=5 d=3 emp=2 pct=60 state=OPEN

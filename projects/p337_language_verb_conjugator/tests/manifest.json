@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p337_language_verb_conjugator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal add/conjugate/list report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short workflow with override and undo."
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, update every field, delete and re-add a paradigm."
+    },
+    {
+      "id": "04_func_conj_tenses",
+      "tag": "functional",
+      "in_file": "cases/04_func_conj_tenses.in",
+      "out_file": "cases/04_func_conj_tenses.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full tense/person grid of one -ar verb."
+    },
+    {
+      "id": "05_func_conj_groups",
+      "tag": "functional",
+      "in_file": "cases/05_func_conj_groups.in",
+      "out_file": "cases/05_func_conj_groups.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Group-specific endings across er/ir/irr."
+    },
+    {
+      "id": "06_func_override_precedence",
+      "tag": "functional",
+      "in_file": "cases/06_func_override_precedence.in",
+      "out_file": "cases/06_func_override_precedence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Explicit overrides shadow derived forms per slot."
+    },
+    {
+      "id": "07_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filters.in",
+      "out_file": "cases/07_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Language, group and prefix filters composed."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ordering with explicit form and id tie-breaks."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO rollback over add/set/override/delete frames."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations keep derived views consistent."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input yields no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact length and range thresholds for ids, words, k."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element store, tie clusters and empty ranges."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject early; QUIT stops the stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops skip rows, ranking trims and prefix misses."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, unknown verbs and lowercase commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain rejections each followed by a valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic add/compute/report commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add/override/delete/undo churn with dense lookups."
+    },
+    {
+      "id": "21_func_paradigm_parity",
+      "tag": "functional",
+      "in_file": "cases/21_func_paradigm_parity.in",
+      "out_file": "cases/21_func_paradigm_parity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every group x tense x person cell of the engine."
+    }
+  ]
+}

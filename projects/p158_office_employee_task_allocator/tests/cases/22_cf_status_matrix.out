@@ -1,0 +1,29 @@
+OK EMP 3 coder cap=50 skills=1
+OK TASK 60 title=alpha skill=code h=5 p=4 d=20
+OK TASK 61 title=beta skill=code h=6 p=3 d=10
+OK ASSIGN T60 -> E3 util=1000
+OK ASSIGN T61 -> E3 util=2200
+OK PROG T60 pct=50 state=OPEN
+OK MOVE T60 free
+EMP 3 coder load=6/50 tasks=1
+TASK 61 beta code h=6 p=3 d=10 emp=3 pct=0 state=OPEN
+OK ASSIGN T60 -> E3 util=2200
+OK PROG T60 pct=100 state=DONE
+OK PROG T61 pct=100 state=DONE
+OK UNDO PROG
+TASK 60 alpha code h=5 p=4 d=20 emp=3 pct=100 state=DONE
+TASK 61 beta code h=6 p=3 d=10 emp=3 pct=0 state=OPEN
+OK UNDO PROG
+OK UNDO ASSIGN
+EMP 3 coder load=6/50 tasks=1
+TASK 61 beta code h=6 p=3 d=10 emp=3 pct=0 state=OPEN
+ERR ALREADY
+OK MOVE T61 free
+OK ASSIGN T61 -> E3 util=1200
+OK PROG T61 pct=100 state=DONE
+STATS day=10
+EMP=1 TASK=2
+OPEN=1 DONE=1 UNASSIGNED=1
+OVERDUE=0 AT_CAP=0
+LOAD=0 CAP=50 UTIL=0
+PRIORITY=0 AVG_PRIORITY=0

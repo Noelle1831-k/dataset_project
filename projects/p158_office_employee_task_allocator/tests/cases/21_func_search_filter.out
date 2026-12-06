@@ -1,0 +1,26 @@
+OK EMP 1 alice cap=30 skills=2
+OK EMP 2 bob cap=30 skills=2
+OK TASK 40 title=low skill=code h=1 p=1 d=40
+OK TASK 30 title=high skill=code h=2 p=5 d=30
+OK TASK 20 title=mid skill=code h=3 p=3 d=20
+OK TASK 10 title=urgent skill=ops h=1 p=5 d=10
+OK TASK 50 title=doc skill=doc h=2 p=2 d=50
+OK ASSIGN T20 -> E1 util=1000
+OK PROG T20 pct=100 state=DONE
+SEARCH code count=3
+TASK 30 high code h=2 p=5 d=30 emp=- pct=0 state=OPEN
+TASK 20 mid code h=3 p=3 d=20 emp=1 pct=100 state=DONE
+TASK 40 low code h=1 p=1 d=40 emp=- pct=0 state=OPEN
+SEARCH ops count=1
+TASK 10 urgent ops h=1 p=5 d=10 emp=- pct=0 state=OPEN
+RANK 2 of 2
+R 1 E1 alice util=0 load=0/30 active=0
+R 2 E2 bob util=0 load=0/30 active=0
+EMP 1 alice load=0/30 tasks=0
+TASK 20 mid code h=3 p=3 d=20 emp=1 pct=100 state=DONE
+STATS day=25
+EMP=2 TASK=5
+OPEN=4 DONE=1 UNASSIGNED=4
+OVERDUE=1 AT_CAP=0
+LOAD=0 CAP=60 UTIL=0
+PRIORITY=0 AVG_PRIORITY=0

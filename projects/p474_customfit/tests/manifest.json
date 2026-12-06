@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p474_customfit",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Profile, exercise, plan, log, list, and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state updates with undo."
+    },
+    {
+      "id": "03_func_profiles",
+      "tag": "functional",
+      "in_file": "cases/03_func_profiles.in",
+      "out_file": "cases/03_func_profiles.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, and rollback profile snapshots."
+    },
+    {
+      "id": "04_func_plan_rank",
+      "tag": "functional",
+      "in_file": "cases/04_func_plan_rank.in",
+      "out_file": "cases/04_func_plan_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Goal preference score and deterministic plan ordering."
+    },
+    {
+      "id": "05_func_listing",
+      "tag": "functional",
+      "in_file": "cases/05_func_listing.in",
+      "out_file": "cases/05_func_listing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category filtering and descending day ordering."
+    },
+    {
+      "id": "06_func_stats",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats.in",
+      "out_file": "cases/06_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Totals, integer average, active days, streak, and favorite."
+    },
+    {
+      "id": "07_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_stack.in",
+      "out_file": "cases/07_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO undo across profile, add, and plan-visible state."
+    },
+    {
+      "id": "08_func_undo_logs",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_logs.in",
+      "out_file": "cases/08_func_undo_logs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo removes one matching session and preserves duplicates."
+    },
+    {
+      "id": "09_func_plan_fit",
+      "tag": "functional",
+      "in_file": "cases/09_func_plan_fit.in",
+      "out_file": "cases/09_func_plan_fit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy fit skip behavior, five-item cap, and tie ordering."
+    },
+    {
+      "id": "10_func_empty_lists",
+      "tag": "functional",
+      "in_file": "cases/10_func_empty_lists.in",
+      "out_file": "cases/10_func_empty_lists.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty categories and zero totals on a populated user."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum and maximum bounds for every numeric field."
+    },
+    {
+      "id": "13_edge_negatives",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_negatives.in",
+      "out_file": "cases/13_edge_negatives.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed and negative values rejected without arithmetic hazards."
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entities, equal scores, and identical logs."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject bad lines before later valid state changes."
+    },
+    {
+      "id": "16_cf_loop_edges",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_edges.in",
+      "out_file": "cases/16_cf_loop_edges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating invalid and valid lines exercise continue/break paths."
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing and extra arguments for every command."
+    },
+    {
+      "id": "18_err_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_recovery.in",
+      "out_file": "cases/18_err_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands over many users and exercises."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutation, rollback, planning, listing, and failing lookups."
+    },
+    {
+      "id": "21_func_rest",
+      "tag": "functional",
+      "in_file": "cases/21_func_rest.in",
+      "out_file": "cases/21_func_rest.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rest-day and target-minute boundaries across plan totals."
+    },
+    {
+      "id": "22_cf_guards",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_guards.in",
+      "out_file": "cases/22_cf_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compound guards, state rollback, and recovery after failures."
+    }
+  ]
+}

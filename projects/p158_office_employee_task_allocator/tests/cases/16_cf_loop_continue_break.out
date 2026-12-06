@@ -1,0 +1,31 @@
+OK EMP 1 alice cap=10 skills=2
+OK EMP 2 bob cap=4 skills=1
+OK TASK 10 title=a skill=code h=4 p=5 d=6
+OK TASK 11 title=b skill=qa h=3 p=4 d=7
+OK TASK 12 title=c skill=code h=2 p=3 d=8
+OK ASSIGN T10 -> E1 util=4000
+OK ASSIGN T11 -> E2 util=7500
+ERR SKILL
+OK PROG T11 pct=100 state=DONE
+ERR SKILL
+ERR NOT_ASSIGNED
+OK MOVE T10 free
+ERR SKILL
+EMP 2 bob load=0/4 tasks=0
+TASK 11 b qa h=3 p=4 d=7 emp=2 pct=100 state=DONE
+RANK 5 of 2
+R 1 E1 alice util=0 load=0/10 active=0
+R 2 E2 bob util=0 load=0/4 active=0
+OK UNDO MOVE
+OK UNDO PROG
+TASK 10 a code h=4 p=5 d=6 emp=1 pct=0 state=OPEN
+TASK 11 b qa h=3 p=4 d=7 emp=2 pct=0 state=OPEN
+TASK 12 c code h=2 p=3 d=8 emp=- pct=0 state=OPEN
+OVERDUE 7 count=1
+TASK 10 a code h=4 p=5 d=6 emp=1 pct=0 state=OPEN
+STATS day=7
+EMP=2 TASK=3
+OPEN=3 DONE=0 UNASSIGNED=1
+OVERDUE=1 AT_CAP=0
+LOAD=7 CAP=14 UTIL=5000
+PRIORITY=9 AVG_PRIORITY=450

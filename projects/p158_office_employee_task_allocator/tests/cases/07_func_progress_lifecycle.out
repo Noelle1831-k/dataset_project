@@ -1,0 +1,14 @@
+OK EMP 1 alice cap=10 skills=1
+OK TASK 10 title=t1 skill=code h=5 p=2 d=20
+OK ASSIGN T10 -> E1 util=5000
+ERR STATE
+OK PROG T10 pct=25 state=OPEN
+ERR STATE
+OK PROG T10 pct=75 state=OPEN
+OK PROG T10 pct=100 state=DONE
+ERR DONE
+ERR STATE
+EMP 1 alice load=0/10 tasks=0
+TASK 10 t1 code h=5 p=2 d=20 emp=1 pct=100 state=DONE
+OK MOVE T10 free
+TASK 10 t1 code h=5 p=2 d=20 emp=- pct=100 state=DONE

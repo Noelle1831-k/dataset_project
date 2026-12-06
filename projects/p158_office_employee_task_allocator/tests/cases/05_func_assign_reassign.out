@@ -1,0 +1,14 @@
+OK EMP 1 alice cap=8 skills=2
+OK EMP 2 bob cap=20 skills=1
+OK TASK 10 title=parser skill=code h=4 p=3 d=15
+OK ASSIGN T10 -> E1 util=5000
+ERR ALREADY
+OK ASSIGN T10 -> E2 util=2000
+EMP 1 alice load=0/8 tasks=0
+EMP 2 bob load=4/20 tasks=1
+TASK 10 parser code h=4 p=3 d=15 emp=2 pct=0 state=OPEN
+OK MOVE T10 free
+EMP 2 bob load=0/20 tasks=0
+OK ASSIGN T10 -> E2 util=2000
+OK UNDO ASSIGN
+TASK 10 parser code h=4 p=3 d=15 emp=- pct=0 state=OPEN

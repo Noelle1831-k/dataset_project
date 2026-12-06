@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p469_fitbuddy",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three adds plus list and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "goal plan log rank stats and undo"
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "crud across create update delete list"
+    },
+    {
+      "id": "04_func_plan_diversity",
+      "tag": "functional",
+      "in_file": "cases/04_func_plan_diversity.in",
+      "out_file": "cases/04_func_plan_diversity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "goal-dependent plans with muscle diversity"
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key ranking with ascending id tie-break"
+    },
+    {
+      "id": "06_func_goal_variants",
+      "tag": "functional",
+      "in_file": "cases/06_func_goal_variants.in",
+      "out_file": "cases/06_func_goal_variants.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three goal formulas and level caps"
+    },
+    {
+      "id": "07_func_log_analytics",
+      "tag": "functional",
+      "in_file": "cases/07_func_log_analytics.in",
+      "out_file": "cases/07_func_log_analytics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "session logging, burn totals and restore"
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo stack replay in reverse order"
+    },
+    {
+      "id": "09_func_filter_matrix",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_matrix.in",
+      "out_file": "cases/09_func_filter_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter sweeps over muscle equipment intensity"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deleted rows drop from plans until restored"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace-only stdin yields empty output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact min and max boundaries on every field"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, signed and oversized values"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record, empty pool and rescaling"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop before later commands"
+    },
+    {
+      "id": "15b_cf_eof_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15b_cf_eof_exit.in",
+      "out_file": "cases/15b_cf_eof_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EOF right after a valid command exits cleanly"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "plan fill loop with continue/break on diversity"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and type errors followed by recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors then valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic mixed operations"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn with stacked undos"
+    },
+    {
+      "id": "21_func_plan_dedup",
+      "tag": "functional",
+      "in_file": "cases/21_func_plan_dedup.in",
+      "out_file": "cases/21_func_plan_dedup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal scores and undo of plan inputs"
+    },
+    {
+      "id": "22_func_mixed_matrix",
+      "tag": "functional",
+      "in_file": "cases/22_func_mixed_matrix.in",
+      "out_file": "cases/22_func_mixed_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "plan log delete undo combined matrix"
+    }
+  ]
+}

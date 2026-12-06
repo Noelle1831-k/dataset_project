@@ -1,0 +1,21 @@
+OK EMP 1 alice cap=10 skills=1
+OK TASK 10 title=t skill=code h=4 p=3 d=8
+OK TASK 11 title=u skill=code h=2 p=1 d=8
+OK ASSIGN T10 -> E1 util=4000
+OK PROG T10 pct=50 state=OPEN
+OK UNDO PROG
+TASK 10 t code h=4 p=3 d=8 emp=1 pct=0 state=OPEN
+TASK 11 u code h=2 p=1 d=8 emp=- pct=0 state=OPEN
+OK UNDO ASSIGN
+TASK 10 t code h=4 p=3 d=8 emp=- pct=0 state=OPEN
+TASK 11 u code h=2 p=1 d=8 emp=- pct=0 state=OPEN
+OK ASSIGN T11 -> E1 util=2000
+OK PROG T11 pct=100 state=DONE
+OK UNDO PROG
+OK UNDO ASSIGN
+EMP 1 alice cap=10 load=0 free=10 tasks=0 util=0
+OK UNDO TASK
+TASK 10 t code h=4 p=3 d=8 emp=- pct=0 state=OPEN
+OK UNDO TASK
+OK UNDO EMP
+ERR UNDO_EMPTY

@@ -1,0 +1,23 @@
+OK EMP 2 bob cap=12 skills=2
+OK EMP 1 alice cap=8 skills=1
+OK EMP 3 cara cap=5 skills=1
+OK TASK 30 title=zeta skill=doc h=2 p=1 d=4
+OK TASK 10 title=alpha skill=code h=3 p=5 d=9
+OK TASK 20 title=beta skill=qa h=4 p=3 d=7
+OK ASSIGN T10 -> E2 util=2500
+OK ASSIGN T20 -> E2 util=5833
+OK PROG T20 pct=100 state=DONE
+OK ASSIGN T30 -> E3 util=4000
+TASK 10 alpha code h=3 p=5 d=9 emp=2 pct=0 state=OPEN
+TASK 20 beta qa h=4 p=3 d=7 emp=2 pct=100 state=DONE
+TASK 30 zeta doc h=2 p=1 d=4 emp=3 pct=0 state=OPEN
+EMP 1 alice cap=8 load=0 free=8 tasks=0 util=0
+EMP 2 bob cap=12 load=3 free=9 tasks=1 util=2500
+EMP 3 cara cap=5 load=2 free=3 tasks=1 util=4000
+OVERDUE 8 count=1
+TASK 30 zeta doc h=2 p=1 d=4 emp=3 pct=0 state=OPEN
+SEARCH code count=1
+TASK 10 alpha code h=3 p=5 d=9 emp=2 pct=0 state=OPEN
+SEARCH doc count=1
+TASK 30 zeta doc h=2 p=1 d=4 emp=3 pct=0 state=OPEN
+SEARCH missing count=0
