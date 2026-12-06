@@ -1,0 +1,16 @@
+OK USER h1 2
+OK EXERCISE hx LISTEN 2
+LOG h1 hx 1 1
+LOG h1 hx 25 26
+ERR SCORE
+LOG h1 hx 4 30
+USER h1 level=2 attempts=3 points=30 avg=50 best=100 goal=0 met=0
+UNDO LOG
+UNDO LOG
+RANK 1 h1 points=1 attempts=1 avg=10
+UNDO LOG
+USER h1 level=2 attempts=0 points=0 avg=0 best=0 goal=0 met=0
+STATS users=1 exercises=1 logs=0 points=0 avg=0
+UNDO EXERCISE
+UNDO USER
+STATS users=0 exercises=0 logs=0 points=0 avg=0

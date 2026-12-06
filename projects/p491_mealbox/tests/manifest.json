@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p491_mealbox",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two dishes packed into one box, priced and summarised"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full plan-browse-pack-confirm-rank-undo workflow"
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "catalog create, duplicate rejection and multi-status listing"
+    },
+    {
+      "id": "04_func_pick_drop",
+      "tag": "functional",
+      "in_file": "cases/04_func_pick_drop.in",
+      "out_file": "cases/04_func_pick_drop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pick up to capacity, drop, re-pick and multi-step undo"
+    },
+    {
+      "id": "05_func_confirm_pricing",
+      "tag": "functional",
+      "in_file": "cases/05_func_confirm_pricing.in",
+      "out_file": "cases/05_func_confirm_pricing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "discount basis points for 2, 3 and 4 picks plus insufficient picks"
+    },
+    {
+      "id": "06_func_scheduling_slots",
+      "tag": "functional",
+      "in_file": "cases/06_func_scheduling_slots.in",
+      "out_file": "cases/06_func_scheduling_slots.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "packing arithmetic around 120 minute slot boundaries including overflow"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "six chained inverses unwind confirm, cancel, picks, box and dish"
+    },
+    {
+      "id": "08_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_list_filters.in",
+      "out_file": "cases/08_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "status filters isolate open, confirmed, cancelled and all boxes"
+    },
+    {
+      "id": "09_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_tiebreak.in",
+      "out_file": "cases/09_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal totals resolved by slot then id, with short and oversized limits"
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "revenue, floor average ticket and top-dish tie resolution"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only input produces no output and a clean exit"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive numeric thresholds swept from just-below to just-above"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative, leading-zero and overflowing numeric literals"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-pick rejection, then identical boxes resolved by id ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "early exit on QUIT and blank lines skipped before routing"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity break, duplicate skip and undo drain exercised repeatedly"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed arity, types, unknown enums and commands followed by recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing ids, duplicates and wrong-state guards with valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "large catalog, sixty boxes, confirms, cancels and repeated analytics"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create, mutate, delete, undo and query churn"
+    }
+  ]
+}

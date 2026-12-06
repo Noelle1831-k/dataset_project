@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p148_booknote",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one book, add notes and inspect listing and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full happy path including revise, rank, search and undo."
+    },
+    {
+      "id": "03_func_book_note",
+      "tag": "functional",
+      "in_file": "cases/03_func_book_note.in",
+      "out_file": "cases/03_func_book_note.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple books and kind-dependent scores across listings."
+    },
+    {
+      "id": "04_func_revise_score",
+      "tag": "functional",
+      "in_file": "cases/04_func_revise_score.in",
+      "out_file": "cases/04_func_revise_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "REVISE changes words and tag, recomputing rank and search."
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "DEL then UNDO restores the note and its stats contribution."
+    },
+    {
+      "id": "06_func_undo_book_purge",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_book_purge.in",
+      "out_file": "cases/06_func_undo_book_purge.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undoing a book insert purges its notes and history records."
+    },
+    {
+      "id": "07_func_search_prefix",
+      "tag": "functional",
+      "in_file": "cases/07_func_search_prefix.in",
+      "out_file": "cases/07_func_search_prefix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag prefix matching with longer and absent prefixes."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic tie-breaking by nid and top-k truncation."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even and odd note counts drive median and floor average."
+    },
+    {
+      "id": "10_func_tops_books",
+      "tag": "functional",
+      "in_file": "cases/10_func_tops_books.in",
+      "out_file": "cases/10_func_tops_books.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Book totals with ties ordered by bid ascending."
+    },
+    {
+      "id": "21_func_mixed_pipeline",
+      "tag": "functional",
+      "in_file": "cases/21_func_mixed_pipeline.in",
+      "out_file": "cases/21_func_mixed_pipeline.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command interleaved in one stateful pipeline."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact numeric boundaries and one-past values for every limit."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, signed, padded and oversized numeric tokens."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity store plus all-equal notes."
+    },
+    {
+      "id": "22_edge_bulk_boundary",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_bulk_boundary.in",
+      "out_file": "cases/22_edge_bulk_boundary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bulk equal-total books and empty-book stats boundaries."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream; later lines must never be processed."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines skipped, invalid lines followed by recovery, early undo exit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "control_flow",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax and argument errors with guards, then a valid trailing command."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "23_err_capacity_repeat",
+      "tag": "error_handling",
+      "in_file": "cases/23_err_capacity_repeat.in",
+      "out_file": "cases/23_err_capacity_repeat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated duplicate ids and unknown commands interleaved with recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500+ deterministic commands across books, notes and queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/revise/delete/undo churn with recovery."
+    }
+  ]
+}

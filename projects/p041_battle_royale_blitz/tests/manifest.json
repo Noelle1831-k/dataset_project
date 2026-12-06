@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p041_battle_royale_blitz",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, spawn, state, rank, stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "loot, move, attack, zone, undo round trip"
+    },
+    {
+      "id": "03_func_spawn_loot",
+      "tag": "functional",
+      "in_file": "cases/03_func_spawn_loot.in",
+      "out_file": "cases/03_func_spawn_loot.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "spawn errors and monotonic loot tiers"
+    },
+    {
+      "id": "04_func_move_clamp",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_clamp.in",
+      "out_file": "cases/04_func_move_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "clamped moves plus zone tick damage"
+    },
+    {
+      "id": "05_func_zone_shrink",
+      "tag": "functional",
+      "in_file": "cases/05_func_zone_shrink.in",
+      "out_file": "cases/05_func_zone_shrink.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "successive halving of the safe box floor"
+    },
+    {
+      "id": "06_func_attack_kill",
+      "tag": "functional",
+      "in_file": "cases/06_func_attack_kill.in",
+      "out_file": "cases/06_func_attack_kill.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "damage formula, vest reduction, kill counter"
+    },
+    {
+      "id": "07_func_undo",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo.in",
+      "out_file": "cases/07_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo counts, over-undo and stack depth"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key ordering with lexicographic ids"
+    },
+    {
+      "id": "09_func_stats_squads",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_squads.in",
+      "out_file": "cases/09_func_stats_squads.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "floor mean and distinct squad counting"
+    },
+    {
+      "id": "10_func_multi_tick",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_tick.in",
+      "out_file": "cases/10_func_multi_tick.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross command state accumulated over ticks"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hp 1/100, out of range hp, zone floor at 2"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tier zero, negative deltas, floor damage one"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single survivor and identical stat ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "lowercase commands, blank lines and QUIT stop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating guards with invalid lines interleaved"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed syntax, floats, unknown verbs"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery ops"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "600 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "interleaved add/update/del/undo/query"
+    }
+  ]
+}

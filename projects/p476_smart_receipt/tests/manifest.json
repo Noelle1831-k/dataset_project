@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p476_smart_receipt",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two receipts, inspect one and list all."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full CRUD plus ranking, stats and undo."
+    },
+    {
+      "id": "03_func_add_get",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_get.in",
+      "out_file": "cases/03_func_add_get.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create receipts and read them back."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update every mutable field."
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete then restore via undo."
+    },
+    {
+      "id": "06_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filter.in",
+      "out_file": "cases/06_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category and amount window filters."
+    },
+    {
+      "id": "07_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ranking.in",
+      "out_file": "cases/07_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ordering, ties and k truncation."
+    },
+    {
+      "id": "08_func_stat_aggregates",
+      "tag": "functional",
+      "in_file": "cases/08_func_stat_aggregates.in",
+      "out_file": "cases/08_func_stat_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean and median paths."
+    },
+    {
+      "id": "09_func_undo_layers",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_layers.in",
+      "out_file": "cases/09_func_undo_layers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layered undo across all mutations."
+    },
+    {
+      "id": "10_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_sort_ties.in",
+      "out_file": "cases/10_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lexicographic tie-break stability."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stream exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact amount, date and limit edges."
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero windows, negatives and padded ints."
+    },
+    {
+      "id": "14_edge_single",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single.in",
+      "out_file": "cases/14_edge_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record views before and after delete."
+    },
+    {
+      "id": "15_edge_ties_many",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_ties_many.in",
+      "out_file": "cases/15_edge_ties_many.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many equal amounts force rid ordering."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits remaining input."
+    },
+    {
+      "id": "17_cf_loop_guard",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_guard.in",
+      "out_file": "cases/17_cf_loop_guard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines skipped, guards alternate."
+    },
+    {
+      "id": "18_cf_alt_branches",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alt_branches.in",
+      "out_file": "cases/18_cf_alt_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved failures and successes."
+    },
+    {
+      "id": "19_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax.in",
+      "out_file": "cases/19_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity violations across commands."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors then recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed operations."
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adversarial add/update/delete/undo churn."
+    }
+  ]
+}

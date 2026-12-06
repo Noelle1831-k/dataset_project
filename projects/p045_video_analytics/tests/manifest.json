@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p045_video_analytics",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one video with two segments, list it, move and rank."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two videos, segments, movement, delete and undo restore."
+    },
+    {
+      "id": "03_func_register_and_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_and_list.in",
+      "out_file": "cases/03_func_register_and_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration and LIST ordering across multiple videos."
+    },
+    {
+      "id": "04_func_segment_windows",
+      "tag": "functional",
+      "in_file": "cases/04_func_segment_windows.in",
+      "out_file": "cases/04_func_segment_windows.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Segment window validation and duration reporting."
+    },
+    {
+      "id": "05_func_move_trace",
+      "tag": "functional",
+      "in_file": "cases/05_func_move_trace.in",
+      "out_file": "cases/05_func_move_trace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed movement accumulation and path length."
+    },
+    {
+      "id": "06_func_undo_addseg",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_addseg.in",
+      "out_file": "cases/06_func_undo_addseg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Partial undo of added segments keeps later segment ids."
+    },
+    {
+      "id": "07_func_undo_delete",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_delete.in",
+      "out_file": "cases/07_func_undo_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete then undo restores the full segment set."
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking with equal totals and durations."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean and lower median over odd/even counts."
+    },
+    {
+      "id": "10_func_rank_all_k",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_all_k.in",
+      "out_file": "cases/10_func_rank_all_k.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kind filter, top-k clamp and invalid rank arguments."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact duration/count/time boundaries and just-over cases."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed extremes, zero deltas and overflow rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single video with tied segments and full undo."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, duplicate guard and QUIT early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-store scans, clamped undo loops and topped rank."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad tokens, floats, overflow and wrong arity followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing/duplicate ids and range errors then valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic valid commands across 24 videos."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "392 interleaved add/segment/move/delete/undo queries."
+    },
+    {
+      "id": "21_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_state.in",
+      "out_file": "cases/21_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutate/delete/undo keeps cross-command state."
+    },
+    {
+      "id": "22_func_history_clamp",
+      "tag": "functional",
+      "in_file": "cases/22_func_history_clamp.in",
+      "out_file": "cases/22_func_history_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo clamping at empty history and invalid undo args."
+    }
+  ]
+}
