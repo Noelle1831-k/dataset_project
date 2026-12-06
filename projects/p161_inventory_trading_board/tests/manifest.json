@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p161_inventory_trading_board",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic initialization, listing, search, and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end listing, purchase, rating, ranking, and undo."
+    },
+    {
+      "id": "03_func_add_update_search",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update_search.in",
+      "out_file": "cases/03_func_add_update_search.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, and filtered search across categories."
+    },
+    {
+      "id": "04_func_buy_and_rank",
+      "tag": "functional",
+      "in_file": "cases/04_func_buy_and_rank.in",
+      "out_file": "cases/04_func_buy_and_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Gold transfers and revenue-based seller ranking."
+    },
+    {
+      "id": "05_func_undo_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_lifecycle.in",
+      "out_file": "cases/05_func_undo_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback restores listings and trade counters."
+    },
+    {
+      "id": "06_func_rate_and_stats",
+      "tag": "functional",
+      "in_file": "cases/06_func_rate_and_stats.in",
+      "out_file": "cases/06_func_rate_and_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer rating averages, missing-player error, and stats."
+    },
+    {
+      "id": "07_func_ratings_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_ratings_tiebreak.in",
+      "out_file": "cases/07_func_ratings_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Revenue ties resolved by rating, trades, and player id."
+    },
+    {
+      "id": "08_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_delete_undo.in",
+      "out_file": "cases/08_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion, restoration, and zero-quantity delisting."
+    },
+    {
+      "id": "09_func_search_case",
+      "tag": "functional",
+      "in_file": "cases/09_func_search_case.in",
+      "out_file": "cases/09_func_search_case.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ASCII case-insensitive matching in names and categories."
+    },
+    {
+      "id": "10_func_bulk_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_bulk_state.in",
+      "out_file": "cases/10_func_bulk_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple sellers, buyers, and partial purchases."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact zero-price, quantity, and undo-depth boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative values, zero quantities, and upper-domain rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Price ties, single-unit stack, and empty leaderboard behavior."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, invalid arity, and QUIT early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many filtered scans, updates, and batch rollback."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, integer, and command syntax."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "601 deterministic mixed marketplace operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, update, buy, delete, undo, and queries."
+    }
+  ]
+}

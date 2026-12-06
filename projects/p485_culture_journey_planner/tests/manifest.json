@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p485_culture_journey_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two sites, one trip, plan a visit and read it back."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete workflow: add, plan, rate, unplan, undo, list and aggregate."
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Catalog create, duplicate rejection, rating update and undo."
+    },
+    {
+      "id": "04_func_trip_budget",
+      "tag": "functional",
+      "in_file": "cases/04_func_trip_budget.in",
+      "out_file": "cases/04_func_trip_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget ceiling, daily 480 minute ceiling and unplan freed capacity."
+    },
+    {
+      "id": "05_func_itinerary_order",
+      "tag": "functional",
+      "in_file": "cases/05_func_itinerary_order.in",
+      "out_file": "cases/05_func_itinerary_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Visits are ordered by day, then rating descending, then site id."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Composite ranking value with fee and id tie-break plus filters."
+    },
+    {
+      "id": "07_func_filter_find",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_find.in",
+      "out_file": "cases/07_func_filter_find.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcard and typed filters with fee and rating thresholds."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor mean, lower median, spread and etiquette index over five and six sites."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo stack replays add, plan, unplan and rate in reverse order."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Site and trip id namespaces are independent and state survives queries."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output and a clean exit."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bounds accepted, one past the bound rejected."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero fees, explicit plus signs, negatives and oversized numbers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single site and trip plus identical ratings ranking by id and fee."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop immediately; guard clauses reject before mutating."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rejected attempts are skipped and later commands still apply."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command rejects missing and surplus arguments without crashing."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown kinds, duplicate ids, missing entities and range errors recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic mixed commands over forty sites and eight trips."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved plan, unplan, rate, undo, query and duplicate adds with churn."
+    }
+  ]
+}

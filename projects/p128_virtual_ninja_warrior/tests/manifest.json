@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p128_virtual_ninja_warrior",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a level, inspect state and enemy detail, then quit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete a short mission: fight, advance, rank and inspect aggregates."
+    },
+    {
+      "id": "03_func_combat_kill",
+      "tag": "functional",
+      "in_file": "cases/03_func_combat_kill.in",
+      "out_file": "cases/03_func_combat_kill.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated katana strikes kill one enemy and score it."
+    },
+    {
+      "id": "04_func_combat_chip",
+      "tag": "functional",
+      "in_file": "cases/04_func_combat_chip.in",
+      "out_file": "cases/04_func_combat_chip.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum chip damage drains energy to zero and undo recovers."
+    },
+    {
+      "id": "05_func_move_traps",
+      "tag": "functional",
+      "in_file": "cases/05_func_move_traps.in",
+      "out_file": "cases/05_func_move_traps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Movement scores distance, pays level traps on multiples of seven, and hits bounds."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A three-deep history stack replays combat and movement in reverse."
+    },
+    {
+      "id": "07_func_query_top_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_top_ties.in",
+      "out_file": "cases/07_func_query_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ranking respects threat descending with ascending id tie breaks."
+    },
+    {
+      "id": "08_func_query_range",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_range.in",
+      "out_file": "cases/08_func_query_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threat range scans include endpoints, empty ranges and inverted bounds."
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate stats track integer mean hp and totals across mutations."
+    },
+    {
+      "id": "10_func_state_cross",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_cross.in",
+      "out_file": "cases/10_func_state_cross.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combat, movement and queries share one evolving state across commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exits zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact level, energy, stealth, step and top-K thresholds including equals."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized inputs are rejected before any mutation."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single top pick and equal-threat records break ties by ascending id."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject pre-init commands and history drains to an error exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating fight and undo loops leave a stable state."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, bad integers and unknown verbs recover without killing the engine."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors for weapons, dead targets and ranges are followed by valid play."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "720 deterministic lifecycle commands across all nine levels."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, fight, move, undo and query churn."
+    },
+    {
+      "id": "21_func_undo_kill_restore",
+      "tag": "functional",
+      "in_file": "cases/21_func_undo_kill_restore.in",
+      "out_file": "cases/21_func_undo_kill_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores a killed enemy together with score and counters."
+    },
+    {
+      "id": "22_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/22_func_ranking_ties.in",
+      "out_file": "cases/22_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full ranking with duplicate threats and a post-kill re-rank."
+    }
+  ]
+}

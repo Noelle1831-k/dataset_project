@@ -1,0 +1,22 @@
+CREATE flow 2 2
+SET flow s00 0 0 0
+SET flow s01 1 1 3
+SET flow s02 0 2 6
+SET flow s03 1 3 9
+SET flow s04 0 4 1
+SET flow s05 1 5 4
+SET flow s06 0 6 7
+SET flow s07 1 7 10
+SET flow s08 0 8 2
+SET flow s09 1 9 5
+TRAIN flow 4
+PREDICT flow 0 0
+PREDICT flow 9 5
+SET flow s00 1 10 10
+PREDICT flow 0 0
+DEL flow s03
+UNDO
+TRAIN flow 7
+EVAL flow
+PREDICT flow 1
+QUIT

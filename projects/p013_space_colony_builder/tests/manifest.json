@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p013_space_colony_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize Terra, build, advance and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mars workflow with filters and undo."
+    },
+    {
+      "id": "03_func_build_upgrade",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_upgrade.in",
+      "out_file": "cases/03_func_build_upgrade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated construction and upgrades across command boundaries."
+    },
+    {
+      "id": "04_func_resource_cycle",
+      "tag": "functional",
+      "in_file": "cases/04_func_resource_cycle.in",
+      "out_file": "cases/04_func_resource_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Production, consumption and population growth over several ticks."
+    },
+    {
+      "id": "05_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_replay.in",
+      "out_file": "cases/05_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested mutation history restored in reverse order."
+    },
+    {
+      "id": "06_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_filters.in",
+      "out_file": "cases/06_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Type filters, direct lookup and missing-id checks."
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores break by ascending id; higher levels win."
+    },
+    {
+      "id": "08_func_demolish_invariant",
+      "tag": "functional",
+      "in_file": "cases/08_func_demolish_invariant.in",
+      "out_file": "cases/08_func_demolish_invariant.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Salvage removal, habitat capacity guard and rollback."
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, dominant type and aggregate score."
+    },
+    {
+      "id": "10_func_planet_hazards",
+      "tag": "functional",
+      "in_file": "cases/10_func_planet_hazards.in",
+      "out_file": "cases/10_func_planet_hazards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mars dust storms and Europa cold snaps alter tick output."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches EOF cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact resource affordability and one-unit-short failures."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero population, depleted stocks, signed zero and negative bounds."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-item colony and repeated identical score candidates."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, unknown commands and EOF without QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long tick loops, hazard branches and alternating recovery."
+    },
+    {
+      "id": "17_cf_alternating_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating_recovery.in",
+      "out_file": "cases/17_cf_alternating_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failures interleaved with successful state transitions."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing, extra, nonnumeric and unknown-syntax arguments."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Resource, identity, level, capacity, range and undo failures."
+    },
+    {
+      "id": "20_err_mixed_bad_then_good",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_mixed_bad_then_good.in",
+      "out_file": "cases/20_err_mixed_bad_then_good.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every malformed branch is followed by a valid recovery command."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 deterministic mixed commands at colony scale."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 interleaved add/update/delete/undo/query operations."
+    }
+  ]
+}

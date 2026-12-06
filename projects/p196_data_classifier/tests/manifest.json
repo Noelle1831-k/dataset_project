@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p196_data_classifier",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, label, train, predict and evaluate a tiny dataset."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upsert, undo, delete rollback and a multi-class evaluation."
+    },
+    {
+      "id": "03_func_create_set",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_set.in",
+      "out_file": "cases/03_func_create_set.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-class dataset creation and basic SET behavior."
+    },
+    {
+      "id": "04_func_upsert_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_upsert_update.in",
+      "out_file": "cases/04_func_upsert_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "SET replacement changes votes and UNDO restores the old row."
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion changes model inputs and successive UNDOs restore rows."
+    },
+    {
+      "id": "06_func_train_predict",
+      "tag": "functional",
+      "in_file": "cases/06_func_train_predict.in",
+      "out_file": "cases/06_func_train_predict.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "k=3 voting, confidence and class-distance arithmetic."
+    },
+    {
+      "id": "07_func_eval_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_eval_ranking.in",
+      "out_file": "cases/07_func_eval_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Evaluation report ordering and precision ties across classes."
+    },
+    {
+      "id": "08_func_undo_stack_multi",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_stack_multi.in",
+      "out_file": "cases/08_func_undo_stack_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO undo replay across create, set, train and delete."
+    },
+    {
+      "id": "09_func_cross_dataset",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_dataset.in",
+      "out_file": "cases/09_func_cross_dataset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Independent dataset state and training hyperparameters."
+    },
+    {
+      "id": "10_func_ties_and_ids",
+      "tag": "functional",
+      "in_file": "cases/10_func_ties_and_ids.in",
+      "out_file": "cases/10_func_ties_and_ids.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal distances elect the smallest class id deterministically."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact endpoints for k, class count, feature count and coordinates."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero, negative coordinates and large squared distances."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-row model, midpoint tie, and repeated-coordinate tie break."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and early returns for malformed command shapes."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated command loops with continue/break-style recovery paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, identifier and numeric syntax errors without termination."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures are followed by valid recovery and UNDO commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 600-plus command scale workload with mixed operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/train/eval churn across datasets."
+    }
+  ]
+}

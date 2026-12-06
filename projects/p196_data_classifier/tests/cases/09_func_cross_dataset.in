@@ -1,0 +1,15 @@
+CREATE alpha 2 2
+CREATE beta 1 2
+SET alpha a0 0 0 0
+SET alpha a1 1 4 4
+SET beta b0 0 7
+SET beta b1 1 -3
+TRAIN alpha 1
+TRAIN beta 1
+PREDICT alpha 2 2
+PREDICT beta 1
+DEL beta b1
+EVAL alpha
+UNDO
+PREDICT beta -4
+QUIT
