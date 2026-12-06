@@ -1,0 +1,16 @@
+OK ADD one 390 D
+OK ADD two 310 D
+OK UPDATE one 70 D
+OK DEL two
+TOP 1
+1 one 70 D
+STATS count=1 total=70 avg=70 min=70 max=70 S=0 A=0 B=0 C=0 D=1
+OK UNDO DEL two
+RATE two 310 D 10 90 300
+OK UNDO UPDATE one
+RATE one 390 D 90 10 300
+OK UPDATE one 350 D
+TOP 2
+1 one 350 D
+2 two 310 D
+STATS count=2 total=660 avg=330 min=310 max=350 S=0 A=0 B=0 C=0 D=2

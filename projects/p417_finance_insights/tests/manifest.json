@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p417_finance_insights",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty lines, two transactions, and a summary."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Core create-update-list-rank-undo flow."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, delete, list and aggregate."
+    },
+    {
+      "id": "04_func_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_filters.in",
+      "out_file": "cases/04_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Type, category and inclusive date filtering."
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category ranking with equal-net category tie breaks."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three inverse operations restore earlier states."
+    },
+    {
+      "id": "07_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_median.in",
+      "out_file": "cases/07_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean floor and odd/even integer medians."
+    },
+    {
+      "id": "08_func_date_leap",
+      "tag": "functional",
+      "in_file": "cases/08_func_date_leap.in",
+      "out_file": "cases/08_func_date_leap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leap-year and century date validation."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo changes both filtered listings and summaries."
+    },
+    {
+      "id": "10_func_top_k",
+      "tag": "functional",
+      "in_file": "cases/10_func_top_k.in",
+      "out_file": "cases/10_func_top_k.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-k truncation and full category order."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min/max ids, amounts, dates and category length."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and signed amounts rejected while net can be negative."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-date id ordering and equal category nets."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed QUIT is rejected; valid QUIT exits before trailing input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and missing ids exercise guard exits and undo recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every arity and scalar syntax error family, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors and empty undo followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic stateful commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add-update-undo-delete-undo churn with live reports."
+    }
+  ]
+}

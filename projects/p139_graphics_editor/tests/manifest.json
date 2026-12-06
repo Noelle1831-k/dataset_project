@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p139_graphics_editor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one layer, inspect it, list all layers and stats, then quit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise every command, then undo the last filter and re-inspect."
+    },
+    {
+      "id": "03_func_layer_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_layer_show.in",
+      "out_file": "cases/03_func_layer_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple layers with distinct aspect ratios and a SHOW for each."
+    },
+    {
+      "id": "04_func_crop_resize",
+      "tag": "functional",
+      "in_file": "cases/04_func_crop_resize.in",
+      "out_file": "cases/04_func_crop_resize.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained crops mutate parent/rev metadata; resize rescales exposure."
+    },
+    {
+      "id": "05_func_rotate",
+      "tag": "functional",
+      "in_file": "cases/05_func_rotate.in",
+      "out_file": "cases/05_func_rotate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quarter-turn sweeps plus two rejected rotation angles."
+    },
+    {
+      "id": "06_func_adjust_clamp",
+      "tag": "functional",
+      "in_file": "cases/06_func_adjust_clamp.in",
+      "out_file": "cases/06_func_adjust_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Clamping at both brightness bounds and contrast saturation."
+    },
+    {
+      "id": "07_func_annotate_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_annotate_filter.in",
+      "out_file": "cases/07_func_annotate_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Metadata annotation plus all four integer filters applied twice."
+    },
+    {
+      "id": "08_func_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo.in",
+      "out_file": "cases/08_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo calls replay snapshots back to the original layer state."
+    },
+    {
+      "id": "09_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filters.in",
+      "out_file": "cases/09_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcard, tag and prefix combinations over five layers."
+    },
+    {
+      "id": "10_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_ties.in",
+      "out_file": "cases/10_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical scores force pixels/id tie-breaking; k edges included."
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state: crops change area, filters change exposure, undo restores."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input with comments and one tiny layer."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for dims, adjust delta, font size and rotation."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative exposures stress signed STATS means and floors."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A one-layer store with k extremes and empty-history undo."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verb is skipped with an error, then QUIT stops the stream early."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated undo drains the stack, then queries and ranking rescan."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, identifier, integer and unknown-verb validation before any state."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every domain error is followed by a valid recovery command."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hundreds of layered transformations, queries and periodic undos."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creation, transforms, annotation, undo and queries."
+    }
+  ]
+}
