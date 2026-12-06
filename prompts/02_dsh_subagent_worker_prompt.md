@@ -39,7 +39,7 @@ Your job: turn ONE software task description into a substantive, compilable, det
      * `js/`: `package.json` (`{"name":"<task_id>","private":true}`) + `src/main.js`, `src/parser.js`, `src/algo.js`, `src/core.js` (run: `node src/main.js`)
      * `cpp/`: `Makefile` + `src/main.cpp`, `src/core.hpp`, `src/core.cpp`, `src/algo.hpp`, `src/algo.cpp` (builds `./build/app`)
      * `c/`: `Makefile` + `src/main.c`, `src/types.h`, `src/algo.h`, `src/algo.c`, `src/core.h`, `src/core.c` (builds `./build/app`)
-   - For C: keep pointer types simple (`Task **arr`, NOT `const Task *const *` mismatches), ALWAYS verify `src/main.c` exists, and compile with 0 `-Wall -Wextra` warnings.
+   - For C: keep pointer types simple (`Task **arr`, NOT `const Task *const *` mismatches), ALWAYS explicitly `#include <stddef.h>`, `<stdint.h>`, `<stdbool.h>`, `<stdio.h>`, `<stdlib.h>`, `<string.h>` where used, ALWAYS verify `src/main.c` exists, and compile with 0 `-Wall -Wextra` warnings.
    - Use canonical clean formatting so AST rewriters parse cleanly: `int *p` (not `int* p`), braced `if (...) { ... } else { ... }`, braced `for`/`while` loops, standard indentation.
 4. PORTABLE MAKEFILE CONTRACT (macOS Clang & Linux GCC):
    - `c/Makefile`:

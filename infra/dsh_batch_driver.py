@@ -184,6 +184,7 @@ def invoke_dsh_once(
     log_path: Path,
     append_log: bool = False,
     on_event: Any = None,
+    max_steps: int = 35,
 ) -> dict[str, Any]:
     cmd = [
         dsh_bin,
@@ -201,6 +202,7 @@ def invoke_dsh_once(
     t0 = time.perf_counter()
     mode = "a" if append_log else "w"
     timed_out = False
+    step_capped = False
     steps = 0
     cache_read_total = 0
     output_tokens_total = 0
@@ -220,9 +222,7 @@ def invoke_dsh_once(
         proc.stdin.write(prompt_text)
         proc.stdin.close()
 
-        def _watchdog() -> None:
-            nonlocal timed_out
-            timed_out = True
+        def _kill_proc() -> None:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
             except OSError:
@@ -230,6 +230,11 @@ def invoke_dsh_once(
                     proc.kill()
                 except OSError:
                     pass
+
+        def _watchdog() -> None:
+            nonlocal timed_out
+            timed_out = True
+            _kill_proc()
 
         timer = threading.Timer(timeout_sec, _watchdog)
         timer.daemon = True
@@ -253,6 +258,12 @@ def invoke_dsh_once(
                                 output_tokens_total += int(usage.get("outputTokens", 0))
                                 if on_event:
                                     on_event(steps=steps, last_tool="step_end", cache_read=cache_read_total)
+                                if max_steps > 0 and steps >= max_steps:
+                                    step_capped = True
+                                    lf.write(f"=== DSH MAX_STEPS CAP HIT ({steps} >= {max_steps}) ===\n")
+                                    lf.flush()
+                                    _kill_proc()
+                                    break
                             elif et == "tool_call":
                                 if on_event:
                                     on_event(steps=steps + 1, last_tool=str(ev.get("tool", "?")), cache_read=cache_read_total)
@@ -265,11 +276,12 @@ def invoke_dsh_once(
         elapsed = round(time.perf_counter() - t0, 2)
         with log_path.open("a", encoding="utf-8") as lf:
             lf.write(
-                f"=== DSH STREAM END (rc={proc.returncode}, timed_out={timed_out}, "
+                f"=== DSH STREAM END (rc={proc.returncode}, timed_out={timed_out}, step_capped={step_capped}, "
                 f"elapsed={elapsed}s, steps={steps}, out_tok={output_tokens_total}, cache_read={cache_read_total}) ===\n"
             )
         return {
             "timed_out": timed_out,
+            "step_capped": step_capped,
             "returncode": proc.returncode,
             "elapsed_sec": elapsed,
             "steps": steps,
@@ -282,6 +294,7 @@ def invoke_dsh_once(
             lf.write(f"\n=== DSH LAUNCH EXCEPTION: {exc} ===\n")
         return {
             "timed_out": timed_out,
+            "step_capped": step_capped,
             "returncode": -1,
             "elapsed_sec": elapsed,
             "steps": steps,
@@ -302,6 +315,7 @@ def process_one_task(
     max_retries: int,
     min_cases: int,
     on_event: Any = None,
+    max_steps: int = 35,
 ) -> dict[str, Any]:
     task_id = task["task_id"]
     log_path = log_dir / f"{task_id}.jsonl"
@@ -350,6 +364,7 @@ def process_one_task(
             log_path=log_path,
             append_log=(attempt > 0),
             on_event=on_event,
+            max_steps=max_steps,
         )
         last_gate = run_independent_gate(workspace_root, task_id, min_cases)
         if last_gate["verified_pass"]:
@@ -392,6 +407,36 @@ def process_one_task(
     }
 
 
+def git_sync_verified_batch(workspace_root: Path, task_ids: list[str], total_pass: int, extra_paths: list[str] | None = None) -> bool:
+    if not (workspace_root / ".git").is_dir():
+        return False
+    paths_to_add = [f"projects/{tid}" for tid in task_ids if (workspace_root / "projects" / tid).is_dir()]
+    paths_to_add += ["reports/generation_status.jsonl", "reports/live_progress.json"]
+    if extra_paths:
+        paths_to_add += extra_paths
+    existing = [p for p in paths_to_add if (workspace_root / p).exists()]
+    if not existing:
+        return False
+    try:
+        subprocess.run(["git", "add", "--", *existing], cwd=workspace_root, check=True, capture_output=True, text=True, timeout=60)
+        diff_check = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=workspace_root, timeout=30)
+        if diff_check.returncode == 0:
+            return True
+        msg = f"feat(dataset): add {len(task_ids)} verified 4-lang projects (total {total_pass}/500 PASS)"
+        if extra_paths and not task_ids:
+            msg = f"chore(eval): update global baseline evaluation report ({total_pass}/500 PASS)"
+        subprocess.run(["git", "commit", "-m", msg], cwd=workspace_root, check=True, capture_output=True, text=True, timeout=60)
+        push = subprocess.run(["git", "push", "origin", "main"], cwd=workspace_root, capture_output=True, text=True, timeout=180)
+        if push.returncode != 0:
+            print(f"[GIT-SYNC] push warning: {(push.stderr or push.stdout)[:300]}", flush=True)
+            return False
+        print(f"[GIT-SYNC] pushed batch ({len(task_ids)} projects, total_pass={total_pass}) -> origin/main", flush=True)
+        return True
+    except Exception as exc:
+        print(f"[GIT-SYNC] error: {exc}", flush=True)
+        return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="4-Worker DeepSeek Harness Batch Code-Data Driver")
     parser.add_argument("--workspace", type=Path, default=Path.cwd(), help="dsh-code-factory root directory")
@@ -401,8 +446,11 @@ def main() -> int:
     parser.add_argument("--concurrency", type=int, default=4, help="Parallel dsh subagent workers (default: 4)")
     parser.add_argument("--limit", type=int, default=0, help="Process at most N pending tasks (0 = all)")
     parser.add_argument("--task-timeout", type=int, default=480, help="Per-attempt wall timeout in seconds")
+    parser.add_argument("--max-steps", type=int, default=35, help="Hard cap on LLM steps per attempt (0 = unlimited)")
     parser.add_argument("--max-retries", type=int, default=1, help="Automatic targeted repair retries on failure")
     parser.add_argument("--min-cases", type=int, default=18, help="Minimum verified test cases per language")
+    parser.add_argument("--git-push-every", type=int, default=10, help="Commit & push verified PASS projects every N passes (0 = off)")
+    parser.add_argument("--final-eval", action="store_true", help="Run global smoke_runner.py baseline eval at end and push")
     parser.add_argument("--status-file", type=Path, default=Path("reports/generation_status.jsonl"))
     parser.add_argument("--progress-file", type=Path, default=Path("reports/live_progress.json"))
     args = parser.parse_args()
@@ -434,6 +482,8 @@ def main() -> int:
         return 0
 
     lock = threading.Lock()
+    git_lock = threading.Lock()
+    pending_git_pass: list[str] = []
     cursor = {"idx": 0}
     stats = {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -504,13 +554,22 @@ def main() -> int:
                 max_retries=args.max_retries,
                 min_cases=args.min_cases,
                 on_event=_on_ev,
+                max_steps=args.max_steps,
             )
+            batch_to_push: list[str] = []
+            total_pass_now = 0
             with lock:
                 with status_path.open("a", encoding="utf-8") as sf:
                     sf.write(json.dumps(res, ensure_ascii=False) + "\n")
                 stats["completed_this_run"] += 1
                 if res["status"] == "PASS":
                     stats["pass_this_run"] += 1
+                    if args.git_push_every > 0:
+                        pending_git_pass.append(res["task_id"])
+                        if len(pending_git_pass) >= args.git_push_every:
+                            batch_to_push = list(pending_git_pass)
+                            pending_git_pass.clear()
+                            total_pass_now = stats["already_pass_before_run"] + stats["pass_this_run"]
                 elif res["status"] == "PARTIAL_FAIL":
                     stats["partial_fail_this_run"] += 1
                 else:
@@ -523,11 +582,51 @@ def main() -> int:
                 f"wm_sites={res['wm_sites']} notes={res['notes'][:80]}",
                 flush=True,
             )
+            if batch_to_push:
+                with git_lock:
+                    git_sync_verified_batch(ws, batch_to_push, total_pass_now)
 
     with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
         futs = [pool.submit(worker_loop, slot) for slot in range(args.concurrency)]
         for fut in as_completed(futs):
             fut.result()
+
+    total_pass_final = stats["already_pass_before_run"] + stats["pass_this_run"]
+    if args.git_push_every > 0 and pending_git_pass:
+        with git_lock:
+            git_sync_verified_batch(ws, pending_git_pass, total_pass_final)
+            pending_git_pass.clear()
+
+    if args.final_eval:
+        print("[DSH-DRIVER] Running final global smoke_runner.py --root projects --all-langs --audit-wm ...", flush=True)
+        subprocess.run(
+            [
+                sys.executable,
+                str(ws / "infra" / "smoke_runner.py"),
+                "--root",
+                str(ws / "projects"),
+                "--all-langs",
+                "--audit-wm",
+                "--workers",
+                "8",
+                "--out",
+                str(ws / "reports" / "baseline_eval"),
+            ],
+            cwd=ws,
+            check=False,
+        )
+        if args.git_push_every > 0:
+            with git_lock:
+                git_sync_verified_batch(
+                    ws,
+                    [],
+                    total_pass_final,
+                    extra_paths=[
+                        "reports/baseline_eval/summary.md",
+                        "reports/baseline_eval/summary.json",
+                        "reports/baseline_eval/per_project.csv",
+                    ],
+                )
 
     total_wall = round(time.perf_counter() - run_t0, 1)
     print(
