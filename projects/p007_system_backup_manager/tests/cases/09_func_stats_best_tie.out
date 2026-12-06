@@ -1,0 +1,9 @@
+CREATE V1 name=a size=100 comp=0 gain=0
+CREATE V2 name=b size=100 comp=0 gain=0
+BACKUP V1 S1 kind=full stored=10 saving=0
+BACKUP V2 S1 kind=full stored=10 saving=0
+BACKUP V2 S2 kind=incr stored=10 saving=0
+BACKUP V1 S2 kind=incr stored=10 saving=0
+STATS volumes=2 snaps=4 logical=40 stored=40 best=V1
+  V1 name=a comp=0 snaps=2 logical=20 saving=0 *
+  V2 name=b comp=0 snaps=2 logical=20 saving=0 -

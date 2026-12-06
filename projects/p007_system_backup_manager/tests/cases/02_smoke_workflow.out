@@ -1,0 +1,8 @@
+CREATE V1 name=web size=8000 comp=1 gain=2800
+SNAP V1 S1 kind=full stored=195 saving=105
+SNAP V1 S2 kind=incr stored=32 saving=18
+SNAP V1 S3 kind=incr stored=45 saving=25
+RESTORE V1 S2 cost=50 kind=incr ok=1 ck=1600
+RESTORE V1 S3 cost=102 kind=incr ok=1 ck=3232
+STATS volumes=1 snaps=3 logical=420 stored=272 best=V1
+  V1 name=web comp=1 snaps=3 logical=420 saving=148 *

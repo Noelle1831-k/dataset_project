@@ -1,0 +1,18 @@
+CREATE V1 name=a size=10 comp=1 gain=4
+ERR DUP
+ERR NOTFOUND
+ERR NOTFOUND
+ERR KIND
+ERR STATE
+ERR SNAP
+ERR RANGE
+CREATE V2 name=b size=11 comp=0 gain=0
+BACKUP V2 S1 kind=full stored=4 saving=0
+ERR SNAP
+STATS volumes=2 snaps=1 logical=4 stored=4 best=V1
+  V1 name=a comp=1 snaps=0 logical=0 saving=0 *
+  V2 name=b comp=0 snaps=1 logical=4 saving=0 -
+UNDO ok
+STATS volumes=2 snaps=0 logical=0 stored=0 best=V1
+  V1 name=a comp=1 snaps=0 logical=0 saving=0 *
+  V2 name=b comp=0 snaps=0 logical=0 saving=0 -

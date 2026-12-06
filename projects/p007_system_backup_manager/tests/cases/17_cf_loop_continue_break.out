@@ -1,0 +1,25 @@
+CREATE V1 name=a size=10 comp=1 gain=4
+CREATE V2 name=b size=20 comp=0 gain=0
+ERR STATE
+SNAP V1 S1 kind=full stored=1 saving=2
+SNAP V1 S2 kind=incr stored=2 saving=2
+SNAP V1 S3 kind=incr stored=3 saving=2
+SNAP V1 S4 kind=incr stored=3 saving=3
+SNAP V1 S5 kind=incr stored=4 saving=3
+LIST V1 n=5 total=25 stored=13
+  S5 kind=incr label=I3 stored=4 saving=3
+  S4 kind=incr label=I2 stored=3 saving=3
+  ... 3 more
+LIST V1 n=5 total=25 stored=13
+  S5 kind=incr label=I3 stored=4 saving=3
+  S4 kind=incr label=I2 stored=3 saving=3
+  S3 kind=incr label=I1 stored=3 saving=2
+  S2 kind=incr label=I0 stored=2 saving=2
+  S1 kind=full label=F stored=1 saving=2
+BACKUP V2 S1 kind=full stored=0 saving=0
+LIST V1 n=5 total=25 stored=13
+  S5 kind=incr label=I3 stored=4 saving=3
+  S4 kind=incr label=I2 stored=3 saving=3
+  S3 kind=incr label=I1 stored=3 saving=2
+  S2 kind=incr label=I0 stored=2 saving=2
+  S1 kind=full label=F stored=1 saving=2

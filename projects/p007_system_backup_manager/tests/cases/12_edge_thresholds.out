@@ -1,0 +1,16 @@
+CREATE V1 name=a size=1000000000 comp=1 gain=350000000
+CREATE V2 name=b size=0 comp=0 gain=0
+BACKUP V1 S1 kind=full stored=0 saving=0
+SNAP V1 S2 kind=full stored=1300000000 saving=700000000
+LIST V1 n=2 total=2000000000 stored=1300000000
+  S2 kind=full label=F stored=1300000000 saving=700000000
+  ... 1 more
+LIST V1 n=2 total=2000000000 stored=1300000000
+  S2 kind=full label=F stored=1300000000 saving=700000000
+  S1 kind=full label=F stored=0 saving=0
+LIST V1 n=2 total=2000000000 stored=1300000000
+  S2 kind=full label=F stored=1300000000 saving=700000000
+  S1 kind=full label=F stored=0 saving=0
+ERR RANGE
+ERR RANGE
+BACKUP V1 S3 kind=incr stored=1300000000 saving=700000000

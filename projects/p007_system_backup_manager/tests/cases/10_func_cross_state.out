@@ -1,0 +1,14 @@
+CREATE V1 name=a size=10 comp=1 gain=4
+BACKUP V1 S1 kind=full stored=650 saving=350
+UNDO ok
+CREATE V2 name=b size=20 comp=1 gain=7
+BACKUP V2 S1 kind=full stored=650 saving=350
+STATS volumes=2 snaps=1 logical=1000 stored=650 best=V2
+  V1 name=a comp=1 snaps=0 logical=0 saving=0 -
+  V2 name=b comp=1 snaps=1 logical=1000 saving=350 *
+CREATE V3 name=c size=30 comp=1 gain=11
+BACKUP V3 S1 kind=full stored=649 saving=350
+STATS volumes=3 snaps=2 logical=1999 stored=1299 best=V2
+  V1 name=a comp=1 snaps=0 logical=0 saving=0 -
+  V2 name=b comp=1 snaps=1 logical=1000 saving=350 *
+  V3 name=c comp=1 snaps=1 logical=999 saving=350 -

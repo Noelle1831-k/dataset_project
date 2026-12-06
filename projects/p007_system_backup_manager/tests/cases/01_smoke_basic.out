@@ -1,0 +1,11 @@
+CREATE V1 name=sys size=1000 comp=0 gain=0
+CREATE V2 name=docs size=2500 comp=1 gain=875
+BACKUP V1 S1 kind=full stored=100 saving=0
+BACKUP V1 S2 kind=incr stored=40 saving=0
+RESTORE V1 S1 cost=100 kind=full ok=1 ck=3200
+LIST V1 n=2 total=140 stored=140
+  S2 kind=incr label=I0 stored=40 saving=0
+  S1 kind=full label=F stored=100 saving=0
+STATS volumes=2 snaps=2 logical=140 stored=140 best=V1
+  V1 name=sys comp=0 snaps=2 logical=140 saving=0 *
+  V2 name=docs comp=1 snaps=0 logical=0 saving=0 -

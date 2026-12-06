@@ -1,0 +1,21 @@
+CREATE V1 name=a size=50 comp=1 gain=18
+BACKUP V1 S1 kind=full stored=7 saving=4
+BACKUP V1 S2 kind=incr stored=14 saving=8
+BACKUP V1 S3 kind=incr stored=21 saving=12
+BACKUP V1 S4 kind=incr stored=28 saving=16
+BACKUP V1 S5 kind=incr stored=35 saving=20
+BACKUP V1 S6 kind=incr stored=42 saving=24
+BACKUP V1 S7 kind=incr stored=50 saving=27
+UNDO ok
+LIST V1 n=6 total=231 stored=147
+  S6 kind=incr label=I4 stored=42 saving=24
+  S5 kind=incr label=I3 stored=35 saving=20
+  S4 kind=incr label=I2 stored=28 saving=16
+  S3 kind=incr label=I1 stored=21 saving=12
+  S2 kind=incr label=I0 stored=14 saving=8
+  S1 kind=full label=F stored=7 saving=4
+UNDO ok
+STATS volumes=1 snaps=5 logical=165 stored=105 best=V1
+  V1 name=a comp=1 snaps=5 logical=165 saving=60 *
+UNDO ok
+UNDO ok

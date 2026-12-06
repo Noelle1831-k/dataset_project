@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p007_system_backup_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, backup, restore, list, stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "explicit full/incr chain then restore"
+    },
+    {
+      "id": "03_func_create_validations",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_validations.in",
+      "out_file": "cases/03_func_create_validations.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create ids, dup, comp flag"
+    },
+    {
+      "id": "04_func_backup_kinds",
+      "tag": "functional",
+      "in_file": "cases/04_func_backup_kinds.in",
+      "out_file": "cases/04_func_backup_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "backup auto kind full then incr"
+    },
+    {
+      "id": "05_func_snap_chain_labels",
+      "tag": "functional",
+      "in_file": "cases/05_func_snap_chain_labels.in",
+      "out_file": "cases/05_func_snap_chain_labels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "snap explicit kinds and labels"
+    },
+    {
+      "id": "06_func_restore_cost",
+      "tag": "functional",
+      "in_file": "cases/06_func_restore_cost.in",
+      "out_file": "cases/06_func_restore_cost.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "restore cost through incr chain vs full"
+    },
+    {
+      "id": "07_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_rollback.in",
+      "out_file": "cases/07_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo over create/backup/snap"
+    },
+    {
+      "id": "08_func_list_limit",
+      "tag": "functional",
+      "in_file": "cases/08_func_list_limit.in",
+      "out_file": "cases/08_func_list_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "list limit trimming"
+    },
+    {
+      "id": "09_func_stats_best_tie",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_best_tie.in",
+      "out_file": "cases/09_func_stats_best_tie.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stats best tie by id"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create after undo reuses ids, comp impact"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty / whitespace only"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "limit 1/50/51, items 0, size caps"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative and huge numbers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single volume restore of zero items"
+    },
+    {
+      "id": "15_edge_undo_empty_stack",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_undo_empty_stack.in",
+      "out_file": "cases/15_edge_undo_empty_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo on empty history"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses short-circuit"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "list window loop with continue"
+    },
+    {
+      "id": "18_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating.in",
+      "out_file": "cases/18_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating if/else branches"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad syntax/arity/types followed by recovery"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domains and recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 mixed deterministic commands"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn add/del/undo/query"
+    }
+  ]
+}

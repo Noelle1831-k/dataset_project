@@ -1,0 +1,10 @@
+CREATE V1 name=a size=100 comp=1 gain=35
+BACKUP V1 S1 kind=full stored=58 saving=32
+BACKUP V1 S2 kind=incr stored=52 saving=28
+BACKUP V1 S3 kind=incr stored=45 saving=25
+SNAP V1 S4 kind=full stored=39 saving=21
+SNAP V1 S5 kind=incr stored=32 saving=18
+RESTORE V1 S1 cost=90 kind=full ok=1 ck=2880
+RESTORE V1 S3 cost=122 kind=incr ok=1 ck=3852
+RESTORE V1 S4 cost=157 kind=full ok=1 ck=4927
+RESTORE V1 S5 cost=50 kind=incr ok=1 ck=1600

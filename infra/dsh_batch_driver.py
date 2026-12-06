@@ -545,7 +545,7 @@ def main() -> int:
             res = process_one_task(
                 worker_slot=slot_id,
                 task=task,
-                prefix=prefix,
+                prefix=extract_immutable_prefix(ws / "prompts" / "02_dsh_subagent_worker_prompt.md"),
                 workspace_root=ws,
                 dsh_bin=args.dsh_bin,
                 patch_path=patch_path,

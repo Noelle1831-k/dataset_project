@@ -101,26 +101,23 @@ EXACT INLINE JSON SCHEMAS (do NOT inspect `infra/` to look these up!):
   `{"schema_version":"2.0","task_id":"<task_id>","default_timeout_ms":2000,"float_tol":null,"cases":[{"id":"01_smoke_basic","tag":"smoke","in_file":"cases/01_smoke_basic.in","out_file":"cases/01_smoke_basic.out","expected_exit_code":0,"timeout_ms":2000,"description":"..."}]}`
   (Valid `tag` values: `"smoke"`, `"functional"`, `"boundary"`, `"control_flow"`, `"error_handling"`, `"stress"`. `in_file`/`out_file` are relative to `tests/`. `smoke_runner.py --record-oracle` runs `py/src/main.py` on each `in_file` and writes `out_file` automatically!)
 
-[4. ULTRA-FAST 5-STEP EXECUTION PROTOCOL (One Compact Chunk per Step — Never Exceed 12K Output Tokens!)]
-CRITICAL: Keep each `bash` heredoc step focused on ONE chunk (~2,000–3,500 output tokens) so you NEVER hit the 12,288 completion-token cap. Do NOT read any existing repo files before Step 1.
-- **STEP 1 (Spec + Python Reference — FIRST TOOL CALL)**:
-  In ONE `bash` call, create `<TARGET_DIR>/meta.json`, `<TARGET_DIR>/spec.md`, and `<TARGET_DIR>/py/src/{models.py,algo.py,core.py,main.py}`.
-- **STEP 2 (Deterministic Test Generator + Python Oracle Recording)**:
-  In ONE `bash` call, create `<TARGET_DIR>/tests/gen_cases.py` (producing 20–24 hard `.in` files + `tests/manifest.json`), then immediately run:
-  `python3 <TARGET_DIR>/tests/gen_cases.py && python3 infra/smoke_runner.py --record-oracle --project <TARGET_DIR>`
-  Verify `"ok": true` and `recorded_cases >= 20`.
-- **STEP 3 (Port JavaScript)**:
-  In ONE `bash` call, create `<TARGET_DIR>/js/package.json` and `<TARGET_DIR>/js/src/{parser.js,algo.js,core.js,main.js}`.
-- **STEP 4 (Port C++)**:
-  In ONE `bash` call, create `<TARGET_DIR>/cpp/Makefile` and `<TARGET_DIR>/cpp/src/{algo.hpp,algo.cpp,core.hpp,core.cpp,main.cpp}`.
-- **STEP 5 (Port C + Full 4-Language Unified Gate)**:
-  In ONE `bash` call, create `<TARGET_DIR>/c/Makefile` and `<TARGET_DIR>/c/src/{types.h,algo.h,algo.c,core.h,core.c,main.c}` (use `realloc`/checked bounds, `snprintf`, `free`, zero `-Wall -Wextra` warnings), then immediately run:
-  `python3 infra/smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`
-  (NEVER pass `--out` or create extra report folders inside `<TARGET_DIR>`!)
-  If `"all_passed": true` -> STOP immediately and return the strict JSON result!
-- **STEP 6–7 (STRICT REPAIR BUDGET: MAX 2 ROUNDS)**:
-  If any language fails, fix ONLY the failing language(s) using the exact compiler error or diff from `smoke_runner.py`, then re-run `smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`.
-  NEVER delete or weaken test cases to pass. If still failing after 2 repair rounds, STOP immediately and return `"status": "PARTIAL_FAIL"` with concise diagnostics.
+[4. HIGH-REASONING-SAFE EXECUTION PROTOCOL (1–2 Files per Step — NEVER Hit the 12,288 Token Cap!)]
+CRITICAL OUTPUT-BUDGET RULE: This gateway has a hard `12,288` completion-token ceiling shared between reasoning AND tool output!
+- **NEVER** cram 4–6 large source files into one huge `bash` heredoc (that causes `max-tokens` truncation or JSON-escaping errors!).
+- Instead, use **clean native file-write tool calls (or tiny 1–2 file batches, ≤ 2,500 code tokens per step)** so high-effort reasoning ALWAYS finishes cleanly with zero truncation!
+- Follow this exact lean sequence (no pre-exploration of `infra/` or other projects!):
+  1. **Phase A — Spec & Python Reference**: Write `meta.json` + `spec.md`, then write `py/src/{models.py,algo.py}` and `py/src/{core.py,main.py}` (1–2 files per step).
+  2. **Phase B — Hard Test Generator & Python Oracle**: Write `tests/gen_cases.py` (20–24 cases across all 6 tags), then run ONE `bash` command:
+     `python3 <TARGET_DIR>/tests/gen_cases.py && python3 infra/smoke_runner.py --record-oracle --project <TARGET_DIR>`
+     Confirm `"ok": true` and `recorded_cases >= 20`.
+  3. **Phase C — Port JavaScript**: Write `js/package.json` + `js/src/{parser.js,algo.js}`, then `js/src/{core.js,main.js}`.
+  4. **Phase D — Port C++**: Write `cpp/Makefile` + `cpp/src/{algo.hpp,algo.cpp}`, then `cpp/src/{core.hpp,core.cpp,main.cpp}`.
+  5. **Phase E — Port C**: Write `c/Makefile` + `c/src/{types.h,algo.h,algo.c}`, then `c/src/{core.h,core.c,main.c}`.
+  6. **Phase F — Unified 4-Language Gate**: Run ONE `bash` command:
+     `python3 infra/smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`
+     (NEVER pass `--out` or create extra report folders inside `<TARGET_DIR>`!)
+     If `"all_passed": true` -> STOP immediately and return the strict JSON result!
+  7. **Phase G — Targeted Repair (MAX 2 ROUNDS)**: If any language fails, fix ONLY the failing file(s) using the exact compiler error or unified diff from `smoke_runner.py`, then re-run `smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`. NEVER delete or weaken test cases. If still failing after 2 repair rounds, return `"status": "PARTIAL_FAIL"`.
 
 [REQUIRED FINAL OUTPUT — STRICT JSON]
 Return ONLY a JSON object matching this schema:

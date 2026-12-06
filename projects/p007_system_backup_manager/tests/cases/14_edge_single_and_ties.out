@@ -1,0 +1,12 @@
+CREATE V1 name=a size=1 comp=1 gain=1
+SNAP V1 S1 kind=full stored=0 saving=0
+SNAP V1 S2 kind=incr stored=0 saving=0
+RESTORE V1 S2 cost=0 kind=incr ok=0 ck=0
+LIST V1 n=2 total=0 stored=0
+  S2 kind=incr label=I0 stored=0 saving=0
+  S1 kind=full label=F stored=0 saving=0
+STATS volumes=1 snaps=2 logical=0 stored=0 best=V1
+  V1 name=a comp=1 snaps=2 logical=0 saving=0 *
+UNDO ok
+STATS volumes=1 snaps=1 logical=0 stored=0 best=V1
+  V1 name=a comp=1 snaps=1 logical=0 saving=0 *

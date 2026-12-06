@@ -1,0 +1,14 @@
+CREATE V1 name=a size=10 comp=0 gain=0
+ERR DUP
+CREATE V2 name=b size=12 comp=0 gain=0
+BACKUP V1 S1 kind=full stored=5 saving=0
+ERR NOTFOUND
+BACKUP V1 S2 kind=incr stored=5 saving=0
+BACKUP V1 S3 kind=incr stored=6 saving=0
+BACKUP V1 S4 kind=incr stored=6 saving=0
+BACKUP V1 S5 kind=incr stored=7 saving=0
+ERR KIND
+SNAP V1 S6 kind=incr stored=5 saving=0
+ERR NOTFOUND
+ERR SNAP
+ERR SNAP
