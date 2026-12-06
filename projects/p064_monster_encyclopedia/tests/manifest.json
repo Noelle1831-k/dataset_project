@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p064_monster_encyclopedia",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two adds, detail lookups and global/family stat lines."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, update, defeat, search, undo and re-stat in one session."
+    },
+    {
+      "id": "03_func_add_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_query.in",
+      "out_file": "cases/03_func_add_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Insert three archetypes and read each detail record back."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every update field is exercised, including rejected values."
+    },
+    {
+      "id": "05_func_defeat_ledger",
+      "tag": "functional",
+      "in_file": "cases/05_func_defeat_ledger.in",
+      "out_file": "cases/05_func_defeat_ledger.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reward ledger accumulates once per monster and unwinds on undo."
+    },
+    {
+      "id": "06_func_search_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_search_filters.in",
+      "out_file": "cases/06_func_search_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Family, tier range and limit predicates over the full store."
+    },
+    {
+      "id": "07_func_sort_tiebreaks",
+      "tag": "functional",
+      "in_file": "cases/07_func_sort_tiebreaks.in",
+      "out_file": "cases/07_func_sort_tiebreaks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal threats and rewards force explicit id and name tie-breaks."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four-step mutation chain replayed backwards, one snapshot at a time."
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor mean, lower median, extremes and dominant-family ties."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Defeat ledger, reward edit and undo interact across commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive tier/hp limits, limit 0 versus 200, and just-outside rejects."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero stat records, negative tokens, oversized ids and recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Singleton state plus identical threat, reward, name and family counts."
+    },
+    {
+      "id": "21_edge_capacity_full",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_capacity_full.in",
+      "out_file": "cases/21_edge_capacity_full.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceiling at 200 records, then undo frees exactly two slots."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject malformed lines; QUIT stops before later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scan truncation, inverted ranges and repeated undo drain the stack."
+    },
+    {
+      "id": "22_cf_undo_underflow",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_undo_underflow.in",
+      "out_file": "cases/22_cf_undo_underflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo on empty history, double defeat and full unwind recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, token shape, field name and sort-mode failures then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every numeric domain boundary rejects before a valid tail recovers."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "150 seeded records plus 450 mixed queries, updates, defeats and searches."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 interleaved adds, edits, defeats, undos and malformed junk commands."
+    }
+  ]
+}

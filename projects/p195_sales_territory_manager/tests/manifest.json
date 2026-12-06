@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p195_sales_territory_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two reps and two territories then query."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full assign-record-rank-stats workflow."
+    },
+    {
+      "id": "03_func_rep_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_rep_lifecycle.in",
+      "out_file": "cases/03_func_rep_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rep add, duplicate, toggle, delete and lookup."
+    },
+    {
+      "id": "04_func_terr_crud",
+      "tag": "functional",
+      "in_file": "cases/04_func_terr_crud.in",
+      "out_file": "cases/04_func_terr_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Territory create, duplicate guard and listings."
+    },
+    {
+      "id": "05_func_assign_conflict",
+      "tag": "functional",
+      "in_file": "cases/05_func_assign_conflict.in",
+      "out_file": "cases/05_func_assign_conflict.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Assignment conflicts, inactive reps and unassign."
+    },
+    {
+      "id": "06_func_record_adjust",
+      "tag": "functional",
+      "in_file": "cases/06_func_record_adjust.in",
+      "out_file": "cases/06_func_record_adjust.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sales records including negative corrections."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties, zero quota ordering and truncation."
+    },
+    {
+      "id": "08_func_stats_region",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_region.in",
+      "out_file": "cases/08_func_stats_region.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate stats globally and per region."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained undo, short history and replay after undo."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores assignments and sales together."
+    },
+    {
+      "id": "21_func_query_region",
+      "tag": "functional",
+      "in_file": "cases/21_func_query_region.in",
+      "out_file": "cases/21_func_query_region.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Region scan filters, merges and reports."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact quota, amount and rank thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed tokens, leading zeros and exact zero floors."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity plus lexicographic tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase commands, blank lines and QUIT short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops skip non-matching rows and stop at limits."
+    },
+    {
+      "id": "22_cf_short_circuit",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_short_circuit.in",
+      "out_file": "cases/22_cf_short_circuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compound guards evaluated in a fixed order."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands, arg counts and identifier limits."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic mixed commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved churn with undo storms."
+    }
+  ]
+}

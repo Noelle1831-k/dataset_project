@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p183_data_anomaly_explorer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add three points and read every basic view"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mixed metrics with update delete undo"
+    },
+    {
+      "id": "03_func_add_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_query.in",
+      "out_file": "cases/03_func_add_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add then query each metric and wildcard"
+    },
+    {
+      "id": "04_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_delete.in",
+      "out_file": "cases/04_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "updates crossing zero then deletes"
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "four stacked undos drain the history"
+    },
+    {
+      "id": "06_func_range_bounds",
+      "tag": "functional",
+      "in_file": "cases/06_func_range_bounds.in",
+      "out_file": "cases/06_func_range_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive and open range windows"
+    },
+    {
+      "id": "07_func_scan_thresholds",
+      "tag": "functional",
+      "in_file": "cases/07_func_scan_thresholds.in",
+      "out_file": "cases/07_func_scan_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score equality at every scan threshold"
+    },
+    {
+      "id": "08_func_top_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_tiebreak.in",
+      "out_file": "cases/08_func_top_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal deviations fall back to id order"
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "lower median and mad on even and odd sizes"
+    },
+    {
+      "id": "10_func_wildcard_metric",
+      "tag": "functional",
+      "in_file": "cases/10_func_wildcard_metric.in",
+      "out_file": "cases/10_func_wildcard_metric.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "wildcard aggregation across all metrics"
+    },
+    {
+      "id": "11_func_capacity_rollback",
+      "tag": "functional",
+      "in_file": "cases/11_func_capacity_rollback.in",
+      "out_file": "cases/11_func_capacity_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity errors then undo restores slots"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty stdin produces no output"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "range and scan equality sweeps"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "extremes and truncation toward zero"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single point store and tied values"
+    },
+    {
+      "id": "16_edge_bp_extremes",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_bp_extremes.in",
+      "out_file": "cases/16_edge_bp_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basis point and count limits"
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "quit short circuit and blank line skips"
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "many narrow scans force skip branches"
+    },
+    {
+      "id": "19_cf_nested_branching",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_nested_branching.in",
+      "out_file": "cases/19_cf_nested_branching.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating guard failures and recovery"
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity type and identifier rejections"
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid work"
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic mixed operations at scale"
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn with undo storms"
+    }
+  ]
+}
