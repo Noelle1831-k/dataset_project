@@ -54,7 +54,7 @@ def load_queue(queue_path: Path) -> list[dict[str, Any]]:
     return tasks
 
 
-def load_completed_ids(status_path: Path) -> set[str]:
+def load_completed_ids(status_path: Path, min_primary_files: int = 8) -> set[str]:
     done: set[str] = set()
     if not status_path.is_file():
         return done
@@ -66,7 +66,9 @@ def load_completed_ids(status_path: Path) -> set[str]:
             try:
                 row = json.loads(line)
                 if row.get("status") == "PASS":
-                    done.add(str(row["task_id"]))
+                    pf = row.get("substantive_primary_files") or {}
+                    if len(pf) == 4 and all(int(v) >= min_primary_files for v in pf.values()):
+                        done.add(str(row["task_id"]))
             except json.JSONDecodeError:
                 continue
     return done
@@ -98,7 +100,7 @@ def build_worker_prompt(prefix: str, workspace_root: Path, task: dict[str, Any],
             "",
             "[TARGETED REPAIR MODE]",
             "An existing partial implementation is already in TARGET_DIR, but independent verification failed.",
-            "Fix ONLY the failing language(s) / missing files / low case count (< 18 cases) shown below, WITHOUT weakening tests:",
+            "Fix ONLY the failing language(s) / missing files / <8 substantive primary files / low case count (< 18 cases) shown below, WITHOUT weakening tests:",
             repair_context,
             "Re-run `python3 infra/smoke_runner.py --project projects/" + task["task_id"] + " --all-langs --audit-wm` until `all_passed: true`, then return the strict JSON result.",
         ]
@@ -107,7 +109,7 @@ def build_worker_prompt(prefix: str, workspace_root: Path, task: dict[str, Any],
     return "\n".join(parts)
 
 
-def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int) -> dict[str, Any]:
+def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int, min_primary_files: int = 8) -> dict[str, Any]:
     proj_dir = workspace_root / "projects" / task_id
     if not proj_dir.is_dir():
         return {"verified_pass": False, "reason": "missing_project_dir", "gate": None}
@@ -120,6 +122,8 @@ def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int) -> 
             str(proj_dir),
             "--all-langs",
             "--audit-wm",
+            "--min-primary-files",
+            str(min_primary_files),
         ],
         cwd=workspace_root,
         capture_output=True,
@@ -143,6 +147,7 @@ def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int) -> 
     wm_sites = {lg: info.get("wm_candidate_sites", 0) for lg, info in langs.items()}
     wm_fams = {lg: info.get("wm_active_families", 0) for lg, info in langs.items()}
     locs = {lg: info.get("loc", 0) for lg, info in langs.items()}
+    prim_files = {lg: info.get("substantive_primary_files", 0) for lg, info in langs.items()}
 
     if all_passed and len(langs_passed) == 4 and cases_per_lang >= min_cases:
         return {
@@ -154,6 +159,7 @@ def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int) -> 
             "wm_sites": wm_sites,
             "wm_families": wm_fams,
             "locs": locs,
+            "substantive_primary_files": prim_files,
             "gate": gate,
         }
 
@@ -171,6 +177,7 @@ def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int) -> 
         "wm_sites": wm_sites,
         "wm_families": wm_fams,
         "locs": locs,
+        "substantive_primary_files": prim_files,
         "gate": gate,
     }
 
@@ -316,13 +323,14 @@ def process_one_task(
     min_cases: int,
     on_event: Any = None,
     max_steps: int = 35,
+    min_primary_files: int = 8,
 ) -> dict[str, Any]:
     task_id = task["task_id"]
     log_path = log_dir / f"{task_id}.jsonl"
     t_start = time.perf_counter()
 
     # Fast check: if directory already exists and passes gate, skip invoking LLM!
-    pre = run_independent_gate(workspace_root, task_id, min_cases)
+    pre = run_independent_gate(workspace_root, task_id, min_cases, min_primary_files)
     if pre["verified_pass"]:
         return {
             "task_id": task_id,
@@ -337,14 +345,15 @@ def process_one_task(
             "wm_sites": pre["wm_sites"],
             "wm_families": pre["wm_families"],
             "locs": pre["locs"],
+            "substantive_primary_files": pre["substantive_primary_files"],
             "notes": "already_verified_on_disk",
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         }
 
     repair_context = ""
-    # Smart resume: if partial work already exists on disk (with py passing or tests present),
-    # jump straight into targeted repair mode instead of regenerating from scratch!
-    if pre.get("gate") is not None and (pre.get("langs_passed") or []):
+    # Smart resume: if partial work already exists on disk (with tests or some langs present),
+    # pass exact diagnostics (including DEP_VIOLATION for <8 primary files) into targeted upgrade/repair!
+    if pre.get("gate") is not None and (pre.get("cases_per_lang", 0) >= min_cases or (pre.get("langs_passed") or [])):
         gate_json = json.dumps(pre["gate"], ensure_ascii=False, indent=2)
         repair_context = f"Reason: {pre.get('reason')}\nSmoke runner output:\n{gate_json[:3000]}"
 
@@ -366,7 +375,7 @@ def process_one_task(
             on_event=on_event,
             max_steps=max_steps,
         )
-        last_gate = run_independent_gate(workspace_root, task_id, min_cases)
+        last_gate = run_independent_gate(workspace_root, task_id, min_cases, min_primary_files)
         if last_gate["verified_pass"]:
             return {
                 "task_id": task_id,
@@ -381,6 +390,7 @@ def process_one_task(
                 "wm_sites": last_gate["wm_sites"],
                 "wm_families": last_gate["wm_families"],
                 "locs": last_gate["locs"],
+                "substantive_primary_files": last_gate["substantive_primary_files"],
                 "notes": "verified_ok",
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             }
@@ -402,6 +412,7 @@ def process_one_task(
         "wm_sites": last_gate.get("wm_sites", {}),
         "wm_families": last_gate.get("wm_families", {}),
         "locs": last_gate.get("locs", {}),
+        "substantive_primary_files": last_gate.get("substantive_primary_files", {}),
         "notes": f"{last_gate.get('reason', 'unknown')} | dsh_rc={last_dsh.get('returncode')} timeout={last_dsh.get('timed_out')}",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
     }
@@ -449,6 +460,7 @@ def main() -> int:
     parser.add_argument("--max-steps", type=int, default=35, help="Hard cap on LLM steps per attempt (0 = unlimited)")
     parser.add_argument("--max-retries", type=int, default=1, help="Automatic targeted repair retries on failure")
     parser.add_argument("--min-cases", type=int, default=18, help="Minimum verified test cases per language")
+    parser.add_argument("--min-primary-files", type=int, default=8, help="Minimum substantive primary (.py/.js/.c/.cpp) files per language")
     parser.add_argument("--git-push-every", type=int, default=10, help="Commit & push verified PASS projects every N passes (0 = off)")
     parser.add_argument("--final-eval", action="store_true", help="Run global smoke_runner.py baseline eval at end and push")
     parser.add_argument("--status-file", type=Path, default=Path("reports/generation_status.jsonl"))
@@ -467,7 +479,7 @@ def main() -> int:
 
     prefix = extract_immutable_prefix(ws / "prompts" / "02_dsh_subagent_worker_prompt.md")
     all_tasks = load_queue(queue_path)
-    already_done = load_completed_ids(status_path)
+    already_done = load_completed_ids(status_path, min_primary_files=args.min_primary_files)
     pending = [t for t in all_tasks if t["task_id"] not in already_done]
     if args.limit > 0:
         pending = pending[: args.limit]
@@ -555,6 +567,7 @@ def main() -> int:
                 min_cases=args.min_cases,
                 on_event=_on_ev,
                 max_steps=args.max_steps,
+                min_primary_files=args.min_primary_files,
             )
             batch_to_push: list[str] = []
             total_pass_now = 0

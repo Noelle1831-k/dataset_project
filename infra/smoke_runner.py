@@ -83,6 +83,18 @@ SOURCE_EXTS: dict[str, tuple[str, ...]] = {
     "c": (".c", ".h"),
 }
 
+# Primary implementation extensions counted toward the >=8 code-file requirement
+# (headers .h/.hpp are NOT counted; only actual implementation source files!)
+PRIMARY_EXTS: dict[str, tuple[str, ...]] = {
+    "py": (".py",),
+    "js": (".js",),
+    "cpp": (".cpp",),
+    "c": (".c",),
+}
+
+MIN_PRIMARY_FILES_DEFAULT = 8
+MIN_LOC_PER_PRIMARY_FILE = 20
+
 
 def percentile(values: list[float], p: float) -> float:
     if not values:
@@ -175,21 +187,162 @@ def count_loc(files: list[Path], lang: str) -> int:
     return loc
 
 
-def check_static_compliance(lang_dir: Path, lang: str, strict_multifile: bool = True) -> dict[str, Any]:
+def _strip_c_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+    text = re.sub(r"//[^\n]*", " ", text)
+    return text
+
+
+def _count_file_loc(fp: Path, lang: str) -> int:
+    return count_loc([fp], lang)
+
+
+def _has_real_implementation(fp: Path, lang: str) -> tuple[bool, int]:
+    """Verify a primary file contains real executable logic (not an empty stub/re-export)."""
+    try:
+        raw = fp.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False, 0
+    loc = _count_file_loc(fp, lang)
+    if loc < MIN_LOC_PER_PRIMARY_FILE:
+        return False, loc
+
+    if lang == "py":
+        import ast
+        try:
+            tree = ast.parse(raw, filename=str(fp))
+        except SyntaxError:
+            return False, loc
+        func_or_cls = [
+            n for n in ast.walk(tree)
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        ]
+        # Must define at least 1 non-trivial function/class (not just `pass` / `...`)
+        real_defs = 0
+        for node in func_or_cls:
+            body = getattr(node, "body", [])
+            non_stub = [
+                s for s in body
+                if not isinstance(s, ast.Pass)
+                and not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))
+            ]
+            if non_stub:
+                real_defs += 1
+        return real_defs >= 1, loc
+
+    stripped = _strip_c_comments(raw)
+    if lang == "js":
+        has_fn = bool(
+            re.search(r"\bfunction\s+\w+\s*\(", stripped)
+            or re.search(r"\bclass\s+\w+\s*\{", stripped)
+            or re.search(r"\b(?:const|let)\s+\w+\s*=\s*(?:\([^)]*\)|\w+)\s*=>", stripped)
+        )
+        return has_fn, loc
+
+    if lang in ("c", "cpp"):
+        # Look for at least one real function definition with a body `{ ... }`
+        has_fn = bool(
+            re.search(
+                r"\b(?:[A-Za-z_]\w*(?:::[A-Za-z_]\w*)?(?:\s*<[^>{};]+>)?[\s*&]+)+[A-Za-z_]\w*(?:::[A-Za-z_]\w*)?\s*\([^;{}]*\)\s*(?:const\s*)?\{",
+                stripped,
+            )
+        )
+        return has_fn, loc
+
+    return False, loc
+
+
+def _check_module_wiring(primary_files: list[Path], lang: str) -> list[str]:
+    """Verify every non-main primary module is actually imported/called (no dead orphan files)."""
+    if len(primary_files) < 2:
+        return []
+    contents = {
+        fp.stem: fp.read_text(encoding="utf-8", errors="replace")
+        for fp in primary_files
+    }
+    orphans: list[str] = []
+    for fp in primary_files:
+        stem = fp.stem
+        if stem == "main":
+            continue
+        used = False
+        if lang in ("py", "js"):
+            for other_stem, text in contents.items():
+                if other_stem == stem:
+                    continue
+                if lang == "py":
+                    if re.search(rf"\b(?:from|import)\s+(?:\.\s*)?{re.escape(stem)}\b", text):
+                        used = True
+                        break
+                elif lang == "js":
+                    if re.search(rf"""require\(\s*['"]\.\/{re.escape(stem)}(?:\.js)?['"]\s*\)""", text):
+                        used = True
+                        break
+        elif lang in ("c", "cpp"):
+            stripped_self = _strip_c_comments(contents[stem])
+            # Collect defined non-static function or method names in this translation unit
+            defs = re.findall(
+                r"(?:^|\n)\s*(?!static\b)(?:[A-Za-z_]\w*(?:::[A-Za-z_]\w*)?(?:\s*<[^>{};]+>)?[\s*&]+)+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)\s*\([^;{}]*\)\s*(?:const\s*)?\{",
+                stripped_self,
+            )
+            call_names = {d.split("::")[-1] for d in defs if d.split("::")[-1] not in ("main", "if", "for", "while", "switch")}
+            if not call_names:
+                used = False
+            else:
+                other_blob = "\n".join(_strip_c_comments(text) for ost, text in contents.items() if ost != stem)
+                for fn in call_names:
+                    if re.search(rf"\b{re.escape(fn)}\s*\(", other_blob):
+                        used = True
+                        break
+        if not used:
+            orphans.append(fp.name)
+    return orphans
+
+
+def check_static_compliance(
+    lang_dir: Path,
+    lang: str,
+    strict_multifile: bool = True,
+    min_primary_files: int = MIN_PRIMARY_FILES_DEFAULT,
+) -> dict[str, Any]:
     violations: list[str] = []
     if not lang_dir.is_dir():
         return {
             "ok": False,
             "file_count": 0,
+            "primary_file_count": 0,
+            "substantive_primary_files": 0,
             "loc": 0,
             "violations": [f"Missing language directory: {lang_dir}"],
         }
 
     files = collect_source_files(lang_dir, lang)
+    primary_files = [p for p in files if p.suffix in PRIMARY_EXTS[lang] and p.name != "__init__.py"]
     loc = count_loc(files, lang)
 
-    if strict_multifile and len(files) < 2:
-        violations.append(f"Expected multi-file project (>=2 source/header files), found {len(files)}")
+    substantive_count = 0
+    weak_files: list[str] = []
+    for pf in primary_files:
+        ok_impl, pf_loc = _has_real_implementation(pf, lang)
+        if ok_impl:
+            substantive_count += 1
+        else:
+            weak_files.append(f"{pf.name}({pf_loc} LOC)")
+
+    if strict_multifile:
+        if len(primary_files) < min_primary_files:
+            violations.append(
+                f"Expected >= {min_primary_files} primary {PRIMARY_EXTS[lang][0]} files, found {len(primary_files)}"
+            )
+        elif substantive_count < min_primary_files:
+            violations.append(
+                f"Expected >= {min_primary_files} substantive {PRIMARY_EXTS[lang][0]} files "
+                f"(>={MIN_LOC_PER_PRIMARY_FILE} LOC + real function impl), found {substantive_count}; "
+                f"weak/stub files: {', '.join(weak_files[:6])}"
+            )
+        orphans = _check_module_wiring(primary_files, lang)
+        if orphans:
+            violations.append(f"Unused/unimported primary modules (must be wired into app): {', '.join(orphans)}")
     if loc == 0:
         violations.append("Zero non-empty lines of code")
 
@@ -214,6 +367,8 @@ def check_static_compliance(lang_dir: Path, lang: str, strict_multifile: bool = 
     return {
         "ok": len(violations) == 0,
         "file_count": len(files),
+        "primary_file_count": len(primary_files),
+        "substantive_primary_files": substantive_count,
         "loc": loc,
         "violations": violations,
     }
@@ -416,12 +571,12 @@ def load_meta(project_dir: Path) -> dict[str, Any]:
     return {"task_id": project_dir.name, "category": "Unknown", "subcategory": "Unknown", "name": project_dir.name}
 
 
-def record_oracle(project_dir: Path) -> dict[str, Any]:
+def record_oracle(project_dir: Path, min_primary_files: int = MIN_PRIMARY_FILES_DEFAULT) -> dict[str, Any]:
     tests_dir = project_dir / "tests"
     manifest = load_manifest(project_dir)
     py_dir = project_dir / "py"
 
-    static_res = check_static_compliance(py_dir, "py", strict_multifile=True)
+    static_res = check_static_compliance(py_dir, "py", strict_multifile=True, min_primary_files=min_primary_files)
     if not static_res["ok"]:
         return {"ok": False, "stage": "static", "errors": static_res["violations"]}
 
@@ -479,6 +634,7 @@ def evaluate_unit(
     strict_multifile: bool = True,
     audit_wm: bool = False,
     cllmark_path: Path | None = None,
+    min_primary_files: int = MIN_PRIMARY_FILES_DEFAULT,
 ) -> dict[str, Any]:
     meta = load_meta(project_dir)
     manifest = load_manifest(project_dir)
@@ -494,7 +650,9 @@ def evaluate_unit(
     default_timeout = int(manifest.get("default_timeout_ms") or 2000)
     float_tol = manifest.get("float_tol")
 
-    static_res = check_static_compliance(lang_dir, lang, strict_multifile=strict_multifile)
+    static_res = check_static_compliance(
+        lang_dir, lang, strict_multifile=strict_multifile, min_primary_files=min_primary_files
+    )
     wm_info: dict[str, Any] = {}
     if audit_wm and _wm_audit is not None:
         wm_info = _wm_audit.heuristic_audit_unit(lang_dir, lang)
@@ -508,6 +666,8 @@ def evaluate_unit(
         "category": category,
         "lang": lang,
         "file_count": static_res["file_count"],
+        "primary_file_count": static_res["primary_file_count"],
+        "substantive_primary_files": static_res["substantive_primary_files"],
         "loc": static_res["loc"],
         "static_ok": static_res["ok"],
         "static_violations": static_res["violations"],
@@ -944,6 +1104,7 @@ def main() -> int:
     parser.add_argument("--no-clean", action="store_true", help="Skip `make clean` before building C/C++")
     parser.add_argument("--mem-limit-mb", type=int, default=None, help="Optional Linux RLIMIT_AS for C/C++ (MB)")
     parser.add_argument("--allow-single-file", action="store_true", help="Relax multi-file static check")
+    parser.add_argument("--min-primary-files", type=int, default=MIN_PRIMARY_FILES_DEFAULT, help="Minimum substantive primary (.py/.js/.c/.cpp) files per language (default: 8)")
     parser.add_argument("--out", type=Path, default=None, help="Output directory for batch reports")
     parser.add_argument("--baseline", type=Path, default=None, help="Baseline report dir or summary.json for delta diff")
     parser.add_argument("--audit-wm", action="store_true", help="Include CLLMark-aligned AST construct richness audit")
@@ -954,7 +1115,7 @@ def main() -> int:
     if args.record_oracle:
         if not args.project:
             parser.error("--record-oracle requires --project <dir>")
-        res = record_oracle(args.project)
+        res = record_oracle(args.project, min_primary_files=1 if args.allow_single_file else args.min_primary_files)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0 if res.get("ok") else 1
 
@@ -993,6 +1154,7 @@ def main() -> int:
                 not args.allow_single_file,
                 args.audit_wm,
                 args.cllmark_path,
+                args.min_primary_files,
             )
             for pdir, lg in jobs
         ]
@@ -1014,7 +1176,8 @@ def main() -> int:
         csv_fields = [
             "task_id", "category", "lang", "unit_verdict", "passed_cases", "total_cases",
             "pass_rate", "static_ok", "build_ok", "warnings", "build_ms",
-            "avg_exec_ms", "p95_exec_ms", "max_exec_ms", "file_count", "loc", "binary_bytes",
+            "avg_exec_ms", "p95_exec_ms", "max_exec_ms", "file_count", "primary_file_count",
+            "substantive_primary_files", "loc", "binary_bytes",
             "wm_active_families", "wm_candidate_sites", "wm_likely_eligible",
         ]
         with (args.out / "per_project.csv").open("w", encoding="utf-8", newline="") as cf:
@@ -1050,6 +1213,8 @@ def main() -> int:
                 "warnings": u["warnings"],
                 "loc": u["loc"],
                 "files": u["file_count"],
+                "primary_files": u["primary_file_count"],
+                "substantive_primary_files": u["substantive_primary_files"],
                 "first_failures": failures,
             }
             if args.audit_wm:

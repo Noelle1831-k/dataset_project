@@ -1,5 +1,13 @@
 "use strict";
 
+function tokenizeLine(rawLine) {
+  const trimmed = rawLine.trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  return trimmed.split(/\s+/);
+}
+
 function parsePosInt(tok) {
   if (!/^[+]?\d+$/.test(tok)) {
     return null;
@@ -11,12 +19,23 @@ function parsePosInt(tok) {
   return val;
 }
 
-function tokenize(line) {
-  const trimmed = line.trim();
-  if (trimmed.length === 0) {
-    return [];
+function validateArity(tokens, expected) {
+  if (tokens.length !== expected) {
+    return false;
   }
-  return trimmed.split(/\s+/);
+  return true;
 }
 
-module.exports = { parsePosInt, tokenize };
+function parseRangeBounds(tokLo, tokHi) {
+  const lo = parsePosInt(tokLo);
+  const hi = parsePosInt(tokHi);
+  if (lo === null || hi === null) {
+    return null;
+  }
+  if (lo > hi) {
+    return null;
+  }
+  return { lo, hi };
+}
+
+module.exports = { tokenizeLine, parsePosInt, validateArity, parseRangeBounds };

@@ -32,14 +32,26 @@ Your job: turn ONE software task description into a substantive, compilable, det
      * Strongly prefer **exact integer arithmetic** (cents, basis points `0..10000`, integer scores/milliseconds, floor division on **non-negative** numbers only, e.g. `num // den`).
      * NEVER use floating-point half-rounding (`%.2f` on `.xx5` ties differs between Python banker's rounding and JS/C half-up!) and NEVER divide negative numbers with `//` in Python vs `/` in C/C++/JS (always handle sign explicitly with `abs` or scale non-negative integers!).
      * Deterministic tie-breaking (e.g., primary numeric key, then ascending ID or lexicographical string) and graceful `ERR <CODE>` on stdout with exit code `0` for all invalid inputs (NEVER crash/segfault/uncaught exception).
-3. CONCISE FLAT `src/` MULTI-FILE PROJECT LAYOUT (Direct CLLMark Compatibility):
+3. FLAT `src/` 8-MODULE PROJECT LAYOUT (MANDATORY >= 8 REAL PRIMARY CODE FILES PER LANGUAGE!):
    - Place ONLY source/header files directly (flat) inside `<lang>/src/` (keep `Makefile`, `package.json`, `build/` one level up in `<lang>/`).
-   - Split cleanly into **3–5 source files** per language, strictly targeting **180–340 LOC for `py`/`js` and 220–440 LOC for `cpp`/`c`** (NEVER over-engineer 700+ LOC monsters — keep code crisp, readable, ACM-tight!):
-     * `py/src/`: `main.py`, `models.py`, `algo.py`, `core.py` (run: `python3 src/main.py`)
-     * `js/`: `package.json` (`{"name":"<task_id>","private":true}`) + `src/main.js`, `src/parser.js`, `src/algo.js`, `src/core.js` (run: `node src/main.js`)
-     * `cpp/`: `Makefile` + `src/main.cpp`, `src/core.hpp`, `src/core.cpp`, `src/algo.hpp`, `src/algo.cpp` (builds `./build/app`)
-     * `c/`: `Makefile` + `src/main.c`, `src/types.h`, `src/algo.h`, `src/algo.c`, `src/core.h`, `src/core.c` (builds `./build/app`)
-   - For C: keep pointer types simple (`Task **arr`, NOT `const Task *const *` mismatches), ALWAYS explicitly `#include <stddef.h>`, `<stdint.h>`, `<stdbool.h>`, `<stdio.h>`, `<stdlib.h>`, `<string.h>` where used, ALWAYS verify `src/main.c` exists, and compile with 0 `-Wall -Wextra` warnings.
+   - **HARD FILE-COUNT & REAL-CODE GATE (mechanically enforced by `smoke_runner.py`!)**:
+     * Each language MUST have **>= 8 substantive primary implementation files** counting ONLY `.py`, `.js`, `.cpp`, `.c` (headers `.h`/`.hpp` and `__init__.py` DO NOT COUNT toward the 8!).
+     * Every single primary file MUST have **>= 20 non-empty non-comment LOC**, **>= 1 real function/method implementation**, and MUST be **actively imported/called** by the running CLI (NO stub files, NO unused orphan files!).
+     * Keep each module crisp (~40–80 LOC each -> **360–650 total LOC per language**, clean ACM style, zero bloat!).
+   - Use this clean **8-Module Decomposition** across all 4 languages (adapt module responsibilities naturally to the SRDD domain):
+     1. `parser.{py,js,cpp,c}` — line tokenizer, positive/signed integer & arg parsers, validation helpers
+     2. `store.{py,js,cpp,c}` — core entity containers, lookup/indexing, capacity & state initialization
+     3. `mutations.{py,js,cpp,c}` — create/update/delete state transitions & invariant/alert checks
+     4. `history.{py,js,cpp,c}` — undo/rollback stack, action recording & inverse state replay
+     5. `query.{py,js,cpp,c}` — filtering, range scans, listing & predicate matching
+     6. `ranking.{py,js,cpp,c}` — deterministic multi-key sorting, top-K ranking & tie-breaking
+     7. `analytics.{py,js,cpp,c}` — aggregate stats (totals, integer mean/median/outliers/scores) & report formatting
+     8. `main.{py,js,cpp,c}` — command router/dispatcher & stdin->stdout execution loop
+     * For **C (`c/src/`)**: add ONE shared header `src/app.h` declaring all structs & prototypes, included by all 8 `.c` files (`Makefile` compiles `$(wildcard src/*.c)`).
+     * For **C++ (`cpp/src/`)**: add ONE shared header `src/app.hpp` declaring all structs & prototypes, included by all 8 `.cpp` files (`Makefile` compiles `$(wildcard src/*.cpp)`).
+     * For **JS (`js/`)**: `package.json` (`{"name":"<task_id>","private":true}`) + 8 `.js` files under `js/src/` wired via CommonJS `require("./...")`.
+     * For **Python (`py/src/`)**: 8 `.py` files under `py/src/` imported cleanly by `main.py` / peer modules (NO empty `__init__.py`).
+   - For C: keep pointer types simple (`Item **arr`, NOT `const Item *const *` mismatches), ALWAYS explicitly `#include <stddef.h>`, `<stdint.h>`, `<stdbool.h>`, `<stdio.h>`, `<stdlib.h>`, `<string.h>` in `src/app.h`, ALWAYS include `src/main.c`, and compile with 0 `-Wall -Wextra` warnings.
    - Use canonical clean formatting so AST rewriters parse cleanly: `int *p` (not `int* p`), braced `if (...) { ... } else { ... }`, braced `for`/`while` loops, standard indentation.
 4. PORTABLE MAKEFILE CONTRACT (macOS Clang & Linux GCC):
    - `c/Makefile`:
@@ -105,19 +117,32 @@ EXACT INLINE JSON SCHEMAS (do NOT inspect `infra/` to look these up!):
 CRITICAL OUTPUT-BUDGET RULE: This gateway has a hard `12,288` completion-token ceiling shared between reasoning AND tool output!
 - **NEVER** cram 4–6 large source files into one huge `bash` heredoc (that causes `max-tokens` truncation or JSON-escaping errors!).
 - Instead, use **clean native file-write tool calls (or tiny 1–2 file batches, ≤ 2,500 code tokens per step)** so high-effort reasoning ALWAYS finishes cleanly with zero truncation!
-- Follow this exact lean sequence (no pre-exploration of `infra/` or other projects!):
-  1. **Phase A — Spec & Python Reference**: Write `meta.json` + `spec.md`, then write `py/src/{models.py,algo.py}` and `py/src/{core.py,main.py}` (1–2 files per step).
-  2. **Phase B — Hard Test Generator & Python Oracle**: Write `tests/gen_cases.py` (20–24 cases across all 6 tags), then run ONE `bash` command:
-     `python3 <TARGET_DIR>/tests/gen_cases.py && python3 infra/smoke_runner.py --record-oracle --project <TARGET_DIR>`
-     Confirm `"ok": true` and `recorded_cases >= 20`.
-  3. **Phase C — Port JavaScript**: Write `js/package.json` + `js/src/{parser.js,algo.js}`, then `js/src/{core.js,main.js}`.
-  4. **Phase D — Port C++**: Write `cpp/Makefile` + `cpp/src/{algo.hpp,algo.cpp}`, then `cpp/src/{core.hpp,core.cpp,main.cpp}`.
-  5. **Phase E — Port C**: Write `c/Makefile` + `c/src/{types.h,algo.h,algo.c}`, then `c/src/{core.h,core.c,main.c}`.
+- Follow this exact lean sequence (no pre-exploration of `infra/` or other projects! Write 2–3 small ~55-LOC files per step so every step stays <= 2,500 code tokens):
+  1. **Phase A — Spec & Python 8-Module Reference**:
+     * Step A1: Write `meta.json`, `spec.md`, `py/src/{parser.py,store.py}`.
+     * Step A2: Write `py/src/{mutations.py,history.py,query.py}`.
+     * Step A3: Write `py/src/{ranking.py,analytics.py,main.py}`.
+  2. **Phase B — Hard Test Generator & Python Oracle**:
+     * Write `tests/gen_cases.py` (20–24 cases across all 6 tags), then run ONE `bash` command:
+       `python3 <TARGET_DIR>/tests/gen_cases.py && python3 infra/smoke_runner.py --record-oracle --project <TARGET_DIR>`
+     * Confirm `"ok": true` and `recorded_cases >= 20` (remember `--record-oracle` also enforces all 8 `.py` files pass the static gate!).
+  3. **Phase C — Port JavaScript (8 `.js` modules)**:
+     * Step C1: Write `js/package.json` + `js/src/{parser.js,store.js,mutations.js}`.
+     * Step C2: Write `js/src/{history.js,query.js,ranking.js}`.
+     * Step C3: Write `js/src/{analytics.js,main.js}`.
+  4. **Phase D — Port C++ (1 `app.hpp` + 8 `.cpp` modules)**:
+     * Step D1: Write `cpp/Makefile`, `cpp/src/app.hpp`, `cpp/src/{parser.cpp,store.cpp}`.
+     * Step D2: Write `cpp/src/{mutations.cpp,history.cpp,query.cpp}`.
+     * Step D3: Write `cpp/src/{ranking.cpp,analytics.cpp,main.cpp}`.
+  5. **Phase E — Port C (1 `app.h` + 8 `.c` modules)**:
+     * Step E1: Write `c/Makefile`, `c/src/app.h`, `c/src/{parser.c,store.c}`.
+     * Step E2: Write `c/src/{mutations.c,history.c,query.c}`.
+     * Step E3: Write `c/src/{ranking.c,analytics.c,main.c}`.
   6. **Phase F — Unified 4-Language Gate**: Run ONE `bash` command:
      `python3 infra/smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`
      (NEVER pass `--out` or create extra report folders inside `<TARGET_DIR>`!)
      If `"all_passed": true` -> STOP immediately and return the strict JSON result!
-  7. **Phase G — Targeted Repair (MAX 2 ROUNDS)**: If any language fails, fix ONLY the failing file(s) using the exact compiler error or unified diff from `smoke_runner.py`, then re-run `smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`. NEVER delete or weaken test cases. If still failing after 2 repair rounds, return `"status": "PARTIAL_FAIL"`.
+  7. **Phase G — Targeted Repair (MAX 2 ROUNDS)**: If any language fails (including any `DEP_VIOLATION` for < 8 substantive modules), fix ONLY the failing file(s) using the exact diagnostics from `smoke_runner.py`, then re-run `smoke_runner.py --project <TARGET_DIR> --all-langs --audit-wm`. NEVER delete or weaken test cases. If still failing after 2 repair rounds, return `"status": "PARTIAL_FAIL"`.
 
 [REQUIRED FINAL OUTPUT — STRICT JSON]
 Return ONLY a JSON object matching this schema:

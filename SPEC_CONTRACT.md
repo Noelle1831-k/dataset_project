@@ -39,9 +39,11 @@ projects/<task_id>/
    - No wall-clock time, no unseeded RNG, no external file I/O, no `fn.toString()` source-text introspection in JS.
    - Fixed numeric formatting (normalize `-0.00` -> `0.00`) and deterministic sorting / tie-breaking.
    - Domain errors & malformed commands print `ERR <CODE>` to `stdout` and keep processing (exit code `0`, NEVER crash).
-3. **Substantive Multi-File Project Complexity**:
-   - **3 to 5 source files** per language under `src/` (excluding tiny 1-file scripts).
-   - Target size: **220–550 non-empty LOC per language** (rich enough to contain genuine multi-algorithm logic and ample watermark capacity in both file-level and node-level modes, yet concise enough for fast generation & review).
+3. **Substantive Multi-File Project Complexity (>= 8 Real Primary Code Files per Language!)**:
+   - **MANDATORY**: Each language implementation under `<lang>/src/` MUST contain **>= 8 substantive primary implementation files** counting ONLY `.py` / `.js` / `.cpp` / `.c` (headers `.h`/`.hpp` and empty `__init__.py` do **NOT** count toward the 8!).
+   - Every counted primary file MUST contain **>= 20 non-empty LOC**, **>= 1 real functional definition** (no trivial stubs/re-exports), and MUST be **actively imported/called** by the application (enforced mechanically by `smoke_runner.py`).
+   - Clean 8-module decomposition (~40–85 LOC per module -> **360–680 total LOC per language**):
+     * `main`, `parser`, `store`, `mutations`, `history`, `query`, `ranking`, `analytics` (plus 1 shared header `src/app.h` for C / `src/app.hpp` for C++ so all 8 `.c`/`.cpp` translation units link cleanly without header bloat!).
    - Canonical spacing & braces (`int *p`, braced `if (...) { ... } else { ... }`, braced `for`/`while` loops, standard indentation) so AST tools parse and rewrite cleanly without non-canonical layout rejection.
 
 ## 3. Soft Watermark-Friendly Natural Coding Guidelines (Non-Over-Constrained!)

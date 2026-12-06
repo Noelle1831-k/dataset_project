@@ -4,7 +4,7 @@ A large-scale, execution-verified project-level code dataset designed for **sema
 
 ## Dataset Highlights
 
-- **Scale**: 500 distinct SRDD-derived software concepts spanning 40 domains × 4 languages (**2,000 compilable multi-file project units**).
+- **Scale**: 500 distinct SRDD-derived software concepts spanning 40 domains × 4 languages (**2,000 compilable multi-file project units**, each language with **≥ 8 substantive primary implementation files** `.py`/`.js`/`.cpp`/`.c` verified mechanically for real functional code and active wiring).
 - **Languages & Toolchains** (zero UI, zero network, zero third-party packages):
   - **Python** (`py/src/`): Python 3.10+ stdlib only
   - **JavaScript** (`js/src/`): Node.js 18+ CommonJS, zero npm dependencies
