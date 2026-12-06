@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p093_board_game_strategy_coach",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize two players, act once and inspect the table"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mini workflow: init, move, eval, undo and re-rank"
+    },
+    {
+      "id": "03_func_init_set_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_set_state.in",
+      "out_file": "cases/03_func_init_set_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT plus SET on every resource field then STATE ranking"
+    },
+    {
+      "id": "04_func_move_costs",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_costs.in",
+      "out_file": "cases/04_func_move_costs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every MOVE action applied with its exact unit cost table"
+    },
+    {
+      "id": "05_func_insufficient_guards",
+      "tag": "functional",
+      "in_file": "cases/05_func_insufficient_guards.in",
+      "out_file": "cases/05_func_insufficient_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All-or-nothing affordability rejection leaves state intact"
+    },
+    {
+      "id": "06_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_rollback.in",
+      "out_file": "cases/06_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replays SET and MOVE snapshots in reverse order"
+    },
+    {
+      "id": "07_func_eval_advice",
+      "tag": "functional",
+      "in_file": "cases/07_func_eval_advice.in",
+      "out_file": "cases/07_func_eval_advice.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy EVAL picks the highest delta plan per player"
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking tie-break: score desc, vp desc, pid asc"
+    },
+    {
+      "id": "09_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filters.in",
+      "out_file": "cases/09_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every comparison operator and the score pseudo-field"
+    },
+    {
+      "id": "10_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregates.in",
+      "out_file": "cases/10_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Totals, floor mean, floor median and lifetime counters"
+    },
+    {
+      "id": "21_func_cross_state_undo",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_state_undo.in",
+      "out_file": "cases/21_func_cross_state_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo then continue mutating keeps counters consistent"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output at all"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact == / <= / >= thresholds at 0 and 1000"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zeroed resources, negative literals and range rejects"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores separated by the vp tie-break key"
+    },
+    {
+      "id": "22_boundary_query_ops",
+      "tag": "boundary",
+      "in_file": "cases/22_boundary_query_ops.in",
+      "out_file": "cases/22_boundary_query_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing-field players and every operator edge"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, mixed-case verbs and QUIT short-circuit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo drains a short stack in one call then errors"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, float literals, bad pids and unknown verbs"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 deterministic interleaved mutations, undos and evals"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "240 churn steps mixing moves, sets, undo, query and eval"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+OK ADD s1 2
+OK ADD s2 1
+OK UPDATE s1 tags
+OK FMT s1 2
+1|def load(rows):
+2|    return [r for r in rows if r]
+OK RANK 2
+1|s1|3
+2|s2|1
+OK SEARCH 1
+s1|py|Fetch rows
+OK DEL s2
+OK LIST 1
+s1|py|2|api,core,io|Fetch rows
+OK UNDO 1 3
+OK LIST 2
+s1|py|2|api,core,io|Fetch rows
+s2|js|1|api|Render
+OK UPDATE s2 body
+OK FMT s2 3
+1|[[const]]
+2|view=(x)=>`<i>${x}
+3|    </i>`;
+OK STATS
+snippets|2
+lines|3
+mean_lines|1
+median_lines|1
+max_lines|2
+min_lines|1
+tags|3
+untagged|0
+langs|2
+revisions|4
+score|55
+top1|s1
+top2|s2

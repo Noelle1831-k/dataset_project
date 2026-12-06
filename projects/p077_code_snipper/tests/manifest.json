@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p077_code_snipper",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three adds then list, stats, rank, format and search."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, retag, delete, undo restore then re-update the body."
+    },
+    {
+      "id": "03_func_add_all_langs",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_all_langs.in",
+      "out_file": "cases/03_func_add_all_langs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every supported language is inserted, listed and ranked."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four updatable fields are replaced in sequence."
+    },
+    {
+      "id": "05_func_del_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/05_func_del_undo_replay.in",
+      "out_file": "cases/05_func_del_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletions are replayed in strict reverse order by undo."
+    },
+    {
+      "id": "06_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filter.in",
+      "out_file": "cases/06_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Language filtering across eight empty buckets then a real row."
+    },
+    {
+      "id": "07_func_search_terms",
+      "tag": "functional",
+      "in_file": "cases/07_func_search_terms.in",
+      "out_file": "cases/07_func_search_terms.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Search covers title, tags and body text case-insensitively."
+    },
+    {
+      "id": "08_func_fmt_wrap",
+      "tag": "functional",
+      "in_file": "cases/08_func_fmt_wrap.in",
+      "out_file": "cases/08_func_fmt_wrap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tab expansion, trailing blanks, blank collapsing and wrapping."
+    },
+    {
+      "id": "09_func_fmt_highlight",
+      "tag": "functional",
+      "in_file": "cases/09_func_fmt_highlight.in",
+      "out_file": "cases/09_func_fmt_highlight.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lexical highlighting for keywords, strings, numbers and comments."
+    },
+    {
+      "id": "10_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_ties.in",
+      "out_file": "cases/10_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ties break by ascending id for all three metrics."
+    },
+    {
+      "id": "11_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/11_func_stats_aggregates.in",
+      "out_file": "cases/11_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean and median over empty, odd and even populations."
+    },
+    {
+      "id": "12_func_undo_depth",
+      "tag": "functional",
+      "in_file": "cases/12_func_undo_depth.in",
+      "out_file": "cases/12_func_undo_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo walks past deletions and updates back to empty."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace and blank lines only, terminated by EOF."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive limits for body, tags, title, width, undo and k."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, signed, padded and oversized integers are rejected."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row library, then an empty one, with tie-heavy ranks."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verb guard and QUIT short-circuit the remaining input."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-run skipping, wrap loops and alternating branches."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity and integer failures, each followed by a recovery command."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, language, tag, body and identity domain errors."
+    },
+    {
+      "id": "21_err_field_capacity",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_field_capacity.in",
+      "out_file": "cases/21_err_field_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field names, identifier shape, widths and modes are validated."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic mixed operations over ninety ids."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, update, delete and undo interleaved with queries per cycle."
+    }
+  ]
+}

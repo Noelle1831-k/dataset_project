@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p192_color_link_puzzle",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, add, link, query and stats on a small board"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A complete round with ranking and rollback"
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Placement, occupied errors and board reset"
+    },
+    {
+      "id": "04_func_link_paths",
+      "tag": "functional",
+      "in_file": "cases/04_func_link_paths.in",
+      "out_file": "cases/04_func_link_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Shortest paths, blocked endpoints and adjacent links"
+    },
+    {
+      "id": "05_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_replay.in",
+      "out_file": "cases/05_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated undo restores earlier board snapshots"
+    },
+    {
+      "id": "06_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_filters.in",
+      "out_file": "cases/06_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cell, color and free-space queries"
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic ranking with equal-gain ties"
+    },
+    {
+      "id": "08_func_stats_hist",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_hist.in",
+      "out_file": "cases/08_func_stats_hist.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Histogram shares and rollback of statistics"
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Commands before init and state resets"
+    },
+    {
+      "id": "10_func_batch_links",
+      "tag": "functional",
+      "in_file": "cases/10_func_batch_links.in",
+      "out_file": "cases/10_func_batch_links.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Several links followed by undo and re-ranking"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input exits cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum board dimensions"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-cell board and symmetric link choices"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guarded commands before init and early QUIT"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blocked scans, absent colors and bounded ranks"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity and numeric tokens with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Occupied, empty, mismatch, blocked and recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred interleaved resets, churn and queries"
+    },
+    {
+      "id": "21_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_state.in",
+      "out_file": "cases/21_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Independent resets and query persistence"
+    },
+    {
+      "id": "22_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/22_func_undo_chain.in",
+      "out_file": "cases/22_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternate long links and exact snapshot reversal"
+    }
+  ]
+}

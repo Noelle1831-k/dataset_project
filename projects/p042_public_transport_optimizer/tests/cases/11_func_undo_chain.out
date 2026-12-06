@@ -1,0 +1,19 @@
+OK STOP A 1
+OK STOP B 1
+OK STOP C 1
+OK ROUTE R1
+OK ROUTE R2
+OK UPD R2
+OK DEL R1
+STATS stops=3 routes=1 zones=1 minutes=6 fare=150 dist=2 avg_fare=150 max_minutes=6 busiest=B isolated=1
+OK UNDO ROUTE_DEL
+ROUTE R1 B 4 100 1
+OK UNDO ROUTE_UPD
+ROUTE R2 C 4 100 1
+OK UNDO ROUTE_ADD
+OK UNDO ROUTE_ADD
+OK UNDO STOP_ADD
+STATS stops=2 routes=0 zones=1 minutes=0 fare=0 dist=0 avg_fare=0 max_minutes=0 busiest=- isolated=2
+OK UNDO STOP_ADD
+OK UNDO STOP_ADD
+STATS stops=0 routes=0 zones=0 minutes=0 fare=0 dist=0 avg_fare=0 max_minutes=0 busiest=- isolated=0

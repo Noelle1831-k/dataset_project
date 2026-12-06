@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p084_timetrack",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two activities, list them and read global stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete add/update/delete/undo workflow with category report."
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD lifecycle with reinsertion and ordered listing."
+    },
+    {
+      "id": "04_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/04_func_undo_stack.in",
+      "out_file": "cases/04_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo across add, update and delete pre-states."
+    },
+    {
+      "id": "05_func_list_filter_paging",
+      "tag": "functional",
+      "in_file": "cases/05_func_list_filter_paging.in",
+      "out_file": "cases/05_func_list_filter_paging.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category filtering with offset/limit windows."
+    },
+    {
+      "id": "06_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_top_ties.in",
+      "out_file": "cases/06_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ordering with minutes, category and ID tie breaks."
+    },
+    {
+      "id": "07_func_category_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_category_stats.in",
+      "out_file": "cases/07_func_category_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-category totals, integer averages and basis-point shares."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lower-median behaviour for odd and even populations."
+    },
+    {
+      "id": "09_func_state_isolation",
+      "tag": "functional",
+      "in_file": "cases/09_func_state_isolation.in",
+      "out_file": "cases/09_func_state_isolation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo changes one ID only and keeps other entries intact."
+    },
+    {
+      "id": "10_func_del_restore",
+      "tag": "functional",
+      "in_file": "cases/10_func_del_restore.in",
+      "out_file": "cases/10_func_del_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deleting and restoring entries preserves category and minutes."
+    },
+    {
+      "id": "21_func_reinsert_after_del",
+      "tag": "functional",
+      "in_file": "cases/21_func_reinsert_after_del.in",
+      "out_file": "cases/21_func_reinsert_after_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reinsert a deleted ID with new values and undo the reinsertion."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty stdin and whitespace-only lines produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 0/1440 minute limits and offset/limit/k boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero durations, negative numbers, leading zeros and overflow."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row state plus exact ranking ties."
+    },
+    {
+      "id": "22_edge_duplicate_ids",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_duplicate_ids.in",
+      "out_file": "cases/22_edge_duplicate_ids.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate IDs rejected without consuming undo history."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops processing immediately; trailing lines are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scan every row through filters, empty windows and zero limits."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax, bad tokens and wrong arities recover cleanly."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors (missing ID, bad duration) followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands over a growing store."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "520 interleaved add/update/del/undo/list/top operations."
+    }
+  ]
+}

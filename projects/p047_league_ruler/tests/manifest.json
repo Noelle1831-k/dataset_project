@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p047_league_ruler",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize one league and inspect a created team."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create clubs, sign a player, play a match and roll back."
+    },
+    {
+      "id": "03_func_team_roster",
+      "tag": "functional",
+      "in_file": "cases/03_func_team_roster.in",
+      "out_file": "cases/03_func_team_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four roles and filtered roster queries."
+    },
+    {
+      "id": "04_func_match_revenue",
+      "tag": "functional",
+      "in_file": "cases/04_func_match_revenue.in",
+      "out_file": "cases/04_func_match_revenue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Home win, draw and away win revenue paths."
+    },
+    {
+      "id": "05_func_update_contract",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_contract.in",
+      "out_file": "cases/05_func_update_contract.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Renegotiation adjusts budget and wage bill."
+    },
+    {
+      "id": "06_func_release_contract",
+      "tag": "functional",
+      "in_file": "cases/06_func_release_contract.in",
+      "out_file": "cases/06_func_release_contract.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Release refunds salary and removes the contract."
+    },
+    {
+      "id": "07_func_undo_single",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_single.in",
+      "out_file": "cases/07_func_undo_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-step rollback after a match update."
+    },
+    {
+      "id": "08_func_undo_multi",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_multi.in",
+      "out_file": "cases/08_func_undo_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback followed by fresh mutations."
+    },
+    {
+      "id": "09_func_standings_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/09_func_standings_tiebreak.in",
+      "out_file": "cases/09_func_standings_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Points, goal difference, goals-for and id tie-breaks."
+    },
+    {
+      "id": "10_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/10_func_query_filters.in",
+      "out_file": "cases/10_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Team/role filters and bounded top-K scans."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Only whitespace and a terminator are supplied."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact rating, market, goal and money boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero budget/cap, zero goals, and rejected negatives."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single club and equal player ranking keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, non-exiting QUIT arguments and recovery."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range failures, repeated undo scans and conditional listing."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad verbs, arity, numeric syntax and enum values."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery operations."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Over 500 deterministic commands across a twenty-club league."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, sign, release, update, match, undo and query."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p010_kingdom_strategist",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization, one build, one rank"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full build/train/turn/march cycle"
+    },
+    {
+      "id": "03_func_build_costs",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_costs.in",
+      "out_file": "cases/03_func_build_costs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple building types and budgets"
+    },
+    {
+      "id": "04_func_train_capacity",
+      "tag": "functional",
+      "in_file": "cases/04_func_train_capacity.in",
+      "out_file": "cases/04_func_train_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceiling and unit costs"
+    },
+    {
+      "id": "05_func_tick_production",
+      "tag": "functional",
+      "in_file": "cases/05_func_tick_production.in",
+      "out_file": "cases/05_func_tick_production.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Production, upkeep and starvation decay"
+    },
+    {
+      "id": "06_func_march_win",
+      "tag": "functional",
+      "in_file": "cases/06_func_march_win.in",
+      "out_file": "cases/06_func_march_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Winning battle, loot and vassalization"
+    },
+    {
+      "id": "07_func_march_lose",
+      "tag": "functional",
+      "in_file": "cases/07_func_march_lose.in",
+      "out_file": "cases/07_func_march_lose.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Defeat against a fortified capital"
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo restores exact state"
+    },
+    {
+      "id": "09_func_rank_order",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_order.in",
+      "out_file": "cases/09_func_rank_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking order and score composition"
+    },
+    {
+      "id": "10_func_stats_flow",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_flow.in",
+      "out_file": "cases/10_func_stats_flow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stats across changing world state"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact command limits and cap boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and empty treasuries"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single troop moves, ties and rollback"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init guards and QUIT early exit"
+    },
+    {
+      "id": "16_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break.in",
+      "out_file": "cases/16_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long tick loop then repeated undo"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, name and range failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "360 interleaved mutations and queries"
+    },
+    {
+      "id": "21_func_terrain",
+      "tag": "functional",
+      "in_file": "cases/21_func_terrain.in",
+      "out_file": "cases/21_func_terrain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Terrain modifiers for cavalry and infantry"
+    },
+    {
+      "id": "22_edge_build_cap",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_build_cap.in",
+      "out_file": "cases/22_edge_build_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Building total cap and failed-command history"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+ADD s1 py api Fetch_rows def load(rows):~    return [r for r in rows if r]
+ADD s2 js api Render const view=(x)=>`<b>${x}</b>`;
+UPDATE s1 tags api,core,io
+FMT s1 0 plain
+RANK 2 tags
+SEARCH core
+DEL s2
+LIST *
+UNDO 1
+LIST *
+UPDATE s2 body const view=(x)=>`<i>${x}</i>`;
+FMT s2 18 hl
+STATS
