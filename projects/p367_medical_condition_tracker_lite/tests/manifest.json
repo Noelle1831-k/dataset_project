@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p367_medical_condition_tracker_lite",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single add plus list and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "log, resolve, list and undo round trip"
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, duplicate guard and list filters"
+    },
+    {
+      "id": "04_func_log_trend",
+      "tag": "functional",
+      "in_file": "cases/04_func_log_trend.in",
+      "out_file": "cases/04_func_log_trend.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "log entries drive trend windows and deltas"
+    },
+    {
+      "id": "05_func_update_resolve",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_resolve.in",
+      "out_file": "cases/05_func_update_resolve.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update then resolve; logging on resolved stays inert"
+    },
+    {
+      "id": "06_func_delete_readd",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_readd.in",
+      "out_file": "cases/06_func_delete_readd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete frees the name but never the id"
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi key ranking and k truncation"
+    },
+    {
+      "id": "08_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregates.in",
+      "out_file": "cases/08_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "floored means, empty selection and top row"
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "five stacked undos rebuild every intermediate state"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "commands interleave without losing invariants"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and whitespace only input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive limits and off by one rejects"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed zero, plus signs, leading zeros, huge ints"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record, zero logs and full tie groups"
+    },
+    {
+      "id": "15_edge_filter_matrix",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_filter_matrix.in",
+      "out_file": "cases/15_edge_filter_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter token matrix across list, rank and stats"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates mid stream and ignores trailing lines"
+    },
+    {
+      "id": "17_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_break.in",
+      "out_file": "cases/17_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "long series with repeated ties exercises window cutoffs"
+    },
+    {
+      "id": "18_cf_guard_clauses",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_guard_clauses.in",
+      "out_file": "cases/18_cf_guard_clauses.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guards short circuit before range and id lookups"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown commands, arity and token charset failures"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "each domain error is followed by a valid recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500 interleaved mutations, deletes and undos"
+    }
+  ]
+}

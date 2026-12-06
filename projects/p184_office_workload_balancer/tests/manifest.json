@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p184_office_workload_balancer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Employee setup, automatic assignment, report, completion."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command workflow with assignment, completion, and undo."
+    },
+    {
+      "id": "03_func_add_registry",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_registry.in",
+      "out_file": "cases/03_func_add_registry.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Employee registry, duplicate rejection, and ranking after inserts."
+    },
+    {
+      "id": "04_func_pending_listing",
+      "tag": "functional",
+      "in_file": "cases/04_func_pending_listing.in",
+      "out_file": "cases/04_func_pending_listing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pending-task filtering and task-state aggregation."
+    },
+    {
+      "id": "05_func_auto_ranking",
+      "tag": "functional",
+      "in_file": "cases/05_func_auto_ranking.in",
+      "out_file": "cases/05_func_auto_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "AUTO least-load placement with id tie-breaking."
+    },
+    {
+      "id": "06_func_set_capacity_skill",
+      "tag": "functional",
+      "in_file": "cases/06_func_set_capacity_skill.in",
+      "out_file": "cases/06_func_set_capacity_skill.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Manual assignment honors expertise and remaining capacity."
+    },
+    {
+      "id": "07_func_done_reload",
+      "tag": "functional",
+      "in_file": "cases/07_func_done_reload.in",
+      "out_file": "cases/07_func_done_reload.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Completion frees capacity and rejects repeated completion."
+    },
+    {
+      "id": "08_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_delete_undo.in",
+      "out_file": "cases/08_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion changes workload and undo restores the exact task."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep inverse replay from completion back to an empty store."
+    },
+    {
+      "id": "10_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_top_ties.in",
+      "out_file": "cases/10_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties use remaining capacity and then ascending id."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity equality is allowed while one minute over is rejected."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, and oversized integers fail without state damage."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single employee full-capacity boundary and an unchanged SET."
+    },
+    {
+      "id": "15_edge_ordering",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_ordering.in",
+      "out_file": "cases/15_edge_ordering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-order ids are normalized in LIST and ranking output."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands exit their dispatch path before mutation."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early task misses and state guards are interleaved with successful work."
+    },
+    {
+      "id": "18_cf_alternation",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternation.in",
+      "out_file": "cases/18_cf_alternation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating assignment, completion, and rollback paths."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every malformed shape returns a code and later valid work proceeds."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, skill mismatch, duplicates, and bad states recover."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large sequential batch of 586 commands."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved churn of 739 commands."
+    }
+  ]
+}

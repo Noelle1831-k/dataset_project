@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p340_photo_color_palette_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create a poster canvas, paint a strip and read a palette"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "paint, complement, undo and re-read the model"
+    },
+    {
+      "id": "03_func_canvas_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_canvas_lifecycle.in",
+      "out_file": "cases/03_func_canvas_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate ids, invalid dimensions and empty canvases"
+    },
+    {
+      "id": "04_func_rect_paint",
+      "tag": "functional",
+      "in_file": "cases/04_func_rect_paint.in",
+      "out_file": "cases/04_func_rect_paint.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "overlapping rectangles and paint counters"
+    },
+    {
+      "id": "05_func_shade_scaling",
+      "tag": "functional",
+      "in_file": "cases/05_func_shade_scaling.in",
+      "out_file": "cases/05_func_shade_scaling.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "floor scaling, saturation and unset cells"
+    },
+    {
+      "id": "06_func_palette_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_palette_ranking.in",
+      "out_file": "cases/06_func_palette_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bin counts, k truncation and ascending bin ties"
+    },
+    {
+      "id": "07_func_complement",
+      "tag": "functional",
+      "in_file": "cases/07_func_complement.in",
+      "out_file": "cases/07_func_complement.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "channel inversion at both extremes"
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stacked undo across SET, SHADE and IMG"
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer means, luminance bounds and distinct counts"
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "shade after paint, undo replays the old grid"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty stdin and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "dimension, k and pct boundary sweeps"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "black white canvases, negative coords, zero shade"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single cell canvas and four equal-count bins"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream before later mutations"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EOF token, unset skips inside shade, repeated undo"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, type and literal defects followed by recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown ids and ranges then valid work resumes"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mutations and queries"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved paint, shade, undo and reports"
+    }
+  ]
+}

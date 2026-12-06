@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p494_headlinr",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic add/list/get/stats happy path"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full workflow with pref/book/update/del/undo"
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "adds across topics/sources with filtered lists"
+    },
+    {
+      "id": "04_func_pref_ranking",
+      "tag": "functional",
+      "in_file": "cases/04_func_pref_ranking.in",
+      "out_file": "cases/04_func_pref_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "preference weights reorder the leaderboard"
+    },
+    {
+      "id": "05_func_bookmark_bonus",
+      "tag": "functional",
+      "in_file": "cases/05_func_bookmark_bonus.in",
+      "out_file": "cases/05_func_bookmark_bonus.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bookmark bonus flips ties and undo restores"
+    },
+    {
+      "id": "06_func_update_relevance",
+      "tag": "functional",
+      "in_file": "cases/06_func_update_relevance.in",
+      "out_file": "cases/06_func_update_relevance.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "updates recompute relevance and rank order"
+    },
+    {
+      "id": "07_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/07_func_delete_undo.in",
+      "out_file": "cases/07_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete then undo multi-step restores records"
+    },
+    {
+      "id": "08_func_undo_stack_multi",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_stack_multi.in",
+      "out_file": "cases/08_func_undo_stack_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo counts drain the history stack fully"
+    },
+    {
+      "id": "09_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_top_ties.in",
+      "out_file": "cases/09_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k tie-break by words then id"
+    },
+    {
+      "id": "10_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregates.in",
+      "out_file": "cases/10_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate stats react to prefs and bookmarking"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only input ends at QUIT with no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score/weight/word bounds and TOP 100 sweep"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero and negative numeric inputs rejected"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single article ties and repeated bookmark"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses, dup detection, EOF early exit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "loop filters with wildcards and deletes"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed arity and bad scalar arguments"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "300 adds plus 200 mixed operations"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn of mutation and query"
+    },
+    {
+      "id": "21_func_get_detail_book",
+      "tag": "functional",
+      "in_file": "cases/21_func_get_detail_book.in",
+      "out_file": "cases/21_func_get_detail_book.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "detail blocks under preference changes"
+    },
+    {
+      "id": "22_edge_history_exhaustion",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_history_exhaustion.in",
+      "out_file": "cases/22_edge_history_exhaustion.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo beyond stack depth saturates"
+    }
+  ]
+}
