@@ -1,0 +1,26 @@
+OK CREATE layer1
+ERR ID_EXISTS
+OK CREATE layer2
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR VALUE
+OK FILTER layer2 EDGE
+LAYER layer2 3 2 MONO
+STATS layer2 cnt 6 min 5 max 5 mean 5 med 5 var 0 ink 0 score 15
+OK PALETTE layer2 SEPIA
+LAYER layer2 3 2 SEPIA
+STATS layer2 cnt 6 min 27 max 27 mean 27 med 27 var 0 ink 0 score 59
+OK DEL layer1 1
+ERR ID
+RANK 1 layer2 59
+UNDO 1 4
+LAYER layer1 3 2 MONO
+STATS layer1 cnt 6 min 100 max 104 mean 102 med 102 var 1 ink 0 score 341
+OK CREATE layer3
+OK FILTER layer3 POSTER
+LAYER layer3 2 3 MONO
+STATS layer3 cnt 6 min 0 max 0 mean 0 med 0 var 0 ink 0 score 324
+RANK 1 layer1 341
+RANK 2 layer3 324
+RANK 3 layer2 59

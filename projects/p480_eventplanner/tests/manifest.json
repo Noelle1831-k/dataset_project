@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p480_eventplanner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create one event and one vendor, plan and summarise"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full workflow including update and rollback"
+    },
+    {
+      "id": "03_func_events",
+      "tag": "functional",
+      "in_file": "cases/03_func_events.in",
+      "out_file": "cases/03_func_events.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "event creation, duplicate rejection and empty requirement sets"
+    },
+    {
+      "id": "04_func_vendors",
+      "tag": "functional",
+      "in_file": "cases/04_func_vendors.in",
+      "out_file": "cases/04_func_vendors.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "vendor registry across all categories with duplicate and name guards"
+    },
+    {
+      "id": "05_func_update",
+      "tag": "functional",
+      "in_file": "cases/05_func_update.in",
+      "out_file": "cases/05_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "updates reorder the ranking and undo restores the previous scores"
+    },
+    {
+      "id": "06_func_plan_budget",
+      "tag": "functional",
+      "in_file": "cases/06_func_plan_budget.in",
+      "out_file": "cases/06_func_plan_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "greedy planner must respect the shrinking remaining budget"
+    },
+    {
+      "id": "07_func_plan_missing",
+      "tag": "functional",
+      "in_file": "cases/07_func_plan_missing.in",
+      "out_file": "cases/07_func_plan_missing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "requirements without matching vendors produce MISS lines"
+    },
+    {
+      "id": "08_func_recommend",
+      "tag": "functional",
+      "in_file": "cases/08_func_recommend.in",
+      "out_file": "cases/08_func_recommend.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k ranking with price and id tie-breaks and capacity filtering"
+    },
+    {
+      "id": "09_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filter.in",
+      "out_file": "cases/09_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rating threshold sweeps on both sides of each boundary"
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained rollbacks across create, update and remove mutations"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace-only input produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact == boundaries for capacity, price, rating and date extrema"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and out-of-range fields are rejected without crashing"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-vendor plan then an exact duplicate resolved by vendor id"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses on missing entities, unknown command and QUIT early exit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter loops skip non-matching rows and undo drains until UNDO_EMPTY"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and token-type validation on every command family"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain rejections are followed by valid commands that still succeed"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic commands over 120 vendors and 40 events"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add, update, remove, undo, plan and stats churn"
+    }
+  ]
+}

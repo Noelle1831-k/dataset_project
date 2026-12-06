@@ -1,0 +1,26 @@
+OK CREATE lo
+LAYER lo 1 1 MONO
+STATS lo cnt 1 min 0 max 0 mean 0 med 0 var 0 ink 0 score 3
+OK CREATE hi
+LAYER hi 1 1 MONO
+STATS hi cnt 1 min 255 max 255 mean 255 med 255 var 0 ink 10000 score 1306
+OK CREATE wide
+LAYER wide 64 1 MONO
+STATS wide cnt 64 min 128 max 128 mean 128 med 128 var 0 ink 10000 score 468
+OK CREATE tall
+LAYER tall 1 64 MONO
+STATS tall cnt 64 min 128 max 128 mean 128 med 128 var 0 ink 10000 score 468
+OK SET lo
+OK SET hi
+OK FILTER hi INVERT
+LAYER hi 1 1 MONO
+STATS hi cnt 1 min 255 max 255 mean 255 med 255 var 0 ink 10000 score 1308
+OK FILTER hi BLUR
+LAYER hi 1 1 MONO
+STATS hi cnt 1 min 255 max 255 mean 255 med 255 var 0 ink 10000 score 1309
+OK FILTER hi BLUR
+LAYER hi 1 1 MONO
+STATS hi cnt 1 min 255 max 255 mean 255 med 255 var 0 ink 10000 score 1310
+OK FILTER lo POSTER
+LAYER lo 1 1 MONO
+STATS lo cnt 1 min 0 max 0 mean 0 med 0 var 0 ink 0 score 5

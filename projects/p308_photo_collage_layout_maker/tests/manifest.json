@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p308_photo_collage_layout_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "canvas, add, style, move, list, top, stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "end-to-end collage workflow with undo"
+    },
+    {
+      "id": "03_func_canvas_and_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_canvas_and_add.in",
+      "out_file": "cases/03_func_canvas_and_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "canvas reset and explicit placement"
+    },
+    {
+      "id": "04_func_autofit_grid",
+      "tag": "functional",
+      "in_file": "cases/04_func_autofit_grid.in",
+      "out_file": "cases/04_func_autofit_grid.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "row-major first-fit placement scan"
+    },
+    {
+      "id": "05_func_move_resize",
+      "tag": "functional",
+      "in_file": "cases/05_func_move_resize.in",
+      "out_file": "cases/05_func_move_resize.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "move and combined resize transitions"
+    },
+    {
+      "id": "06_func_style_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_style_filters.in",
+      "out_file": "cases/06_func_style_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "border/effect styling and effect filters"
+    },
+    {
+      "id": "07_func_remove_and_list",
+      "tag": "functional",
+      "in_file": "cases/07_func_remove_and_list.in",
+      "out_file": "cases/07_func_remove_and_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "removal, missing id and insertion order"
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step undo restoring snapshots"
+    },
+    {
+      "id": "09_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_top_ties.in",
+      "out_file": "cases/09_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "area ranking with identifier tie-break"
+    },
+    {
+      "id": "10_func_stats_export",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_export.in",
+      "out_file": "cases/10_func_stats_export.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate stats and ascii export"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty stdin and whitespace-only lines"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact bounds versus off-by-one limits"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and oversize scalars"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single cell canvas and equal areas"
+    },
+    {
+      "id": "15_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_capacity.in",
+      "out_file": "cases/15_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full 64 photo capacity and eviction"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses before canvas startup"
+    },
+    {
+      "id": "17_cf_loop_mixed",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_mixed.in",
+      "out_file": "cases/17_cf_loop_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "looped adds with alternating styles"
+    },
+    {
+      "id": "18_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax.in",
+      "out_file": "cases/18_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity, bad ids and recovery"
+    },
+    {
+      "id": "19_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain.in",
+      "out_file": "cases/19_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid commands"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "large generated workload over 78 slots"
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "adversarial add/remove/undo churn"
+    },
+    {
+      "id": "22_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/22_func_cross_state.in",
+      "out_file": "cases/22_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command state consistency"
+    }
+  ]
+}

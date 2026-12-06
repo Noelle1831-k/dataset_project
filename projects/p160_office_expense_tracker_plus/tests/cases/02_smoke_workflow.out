@@ -1,0 +1,22 @@
+OK 1
+OK 2
+OK 3
+OK BUDGET rent 120000
+OK BUDGET meal 1000
+REPORT rent count=2 total=135000 mean=67500 max=90000 min=45000 over=1
+REPORT meal count=1 total=1200 mean=1200 max=1200 min=1200 over=1
+RANGE 2
+ROW r1 rent 90000 1
+ROW r2 rent 45000 2
+TOPLIST 3
+TOP 1 r1 90000 rent 1
+TOP 2 r2 45000 rent 2
+TOP 3 m1 1200 meal 3
+STATS count=3 total=136200 mean=45400 median=45000 cats=2 topcat=rent topcat_total=135000
+OK UNDO BUDGET
+REPORT meal count=1 total=1200 mean=1200 max=1200 min=1200 over=0
+OK 2
+OK UNDO DEL
+TOPLIST 2
+TOP 1 r1 90000 rent 1
+TOP 2 r2 45000 rent 2
