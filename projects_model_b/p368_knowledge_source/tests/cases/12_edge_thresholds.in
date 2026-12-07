@@ -1,0 +1,11 @@
+REGISTER id=E1 title=Tiny category=Edge pages=1 quality=0
+HIGHLIGHT id=E1 start=0 end=1
+REGISTER id=E2 title=Massive category=Edge pages=100000 quality=1000
+HIGHLIGHT id=E2 start=99999 end=100000
+SEARCH min_quality=0 max_pages=1
+SEARCH min_quality=1000 max_pages=100000
+UPDATE id=E1 field=quality value=1001
+UPDATE id=E2 field=pages value=0
+HIGHLIGHT id=E1 start=1 end=1
+REPORT
+EXIT

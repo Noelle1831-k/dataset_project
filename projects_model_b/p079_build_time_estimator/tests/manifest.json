@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p079_build_time_estimator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, inspect, report, rank, exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, remove, rollback, and report."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create and update all fields."
+    },
+    {
+      "id": "04_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_rollback.in",
+      "out_file": "cases/04_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal followed by undo."
+    },
+    {
+      "id": "05_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_ranges.in",
+      "out_file": "cases/05_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range and status predicate combinations."
+    },
+    {
+      "id": "06_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_leaderboard_ties.in",
+      "out_file": "cases/06_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie order uses identifier ascending."
+    },
+    {
+      "id": "07_func_topk_sorting",
+      "tag": "functional",
+      "in_file": "cases/07_func_topk_sorting.in",
+      "out_file": "cases/07_func_topk_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default and explicit top-K windows."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested multi-step rollback replay."
+    },
+    {
+      "id": "09_func_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_aggregates.in",
+      "out_file": "cases/09_func_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, p90, and slow count."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All stateful commands interleaved."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state queries without crashes."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact FAST/NORMAL boundary sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad extrema then valid zero-LOC and max fields."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, equal totals, identifier tie-break."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the input loop immediately."
+    },
+    {
+      "id": "16_cf_blank_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_blank_recovery.in",
+      "out_file": "cases/16_cf_blank_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, guarded exit, then QUIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors leave state recoverable."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 deterministic mixed commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback cycles."
+    }
+  ]
+}

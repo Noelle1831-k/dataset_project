@@ -1,0 +1,21 @@
+OK LAYOUT alpha canvas=500x400
+OK LAYOUT beta canvas=300x300
+OK LAYOUT gamma canvas=900x600
+OK PLACE alpha shared x=0 y=0 w=100 h=100 border=0 z=0 area=10000
+OK PLACE beta shared x=100 y=100 w=50 h=50 border=0 z=0 area=2500
+OK PLACE gamma shared x=0 y=0 w=900 h=600 border=0 z=0 area=540000
+OK PLACE alpha only x=100 y=100 w=200 h=200 border=0 z=1 area=40000
+OK STYLE beta shared border=3 z=1
+OK REMOVE alpha only frames=1
+OK ROLLBACK beta frames=1 action=STYLE
+OK ROLLBACK alpha frames=2 action=REMOVE
+FIT alpha frames=2 coverage_bps=2500 used_px=50000 free_px=150000
+RANK 1 only area=40000 border=0 z=1
+RANK 2 shared area=10000 border=0 z=0
+FIT beta frames=1 coverage_bps=277 used_px=2500 free_px=87500
+RANK 1 shared area=2500 border=0 z=0
+FIT gamma frames=1 coverage_bps=10000 used_px=540000 free_px=0
+RANK 1 shared area=540000 border=0 z=0
+REPORT alpha canvas=500x400 frames=2 used_px=50000 coverage_bps=2500 mean_area=25000 median_area=25000 border_px=0 bordered=0 hero=only small=1 large=0
+REPORT beta canvas=300x300 frames=1 used_px=2500 coverage_bps=277 mean_area=2500 median_area=2500 border_px=0 bordered=0 hero=shared small=0 large=0
+REPORT gamma canvas=900x600 frames=1 used_px=540000 coverage_bps=10000 mean_area=540000 median_area=540000 border_px=0 bordered=0 hero=shared small=0 large=0

@@ -1,0 +1,8 @@
+CREATE book=B8 subject=genetics title=DNA
+NOTE nid=N10 book=B8 kind=text words=10 tags=base bookmark=0 highlight=0
+NOTE nid=N11 book=B8 kind=text words=20 tags=base bookmark=0 highlight=0
+UPDATE nid=N10 words=77
+ROLLBACK steps=2
+QUERY mode=filter book=B8 sort=words_desc
+ROLLBACK steps=5
+QUERY mode=stats

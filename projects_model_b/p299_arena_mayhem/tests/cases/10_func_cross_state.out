@@ -1,0 +1,24 @@
+OK REGISTER id=40 name=Pike tick=0 players=1
+OK REGISTER id=41 name=Quill tick=0 players=2
+OK REGISTER id=42 name=Rune tick=0 players=3
+OK ACT id=40 action=fire target=41 damage=26 target_hp=64 downed=0 tick=1 score=260
+OK ACT id=40 action=fire target=41 damage=26 target_hp=38 downed=0 tick=2 score=520
+OK ACT id=40 action=fire target=41 damage=26 target_hp=12 downed=0 tick=3 score=780
+OK ACT id=40 action=fire target=41 damage=26 target_hp=0 downed=1 tick=4 score=1340
+FILTER count=1
+id=41 name=Quill team=blue weapon=shotgun hp=0 atk=24 armor=4 status=down score=0 kills=0 credits=55
+ERR STATE
+ERR STATE
+ERR STATE
+FILTER count=2
+id=40 name=Pike team=red weapon=sniper hp=80 atk=30 armor=2 status=alive score=1340 kills=1 credits=298
+id=42 name=Rune team=red weapon=rifle hp=100 atk=18 armor=6 status=alive score=0 kills=0 credits=60
+OK ROLLBACK steps=1 tick=3 players=3
+FILTER count=3
+id=40 name=Pike team=red weapon=sniper hp=80 atk=30 armor=2 status=alive score=780 kills=0 credits=206
+id=41 name=Quill team=blue weapon=shotgun hp=12 atk=24 armor=4 status=alive score=0 kills=0 credits=55
+id=42 name=Rune team=red weapon=rifle hp=100 atk=18 armor=6 status=alive score=0 kills=0 credits=60
+LEADERBOARD count=2
+rank=1 id=40 name=Pike team=red score=780 kills=0 status=alive
+rank=2 id=41 name=Quill team=blue score=0 kills=0 status=alive
+REPORT players=3 alive=3 down=0 red=2 blue=1 tick=3 total_score=780 avg_score=260 median=0 p25=0 p75=0 max=780 min=0 outliers=1

@@ -1,0 +1,17 @@
+NOTEBOOK id=nb1 title=Studio color=indigo
+NOTEBOOK id=nb2 title=Lab color=teal
+PAGE id=pg1 nb=nb1 order=1 title=Warmup
+PAGE id=pg2 nb=nb1 order=3 title=Deep
+PAGE id=pg3 nb=nb2 order=2 title=Solo
+IDEA id=i1 page=pg1 tool=mind weight=300 label=Spark color=red
+IDEA id=i2 page=pg1 tool=flow weight=450 label=Stream color=blue
+IDEA id=i3 page=pg2 tool=diagram weight=700 label=Structure color=gray
+IDEA id=i4 page=pg3 tool=mind weight=200 label=Lone color=orange
+UPDATE id=i2 weight=600 label=Current color=teal
+FIND nb=nb1 sort=weight dir=desc limit=3
+BOARD nb=nb1 k=2
+REMOVE page=pg1
+FIND nb=nb1
+ROLLBACK steps=1
+FIND nb=nb1 sort=seq
+QUIT

@@ -1,0 +1,14 @@
+OK LAYOUT grid canvas=600x600
+OK PLACE grid p1 x=0 y=0 w=200 h=200 border=0 z=0 area=40000
+OK PLACE grid p2 x=200 y=0 w=200 h=200 border=0 z=1 area=40000
+OK PLACE grid p3 x=400 y=0 w=200 h=200 border=0 z=2 area=40000
+OK REMOVE grid p2 frames=2
+FIT grid frames=2 coverage_bps=2222 used_px=80000 free_px=280000
+RANK 1 p1 area=40000 border=0 z=0
+RANK 2 p3 area=40000 border=0 z=2
+OK ROLLBACK grid frames=3 action=REMOVE
+FRAME grid p2 x=200 y=0 w=200 h=200 border=0 z=1 area=40000 center=300,100
+OK ROLLBACK grid frames=2 action=PLACE
+OK REMOVE grid p1 frames=1
+FIT grid frames=1 coverage_bps=1111 used_px=40000 free_px=320000
+RANK 1 p2 area=40000 border=0 z=1

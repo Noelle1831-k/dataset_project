@@ -1,0 +1,18 @@
+OK LAYOUT loop canvas=800x600
+OK PLACE loop f0 x=0 y=0 w=100 h=100 border=0 z=0 area=10000
+ERR DUPLICATE
+OK PLACE loop f1 x=100 y=0 w=100 h=100 border=0 z=1 area=10000
+ERR FRAME_NOT_FOUND
+OK MOVE loop f1 x=200 y=0
+OK STYLE loop f1 border=4 z=2
+ERR RANGE
+OK REMOVE loop f0 frames=1
+ERR FRAME_NOT_FOUND
+OK ROLLBACK loop frames=2 action=REMOVE
+REPORT loop canvas=800x600 frames=2 used_px=20000 coverage_bps=416 mean_area=10000 median_area=10000 border_px=1600 bordered=1 hero=f1 small=0 large=0
+ERR ARGS
+OK PLACE loop f9 x=0 y=0 w=10 h=10 border=0 z=1 area=100
+FIT loop frames=3 coverage_bps=418 used_px=20100 free_px=459900
+RANK 1 f1 area=10000 border=4 z=2
+RANK 2 f0 area=10000 border=0 z=0
+RANK 3 f9 area=100 border=0 z=1

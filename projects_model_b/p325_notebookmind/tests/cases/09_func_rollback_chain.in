@@ -1,0 +1,14 @@
+NOTEBOOK id=nr title=Rewind color=blue
+PAGE id=pr nb=nr order=0 title=Main
+IDEA id=r1 page=pr tool=mind weight=10 label=One color=red
+IDEA id=r2 page=pr tool=flow weight=20 label=Two color=green
+IDEA id=r3 page=pr tool=diagram weight=30 label=Three color=teal
+UPDATE id=r1 weight=500
+BOARD nb=nr
+ROLLBACK steps=2
+BOARD nb=nr
+FIND nb=nr sort=seq dir=desc
+UPDATE id=r2 weight=700
+ROLLBACK steps=1
+ROLLBACK steps=1
+FIND nb=nr sort=weight

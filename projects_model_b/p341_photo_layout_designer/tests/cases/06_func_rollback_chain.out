@@ -1,0 +1,16 @@
+OK LAYOUT chain canvas=900x900
+OK PLACE chain a x=0 y=0 w=100 h=100 border=0 z=0 area=10000
+OK PLACE chain b x=200 y=0 w=100 h=100 border=0 z=1 area=10000
+OK MOVE chain b x=300 y=300
+OK STYLE chain a border=10 z=9
+OK REMOVE chain a frames=1
+REPORT chain canvas=900x900 frames=1 used_px=10000 coverage_bps=123 mean_area=10000 median_area=10000 border_px=0 bordered=0 hero=b small=0 large=0
+OK ROLLBACK chain frames=2 action=REMOVE
+REPORT chain canvas=900x900 frames=2 used_px=20000 coverage_bps=246 mean_area=10000 median_area=10000 border_px=4000 bordered=1 hero=a small=0 large=0
+OK ROLLBACK chain frames=2 action=STYLE
+REPORT chain canvas=900x900 frames=2 used_px=20000 coverage_bps=246 mean_area=10000 median_area=10000 border_px=0 bordered=0 hero=a small=0 large=0
+OK ROLLBACK chain frames=2 action=MOVE
+REPORT chain canvas=900x900 frames=2 used_px=20000 coverage_bps=246 mean_area=10000 median_area=10000 border_px=0 bordered=0 hero=a small=0 large=0
+OK ROLLBACK chain frames=1 action=PLACE
+REPORT chain canvas=900x900 frames=1 used_px=10000 coverage_bps=123 mean_area=10000 median_area=10000 border_px=0 bordered=0 hero=a small=0 large=0
+OK ROLLBACK chain frames=0 action=PLACE

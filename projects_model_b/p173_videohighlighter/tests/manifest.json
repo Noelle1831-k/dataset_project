@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p173_videohighlighter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one video, add three candidates, build a reel, and rank."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two videos, update, remove, rollback, reel, and filtered leaderboard."
+    },
+    {
+      "id": "03_func_register_curve",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_curve.in",
+      "out_file": "cases/03_func_register_curve.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register small-to-large durations and rank zero-segment videos."
+    },
+    {
+      "id": "04_func_reel_sorting",
+      "tag": "functional",
+      "in_file": "cases/04_func_reel_sorting.in",
+      "out_file": "cases/04_func_reel_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores exercise length-first ordering and overlap skipping."
+    },
+    {
+      "id": "05_func_update_effect",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_effect.in",
+      "out_file": "cases/05_func_update_effect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score updates reorder the greedy reel selection and tie-break by start."
+    },
+    {
+      "id": "06_func_remove_readd",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_readd.in",
+      "out_file": "cases/06_func_remove_readd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove a segment, re-add it with a new interval, and roll back edits."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested one-step and two-step rollbacks expose snapshot truncation."
+    },
+    {
+      "id": "08_func_leaderboard_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_filters.in",
+      "out_file": "cases/08_func_leaderboard_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive threshold filters and count-before-id multi-key ordering."
+    },
+    {
+      "id": "09_func_overlap_greedy",
+      "tag": "functional",
+      "in_file": "cases/09_func_overlap_greedy.in",
+      "out_file": "cases/09_func_overlap_greedy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A high-score bridge conflict forces the greedy selector to skip a clip."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates, rollback, duplicate register, and cross-command state persist."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All query and missing-id paths against an empty registry."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum interval, zero/max score, exact budget, and inclusive filters."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, oversized, and maximum-duration values stay deterministic."
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Segment id tie breaks a same-start same-length contest; counts break video ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT arity guard recovers, QUIT stops the stream, and trailing input is ignored."
+    },
+    {
+      "id": "16_cf_blanks_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_blanks_recovery.in",
+      "out_file": "cases/16_cf_blanks_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and padded lines are skipped, while a bad verb falls through to recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, identifier, type, and range failures precede valid recovery commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, interval, score, budget, and empty undo errors recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seeded mixed operations over twenty videos with 701 total commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/remove/rollback/report cycles over six videos."
+    }
+  ]
+}

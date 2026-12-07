@@ -1,0 +1,15 @@
+OK REGISTER id=10 name=Nova tick=0 players=1
+OK REGISTER id=11 name=Ember tick=0 players=2
+OK ACT id=10 action=fire target=11 damage=14 target_hp=76 downed=0 tick=1 score=140
+OK ACT id=11 action=fire target=10 damage=18 target_hp=82 downed=0 tick=2 score=180
+OK ACT id=10 action=heal amount=10 healed=10 hp=92 tick=3
+OK ACT id=11 action=guard amount=5 armor=9 tick=4
+OK UPGRADE id=10 stat=atk amount=2 value=20 cost=24 credits=64 tick=5
+FILTER count=1
+id=11 name=Ember team=red weapon=shotgun hp=76 atk=24 armor=9 status=alive score=180 kills=0 credits=91
+REPORT players=2 alive=2 down=0 red=1 blue=1 tick=5 total_score=320 avg_score=160 median=140 p25=140 p75=140 max=180 min=140 outliers=0
+OK ROLLBACK steps=2 tick=3 players=2
+FILTER count=2
+id=11 name=Ember team=red weapon=shotgun hp=76 atk=24 armor=4 status=alive score=180 kills=0 credits=91
+id=10 name=Nova team=blue weapon=rifle hp=92 atk=18 armor=6 status=alive score=140 kills=0 credits=88
+REPORT players=2 alive=2 down=0 red=1 blue=1 tick=3 total_score=320 avg_score=160 median=140 p25=140 p75=140 max=180 min=140 outliers=0

@@ -1,0 +1,25 @@
+OK NOTEBOOK id=nb1 color=indigo
+OK NOTEBOOK id=nb2 color=teal
+OK PAGE id=pg1 nb=nb1 order=1
+OK PAGE id=pg2 nb=nb1 order=3
+OK PAGE id=pg3 nb=nb2 order=2
+OK IDEA id=i1 page=pg1 weight=300
+OK IDEA id=i2 page=pg1 weight=450
+OK IDEA id=i3 page=pg2 weight=700
+OK IDEA id=i4 page=pg3 weight=200
+OK UPDATE id=i2 weight=600 delta=150
+FIND nb=nb1 total=3 matched=3 shown=3
+IDX 1 id=i3 weight=700 label=Structure color=gray tool=diagram page=pg2
+IDX 2 id=i2 weight=600 label=Current color=teal tool=flow page=pg1
+IDX 3 id=i1 weight=300 label=Spark color=red tool=mind page=pg1
+BOARD nb=nb1 pages=2 ideas=3 sum=1600 mean_bps=5333333 median=600 p90=700 spread=400 outliers=2
+PAGE 1 id=pg1 score=900 ideas=2 mean_bps=4500000 order=1
+PAGE 2 id=pg2 score=700 ideas=1 mean_bps=7000000 order=3
+OK REMOVE kind=page id=pg1 items=3
+FIND nb=nb1 total=1 matched=1 shown=1
+IDX 1 id=i3 weight=700 label=Structure color=gray tool=diagram page=pg2
+OK ROLLBACK steps=1 seq=4 history=10
+FIND nb=nb1 total=3 matched=3 shown=3
+IDX 1 id=i1 weight=300 label=Spark color=red tool=mind page=pg1
+IDX 2 id=i2 weight=600 label=Current color=teal tool=flow page=pg1
+IDX 3 id=i3 weight=700 label=Structure color=gray tool=diagram page=pg2

@@ -1,0 +1,16 @@
+NOTEBOOK id=nr title=Recover color=red
+PAGE id=p1 nb=nr order=1 title=Main
+IDEA id=r1 page=p1 tool=mind weight=500 label=Good color=blue
+NOTEBOOK id=nr title=Again color=green
+IDEA id=r1 page=p1 tool=flow weight=10 label=Bad color=teal
+PAGE id=p2 nb=missing order=2 title=Nope
+IDEA id=r2 page=missing tool=mind weight=5 label=Nope color=red
+UPDATE id=missing weight=3
+REMOVE notebook=missing
+ROLLBACK steps=99
+BOARD nb=missing
+FIND nb=missing
+UPDATE id=r1 weight=900 label=Recovered color=green
+FIND nb=nr sort=weight
+ROLLBACK steps=3
+BOARD nb=nr

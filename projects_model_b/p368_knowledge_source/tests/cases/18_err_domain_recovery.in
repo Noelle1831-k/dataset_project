@@ -1,0 +1,15 @@
+REGISTER id=Q1 title=First category=Good pages=10 quality=100
+REGISTER id=Q1 title=Duplicate category=Good pages=10 quality=100
+UPDATE id=Q1 field=quality value=1001
+UPDATE id=Q1 field=unknown value=1
+UPDATE id=Q1 field=pages value=-1
+UPDATE id=Q9 field=pages value=2
+REMOVE id=Q9
+HIGHLIGHT id=Q1 start=9 end=11
+ROLLBACK steps=2
+ROLLBACK steps=0
+SEARCH sort=id
+REPORT
+ROLLBACK steps=1
+REPORT
+EXIT

@@ -1,0 +1,14 @@
+OK REGISTER team=ALPHA league=PRO
+OK REGISTER team=BETA league=AM
+OK RECORD team=ALPHA goals=2 points=3 matches=1
+OK AMEND team=ALPHA league=AM
+OK RECORD team=BETA goals=1 points=3 matches=1
+OK ROLLBACK requested=1 undone=1 journal=4
+OK AMEND team=ALPHA league=PRO
+REPORT team=ALPHA league=PRO matches=1 wins=1 draws=0 losses=0 goals=2 assists=1 shots=4 points=3 poss_avg=53 acc_bp=5000 last=W
+COMPARE team=ALPHA vs=BETA points=3:0 goals=2:0 poss_avg=53:0 acc_bp=5000:0 leader=ALPHA
+LEADERBOARD metric=poss_avg count=2
+RANK pos=1 team=ALPHA value=53
+RANK pos=2 team=BETA value=0
+FILTER metric=matches count=1
+FILTERED team=ALPHA value=1

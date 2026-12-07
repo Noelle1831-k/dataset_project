@@ -1,0 +1,11 @@
+REGISTER team=ALPHA league=PRO
+REGISTER team=BETA league=AM
+RECORD team=ALPHA goals=2 assists=1 shots=4 possession=53 result=W
+AMEND team=ALPHA league=AM
+RECORD team=BETA goals=1 assists=2 shots=5 possession=57 result=W
+ROLLBACK steps=1
+AMEND team=ALPHA league=PRO
+REPORT team=ALPHA vs=BETA
+LEADERBOARD metric=poss_avg top=2
+FILTER metric=matches min=1
+EXIT

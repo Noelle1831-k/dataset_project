@@ -1,0 +1,17 @@
+CREATE
+CREATE id=bad1 kind=MEMO words=5
+CREATE id=bad1 kind=MEMO style=PRO words=five tables=0 images=0
+CREATE id=bad1 kind=MEMO style=PRO words=5 tables=0 images=0 extra=1
+CREATE id=bad1 kind=MEMO style=PRO words=5 tables=-1 images=0
+UPDATE id=bad1
+UPDATE id=bad1 field=size value=3
+FILTER minwords=abc
+FILTER minwords=-2
+RANK k=0
+RANK k=101
+ROLLBACK steps=0
+INSPECT
+NOPE
+CREATE id=good1 kind=MEMO style=BASIC words=5 tables=0 images=0
+REPORT
+EXIT

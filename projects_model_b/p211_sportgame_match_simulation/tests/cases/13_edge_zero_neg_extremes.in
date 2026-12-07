@@ -1,0 +1,20 @@
+INIT id=x0 home=Zero away=One venue=HOME weather=CLEAR seed=0
+INIT id=xneg home=Minus away=Plus venue=AWAY weather=RAIN seed=-1
+INIT id=xmax home=High away=Low venue=NEUTRAL weather=WIND seed=1000000000
+INIT id=xmin home=Low away=High venue=HOME weather=CLEAR seed=-1000000000
+INIT id=abcdefghijklmnop home=ABCDEFGHIJKLMNOPQRSTUVWX away=Short venue=AWAY weather=CLEAR seed=314
+ACT id=x0 side=home type=shot
+ACT id=xneg side=away type=pass
+ACT id=xmax side=home type=press
+ACT id=xmin side=away type=foul
+STATE id=xmax
+UNDO id=xmax count=50
+STATE id=xmax
+LEADERBOARD sort=goals limit=10
+INIT id=xover home=Over away=Flow venue=HOME weather=CLEAR seed=1000000001
+INIT id=xunder home=Under away=Flow venue=HOME weather=CLEAR seed=-1000000001
+UNDO id=xneg count=51
+UNDO id=xneg count=0
+LEADERBOARD limit=11
+LEADERBOARD limit=0
+EXIT

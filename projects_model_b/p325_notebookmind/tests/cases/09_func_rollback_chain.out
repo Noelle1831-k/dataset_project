@@ -1,0 +1,19 @@
+OK NOTEBOOK id=nr color=blue
+OK PAGE id=pr nb=nr order=0
+OK IDEA id=r1 page=pr weight=10
+OK IDEA id=r2 page=pr weight=20
+OK IDEA id=r3 page=pr weight=30
+OK UPDATE id=r1 weight=500 delta=490
+BOARD nb=nr pages=1 ideas=3 sum=550 mean_bps=1833333 median=30 p90=500 spread=480 outliers=3
+PAGE 1 id=pr score=550 ideas=3 mean_bps=1833333 order=0
+OK ROLLBACK steps=2 seq=2 history=4
+BOARD nb=nr pages=1 ideas=2 sum=30 mean_bps=150000 median=15 p90=20 spread=10 outliers=0
+PAGE 1 id=pr score=30 ideas=2 mean_bps=150000 order=0
+FIND nb=nr total=2 matched=2 shown=2
+IDX 1 id=r2 weight=20 label=Two color=green tool=flow page=pr
+IDX 2 id=r1 weight=10 label=One color=red tool=mind page=pr
+OK UPDATE id=r2 weight=700 delta=680
+OK ROLLBACK steps=1 seq=2 history=4
+OK ROLLBACK steps=1 seq=1 history=3
+FIND nb=nr total=1 matched=1 shown=1
+IDX 1 id=r1 weight=10 label=One color=red tool=mind page=pr

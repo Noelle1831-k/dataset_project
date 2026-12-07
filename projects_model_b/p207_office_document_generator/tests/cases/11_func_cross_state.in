@@ -1,0 +1,13 @@
+CREATE id=cs_1 kind=LETTER style=PRO words=250 tables=1 images=0
+CREATE id=cs_2 kind=MEMO style=BASIC words=80 tables=0 images=1
+UPDATE id=cs_1 field=images value=4
+RANK k=4
+FILTER style=PRO
+REMOVE id=cs_2
+FILTER minwords=80
+ROLLBACK steps=2
+FILTER kind=MEMO
+REPORT
+ROLLBACK steps=1
+RANK k=2
+EXIT

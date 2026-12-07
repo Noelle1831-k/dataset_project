@@ -1,0 +1,12 @@
+REGISTER id=K1 title=First category=Art pages=100 quality=100
+REGISTER id=K2 title=Second category=Art pages=200 quality=200
+UPDATE id=K1 field=pages value=150
+HIGHLIGHT id=K2 start=0 end=100
+REMOVE id=K1
+ROLLBACK steps=2
+SEARCH sort=pages
+ROLLBACK steps=1
+SEARCH sort=pages
+ROLLBACK steps=9
+REPORT
+EXIT

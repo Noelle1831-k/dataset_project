@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p211_sportgame_match_simulation",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, empty report, one shot and one pass, clean exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two fixtures, mixed actions, board, undo and state."
+    },
+    {
+      "id": "03_func_init_validation",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_validation.in",
+      "out_file": "cases/03_func_init_validation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, venue/weather/seed/key/id/missing-field rejects then recovery."
+    },
+    {
+      "id": "04_func_act_types",
+      "tag": "functional",
+      "in_file": "cases/04_func_act_types.in",
+      "out_file": "cases/04_func_act_types.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every action type from both sides updates independent counters."
+    },
+    {
+      "id": "05_func_weather_venue",
+      "tag": "functional",
+      "in_file": "cases/05_func_weather_venue.in",
+      "out_file": "cases/05_func_weather_venue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weather and venue modifiers sweep across three fixtures."
+    },
+    {
+      "id": "06_func_pass_press",
+      "tag": "functional",
+      "in_file": "cases/06_func_pass_press.in",
+      "out_file": "cases/06_func_pass_press.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pass completion ratios and press outcomes under each weather."
+    },
+    {
+      "id": "07_func_foul_cards",
+      "tag": "functional",
+      "in_file": "cases/07_func_foul_cards.in",
+      "out_file": "cases/07_func_foul_cards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fourteen fouls force RED, YELLOW and PLAYON branches."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long rollback chain clamps to available checkpoints then EMPTY."
+    },
+    {
+      "id": "09_func_leaderboard_sorts",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_sorts.in",
+      "out_file": "cases/09_func_leaderboard_sorts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four leaderboard metrics with varying top-K limits."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved fixtures keep independent ticks; undo is isolated."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and queries against an empty registry stay graceful."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rolls land exactly on GOAL/SAVE/OFF, pass, press and card cutoffs."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero/negative/max seeds, max lengths and out-of-range counts."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical totals resolve ties by ascending match id."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase exit stops before trailing commands run."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and bad commands are skipped; loop keeps alternating."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, keys, types and bounds followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NOTFOUND, EMPTY and DUP errors never poison later valid commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 seeded actions across eight fixtures plus periodic reporting."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved act/undo/state/duplicate cycles across four fixtures."
+    }
+  ]
+}

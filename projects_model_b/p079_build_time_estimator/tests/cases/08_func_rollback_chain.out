@@ -1,0 +1,11 @@
+OK REGISTER id=r1 total=21 status=FAST
+OK REGISTER id=r2 total=41 status=FAST
+OK UPDATE id=r1 total=182 status=SLOW
+OK REMOVE id=r2 count=1
+OK UPDATE id=r1 total=282 status=SLOW
+OK ROLLBACK reverted=2 count=2
+OK FILTER count=2
+ITEM id=r1 total=182 status=SLOW
+ITEM id=r2 total=41 status=FAST
+OK ROLLBACK reverted=2 count=1
+OK REPORT count=1 total=21 mean=21 median=21 p90=21 slow=0

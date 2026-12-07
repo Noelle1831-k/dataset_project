@@ -1,0 +1,15 @@
+REGISTER good modules=5 loc=8000 complexity=3 team=3
+REGISTER good modules=1 loc=1 complexity=1 team=1
+UPDATE missing loc=10
+UPDATE good nope=4
+UPDATE good loc=99999999
+ROLLBACK 0
+REMOVE ghost
+FILTER min_total=99999999
+UPDATE good loc=20000
+REMOVE good
+ROLLBACK 1
+REPORT
+ROLLBACK 2
+REPORT
+EXIT

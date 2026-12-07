@@ -1,0 +1,17 @@
+REGISTER id=1 name=Ash team=red weapon=rifle
+REGISTER id=2 name=Blaze team=blue weapon=shotgun
+REGISTER id=3 name=Cinder team=red weapon=sniper
+REGISTER id=4 name=Dusk team=blue weapon=rifle
+REGISTER id=5 name=Echo team=red weapon=shotgun
+REGISTER id=6 name=Flint team=blue weapon=sniper
+REGISTER id=7 name=Glint team=red weapon=rifle
+ACT id=1 action=fire target=4
+ACT id=3 action=fire target=6
+FILTER team=blue
+FILTER weapon=sniper
+FILTER status=alive min_score=100 max_score=300 sort=name
+FILTER team=red min_score=999
+FILTER sort=id limit=3
+FILTER weapon=rifle status=alive sort=score
+LEADERBOARD k=3
+EXIT

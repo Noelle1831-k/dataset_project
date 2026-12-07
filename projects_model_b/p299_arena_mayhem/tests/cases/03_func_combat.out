@@ -1,0 +1,17 @@
+OK REGISTER id=20 name=Rook tick=0 players=1
+OK REGISTER id=21 name=Tank tick=0 players=2
+OK REGISTER id=22 name=Wisp tick=0 players=3
+OK ACT id=20 action=fire target=21 damage=26 target_hp=64 downed=0 tick=1 score=260
+OK ACT id=20 action=fire target=21 damage=26 target_hp=38 downed=0 tick=2 score=520
+OK ACT id=21 action=fire target=20 damage=22 target_hp=58 downed=0 tick=3 score=220
+OK ACT id=20 action=heal amount=20 healed=20 hp=78 tick=4
+OK ACT id=20 action=guard amount=4 armor=6 tick=5
+OK ACT id=22 action=fire target=21 damage=14 target_hp=24 downed=0 tick=6 score=140
+OK ACT id=20 action=fire target=21 damage=26 target_hp=0 downed=1 tick=7 score=1080
+FILTER count=1
+id=21 name=Tank team=blue weapon=shotgun hp=0 atk=24 armor=4 status=down score=220 kills=0 credits=99
+LEADERBOARD count=3
+rank=1 id=20 name=Rook team=red score=1080 kills=1 status=alive
+rank=2 id=21 name=Tank team=blue score=220 kills=0 status=down
+rank=3 id=22 name=Wisp team=blue score=140 kills=0 status=alive
+REPORT players=3 alive=2 down=1 red=1 blue=2 tick=7 total_score=1440 avg_score=480 median=220 p25=140 p75=220 max=1080 min=140 outliers=1

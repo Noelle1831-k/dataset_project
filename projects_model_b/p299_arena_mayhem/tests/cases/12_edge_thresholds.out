@@ -1,0 +1,18 @@
+OK REGISTER id=1 name=Striker tick=0 players=1
+OK REGISTER id=2 name=Bulwark tick=0 players=2
+OK ACT id=2 action=guard amount=10 armor=14 tick=1
+OK ACT id=2 action=guard amount=10 armor=24 tick=2
+OK ACT id=2 action=guard amount=10 armor=34 tick=3
+OK ACT id=2 action=guard amount=6 armor=40 tick=4
+ERR LIMIT
+OK ACT id=1 action=fire target=2 damage=1 target_hp=89 downed=0 tick=5 score=10
+OK ACT id=2 action=heal amount=30 healed=1 hp=90 tick=6
+OK ACT id=2 action=heal amount=1 healed=0 hp=90 tick=7
+FILTER count=1
+id=2 name=Bulwark team=blue weapon=shotgun hp=90 atk=24 armor=40 status=alive score=0 kills=0 credits=55
+FILTER count=1
+id=1 name=Striker team=red weapon=rifle hp=100 atk=18 armor=6 status=alive score=10 kills=0 credits=62
+LEADERBOARD count=2
+rank=1 id=1 name=Striker team=red score=10 kills=0 status=alive
+rank=2 id=2 name=Bulwark team=blue score=0 kills=0 status=alive
+REPORT players=2 alive=2 down=0 red=1 blue=1 tick=7 total_score=10 avg_score=5 median=0 p25=0 p75=0 max=10 min=0 outliers=0
