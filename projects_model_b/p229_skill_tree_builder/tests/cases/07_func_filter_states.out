@@ -1,0 +1,20 @@
+OK INIT budget=300
+OK NODE id=alpha tier=1 cost=10 max=2 prereq=NONE
+OK NODE id=beta tier=2 cost=10 max=2 prereq=alpha
+OK NODE id=charm tier=2 cost=15 max=1 prereq=NONE
+OK NODE id=delta tier=3 cost=12 max=1 prereq=beta
+OK NODE id=echo tier=1 cost=9 max=1 prereq=NONE
+OK LEARN id=alpha ranks=2 total=2 spent=20 left=280
+OK LEARN id=beta ranks=1 total=1 spent=30 left=270
+OK LEARN id=echo ranks=1 total=1 spent=39 left=261
+OK FILTER count=0 tier=2 state=locked
+OK FILTER count=1 tier=2 state=learned
+ITEM id=beta tier=2 cost=10 max=2 ranks=1 status=learned score=302
+OK FILTER count=1 tier=all state=available
+ITEM id=charm tier=2 cost=15 max=1 ranks=0 status=available score=151
+OK FILTER count=2 tier=1 state=maxed
+ITEM id=alpha tier=1 cost=10 max=2 ranks=2 status=maxed score=302
+ITEM id=echo tier=1 cost=9 max=1 ranks=1 status=maxed score=191
+OK FILTER count=2 tier=all state=maxed
+ITEM id=alpha tier=1 cost=10 max=2 ranks=2 status=maxed score=302
+ITEM id=echo tier=1 cost=9 max=1 ranks=1 status=maxed score=191

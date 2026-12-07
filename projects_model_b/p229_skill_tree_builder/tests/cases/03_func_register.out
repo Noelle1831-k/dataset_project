@@ -1,0 +1,13 @@
+OK INIT budget=200
+OK NODE id=blade tier=1 cost=5 max=5 prereq=NONE
+OK NODE id=guard tier=1 cost=8 max=9 prereq=NONE
+OK NODE id=bash tier=2 cost=12 max=3 prereq=blade
+OK NODE id=blade tier=1 cost=5 max=5 ranks=0 status=available prereq=NONE need=0 score=55
+OK NODE id=bash tier=2 cost=12 max=3 ranks=0 status=locked prereq=blade need=5 score=123
+ERR E_DUP
+ERR E_PREREQ
+ERR E_RANGE
+OK NODE id=swap tier=2 cost=10 max=2 prereq=guard
+OK FILTER count=2 tier=all state=available
+ITEM id=blade tier=1 cost=5 max=5 ranks=0 status=available score=55
+ITEM id=guard tier=1 cost=8 max=9 ranks=0 status=available score=89

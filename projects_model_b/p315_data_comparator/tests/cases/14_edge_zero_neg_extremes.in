@@ -1,0 +1,10 @@
+REGISTER extremes 2
+UPSERT extremes min -1000000000,1000000000
+UPSERT extremes minuszero 0,0
+UPSERT extremes minuszero 0,0
+UPSERT extremes max 1000000000,-1000000000
+REPORT extremes
+FILTER extremes 1 LT 0
+FILTER extremes 2 EQ 0
+COMPARE extremes extremes
+EXIT

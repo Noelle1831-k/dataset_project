@@ -1,0 +1,11 @@
+REGISTER id=T-A owner=ada title=A budget=0 due=0
+UPDATE id=T-A progress=24 tasks=100000
+REGISTER id=T-B owner=bob title=B budget=100000000 due=100000
+UPDATE id=T-B progress=25
+UPDATE id=T-B progress=99
+FILTER max_progress=24
+FILTER min_budget=100000000
+REPORT
+UPDATE id=T-B progress=100
+FILTER status=DONE
+EXIT

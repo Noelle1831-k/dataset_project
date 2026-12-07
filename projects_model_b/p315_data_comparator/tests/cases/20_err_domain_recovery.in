@@ -1,0 +1,13 @@
+REGISTER left 2
+REGISTER right 3
+UPSERT left a 1,2
+COMPARE left right
+COMPARE left missing
+ROLLBACK left 1
+REMOVE left a
+ROLLBACK left 1
+REPORT left
+UPSERT left b 3,4
+ROLLBACK left 2
+REPORT left
+EXIT

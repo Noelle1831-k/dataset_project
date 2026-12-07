@@ -1,0 +1,14 @@
+OK INIT budget=500
+OK NODE id=root tier=1 cost=10 max=2 prereq=NONE
+OK NODE id=mid tier=2 cost=15 max=3 prereq=root
+OK NODE id=apex tier=3 cost=20 max=2 prereq=mid
+ERR E_PREREQ
+OK LEARN id=root ranks=1 total=1 spent=10 left=490
+ERR E_PREREQ
+OK LEARN id=root ranks=1 total=2 spent=20 left=480
+OK LEARN id=mid ranks=3 total=3 spent=65 left=435
+OK LEARN id=apex ranks=2 total=2 spent=105 left=395
+OK NODE id=apex tier=3 cost=20 max=2 ranks=2 status=maxed prereq=mid need=0 score=802
+OK FILTER count=1 tier=2 state=maxed
+ITEM id=mid tier=2 cost=15 max=3 ranks=3 status=maxed score=753
+OK REPORT nodes=3 maxed=3 learned=0 locked=0 available=0 budget=500 spent=105 left=395 completion_bp=10000 avg_tier_bp=20000 median_cost=15 p90_cost=20 outliers=0

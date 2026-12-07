@@ -1,0 +1,14 @@
+OK REGISTER one cols=1
+OK REGISTER two cols=1
+OK UPSERT one tie NEW
+OK UPSERT two tie NEW
+CMP one two cols=1 common=1 only_left=0 only_right=0 diffs=0
+COL 1 diffs=0 maxdelta=0
+FILTER one col=1 matches=1
+ROW tie 4
+REPORT one rows=1 cols=1
+COL 1 min=4 max=4 mean_milli=4000 median_milli=4000 mad=0 outliers=0
+OK UPSERT one tie UPDATE
+OK ROLLBACK one 1
+REPORT one rows=1 cols=1
+COL 1 min=4 max=4 mean_milli=4000 median_milli=4000 mad=0 outliers=0

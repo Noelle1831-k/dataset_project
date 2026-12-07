@@ -1,0 +1,12 @@
+OK INIT realm=alpha step=1
+OK RECRUIT army=a1 realm=alpha troops=100 cost_gold=200 cost_food=100 step=2
+OK INIT realm=beta step=3
+OK RECRUIT army=b1 realm=beta troops=50 cost_gold=100 cost_food=50 step=4
+OK MARCH army=a1 result=VICTORY attack=105 defense=12 losses=4 survivors=96 target=beta step=5
+ERR INACTIVE
+OK RECRUIT army=a2 realm=alpha troops=20 cost_gold=40 cost_food=20 step=6
+OK FILTER count=3 rows=a1:alpha:96:forest:home;b1:beta:50:marsh:home;a2:alpha:20:hills:home
+OK REPORT realms=2 armies=3 mean=710 median=103 p90=1318 outliers=0 rows=alpha:1318:685:692:active;beta:103:375:338:conquered
+OK ROLLBACK step=4 realms=2 armies=2
+OK FILTER count=2 rows=a1:alpha:100:forest:home;b1:beta:50:marsh:home
+OK REPORT realms=2 armies=2 mean=216 median=142 p90=290 outliers=0 rows=alpha:290:600:600:active;beta:142:500:450:active

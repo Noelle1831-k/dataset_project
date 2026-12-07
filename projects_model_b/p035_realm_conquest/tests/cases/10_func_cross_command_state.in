@@ -1,0 +1,12 @@
+INIT realm=alpha gold=800 food=700 troops=50 terrain=plain
+RECRUIT realm=alpha army=a1 troops=100 terrain=forest
+INIT realm=beta gold=600 food=500 troops=10 terrain=hills
+RECRUIT realm=beta army=b1 troops=50 terrain=marsh
+MARCH army=a1 target=beta
+MARCH army=b1 target=alpha
+RECRUIT realm=alpha army=a2 troops=20 terrain=hills
+FILTER sort=troops limit=100
+REPORT
+ROLLBACK step=4
+FILTER sort=id
+REPORT top=8

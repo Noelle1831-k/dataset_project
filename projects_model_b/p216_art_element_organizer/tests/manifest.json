@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p216_art_element_organizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one asset and exercise filter, rank and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, update, filter, rollback and remove across commands."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise every UPDATE field and a full FILTER projection."
+    },
+    {
+      "id": "04_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_rollback.in",
+      "out_file": "cases/04_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete an asset then restore it through one rollback."
+    },
+    {
+      "id": "05_func_filter_kind",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_kind.in",
+      "out_file": "cases/05_func_filter_kind.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kind and tag predicates combine as a conjunction."
+    },
+    {
+      "id": "06_func_filter_range",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_range.in",
+      "out_file": "cases/06_func_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range filters are inclusive and preserve ascending id order."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard is weight-descending with id tie-breaking."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A chain of rollbacks restores progressively earlier snapshots."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations and queries preserve repository totals."
+    },
+    {
+      "id": "10_func_stats_distribution",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_distribution.in",
+      "out_file": "cases/10_func_stats_distribution.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nearest-rank percentiles, even median and outlier band."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries on an empty catalog and blank-line skipping."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive boundaries and outlier equality sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject negative and oversized values without state changes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element statistics followed by equal-weight tie order."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT and QUIT short-circuit later commands; blank lines continue."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty filters, guard clauses and alternating success/error paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys and unknown commands stay recoverable."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations followed by valid recovery mutations."
+    },
+    {
+      "id": "19_err_rollback_history",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_rollback_history.in",
+      "out_file": "cases/19_err_rollback_history.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "History underflow and excess rollback attempts preserve state."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scale sweep of 500+ deterministic register/update/query commands."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated mutations, deletion and rollback cycles with live queries."
+    }
+  ]
+}

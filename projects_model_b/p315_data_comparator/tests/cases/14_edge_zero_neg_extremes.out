@@ -1,0 +1,15 @@
+OK REGISTER extremes cols=2
+OK UPSERT extremes min NEW
+OK UPSERT extremes minuszero NEW
+OK UPSERT extremes minuszero SAME
+OK UPSERT extremes max NEW
+REPORT extremes rows=3 cols=2
+COL 1 min=-1000000000 max=1000000000 mean_milli=0 median_milli=0 mad=1000000000 outliers=0
+COL 2 min=-1000000000 max=1000000000 mean_milli=0 median_milli=0 mad=1000000000 outliers=0
+FILTER extremes col=1 matches=1
+ROW min -1000000000,1000000000
+FILTER extremes col=2 matches=1
+ROW minuszero 0,0
+CMP extremes extremes cols=2 common=3 only_left=0 only_right=0 diffs=0
+COL 1 diffs=0 maxdelta=0
+COL 2 diffs=0 maxdelta=0

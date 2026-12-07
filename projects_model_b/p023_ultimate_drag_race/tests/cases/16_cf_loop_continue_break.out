@@ -1,0 +1,20 @@
+OK INIT track=1000
+OK REGISTER id=a class=STREET
+ERR DUPLICATE_ID
+OK REGISTER id=b class=STREET
+ERR NOT_FOUND
+OK RUN id=a ticks=7 score=1428571 best=7
+ALERT id=a kind=RECORD_PACE
+ERR BAD_ARG
+OK RUN id=b ticks=5 score=2000000 best=5
+ALERT id=b kind=RECORD_PACE
+OK LOADOUT id=b nitro=2
+OK RUN id=b ticks=5 score=2000000 best=5
+ALERT id=b kind=NITRO_BURN
+OK RUN id=b ticks=5 score=2000000 best=5
+ALERT id=b kind=NITRO_BURN
+ERR ROLLBACK_EMPTY
+LEADERBOARD count=1 mean_ticks=5 median_ticks=5
+RANK 1 id=b best=5 score=2000000 runs=3
+ERR SYNTAX
+OK RUN id=a ticks=7 score=1428571 best=7

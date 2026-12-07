@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p441_project_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, inspect, update and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two projects, done policy and projection"
+    },
+    {
+      "id": "03_func_register_duplicate",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_duplicate.in",
+      "out_file": "cases/03_func_register_duplicate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register variants and duplicate guard"
+    },
+    {
+      "id": "04_func_update_policy",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_policy.in",
+      "out_file": "cases/04_func_update_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "done/progress coupling and reopen rule"
+    },
+    {
+      "id": "05_func_remove_inspect",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_inspect.in",
+      "out_file": "cases/05_func_remove_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "remove then lookup misses"
+    },
+    {
+      "id": "06_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_predicates.in",
+      "out_file": "cases/06_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "owner/status/budget/progress chains"
+    },
+    {
+      "id": "07_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_sort_ties.in",
+      "out_file": "cases/07_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key ordering and id tie-breaks"
+    },
+    {
+      "id": "08_func_limit_topk",
+      "tag": "functional",
+      "in_file": "cases/08_func_limit_topk.in",
+      "out_file": "cases/08_func_limit_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "limit sweeps over ranked projections"
+    },
+    {
+      "id": "09_func_report_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_median.in",
+      "out_file": "cases/09_func_report_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even-count median and stall alerts"
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested rollback restores snapshots"
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mixed transitions keep counters consistent"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty store projections and empty rollback"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stall and budget boundaries"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative and oversized literals"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entity with identical sort keys"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the stream before later lines"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and guarded repairs"
+    },
+    {
+      "id": "18_cf_alt_branch",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alt_branch.in",
+      "out_file": "cases/18_cf_alt_branch.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating status branches"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed tokens and unknown verbs"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad values then valid recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "516 mixed commands at scale"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "churn cycles with rollbacks"
+    }
+  ]
+}

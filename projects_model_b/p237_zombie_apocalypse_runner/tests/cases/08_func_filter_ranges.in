@@ -1,0 +1,13 @@
+DEPLOY runner=ada class=TRACEUR pace=9 health=80
+DEPLOY runner=bex class=GUNNER pace=2 health=80
+DEPLOY runner=cyn class=SCAV pace=5 health=80
+DEPLOY runner=dot class=MEDIC pace=4 health=80
+TICK n=8
+FILTER min_dist=20
+FILTER class=SCAV
+FILTER min_score=200
+FILTER min_dist=10 min_score=100 top=2
+FILTER status=DOWNED
+FILTER top=3
+REPORT top=5
+EXIT

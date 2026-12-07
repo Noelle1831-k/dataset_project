@@ -1,0 +1,9 @@
+OK INIT realm=same step=1
+OK RECRUIT army=aa realm=same troops=10 cost_gold=20 cost_food=10 step=2
+OK RECRUIT army=ab realm=same troops=10 cost_gold=20 cost_food=10 step=3
+ERR RESOURCE
+OK INIT realm=same2 step=4
+OK RECRUIT army=ac realm=same2 troops=10 cost_gold=20 cost_food=10 step=5
+OK FILTER count=3 rows=aa:same:10:forest:home;ab:same:10:forest:home;ac:same2:10:forest:home
+OK FILTER count=3 rows=aa:same:10:forest:home;ab:same:10:forest:home
+OK REPORT realms=2 armies=3 mean=118 median=115 p90=122 outliers=0 rows=same:122:10:30:active;same2:115:30:40:active

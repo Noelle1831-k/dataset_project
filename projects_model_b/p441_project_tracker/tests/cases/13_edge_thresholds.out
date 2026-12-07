@@ -1,0 +1,14 @@
+OK REGISTER id=T-A count=1
+OK UPDATE id=T-A status=OPEN progress=24 tasks=100000
+OK REGISTER id=T-B count=2
+OK UPDATE id=T-B status=OPEN progress=25 tasks=0
+OK UPDATE id=T-B status=OPEN progress=99 tasks=0
+COUNT n=1
+PROJECT id=T-A owner=ada status=OPEN progress=24 budget=0 due=0 tasks=100000 risk=0
+COUNT n=1
+PROJECT id=T-B owner=bob status=OPEN progress=99 budget=100000000 due=100000 tasks=0 risk=100000
+REPORT count=2 budget_total=100000000 budget_mean=50000000 progress_mean=61 progress_median=61 risk_total=100000 status_open=2 status_hold=0 status_done=0
+ALERT id=T-A reason=STALLED
+OK UPDATE id=T-B status=DONE progress=100 tasks=0
+COUNT n=1
+PROJECT id=T-B owner=bob status=DONE progress=100 budget=100000000 due=100000 tasks=0 risk=0

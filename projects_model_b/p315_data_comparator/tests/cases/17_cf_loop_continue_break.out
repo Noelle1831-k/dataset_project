@@ -1,0 +1,44 @@
+OK REGISTER loop cols=2
+OK UPSERT loop r00 NEW
+FILTER loop col=1 matches=1
+ROW r00 0,0
+ERR NO_ROW
+OK UPSERT loop r03 NEW
+FILTER loop col=1 matches=0
+ERR NO_ROW
+OK UPSERT loop r06 NEW
+FILTER loop col=1 matches=3
+ROW r00 0,0
+ROW r03 3,-3
+ROW r06 6,-6
+ERR NO_ROW
+OK UPSERT loop r09 NEW
+FILTER loop col=1 matches=0
+ERR NO_ROW
+OK UPSERT loop r12 NEW
+FILTER loop col=1 matches=5
+ROW r00 0,0
+ROW r03 3,-3
+ROW r06 6,-6
+ROW r09 9,-9
+ROW r12 12,-12
+ERR NO_ROW
+OK UPSERT loop r15 NEW
+FILTER loop col=1 matches=0
+ERR NO_ROW
+OK UPSERT loop r18 NEW
+FILTER loop col=1 matches=7
+ROW r00 0,0
+ROW r03 3,-3
+ROW r06 6,-6
+ROW r09 9,-9
+ROW r12 12,-12
+ROW r15 15,-15
+ROW r18 18,-18
+ERR NO_ROW
+OK UPSERT loop r21 NEW
+FILTER loop col=1 matches=0
+ERR NO_ROW
+REPORT loop rows=8 cols=2
+COL 1 min=0 max=21 mean_milli=10500 median_milli=10500 mad=6 outliers=0
+COL 2 min=-21 max=0 mean_milli=-10500 median_milli=-10500 mad=6 outliers=0

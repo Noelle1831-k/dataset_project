@@ -1,0 +1,9 @@
+REGISTER id=x_1 genre=rock confidence=7500 energy=77 tempo=125
+UPDATE id=x_1 confidence=8600
+REGISTER id=x_2 genre=electronic confidence=8600 energy=88 tempo=128
+FILTER min_confidence=8600 sort=id order=desc limit=1
+LEADERBOARD metric=confidence limit=2
+REMOVE id=x_1
+ROLLBACK
+FILTER genre=rock sort=tempo order=asc
+EXIT

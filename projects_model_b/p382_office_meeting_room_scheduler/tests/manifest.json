@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p382_office_meeting_room_scheduler",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inventory, bookings, availability, inspection, and ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cancel followed by one-step rollback restoring the booking."
+    },
+    {
+      "id": "03_func_inventory",
+      "tag": "functional",
+      "in_file": "cases/03_func_inventory.in",
+      "out_file": "cases/03_func_inventory.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Room creation, boundary inspection, duplicates, and missing rooms."
+    },
+    {
+      "id": "04_func_conflict",
+      "tag": "functional",
+      "in_file": "cases/04_func_conflict.in",
+      "out_file": "cases/04_func_conflict.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conflict rejection and legal adjacent half-open intervals."
+    },
+    {
+      "id": "05_func_find_order",
+      "tag": "functional",
+      "in_file": "cases/05_func_find_order.in",
+      "out_file": "cases/05_func_find_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Availability ordering by floor, capacity, and room identifier."
+    },
+    {
+      "id": "06_func_cancel",
+      "tag": "functional",
+      "in_file": "cases/06_func_cancel.in",
+      "out_file": "cases/06_func_cancel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cancellation updates state and repeated cancellation is rejected."
+    },
+    {
+      "id": "07_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback.in",
+      "out_file": "cases/07_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-step rollback across cancellation and booking snapshots."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Clipped windows, ties by room ID, k truncation, and default window."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-step chained rollback then mutation after a failed operation."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state across search, cancellation, and reports."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines only; semantics engine emits nothing."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact capacity, floor, duration, and week-end thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, and out-of-window values followed by valid probes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-tie ranking with k below inventory and exact-seat filter."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops immediately and trailing commands are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, unknown command recovery, and EOF termination."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed key/value syntax and numeric arguments recover to valid commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures for missing IDs, conflicts, and ranges with recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic interleaved commands over a growing inventory."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four hundred create/update/remove/rollback/query churn commands."
+    }
+  ]
+}

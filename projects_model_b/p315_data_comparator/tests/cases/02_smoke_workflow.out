@@ -1,0 +1,16 @@
+OK REGISTER left cols=2
+OK REGISTER right cols=2
+OK UPSERT left a NEW
+OK UPSERT right a NEW
+OK UPSERT left b NEW
+OK UPSERT right c NEW
+CMP left right cols=2 common=1 only_left=1 only_right=1 diffs=1
+COL 1 diffs=0 maxdelta=0
+COL 2 diffs=1 maxdelta=5
+FILTER left col=1 matches=1
+ROW a 10,20
+OK REMOVE left b
+OK ROLLBACK left 1
+REPORT left rows=2 cols=2
+COL 1 min=-3 max=10 mean_milli=3500 median_milli=3500 mad=6 outliers=0
+COL 2 min=4 max=20 mean_milli=12000 median_milli=12000 mad=8 outliers=0

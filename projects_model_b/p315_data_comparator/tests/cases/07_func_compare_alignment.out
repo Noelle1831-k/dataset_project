@@ -1,0 +1,11 @@
+OK REGISTER west cols=2
+OK REGISTER east cols=2
+OK UPSERT west k1 NEW
+OK UPSERT west k2 NEW
+OK UPSERT west k3 NEW
+OK UPSERT east k2 NEW
+OK UPSERT east k4 NEW
+OK UPSERT east k5 NEW
+CMP west east cols=2 common=1 only_left=2 only_right=2 diffs=1
+COL 1 diffs=0 maxdelta=0
+COL 2 diffs=1 maxdelta=8

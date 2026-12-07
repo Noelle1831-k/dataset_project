@@ -1,0 +1,13 @@
+OK INIT budget=150
+OK NODE id=x tier=1 cost=10 max=2 prereq=NONE
+OK LEARN id=x ranks=2 total=2 spent=20 left=130
+OK NODE id=y tier=2 cost=15 max=2 prereq=x
+OK LEARN id=y ranks=1 total=1 spent=35 left=115
+ERR E_DEPENDENT
+OK NODE id=y tier=2 cost=15 max=2 ranks=1 status=learned prereq=x need=0 score=352
+OK ROLLBACK steps=1 nodes=2 spent=20 left=130
+OK NODE id=y tier=2 cost=15 max=2 ranks=0 status=available prereq=x need=0 score=152
+OK ROLLBACK steps=2 nodes=1 spent=0 left=150
+OK NODE id=x tier=1 cost=10 max=2 ranks=0 status=available prereq=NONE need=0 score=102
+ERR E_RANGE
+OK REPORT nodes=1 maxed=0 learned=0 locked=0 available=1 budget=150 spent=0 left=150 completion_bp=0 avg_tier_bp=10000 median_cost=10 p90_cost=10 outliers=0

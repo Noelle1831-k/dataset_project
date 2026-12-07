@@ -1,0 +1,9 @@
+OK INIT realm=zero step=1
+OK INIT realm=big step=2
+OK RECRUIT army=max realm=big troops=20000 cost_gold=40000 cost_food=20000 step=3
+ERR RESOURCE
+OK FILTER count=1 rows=max:big:20000:marsh:home
+OK REPORT realms=2 armies=1 mean=1082500 median=0 p90=2165000 outliers=0 rows=big:2165000:960000:980000:active;zero:0:0:0:active
+OK ROLLBACK step=2 realms=2 armies=0
+OK REPORT realms=2 armies=0 mean=1075000 median=0 p90=2150000 outliers=0 rows=big:2150000:1000000:1000000:active;zero:0:0:0:active
+ERR STEP_RANGE

@@ -1,0 +1,16 @@
+OK REGISTER c1 cols=3
+OK REGISTER c2 cols=3
+OK UPSERT c1 a NEW
+OK UPSERT c2 a NEW
+OK UPSERT c1 b NEW
+OK UPSERT c2 b NEW
+OK UPSERT c1 c NEW
+OK UPSERT c2 c NEW
+CMP c1 c2 cols=3 common=3 only_left=0 only_right=0 diffs=4
+COL 1 diffs=2 maxdelta=3
+COL 2 diffs=2 maxdelta=2
+COL 3 diffs=0 maxdelta=0
+CMP c2 c1 cols=3 common=3 only_left=0 only_right=0 diffs=4
+COL 1 diffs=2 maxdelta=3
+COL 2 diffs=2 maxdelta=2
+COL 3 diffs=0 maxdelta=0

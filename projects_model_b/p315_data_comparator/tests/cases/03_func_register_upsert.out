@@ -1,0 +1,14 @@
+OK REGISTER sales cols=4
+OK REGISTER audit cols=1
+OK UPSERT sales north NEW
+OK UPSERT sales south NEW
+OK UPSERT audit only NEW
+REPORT sales rows=2 cols=4
+COL 1 min=7 max=9 mean_milli=8000 median_milli=8000 mad=1 outliers=0
+COL 2 min=-2 max=3 mean_milli=500 median_milli=500 mad=2 outliers=0
+COL 3 min=-5 max=0 mean_milli=-2500 median_milli=-2500 mad=2 outliers=0
+COL 4 min=8 max=14 mean_milli=11000 median_milli=11000 mad=3 outliers=0
+REPORT audit rows=1 cols=1
+COL 1 min=-100 max=-100 mean_milli=-100000 median_milli=-100000 mad=0 outliers=0
+FILTER sales col=2 matches=1
+ROW north 7,-2,0,14

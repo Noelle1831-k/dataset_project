@@ -1,0 +1,26 @@
+OK REGISTER cf cols=2
+OK UPSERT cf k9 NEW
+OK UPSERT cf k8 NEW
+OK UPSERT cf k7 NEW
+OK UPSERT cf k6 NEW
+OK UPSERT cf k5 NEW
+OK UPSERT cf k4 NEW
+OK UPSERT cf k3 NEW
+OK UPSERT cf k2 NEW
+OK UPSERT cf k1 NEW
+OK UPSERT cf k0 NEW
+ERR CMD
+ERR RANGE
+REPORT cf rows=10 cols=2
+COL 1 min=0 max=9 mean_milli=4500 median_milli=4500 mad=2 outliers=1
+COL 2 min=0 max=81 mean_milli=28500 median_milli=20500 mad=17 outliers=2
+FILTER cf col=1 matches=9
+ROW k0 9,81
+ROW k1 8,64
+ROW k2 7,49
+ROW k3 6,36
+ROW k4 5,25
+ROW k5 4,16
+ROW k7 2,4
+ROW k8 1,1
+ROW k9 0,0

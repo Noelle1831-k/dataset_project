@@ -1,0 +1,11 @@
+REGISTER id=F-1 owner=ada title=One budget=1000000 due=10
+REGISTER id=F-2 owner=ada title=Two budget=300000 due=20
+REGISTER id=F-3 owner=bob title=Three budget=800000 due=30
+UPDATE id=F-3 status=HOLD
+FILTER owner=ada
+FILTER status=HOLD
+FILTER min_budget=500000 max_progress=100
+FILTER min_budget=900000
+FILTER owner=zed
+FILTER status=OPEN max_progress=0 sort=due order=desc
+EXIT

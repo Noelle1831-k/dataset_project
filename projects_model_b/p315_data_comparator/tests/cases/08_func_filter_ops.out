@@ -1,0 +1,21 @@
+OK REGISTER probes cols=2
+OK UPSERT probes neg NEW
+OK UPSERT probes zero NEW
+OK UPSERT probes pos NEW
+FILTER probes col=1 matches=1
+ROW neg -4,0
+FILTER probes col=1 matches=2
+ROW neg -4,0
+ROW zero 0,1
+FILTER probes col=1 matches=1
+ROW zero 0,1
+FILTER probes col=1 matches=2
+ROW neg -4,0
+ROW pos 7,2
+FILTER probes col=1 matches=2
+ROW pos 7,2
+ROW zero 0,1
+FILTER probes col=1 matches=1
+ROW pos 7,2
+FILTER probes col=2 matches=1
+ROW zero 0,1

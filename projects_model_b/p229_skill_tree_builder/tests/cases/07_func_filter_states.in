@@ -1,0 +1,15 @@
+INIT 300
+NODE alpha 1 10 2 NONE
+NODE beta 2 10 2 alpha
+NODE charm 2 15 1 NONE
+NODE delta 3 12 1 beta
+NODE echo 1 9 1 NONE
+LEARN alpha 2
+LEARN beta 1
+LEARN echo 1
+QUERY FILTER tier=2 state=locked
+QUERY FILTER tier=2 state=learned
+QUERY FILTER state=available tier=all
+QUERY FILTER tier=1 state=maxed
+QUERY FILTER tier=all state=maxed
+EXIT

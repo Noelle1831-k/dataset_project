@@ -1,0 +1,11 @@
+OK INIT realm=loop step=1
+OK RECRUIT army=l1 realm=loop troops=5 cost_gold=10 cost_food=5 step=2
+OK RECRUIT army=l2 realm=loop troops=25 cost_gold=50 cost_food=25 step=3
+ERR RESOURCE
+OK FILTER count=2 rows=l1:loop:5:plain:home;l2:loop:25:forest:home
+OK FILTER count=1 rows=l2:loop:25:forest:home
+OK FILTER count=0 rows=-
+OK FILTER count=0 rows=-
+OK REPORT realms=1 armies=2 mean=237 median=237 p90=237 outliers=0 rows=loop:237:40:70:active
+OK ROLLBACK step=1 realms=1 armies=0
+OK FILTER count=0 rows=-

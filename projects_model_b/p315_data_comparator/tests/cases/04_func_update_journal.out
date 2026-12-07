@@ -1,0 +1,11 @@
+OK REGISTER stock cols=2
+OK UPSERT stock row1 NEW
+OK UPSERT stock row1 SAME
+OK UPSERT stock row1 UPDATE
+OK UPSERT stock row2 NEW
+OK ROLLBACK stock 1
+REPORT stock rows=1 cols=2
+COL 1 min=5 max=5 mean_milli=5000 median_milli=5000 mad=0 outliers=0
+COL 2 min=8 max=8 mean_milli=8000 median_milli=8000 mad=0 outliers=0
+OK ROLLBACK stock 2
+REPORT stock rows=0 cols=2

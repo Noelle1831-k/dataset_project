@@ -1,0 +1,25 @@
+OK REGISTER edge cols=1
+OK UPSERT edge m1 NEW
+OK UPSERT edge z NEW
+OK UPSERT edge p1 NEW
+FILTER edge col=1 matches=1
+ROW m1 -1
+FILTER edge col=1 matches=2
+ROW m1 -1
+ROW z 0
+FILTER edge col=1 matches=1
+ROW z 0
+FILTER edge col=1 matches=2
+ROW m1 -1
+ROW p1 1
+FILTER edge col=1 matches=2
+ROW p1 1
+ROW z 0
+FILTER edge col=1 matches=1
+ROW p1 1
+FILTER edge col=1 matches=1
+ROW m1 -1
+FILTER edge col=1 matches=1
+ROW p1 1
+REPORT edge rows=3 cols=1
+COL 1 min=-1 max=1 mean_milli=0 median_milli=0 mad=1 outliers=0

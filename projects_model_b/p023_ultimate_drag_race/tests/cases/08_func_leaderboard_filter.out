@@ -1,0 +1,19 @@
+OK INIT track=700
+OK REGISTER id=low class=STREET
+OK REGISTER id=mid class=STREET
+OK REGISTER id=high class=STREET
+OK RUN id=high ticks=5 score=1400000 best=5
+ALERT id=high kind=RECORD_PACE
+OK RUN id=mid ticks=5 score=1400000 best=5
+ALERT id=mid kind=RECORD_PACE
+OK RUN id=low ticks=6 score=1166666 best=6
+ALERT id=low kind=RECORD_PACE
+LEADERBOARD count=2 mean_ticks=5 median_ticks=5
+RANK 1 id=high best=5 score=1400000 runs=1
+RANK 2 id=mid best=5 score=1400000 runs=1
+LEADERBOARD count=1 mean_ticks=5 median_ticks=5
+RANK 1 id=high best=5 score=1400000 runs=1
+ERR EMPTY
+LEADERBOARD count=1 mean_ticks=5 median_ticks=5
+RANK 1 id=high best=5 score=1400000 runs=1
+ERR BAD_ARG

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p199_music_genre_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two tracks and exercise filter, inspect, ranking, summary, and exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A compact cross-command workflow with update, filter, rollback, and quit."
+    },
+    {
+      "id": "03_func_register_genres",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_genres.in",
+      "out_file": "cases/03_func_register_genres.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register every symbolic genre and inspect ordered registry output."
+    },
+    {
+      "id": "04_func_update_paths",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_paths.in",
+      "out_file": "cases/04_func_update_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated partial updates, boundary tier crossing, and exact range lookup."
+    },
+    {
+      "id": "05_func_remove_readd",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_readd.in",
+      "out_file": "cases/05_func_remove_readd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove, filter, re-register the same id, then undo and remove again."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO rollback chain ending in an empty-history recovery error."
+    },
+    {
+      "id": "07_func_filter_matrix",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_matrix.in",
+      "out_file": "cases/07_func_filter_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Intersect genre and numeric predicates across several sort orders."
+    },
+    {
+      "id": "08_func_leaderboards",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboards.in",
+      "out_file": "cases/08_func_leaderboards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank by confidence, filtered energy, and tempo with defaults exercised."
+    },
+    {
+      "id": "09_func_inspect_summary",
+      "tag": "functional",
+      "in_file": "cases/09_func_inspect_summary.in",
+      "out_file": "cases/09_func_inspect_summary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate mean, lower median, p90, and high-tier counters."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state changes, ties, removal, and restoration."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All query forms over an empty registry, plus empty rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep inclusive confidence, energy, and tempo boundaries including tier edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and maximum legal values isolated from negative and out-of-range rejects."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical primary metrics force deterministic id tie-breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT terminates immediately; later protocol text must not be processed."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank, unknown, and valid lines interleave before an early QUIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax, missing/extra args, bad enums, and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain-level misses and duplicates recover into valid mutation flows."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic scale run with 601 commands over 500 tracks."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn with 191 commands."
+    }
+  ]
+}

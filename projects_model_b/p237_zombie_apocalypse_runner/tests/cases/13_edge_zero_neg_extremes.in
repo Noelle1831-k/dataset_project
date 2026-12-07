@@ -1,0 +1,15 @@
+FILTER top=1
+ROLLBACK steps=32
+DEPLOY runner=zz class=SCAV pace=1 health=1
+TICK n=1
+INSPECT runner=zz
+DEPLOY runner=bad1 class=SCAV pace=0 health=50
+DEPLOY runner=bad2 class=SCAV pace=50 health=50
+DEPLOY runner=bad3 class=SCAV pace=5 health=0
+DEPLOY runner=bad4 class=SCAV pace=5 health=101
+RESTOCK runner=zz units=0
+ENGAGE runner=zz zombies=0
+TICK n=0
+FILTER min_dist=0 min_score=0
+REPORT
+EXIT

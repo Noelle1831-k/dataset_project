@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p315_data_comparator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, insert, update, report and self-compare"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "comparison, filter, removal and rollback in one workflow"
+    },
+    {
+      "id": "03_func_register_upsert",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_upsert.in",
+      "out_file": "cases/03_func_register_upsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all seven commands are introduced through valid state setup"
+    },
+    {
+      "id": "04_func_update_journal",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_journal.in",
+      "out_file": "cases/04_func_update_journal.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "SAME suppresses journal writes; UPDATE and NEW are reversible"
+    },
+    {
+      "id": "05_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_rollback.in",
+      "out_file": "cases/05_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "remove is journaled and a missing row recovers without a crash"
+    },
+    {
+      "id": "06_func_compare_basic",
+      "tag": "functional",
+      "in_file": "cases/06_func_compare_basic.in",
+      "out_file": "cases/06_func_compare_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-column difference counts and asymmetric comparison"
+    },
+    {
+      "id": "07_func_compare_alignment",
+      "tag": "functional",
+      "in_file": "cases/07_func_compare_alignment.in",
+      "out_file": "cases/07_func_compare_alignment.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "common-row alignment and only-left/only-right accounting"
+    },
+    {
+      "id": "08_func_filter_ops",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_ops.in",
+      "out_file": "cases/08_func_filter_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every predicate operator and 1-based column selection"
+    },
+    {
+      "id": "09_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_sort.in",
+      "out_file": "cases/09_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter output follows ASCII row-id order rather than insertion order"
+    },
+    {
+      "id": "10_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_stats.in",
+      "out_file": "cases/10_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "min/max, scaled mean and median, MAD and outlier rollups"
+    },
+    {
+      "id": "11_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/11_func_rollback_chain.in",
+      "out_file": "cases/11_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step inverse replay and over-large rollback clamping"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty reports, empty filters, empty comparisons and empty journals"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "strict and inclusive comparisons around an exact zero threshold"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed extremes, negative zero normalization and exact deltas"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-row ties, equal medians and a one-entry rollback"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line skipping, unknown-command recovery and EXIT short-circuit"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating insert/filter/miss branches keep the loop alive until QUIT"
+    },
+    {
+      "id": "18_cf_guard_clauses",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_guard_clauses.in",
+      "out_file": "cases/18_cf_guard_clauses.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "early-return guards for bounds and shape errors with recovery"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, identifier, numeric, shape and command errors then recovery"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid operations, undo and re-report"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scale run with 520 randomized upserts and periodic aggregate queries"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create, update, remove, rollback and query churn cycles"
+    }
+  ]
+}

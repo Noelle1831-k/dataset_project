@@ -1,0 +1,10 @@
+REGISTER guard 3
+FILTER guard 0 EQ 1
+FILTER guard 4 EQ 1
+UPSERT guard row2 1,2
+UPSERT guard row3 1,2,3,4
+UPSERT guard good 1,2,3
+FILTER guard 3 EQ 3
+ROLLBACK guard 0
+REPORT guard
+EXIT

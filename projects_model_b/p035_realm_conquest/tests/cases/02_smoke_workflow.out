@@ -1,0 +1,9 @@
+OK INIT realm=red step=1
+OK RECRUIT army=r1 realm=red troops=100 cost_gold=200 cost_food=100 step=2
+OK INIT realm=blue step=3
+OK MARCH army=r1 result=VICTORY attack=100 defense=52 losses=17 survivors=83 target=blue step=4
+OK FILTER count=1 rows=r1:red:83:forest:home
+OK REPORT realms=2 armies=1 mean=657 median=20 p90=1294 outliers=0 rows=red:1294:350:337:active;blue:20:150:113:conquered
+OK ROLLBACK step=2 realms=1 armies=1
+OK REPORT realms=1 armies=1 mean=305 median=305 p90=305 outliers=0 rows=red:305:300:300:active
+OK EXIT

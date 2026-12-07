@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p237_zombie_apocalypse_runner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deploy, tick, inspect and report on one survivor"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two runner workflow with combat, filter and rollback"
+    },
+    {
+      "id": "03_func_deploy_classes",
+      "tag": "functional",
+      "in_file": "cases/03_func_deploy_classes.in",
+      "out_file": "cases/03_func_deploy_classes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all four archetypes, inspect and class filter"
+    },
+    {
+      "id": "04_func_tick_pressure",
+      "tag": "functional",
+      "in_file": "cases/04_func_tick_pressure.in",
+      "out_file": "cases/04_func_tick_pressure.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-batch ticks expose rising hazard pressure"
+    },
+    {
+      "id": "05_func_engage_branches",
+      "tag": "functional",
+      "in_file": "cases/05_func_engage_branches.in",
+      "out_file": "cases/05_func_engage_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full-kill, partial-kill and heavy-damage fights"
+    },
+    {
+      "id": "06_func_restock_cap",
+      "tag": "functional",
+      "in_file": "cases/06_func_restock_cap.in",
+      "out_file": "cases/06_func_restock_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "restock saturation at the 999 supply cap"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained rollbacks over deploy, tick and restock"
+    },
+    {
+      "id": "08_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_ranges.in",
+      "out_file": "cases/08_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "predicate combinations, range scans and top-K"
+    },
+    {
+      "id": "09_func_tie_break",
+      "tag": "functional",
+      "in_file": "cases/09_func_tie_break.in",
+      "out_file": "cases/09_func_tie_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "identical scores then kill-driven tie reordering"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "state carried across tick, restock, engage and inspect"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty registry report, filter, inspect and rollback"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alert 25/26, pace cost 6/7 and supply-zero boundary"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero filters, lowest stats and rejected extremes"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single runner, duplicate deploy, no downed matches"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT termination ignores the trailing command stream"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tick skips downed runners then stops for EXTRACTED"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, missing, unknown, duplicate and bound errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "not-found, duplicate and over-range errors recover"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "575 deterministic commands across twelve survivors"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "interleaved create, mutate, rollback and redeploy churn"
+    }
+  ]
+}

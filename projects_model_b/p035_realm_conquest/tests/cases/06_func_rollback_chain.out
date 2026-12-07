@@ -1,0 +1,13 @@
+OK INIT realm=x step=1
+OK RECRUIT army=x1 realm=x troops=50 cost_gold=100 cost_food=50 step=2
+OK INIT realm=y step=3
+OK RECRUIT army=x2 realm=x troops=80 cost_gold=160 cost_food=80 step=4
+OK ROLLBACK step=2 realms=1 armies=1
+OK FILTER count=1 rows=x1:x:50:hills:home
+ERR STEP_RANGE
+OK REPORT realms=1 armies=1 mean=102 median=102 p90=102 outliers=0 rows=x:102:200:250:active
+OK ROLLBACK step=1 realms=1 armies=0
+OK FILTER count=0 rows=-
+OK ROLLBACK step=0 realms=0 armies=0
+ERR EMPTY
+OK EXIT

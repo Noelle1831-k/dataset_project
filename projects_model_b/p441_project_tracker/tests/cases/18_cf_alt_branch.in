@@ -1,0 +1,13 @@
+REGISTER id=M-1 owner=ada title=One budget=100 due=1
+REGISTER id=M-2 owner=bob title=Two budget=200 due=2
+REGISTER id=M-3 owner=cy title=Three budget=300 due=3
+UPDATE id=M-1 status=HOLD
+UPDATE id=M-2 status=DONE
+UPDATE id=M-3 progress=40
+FILTER status=HOLD
+FILTER status=DONE
+FILTER status=OPEN sort=progress order=desc
+UPDATE id=M-1 status=OPEN
+UPDATE id=M-2 progress=10
+REPORT
+EXIT

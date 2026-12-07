@@ -1,0 +1,14 @@
+OK REGISTER id=X-1 count=1
+OK REGISTER id=X-2 count=2
+OK UPDATE id=X-1 status=DONE progress=100 tasks=0
+OK UPDATE id=X-2 status=OPEN progress=24 tasks=4
+OK UPDATE id=X-1 status=OPEN progress=55 tasks=2
+COUNT n=0
+COUNT n=2
+PROJECT id=X-2 owner=bob status=OPEN progress=24 budget=3000000 due=24 tasks=4 risk=228000
+PROJECT id=X-1 owner=ada status=OPEN progress=55 budget=1200000 due=12 tasks=2 risk=54000
+REPORT count=2 budget_total=4200000 budget_mean=2100000 progress_mean=39 progress_median=39 risk_total=282000 status_open=2 status_hold=0 status_done=0
+ALERT id=X-2 reason=STALLED
+OK UPDATE id=X-2 status=HOLD progress=24 tasks=4
+OK UPDATE id=X-1 status=DONE progress=100 tasks=2
+REPORT count=2 budget_total=4200000 budget_mean=2100000 progress_mean=62 progress_median=62 risk_total=228000 status_open=0 status_hold=1 status_done=1

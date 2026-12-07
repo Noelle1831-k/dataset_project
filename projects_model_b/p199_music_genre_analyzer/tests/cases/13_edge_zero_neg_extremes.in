@@ -1,0 +1,10 @@
+REGISTER id=zero genre=ambient confidence=0 energy=0 tempo=40
+REGISTER id=max genre=rock confidence=10000 energy=100 tempo=300
+UPDATE id=zero confidence=-1
+UPDATE id=max tempo=301
+REGISTER id=bad genre=jazz confidence=10001 energy=5 tempo=90
+REGISTER id=bad2 genre=pop confidence=0 energy=101 tempo=90
+FILTER max_confidence=0 sort=id
+INSPECT id=zero
+LEADERBOARD metric=confidence limit=2
+EXIT

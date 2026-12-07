@@ -1,0 +1,11 @@
+OK REGISTER id=B-1 count=1
+OK REGISTER id=B-2 count=2
+OK UPDATE id=B-1 status=OPEN progress=75 tasks=0
+OK REMOVE id=B-2 count=1
+OK ROLLBACK n=1 count=2
+PROJECT id=B-2 owner=bob status=OPEN progress=0 budget=6000000 due=6 tasks=0 risk=600000
+OK ROLLBACK n=2 count=1
+PROJECT id=B-1 owner=ada status=OPEN progress=0 budget=5000000 due=5 tasks=0 risk=500000
+OK ROLLBACK n=1 count=0
+COUNT n=0
+ERR ROLLBACK_RANGE

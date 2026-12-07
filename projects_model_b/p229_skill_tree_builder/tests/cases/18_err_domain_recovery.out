@@ -1,0 +1,17 @@
+OK INIT budget=80
+OK NODE id=a tier=1 cost=10 max=2 prereq=NONE
+OK NODE id=b tier=2 cost=20 max=2 prereq=a
+ERR E_PREREQ
+ERR E_RANK
+OK LEARN id=a ranks=2 total=2 spent=20 left=60
+OK LEARN id=b ranks=2 total=2 spent=60 left=20
+OK UNLEARN id=b ranks=1 total=1 spent=40 left=40
+OK LEARN id=b ranks=1 total=2 spent=60 left=20
+ERR E_DEPENDENT
+OK NODE id=c tier=3 cost=30 max=1 prereq=b
+ERR E_BUDGET
+ERR E_RANGE
+OK REPORT nodes=3 maxed=2 learned=0 locked=0 available=1 budget=80 spent=60 left=20 completion_bp=6666 avg_tier_bp=20000 median_cost=20 p90_cost=30 outliers=0
+OK UNLEARN id=b ranks=1 total=1 spent=40 left=40
+ERR E_DEPENDENT
+OK REPORT nodes=3 maxed=1 learned=1 locked=1 available=0 budget=80 spent=40 left=40 completion_bp=3333 avg_tier_bp=20000 median_cost=20 p90_cost=30 outliers=0

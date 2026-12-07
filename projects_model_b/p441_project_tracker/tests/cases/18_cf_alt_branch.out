@@ -1,0 +1,17 @@
+OK REGISTER id=M-1 count=1
+OK REGISTER id=M-2 count=2
+OK REGISTER id=M-3 count=3
+OK UPDATE id=M-1 status=HOLD progress=0 tasks=0
+OK UPDATE id=M-2 status=DONE progress=100 tasks=0
+OK UPDATE id=M-3 status=OPEN progress=40 tasks=0
+COUNT n=1
+PROJECT id=M-1 owner=ada status=HOLD progress=0 budget=100 due=1 tasks=0 risk=10
+COUNT n=1
+PROJECT id=M-2 owner=bob status=DONE progress=100 budget=200 due=2 tasks=0 risk=0
+COUNT n=1
+PROJECT id=M-3 owner=cy status=OPEN progress=40 budget=300 due=3 tasks=0 risk=18
+OK UPDATE id=M-1 status=OPEN progress=0 tasks=0
+OK UPDATE id=M-2 status=OPEN progress=10 tasks=0
+REPORT count=3 budget_total=600 budget_mean=200 progress_mean=16 progress_median=10 risk_total=46 status_open=3 status_hold=0 status_done=0
+ALERT id=M-1 reason=STALLED
+ALERT id=M-2 reason=STALLED

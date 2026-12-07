@@ -1,0 +1,12 @@
+OK REGISTER alpha cols=3
+OK UPSERT alpha r1 NEW
+OK UPSERT alpha r2 NEW
+REPORT alpha rows=2 cols=3
+COL 1 min=1 max=4 mean_milli=2500 median_milli=2500 mad=1 outliers=0
+COL 2 min=2 max=5 mean_milli=3500 median_milli=3500 mad=1 outliers=0
+COL 3 min=3 max=6 mean_milli=4500 median_milli=4500 mad=1 outliers=0
+OK UPSERT alpha r1 UPDATE
+CMP alpha alpha cols=3 common=2 only_left=0 only_right=0 diffs=0
+COL 1 diffs=0 maxdelta=0
+COL 2 diffs=0 maxdelta=0
+COL 3 diffs=0 maxdelta=0

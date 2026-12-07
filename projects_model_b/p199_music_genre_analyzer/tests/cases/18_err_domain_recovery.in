@@ -1,0 +1,11 @@
+UPDATE id=missing confidence=100
+REMOVE id=missing
+REGISTER id=dup genre=rock confidence=4000 energy=30 tempo=90
+REGISTER id=dup genre=jazz confidence=9000 energy=90 tempo=160
+UPDATE id=dup energy=101
+ROLLBACK extra=1
+REMOVE id=dup
+ROLLBACK
+UPDATE id=dup confidence=9000
+FILTER
+EXIT

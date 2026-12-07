@@ -1,0 +1,13 @@
+ADD_ROOM room=ONE capacity=6 floor=1
+ADD_ROOM room=TWO capacity=6 floor=2
+BOOK room=ONE start=300 duration=30 host=a
+BOOK room=TWO start=300 duration=30 host=b
+CANCEL booking=B1
+INSPECT room=ONE
+ROLLBACK steps=2
+INSPECT room=ONE
+INSPECT room=TWO
+ROLLBACK steps=1
+CANCEL booking=B1
+FIND start=300 duration=30 seats=6
+EXIT

@@ -1,0 +1,17 @@
+OK REGISTER q cols=2
+OK UPSERT q a NEW
+OK UPSERT q b NEW
+OK REMOVE q a
+REPORT q rows=1 cols=2
+COL 1 min=3 max=3 mean_milli=3000 median_milli=3000 mad=0 outliers=0
+COL 2 min=4 max=4 mean_milli=4000 median_milli=4000 mad=0 outliers=0
+OK ROLLBACK q 1
+REPORT q rows=2 cols=2
+COL 1 min=1 max=3 mean_milli=2000 median_milli=2000 mad=1 outliers=0
+COL 2 min=2 max=4 mean_milli=3000 median_milli=3000 mad=1 outliers=0
+OK REMOVE q b
+ERR NO_ROW
+OK ROLLBACK q 1
+REPORT q rows=2 cols=2
+COL 1 min=1 max=3 mean_milli=2000 median_milli=2000 mad=1 outliers=0
+COL 2 min=2 max=4 mean_milli=3000 median_milli=3000 mad=1 outliers=0

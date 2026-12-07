@@ -1,0 +1,14 @@
+OK REGISTER chain cols=2
+OK UPSERT chain a NEW
+OK UPSERT chain a UPDATE
+OK UPSERT chain b NEW
+OK REMOVE chain a
+OK UPSERT chain b UPDATE
+OK ROLLBACK chain 1
+OK UPSERT chain c NEW
+OK ROLLBACK chain 3
+REPORT chain rows=1 cols=2
+COL 1 min=2 max=2 mean_milli=2000 median_milli=2000 mad=0 outliers=0
+COL 2 min=2 max=2 mean_milli=2000 median_milli=2000 mad=0 outliers=0
+OK ROLLBACK chain 2
+REPORT chain rows=0 cols=2

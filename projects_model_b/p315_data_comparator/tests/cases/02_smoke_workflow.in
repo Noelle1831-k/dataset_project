@@ -1,0 +1,12 @@
+REGISTER left 2
+REGISTER right 2
+UPSERT left a 10,20
+UPSERT right a 10,25
+UPSERT left b -3,4
+UPSERT right c -3,4
+COMPARE left right
+FILTER left 1 GE 0
+REMOVE left b
+ROLLBACK left 1
+REPORT left
+QUIT

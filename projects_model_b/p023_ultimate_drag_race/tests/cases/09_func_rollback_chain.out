@@ -1,0 +1,20 @@
+OK INIT track=500
+OK REGISTER id=a class=STREET
+OK REGISTER id=b class=STREET
+OK RUN id=a ticks=4 score=1250000 best=4
+ALERT id=a kind=RECORD_PACE
+OK LOADOUT id=b nitro=2
+OK RUN id=b ticks=4 score=1250000 best=4
+ALERT id=b kind=RECORD_PACE
+OK ROLLBACK steps=1 racers=2
+LEADERBOARD count=1 mean_ticks=4 median_ticks=4
+RANK 1 id=a best=4 score=1250000 runs=1
+OK ROLLBACK steps=2 racers=2
+OK RUN id=a ticks=4 score=1250000 best=4
+ALERT id=a kind=RECORD_PACE
+OK REGISTER id=c class=TOP_FUEL
+OK RUN id=c ticks=3 score=1666666 best=3
+ALERT id=c kind=RECORD_PACE
+OK ROLLBACK steps=1 racers=3
+LEADERBOARD count=1 mean_ticks=4 median_ticks=4
+RANK 1 id=a best=4 score=1250000 runs=1
