@@ -27,12 +27,15 @@ dataset_project/
 ├── prompts/                   # DeepSeek Harness orchestrator, worker & workflow templates
 ├── tasks/
 │   └── tasks_queue_500.jsonl  # Stratified 500-project SRDD task queue
-├── projects/
-│   └── <task_id>/             # Verified 4-language projects (py, js, cpp, c + tests)
+├── projects/                  # Model-A cohort: 500 verified 4-language projects (procedural 8-module style)
+├── projects_model_b/          # Model-B cohort: 500 independent 4-language projects (distinct domain-ADT/OOP/factory style)
 └── reports/
     ├── generation_status.jsonl
     ├── live_progress.json
-    └── baseline_eval/         # Global smoke-test & watermarkability baseline report
+    ├── baseline_eval/         # Model-A global smoke-test & watermarkability baseline report
+    ├── model_b_status.jsonl
+    ├── model_b_live_progress.json
+    └── model_b_baseline_eval/ # Model-B global smoke-test & watermarkability baseline report
 ```
 
 ## Quick Evaluation Commands

@@ -74,7 +74,13 @@ def load_completed_ids(status_path: Path, min_primary_files: int = 8) -> set[str
     return done
 
 
-def build_worker_prompt(prefix: str, workspace_root: Path, task: dict[str, Any], repair_context: str = "") -> str:
+def build_worker_prompt(
+    prefix: str,
+    workspace_root: Path,
+    task: dict[str, Any],
+    projects_rel: str = "projects",
+    repair_context: str = "",
+) -> str:
     payload = {
         "task_id": task["task_id"],
         "source": task.get("source", "SRDD"),
@@ -85,13 +91,14 @@ def build_worker_prompt(prefix: str, workspace_root: Path, task: dict[str, Any],
         "cli_adaptation_hint": task.get("cli_adaptation_hint", ""),
         "tier": task.get("tier", 1),
     }
+    target_rel = f"{projects_rel}/{task['task_id']}"
     parts = [
         prefix,
         "",
         "[TASK PAYLOAD]",
         f"WORKSPACE_ROOT: {workspace_root}",
-        f"TARGET_DIR: projects/{task['task_id']}",
-        "IMPORTANT ISOLATION RULE: ONLY create or modify files inside `projects/" + task["task_id"] + "/`. Never touch any other project directory or `infra/` scripts.",
+        f"TARGET_DIR: {target_rel}",
+        f"IMPORTANT ISOLATION RULE: ONLY create or modify files inside `{target_rel}/`. Never read or touch any other project directory (especially `projects/` or `projects_model_b/`) or `infra/` scripts.",
         "TASK_JSON:",
         json.dumps(payload, ensure_ascii=False, indent=2),
     ]
@@ -102,15 +109,21 @@ def build_worker_prompt(prefix: str, workspace_root: Path, task: dict[str, Any],
             "An existing partial implementation is already in TARGET_DIR, but independent verification failed.",
             "Fix ONLY the failing language(s) / missing files / <8 substantive primary files / low case count (< 18 cases) shown below, WITHOUT weakening tests:",
             repair_context,
-            "Re-run `python3 infra/smoke_runner.py --project projects/" + task["task_id"] + " --all-langs --audit-wm` until `all_passed: true`, then return the strict JSON result.",
+            f"Re-run `python3 infra/smoke_runner.py --project {target_rel} --all-langs --audit-wm` until `all_passed: true`, then return the strict JSON result.",
         ]
     else:
-        parts.append("Execute the 5-Turn Protocol now and return the strict JSON result.")
+        parts.append("Execute the Phases A–F Protocol now and return the strict JSON result.")
     return "\n".join(parts)
 
 
-def run_independent_gate(workspace_root: Path, task_id: str, min_cases: int, min_primary_files: int = 8) -> dict[str, Any]:
-    proj_dir = workspace_root / "projects" / task_id
+def run_independent_gate(
+    workspace_root: Path,
+    task_id: str,
+    min_cases: int,
+    min_primary_files: int = 8,
+    projects_rel: str = "projects",
+) -> dict[str, Any]:
+    proj_dir = workspace_root / projects_rel / task_id
     if not proj_dir.is_dir():
         return {"verified_pass": False, "reason": "missing_project_dir", "gate": None}
 
@@ -324,13 +337,14 @@ def process_one_task(
     on_event: Any = None,
     max_steps: int = 35,
     min_primary_files: int = 8,
+    projects_rel: str = "projects",
 ) -> dict[str, Any]:
     task_id = task["task_id"]
     log_path = log_dir / f"{task_id}.jsonl"
     t_start = time.perf_counter()
 
     # Fast check: if directory already exists and passes gate, skip invoking LLM!
-    pre = run_independent_gate(workspace_root, task_id, min_cases, min_primary_files)
+    pre = run_independent_gate(workspace_root, task_id, min_cases, min_primary_files, projects_rel=projects_rel)
     if pre["verified_pass"]:
         return {
             "task_id": task_id,
@@ -351,8 +365,6 @@ def process_one_task(
         }
 
     repair_context = ""
-    # Smart resume: if partial work already exists on disk (with tests or some langs present),
-    # pass exact diagnostics (including DEP_VIOLATION for <8 primary files) into targeted upgrade/repair!
     if pre.get("gate") is not None and (pre.get("cases_per_lang", 0) >= min_cases or (pre.get("langs_passed") or [])):
         gate_json = json.dumps(pre["gate"], ensure_ascii=False, indent=2)
         repair_context = f"Reason: {pre.get('reason')}\nSmoke runner output:\n{gate_json[:3000]}"
@@ -363,7 +375,9 @@ def process_one_task(
 
     for attempt in range(max_retries + 1):
         attempts = attempt + 1
-        prompt = build_worker_prompt(prefix, workspace_root, task, repair_context=repair_context)
+        prompt = build_worker_prompt(
+            prefix, workspace_root, task, projects_rel=projects_rel, repair_context=repair_context
+        )
         last_dsh = invoke_dsh_once(
             dsh_bin=dsh_bin,
             patch_path=patch_path,
@@ -375,7 +389,9 @@ def process_one_task(
             on_event=on_event,
             max_steps=max_steps,
         )
-        last_gate = run_independent_gate(workspace_root, task_id, min_cases, min_primary_files)
+        last_gate = run_independent_gate(
+            workspace_root, task_id, min_cases, min_primary_files, projects_rel=projects_rel
+        )
         if last_gate["verified_pass"]:
             return {
                 "task_id": task_id,
@@ -418,11 +434,20 @@ def process_one_task(
     }
 
 
-def git_sync_verified_batch(workspace_root: Path, task_ids: list[str], total_pass: int, extra_paths: list[str] | None = None) -> bool:
+def git_sync_verified_batch(
+    workspace_root: Path,
+    task_ids: list[str],
+    total_pass: int,
+    projects_rel: str = "projects",
+    status_rel: str = "reports/generation_status.jsonl",
+    progress_rel: str = "reports/live_progress.json",
+    cohort_label: str = "dataset",
+    extra_paths: list[str] | None = None,
+) -> bool:
     if not (workspace_root / ".git").is_dir():
         return False
-    paths_to_add = [f"projects/{tid}" for tid in task_ids if (workspace_root / "projects" / tid).is_dir()]
-    paths_to_add += ["reports/generation_status.jsonl", "reports/live_progress.json"]
+    paths_to_add = [f"{projects_rel}/{tid}" for tid in task_ids if (workspace_root / projects_rel / tid).is_dir()]
+    paths_to_add += [status_rel, progress_rel]
     if extra_paths:
         paths_to_add += extra_paths
     existing = [p for p in paths_to_add if (workspace_root / p).exists()]
@@ -433,15 +458,15 @@ def git_sync_verified_batch(workspace_root: Path, task_ids: list[str], total_pas
         diff_check = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=workspace_root, timeout=30)
         if diff_check.returncode == 0:
             return True
-        msg = f"feat(dataset): add {len(task_ids)} verified 4-lang projects (total {total_pass}/500 PASS)"
+        msg = f"feat({cohort_label}): add {len(task_ids)} verified 4-lang projects (total {total_pass}/500 PASS)"
         if extra_paths and not task_ids:
-            msg = f"chore(eval): update global baseline evaluation report ({total_pass}/500 PASS)"
+            msg = f"chore({cohort_label}): update global baseline evaluation report ({total_pass}/500 PASS)"
         subprocess.run(["git", "commit", "-m", msg], cwd=workspace_root, check=True, capture_output=True, text=True, timeout=60)
         push = subprocess.run(["git", "push", "origin", "main"], cwd=workspace_root, capture_output=True, text=True, timeout=180)
         if push.returncode != 0:
             print(f"[GIT-SYNC] push warning: {(push.stderr or push.stdout)[:300]}", flush=True)
             return False
-        print(f"[GIT-SYNC] pushed batch ({len(task_ids)} projects, total_pass={total_pass}) -> origin/main", flush=True)
+        print(f"[GIT-SYNC] pushed {cohort_label} batch ({len(task_ids)} projects, total_pass={total_pass}) -> origin/main", flush=True)
         return True
     except Exception as exc:
         print(f"[GIT-SYNC] error: {exc}", flush=True)
@@ -449,9 +474,14 @@ def git_sync_verified_batch(workspace_root: Path, task_ids: list[str], total_pas
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="4-Worker DeepSeek Harness Batch Code-Data Driver")
+    parser = argparse.ArgumentParser(description="Multi-Worker DeepSeek Harness Batch Code-Data Driver")
     parser.add_argument("--workspace", type=Path, default=Path.cwd(), help="dsh-code-factory root directory")
     parser.add_argument("--queue", type=Path, default=Path("tasks/tasks_queue_500.jsonl"), help="Task queue JSONL")
+    parser.add_argument("--projects-dir", type=str, default="projects", help="Relative output projects dir (e.g. projects or projects_model_b)")
+    parser.add_argument("--prompt-file", type=Path, default=Path("prompts/02_dsh_subagent_worker_prompt.md"), help="Worker prompt markdown file")
+    parser.add_argument("--log-dir", type=Path, default=Path("reports/worker_logs"), help="Streaming worker JSONL logs directory")
+    parser.add_argument("--eval-out", type=Path, default=Path("reports/baseline_eval"), help="Final baseline eval report directory")
+    parser.add_argument("--cohort-label", type=str, default="dataset", help="Commit scope label (e.g. dataset or model_b)")
     parser.add_argument("--dsh-bin", type=str, default=DEFAULT_DSH_BIN, help="Path to dsh CLI binary")
     parser.add_argument("--patch", type=Path, default=Path("infra/dsh_model_patch.yml"), help="dsh --patch overlay")
     parser.add_argument("--concurrency", type=int, default=4, help="Parallel dsh subagent workers (default: 4)")
@@ -468,16 +498,23 @@ def main() -> int:
     args = parser.parse_args()
 
     ws = args.workspace.resolve()
+    projects_rel = args.projects_dir.strip("/")
     queue_path = (ws / args.queue) if not args.queue.is_absolute() else args.queue
+    prompt_path = (ws / args.prompt_file) if not args.prompt_file.is_absolute() else args.prompt_file
     patch_path = (ws / args.patch) if not args.patch.is_absolute() else args.patch
     status_path = (ws / args.status_file) if not args.status_file.is_absolute() else args.status_file
     progress_path = (ws / args.progress_file) if not args.progress_file.is_absolute() else args.progress_file
-    log_dir = ws / "reports" / "worker_logs"
+    log_dir = (ws / args.log_dir) if not args.log_dir.is_absolute() else args.log_dir
+    eval_out = (ws / args.eval_out) if not args.eval_out.is_absolute() else args.eval_out
+    status_rel = str(status_path.relative_to(ws))
+    progress_rel = str(progress_path.relative_to(ws))
+    eval_rel = str(eval_out.relative_to(ws))
 
+    (ws / projects_rel).mkdir(parents=True, exist_ok=True)
     status_path.parent.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    prefix = extract_immutable_prefix(ws / "prompts" / "02_dsh_subagent_worker_prompt.md")
+    prefix = extract_immutable_prefix(prompt_path)
     all_tasks = load_queue(queue_path)
     already_done = load_completed_ids(status_path, min_primary_files=args.min_primary_files)
     pending = [t for t in all_tasks if t["task_id"] not in already_done]
@@ -557,7 +594,7 @@ def main() -> int:
             res = process_one_task(
                 worker_slot=slot_id,
                 task=task,
-                prefix=extract_immutable_prefix(ws / "prompts" / "02_dsh_subagent_worker_prompt.md"),
+                prefix=extract_immutable_prefix(prompt_path),
                 workspace_root=ws,
                 dsh_bin=args.dsh_bin,
                 patch_path=patch_path,
@@ -568,6 +605,7 @@ def main() -> int:
                 on_event=_on_ev,
                 max_steps=args.max_steps,
                 min_primary_files=args.min_primary_files,
+                projects_rel=projects_rel,
             )
             batch_to_push: list[str] = []
             total_pass_now = 0
@@ -597,7 +635,15 @@ def main() -> int:
             )
             if batch_to_push:
                 with git_lock:
-                    git_sync_verified_batch(ws, batch_to_push, total_pass_now)
+                    git_sync_verified_batch(
+                        ws,
+                        batch_to_push,
+                        total_pass_now,
+                        projects_rel=projects_rel,
+                        status_rel=status_rel,
+                        progress_rel=progress_rel,
+                        cohort_label=args.cohort_label,
+                    )
 
     with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
         futs = [pool.submit(worker_loop, slot) for slot in range(args.concurrency)]
@@ -607,23 +653,33 @@ def main() -> int:
     total_pass_final = stats["already_pass_before_run"] + stats["pass_this_run"]
     if args.git_push_every > 0 and pending_git_pass:
         with git_lock:
-            git_sync_verified_batch(ws, pending_git_pass, total_pass_final)
+            git_sync_verified_batch(
+                ws,
+                pending_git_pass,
+                total_pass_final,
+                projects_rel=projects_rel,
+                status_rel=status_rel,
+                progress_rel=progress_rel,
+                cohort_label=args.cohort_label,
+            )
             pending_git_pass.clear()
 
     if args.final_eval:
-        print("[DSH-DRIVER] Running final global smoke_runner.py --root projects --all-langs --audit-wm ...", flush=True)
+        print(f"[DSH-DRIVER] Running final global smoke_runner.py --root {projects_rel} --all-langs --audit-wm ...", flush=True)
         subprocess.run(
             [
                 sys.executable,
                 str(ws / "infra" / "smoke_runner.py"),
                 "--root",
-                str(ws / "projects"),
+                str(ws / projects_rel),
                 "--all-langs",
                 "--audit-wm",
                 "--workers",
                 "8",
+                "--min-primary-files",
+                str(args.min_primary_files),
                 "--out",
-                str(ws / "reports" / "baseline_eval"),
+                str(eval_out),
             ],
             cwd=ws,
             check=False,
@@ -634,10 +690,14 @@ def main() -> int:
                     ws,
                     [],
                     total_pass_final,
+                    projects_rel=projects_rel,
+                    status_rel=status_rel,
+                    progress_rel=progress_rel,
+                    cohort_label=args.cohort_label,
                     extra_paths=[
-                        "reports/baseline_eval/summary.md",
-                        "reports/baseline_eval/summary.json",
-                        "reports/baseline_eval/per_project.csv",
+                        f"{eval_rel}/summary.md",
+                        f"{eval_rel}/summary.json",
+                        f"{eval_rel}/per_project.csv",
                     ],
                 )
 
