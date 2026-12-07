@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p407_thumbnail_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one thumbnail, add text and shape, rank, export and undo."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-asset workflow with list, filtered rank, removal and restore."
+    },
+    {
+      "id": "03_func_create_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_add.in",
+      "out_file": "cases/03_func_create_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create and update paths with both layer kinds and all query modes."
+    },
+    {
+      "id": "04_func_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_filters.in",
+      "out_file": "cases/04_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise all six tonal filters and their persistent effects."
+    },
+    {
+      "id": "05_func_remove_layer",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_layer.in",
+      "out_file": "cases/05_func_remove_layer.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove middle layers, shift indexes and restore by undo."
+    },
+    {
+      "id": "06_func_remove_asset",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_asset.in",
+      "out_file": "cases/06_func_remove_asset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete assets, preserve order, and rebuild them through undo."
+    },
+    {
+      "id": "07_func_export_formats",
+      "tag": "functional",
+      "in_file": "cases/07_func_export_formats.in",
+      "out_file": "cases/07_func_export_formats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Export all formats, verify per-format counters and filtered ranking."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lexicographic ID tie-breaks and secondary area ordering."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate totals, integer mean, upper median and best-ID selection."
+    },
+    {
+      "id": "10_func_undo_restore",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_restore.in",
+      "out_file": "cases/10_func_undo_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo of deletion, filter and export state transitions."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin must produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact dimension, coordinate, color and index boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, over-limit and malformed numeric inputs, then recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single asset, equal-score IDs and export-filtered ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, QUIT argument guard and immediate QUIT termination."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated layer/filter loops with index shifts and empty-format filters."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity and unknown commands followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity, duplicate, layer-limit, bounds, format and empty-undo failures."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred mixed mutations, filters, exports and queries at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, delete, undo, export and query churn."
+    }
+  ]
+}

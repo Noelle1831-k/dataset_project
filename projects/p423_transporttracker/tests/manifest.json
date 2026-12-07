@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p423_transporttracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic creation, statistics, spatial ranking, and trip lookup."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stateful workflow with update, delete, and reverse-order undo."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, duplicate rejection, update, delete, and undo restoration."
+    },
+    {
+      "id": "04_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/04_func_rank_ties.in",
+      "out_file": "cases/04_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mode filters, score ties, ascending-id tie breaks, and limits."
+    },
+    {
+      "id": "05_func_trip_budget",
+      "tag": "functional",
+      "in_file": "cases/05_func_trip_budget.in",
+      "out_file": "cases/05_func_trip_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trip costs, eta arithmetic, mode selection, and tight budgets."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo reversals, failed mutations, and final empty history."
+    },
+    {
+      "id": "07_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_aggregates.in",
+      "out_file": "cases/07_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Counts, sums, floor mean, lower median, lines, and mode groups."
+    },
+    {
+      "id": "08_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_command.in",
+      "out_file": "cases/08_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state sharing between rank, trip, stats, and undo."
+    },
+    {
+      "id": "09_func_capacity_reuse",
+      "tag": "functional",
+      "in_file": "cases/09_func_capacity_reuse.in",
+      "out_file": "cases/09_func_capacity_reuse.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceiling, delete-and-reuse, and inverse restoration."
+    },
+    {
+      "id": "10_func_rank_sort",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_sort.in",
+      "out_file": "cases/10_func_rank_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking, full limit saturation, and post-update ties."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches EOF without output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact coordinate, capacity, fare, rank-limit, and budget edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero-valued records, negative tokens, overflow, and recovery."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record reports and fully tied score/fare/id ordering."
+    },
+    {
+      "id": "15_cf_early_guards",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_guards.in",
+      "out_file": "cases/15_cf_early_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard-order validation, rejected commands, and continued execution."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter continues, bounded top-k loops, and budget cutoffs."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arities and unknown commands followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed identifiers, modes, lines, numbers, duplicates, and missing ids."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic commands with dense updates, queries, and undo."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 commands interleaving growth, deletion, undo, rank, and trip."
+    }
+  ]
+}

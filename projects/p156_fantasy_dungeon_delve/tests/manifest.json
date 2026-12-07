@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p156_fantasy_dungeon_delve",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, register two rooms, list them and inspect totals."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Build a small dungeon, clear it, rank loot and replay undos."
+    },
+    {
+      "id": "03_func_registry_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_registry_crud.in",
+      "out_file": "cases/03_func_registry_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise add, update and remove transitions with ordered output."
+    },
+    {
+      "id": "04_func_delve_win",
+      "tag": "functional",
+      "in_file": "cases/04_func_delve_win.in",
+      "out_file": "cases/04_func_delve_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A powerful party clears rooms and collects depth bonuses."
+    },
+    {
+      "id": "05_func_delve_fail",
+      "tag": "functional",
+      "in_file": "cases/05_func_delve_fail.in",
+      "out_file": "cases/05_func_delve_fail.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failed delves seal rooms, cost hp and cannot be retried."
+    },
+    {
+      "id": "06_func_query_views",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_views.in",
+      "out_file": "cases/06_func_query_views.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter by status, inclusive depth range and identifier prefix."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo each mutation kind in reverse order and verify restored state."
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking uses efficiency, reward, threat and identifier tie breaks."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate cleared loot, integer averages and best depth."
+    },
+    {
+      "id": "10_func_capacity_slots",
+      "tag": "functional",
+      "in_file": "cases/10_func_capacity_slots.in",
+      "out_file": "cases/10_func_capacity_slots.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A full registry rejects adds until removal and undo restore slots."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input followed by quit produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact depth, threat, reward, power and inclusive range boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed invalid values, zero reward, lethal damage and undo revival."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-room reports and exact multi-key ranking ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, early errors, valid recovery and immediate quit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate scans skip nonmatches while rank truncates at top-k."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, arity, integer and identifier syntax errors recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain, duplicate, missing, sealed, full and dead errors then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred plus deterministic commands across the complete registry."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, update, remove, delve, undo and reporting churn."
+    }
+  ]
+}

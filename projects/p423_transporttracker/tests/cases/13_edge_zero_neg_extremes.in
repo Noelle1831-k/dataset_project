@@ -1,0 +1,14 @@
+ADD z1 bus Z1 1 0 0 0
+ADD z2 taxi Z2 2 1 1 30000
+STATS
+ADD bad bus BAD -1 0 5
+ADD bad bus BAD 1 -1 0 5
+ADD bad bus BAD 1 0 0 -5
+ADD bad bus BAD 1 0 0 99999999999
+UPDATE z1 0 0 0 0
+UPDATE z1 1 0 0 50001
+RANK -1 0 * 2
+TRIP 0 0 0 0 bus -1
+UNDO
+UNDO
+STATS

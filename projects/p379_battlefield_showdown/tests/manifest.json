@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p379_battlefield_showdown",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialise, add three units and print state."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full attack, step, rank and stats workflow."
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated adds and per-team listings."
+    },
+    {
+      "id": "04_func_act_basic",
+      "tag": "functional",
+      "in_file": "cases/04_func_act_basic.in",
+      "out_file": "cases/04_func_act_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential attacks including a kill and veteran bonus."
+    },
+    {
+      "id": "05_func_step_autotarget",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_autotarget.in",
+      "out_file": "cases/05_func_step_autotarget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick simulation with dynamic lowest-hp targeting."
+    },
+    {
+      "id": "06_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_tiebreak.in",
+      "out_file": "cases/06_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking tie-breaks by hp then identifier."
+    },
+    {
+      "id": "07_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_aggregate.in",
+      "out_file": "cases/07_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean/median hp and top killer over mixed teams."
+    },
+    {
+      "id": "08_func_undo_restore",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_restore.in",
+      "out_file": "cases/08_func_undo_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step undo restores hp, kills and damage totals."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/attack/undo then continued battle."
+    },
+    {
+      "id": "10_func_capacity",
+      "tag": "functional",
+      "in_file": "cases/10_func_capacity.in",
+      "out_file": "cases/10_func_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceiling and duplicate identifier rejection."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive hp/atk/ticks/rank boundaries and one-past errors."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed literals, negatives and oversized integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-unit arena plus identical-hp tie resolution."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Commands before INIT, empty-team step and QUIT mid stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Units dying inside a tick are skipped by later rounds."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity/team/id tokens followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown target, self/friendly fire, dead attacker, no history."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "573 deterministic commands mixing every mutating path."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "388 commands of churn with seeded valid and invalid ops."
+    }
+  ]
+}
