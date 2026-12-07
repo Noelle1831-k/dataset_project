@@ -1,0 +1,11 @@
+OK REGISTER id=Z1
+PREDICT id=Z1 horizon=1 volume=0 base_sec=0 pressure_bps=0 congestion_bps=0 delay_sec=0 level=free
+OK REGISTER id=Z2
+ALERT id=Z2 congestion_bps=10000
+PREDICT id=Z2 horizon=24 volume=69000 base_sec=720000 pressure_bps=10000 congestion_bps=10000 delay_sec=1440000 level=severe
+ERR BOUNDS
+ERR BOUNDS
+ERR BOUNDS
+REPORT matched=2 shown=2 segments=2 mean_congestion=5000 median_congestion=5000 p90_congestion=10000 mean_delay=720000 total_volume=100000
+SEG id=Z2 status=open from=B to=C volume=100000 congestion_bps=10000 delay_sec=1440000 length_m=200000
+SEG id=Z1 status=open from=A to=B volume=0 congestion_bps=0 delay_sec=0 length_m=1

@@ -1,0 +1,11 @@
+REGISTER guard 100000 15
+UPDATE guard 0 0
+UPDATE missing 1 1
+FILTER min_progress=0 max_spend=0
+FILTER status=does_not_exist
+ROLLBACK 99
+UPDATE guard 10000 100000
+ROLLBACK 1
+FILTER status=healthy
+REPORT
+QUIT

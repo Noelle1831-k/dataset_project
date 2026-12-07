@@ -1,0 +1,18 @@
+OK REGISTER u1 day=3 start=600 end=660 pri=2
+OK REGISTER u2 day=3 start=700 end=760 pri=4
+OK UPDATE u1 day=3 start=600 end=660 dur=60 pri=2 state=done
+OK UPDATE u1 day=3 start=600 end=645 dur=45 pri=5 state=done
+OK UPDATE u1 day=3 start=600 end=645 dur=45 pri=5 state=skipped
+ERR CONFLICT
+OK UPDATE u2 day=3 start=660 end=720 dur=60 pri=4 state=pending
+ERR ARG_TYPE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR ARG_MISSING
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR ARG_MISSING
+OK REPORT scope=d3 count=2 minutes=105 done=0 pending=1 skipped=1 util=0 median=52 p90=60 eff=0
+OK PLAN day=3 count=1 total=60 finish=720 score=400
+SLOT 1 u2 at=660 dur=60 pri=4

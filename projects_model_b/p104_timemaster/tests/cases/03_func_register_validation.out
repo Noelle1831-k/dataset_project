@@ -1,0 +1,19 @@
+OK REGISTER r0 day=0 start=0 end=1 pri=1
+OK REGISTER r1 day=0 start=1439 end=2159 pri=5
+ALERT day=0 load=721 limit=600
+OK REGISTER r2 day=6 start=480 end=600 pri=3
+ERR DUP_ID
+ERR CONFLICT
+OK REGISTER r4 day=6 start=600 end=720 pri=3
+ERR CONFLICT
+OK REGISTER r6 day=6 start=720 end=721 pri=5
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR ARG_SYNTAX
+OK REPORT scope=d6 count=3 minutes=241 done=0 pending=3 skipped=0 util=0 median=120 p90=120 eff=0
+OK PLAN day=6 count=3 total=241 finish=721 score=366
+SLOT 1 r6 at=480 dur=1 pri=5
+SLOT 2 r2 at=481 dur=120 pri=3
+SLOT 3 r4 at=601 dur=120 pri=3

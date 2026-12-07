@@ -1,0 +1,13 @@
+REGISTER id=dup lang=en cues=100 offset=0 confidence=6000
+REGISTER id=dup lang=en cues=100 offset=0 confidence=6000
+UPDATE id=missing offset=10
+UPDATE id=dup cues=50001
+UPDATE id=dup cues=abc
+UPDATE id=dup lang=EN
+REMOVE id=missing
+FILTER min_conf=7000 max_conf=6000
+LEADERBOARD metric=velocity limit=2
+REGISTER id=recover lang=en cues=900 offset=-50 confidence=8500
+UPDATE id=recover offset=25
+FILTER id=recover
+REPORT

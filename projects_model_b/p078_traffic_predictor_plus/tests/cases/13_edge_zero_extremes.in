@@ -1,0 +1,9 @@
+REGISTER id=Z1 from=A to=B length=1 speed=200 capacity=100000 volume=0 incidents=0 status=open
+PREDICT id=Z1 horizon=1
+REGISTER id=Z2 from=B to=C length=200000 speed=1 capacity=1 volume=100000 incidents=10 status=open
+PREDICT id=Z2 horizon=24
+UPDATE id=Z1 speed=-1
+UPDATE id=Z1 volume=-5
+UPDATE id=Z1 incidents=11
+REPORT sort=congestion limit=2
+EXIT

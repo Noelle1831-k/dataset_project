@@ -1,0 +1,13 @@
+OK REGISTER f1 day=2 start=540 end=570 pri=2
+OK REGISTER f2 day=2 start=600 end=630 pri=4
+OK UPDATE f1 day=2 start=540 end=570 dur=30 pri=2 state=done
+OK REPORT scope=d1 count=0 minutes=0 done=0 pending=0 skipped=0 util=0 median=0 p90=0 eff=0
+OK UPDATE f1 day=2 start=540 end=570 dur=30 pri=2 state=done
+OK PLAN day=2 count=2 total=60 finish=600 score=300
+SLOT 1 f2 at=540 dur=30 pri=4
+SLOT 2 f1 at=570 dur=30 pri=2
+ERR NOT_FOUND
+OK ROLLBACK requested=9 applied=4 size=0
+OK LEADERBOARD count=0
+ERR NOT_FOUND
+OK REPORT scope=d2 count=0 minutes=0 done=0 pending=0 skipped=0 util=0 median=0 p90=0 eff=0

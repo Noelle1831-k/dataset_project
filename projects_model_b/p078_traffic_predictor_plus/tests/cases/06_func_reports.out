@@ -1,0 +1,19 @@
+OK REGISTER id=R1
+ALERT id=R1 congestion_bps=10000
+OK REGISTER id=R2
+ALERT id=R2 congestion_bps=10000
+OK REGISTER id=R3
+OK REGISTER id=R4
+REPORT matched=1 shown=1 segments=4 mean_congestion=6465 median_congestion=7310 p90_congestion=10000 mean_delay=175 total_volume=10700
+SEG id=R1 status=closed from=A to=B volume=3000 congestion_bps=10000 delay_sec=216 length_m=900
+REPORT matched=4 shown=2 segments=4 mean_congestion=6465 median_congestion=7310 p90_congestion=10000 mean_delay=175 total_volume=10700
+SEG id=R2 status=open from=B to=C volume=3500 congestion_bps=10000 delay_sec=188 length_m=1700
+SEG id=R1 status=closed from=A to=B volume=3000 congestion_bps=10000 delay_sec=216 length_m=900
+REPORT matched=2 shown=2 segments=4 mean_congestion=6465 median_congestion=7310 p90_congestion=10000 mean_delay=175 total_volume=10700
+SEG id=R1 status=closed from=A to=B volume=3000 congestion_bps=10000 delay_sec=216 length_m=900
+SEG id=R2 status=open from=B to=C volume=3500 congestion_bps=10000 delay_sec=188 length_m=1700
+REPORT matched=4 shown=4 segments=4 mean_congestion=6465 median_congestion=7310 p90_congestion=10000 mean_delay=175 total_volume=10700
+SEG id=R1 status=closed from=A to=B volume=3000 congestion_bps=10000 delay_sec=216 length_m=900
+SEG id=R2 status=open from=B to=C volume=3500 congestion_bps=10000 delay_sec=188 length_m=1700
+SEG id=R3 status=open from=C to=D volume=3000 congestion_bps=4620 delay_sec=157 length_m=2400
+SEG id=R4 status=open from=D to=E volume=1200 congestion_bps=1240 delay_sec=139 length_m=3100

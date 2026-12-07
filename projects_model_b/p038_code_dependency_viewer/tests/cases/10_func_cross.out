@@ -1,0 +1,21 @@
+OK REGISTER id=engine kind=module complexity=100 deps=0 nodes=1 edges=0
+OK REGISTER id=parser kind=module complexity=25 deps=1 nodes=2 edges=1
+OK REGISTER id=ast kind=class complexity=40 deps=1 nodes=3 edges=2
+OK REGISTER id=renderer kind=class complexity=60 deps=1 nodes=4 edges=3
+OK UPDATE id=parser kind=module complexity=125 deps=1 nodes=4 edges=3
+OK UPDATE id=renderer kind=class complexity=60 deps=2 nodes=4 edges=4
+ERR IN_USE ast dependents=1
+OK IMPACT id=engine depth=4 count=3
+HIT 1 id=parser complexity=125
+HIT 1 id=renderer complexity=60
+HIT 2 id=ast complexity=40
+OK FILTER total=4 shown=4 mean=81.25 median=80.00
+NODE id=engine kind=module complexity=100 deps=0 impact=2
+NODE id=ast kind=class complexity=40 deps=1 impact=1
+NODE id=parser kind=module complexity=125 deps=1 impact=1
+NODE id=renderer kind=class complexity=60 deps=2 impact=0
+OK ROLLBACK restored=3 nodes=3 edges=2 history=3
+OK FILTER total=3 shown=3 mean=55.00 median=40.00
+NODE id=ast kind=class complexity=40 deps=1 impact=0
+NODE id=engine kind=module complexity=100 deps=0 impact=1
+NODE id=parser kind=module complexity=25 deps=1 impact=1

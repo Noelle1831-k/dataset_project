@@ -1,0 +1,13 @@
+REGISTER id=b1 name=base.one kind=FILE score=1000
+REGISTER id=b2 name=base.two kind=APP score=2000
+UPDATE id=b1 score=9000
+UPDATE id=b2 verdict=MALWARE
+REMOVE id=b1
+FILTER sort=id
+ROLLBACK n=2
+FILTER sort=id
+ROLLBACK n=3
+FILTER
+REPORT
+ROLLBACK n=1
+EXIT

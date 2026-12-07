@@ -1,0 +1,12 @@
+OK REGISTER id=apollo status=watch
+OK REGISTER id=borealis status=critical
+OK UPDATE id=apollo progress=4000 spent=300000 status=watch risk=4200
+OK UPDATE id=borealis progress=2000 spent=50000 status=watch risk=6500
+OK FILTER count=2
+PROJECT id=borealis status=watch budget=200000 deadline=10 progress=2000 spent=50000 risk=6500
+PROJECT id=apollo status=watch budget=500000 deadline=30 progress=4000 spent=300000 risk=4200
+OK LEADERBOARD metric=risk count=2
+RANK rank=1 id=borealis value=6500
+RANK rank=2 id=apollo value=4200
+OK ROLLBACK steps=1 journal=3 count=2
+OK REPORT count=2 total_budget=700000 total_spent=300000 utilization_bp=4285 avg_progress=2000 median_progress=2000 p90_progress=0 risk_mean=5850 outliers=1 done=0 critical=1

@@ -1,0 +1,11 @@
+OK REGISTERED id=a1 kind=FILE score=1200 verdict=CLEAN band=LOW action=ALLOW
+OK REGISTERED id=a2 kind=APP score=7100 verdict=MALWARE band=HIGH action=QUARANTINE
+OK UPDATED id=a2 score=8300 verdict=MALWARE band=CRITICAL action=QUARANTINE
+OK REMOVED id=a1
+ROWS 1
+ROW id=a2 name=beta.dll kind=APP score=8300 verdict=MALWARE band=CRITICAL alert=1
+OK ROLLBACK steps=1 restored=1
+REPORT count=2 mean_score=4750 median_score=4750 p90_score=8300 min_score=1200 max_score=8300
+VERDICT CLEAN=1 SUSPECT=0 MALWARE=1 RANSOMWARE=0
+KIND FILE=1 APP=1 PROCESS=0
+ALERT total=1 critical=1

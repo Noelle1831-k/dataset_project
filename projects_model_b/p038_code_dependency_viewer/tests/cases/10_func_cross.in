@@ -1,0 +1,12 @@
+REGISTER engine module 100
+REGISTER parser module 25 deps=engine
+REGISTER ast class 40 deps=parser
+REGISTER renderer class 60 deps=ast
+UPDATE parser complexity=125
+UPDATE renderer deps=ast,engine
+REMOVE ast
+IMPACT engine depth=4
+FILTER sort=fanout
+ROLLBACK 3
+FILTER
+EXIT

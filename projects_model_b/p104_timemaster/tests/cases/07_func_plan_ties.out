@@ -1,0 +1,19 @@
+OK REGISTER t1 day=1 start=480 end=540 pri=4
+OK REGISTER t2 day=1 start=600 end=660 pri=4
+OK REGISTER t3 day=1 start=720 end=750 pri=4
+OK REGISTER t4 day=1 start=800 end=860 pri=3
+OK REGISTER t5 day=1 start=900 end=930 pri=3
+OK UPDATE t3 day=1 start=720 end=750 dur=30 pri=4 state=skipped
+OK PLAN day=1 count=3 total=150 finish=630 score=366
+SLOT 1 t1 at=480 dur=60 pri=4
+SLOT 2 t2 at=540 dur=60 pri=4
+SLOT 3 t5 at=600 dur=30 pri=3
+OK PLAN day=1 count=1 total=60 finish=540 score=400
+SLOT 1 t1 at=480 dur=60 pri=4
+OK UPDATE t1 day=1 start=480 end=510 dur=30 pri=4 state=pending
+OK PLAN day=1 count=4 total=180 finish=660 score=350
+SLOT 1 t1 at=480 dur=30 pri=4
+SLOT 2 t2 at=510 dur=60 pri=4
+SLOT 3 t5 at=570 dur=30 pri=3
+SLOT 4 t4 at=600 dur=60 pri=3
+OK REPORT scope=d1 count=5 minutes=210 done=0 pending=4 skipped=1 util=0 median=30 p90=60 eff=0

@@ -1,0 +1,15 @@
+ERR NOT_FOUND
+ERR HISTORY
+ERR NOT_FOUND
+OK REGISTER id=rec status=watch
+ERR EXISTS
+OK UPDATE id=rec progress=1000 spent=50000 status=watch risk=5700
+OK UPDATE id=rec progress=0 spent=0 status=watch risk=6200
+OK REMOVE id=rec
+ERR HISTORY
+OK ROLLBACK steps=1 journal=3 count=1
+OK FILTER count=1
+PROJECT id=rec status=watch budget=200000 deadline=20 progress=0 spent=0 risk=6200
+OK REGISTER id=rec2 status=critical
+OK UPDATE id=rec2 progress=0 spent=0 status=critical risk=7500
+OK REPORT count=2 total_budget=200001 total_spent=0 utilization_bp=0 avg_progress=0 median_progress=0 p90_progress=0 risk_mean=6850 outliers=1 done=0 critical=1

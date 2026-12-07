@@ -1,0 +1,16 @@
+ERR UNKNOWN
+OK REGISTERED id=k1 kind=FILE score=10 verdict=CLEAN band=LOW action=ALLOW
+OK UPDATED id=k1 score=1999 verdict=CLEAN band=LOW action=ALLOW
+OK UPDATED id=k1 score=2000 verdict=CLEAN band=GUARDED action=ALLOW
+ROWS 1
+ROW id=k1 name=loop.one kind=FILE score=2000 verdict=CLEAN band=GUARDED alert=0
+OK REMOVED id=k1
+OK ROLLBACK steps=1 restored=1
+ROWS 1
+ROW id=k1 name=loop.one kind=FILE score=2000 verdict=CLEAN band=GUARDED alert=0
+ERR RANGE
+OK REGISTERED id=k2 kind=APP score=3333 verdict=SUSPECT band=GUARDED action=REVIEW
+REPORT count=2 mean_score=2666 median_score=2666 p90_score=3333 min_score=2000 max_score=3333
+VERDICT CLEAN=1 SUSPECT=1 MALWARE=0 RANSOMWARE=0
+KIND FILE=1 APP=1 PROCESS=0
+ALERT total=0 critical=0

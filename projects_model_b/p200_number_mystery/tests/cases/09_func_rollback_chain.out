@@ -1,0 +1,16 @@
+OK INIT level=3 mode=asc target=600
+OK ADD id=1 value=10 count=1
+OK ADD id=2 value=20 count=2
+OK ADD id=3 value=30 count=3
+OK STEP n=2 pass=2 count=3 match=0 sum=69
+OK UNDO n=1 count=3 pass=0 revision=6
+ENTRY id=1 value=10
+ENTRY id=2 value=20
+ENTRY id=3 value=30
+OK FILTER count=3 sum=60 top=0
+OK UNDO n=2 count=1 pass=0 revision=7
+OK ADD id=2 value=99 count=2
+OK STEP n=1 pass=1 count=2 match=0 sum=115
+ENTRY id=1 value=13
+ENTRY id=2 value=102
+OK REPORT count=2 sum=115 min=13 max=102 mean=57 median=57 p25=13 p75=13 outliers=1 match=0 target=600 pass=1 revision=9 alert=no

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p083_secure_password_vault",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, filter, analyze and report in one session."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, remove, filter and rollback a live credential."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration across vaults with duplicate and bad-vault recovery."
+    },
+    {
+      "id": "04_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_remove.in",
+      "out_file": "cases/04_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-entry versioning, service edits and removal errors."
+    },
+    {
+      "id": "05_func_analyze",
+      "tag": "functional",
+      "in_file": "cases/05_func_analyze.in",
+      "out_file": "cases/05_func_analyze.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Strength feature branches: short, common, repeated, mixed, symbol-rich."
+    },
+    {
+      "id": "06_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort.in",
+      "out_file": "cases/06_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtering by vault/score/grade plus all three sort modes."
+    },
+    {
+      "id": "07_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback.in",
+      "out_file": "cases/07_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained undo across register, update and remove history."
+    },
+    {
+      "id": "08_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_metrics.in",
+      "out_file": "cases/08_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate mean, median, p90, grade counts and top-K."
+    },
+    {
+      "id": "09_func_filter_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_ties.in",
+      "out_file": "cases/09_func_filter_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores exercise id tie-breaks, service ordering and limits."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long command interleave preserves registry and journal state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty vault, blank lines and zero-count queries."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min-score, grade, limit and top boundary sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum lengths, one-char secrets and out-of-range scalars."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Singleton registry, equal-score ties and zero/one top-K."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the stdin loop immediately."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, errors recovered, QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys and bad option values recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate/missing/domain errors followed by valid recovery and undo."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "591 deterministic commands at scale: 150 creates, updates, queries and undos."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "601 interleaved valid/invalid create, edit, remove, undo and query cycles."
+    }
+  ]
+}

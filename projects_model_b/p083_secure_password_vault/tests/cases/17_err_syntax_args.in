@@ -1,0 +1,12 @@
+BOGUS x=1
+REGISTER id=a vault=v service=s
+REGISTER id=a id=b vault=v service=s secret=Bad#Dup1
+REGISTER id=a vault=v service=s secret=
+not-a-command-without-equals
+REGISTER id=a vault=v service=s secret=Bad#Extra1 extra=y
+FILTER sort=bogus
+FILTER grade=NOPE
+REPORT top=oops
+REGISTER id=recover vault=v service=s secret=Recover#Good1
+FILTER sort=id
+EXIT

@@ -1,0 +1,26 @@
+OK REGISTER id=T1
+OK REGISTER id=T2
+OK REGISTER id=T3
+ALERT id=T3 congestion_bps=10000
+OK REGISTER id=T4
+ALERT id=T4 congestion_bps=10000
+OK REGISTER id=T5
+REPORT matched=4 shown=4 segments=5 mean_congestion=6536 median_congestion=6200 p90_congestion=10000 mean_delay=99 total_volume=48000
+SEG id=T1 status=open from=A to=B volume=10000 congestion_bps=4000 delay_sec=84 length_m=1000
+SEG id=T2 status=open from=B to=C volume=10000 congestion_bps=6200 delay_sec=97 length_m=1000
+SEG id=T3 status=open from=C to=D volume=10000 congestion_bps=10000 delay_sec=120 length_m=1000
+SEG id=T4 status=closed from=D to=E volume=8000 congestion_bps=10000 delay_sec=120 length_m=1000
+REPORT matched=3 shown=3 segments=5 mean_congestion=6536 median_congestion=6200 p90_congestion=10000 mean_delay=99 total_volume=48000
+SEG id=T2 status=open from=B to=C volume=10000 congestion_bps=6200 delay_sec=97 length_m=1000
+SEG id=T3 status=open from=C to=D volume=10000 congestion_bps=10000 delay_sec=120 length_m=1000
+SEG id=T4 status=closed from=D to=E volume=8000 congestion_bps=10000 delay_sec=120 length_m=1000
+REPORT matched=3 shown=3 segments=5 mean_congestion=6536 median_congestion=6200 p90_congestion=10000 mean_delay=99 total_volume=48000
+SEG id=T2 status=open from=B to=C volume=10000 congestion_bps=6200 delay_sec=97 length_m=1000
+SEG id=T3 status=open from=C to=D volume=10000 congestion_bps=10000 delay_sec=120 length_m=1000
+SEG id=T4 status=closed from=D to=E volume=8000 congestion_bps=10000 delay_sec=120 length_m=1000
+REPORT matched=2 shown=2 segments=5 mean_congestion=6536 median_congestion=6200 p90_congestion=10000 mean_delay=99 total_volume=48000
+SEG id=T3 status=open from=C to=D volume=10000 congestion_bps=10000 delay_sec=120 length_m=1000
+SEG id=T4 status=closed from=D to=E volume=8000 congestion_bps=10000 delay_sec=120 length_m=1000
+REPORT matched=2 shown=2 segments=5 mean_congestion=6536 median_congestion=6200 p90_congestion=10000 mean_delay=99 total_volume=48000
+SEG id=T3 status=open from=C to=D volume=10000 congestion_bps=10000 delay_sec=120 length_m=1000
+SEG id=T4 status=closed from=D to=E volume=8000 congestion_bps=10000 delay_sec=120 length_m=1000

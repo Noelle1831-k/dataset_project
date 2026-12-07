@@ -1,0 +1,17 @@
+REGISTER id=c1 day=2 start=480 dur=60 pri=2
+REGISTER id=c2 day=2 start=600 dur=60 pri=3
+UPDATE id=c1 dur=90 state=done
+UPDATE id=c2 pri=5
+REMOVE id=c1
+ROLLBACK n=2
+REPORT day=2
+ROLLBACK n=3
+REPORT day=2
+ROLLBACK n=1
+ROLLBACK n=0
+ROLLBACK n=51
+ROLLBACK n=x
+ROLLBACK
+ROLLBACK n=50
+LEADERBOARD k=3
+EXIT

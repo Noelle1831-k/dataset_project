@@ -1,0 +1,13 @@
+REGISTER z module 0
+REGISTER m module 1000
+REGISTER q class 500 deps=z,m
+FILTER min=0 max=0
+FILTER min=1000 max=1000
+FILTER min=500 max=500
+FILTER min=501 max=1000
+IMPACT q depth=0
+IMPACT q depth=10
+UPDATE z complexity=1000
+UPDATE z complexity=1001
+FILTER sort=complexity
+EXIT

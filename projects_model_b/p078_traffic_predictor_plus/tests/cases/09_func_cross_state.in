@@ -1,0 +1,9 @@
+REGISTER id=R1 from=A to=B length=1800 speed=45 capacity=4000 volume=2600 incidents=0 status=open
+REGISTER id=R2 from=B to=C length=2600 speed=50 capacity=3800 volume=2200 incidents=0 status=open
+ROUTE from=A to=C horizon=1
+UPDATE id=R1 capacity=1200 volume=3900
+PREDICT id=R2 horizon=18
+UPDATE id=R1 length=2600 speed=38
+ROUTE from=A to=C horizon=9
+REPORT sort=delay limit=2
+EXIT

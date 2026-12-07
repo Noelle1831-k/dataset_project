@@ -1,0 +1,13 @@
+ROLLBACK n=1
+REGISTER id=R1 from=A to=B length=0 speed=40 capacity=2200 volume=1200 incidents=0 status=open
+REGISTER id=R1 from=A to=B length=1000 speed=40 capacity=2200 volume=1200 incidents=0 status=open
+REGISTER id=R1 from=A to=B length=1000 speed=40 capacity=2200 volume=1200 incidents=0 status=open
+UPDATE id=absent volume=100
+UPDATE id=R1 volume=-1
+PREDICT id=absent
+UPDATE id=R1 volume=500 incidents=1
+REMOVE id=R1
+PREDICT id=R1
+ROLLBACK n=2
+REPORT sort=id
+EXIT

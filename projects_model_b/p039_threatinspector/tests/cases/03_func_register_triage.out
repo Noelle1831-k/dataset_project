@@ -1,0 +1,13 @@
+OK REGISTERED id=low kind=FILE score=0 verdict=CLEAN band=LOW action=ALLOW
+OK REGISTERED id=guard kind=APP score=1999 verdict=SUSPECT band=LOW action=REVIEW
+OK REGISTERED id=high kind=PROCESS score=5000 verdict=MALWARE band=HIGH action=QUARANTINE
+OK REGISTERED id=crit kind=FILE score=10000 verdict=RANSOMWARE band=CRITICAL action=BLOCK
+ROWS 4
+ROW id=crit name=ransom.bin kind=FILE score=10000 verdict=RANSOMWARE band=CRITICAL alert=1
+ROW id=high name=lock.exe kind=PROCESS score=5000 verdict=MALWARE band=HIGH alert=1
+ROW id=guard name=pup.exe kind=APP score=1999 verdict=SUSPECT band=LOW alert=0
+ROW id=low name=clean.dat kind=FILE score=0 verdict=CLEAN band=LOW alert=0
+REPORT count=4 mean_score=4249 median_score=3499 p90_score=10000 min_score=0 max_score=10000
+VERDICT CLEAN=1 SUSPECT=1 MALWARE=1 RANSOMWARE=1
+KIND FILE=2 APP=1 PROCESS=1
+ALERT total=2 critical=1

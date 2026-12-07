@@ -1,0 +1,17 @@
+OK REGISTER id=zeta score=6070 status=REVIEW
+OK REGISTER id=alpha score=7355 status=REVIEW
+OK REGISTER id=beta score=8210 status=SYNCED
+OK REGISTER id=gamma score=3702 status=CRITICAL
+OK REMOVE id=beta remaining=3
+OK FILTER matches=2
+alpha lang=en cues=900 offset=-350 conf=7300 score=7355 status=REVIEW
+zeta lang=en cues=700 offset=0 conf=6000 score=6070 status=REVIEW
+OK FILTER matches=3
+alpha lang=en cues=900 offset=-350 conf=7300 score=7355 status=REVIEW
+gamma lang=de cues=20 offset=-5000 conf=4200 score=3702 status=CRITICAL
+zeta lang=en cues=700 offset=0 conf=6000 score=6070 status=REVIEW
+OK REMOVE id=gamma remaining=2
+OK REMOVE id=alpha remaining=1
+OK FILTER matches=1
+zeta lang=en cues=700 offset=0 conf=6000 score=6070 status=REVIEW
+REPORT tracks=1 mean_score=6070 median_score=6070 p90_score=6070 min_score=6070 max_score=6070 created=4 removed=3 history=7

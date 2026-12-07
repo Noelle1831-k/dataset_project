@@ -1,0 +1,10 @@
+REGISTER auth module 40
+REGISTER db module 30 deps=auth
+REGISTER api class 70 deps=auth,db
+UPDATE api complexity=90
+REMOVE missing
+REMOVE db
+FILTER kind=module
+ROLLBACK 2
+FILTER sort=deps
+QUIT

@@ -1,0 +1,11 @@
+REGISTER a module 0
+REGISTER b class 25 deps=a
+REGISTER c module 50 deps=a
+REGISTER d class 75 deps=b,c
+REGISTER e module 100
+FILTER kind=class
+FILTER min=25 max=75
+FILTER min=26 max=74
+FILTER sort=fanout limit=3
+FILTER limit=0
+EXIT

@@ -1,0 +1,18 @@
+OK REGISTERED id=b1 kind=FILE score=1000 verdict=CLEAN band=LOW action=ALLOW
+OK REGISTERED id=b2 kind=APP score=2000 verdict=CLEAN band=GUARDED action=ALLOW
+OK UPDATED id=b1 score=9000 verdict=CLEAN band=CRITICAL action=ALLOW
+OK UPDATED id=b2 score=2000 verdict=MALWARE band=GUARDED action=QUARANTINE
+OK REMOVED id=b1
+ROWS 1
+ROW id=b2 name=base.two kind=APP score=2000 verdict=MALWARE band=GUARDED alert=1
+OK ROLLBACK steps=2 restored=2
+ROWS 2
+ROW id=b1 name=base.one kind=FILE score=9000 verdict=CLEAN band=CRITICAL alert=1
+ROW id=b2 name=base.two kind=APP score=2000 verdict=CLEAN band=GUARDED alert=0
+OK ROLLBACK steps=3 restored=3
+ROWS 0
+REPORT count=0 mean_score=0 median_score=0 p90_score=0 min_score=0 max_score=0
+VERDICT CLEAN=0 SUSPECT=0 MALWARE=0 RANSOMWARE=0
+KIND FILE=0 APP=0 PROCESS=0
+ALERT total=0 critical=0
+ERR RANGE

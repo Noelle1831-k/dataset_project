@@ -1,0 +1,10 @@
+OK REGISTER w1 day=2 start=540 end=600 pri=4
+OK REGISTER w2 day=2 start=660 end=690 pri=3
+OK UPDATE w1 day=2 start=540 end=615 dur=75 pri=4 state=done
+OK PLAN day=2 count=2 total=105 finish=645 score=350
+SLOT 1 w1 at=540 dur=75 pri=4
+SLOT 2 w2 at=615 dur=30 pri=3
+OK ROLLBACK requested=1 applied=1 size=2
+OK REPORT scope=d2 count=2 minutes=90 done=0 pending=2 skipped=0 util=0 median=45 p90=60 eff=0
+OK REMOVE w2
+OK REPORT scope=all count=1 minutes=60 done=0 pending=1 skipped=0 util=0 median=60 p90=60 eff=0

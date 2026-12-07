@@ -1,0 +1,16 @@
+OK REGISTER id=kappa status=watch
+OK REGISTER id=lambda status=watch
+OK UPDATE id=kappa progress=1000 spent=30000 status=watch risk=5000
+OK REMOVE id=kappa
+OK FILTER count=1
+PROJECT id=lambda status=watch budget=180000 deadline=70 progress=0 spent=0 risk=5500
+OK ROLLBACK steps=1 journal=3 count=2
+OK FILTER count=2
+PROJECT id=kappa status=watch budget=120000 deadline=40 progress=1000 spent=30000 risk=5000
+PROJECT id=lambda status=watch budget=180000 deadline=70 progress=0 spent=0 risk=5500
+OK REMOVE id=lambda
+OK ROLLBACK steps=2 journal=2 count=2
+OK FILTER count=2
+PROJECT id=kappa status=watch budget=120000 deadline=40 progress=0 spent=0 risk=5500
+PROJECT id=lambda status=watch budget=180000 deadline=70 progress=0 spent=0 risk=5500
+OK REPORT count=2 total_budget=300000 total_spent=0 utilization_bp=0 avg_progress=0 median_progress=0 p90_progress=0 risk_mean=5500 outliers=0 done=0 critical=0

@@ -1,0 +1,15 @@
+OK REGISTER id=done status=watch
+OK UPDATE id=done progress=10000 spent=50000 status=done risk=0
+OK REGISTER id=crit status=critical
+OK REGISTER id=watch status=watch
+OK UPDATE id=watch progress=6000 spent=0 status=healthy risk=2500
+OK REGISTER id=healthy status=watch
+OK UPDATE id=healthy progress=6000 spent=0 status=healthy risk=2000
+OK FILTER count=1
+PROJECT id=done status=done budget=100000 deadline=120 progress=10000 spent=50000 risk=0
+OK FILTER count=1
+PROJECT id=crit status=critical budget=100000 deadline=5 progress=0 spent=0 risk=7500
+OK FILTER count=0
+OK FILTER count=2
+PROJECT id=healthy status=healthy budget=100000 deadline=120 progress=6000 spent=0 risk=2000
+PROJECT id=watch status=healthy budget=100000 deadline=60 progress=6000 spent=0 risk=2500

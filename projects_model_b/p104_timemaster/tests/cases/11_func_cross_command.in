@@ -1,0 +1,18 @@
+REGISTER id=g1 day=3 start=300 dur=60 pri=4
+REGISTER id=g2 day=3 start=420 dur=30 pri=5
+REGISTER id=g3 day=4 start=600 dur=90 pri=2
+UPDATE id=g2 state=done
+UPDATE id=g1 state=done
+PLAN day=3 limit=2
+REPORT
+LEADERBOARD k=2
+REMOVE id=g1
+ROLLBACK n=1
+UPDATE id=g1 start=500
+UPDATE id=g3 dur=120 state=done
+REPORT day=4
+LEADERBOARD k=3 day=4
+ROLLBACK n=4
+REPORT
+PLAN day=3 limit=3
+EXIT

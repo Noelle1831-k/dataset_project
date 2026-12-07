@@ -1,0 +1,16 @@
+REGISTER id=good vault=v service=s secret=Good#Start1
+REGISTER id=good vault=v service=s secret=Good#Dup2
+UPDATE id=missing secret=No#Entry3
+REMOVE id=missing
+ANALYZE id=missing
+REGISTER id=bad! vault=v service=s secret=Bad#Id4
+ROLLBACK steps=-1
+ROLLBACK steps=0
+UPDATE id=good secret=Good#Better5
+REMOVE id=good
+ROLLBACK steps=1
+FILTER sort=id
+ROLLBACK steps=2
+ROLLBACK steps=10
+FILTER
+EXIT

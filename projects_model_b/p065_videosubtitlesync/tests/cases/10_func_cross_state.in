@@ -1,0 +1,9 @@
+REGISTER id=a lang=en cues=200 offset=10 confidence=7600
+REGISTER id=b lang=fr cues=400 offset=-30 confidence=8200
+UPDATE id=a lang=fr cues=2000
+REMOVE id=b
+LEADERBOARD lang=fr limit=1 metric=score
+ROLLBACK steps=2
+FILTER lang=fr
+ROLLBACK steps=1
+REPORT

@@ -1,0 +1,21 @@
+REGISTER base module 10
+REGISTER dup module 20
+REGISTER dup class 30
+REGISTER child module 40 deps=missing
+UPDATE absent complexity=1
+UPDATE base deps=base
+UPDATE base kind=bad
+REGISTER child class 40 deps=base
+REMOVE base
+UPDATE child deps=base,base
+UPDATE child deps=dupx
+ROLLBACK 1
+FILTER
+REMOVE child
+FILTER
+ROLLBACK 2
+FILTER
+ROLLBACK 5
+REGISTER recovered class 55 deps=dup
+IMPACT dup depth=2
+EXIT

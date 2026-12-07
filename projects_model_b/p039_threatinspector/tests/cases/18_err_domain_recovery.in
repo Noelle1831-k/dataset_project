@@ -1,0 +1,17 @@
+REGISTER id=r1 name=recover.bin kind=FILE score=6000 verdict=MALWARE
+REGISTER id=r1 name=again.bin kind=FILE score=1
+UPDATE id=absent score=100
+REMOVE id=absent
+UPDATE id=r1 score=abc
+UPDATE id=r1 score=10001
+UPDATE id=r1 verdict=UNKNOWN
+REGISTER id=r2 name=bad.id kind=ROOT score=1
+ROLLBACK n=5
+FILTER kind=APP
+UPDATE id=r1 score=9000
+REGISTER id=r3 name=recovered.pup kind=PROCESS score=2500 verdict=SUSPECT
+REMOVE id=r1
+ROLLBACK n=2
+FILTER sort=id
+REPORT
+EXIT

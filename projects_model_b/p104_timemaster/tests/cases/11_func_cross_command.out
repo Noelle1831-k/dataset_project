@@ -1,0 +1,24 @@
+OK REGISTER g1 day=3 start=300 end=360 pri=4
+OK REGISTER g2 day=3 start=420 end=450 pri=5
+OK REGISTER g3 day=4 start=600 end=690 pri=2
+OK UPDATE g2 day=3 start=420 end=450 dur=30 pri=5 state=done
+OK UPDATE g1 day=3 start=300 end=360 dur=60 pri=4 state=done
+OK PLAN day=3 count=2 total=90 finish=390 score=450
+SLOT 1 g2 at=300 dur=30 pri=5
+SLOT 2 g1 at=330 dur=60 pri=4
+OK REPORT scope=all count=3 minutes=180 done=2 pending=1 skipped=0 util=937 median=60 p90=90 eff=6666
+OK LEADERBOARD count=2
+RANK 1 day=3 score=909 done=2 total=2
+RANK 2 day=4 score=20 done=0 total=1
+OK REMOVE g1
+OK ROLLBACK requested=1 applied=1 size=5
+OK UPDATE g1 day=3 start=500 end=560 dur=60 pri=4 state=done
+OK UPDATE g3 day=4 start=600 end=720 dur=120 pri=2 state=done
+OK REPORT scope=d4 count=1 minutes=120 done=1 pending=0 skipped=0 util=2500 median=120 p90=120 eff=10000
+OK LEADERBOARD count=1
+RANK 1 day=4 score=212 done=1 total=1
+OK ROLLBACK requested=4 applied=4 size=3
+OK REPORT scope=all count=3 minutes=180 done=0 pending=3 skipped=0 util=0 median=60 p90=90 eff=0
+OK PLAN day=3 count=2 total=90 finish=390 score=450
+SLOT 1 g2 at=300 dur=30 pri=5
+SLOT 2 g1 at=330 dur=60 pri=4

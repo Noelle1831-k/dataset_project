@@ -1,0 +1,10 @@
+REGISTER id=F1 from=A to=B length=900 speed=30 capacity=1500 volume=3000 incidents=0 status=open
+REGISTER id=F2 from=B to=C length=900 speed=30 capacity=1500 volume=3000 incidents=0 status=open
+REGISTER id=F3 from=C to=D length=900 speed=30 capacity=1500 volume=3000 incidents=0 status=open
+REGISTER id=F4 from=B to=D length=400 speed=70 capacity=5000 volume=900 incidents=0 status=closed
+REGISTER id=F5 from=A to=C length=1800 speed=30 capacity=1800 volume=2800 incidents=0 status=open
+REPORT min_congestion=8000 limit=1 sort=id
+REPORT status=closed limit=2
+ROUTE from=A to=D horizon=2
+PREDICT id=F4
+EXIT

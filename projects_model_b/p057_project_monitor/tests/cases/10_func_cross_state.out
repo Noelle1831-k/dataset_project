@@ -1,0 +1,17 @@
+OK REGISTER id=core status=watch
+OK REGISTER id=edge status=critical
+OK UPDATE id=core progress=4500 spent=650000 status=watch risk=3950
+OK UPDATE id=edge progress=1000 spent=70000 status=critical risk=9000
+OK FILTER count=2
+PROJECT id=edge status=critical budget=50000 deadline=5 progress=1000 spent=70000 risk=9000
+PROJECT id=core status=watch budget=900000 deadline=25 progress=4500 spent=650000 risk=3950
+OK LEADERBOARD metric=risk count=2
+RANK rank=1 id=edge value=9000
+RANK rank=2 id=core value=3950
+OK REMOVE id=edge
+OK ROLLBACK steps=2 journal=3 count=2
+OK REPORT count=2 total_budget=950000 total_spent=650000 utilization_bp=6842 avg_progress=2250 median_progress=2250 p90_progress=0 risk_mean=5725 outliers=1 done=0 critical=1
+OK FILTER count=1
+PROJECT id=edge status=critical budget=50000 deadline=5 progress=0 spent=0 risk=7500
+OK LEADERBOARD metric=spend count=1
+RANK rank=1 id=core value=650000

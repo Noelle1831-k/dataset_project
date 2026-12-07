@@ -1,0 +1,13 @@
+OK REGISTERED id=m1 kind=FILE score=100 verdict=CLEAN band=LOW action=ALLOW
+OK REGISTERED id=m2 kind=FILE score=300 verdict=CLEAN band=LOW action=ALLOW
+OK REGISTERED id=m3 kind=APP score=500 verdict=SUSPECT band=LOW action=REVIEW
+OK REGISTERED id=m4 kind=APP score=700 verdict=MALWARE band=LOW action=QUARANTINE
+OK REGISTERED id=m5 kind=PROCESS score=9000 verdict=RANSOMWARE band=CRITICAL action=BLOCK
+OK UPDATED id=m3 score=801 verdict=SUSPECT band=LOW action=REVIEW
+REPORT count=5 mean_score=2180 median_score=700 p90_score=9000 min_score=100 max_score=9000
+VERDICT CLEAN=2 SUSPECT=1 MALWARE=1 RANSOMWARE=1
+KIND FILE=2 APP=2 PROCESS=1
+ALERT total=2 critical=1
+ROWS 2
+ROW id=m1 name=m1.bin kind=FILE score=100 verdict=CLEAN band=LOW alert=0
+ROW id=m2 name=m2.bin kind=FILE score=300 verdict=CLEAN band=LOW alert=0

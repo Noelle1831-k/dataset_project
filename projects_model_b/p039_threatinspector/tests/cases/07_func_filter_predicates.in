@@ -1,0 +1,11 @@
+REGISTER id=f1 name=alpha.bin kind=FILE score=1200 verdict=CLEAN
+REGISTER id=f2 name=beta.exe kind=APP score=4800 verdict=SUSPECT
+REGISTER id=f3 name=gamma.dll kind=APP score=7600 verdict=MALWARE
+REGISTER id=f4 name=delta.tmp kind=FILE score=9100 verdict=MALWARE
+REGISTER id=f5 name=omega.sys kind=PROCESS score=10000 verdict=RANSOMWARE
+FILTER kind=APP
+FILTER kind=APP min=5000 max=8000 sort=name
+FILTER verdict=MALWARE sort=score order=asc limit=1
+FILTER min=9000 sort=id order=desc
+REPORT
+EXIT

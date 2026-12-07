@@ -1,0 +1,19 @@
+OK REGISTERED id=f1 kind=FILE score=1200 verdict=CLEAN band=LOW action=ALLOW
+OK REGISTERED id=f2 kind=APP score=4800 verdict=SUSPECT band=GUARDED action=REVIEW
+OK REGISTERED id=f3 kind=APP score=7600 verdict=MALWARE band=HIGH action=QUARANTINE
+OK REGISTERED id=f4 kind=FILE score=9100 verdict=MALWARE band=CRITICAL action=QUARANTINE
+OK REGISTERED id=f5 kind=PROCESS score=10000 verdict=RANSOMWARE band=CRITICAL action=BLOCK
+ROWS 2
+ROW id=f2 name=beta.exe kind=APP score=4800 verdict=SUSPECT band=GUARDED alert=0
+ROW id=f3 name=gamma.dll kind=APP score=7600 verdict=MALWARE band=HIGH alert=1
+ROWS 1
+ROW id=f3 name=gamma.dll kind=APP score=7600 verdict=MALWARE band=HIGH alert=1
+ROWS 1
+ROW id=f3 name=gamma.dll kind=APP score=7600 verdict=MALWARE band=HIGH alert=1
+ROWS 2
+ROW id=f5 name=omega.sys kind=PROCESS score=10000 verdict=RANSOMWARE band=CRITICAL alert=1
+ROW id=f4 name=delta.tmp kind=FILE score=9100 verdict=MALWARE band=CRITICAL alert=1
+REPORT count=5 mean_score=6540 median_score=7600 p90_score=10000 min_score=1200 max_score=10000
+VERDICT CLEAN=1 SUSPECT=1 MALWARE=2 RANSOMWARE=1
+KIND FILE=2 APP=2 PROCESS=1
+ALERT total=3 critical=2

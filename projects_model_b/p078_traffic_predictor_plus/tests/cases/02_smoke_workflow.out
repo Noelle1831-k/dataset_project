@@ -1,0 +1,12 @@
+OK REGISTER id=S1
+OK REGISTER id=S2
+OK UPDATE id=S1
+PREDICT id=S2 horizon=6 volume=1368 base_sec=100 pressure_bps=5261 congestion_bps=5261 delay_sec=152 level=moderate
+REPORT matched=2 shown=2 segments=2 mean_congestion=5055 median_congestion=5055 p90_congestion=5580 mean_delay=128 total_volume=3700
+SEG id=S1 status=open from=A to=B volume=1800 congestion_bps=5580 delay_sec=112 length_m=800
+SEG id=S2 status=open from=B to=C volume=1900 congestion_bps=4530 delay_sec=145 length_m=1400
+ROUTE from=A to=C segments=2 time_sec=257 distance_m=2200 path=S1>S2
+OK ROLLBACK reverted=1 remaining=2
+REPORT matched=2 shown=2 segments=2 mean_congestion=4590 median_congestion=4590 p90_congestion=4650 mean_delay=125 total_volume=3400
+SEG id=S1 status=open from=A to=B volume=1500 congestion_bps=4650 delay_sec=105 length_m=800
+SEG id=S2 status=open from=B to=C volume=1900 congestion_bps=4530 delay_sec=145 length_m=1400

@@ -1,0 +1,9 @@
+OK REGISTER id=neg score=6000 status=REVIEW
+OK REGISTER id=max score=7000 status=REVIEW
+OK REGISTER id=zero score=0 status=CRITICAL
+OK FILTER matches=1
+neg lang=en cues=1 offset=-200000 conf=10000 score=6000 status=REVIEW
+OK FILTER matches=1
+zero lang=fr cues=1 offset=0 conf=0 score=0 status=CRITICAL
+OK UPDATE id=max score=0 status=CRITICAL
+REPORT tracks=3 mean_score=2000 median_score=0 p90_score=0 min_score=0 max_score=6000 created=3 removed=0 history=4

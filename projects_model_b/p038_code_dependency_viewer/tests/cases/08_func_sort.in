@@ -1,0 +1,10 @@
+REGISTER alpha module 50
+REGISTER bravo module 50 deps=alpha
+REGISTER charlie class 50 deps=alpha
+REGISTER delta module 50 deps=bravo,charlie
+REGISTER echo class 50 deps=alpha
+FILTER sort=id
+FILTER sort=complexity limit=3
+FILTER sort=deps limit=2
+FILTER sort=fanout limit=4
+EXIT

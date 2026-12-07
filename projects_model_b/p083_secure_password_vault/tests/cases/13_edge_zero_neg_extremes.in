@@ -1,0 +1,19 @@
+REGISTER id=x vault=v service=s secret=a
+ANALYZE id=x
+REGISTER id=iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii vault=v service=s secret=Long#Valid1
+REGISTER id=ok vault=vvvvvvvvvvvvvvvvvvvvvvvvv service=s secret=Long#Valid1
+REGISTER id=ok vault=v service=sssssssssssssssssssssssssssssssssssssssssssssssss secret=Long#Valid1
+REGISTER id=ok vault=v service=s secret=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+REGISTER id=huge vault=v service=s secret=A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!A1!x
+ANALYZE id=huge
+FILTER min_strength=-1
+FILTER min_strength=10001
+FILTER limit=0
+FILTER limit=101
+REPORT top=21
+REPORT top=-1
+ROLLBACK steps=0
+ROLLBACK steps=1001
+ROLLBACK steps=1
+FILTER sort=id
+EXIT

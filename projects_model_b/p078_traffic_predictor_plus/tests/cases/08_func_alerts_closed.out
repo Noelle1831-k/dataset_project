@@ -1,0 +1,11 @@
+OK REGISTER id=A1
+ALERT id=A1 congestion_bps=10000
+OK UPDATE id=A1
+ALERT id=A1 congestion_bps=10000
+PREDICT id=A1 horizon=5 volume=2440 base_sec=100 pressure_bps=10000 congestion_bps=10000 delay_sec=200 level=severe
+OK UPDATE id=A1
+PREDICT id=A1 horizon=5 volume=549 base_sec=100 pressure_bps=3660 congestion_bps=3660 delay_sec=136 level=free
+OK UPDATE id=A1
+ALERT id=A1 congestion_bps=10000
+REPORT matched=1 shown=1 segments=1 mean_congestion=10000 median_congestion=10000 p90_congestion=10000 mean_delay=200 total_volume=900
+SEG id=A1 status=open from=X to=Y volume=900 congestion_bps=10000 delay_sec=200 length_m=700

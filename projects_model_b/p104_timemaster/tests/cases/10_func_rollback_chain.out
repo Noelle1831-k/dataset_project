@@ -1,0 +1,16 @@
+OK REGISTER c1 day=2 start=480 end=540 pri=2
+OK REGISTER c2 day=2 start=600 end=660 pri=3
+OK UPDATE c1 day=2 start=480 end=570 dur=90 pri=2 state=done
+OK UPDATE c2 day=2 start=600 end=660 dur=60 pri=5 state=pending
+OK REMOVE c1
+OK ROLLBACK requested=2 applied=2 size=3
+OK REPORT scope=d2 count=2 minutes=150 done=1 pending=1 skipped=0 util=1875 median=75 p90=90 eff=5000
+OK ROLLBACK requested=3 applied=3 size=0
+OK REPORT scope=d2 count=0 minutes=0 done=0 pending=0 skipped=0 util=0 median=0 p90=0 eff=0
+OK ROLLBACK requested=1 applied=0 size=0
+ERR RANGE
+ERR RANGE
+ERR ARG_TYPE
+ERR ARG_MISSING
+OK ROLLBACK requested=50 applied=0 size=0
+OK LEADERBOARD count=0

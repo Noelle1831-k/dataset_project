@@ -1,0 +1,11 @@
+REGISTER id=a vault=main service=mail secret=First#Secret1
+REGISTER id=b vault=main service=chat secret=Second#Secret2
+UPDATE id=a secret=Updated#Secret3
+REMOVE id=b
+ROLLBACK steps=1
+FILTER vault=main sort=id
+ROLLBACK steps=2
+FILTER vault=main sort=id
+ROLLBACK steps=1
+FILTER vault=main sort=id
+EXIT

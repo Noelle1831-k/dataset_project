@@ -1,0 +1,16 @@
+OK REGISTER id=F1
+ALERT id=F1 congestion_bps=10000
+OK REGISTER id=F2
+ALERT id=F2 congestion_bps=10000
+OK REGISTER id=F3
+ALERT id=F3 congestion_bps=10000
+OK REGISTER id=F4
+ALERT id=F4 congestion_bps=10000
+OK REGISTER id=F5
+ALERT id=F5 congestion_bps=9644
+REPORT matched=5 shown=1 segments=5 mean_congestion=9928 median_congestion=10000 p90_congestion=10000 mean_delay=222 total_volume=12700
+SEG id=F1 status=open from=A to=B volume=3000 congestion_bps=10000 delay_sec=216 length_m=900
+REPORT matched=1 shown=1 segments=5 mean_congestion=9928 median_congestion=10000 p90_congestion=10000 mean_delay=222 total_volume=12700
+SEG id=F4 status=closed from=B to=D volume=900 congestion_bps=10000 delay_sec=40 length_m=400
+ROUTE from=A to=D segments=2 time_sec=620 distance_m=2700 path=F5>F3
+PREDICT id=F4 horizon=1 volume=558 base_sec=20 pressure_bps=1116 congestion_bps=10000 delay_sec=40 level=severe

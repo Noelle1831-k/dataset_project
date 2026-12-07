@@ -1,0 +1,16 @@
+REGISTER id=only vault=v service=s secret=Only#Pass99
+ANALYZE id=only
+FILTER sort=strength limit=1
+FILTER min_strength=10000
+REPORT top=0
+REPORT top=1
+ROLLBACK steps=1
+FILTER
+REPORT
+REGISTER id=z vault=t service=s1 secret=same#Value1
+REGISTER id=a vault=t service=s2 secret=same#Value1
+REGISTER id=m vault=t service=s3 secret=same#Value1
+FILTER sort=strength
+FILTER sort=service
+REPORT top=2
+EXIT

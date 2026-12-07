@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p038_code_dependency_viewer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register three nodes and inspect the graph"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update, guarded removal and rollback"
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "dependency registration and canonical IDs"
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "patch kind, complexity and replacement edges"
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "reverse-edge removal policy and recovery"
+    },
+    {
+      "id": "06_func_impact",
+      "tag": "functional",
+      "in_file": "cases/06_func_impact.in",
+      "out_file": "cases/06_func_impact.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bounded reverse transitive impact scans"
+    },
+    {
+      "id": "07_func_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter.in",
+      "out_file": "cases/07_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive predicates, fanout ordering and top-K"
+    },
+    {
+      "id": "08_func_sort",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort.in",
+      "out_file": "cases/08_func_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key descending sorts with ID tie-breaks"
+    },
+    {
+      "id": "09_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback.in",
+      "out_file": "cases/09_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step rollback and journal exhaustion"
+    },
+    {
+      "id": "10_func_cross",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross.in",
+      "out_file": "cases/10_func_cross.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "dense graph cross-command state transitions"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty graph queries and exhausted journal"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive bounds at zero, 500 and 1000"
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, signed, huge and leading-zero numerics"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "singleton scans and equal-key tie ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT arguments, QUIT and ignored trailing input"
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, failures, continue and final break"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity, identifiers, types, options and ranges"
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate, missing-edge, in-use and rollback recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 deterministic registrations, updates and queries"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create, update, impact, remove and rollback cycles"
+    }
+  ]
+}

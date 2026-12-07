@@ -1,0 +1,21 @@
+REGISTER id=z0 name=zero.bin kind=FILE score=0
+REGISTER id=z1 name=zero.bin kind=FILE score=10000 verdict=RANSOMWARE
+REGISTER id=z2 name=neg.bin kind=FILE score=-1
+REGISTER id=z3 name=big.bin kind=FILE score=10001
+REGISTER id=!bad name=x kind=FILE score=1
+REGISTER id=z4 name=bad name kind=FILE score=1
+REGISTER id=z5 name=x kind=BAD score=1
+REGISTER id=z6 name=x kind=FILE score=1 verdict=BAD
+FILTER min=-1
+FILTER max=10001
+FILTER min=9000 max=1000
+FILTER limit=0
+FILTER limit=101
+LEADERBOARD k=0
+LEADERBOARD k=21
+ROLLBACK n=0
+ROLLBACK n=101
+UPDATE id=z0 score=10001
+REMOVE id=missing
+REPORT
+EXIT

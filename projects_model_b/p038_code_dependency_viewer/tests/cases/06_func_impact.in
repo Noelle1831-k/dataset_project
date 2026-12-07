@@ -1,0 +1,12 @@
+REGISTER core module 10
+REGISTER lib_a module 20 deps=core
+REGISTER lib_b class 30 deps=core
+REGISTER app class 40 deps=lib_a,lib_b
+REGISTER cli module 50 deps=app
+REGISTER tool module 60 deps=core
+IMPACT core depth=1
+IMPACT core depth=2
+IMPACT app depth=3
+IMPACT cli depth=0
+IMPACT missing
+EXIT

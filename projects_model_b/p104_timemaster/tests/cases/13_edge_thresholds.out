@@ -1,0 +1,23 @@
+OK REGISTER h1 day=0 start=0 end=1 pri=1
+OK REGISTER h2 day=0 start=1439 end=1440 pri=5
+OK REGISTER h3 day=0 start=719 end=1439 pri=1
+ALERT day=0 load=722 limit=600
+OK REGISTER h4 day=1 start=0 end=720 pri=5
+ALERT day=1 load=720 limit=600
+ERR CONFLICT
+OK UPDATE h3 day=0 start=719 end=1439 dur=720 pri=1 state=pending
+ALERT day=0 load=722 limit=600
+ERR RANGE
+OK UPDATE h4 day=1 start=0 end=720 dur=720 pri=5 state=pending
+ALERT day=1 load=720 limit=600
+ERR RANGE
+ERR RANGE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REPORT scope=d0 count=3 minutes=722 done=0 pending=3 skipped=0 util=0 median=1 p90=720 eff=0
+OK PLAN day=0 count=3 total=722 finish=722 score=233
+SLOT 1 h2 at=0 dur=1 pri=5
+SLOT 2 h1 at=1 dur=1 pri=1
+SLOT 3 h3 at=2 dur=720 pri=1

@@ -1,0 +1,19 @@
+OK REGISTER id=h2 status=watch
+OK UPDATE id=h2 progress=3002 spent=0 status=healthy risk=3499
+OK REGISTER id=w3 status=watch
+OK UPDATE id=w3 progress=3000 spent=0 status=watch risk=3500
+OK REGISTER id=c7 status=critical
+OK UPDATE id=c7 progress=1000 spent=0 status=critical risk=7000
+OK REGISTER id=c6 status=critical
+OK UPDATE id=c6 progress=1002 spent=0 status=watch risk=6999
+OK REGISTER id=exact status=watch
+OK UPDATE id=exact progress=10000 spent=100000 status=done risk=0
+OK FILTER count=1
+PROJECT id=h2 status=healthy budget=100000 deadline=120 progress=3002 spent=0 risk=3499
+OK FILTER count=2
+PROJECT id=c6 status=watch budget=100000 deadline=5 progress=1002 spent=0 risk=6999
+PROJECT id=w3 status=watch budget=100000 deadline=120 progress=3000 spent=0 risk=3500
+OK FILTER count=1
+PROJECT id=c7 status=critical budget=100000 deadline=5 progress=1000 spent=0 risk=7000
+OK FILTER count=1
+PROJECT id=exact status=done budget=100000 deadline=120 progress=10000 spent=100000 risk=0

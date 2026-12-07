@@ -1,0 +1,19 @@
+OK REGISTER id=core kind=module complexity=10 deps=0 nodes=1 edges=0
+OK REGISTER id=lib_a kind=module complexity=20 deps=1 nodes=2 edges=1
+OK REGISTER id=lib_b kind=class complexity=30 deps=1 nodes=3 edges=2
+OK REGISTER id=app kind=class complexity=40 deps=2 nodes=4 edges=4
+OK REGISTER id=cli kind=module complexity=50 deps=1 nodes=5 edges=5
+OK REGISTER id=tool kind=module complexity=60 deps=1 nodes=6 edges=6
+OK IMPACT id=core depth=1 count=3
+HIT 1 id=lib_a complexity=20
+HIT 1 id=lib_b complexity=30
+HIT 1 id=tool complexity=60
+OK IMPACT id=core depth=2 count=4
+HIT 1 id=lib_a complexity=20
+HIT 1 id=lib_b complexity=30
+HIT 1 id=tool complexity=60
+HIT 2 id=app complexity=40
+OK IMPACT id=app depth=3 count=1
+HIT 1 id=cli complexity=50
+OK IMPACT id=cli depth=0 count=0
+ERR NOT_FOUND missing

@@ -1,0 +1,23 @@
+OK REGISTER id=solo status=watch
+OK UPDATE id=solo progress=5000 spent=50000 status=healthy risk=2500
+OK FILTER count=1
+PROJECT id=solo status=healthy budget=100000 deadline=100 progress=5000 spent=50000 risk=2500
+OK LEADERBOARD metric=spend count=1
+RANK rank=1 id=solo value=50000
+OK REPORT count=1 total_budget=100000 total_spent=50000 utilization_bp=5000 avg_progress=5000 median_progress=5000 p90_progress=5000 risk_mean=2500 outliers=0 done=0 critical=0
+OK REGISTER id=t2 status=critical
+OK REGISTER id=t1 status=critical
+OK UPDATE id=t1 progress=2000 spent=20000 status=watch risk=6500
+OK UPDATE id=t2 progress=2000 spent=20000 status=watch risk=6500
+OK FILTER count=3
+PROJECT id=t1 status=watch budget=100000 deadline=10 progress=2000 spent=20000 risk=6500
+PROJECT id=t2 status=watch budget=100000 deadline=10 progress=2000 spent=20000 risk=6500
+PROJECT id=solo status=healthy budget=100000 deadline=100 progress=5000 spent=50000 risk=2500
+OK FILTER count=3
+PROJECT id=t1 status=watch budget=100000 deadline=10 progress=2000 spent=20000 risk=6500
+PROJECT id=t2 status=watch budget=100000 deadline=10 progress=2000 spent=20000 risk=6500
+PROJECT id=solo status=healthy budget=100000 deadline=100 progress=5000 spent=50000 risk=2500
+OK LEADERBOARD metric=risk count=3
+RANK rank=1 id=t1 value=6500
+RANK rank=2 id=t2 value=6500
+RANK rank=3 id=solo value=2500

@@ -1,0 +1,10 @@
+OK REGISTER id=T1
+OK REGISTER id=T2
+OK REGISTER id=T3
+OK REGISTER id=T4
+OK REGISTER id=T5
+ALERT id=T5 congestion_bps=10000
+ROUTE from=A to=D segments=2 time_sec=234 distance_m=2400 path=T1>T2
+ROUTE from=A to=B segments=1 time_sec=103 distance_m=1200 path=T1
+REPORT matched=1 shown=1 segments=5 mean_congestion=5472 median_congestion=4340 p90_congestion=10000 mean_delay=86 total_volume=9400
+SEG id=T5 status=closed from=A to=D volume=1000 congestion_bps=10000 delay_sec=20 length_m=300

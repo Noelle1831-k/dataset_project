@@ -1,0 +1,15 @@
+REGISTER id=d1 day=0 start=480 dur=60 pri=3
+REGISTER id=d2 day=0 start=540 dur=60 pri=4
+REGISTER id=d1 day=1 start=480 dur=60 pri=3
+REGISTER id=d3 day=0 start=500 dur=30 pri=2
+UPDATE id=d2 start=500
+UPDATE id=d1 state=unknown
+UPDATE id=d4 pri=5
+REMOVE id=d4
+REGISTER id=d5 day=0 start=700 dur=30 pri=6
+ROLLBACK n=1
+UPDATE id=d1 state=done pri=5 dur=90
+REPORT day=0
+PLAN day=0 limit=2
+LEADERBOARD k=2
+EXIT

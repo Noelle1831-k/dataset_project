@@ -1,0 +1,16 @@
+OK REGISTER id=limit_hi score=7000 status=REVIEW
+OK REGISTER id=exact_8000 score=8000 status=SYNCED
+OK REGISTER id=just_7999 score=7999 status=REVIEW
+OK REGISTER id=exact_5000 score=5000 status=REVIEW
+OK REGISTER id=just_4999 score=4999 status=CRITICAL
+OK REGISTER id=zero_score score=0 status=CRITICAL
+OK FILTER matches=3
+exact_5000 lang=en cues=1 offset=0 conf=5000 score=5000 status=REVIEW
+exact_8000 lang=en cues=1 offset=0 conf=8000 score=8000 status=SYNCED
+just_7999 lang=en cues=1 offset=0 conf=7999 score=7999 status=REVIEW
+OK FILTER matches=2
+limit_hi lang=en cues=50000 offset=200000 conf=10000 score=7000 status=REVIEW
+zero_score lang=en cues=1 offset=200000 conf=0 score=0 status=CRITICAL
+OK FILTER matches=1
+exact_8000 lang=en cues=1 offset=0 conf=8000 score=8000 status=SYNCED
+REPORT tracks=6 mean_score=5499 median_score=6000 p90_score=7999 min_score=0 max_score=8000 created=6 removed=0 history=6

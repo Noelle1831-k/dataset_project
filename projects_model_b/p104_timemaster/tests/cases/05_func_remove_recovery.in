@@ -1,0 +1,14 @@
+REGISTER id=x1 day=4 start=480 dur=60 pri=3
+REGISTER id=x2 day=4 start=600 dur=90 pri=4
+REMOVE id=x2
+REPORT day=4
+ROLLBACK n=1
+REPORT day=4
+REMOVE id=x2
+REGISTER id=x2 day=4 start=600 dur=45 pri=4
+REMOVE id=x1
+ROLLBACK n=2
+REMOVE id=ghost
+REMOVE id=x_
+PLAN day=4 limit=2
+EXIT

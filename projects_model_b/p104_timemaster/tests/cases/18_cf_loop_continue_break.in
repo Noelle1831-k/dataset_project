@@ -1,0 +1,17 @@
+
+REGISTER id=f1 day=2 start=540 dur=30 pri=2
+
+   
+REGISTER id=f2 day=2 start=600 dur=30 pri=4
+UPDATE id=f1 state=done
+REPORT day=1
+UPDATE id=f1 state=done
+PLAN day=2 limit=2
+REMOVE id=ghost
+ROLLBACK n=9
+LEADERBOARD k=2
+REMOVE id=f2
+REPORT day=2
+
+EXIT
+REGISTER id=f3 day=2 start=700 dur=30 pri=1

@@ -1,0 +1,24 @@
+OK REGISTER id=base kind=module complexity=10 deps=0 nodes=1 edges=0
+OK REGISTER id=dup kind=module complexity=20 deps=0 nodes=2 edges=0
+ERR DUPLICATE dup
+ERR DEP_NOT_FOUND missing
+ERR NOT_FOUND absent
+ERR SELF_DEP base
+ERR KIND bad
+OK REGISTER id=child kind=class complexity=40 deps=1 nodes=3 edges=1
+ERR IN_USE base dependents=1
+ERR DUP_DEP base
+ERR DEP_NOT_FOUND dupx
+OK ROLLBACK restored=1 nodes=2 edges=0 history=2
+OK FILTER total=2 shown=2 mean=15.00 median=15.00
+NODE id=base kind=module complexity=10 deps=0 impact=0
+NODE id=dup kind=module complexity=20 deps=0 impact=0
+ERR NOT_FOUND child
+OK FILTER total=2 shown=2 mean=15.00 median=15.00
+NODE id=base kind=module complexity=10 deps=0 impact=0
+NODE id=dup kind=module complexity=20 deps=0 impact=0
+OK ROLLBACK restored=2 nodes=0 edges=0 history=0
+OK FILTER total=0 shown=0 mean=0.00 median=0.00
+ERR NOT_ENOUGH history=0 requested=5
+ERR DEP_NOT_FOUND dup
+ERR NOT_FOUND dup

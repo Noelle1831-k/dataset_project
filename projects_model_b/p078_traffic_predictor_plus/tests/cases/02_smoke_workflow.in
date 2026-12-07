@@ -1,0 +1,9 @@
+REGISTER id=S1 from=A to=B length=800 speed=40 capacity=2000 volume=1500 incidents=0 status=open
+REGISTER id=S2 from=B to=C length=1400 speed=50 capacity=2600 volume=1900 incidents=0 status=open
+UPDATE id=S1 volume=1800
+PREDICT id=S2 horizon=6
+REPORT sort=congestion limit=2
+ROUTE from=A to=C
+ROLLBACK n=1
+REPORT sort=id
+EXIT

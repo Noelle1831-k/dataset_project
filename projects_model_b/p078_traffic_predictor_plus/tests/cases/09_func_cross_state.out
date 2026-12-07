@@ -1,0 +1,12 @@
+OK REGISTER id=R1
+OK REGISTER id=R2
+ROUTE from=A to=C segments=2 time_sec=456 distance_m=4400 path=R1>R2
+OK UPDATE id=R1
+ALERT id=R1 congestion_bps=10000
+PREDICT id=R2 horizon=18 volume=2596 base_sec=187 pressure_bps=6831 congestion_bps=6831 delay_sec=314 level=heavy
+OK UPDATE id=R1
+ALERT id=R1 congestion_bps=10000
+ROUTE from=A to=C segments=2 time_sec=791 distance_m=5200 path=R1>R2
+REPORT matched=2 shown=2 segments=2 mean_congestion=6794 median_congestion=6794 p90_congestion=10000 mean_delay=373 total_volume=6100
+SEG id=R1 status=open from=A to=B volume=3900 congestion_bps=10000 delay_sec=492 length_m=2600
+SEG id=R2 status=open from=B to=C volume=2200 congestion_bps=3589 delay_sec=254 length_m=2600

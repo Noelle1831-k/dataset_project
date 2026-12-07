@@ -1,0 +1,12 @@
+REGISTER id=x vault=v1 service=mail secret=Cross#State1
+REGISTER id=y vault=v2 service=vpn secret=Cross#State2
+UPDATE id=x service=mailer secret=Cross#State1!
+FILTER sort=service
+REMOVE id=y
+ROLLBACK steps=1
+ANALYZE id=y
+UPDATE id=y secret=Cross#State2New
+ROLLBACK steps=2
+FILTER sort=id
+REPORT top=10
+EXIT

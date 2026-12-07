@@ -1,0 +1,14 @@
+OK REGISTER x1 day=4 start=480 end=540 pri=3
+OK REGISTER x2 day=4 start=600 end=690 pri=4
+OK REMOVE x2
+OK REPORT scope=d4 count=1 minutes=60 done=0 pending=1 skipped=0 util=0 median=60 p90=60 eff=0
+OK ROLLBACK requested=1 applied=1 size=2
+OK REPORT scope=d4 count=2 minutes=150 done=0 pending=2 skipped=0 util=0 median=75 p90=90 eff=0
+OK REMOVE x2
+OK REGISTER x2 day=4 start=600 end=645 pri=4
+OK REMOVE x1
+OK ROLLBACK requested=2 applied=2 size=3
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK PLAN day=4 count=1 total=60 finish=540 score=300
+SLOT 1 x1 at=480 dur=60 pri=3

@@ -1,0 +1,9 @@
+REGISTER id=root vault=ops service=console secret=Adm1n!Vault#9
+UPDATE id=root secret=Adm1n!Vault#9x service=bastion
+ANALYZE id=root
+FILTER vault=ops sort=service
+REMOVE id=root
+FILTER vault=ops
+ROLLBACK steps=1
+FILTER vault=ops
+EXIT

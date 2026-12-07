@@ -1,0 +1,17 @@
+OK REGISTER id=p1 status=critical
+OK REGISTER id=p2 status=watch
+OK REGISTER id=p3 status=watch
+OK REGISTER id=p4 status=watch
+OK REGISTER id=p5 status=watch
+OK UPDATE id=p1 progress=1000 spent=50000 status=critical risk=7000
+OK UPDATE id=p2 progress=3000 spent=100000 status=watch risk=4700
+OK UPDATE id=p3 progress=5000 spent=400000 status=watch risk=4666
+OK UPDATE id=p4 progress=8000 spent=100000 status=healthy risk=1500
+OK UPDATE id=p5 progress=10000 spent=450000 status=done risk=0
+OK REPORT count=5 total_budget=1500000 total_spent=1100000 utilization_bp=7333 avg_progress=5400 median_progress=5000 p90_progress=8000 risk_mean=3573 outliers=1 done=1 critical=1
+OK FILTER count=5
+PROJECT id=p1 status=critical budget=100000 deadline=10 progress=1000 spent=50000 risk=7000
+PROJECT id=p2 status=watch budget=200000 deadline=20 progress=3000 spent=100000 risk=4700
+PROJECT id=p3 status=watch budget=300000 deadline=40 progress=5000 spent=400000 risk=4666
+PROJECT id=p4 status=healthy budget=400000 deadline=80 progress=8000 spent=100000 risk=1500
+PROJECT id=p5 status=done budget=500000 deadline=120 progress=10000 spent=450000 risk=0
