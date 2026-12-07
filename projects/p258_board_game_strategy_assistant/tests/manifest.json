@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p258_board_game_strategy_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal initialization, two moves, and core reports."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All command families in one short workflow."
+    },
+    {
+      "id": "03_func_all_moves",
+      "tag": "functional",
+      "in_file": "cases/03_func_all_moves.in",
+      "out_file": "cases/03_func_all_moves.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every legal movement width plus strategy and reports."
+    },
+    {
+      "id": "04_func_wrap_lap",
+      "tag": "functional",
+      "in_file": "cases/04_func_wrap_lap.in",
+      "out_file": "cases/04_func_wrap_lap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lap crossing, cumulative score, and undo after the wrap."
+    },
+    {
+      "id": "05_func_strategy_codes",
+      "tag": "functional",
+      "in_file": "cases/05_func_strategy_codes.in",
+      "out_file": "cases/05_func_strategy_codes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recommendation branches, missing player, and undo recovery."
+    },
+    {
+      "id": "06_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_tiebreak.in",
+      "out_file": "cases/06_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking by score then ascending player id."
+    },
+    {
+      "id": "07_func_drop_restore",
+      "tag": "functional",
+      "in_file": "cases/07_func_drop_restore.in",
+      "out_file": "cases/07_func_drop_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete/read/restore cycle with full history replay."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple inverses and exhaustion of the history stack."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate median, energy, and completion counts after deletion."
+    },
+    {
+      "id": "10_func_filters",
+      "tag": "functional",
+      "in_file": "cases/10_func_filters.in",
+      "out_file": "cases/10_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score filtering at ordinary thresholds and bounded top-k."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace and blank lines produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive limits, range rejects, and legal maxima."
+    },
+    {
+      "id": "13_edge_zero_negative",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_negative.in",
+      "out_file": "cases/13_edge_zero_negative.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative scores, negative filters, and zero-bounded energy."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-player empty board, identical-score tie-breaks, and drop-all."
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop before any trailing commands execute."
+    },
+    {
+      "id": "16_cf_loop_paths",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_paths.in",
+      "out_file": "cases/16_cf_loop_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating branches, blank-line continue, and mixed valid paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax and arguments followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init commands, absent ids, energy rejection, and recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred twenty deterministic mixed operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred interleaved mutations, deletes, inverses, and queries."
+    }
+  ]
+}

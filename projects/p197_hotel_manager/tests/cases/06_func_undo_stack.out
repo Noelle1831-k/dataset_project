@@ -1,0 +1,15 @@
+OK init rooms=2 capital=700
+OK staff kim 100
+OK booking B1 room R1 price 100
+OK checkin B1 room R1
+OK checkout B1 amount 200
+OK price R2 180
+STATE rooms=2 free=2 pending=0 open=0 revenue=200 capital=600 staff=1 undo=5 last=PRICE R2
+OK undo PRICE R2
+OK undo CHECKOUT B1
+STATE rooms=2 free=1 pending=0 open=1 revenue=0 capital=600 staff=1 undo=3 last=CHECKIN B1
+OK undo CHECKIN B1
+OK undo BOOK B1
+OK undo STAFF kim
+STATE rooms=2 free=2 pending=0 open=0 revenue=0 capital=700 staff=0 undo=0 last=-
+ERR UNDO

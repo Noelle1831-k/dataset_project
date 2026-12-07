@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p197_hotel_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT plus one full booking lifecycle"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two rooms, staff hire, rank and undo"
+    },
+    {
+      "id": "03_func_book_cycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_book_cycle.in",
+      "out_file": "cases/03_func_book_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Book, inspect, check in, check out"
+    },
+    {
+      "id": "04_func_pricing_classes",
+      "tag": "functional",
+      "in_file": "cases/04_func_pricing_classes.in",
+      "out_file": "cases/04_func_pricing_classes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Class multipliers drive nightly price"
+    },
+    {
+      "id": "05_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_tiebreak.in",
+      "out_file": "cases/05_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores break by room number"
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo rewinds capital and bookings"
+    },
+    {
+      "id": "07_func_staff_wages",
+      "tag": "functional",
+      "in_file": "cases/07_func_staff_wages.in",
+      "out_file": "cases/07_func_staff_wages.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hiring, duplicate guard and wage totals"
+    },
+    {
+      "id": "08_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_state.in",
+      "out_file": "cases/08_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo booking then rebook another room"
+    },
+    {
+      "id": "09_func_ratings_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_ratings_median.in",
+      "out_file": "cases/09_func_ratings_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Average and median rating in basis points"
+    },
+    {
+      "id": "10_func_query_variants",
+      "tag": "functional",
+      "in_file": "cases/10_func_query_variants.in",
+      "out_file": "cases/10_func_query_variants.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every query selector and error selector"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for every numeric field"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed, padded and oversized tokens"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single room hotel and all-zero ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject before mutating"
+    },
+    {
+      "id": "16_cf_loop_break_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break_continue.in",
+      "out_file": "cases/16_cf_loop_break_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long listings and repeated undo drains"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad verbs, casing, extra tokens, bad ranks"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Roughly 600 deterministic lifecycle commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved book/checkin/undo/query churn"
+    },
+    {
+      "id": "21_cf_mixed_branching",
+      "tag": "control_flow",
+      "in_file": "cases/21_cf_mixed_branching.in",
+      "out_file": "cases/21_cf_mixed_branching.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating branches across room states"
+    }
+  ]
+}

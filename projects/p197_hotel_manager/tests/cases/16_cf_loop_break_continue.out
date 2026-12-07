@@ -1,0 +1,37 @@
+OK init rooms=5 capital=500
+OK booking B1 room R1 price 100
+OK booking B2 room R2 price 100
+OK booking B3 room R3 price 100
+OK booking B4 room R4 price 100
+OK booking B5 room R5 price 100
+ROOMS 5
+ROOM R1 STD 100 free
+ROOM R2 STD 100 free
+ROOM R3 STD 100 free
+ROOM R4 STD 100 free
+ROOM R5 STD 100 free
+BOOKINGS 5
+BOOKING B1 R1 1 a pending 0
+BOOKING B2 R2 1 b pending 0
+BOOKING B3 R3 1 c pending 0
+BOOKING B4 R4 1 d pending 0
+BOOKING B5 R5 1 e pending 0
+OK checkin B1 room R1
+OK checkin B3 room R3
+OCCUPIED 2
+ROOM R1 STD 100 occupied
+ROOM R3 STD 100 occupied
+OK undo CHECKIN B3
+OK undo CHECKIN B1
+OK undo BOOK B5
+OK undo BOOK B4
+OK undo BOOK B3
+OK undo BOOK B2
+STATE rooms=5 free=5 pending=1 open=0 revenue=0 capital=500 staff=0 undo=1 last=BOOK B1
+OK undo BOOK B1
+ERR UNDO
+ERR UNDO
+ERR UNDO
+ERR UNDO
+ERR UNDO
+ERR UNDO

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p026_speed_master",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, query, single lap, ranking and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two cars on two tracks with a rollback"
+    },
+    {
+      "id": "03_func_registration",
+      "tag": "functional",
+      "in_file": "cases/03_func_registration.in",
+      "out_file": "cases/03_func_registration.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four vehicles and three circuits registered"
+    },
+    {
+      "id": "04_func_physics",
+      "tag": "functional",
+      "in_file": "cases/04_func_physics.in",
+      "out_file": "cases/04_func_physics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lap model across corner counts and boost multipliers"
+    },
+    {
+      "id": "05_func_best_ranking",
+      "tag": "functional",
+      "in_file": "cases/05_func_best_ranking.in",
+      "out_file": "cases/05_func_best_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six ranked cars truncated to the top five"
+    },
+    {
+      "id": "06_func_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_tiebreak.in",
+      "out_file": "cases/06_func_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal lap times ordered by ascending car id"
+    },
+    {
+      "id": "07_func_undo_entities",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_entities.in",
+      "out_file": "cases/07_func_undo_entities.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo removes vehicles and circuits then re-registers"
+    },
+    {
+      "id": "08_func_undo_run",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_run.in",
+      "out_file": "cases/08_func_undo_run.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback restores boost budget, lap count and best time"
+    },
+    {
+      "id": "09_func_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats.in",
+      "out_file": "cases/09_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even lap counts for mean and median"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved runs, rollbacks and rankings"
+    },
+    {
+      "id": "11_func_multi_track",
+      "tag": "functional",
+      "in_file": "cases/11_func_multi_track.in",
+      "out_file": "cases/11_func_multi_track.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-circuit rankings stay isolated"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 50/500, 100/10000, 1/20 and boost-flag limits"
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed, zero, overlong and leading-zero literals"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single lap statistics and a two-way tie"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses then QUIT short-circuits the tail"
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid runs are skipped, boost budget drains to zero"
+    },
+    {
+      "id": "17_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating.in",
+      "out_file": "cases/17_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating boost and clean laps with rollbacks"
+    },
+    {
+      "id": "18_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax.in",
+      "out_file": "cases/18_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed verbs, arity, types and identifiers then recovery"
+    },
+    {
+      "id": "19_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain.in",
+      "out_file": "cases/19_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing and empty-history errors with recovery"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "609 deterministic commands over eight cars and three tracks"
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "360 adversarial add/run/rollback churn commands"
+    }
+  ]
+}

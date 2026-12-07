@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p036_strategic_conquest",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialise a four-territory map and dump stats, map and ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-empire claim, reinforce, tick and report workflow."
+    },
+    {
+      "id": "03_func_claim_gold",
+      "tag": "functional",
+      "in_file": "cases/03_func_claim_gold.in",
+      "out_file": "cases/03_func_claim_gold.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Claim costs consume gold, ticks restore income, overpriced claims fail."
+    },
+    {
+      "id": "04_func_move_occupy_reinforce",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_occupy_reinforce.in",
+      "out_file": "cases/04_func_move_occupy_reinforce.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Neutral occupation, same-owner reinforcement and reverse movement."
+    },
+    {
+      "id": "05_func_combat_win_lose",
+      "tag": "functional",
+      "in_file": "cases/05_func_combat_win_lose.in",
+      "out_file": "cases/05_func_combat_win_lose.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combat resolution for attacker win and defender repulse."
+    },
+    {
+      "id": "06_func_tick_income_growth",
+      "tag": "functional",
+      "in_file": "cases/06_func_tick_income_growth.in",
+      "out_file": "cases/06_func_tick_income_growth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Incremental tick income and garrison growth accumulate correctly."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replays claims, moves and individual tick steps."
+    },
+    {
+      "id": "08_func_query_map_terr",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_map_terr.in",
+      "out_file": "cases/08_func_query_map_terr.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Map, territory and empire views plus missing-empire diagnostics."
+    },
+    {
+      "id": "09_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_tiebreak.in",
+      "out_file": "cases/09_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking orders by territory, troop, gold and finally name."
+    },
+    {
+      "id": "10_func_stats_median_hist",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_median_hist.in",
+      "out_file": "cases/10_func_stats_median_hist.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, lower median, extremes and terrain histogram stability."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin must terminate cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary sweeps for size 1, size 200, tick 500 and undo depth."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, signed and oversized numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-territory map without neighbours and three-way rank ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses before INIT and early exit at QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long tick loops, capped growth, deep undo drains and loop breaks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, unknown commands and non-numeric arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors (owned, water, troops, adjacency, empire, gold) then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 deterministic mixed commands over sixty territories."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved claim/move/tick/undo/query churn with periodic aggregates."
+    },
+    {
+      "id": "21_func_water_and_caps",
+      "tag": "functional",
+      "in_file": "cases/21_func_water_and_caps.in",
+      "out_file": "cases/21_func_water_and_caps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Water tiles reject claims and moves, growth caps at 999."
+    },
+    {
+      "id": "22_err_missing_init",
+      "tag": "functional",
+      "in_file": "cases/22_err_missing_init.in",
+      "out_file": "cases/22_err_missing_init.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every stateful command is rejected before INIT and recovers afterwards."
+    }
+  ]
+}

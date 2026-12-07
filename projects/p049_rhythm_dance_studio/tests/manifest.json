@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p049_rhythm_dance_studio",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, hire, open, book, settle and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-session studio workflow with rollback."
+    },
+    {
+      "id": "03_func_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_lifecycle.in",
+      "out_file": "cases/03_func_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every primary mutation and exact integer settlement."
+    },
+    {
+      "id": "04_func_payroll",
+      "tag": "functional",
+      "in_file": "cases/04_func_payroll.in",
+      "out_file": "cases/04_func_payroll.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ceiling payroll tiers and repeated sessions."
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback restores cash, bookings and aggregates."
+    },
+    {
+      "id": "06_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_filters.in",
+      "out_file": "cases/06_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "List filters expose available, full and idle states."
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Revenue and session ties break by ascending id."
+    },
+    {
+      "id": "08_func_invalid_no_mutation",
+      "tag": "functional",
+      "in_file": "cases/08_func_invalid_no_mutation.in",
+      "out_file": "cases/08_func_invalid_no_mutation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rejected operations leave all observable state intact."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking changes after later sessions and undo."
+    },
+    {
+      "id": "10_func_zero_quality",
+      "tag": "functional",
+      "in_file": "cases/10_func_zero_quality.in",
+      "out_file": "cases/10_func_zero_quality.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quality clamps at zero and median handles even counts."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits cleanly at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity, skill, price and top-k boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero cash, negative numbers and extreme clamps."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, exact tie and empty ranking behavior."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, short-circuit checks and QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops continue past excluded rows and break at QUIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, identifiers and numeric tokens."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six-hundred-command mixed workload with queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved bookings, runs, undo, opens and ranking."
+    }
+  ]
+}
