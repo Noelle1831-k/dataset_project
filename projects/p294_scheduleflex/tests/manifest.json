@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p294_scheduleflex",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two tasks placed and inspected"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hours, break, auto placement, rank, undo"
+    },
+    {
+      "id": "03_func_add_del",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_del.in",
+      "out_file": "cases/03_func_add_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, duplicate, delete and rank refresh"
+    },
+    {
+      "id": "04_func_place_move",
+      "tag": "functional",
+      "in_file": "cases/04_func_place_move.in",
+      "out_file": "cases/04_func_place_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Placement, overlap rejection, move and undo"
+    },
+    {
+      "id": "05_func_auto_pack",
+      "tag": "functional",
+      "in_file": "cases/05_func_auto_pack.in",
+      "out_file": "cases/05_func_auto_pack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Auto packing around a break and capacity exhaustion"
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties resolved by deadline then id"
+    },
+    {
+      "id": "07_func_query_windows",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_windows.in",
+      "out_file": "cases/07_func_query_windows.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Half-open range scans at slot boundaries"
+    },
+    {
+      "id": "08_func_hours_breaks",
+      "tag": "functional",
+      "in_file": "cases/08_func_hours_breaks.in",
+      "out_file": "cases/08_func_hours_breaks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Window edits and break invariant rejection"
+    },
+    {
+      "id": "09_func_undo_chains",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chains.in",
+      "out_file": "cases/09_func_undo_chains.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long undo chain back to the initial configuration"
+    },
+    {
+      "id": "10_func_stats_mix",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_mix.in",
+      "out_file": "cases/10_func_stats_mix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregates over scheduled, pending and late tasks"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin terminates cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact window, deadline and utilisation boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid zero, negative and oversized numeric arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity and identical pending twins"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject before mutating state"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Auto search skips a break and a run of booked slots"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands and wrong arities never abort the loop"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands"
+    },
+    {
+      "id": "21_edge_break_overlap",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_break_overlap.in",
+      "out_file": "cases/21_edge_break_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Break placement versus booked slots"
+    },
+    {
+      "id": "22_func_auto_deadline",
+      "tag": "functional",
+      "in_file": "cases/22_func_auto_deadline.in",
+      "out_file": "cases/22_func_auto_deadline.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deadline-bounded auto placement and FULL reporting"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600-command mixed deterministic workload"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500-command churn of add/sched/del/undo"
+    }
+  ]
+}

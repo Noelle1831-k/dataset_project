@@ -1,0 +1,15 @@
+OK ADD s1
+OK SCHED s1 700 760
+LATE s1 460
+Q 1
+Q s1 700 760 3
+R 0
+STATS scheduled=1 pending=0 booked=60 capacity=480 util=1250 mean_pri=3 med_dur=60 late=1
+OK ADD s2
+OK ADD s3
+R 2
+R 1 s2 300240
+R 2 s3 300240
+OK UNDO ADD
+OK UNDO ADD
+STATS scheduled=1 pending=0 booked=60 capacity=480 util=1250 mean_pri=3 med_dur=60 late=1

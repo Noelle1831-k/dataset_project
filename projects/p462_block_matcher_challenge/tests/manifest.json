@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p462_block_matcher_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic initialization, state, cell and empty-rank paths."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short play-query-undo workflow."
+    },
+    {
+      "id": "03_func_init_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_state.in",
+      "out_file": "cases/03_func_init_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization reset and derived target semantics."
+    },
+    {
+      "id": "04_func_swap_clear",
+      "tag": "functional",
+      "in_file": "cases/04_func_swap_clear.in",
+      "out_file": "cases/04_func_swap_clear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single swap, clear count, score and rank records."
+    },
+    {
+      "id": "05_func_cascade",
+      "tag": "functional",
+      "in_file": "cases/05_func_cascade.in",
+      "out_file": "cases/05_func_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep cascade, exponential combo scoring and win status."
+    },
+    {
+      "id": "06_func_undo_restore",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_restore.in",
+      "out_file": "cases/06_func_undo_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full-state rollback including cascades and counters."
+    },
+    {
+      "id": "07_func_cell_grid",
+      "tag": "functional",
+      "in_file": "cases/07_func_cell_grid.in",
+      "out_file": "cases/07_func_cell_grid.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cell queries before and after a tentative swap."
+    },
+    {
+      "id": "08_func_stats_floor",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_floor.in",
+      "out_file": "cases/08_func_stats_floor.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer floor mean over four successful swaps."
+    },
+    {
+      "id": "09_func_rank_order",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_order.in",
+      "out_file": "cases/09_func_rank_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking, tied records and limit handling."
+    },
+    {
+      "id": "10_func_gameover_win",
+      "tag": "functional",
+      "in_file": "cases/10_func_gameover_win.in",
+      "out_file": "cases/10_func_gameover_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Win latch, rejection while over, and undo reopening play."
+    },
+    {
+      "id": "11_func_loss",
+      "tag": "functional",
+      "in_file": "cases/11_func_loss.in",
+      "out_file": "cases/11_func_loss.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Move exhaustion produces LOST and undo restores ACTIVE."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input exits silently."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum and maximum dimensions, moves, level and seed."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and just-outside range validation."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, tie ordering, limit one and no-record rank."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT must stop the input loop before trailing commands."
+    },
+    {
+      "id": "17_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_break.in",
+      "out_file": "cases/17_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many rejected attempts, loop exits, then successful cascades."
+    },
+    {
+      "id": "18_cf_branch_mix",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_branch_mix.in",
+      "out_file": "cases/18_cf_branch_mix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guards, branches, resets and empty undo."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity, non-integers, unknown commands and rank bounds."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic mixed commands at scale."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved swaps, undo, resets, queries and malformed lines."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p411_party_class_balancer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two classes and inspect party/stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full add/rank/remove/undo/list workflow."
+    },
+    {
+      "id": "03_func_class_upsert",
+      "tag": "functional",
+      "in_file": "cases/03_func_class_upsert.in",
+      "out_file": "cases/03_func_class_upsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upsert preserves one record and updates all fields."
+    },
+    {
+      "id": "04_func_remove_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_undo.in",
+      "out_file": "cases/04_func_remove_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove then restore via inverse history."
+    },
+    {
+      "id": "05_func_party_optimal",
+      "tag": "functional",
+      "in_file": "cases/05_func_party_optimal.in",
+      "out_file": "cases/05_func_party_optimal.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budgeted party optimization across sizes."
+    },
+    {
+      "id": "06_func_party_tie",
+      "tag": "functional",
+      "in_file": "cases/06_func_party_tie.in",
+      "out_file": "cases/06_func_party_tie.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores resolve by cost then ID."
+    },
+    {
+      "id": "07_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ranking.in",
+      "out_file": "cases/07_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rating uses power, synergy and cost with ID ties."
+    },
+    {
+      "id": "08_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_list_filters.in",
+      "out_file": "cases/08_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Role filter and stable lexicographic order."
+    },
+    {
+      "id": "09_func_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats.in",
+      "out_file": "cases/09_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate counts, totals, floor mean and top member."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates and undo interact with party and stats."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input and ignored blank lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact numeric and budget boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and oversized numbers are rejected."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-member roster, ties and repeated query."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard failures and QUIT short-circuit later input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines skipped between alternating failures and recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arguments never change state."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by capacity and undo recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "628 deterministic mixed commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "550 interleaved add/update/delete/undo/query commands."
+    },
+    {
+      "id": "21_func_role_balance",
+      "tag": "functional",
+      "in_file": "cases/21_func_role_balance.in",
+      "out_file": "cases/21_func_role_balance.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Role diversity bonuses for two, three and four roles."
+    },
+    {
+      "id": "22_boundary_party_no_fit",
+      "tag": "boundary",
+      "in_file": "cases/22_boundary_party_no_fit.in",
+      "out_file": "cases/22_boundary_party_no_fit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Impossible size and budget return PARTY NONE."
+    }
+  ]
+}
