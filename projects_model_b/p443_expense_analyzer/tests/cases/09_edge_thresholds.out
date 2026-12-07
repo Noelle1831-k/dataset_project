@@ -1,0 +1,18 @@
+OK BUDGET category=food limit=100
+REPORT category=food spend=0 limit=100 remaining=100 status=UNDER
+SUMMARY categories=1 total_spend=0 total_limit=100 over=0 under=1 exact=0 unbudgeted=0
+STATS count=0 mean=0 median=0 p90=0
+OK REGISTER id=a count=1
+REPORT category=food spend=40 limit=100 remaining=60 status=UNDER
+SUMMARY categories=1 total_spend=40 total_limit=100 over=0 under=1 exact=0 unbudgeted=0
+STATS count=1 mean=40 median=40 p90=40
+OK REGISTER id=b count=2
+REPORT category=food spend=100 limit=100 remaining=0 status=EXACT
+SUMMARY categories=1 total_spend=100 total_limit=100 over=0 under=0 exact=1 unbudgeted=0
+STATS count=2 mean=50 median=50 p90=60
+OK REGISTER id=c count=3
+ALERT category=food over=1
+REPORT category=food spend=101 limit=100 remaining=-1 status=OVER
+SUMMARY categories=1 total_spend=101 total_limit=100 over=1 under=0 exact=0 unbudgeted=0
+STATS count=3 mean=33 median=40 p90=60
+BYE

@@ -1,0 +1,20 @@
+ROLLBACK steps=1
+REGISTER id=d name=D group=err
+REGISTER id=d name=Dup group=err
+UPDATE id=missing add=4
+REMOVE id=missing
+PROFILE id=missing
+ROLLBACK steps=1
+PROFILE id=d
+REGISTER id=d name=D group=err
+UPDATE id=d add=1
+UPDATE id=d add=2
+UPDATE id=d add=3
+REMOVE id=d
+ROLLBACK steps=1
+PROFILE id=d band=1
+FILTER group=err
+RANK metric=mean top=1
+UPDATE id=d add=4
+PROFILE id=d band=2
+EXIT

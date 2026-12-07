@@ -1,0 +1,206 @@
+{
+ "schema_version": "2.0",
+ "task_id": "p124_music_mood_analyzer",
+ "default_timeout_ms": 2000,
+ "float_tol": null,
+ "cases": [
+  {
+   "id": "01_smoke_basic",
+   "tag": "smoke",
+   "in_file": "cases/01_smoke_basic.in",
+   "out_file": "cases/01_smoke_basic.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Three registers plus inspect, leaderboard, report."
+  },
+  {
+   "id": "02_smoke_workflow",
+   "tag": "smoke",
+   "in_file": "cases/02_smoke_workflow.in",
+   "out_file": "cases/02_smoke_workflow.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Register, update, filter, remove, rollback, report."
+  },
+  {
+   "id": "03_func_register_update",
+   "tag": "functional",
+   "in_file": "cases/03_func_register_update.in",
+   "out_file": "cases/03_func_register_update.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Single and multi-field updates with inspect."
+  },
+  {
+   "id": "04_func_remove_rollback",
+   "tag": "functional",
+   "in_file": "cases/04_func_remove_rollback.in",
+   "out_file": "cases/04_func_remove_rollback.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Removal, empty filter, rollback restore."
+  },
+  {
+   "id": "05_func_filter_ranges",
+   "tag": "functional",
+   "in_file": "cases/05_func_filter_ranges.in",
+   "out_file": "cases/05_func_filter_ranges.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Descriptor, key, score range and inverted range filters."
+  },
+  {
+   "id": "06_func_leaderboard_ties",
+   "tag": "functional",
+   "in_file": "cases/06_func_leaderboard_ties.in",
+   "out_file": "cases/06_func_leaderboard_ties.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Metric ties, full ties and truncated top-K."
+  },
+  {
+   "id": "07_func_report_buckets",
+   "tag": "functional",
+   "in_file": "cases/07_func_report_buckets.in",
+   "out_file": "cases/07_func_report_buckets.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Bucket rollups over descriptors and keys."
+  },
+  {
+   "id": "08_func_inspect_detail",
+   "tag": "functional",
+   "in_file": "cases/08_func_inspect_detail.in",
+   "out_file": "cases/08_func_inspect_detail.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Full INSPECT dumps at low and high feature values."
+  },
+  {
+   "id": "09_func_rollback_chain",
+   "tag": "functional",
+   "in_file": "cases/09_func_rollback_chain.in",
+   "out_file": "cases/09_func_rollback_chain.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Cascading rollbacks past journal exhaustion."
+  },
+  {
+   "id": "10_func_cross_command_state",
+   "tag": "functional",
+   "in_file": "cases/10_func_cross_command_state.in",
+   "out_file": "cases/10_func_cross_command_state.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "State observed across filters before and after mutation."
+  },
+  {
+   "id": "21_func_metric_modes",
+   "tag": "functional",
+   "in_file": "cases/21_func_metric_modes.in",
+   "out_file": "cases/21_func_metric_modes.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "All leaderboard metric modes with explicit top bounds."
+  },
+  {
+   "id": "22_func_bucket_modes",
+   "tag": "boundary",
+   "in_file": "cases/22_func_bucket_modes.in",
+   "out_file": "cases/22_func_bucket_modes.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Single-track buckets, empty registry report, empty leaderboard."
+  },
+  {
+   "id": "11_edge_empty",
+   "tag": "boundary",
+   "in_file": "cases/11_edge_empty.in",
+   "out_file": "cases/11_edge_empty.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Blank lines only, terminated by EOF."
+  },
+  {
+   "id": "12_edge_thresholds",
+   "tag": "boundary",
+   "in_file": "cases/12_edge_thresholds.in",
+   "out_file": "cases/12_edge_thresholds.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Exact energy/instr/calmness/happiness boundary sweeps."
+  },
+  {
+   "id": "13_edge_zero_neg_extremes",
+   "tag": "boundary",
+   "in_file": "cases/13_edge_zero_neg_extremes.in",
+   "out_file": "cases/13_edge_zero_neg_extremes.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Zero and maximum features plus rejected negatives."
+  },
+  {
+   "id": "14_edge_single_and_ties",
+   "tag": "boundary",
+   "in_file": "cases/14_edge_single_and_ties.in",
+   "out_file": "cases/14_edge_single_and_ties.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Complete feature ties and top larger than population."
+  },
+  {
+   "id": "15_cf_early_exits",
+   "tag": "control_flow",
+   "in_file": "cases/15_cf_early_exits.in",
+   "out_file": "cases/15_cf_early_exits.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Exit with arguments, continued processing, QUIT termination."
+  },
+  {
+   "id": "16_cf_loop_continue_break",
+   "tag": "control_flow",
+   "in_file": "cases/16_cf_loop_continue_break.in",
+   "out_file": "cases/16_cf_loop_continue_break.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Guard clauses, continue paths and bounded rollback loop."
+  },
+  {
+   "id": "17_err_syntax_args",
+   "tag": "error_handling",
+   "in_file": "cases/17_err_syntax_args.in",
+   "out_file": "cases/17_err_syntax_args.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Malformed pairs, unknown keys, bad types and bad bounds."
+  },
+  {
+   "id": "18_err_domain_recovery",
+   "tag": "error_handling",
+   "in_file": "cases/18_err_domain_recovery.in",
+   "out_file": "cases/18_err_domain_recovery.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Duplicate and missing identifiers followed by recovery."
+  },
+  {
+   "id": "19_stress_scale",
+   "tag": "stress",
+   "in_file": "cases/19_stress_scale.in",
+   "out_file": "cases/19_stress_scale.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Five hundred plus deterministic registry and query commands."
+  },
+  {
+   "id": "20_stress_adversarial_churn",
+   "tag": "stress",
+   "in_file": "cases/20_stress_adversarial_churn.in",
+   "out_file": "cases/20_stress_adversarial_churn.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Interleaved create/update/remove/rollback/query cycles."
+  }
+ ]
+}

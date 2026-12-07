@@ -1,0 +1,12 @@
+OK BUDGET category=utilities limit=50000
+OK REGISTER id=u1 count=1
+OK UPDATE id=u1 count=1
+ALERT category=utilities over=10000
+REPORT category=utilities spend=60000 limit=50000 remaining=-10000 status=OVER
+SUMMARY categories=1 total_spend=60000 total_limit=50000 over=1 under=0 exact=0 unbudgeted=0
+STATS count=1 mean=60000 median=60000 p90=60000
+OK REMOVE id=u1 count=0
+REPORT category=utilities spend=0 limit=50000 remaining=50000 status=UNDER
+SUMMARY categories=1 total_spend=0 total_limit=50000 over=0 under=1 exact=0 unbudgeted=0
+STATS count=0 mean=0 median=0 p90=0
+BYE

@@ -1,0 +1,15 @@
+REGISTER id=d1 name=Orders group=sales
+REGISTER id=d2 name=Clicks group=web
+UPDATE id=d1 add=5
+UPDATE id=d1 add=7
+UPDATE id=d1 add=NA
+UPDATE id=d2 add=0
+UPDATE id=d2 add=0
+UPDATE id=d2 add=10
+PROFILE id=d1 band=1
+PROFILE id=d2 band=5
+REMOVE id=d2
+ROLLBACK steps=1
+FILTER max_missing_bp=2500
+RANK metric=missing top=5
+EXIT

@@ -1,0 +1,26 @@
+OK REGISTER id=zeta name=Zeta group=g1
+OK REGISTER id=beta name=Beta group=g1
+OK REGISTER id=alpha name=Alpha group=g1
+OK REGISTER id=gamma name=Gamma group=g2
+OK UPDATE id=zeta count=1 present=0
+OK UPDATE id=alpha count=1 present=1
+OK UPDATE id=alpha count=2 present=2
+OK UPDATE id=beta count=1 present=1
+OK UPDATE id=gamma count=1 present=1
+OK UPDATE id=gamma count=2 present=2
+RANK pos=1 id=beta metric=mean value=3000
+RANK pos=2 id=gamma metric=mean value=3000
+RANK pos=3 id=alpha metric=mean value=1500
+RANK pos=4 id=zeta metric=mean value=0
+OK RANK ranked=4
+RANK pos=1 id=beta metric=median value=3000
+RANK pos=2 id=gamma metric=median value=3000
+RANK pos=3 id=alpha metric=median value=1500
+OK RANK ranked=3
+RANK pos=1 id=zeta metric=missing value=10000
+RANK pos=2 id=alpha metric=missing value=0
+OK RANK ranked=2
+RANK pos=1 id=alpha metric=range value=10
+RANK pos=2 id=beta metric=range value=0
+RANK pos=3 id=gamma metric=range value=0
+OK RANK ranked=3

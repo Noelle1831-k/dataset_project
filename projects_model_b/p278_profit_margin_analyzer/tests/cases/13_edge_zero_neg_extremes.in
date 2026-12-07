@@ -1,0 +1,12 @@
+REGISTER id=z0 revenue=0 cost=0
+REGISTER id=z1 revenue=0 cost=100
+REGISTER id=tiny revenue=1 cost=100000000
+REGISTER id=top revenue=100000000 cost=0
+REPORT id=tiny
+FILTER min_bps=-1000000000 max_bps=10000 sort=margin order=asc limit=5
+UPDATE id=tiny cost=99999999
+UPDATE id=top revenue=0 cost=99999999
+ROLLBACK steps=2
+REPORT id=top
+REPORT
+EXIT

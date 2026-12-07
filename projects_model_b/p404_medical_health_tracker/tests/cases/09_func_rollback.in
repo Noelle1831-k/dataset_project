@@ -1,0 +1,15 @@
+REGISTER id=a name=Ana age=30 sex=F
+REGISTER id=b name=Bo age=31 sex=M
+LOG id=a metric=steps value=1000
+ROLLBACK n=1
+REPORT id=a
+ROLLBACK n=1
+REPORT id=b
+ROLLBACK n=3
+LOG id=a metric=steps value=9000
+LOG id=b metric=steps value=8000
+ROLLBACK n=2
+FILTER metric=steps min=0 max=50000
+ROLLBACK n=0
+ROLLBACK n=abc
+ROLLBACK n=64

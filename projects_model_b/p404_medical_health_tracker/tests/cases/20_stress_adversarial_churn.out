@@ -1,0 +1,241 @@
+OK REGISTER id=c1
+OK LOG id=c1 metric=steps value=4558
+OK LOG id=c1 metric=sleep value=511
+OK LOG id=c1 metric=stress value=41
+OK UPDATE id=c1 metric=steps value=15295
+FILTER id=c1 name=Cycle1 metric=sleep value=511
+RANK rank=1 id=c1 name=Cycle1 avg=15295
+REPORT id=c1 name=Cycle1 age=20 logs=3 risk=41 steps=15295 sleep=511 nutrition=0 stress=41 exercise=0
+OK ROLLBACK n=2 users=1
+OK LOG id=c1 metric=exercise value=0
+OK REGISTER id=c2
+OK LOG id=c2 metric=steps value=12793
+OK LOG id=c2 metric=sleep value=273
+OK LOG id=c2 metric=stress value=53
+OK UPDATE id=c2 metric=steps value=13820
+FILTER id=c1 name=Cycle1 metric=sleep value=511
+RANK rank=1 id=c2 name=Cycle2 avg=13820
+RANK rank=2 id=c1 name=Cycle1 avg=4558
+REPORT id=c2 name=Cycle2 age=21 logs=3 risk=68 steps=13820 sleep=273 nutrition=0 stress=53 exercise=0
+OK ROLLBACK n=1 users=2
+OK LOG id=c1 metric=exercise value=3
+OK REGISTER id=c3
+OK LOG id=c3 metric=steps value=17755
+OK LOG id=c3 metric=sleep value=525
+OK LOG id=c3 metric=stress value=4
+OK UPDATE id=c3 metric=steps value=16397
+FILTER id=c3 name=Cycle3 metric=sleep value=525
+FILTER id=c1 name=Cycle1 metric=sleep value=511
+RANK rank=1 id=c3 name=Cycle3 avg=16397
+RANK rank=2 id=c2 name=Cycle2 avg=12793
+RANK rank=3 id=c1 name=Cycle1 avg=4558
+REPORT id=c3 name=Cycle3 age=22 logs=3 risk=4 steps=16397 sleep=525 nutrition=0 stress=4 exercise=0
+OK ROLLBACK n=1 users=3
+OK LOG id=c1 metric=exercise value=6
+OK REGISTER id=c4
+OK LOG id=c4 metric=steps value=17739
+OK LOG id=c4 metric=sleep value=479
+OK LOG id=c4 metric=stress value=90
+OK UPDATE id=c4 metric=steps value=14579
+FILTER id=c3 name=Cycle3 metric=sleep value=525
+FILTER id=c1 name=Cycle1 metric=sleep value=511
+FILTER id=c4 name=Cycle4 metric=sleep value=479
+RANK rank=1 id=c3 name=Cycle3 avg=17755
+RANK rank=2 id=c4 name=Cycle4 avg=14579
+RANK rank=3 id=c2 name=Cycle2 avg=12793
+REPORT id=c4 name=Cycle4 age=23 logs=3 risk=90 steps=14579 sleep=479 nutrition=0 stress=90 exercise=0
+OK ROLLBACK n=1 users=4
+OK LOG id=c1 metric=exercise value=9
+OK REGISTER id=c5
+OK LOG id=c5 metric=steps value=6523
+OK LOG id=c5 metric=sleep value=379
+OK LOG id=c5 metric=stress value=63
+OK UPDATE id=c5 metric=steps value=2988
+FILTER id=c3 name=Cycle3 metric=sleep value=525
+FILTER id=c1 name=Cycle1 metric=sleep value=511
+FILTER id=c4 name=Cycle4 metric=sleep value=479
+FILTER id=c5 name=Cycle5 metric=sleep value=379
+RANK rank=1 id=c3 name=Cycle3 avg=17755
+RANK rank=2 id=c4 name=Cycle4 avg=17739
+RANK rank=3 id=c2 name=Cycle2 avg=12793
+REPORT id=c5 name=Cycle5 age=24 logs=3 risk=80 steps=2988 sleep=379 nutrition=0 stress=63 exercise=0
+OK ROLLBACK n=2 users=5
+OK LOG id=c1 metric=exercise value=12
+ERR EXISTS
+OK LOG id=c1 metric=steps value=14710
+OK LOG id=c1 metric=sleep value=658
+OK LOG id=c1 metric=stress value=66
+OK UPDATE id=c1 metric=steps value=5638
+FILTER id=c3 name=Cycle3 metric=sleep value=525
+FILTER id=c4 name=Cycle4 metric=sleep value=479
+FILTER id=c5 name=Cycle5 metric=sleep value=379
+RANK rank=1 id=c3 name=Cycle3 avg=17755
+RANK rank=2 id=c4 name=Cycle4 avg=17739
+RANK rank=3 id=c2 name=Cycle2 avg=12793
+REPORT id=c1 name=Cycle1 age=20 logs=10 risk=78 steps=5098 sleep=584 nutrition=0 stress=66 exercise=6
+OK ROLLBACK n=1 users=5
+OK LOG id=c1 metric=exercise value=15
+ERR EXISTS
+OK LOG id=c2 metric=steps value=8350
+OK LOG id=c2 metric=sleep value=395
+OK LOG id=c2 metric=stress value=48
+OK UPDATE id=c2 metric=steps value=20842
+FILTER id=c3 name=Cycle3 metric=sleep value=525
+FILTER id=c4 name=Cycle4 metric=sleep value=479
+FILTER id=c2 name=Cycle2 metric=sleep value=395
+FILTER id=c5 name=Cycle5 metric=sleep value=379
+RANK rank=1 id=c3 name=Cycle3 avg=17755
+RANK rank=2 id=c4 name=Cycle4 avg=17739
+RANK rank=3 id=c2 name=Cycle2 avg=16817
+REPORT id=c2 name=Cycle2 age=21 logs=6 risk=60 steps=16817 sleep=334 nutrition=0 stress=50 exercise=0
+OK ROLLBACK n=1 users=5
+OK LOG id=c1 metric=exercise value=18
+ERR EXISTS
+OK LOG id=c3 metric=steps value=8362
+OK LOG id=c3 metric=sleep value=246
+OK LOG id=c3 metric=stress value=24
+OK UPDATE id=c3 metric=steps value=983
+FILTER id=c4 name=Cycle4 metric=sleep value=479
+FILTER id=c2 name=Cycle2 metric=sleep value=395
+FILTER id=c5 name=Cycle5 metric=sleep value=379
+RANK rank=1 id=c4 name=Cycle4 avg=17739
+RANK rank=2 id=c2 name=Cycle2 avg=10571
+RANK rank=3 id=c1 name=Cycle1 avg=9634
+REPORT id=c3 name=Cycle3 age=22 logs=6 risk=19 steps=9369 sleep=385 nutrition=0 stress=14 exercise=0
+OK REMOVE id=c3
+OK LOG id=c1 metric=exercise value=21
+ERR EXISTS
+OK LOG id=c4 metric=steps value=7397
+OK LOG id=c4 metric=sleep value=599
+OK LOG id=c4 metric=stress value=52
+OK UPDATE id=c4 metric=steps value=28549
+FILTER id=c4 name=Cycle4 metric=sleep value=599
+FILTER id=c2 name=Cycle2 metric=sleep value=395
+FILTER id=c5 name=Cycle5 metric=sleep value=379
+RANK rank=1 id=c4 name=Cycle4 avg=23144
+RANK rank=2 id=c2 name=Cycle2 avg=10571
+RANK rank=3 id=c1 name=Cycle1 avg=9634
+REPORT id=c4 name=Cycle4 age=23 logs=6 risk=71 steps=23144 sleep=539 nutrition=0 stress=71 exercise=0
+OK ROLLBACK n=2 users=4
+OK LOG id=c1 metric=exercise value=24
+ERR EXISTS
+OK LOG id=c5 metric=steps value=15820
+OK LOG id=c5 metric=sleep value=653
+OK LOG id=c5 metric=stress value=92
+OK UPDATE id=c5 metric=steps value=13216
+FILTER id=c4 name=Cycle4 metric=sleep value=599
+FILTER id=c2 name=Cycle2 metric=sleep value=395
+RANK rank=1 id=c4 name=Cycle4 avg=12568
+RANK rank=2 id=c2 name=Cycle2 avg=10571
+RANK rank=3 id=c5 name=Cycle5 avg=9869
+REPORT id=c5 name=Cycle5 age=24 logs=5 risk=92 steps=9869 sleep=516 nutrition=0 stress=92 exercise=0
+OK ROLLBACK n=1 users=4
+OK LOG id=c1 metric=exercise value=27
+ERR EXISTS
+OK LOG id=c1 metric=steps value=12921
+OK LOG id=c1 metric=sleep value=633
+OK LOG id=c1 metric=stress value=29
+OK UPDATE id=c1 metric=steps value=3463
+FILTER id=c4 name=Cycle4 metric=sleep value=599
+FILTER id=c2 name=Cycle2 metric=sleep value=395
+RANK rank=1 id=c4 name=Cycle4 avg=12568
+RANK rank=2 id=c5 name=Cycle5 avg=11171
+RANK rank=3 id=c2 name=Cycle2 avg=10571
+REPORT id=c1 name=Cycle1 age=20 logs=18 risk=58 steps=7577 sleep=600 nutrition=0 stress=47 exercise=13
+OK ROLLBACK n=1 users=4
+OK LOG id=c1 metric=exercise value=30
+ERR EXISTS
+OK LOG id=c2 metric=steps value=1564
+OK LOG id=c2 metric=sleep value=414
+OK LOG id=c2 metric=stress value=61
+OK UPDATE id=c2 metric=steps value=29718
+FILTER id=c4 name=Cycle4 metric=sleep value=599
+FILTER id=c2 name=Cycle2 metric=sleep value=414
+RANK rank=1 id=c2 name=Cycle2 avg=16953
+RANK rank=2 id=c4 name=Cycle4 avg=12568
+RANK rank=3 id=c5 name=Cycle5 avg=11171
+REPORT id=c2 name=Cycle2 age=21 logs=9 risk=64 steps=16953 sleep=360 nutrition=0 stress=54 exercise=0
+OK ROLLBACK n=1 users=4
+OK LOG id=c1 metric=exercise value=33
+OK REGISTER id=c3
+OK LOG id=c3 metric=steps value=18696
+OK LOG id=c3 metric=sleep value=342
+OK LOG id=c3 metric=stress value=48
+OK UPDATE id=c3 metric=steps value=21969
+FILTER id=c4 name=Cycle4 metric=sleep value=599
+FILTER id=c2 name=Cycle2 metric=sleep value=414
+FILTER id=c3 name=Cycle3 metric=sleep value=342
+RANK rank=1 id=c3 name=Cycle3 avg=21969
+RANK rank=2 id=c4 name=Cycle4 avg=12568
+RANK rank=3 id=c5 name=Cycle5 avg=11171
+REPORT id=c3 name=Cycle3 age=32 logs=3 risk=58 steps=21969 sleep=342 nutrition=0 stress=48 exercise=0
+OK ROLLBACK n=2 users=5
+OK LOG id=c1 metric=exercise value=36
+ERR EXISTS
+OK LOG id=c4 metric=steps value=14848
+OK LOG id=c4 metric=sleep value=683
+OK LOG id=c4 metric=stress value=68
+OK UPDATE id=c4 metric=steps value=3820
+FILTER id=c2 name=Cycle2 metric=sleep value=414
+FILTER id=c3 name=Cycle3 metric=sleep value=342
+RANK rank=1 id=c3 name=Cycle3 avg=18696
+RANK rank=2 id=c5 name=Cycle5 avg=11171
+RANK rank=3 id=c1 name=Cycle1 avg=10729
+REPORT id=c4 name=Cycle4 age=23 logs=8 risk=84 steps=9652 sleep=587 nutrition=0 stress=79 exercise=0
+OK ROLLBACK n=1 users=5
+OK LOG id=c1 metric=exercise value=39
+ERR EXISTS
+OK LOG id=c5 metric=steps value=10604
+OK LOG id=c5 metric=sleep value=686
+OK LOG id=c5 metric=stress value=94
+OK UPDATE id=c5 metric=steps value=28871
+FILTER id=c2 name=Cycle2 metric=sleep value=414
+FILTER id=c3 name=Cycle3 metric=sleep value=342
+RANK rank=1 id=c3 name=Cycle3 avg=18696
+RANK rank=2 id=c5 name=Cycle5 avg=17071
+RANK rank=3 id=c4 name=Cycle4 avg=13328
+REPORT id=c5 name=Cycle5 age=24 logs=8 risk=98 steps=17071 sleep=572 nutrition=0 stress=93 exercise=0
+OK REMOVE id=c5
+OK LOG id=c1 metric=exercise value=42
+ERR EXISTS
+OK LOG id=c1 metric=steps value=893
+OK LOG id=c1 metric=sleep value=528
+OK LOG id=c1 metric=stress value=7
+OK UPDATE id=c1 metric=steps value=14740
+FILTER id=c1 name=Cycle1 metric=sleep value=528
+FILTER id=c2 name=Cycle2 metric=sleep value=414
+FILTER id=c3 name=Cycle3 metric=sleep value=342
+RANK rank=1 id=c3 name=Cycle3 avg=18696
+RANK rank=2 id=c4 name=Cycle4 avg=13328
+RANK rank=3 id=c1 name=Cycle1 avg=11732
+REPORT id=c1 name=Cycle1 age=20 logs=26 risk=39 steps=11732 sleep=582 nutrition=0 stress=34 exercise=21
+OK ROLLBACK n=1 users=4
+OK LOG id=c1 metric=exercise value=45
+ERR EXISTS
+OK LOG id=c2 metric=steps value=14400
+OK LOG id=c2 metric=sleep value=693
+OK LOG id=c2 metric=stress value=9
+OK UPDATE id=c2 metric=steps value=24662
+FILTER id=c1 name=Cycle1 metric=sleep value=528
+FILTER id=c3 name=Cycle3 metric=sleep value=342
+RANK rank=1 id=c3 name=Cycle3 avg=18696
+RANK rank=2 id=c4 name=Cycle4 avg=13328
+RANK rank=3 id=c2 name=Cycle2 avg=11842
+REPORT id=c2 name=Cycle2 age=21 logs=12 risk=42 steps=11842 sleep=443 nutrition=0 stress=42 exercise=0
+OK ROLLBACK n=2 users=4
+OK LOG id=c1 metric=exercise value=48
+ERR EXISTS
+OK LOG id=c3 metric=steps value=6589
+OK LOG id=c3 metric=sleep value=380
+OK LOG id=c3 metric=stress value=52
+OK UPDATE id=c3 metric=steps value=10534
+FILTER id=c1 name=Cycle1 metric=sleep value=528
+FILTER id=c3 name=Cycle3 metric=sleep value=380
+RANK rank=1 id=c3 name=Cycle3 avg=14615
+RANK rank=2 id=c4 name=Cycle4 avg=13328
+RANK rank=3 id=c2 name=Cycle2 avg=9276
+REPORT id=c3 name=Cycle3 age=32 logs=5 risk=57 steps=14615 sleep=361 nutrition=0 stress=52 exercise=0
+OK ROLLBACK n=1 users=4
+OK LOG id=c1 metric=exercise value=51
+RANK rank=1 id=c1 name=Cycle1 avg=25
+REPORT id=c1 name=Cycle1 age=20 logs=29 risk=39 steps=8270 sleep=582 nutrition=0 stress=34 exercise=25

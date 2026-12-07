@@ -1,0 +1,14 @@
+REGISTER id=g1 tempo=3000 key=C instr=0 harm=10000 loud=0
+REGISTER id=g2 tempo=200 key=C instr=10000 harm=0 loud=10000
+REGISTER id=g3 tempo=1800 key=G instr=5000 harm=5000 loud=5000
+FILTER minScore=9999 maxScore=10000
+FILTER key=C minScore=0 maxScore=2000
+FILTER descriptor=ENERGETIC key=G
+UPDATE id=g3 tempo=2700
+UPDATE id=g3 harm=9999
+UPDATE id=g3 instr=10000
+ROLLBACK steps=3
+ROLLBACK steps=64
+ROLLBACK steps=64
+FILTER descriptor=BALANCED
+EXIT

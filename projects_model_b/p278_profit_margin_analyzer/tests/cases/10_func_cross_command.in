@@ -1,0 +1,11 @@
+REGISTER id=core revenue=400000 cost=250000
+REGISTER id=aux revenue=100000 cost=90000
+UPDATE id=core cost=180000
+FILTER min_bps=2000 sort=profit order=desc limit=2
+REMOVE id=aux
+LEADERBOARD top=2 metric=margin
+ROLLBACK steps=2
+REPORT id=aux
+REPORT
+FILTER sort=id order=asc
+EXIT

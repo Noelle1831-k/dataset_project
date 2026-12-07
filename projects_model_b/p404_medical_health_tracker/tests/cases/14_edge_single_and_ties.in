@@ -1,0 +1,13 @@
+REGISTER id=one name=Solo age=50 sex=F
+LEADERBOARD metric=steps
+FILTER metric=steps min=0 max=50000
+REPORT id=one
+LOG id=one metric=exercise value=30
+LOG id=one metric=exercise value=31
+LOG id=one metric=sleep value=479
+LOG id=one metric=sleep value=481
+REPORT id=one
+LEADERBOARD metric=exercise top=1
+FILTER metric=exercise min=30 max=31 sort=desc
+UPDATE id=one metric=exercise value=0
+FILTER metric=exercise min=0 max=30

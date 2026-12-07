@@ -1,0 +1,19 @@
+REGISTER id=m1 name=Measure group=lab
+REGISTER id=m2 name=Measure2 group=lab
+UPDATE id=m1 add=8
+UPDATE id=m1 add=12
+UPDATE id=m1 add=NA
+UPDATE id=m2 add=8
+UPDATE id=m2 add=12
+UPDATE id=m2 add=NA
+UPDATE id=m2 index=1 value=20
+PROFILE id=m1 band=2
+PROFILE id=m2 band=4
+RANK metric=mean top=2
+FILTER group=lab min_count=3
+REMOVE id=m1
+ROLLBACK steps=3
+RANK metric=mean top=2
+PROFILE id=m1 band=2
+FILTER group=lab max_missing_bp=4000
+EXIT

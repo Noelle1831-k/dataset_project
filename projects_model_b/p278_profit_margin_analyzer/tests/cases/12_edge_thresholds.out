@@ -1,0 +1,16 @@
+OK REGISTER id=t000 revenue=10000 cost=10000 profit=0 margin_bps=0 grade=D alert=THIN
+OK REGISTER id=t999 revenue=10000 cost=9001 profit=999 margin_bps=999 grade=D alert=THIN
+OK REGISTER id=t1000 revenue=10000 cost=9000 profit=1000 margin_bps=1000 grade=C alert=FAIR
+OK REGISTER id=t1999 revenue=10000 cost=8001 profit=1999 margin_bps=1999 grade=C alert=FAIR
+OK REGISTER id=t2000 revenue=10000 cost=8000 profit=2000 margin_bps=2000 grade=B alert=SOLID
+OK REGISTER id=t2999 revenue=10000 cost=7001 profit=2999 margin_bps=2999 grade=B alert=SOLID
+OK REGISTER id=t3000 revenue=10000 cost=7000 profit=3000 margin_bps=3000 grade=A alert=STRONG
+OK REGISTER id=t10000 revenue=10000 cost=0 profit=10000 margin_bps=10000 grade=A alert=STRONG
+OK REGISTER id=tneg revenue=10000 cost=10001 profit=-1 margin_bps=-1 grade=L alert=LOSS
+FILTER count=2
+ROW id=t1000 revenue=10000 cost=9000 profit=1000 margin_bps=1000 grade=C
+ROW id=t1999 revenue=10000 cost=8001 profit=1999 margin_bps=1999 grade=C
+FILTER count=2
+ROW id=t2999 revenue=10000 cost=7001 profit=2999 margin_bps=2999 grade=B
+ROW id=t3000 revenue=10000 cost=7000 profit=3000 margin_bps=3000 grade=A
+REPORT count=9 revenue=90000 cost=68004 profit=21996 margin_bps=2444 margin_pct=24.44 avg_margin_bps=2444 median_margin_bps=1999 p90_margin_bps=3000 loss_count=1 best_id=t10000 worst_id=tneg

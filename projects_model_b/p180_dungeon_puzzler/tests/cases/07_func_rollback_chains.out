@@ -1,0 +1,20 @@
+OK INIT maxhp=100 focus=30 hp=100
+OK ROOM id=C1 tier=2 reward=100 cost=3
+OK ROOM id=C2 tier=4 reward=400 cost=6
+OK ENTER id=C1 focus=27
+OK HINT id=C1 hints=1 focus=24
+OK SOLVE id=C1 payout=80 score=80 solved=1
+OK STATS rooms=2 solved=1 open=0 locked=1 score=80 turns=3 hp=100 maxhp=100
+METRIC count=1 mean_x100=8000 median=80 p90=80 max=80 min=80
+OK ROLLBACK n=1 reverted=1 turns=2
+OK STATS rooms=2 solved=0 open=1 locked=1 score=0 turns=2 hp=100 maxhp=100
+METRIC count=0 mean_x100=0 median=0 p90=0 max=0 min=0
+OK ROLLBACK n=2 reverted=2 turns=0
+OK STATS rooms=2 solved=0 open=0 locked=2 score=0 turns=0 hp=100 maxhp=100
+METRIC count=0 mean_x100=0 median=0 p90=0 max=0 min=0
+OK ROLLBACK n=1 reverted=1 turns=0
+OK FILTER count=1
+ROW id=C1 tier=2 reward=100 state=LOCKED hints=0 payout=0
+ERR ROLLBACK_RANGE n=3 available=1
+OK STATS rooms=1 solved=0 open=0 locked=1 score=0 turns=0 hp=100 maxhp=100
+METRIC count=0 mean_x100=0 median=0 p90=0 max=0 min=0

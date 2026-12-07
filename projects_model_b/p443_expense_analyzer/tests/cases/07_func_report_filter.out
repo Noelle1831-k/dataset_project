@@ -1,0 +1,13 @@
+OK BUDGET category=food limit=500
+OK REGISTER id=x count=1
+OK REGISTER id=y count=2
+REPORT category=food spend=200 limit=500 remaining=300 status=UNDER
+SUMMARY categories=1 total_spend=200 total_limit=500 over=0 under=1 exact=0 unbudgeted=0
+STATS count=1 mean=200 median=200 p90=200
+REPORT category=travel spend=300 limit=-1 remaining=0 status=UNBUDGETED
+SUMMARY categories=1 total_spend=300 total_limit=0 over=0 under=0 exact=0 unbudgeted=1
+STATS count=1 mean=300 median=300 p90=300
+ERR NOT_FOUND
+RANK pos=1 id=x category=food amount=200
+LEADERBOARD count=1 amount=200 share_bp=4000
+BYE

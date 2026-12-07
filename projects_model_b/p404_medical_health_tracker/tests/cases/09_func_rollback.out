@@ -1,0 +1,15 @@
+OK REGISTER id=a
+OK REGISTER id=b
+OK LOG id=a metric=steps value=1000
+OK ROLLBACK n=1 users=2
+REPORT id=a name=Ana age=30 logs=0 risk=0 steps=0 sleep=0 nutrition=0 stress=0 exercise=0
+OK ROLLBACK n=1 users=1
+ERR NOT_FOUND
+ERR RANGE
+OK LOG id=a metric=steps value=9000
+ERR NOT_FOUND
+OK ROLLBACK n=2 users=0
+EMPTY FILTER
+ERR RANGE
+ERR SYNTAX
+ERR RANGE

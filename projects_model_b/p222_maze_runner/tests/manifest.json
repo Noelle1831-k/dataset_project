@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p222_maze_runner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default board, state and star index listing."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-star pickup then full exit traversal."
+    },
+    {
+      "id": "03_func_init_bounds",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_bounds.in",
+      "out_file": "cases/03_func_init_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pristine re-INIT across legal size walls."
+    },
+    {
+      "id": "04_func_move_grid",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_grid.in",
+      "out_file": "cases/04_func_move_grid.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cardinal moves, bounds hits and wall refusals."
+    },
+    {
+      "id": "05_func_collect_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_collect_chain.in",
+      "out_file": "cases/05_func_collect_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Collect both stars, then undo one pickup."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo restores steps, stars and journal."
+    },
+    {
+      "id": "07_func_query_sorts",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_sorts.in",
+      "out_file": "cases/07_func_query_sorts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter kinds with every sort mode and top-K cap."
+    },
+    {
+      "id": "08_func_score_bonus",
+      "tag": "functional",
+      "in_file": "cases/08_func_score_bonus.in",
+      "out_file": "cases/08_func_score_bonus.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finish level with bonus, then post-finish refusals."
+    },
+    {
+      "id": "09_func_stats_multi",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_multi.in",
+      "out_file": "cases/09_func_stats_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple collection distances feed integer stats."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Collect, undo, recollect across registry state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines only, then EOF after a state probe."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min/max level and size sweeps plus overshoots."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized numeric guards."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tiny board exposes distance ties and stable ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the remaining stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, alternating guards, QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed keys, types, arity and unknown verbs."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init and wall failures followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 mixed deterministic commands over one level."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved INIT/MOVE/COLLECT/UNDO/QUERY churn."
+    },
+    {
+      "id": "21_func_undo_deep",
+      "tag": "functional",
+      "in_file": "cases/21_func_undo_deep.in",
+      "out_file": "cases/21_func_undo_deep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated single-step undo drains the journal to empty."
+    },
+    {
+      "id": "22_edge_query_limits",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_query_limits.in",
+      "out_file": "cases/22_edge_query_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Limit boundaries 0, 1 and exact match counts."
+    }
+  ]
+}

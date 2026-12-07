@@ -1,0 +1,26 @@
+OK REGISTER id=m1 name=Measure group=lab
+OK REGISTER id=m2 name=Measure2 group=lab
+OK UPDATE id=m1 count=1 present=1
+OK UPDATE id=m1 count=2 present=2
+OK UPDATE id=m1 count=3 present=2
+OK UPDATE id=m2 count=1 present=1
+OK UPDATE id=m2 count=2 present=2
+OK UPDATE id=m2 count=3 present=2
+OK UPDATE id=m2 count=3 present=2
+OK PROFILE id=m1 count=3 present=2 missing=1 missing_bp=3333 mean_x100=1000 median_x100=1000 min=8 max=12 range=4 outliers=0
+OK PROFILE id=m2 count=3 present=2 missing=1 missing_bp=3333 mean_x100=1600 median_x100=1600 min=12 max=20 range=8 outliers=0
+RANK pos=1 id=m2 metric=mean value=1600
+RANK pos=2 id=m1 metric=mean value=1000
+OK RANK ranked=2
+FILTER id=m1 name=Measure group=lab count=3 missing_bp=3333 mean_x100=1000
+FILTER id=m2 name=Measure2 group=lab count=3 missing_bp=3333 mean_x100=1600
+OK FILTER matched=2
+OK REMOVE id=m1
+OK ROLLBACK steps=3 restored=3
+RANK pos=1 id=m1 metric=mean value=1000
+RANK pos=2 id=m2 metric=mean value=1000
+OK RANK ranked=2
+OK PROFILE id=m1 count=3 present=2 missing=1 missing_bp=3333 mean_x100=1000 median_x100=1000 min=8 max=12 range=4 outliers=0
+FILTER id=m1 name=Measure group=lab count=3 missing_bp=3333 mean_x100=1000
+FILTER id=m2 name=Measure2 group=lab count=2 missing_bp=0 mean_x100=1000
+OK FILTER matched=2

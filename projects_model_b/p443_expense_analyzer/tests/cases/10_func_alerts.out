@@ -1,0 +1,12 @@
+OK BUDGET category=food limit=100
+OK REGISTER id=a count=1
+ALERT category=food over=50
+OK UPDATE id=a count=1
+OK UPDATE id=a count=1
+OK BUDGET category=food limit=50
+ALERT category=food over=40
+OK ROLLBACK steps=2 count=1
+REPORT category=food spend=100 limit=100 remaining=0 status=EXACT
+SUMMARY categories=1 total_spend=100 total_limit=100 over=0 under=0 exact=1 unbudgeted=0
+STATS count=1 mean=100 median=100 p90=100
+BYE

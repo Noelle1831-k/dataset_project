@@ -1,0 +1,24 @@
+OK REGISTER id=s1 name=Single1 group=single
+OK REGISTER id=s2 name=Single2 group=single
+OK REGISTER id=s0 name=Empty group=single
+OK UPDATE id=s1 count=1 present=1
+OK UPDATE id=s2 count=1 present=1
+OK PROFILE id=s1 count=1 present=1 missing=0 missing_bp=0 mean_x100=500 median_x100=500 min=5 max=5 range=0 outliers=0
+OK PROFILE id=s0 count=0 present=0 missing=0 missing_bp=0 mean_x100=0 median_x100=0 min=0 max=0 range=0 outliers=0
+FILTER id=s0 name=Empty group=single count=0 missing_bp=0 mean_x100=0
+FILTER id=s1 name=Single1 group=single count=1 missing_bp=0 mean_x100=500
+FILTER id=s2 name=Single2 group=single count=1 missing_bp=0 mean_x100=500
+OK FILTER matched=3
+RANK pos=1 id=s1 metric=mean value=500
+RANK pos=2 id=s2 metric=mean value=500
+OK RANK ranked=2
+RANK pos=1 id=s0 metric=missing value=0
+RANK pos=2 id=s1 metric=missing value=0
+RANK pos=3 id=s2 metric=missing value=0
+OK RANK ranked=3
+OK UPDATE id=s1 count=2 present=1
+OK PROFILE id=s1 count=2 present=1 missing=1 missing_bp=5000 mean_x100=500 median_x100=500 min=5 max=5 range=0 outliers=0
+RANK pos=1 id=s1 metric=missing value=5000
+RANK pos=2 id=s0 metric=missing value=0
+RANK pos=3 id=s2 metric=missing value=0
+OK RANK ranked=3

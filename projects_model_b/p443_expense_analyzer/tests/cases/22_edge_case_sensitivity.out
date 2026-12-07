@@ -1,0 +1,15 @@
+OK REGISTER id=lower count=1
+OK REGISTER id=mixed count=2
+REPORT category=groceries spend=10 limit=-1 remaining=0 status=UNBUDGETED
+SUMMARY categories=1 total_spend=10 total_limit=0 over=0 under=0 exact=0 unbudgeted=1
+STATS count=1 mean=10 median=10 p90=10
+REPORT category=g012 spend=999 limit=-1 remaining=0 status=UNBUDGETED
+SUMMARY categories=1 total_spend=999 total_limit=0 over=0 under=0 exact=0 unbudgeted=1
+STATS count=1 mean=999 median=999 p90=999
+OK REGISTER id=id1 count=3
+ERR EXISTS
+RANK pos=1 id=mixed category=g012 amount=999
+RANK pos=2 id=lower category=groceries amount=10
+RANK pos=3 id=id1 category=x amount=1
+LEADERBOARD count=3 amount=1010 share_bp=10000
+BYE

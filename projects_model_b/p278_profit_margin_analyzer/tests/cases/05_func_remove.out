@@ -1,0 +1,11 @@
+OK REGISTER id=keep revenue=80000 cost=50000 profit=30000 margin_bps=3750 grade=A alert=STRONG
+OK REGISTER id=drop1 revenue=20000 cost=19000 profit=1000 margin_bps=500 grade=D alert=THIN
+OK REGISTER id=drop2 revenue=30000 cost=31000 profit=-1000 margin_bps=-333 grade=L alert=LOSS
+OK REGISTER id=tail revenue=60000 cost=30000 profit=30000 margin_bps=5000 grade=A alert=STRONG
+OK REMOVE id=drop1
+ERR NOT_FOUND
+OK REMOVE id=drop2
+LEADERBOARD metric=profit order=desc count=2
+RANK rank=1 id=keep value=30000
+RANK rank=2 id=tail value=30000
+REPORT count=2 revenue=140000 cost=80000 profit=60000 margin_bps=4285 margin_pct=42.85 avg_margin_bps=4375 median_margin_bps=4375 p90_margin_bps=3750 loss_count=0 best_id=tail worst_id=keep

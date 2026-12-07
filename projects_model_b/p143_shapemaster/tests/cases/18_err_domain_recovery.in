@@ -1,0 +1,13 @@
+DEFINE id=base kind=RECT x=0 y=0 w=5 h=5
+DEFINE id=base kind=RECT x=1 y=1 w=5 h=5
+UPDATE id=ghost x=1
+REMOVE id=ghost
+ROLLBACK steps=0
+ROLLBACK steps=99
+FILTER kind=NOPE
+FILTER limit=0
+FILTER min_area=10 max_area=5
+UPDATE id=base w=8 h=3
+FILTER sort=area
+REPORT
+EXIT

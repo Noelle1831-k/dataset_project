@@ -1,0 +1,18 @@
+REGISTER id=u1 name=Alice age=34 sex=F
+LOG id=ghost metric=steps value=100
+LOG id=u1 metric=sleep value=-1
+UPDATE id=u1 metric=steps value=5
+REGISTER id=u1 name=Other age=20 sex=M
+LOG id=u1 metric=pulse value=1
+FILTER metric=steps min=8 max=1
+LEADERBOARD metric=steps top=12
+ROLLBACK n=9
+REPORT id=ghost
+REMOVE id=ghost
+LOG id=u1 metric=steps value=5000
+UPDATE id=u1 metric=steps value=6000
+REPORT id=u1
+LEADERBOARD metric=steps top=1
+ROLLBACK n=1
+FILTER metric=steps min=0 max=50000
+REPORT id=u1

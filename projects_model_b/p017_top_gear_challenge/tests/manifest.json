@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p017_top_gear_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic INIT/REGISTER/MOVE/SCORE/STATE/LEADERBOARD path."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-car race workflow ending in UNDO and STATE."
+    },
+    {
+      "id": "03_func_modes",
+      "tag": "functional",
+      "in_file": "cases/03_func_modes.in",
+      "out_file": "cases/03_func_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "eco/normal/push mode multipliers compared side by side."
+    },
+    {
+      "id": "04_func_fuel",
+      "tag": "functional",
+      "in_file": "cases/04_func_fuel.in",
+      "out_file": "cases/04_func_fuel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fuel consumption, starvation status and recovery on a second car."
+    },
+    {
+      "id": "05_func_wear",
+      "tag": "functional",
+      "in_file": "cases/05_func_wear.in",
+      "out_file": "cases/05_func_wear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tyre wear accumulation until the WORN failure path."
+    },
+    {
+      "id": "06_func_bonus_bands",
+      "tag": "functional",
+      "in_file": "cases/06_func_bonus_bands.in",
+      "out_file": "cases/06_func_bonus_bands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bonus accrual across perfect-move bonuses and 250-unit bands."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback chain followed by fresh moves and a second undo."
+    },
+    {
+      "id": "08_func_leaderboard_sort",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_sort.in",
+      "out_file": "cases/08_func_leaderboard_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard ordering under score, time and distance keys."
+    },
+    {
+      "id": "09_func_score_formula",
+      "tag": "functional",
+      "in_file": "cases/09_func_score_formula.in",
+      "out_file": "cases/09_func_score_formula.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finish vs timeout scoring with limit-based time credit."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT reset semantics and identifier reuse across sessions."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty, blank and comment lines plus empty-state queries."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum/maximum speed, grip, fuel, laps, limit, dist and k."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative extremes rejected with RANGE/ARG codes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical cars exercise deterministic id tie-breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT with surplus tokens, QUIT, and ignored trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved failures continue the loop; guards and break paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed pairs, duplicate keys, bad types and unknown commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, duplicates, undo range and domain failures then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic mixed commands across twelve cars."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create/move/undo/query churn with a mid-stream INIT reset."
+    }
+  ]
+}

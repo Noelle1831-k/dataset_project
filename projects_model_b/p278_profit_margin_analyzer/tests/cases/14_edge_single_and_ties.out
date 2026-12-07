@@ -1,0 +1,16 @@
+OK REGISTER id=only revenue=12345 cost=6789 profit=5556 margin_bps=4500 grade=A alert=STRONG
+LEADERBOARD metric=margin order=desc count=1
+RANK rank=1 id=only value=4500
+FILTER count=1
+ROW id=only revenue=12345 cost=6789 profit=5556 margin_bps=4500 grade=A
+REPORT id=only revenue=12345 cost=6789 profit=5556 margin_bps=4500 margin_pct=45.00 grade=A alert=STRONG
+OK REGISTER id=a revenue=100000 cost=70000 profit=30000 margin_bps=3000 grade=A alert=STRONG
+OK REGISTER id=b revenue=100000 cost=70000 profit=30000 margin_bps=3000 grade=A alert=STRONG
+OK REGISTER id=c revenue=50000 cost=35000 profit=15000 margin_bps=3000 grade=A alert=STRONG
+LEADERBOARD metric=margin order=desc count=2
+RANK rank=1 id=only value=4500
+RANK rank=2 id=a value=3000
+FILTER count=4
+ROW id=a revenue=100000 cost=70000 profit=30000 margin_bps=3000 grade=A
+ROW id=b revenue=100000 cost=70000 profit=30000 margin_bps=3000 grade=A
+REPORT count=4 revenue=262345 cost=181789 profit=80556 margin_bps=3070 margin_pct=30.70 avg_margin_bps=3375 median_margin_bps=3000 p90_margin_bps=3000 loss_count=0 best_id=only worst_id=a

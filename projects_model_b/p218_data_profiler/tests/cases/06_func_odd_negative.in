@@ -1,0 +1,10 @@
+REGISTER id=neg name=Losses group=finance
+UPDATE id=neg add=-900
+UPDATE id=neg add=-400
+UPDATE id=neg add=-100
+UPDATE id=neg add=NA
+PROFILE id=neg band=0
+FILTER min_mean_x100=-50000 max_missing_bp=2500
+RANK metric=mean top=1
+RANK metric=median top=1
+EXIT

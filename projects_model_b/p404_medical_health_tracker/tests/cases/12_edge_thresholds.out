@@ -1,0 +1,16 @@
+OK REGISTER id=t0
+OK REGISTER id=t120
+ERR RANGE
+OK LOG id=t0 metric=steps value=0
+OK LOG id=t0 metric=steps value=50000
+OK LOG id=t0 metric=sleep value=0
+OK LOG id=t0 metric=sleep value=1440
+OK LOG id=t0 metric=stress value=0
+OK LOG id=t0 metric=stress value=100
+EMPTY FILTER
+FILTER id=t0 name=Zero metric=steps value=50000
+ERR RANGE
+FILTER id=t0 name=Zero metric=stress value=100
+RANK rank=1 id=t0 name=Zero avg=25000
+OK ROLLBACK n=1 users=2
+OK ROLLBACK n=2 users=2

@@ -1,0 +1,20 @@
+OK REGISTER id=f1 name=CoreA group=core
+OK REGISTER id=f2 name=CoreB group=core
+OK REGISTER id=f3 name=WebA group=web
+OK UPDATE id=f1 count=1 present=1
+OK UPDATE id=f1 count=2 present=2
+OK UPDATE id=f1 count=3 present=2
+OK UPDATE id=f2 count=1 present=1
+OK UPDATE id=f2 count=2 present=2
+OK UPDATE id=f3 count=1 present=1
+OK UPDATE id=f3 count=2 present=2
+FILTER id=f2 name=CoreB group=core count=2 missing_bp=0 mean_x100=1100
+OK FILTER matched=1
+FILTER id=f2 name=CoreB group=core count=2 missing_bp=0 mean_x100=1100
+OK FILTER matched=1
+FILTER id=f1 name=CoreA group=core count=3 missing_bp=3333 mean_x100=200
+FILTER id=f2 name=CoreB group=core count=2 missing_bp=0 mean_x100=1100
+FILTER id=f3 name=WebA group=web count=2 missing_bp=0 mean_x100=0
+OK FILTER matched=3
+FILTER id=f3 name=WebA group=web count=2 missing_bp=0 mean_x100=0
+OK FILTER matched=1

@@ -1,0 +1,28 @@
+OK INIT galaxy=recover pilots=0 sectors=0
+OK REGISTER pilot=ace ship=1 hull=150
+ERR DUPLICATE
+OK SCAN sector=deep threat=300 integrity=1000 reward=640
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR BAD_ARG
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=132 pilot_status=ACTIVE sector_integrity=985 sector_status=OPEN score=15 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=114 pilot_status=ACTIVE sector_integrity=970 sector_status=OPEN score=30 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=96 pilot_status=ACTIVE sector_integrity=955 sector_status=OPEN score=45 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=78 pilot_status=ACTIVE sector_integrity=940 sector_status=OPEN score=60 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=60 pilot_status=ACTIVE sector_integrity=925 sector_status=OPEN score=75 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=42 pilot_status=ACTIVE sector_integrity=910 sector_status=OPEN score=90 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=24 pilot_status=ACTIVE sector_integrity=895 sector_status=OPEN score=105 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=6 pilot_status=ACTIVE sector_integrity=880 sector_status=OPEN score=120 kills=0
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=0 pilot_status=DOWN sector_integrity=865 sector_status=OPEN score=135 kills=0
+PILOT id=ace ship=1 hull=0 max_hull=150 status=DOWN kills=0 score=135 shots=9
+ERR PILOT_DOWN
+OK ROLLBACK steps=2 depth=9 restored=2
+PILOT id=ace ship=1 hull=24 max_hull=150 status=ACTIVE kills=0 score=105 shots=7
+OK ENGAGE pilot=ace sector=deep damage=15 retaliation=18 hull=6 pilot_status=ACTIVE sector_integrity=880 sector_status=OPEN score=120 kills=0
+RANK metric=score count=1
+1 pilot=ace metric=score value=120 score=120 kills=0 hull=6 status=ACTIVE
+STATS pilots=1 active=1 sectors=1 cleared=0 kills=0 mean_score=120 median_score=120 mean_hull=6 power=6 history=10
+OK ROLLBACK steps=3 depth=7 restored=3
+SECTOR id=deep threat=300 integrity=925 max_integrity=1000 reward=640 status=OPEN visits=5 damage=75
+OK BYE

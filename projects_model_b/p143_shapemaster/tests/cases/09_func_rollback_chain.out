@@ -1,0 +1,10 @@
+OK DEFINE id=a area=100 revision=1
+OK DEFINE id=b area=20 revision=2
+OK UPDATE id=a area=200 revision=3
+OK REMOVE id=b revision=4
+OK ROLLBACK revision=2 shapes=2
+OK FILTER count=2 ids=a,b
+OK ROLLBACK revision=1 shapes=1
+OK REPORT count=1 area_total=100 area_mean=100 area_median=100 area_min=100 area_max=100 area_p90=100 layer_max=0
+OK DEFINE id=c area=18 revision=2
+OK FILTER count=2 ids=a,c

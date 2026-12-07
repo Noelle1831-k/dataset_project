@@ -1,0 +1,21 @@
+REGISTER id=bad tempo
+REGISTER id=bad id=other tempo=1000 key=C instr=0 harm=0 loud=0
+REGISTER id=bad foo=1 tempo=1000 key=C instr=0 harm=0 loud=0
+REGISTER id=bad tempo=12x key=C instr=0 harm=0 loud=0
+REGISTER id=bad tempo=1000 key=c instr=0 harm=0 loud=0
+REGISTER id=bad tempo=1000 key=H instr=0 harm=0 loud=0
+UPDATE id=bad steps=2
+UPDATE id=bad
+FILTER minScore=abc
+FILTER minScore=10001
+LEADERBOARD top=0
+LEADERBOARD top=33
+LEADERBOARD metric=loud
+ROLLBACK steps=0
+ROLLBACK steps=-3
+REPORT bucket=mood
+INSPECT
+FROBNICATE id=bad
+REGISTER id=recover tempo=1000 key=C instr=1000 harm=1000 loud=1000
+INSPECT id=recover
+EXIT

@@ -1,0 +1,14 @@
+OK REGISTER id=z0 revenue=0 cost=0 profit=0 margin_bps=0 grade=D alert=THIN
+OK REGISTER id=z1 revenue=0 cost=100 profit=-100 margin_bps=0 grade=L alert=LOSS
+OK REGISTER id=tiny revenue=1 cost=100000000 profit=-99999999 margin_bps=-999999990000 grade=L alert=LOSS
+OK REGISTER id=top revenue=100000000 cost=0 profit=100000000 margin_bps=10000 grade=A alert=STRONG
+REPORT id=tiny revenue=1 cost=100000000 profit=-99999999 margin_bps=-999999990000 margin_pct=-9999999900.00 grade=L alert=LOSS
+FILTER count=3
+ROW id=z0 revenue=0 cost=0 profit=0 margin_bps=0 grade=D
+ROW id=z1 revenue=0 cost=100 profit=-100 margin_bps=0 grade=L
+ROW id=top revenue=100000000 cost=0 profit=100000000 margin_bps=10000 grade=A
+OK UPDATE id=tiny revenue=1 cost=99999999 profit=-99999998 margin_bps=-999999980000 grade=L alert=LOSS
+OK UPDATE id=top revenue=0 cost=99999999 profit=-99999999 margin_bps=0 grade=L alert=LOSS
+OK ROLLBACK steps=2 remaining=4
+REPORT id=top revenue=100000000 cost=0 profit=100000000 margin_bps=10000 margin_pct=100.00 grade=A alert=STRONG
+REPORT count=4 revenue=100000001 cost=100000100 profit=-99 margin_bps=0 margin_pct=0.00 avg_margin_bps=-249999995000 median_margin_bps=0 p90_margin_bps=0 loss_count=2 best_id=top worst_id=tiny

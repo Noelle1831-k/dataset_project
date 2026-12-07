@@ -1,0 +1,16 @@
+   
+REGISTER id=loop revenue=20000 cost=12000
+
+UPDATE id=missing revenue=1
+UPDATE id=loop revenue=25000
+FILTER min_bps=1000 sort=bogus
+FILTER min_bps=1000 sort=margin order=desc limit=1
+ROLLBACK steps=0
+REMOVE id=missing
+REMOVE id=loop
+ROLLBACK steps=3
+REPORT id=loop
+REGISTER id=loop2 revenue=10000 cost=9500
+FILTER min_bps=499 max_bps=501 limit=1
+REPORT
+EXIT

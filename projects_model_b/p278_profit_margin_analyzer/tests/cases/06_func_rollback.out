@@ -1,0 +1,12 @@
+OK REGISTER id=x revenue=100000 cost=80000 profit=20000 margin_bps=2000 grade=B alert=SOLID
+OK REGISTER id=y revenue=200000 cost=100000 profit=100000 margin_bps=5000 grade=A alert=STRONG
+OK UPDATE id=x revenue=100000 cost=95000 profit=5000 margin_bps=500 grade=D alert=THIN
+OK REMOVE id=y
+OK ROLLBACK steps=3 remaining=1
+OK ROLLBACK steps=1 remaining=0
+OK REGISTER id=z revenue=40000 cost=10000 profit=30000 margin_bps=7500 grade=A alert=STRONG
+ERR ROLLBACK
+REPORT count=1 revenue=40000 cost=10000 profit=30000 margin_bps=7500 margin_pct=75.00 avg_margin_bps=7500 median_margin_bps=7500 p90_margin_bps=7500 loss_count=0 best_id=z worst_id=z
+ERR ROLLBACK
+OK REGISTER id=after revenue=90000 cost=30000 profit=60000 margin_bps=6666 grade=A alert=STRONG
+REPORT count=2 revenue=130000 cost=40000 profit=90000 margin_bps=6923 margin_pct=69.23 avg_margin_bps=7083 median_margin_bps=7083 p90_margin_bps=6666 loss_count=0 best_id=z worst_id=after

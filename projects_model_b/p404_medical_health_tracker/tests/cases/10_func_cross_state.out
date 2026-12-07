@@ -1,0 +1,20 @@
+OK REGISTER id=p1
+OK REGISTER id=p2
+OK LOG id=p1 metric=steps value=3000
+OK LOG id=p2 metric=steps value=3000
+OK LOG id=p1 metric=stress value=20
+OK LOG id=p2 metric=stress value=60
+FILTER id=p1 name=Pia metric=steps value=3000
+FILTER id=p2 name=Quinn metric=steps value=3000
+RANK rank=1 id=p1 name=Pia avg=3000
+RANK rank=2 id=p2 name=Quinn avg=3000
+OK UPDATE id=p1 metric=steps value=11000
+FILTER id=p1 name=Pia metric=steps value=11000
+RANK rank=1 id=p2 name=Quinn avg=60
+RANK rank=2 id=p1 name=Pia avg=20
+REPORT id=p1 name=Pia age=44 logs=2 risk=20 steps=11000 sleep=0 nutrition=0 stress=20 exercise=0
+OK REMOVE id=p2
+OK ROLLBACK n=1 users=2
+RANK rank=1 id=p2 name=Quinn avg=60
+RANK rank=2 id=p1 name=Pia avg=20
+REPORT id=p2 name=Quinn age=23 logs=2 risk=72 steps=3000 sleep=0 nutrition=0 stress=60 exercise=0

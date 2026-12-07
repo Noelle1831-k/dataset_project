@@ -1,0 +1,9 @@
+REGISTER id=alpha tempo=900 key=C instr=2000 harm=1500 loud=2000
+REGISTER id=beta tempo=2200 key=A instr=7000 harm=6000 loud=4000
+UPDATE id=beta tempo=2400 loud=1000
+FILTER minScore=1000
+REMOVE id=alpha
+FILTER minScore=0 maxScore=10000
+ROLLBACK steps=1
+REPORT bucket=key
+QUIT

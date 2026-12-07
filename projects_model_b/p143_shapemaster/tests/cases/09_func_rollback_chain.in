@@ -1,0 +1,11 @@
+DEFINE id=a kind=RECT w=10 h=10
+DEFINE id=b kind=RECT w=4 h=5
+UPDATE id=a w=20
+REMOVE id=b
+ROLLBACK steps=2
+FILTER sort=id
+ROLLBACK steps=1
+REPORT
+DEFINE id=c kind=TRI w=6 h=6
+FILTER sort=area
+EXIT

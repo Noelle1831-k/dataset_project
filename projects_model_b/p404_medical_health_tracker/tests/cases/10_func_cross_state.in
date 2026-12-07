@@ -1,0 +1,16 @@
+REGISTER id=p1 name=Pia age=44 sex=F
+REGISTER id=p2 name=Quinn age=23 sex=X
+LOG id=p1 metric=steps value=3000
+LOG id=p2 metric=steps value=3000
+LOG id=p1 metric=stress value=20
+LOG id=p2 metric=stress value=60
+FILTER metric=steps min=3000 max=3000 sort=desc
+LEADERBOARD metric=steps top=5
+UPDATE id=p1 metric=steps value=11000
+FILTER metric=steps min=5000 max=20000
+LEADERBOARD metric=stress
+REPORT id=p1
+REMOVE id=p2
+ROLLBACK n=1
+LEADERBOARD metric=stress top=2
+REPORT id=p2

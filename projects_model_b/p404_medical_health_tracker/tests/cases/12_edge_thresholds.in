@@ -1,0 +1,16 @@
+REGISTER id=t0 name=Zero age=0 sex=M
+REGISTER id=t120 name=Max age=120 sex=F
+REGISTER id=t121 name=Over age=121 sex=F
+LOG id=t0 metric=steps value=0
+LOG id=t0 metric=steps value=50000
+LOG id=t0 metric=sleep value=0
+LOG id=t0 metric=sleep value=1440
+LOG id=t0 metric=stress value=0
+LOG id=t0 metric=stress value=100
+FILTER metric=steps min=0 max=0
+FILTER metric=steps min=50000 max=50000
+FILTER metric=steps min=0 max=50001
+FILTER metric=stress min=100 max=100
+LEADERBOARD metric=steps top=10
+ROLLBACK n=1
+ROLLBACK n=2

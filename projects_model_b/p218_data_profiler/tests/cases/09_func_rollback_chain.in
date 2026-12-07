@@ -1,0 +1,17 @@
+REGISTER id=a name=A group=chain
+UPDATE id=a add=1
+UPDATE id=a add=2
+UPDATE id=a add=3
+REGISTER id=b name=B group=chain
+UPDATE id=b add=40
+REMOVE id=a
+ROLLBACK steps=1
+FILTER group=chain
+ROLLBACK steps=2
+FILTER group=chain
+ROLLBACK steps=3
+FILTER group=chain
+ROLLBACK steps=3
+FILTER group=chain
+ROLLBACK steps=3
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=z name=Zed age=1 sex=X
+LOG id=z metric=steps value=0
+LOG id=z metric=stress value=0
+REPORT id=z
+LOG id=z metric=steps value=-1
+LOG id=z metric=stress value=-1
+LOG id=z metric=steps value=999999999999999999999999
+FILTER metric=steps min=-5 max=10
+LEADERBOARD metric=steps top=-1
+LEADERBOARD metric=stress top=010
+REPORT id=z
+ROLLBACK n=-1
+REMOVE id=z
+REPORT id=z

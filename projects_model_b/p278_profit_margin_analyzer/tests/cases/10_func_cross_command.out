@@ -1,0 +1,14 @@
+OK REGISTER id=core revenue=400000 cost=250000 profit=150000 margin_bps=3750 grade=A alert=STRONG
+OK REGISTER id=aux revenue=100000 cost=90000 profit=10000 margin_bps=1000 grade=C alert=FAIR
+OK UPDATE id=core revenue=400000 cost=180000 profit=220000 margin_bps=5500 grade=A alert=STRONG
+FILTER count=1
+ROW id=core revenue=400000 cost=180000 profit=220000 margin_bps=5500 grade=A
+OK REMOVE id=aux
+LEADERBOARD metric=margin order=desc count=1
+RANK rank=1 id=core value=5500
+OK ROLLBACK steps=2 remaining=2
+REPORT id=aux revenue=100000 cost=90000 profit=10000 margin_bps=1000 margin_pct=10.00 grade=C alert=FAIR
+REPORT count=2 revenue=500000 cost=340000 profit=160000 margin_bps=3200 margin_pct=32.00 avg_margin_bps=2375 median_margin_bps=2375 p90_margin_bps=1000 loss_count=0 best_id=core worst_id=aux
+FILTER count=2
+ROW id=aux revenue=100000 cost=90000 profit=10000 margin_bps=1000 grade=C
+ROW id=core revenue=400000 cost=250000 profit=150000 margin_bps=3750 grade=A

@@ -1,0 +1,32 @@
+OK REGISTER id=loop name=Loop group=cf
+OK UPDATE id=loop count=1 present=1
+OK UPDATE id=loop count=2 present=2
+ERR BAD_ARG
+OK UPDATE id=loop count=3 present=3
+FILTER id=loop name=Loop group=cf count=3 missing_bp=0 mean_x100=-1566
+OK FILTER matched=1
+OK UPDATE id=loop count=4 present=3
+OK UPDATE id=loop count=5 present=4
+OK UPDATE id=loop count=6 present=5
+OK UPDATE id=loop count=7 present=6
+ERR BAD_ARG
+OK UPDATE id=loop count=8 present=7
+OK UPDATE id=loop count=9 present=8
+OK UPDATE id=loop count=10 present=8
+FILTER id=loop name=Loop group=cf count=10 missing_bp=2000 mean_x100=-1000
+OK FILTER matched=1
+OK UPDATE id=loop count=11 present=9
+OK UPDATE id=loop count=12 present=10
+ERR BAD_ARG
+OK UPDATE id=loop count=13 present=11
+OK UPDATE id=loop count=14 present=12
+OK UPDATE id=loop count=15 present=13
+OK UPDATE id=loop count=16 present=13
+OK UPDATE id=loop count=17 present=14
+ERR BAD_ARG
+FILTER id=loop name=Loop group=cf count=17 missing_bp=1764 mean_x100=-400
+OK FILTER matched=1
+OK UPDATE id=loop count=18 present=15
+OK PROFILE id=loop count=18 present=15 missing=3 missing_bp=1666 mean_x100=-580 median_x100=700 min=-92 max=81 range=173 outliers=11
+RANK pos=1 id=loop metric=range value=173
+OK RANK ranked=1

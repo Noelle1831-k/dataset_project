@@ -1,0 +1,15 @@
+OK REGISTER id=loop revenue=20000 cost=12000 profit=8000 margin_bps=4000 grade=A alert=STRONG
+ERR NOT_FOUND
+OK UPDATE id=loop revenue=25000 cost=12000 profit=13000 margin_bps=5200 grade=A alert=STRONG
+ERR ARG
+FILTER count=1
+ROW id=loop revenue=25000 cost=12000 profit=13000 margin_bps=5200 grade=A
+ERR BOUNDS
+ERR NOT_FOUND
+OK REMOVE id=loop
+OK ROLLBACK steps=3 remaining=0
+ERR EMPTY
+OK REGISTER id=loop2 revenue=10000 cost=9500 profit=500 margin_bps=500 grade=D alert=THIN
+FILTER count=1
+ROW id=loop2 revenue=10000 cost=9500 profit=500 margin_bps=500 grade=D
+REPORT count=1 revenue=10000 cost=9500 profit=500 margin_bps=500 margin_pct=5.00 avg_margin_bps=500 median_margin_bps=500 p90_margin_bps=500 loss_count=0 best_id=loop2 worst_id=loop2

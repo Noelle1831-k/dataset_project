@@ -1,0 +1,21 @@
+OK REGISTER id=a name=A group=chain
+OK UPDATE id=a count=1 present=1
+OK UPDATE id=a count=2 present=2
+OK UPDATE id=a count=3 present=3
+OK REGISTER id=b name=B group=chain
+OK UPDATE id=b count=1 present=1
+OK REMOVE id=a
+OK ROLLBACK steps=1 restored=1
+FILTER id=a name=A group=chain count=3 missing_bp=0 mean_x100=200
+FILTER id=b name=B group=chain count=1 missing_bp=0 mean_x100=4000
+OK FILTER matched=2
+OK ROLLBACK steps=2 restored=2
+FILTER id=a name=A group=chain count=3 missing_bp=0 mean_x100=200
+OK FILTER matched=1
+OK ROLLBACK steps=3 restored=3
+FILTER id=a name=A group=chain count=0 missing_bp=0 mean_x100=0
+OK FILTER matched=1
+ERR NO_HISTORY
+FILTER id=a name=A group=chain count=0 missing_bp=0 mean_x100=0
+OK FILTER matched=1
+ERR NO_HISTORY

@@ -1,0 +1,15 @@
+REGISTER id=dup tempo=2000 key=C instr=3000 harm=3000 loud=3000
+REGISTER id=dup tempo=2100 key=D instr=3000 harm=3000 loud=3000
+UPDATE id=ghost tempo=2200
+REMOVE id=ghost
+INSPECT id=ghost
+ROLLBACK steps=1
+INSPECT id=dup
+UPDATE id=dup tempo=2400 key=B instr=100 harm=9000 loud=100
+FILTER descriptor=SAD
+REMOVE id=dup
+REMOVE id=dup
+ROLLBACK steps=2
+INSPECT id=dup
+REPORT
+QUIT

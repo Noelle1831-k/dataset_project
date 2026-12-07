@@ -1,0 +1,7 @@
+OK REGISTER id=alpha revenue=100000 cost=70000 profit=30000 margin_bps=3000 grade=A alert=STRONG
+OK REGISTER id=beta revenue=100000 cost=95000 profit=5000 margin_bps=500 grade=D alert=THIN
+OK UPDATE id=alpha revenue=100000 cost=60000 profit=40000 margin_bps=4000 grade=A alert=STRONG
+FILTER count=1
+ROW id=alpha revenue=100000 cost=60000 profit=40000 margin_bps=4000 grade=A
+OK ROLLBACK steps=1 remaining=2
+REPORT count=2 revenue=200000 cost=165000 profit=35000 margin_bps=1750 margin_pct=17.50 avg_margin_bps=1750 median_margin_bps=1750 p90_margin_bps=500 loss_count=0 best_id=alpha worst_id=beta

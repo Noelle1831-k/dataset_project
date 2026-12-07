@@ -1,0 +1,15 @@
+OK REGISTER id=th name=Threshold group=audit
+OK UPDATE id=th count=1 present=1
+OK UPDATE id=th count=2 present=2
+OK UPDATE id=th count=3 present=3
+OK UPDATE id=th count=4 present=3
+OK PROFILE id=th count=4 present=3 missing=1 missing_bp=2500 mean_x100=2000 median_x100=2000 min=10 max=30 range=20 outliers=0
+OK PROFILE id=th count=4 present=3 missing=1 missing_bp=2500 mean_x100=2000 median_x100=2000 min=10 max=30 range=20 outliers=2
+FILTER id=th name=Threshold group=audit count=4 missing_bp=2500 mean_x100=2000
+OK FILTER matched=1
+OK FILTER matched=0
+FILTER id=th name=Threshold group=audit count=4 missing_bp=2500 mean_x100=2000
+OK FILTER matched=1
+OK FILTER matched=0
+RANK pos=1 id=th metric=outliers value=2
+OK RANK ranked=1

@@ -1,0 +1,14 @@
+REGISTER id=s1 name=Single1 group=single
+REGISTER id=s2 name=Single2 group=single
+REGISTER id=s0 name=Empty group=single
+UPDATE id=s1 add=5
+UPDATE id=s2 add=5
+PROFILE id=s1 band=0
+PROFILE id=s0 band=0
+FILTER group=single min_count=0 max_missing_bp=0
+RANK metric=mean top=2
+RANK metric=missing top=3
+UPDATE id=s1 add=NA
+PROFILE id=s1 band=0
+RANK metric=missing top=3
+EXIT

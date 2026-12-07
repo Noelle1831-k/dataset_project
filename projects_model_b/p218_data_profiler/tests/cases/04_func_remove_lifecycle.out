@@ -1,0 +1,12 @@
+OK REGISTER id=temp name=Temp group=tmp
+OK UPDATE id=temp count=1 present=1
+OK UPDATE id=temp count=2 present=2
+OK REMOVE id=temp
+ERR NOT_FOUND
+OK REGISTER id=temp name=Temp group=redo
+OK PROFILE id=temp count=0 present=0 missing=0 missing_bp=0 mean_x100=0 median_x100=0 min=0 max=0 range=0 outliers=0
+OK ROLLBACK steps=1 restored=1
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+OK PROFILE id=temp count=1 present=1 missing=0 missing_bp=0 mean_x100=500 median_x100=500 min=5 max=5 range=0 outliers=0

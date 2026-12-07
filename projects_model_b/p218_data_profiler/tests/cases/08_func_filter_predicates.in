@@ -1,0 +1,15 @@
+REGISTER id=f1 name=CoreA group=core
+REGISTER id=f2 name=CoreB group=core
+REGISTER id=f3 name=WebA group=web
+UPDATE id=f1 add=1
+UPDATE id=f1 add=3
+UPDATE id=f1 add=NA
+UPDATE id=f2 add=10
+UPDATE id=f2 add=12
+UPDATE id=f3 add=-5
+UPDATE id=f3 add=5
+FILTER group=core min_count=2 max_missing_bp=334
+FILTER group=core max_missing_bp=332
+FILTER min_mean_x100=0
+FILTER group=web min_mean_x100=-50000
+EXIT

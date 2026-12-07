@@ -1,0 +1,17 @@
+OK REGISTER id=d1 name=Orders group=sales
+OK REGISTER id=d2 name=Clicks group=web
+OK UPDATE id=d1 count=1 present=1
+OK UPDATE id=d1 count=2 present=2
+OK UPDATE id=d1 count=3 present=2
+OK UPDATE id=d2 count=1 present=1
+OK UPDATE id=d2 count=2 present=2
+OK UPDATE id=d2 count=3 present=3
+OK PROFILE id=d1 count=3 present=2 missing=1 missing_bp=3333 mean_x100=600 median_x100=600 min=5 max=7 range=2 outliers=0
+OK PROFILE id=d2 count=3 present=3 missing=0 missing_bp=0 mean_x100=333 median_x100=0 min=0 max=10 range=10 outliers=1
+OK REMOVE id=d2
+OK ROLLBACK steps=1 restored=1
+FILTER id=d2 name=Clicks group=web count=3 missing_bp=0 mean_x100=333
+OK FILTER matched=1
+RANK pos=1 id=d1 metric=missing value=3333
+RANK pos=2 id=d2 metric=missing value=0
+OK RANK ranked=2
