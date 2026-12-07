@@ -1,0 +1,16 @@
+REGISTER id=1 lang=PY time=1 space=0 loops=0 depth=0
+REGISTER id=2 lang=C time=1024 space=64 loops=1 depth=1
+REGISTER id=3 lang=JS time=1025 space=512 loops=2 depth=3
+REGISTER id=4 lang=CPP time=32768 space=2048 loops=3 depth=4
+UPDATE id=1 field=time value=100000
+REMOVE id=2
+UPDATE id=3 field=loops value=9
+REMOVE id=4
+ROLLBACK n=1
+INSPECT
+ROLLBACK n=2
+REPORT id=3
+ROLLBACK n=9
+FILTER sort=id
+ROLLBACK n=1
+EXIT

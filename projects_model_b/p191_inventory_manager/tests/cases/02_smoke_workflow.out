@@ -1,0 +1,18 @@
+OK INIT capacity=100 budget=10000
+OK ADD sku=ALPHA price=220 cost=90 reorder=4
+OK ADD sku=BETA price=80 cost=30 reorder=3
+OK ADD sku=GAMMA price=500 cost=250 reorder=2
+OK RECEIVE sku=ALPHA qty=8 stock=8 unit_cost=90 cash=9280
+OK RECEIVE sku=BETA qty=7 stock=7 unit_cost=30 cash=9070
+OK RECEIVE sku=GAMMA qty=2 stock=2 unit_cost=250 cash=8570
+OK SELL sku=ALPHA qty=3 sold=3 stock=5 revenue=660 stockout=0
+OK SELL sku=BETA qty=9 sold=7 stock=0 revenue=560 stockout=2
+OK FILTER count=3
+ITEM sku=ALPHA stock=5 cost=90 price=220 reorder=4 value=450 status=OK
+ITEM sku=GAMMA stock=2 cost=250 price=500 reorder=2 value=500 status=LOW
+ITEM sku=BETA stock=0 cost=30 price=80 reorder=3 value=0 status=OUT
+OK ROLLBACK steps=1 remaining=7
+REPORT skus=3 units=14 value=1160 cash=9230 revenue=660 cogs=270 profit=390 demand=3 filled=3 stockouts=0 fill_bps=10000 turnover_bps=2327 avg_stock=4 median_stock=5 p90_stock=5 low=1 out=0
+RANK rank=1 sku=ALPHA score=3750 sold=3 received=8 stock=5
+RANK rank=2 sku=BETA score=0 sold=0 received=7 stock=7
+RANK rank=3 sku=GAMMA score=0 sold=0 received=2 stock=2

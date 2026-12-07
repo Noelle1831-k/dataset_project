@@ -1,0 +1,188 @@
+{
+ "schema_version": "2.0",
+ "task_id": "p081_safeguard",
+ "default_timeout_ms": 2000,
+ "float_tol": null,
+ "cases": [
+  {
+   "id": "01_smoke_basic",
+   "tag": "smoke",
+   "in_file": "cases/01_smoke_basic.in",
+   "out_file": "cases/01_smoke_basic.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Three enrollments, one update, one threat and a ranked report."
+  },
+  {
+   "id": "02_smoke_workflow",
+   "tag": "smoke",
+   "in_file": "cases/02_smoke_workflow.in",
+   "out_file": "cases/02_smoke_workflow.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Enroll, mutate, rank, rollback two snapshots and re-enroll over a stale id."
+  },
+  {
+   "id": "03_func_enroll_lifecycle",
+   "tag": "functional",
+   "in_file": "cases/03_func_enroll_lifecycle.in",
+   "out_file": "cases/03_func_enroll_lifecycle.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "All device types, duplicate id rejection and mixed mutation ordering."
+  },
+  {
+   "id": "04_func_posture_risk_math",
+   "tag": "functional",
+   "in_file": "cases/04_func_posture_risk_math.in",
+   "out_file": "cases/04_func_posture_risk_math.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Posture sweeps 100 -> 0 -> 50 and threat penalty accumulation."
+  },
+  {
+   "id": "05_func_threat_quarantine",
+   "tag": "functional",
+   "in_file": "cases/05_func_threat_quarantine.in",
+   "out_file": "cases/05_func_threat_quarantine.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Repeated severe threats push risk past the quarantine line and flip blocked."
+  },
+  {
+   "id": "06_func_scan_depths",
+   "tag": "functional",
+   "in_file": "cases/06_func_scan_depths.in",
+   "out_file": "cases/06_func_scan_depths.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Depth 1/2/3 exposure and coverage arithmetic for two devices."
+  },
+  {
+   "id": "07_func_rank_filters",
+   "tag": "functional",
+   "in_file": "cases/07_func_rank_filters.in",
+   "out_file": "cases/07_func_rank_filters.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Predicate combinations over type, minposture and maxrisk plus empty boards."
+  },
+  {
+   "id": "08_func_rank_tiebreak",
+   "tag": "functional",
+   "in_file": "cases/08_func_rank_tiebreak.in",
+   "out_file": "cases/08_func_rank_tiebreak.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Identical risk values resolved by threat count then identifier ascending."
+  },
+  {
+   "id": "09_func_rollback_chain",
+   "tag": "functional",
+   "in_file": "cases/09_func_rollback_chain.in",
+   "out_file": "cases/09_func_rollback_chain.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Five mutations unwound one and two steps at a time until the journal empties."
+  },
+  {
+   "id": "10_func_report_math",
+   "tag": "functional",
+   "in_file": "cases/10_func_report_math.in",
+   "out_file": "cases/10_func_report_math.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Mean, lower-middle median, max and nearest-rank p90 over an odd population."
+  },
+  {
+   "id": "11_edge_empty",
+   "tag": "boundary",
+   "in_file": "cases/11_edge_empty.in",
+   "out_file": "cases/11_edge_empty.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Blank lines and empty-state queries before any device exists."
+  },
+  {
+   "id": "12_edge_thresholds",
+   "tag": "boundary",
+   "in_file": "cases/12_edge_thresholds.in",
+   "out_file": "cases/12_edge_thresholds.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Exact boundary sweeps for quarantine 7000 and scan exposure 2000/5000."
+  },
+  {
+   "id": "13_edge_zero_neg_extremes",
+   "tag": "boundary",
+   "in_file": "cases/13_edge_zero_neg_extremes.in",
+   "out_file": "cases/13_edge_zero_neg_extremes.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Zero posture, capped penalties and malformed numeric spellings."
+  },
+  {
+   "id": "14_edge_single_and_ties",
+   "tag": "boundary",
+   "in_file": "cases/14_edge_single_and_ties.in",
+   "out_file": "cases/14_edge_single_and_ties.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "One device, k=50 truncation-free board and a four-way risk tie."
+  },
+  {
+   "id": "15_cf_early_exits",
+   "tag": "control_flow",
+   "in_file": "cases/15_cf_early_exits.in",
+   "out_file": "cases/15_cf_early_exits.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "EXIT terminates mid-stream so the trailing ghost commands never run."
+  },
+  {
+   "id": "16_cf_loop_continue_break",
+   "tag": "control_flow",
+   "in_file": "cases/16_cf_loop_continue_break.in",
+   "out_file": "cases/16_cf_loop_continue_break.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Errors continue the loop, QUIT breaks it and trailing commands are skipped."
+  },
+  {
+   "id": "17_err_syntax_args",
+   "tag": "error_handling",
+   "in_file": "cases/17_err_syntax_args.in",
+   "out_file": "cases/17_err_syntax_args.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Token-shape, key-case, enum, numeric and identifier rejections."
+  },
+  {
+   "id": "18_err_domain_recovery",
+   "tag": "error_handling",
+   "in_file": "cases/18_err_domain_recovery.in",
+   "out_file": "cases/18_err_domain_recovery.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Every rejected request is followed by a valid command that must still mutate."
+  },
+  {
+   "id": "19_stress_scale",
+   "tag": "stress",
+   "in_file": "cases/19_stress_scale.in",
+   "out_file": "cases/19_stress_scale.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "700 deterministic commands across all seven verbs."
+  },
+  {
+   "id": "20_stress_adversarial_churn",
+   "tag": "stress",
+   "in_file": "cases/20_stress_adversarial_churn.in",
+   "out_file": "cases/20_stress_adversarial_churn.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "500 churn commands mixing enroll, threat, rollback and query cycles."
+  }
+ ]
+}

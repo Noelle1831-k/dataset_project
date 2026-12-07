@@ -1,0 +1,17 @@
+OK ENROLL id=w1 risk=3000
+OK ENROLL id=w2 risk=4500
+OK THREAT id=w1 risk=3780 blocked=0
+OK UPDATE id=w2 risk=2000
+SCAN id=w1 exposure=1260 verdict=PASS coverage=75
+RANK 1 id=w1 risk=3780 threats=1 posture=70
+RANK 2 id=w2 risk=2000 threats=0 posture=80
+RANK TOTAL 2
+ROLLBACK steps=2 seq=5
+REPORT count=2 blocked=0 threats=0
+REPORT mean=3750 median=3000 max=4500 p90=3000
+ERR DUP
+RANK 1 id=w2 risk=4500 threats=0 posture=55
+RANK 2 id=w1 risk=3000 threats=0 posture=70
+RANK TOTAL 2
+REPORT count=2 blocked=0 threats=0
+REPORT mean=3750 median=3000 max=4500 p90=3000

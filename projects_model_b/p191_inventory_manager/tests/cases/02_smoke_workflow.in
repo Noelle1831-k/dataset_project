@@ -1,0 +1,13 @@
+INIT capacity=100 budget=10000
+ADD sku=ALPHA price=220 cost=90 reorder=4
+ADD sku=BETA price=80 cost=30 reorder=3
+ADD sku=GAMMA price=500 cost=250 reorder=2
+RECEIVE sku=ALPHA qty=8 unit_cost=90
+RECEIVE sku=BETA qty=7 unit_cost=30
+RECEIVE sku=GAMMA qty=2 unit_cost=250
+SELL sku=ALPHA qty=3 price=220
+SELL sku=BETA qty=9 price=80
+FILTER min_stock=0 max_stock=10 sort=stock top=3
+ROLLBACK steps=1
+REPORT top=3
+QUIT

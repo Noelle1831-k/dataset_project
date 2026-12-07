@@ -1,0 +1,16 @@
+OK REGISTER 1 eff=10000 class=LINEAR seq=1
+OK REGISTER 2 eff=8885 class=LINEAR seq=2
+OK REGISTER 3 eff=8075 class=LOGLINEAR seq=3
+OK REGISTER 4 eff=4195 class=LOGLINEAR seq=4
+OK UPDATE 2 time=2048 eff=8352
+FILTER count=4
+1 PY eff=10000 class=LINEAR time=1 space=0
+2 C eff=8352 class=LOGLINEAR time=2048 space=64
+3 JS eff=8075 class=LOGLINEAR time=1025 space=512
+4 CPP eff=4195 class=LOGLINEAR time=32768 space=2048
+LEADERBOARD count=3 metric=eff
+1 1 eff=10000 eff=10000
+2 2 eff=8352 eff=8352
+3 3 eff=8075 eff=8075
+OK ROLLBACK undone=1 size=4
+INSPECT count=4 mean_eff=7788 median_eff=8480 p90_eff=10000 outliers=0 mutations=5 journal=4

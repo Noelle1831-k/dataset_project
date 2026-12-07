@@ -1,0 +1,14 @@
+OK REGISTER id=one rev=1 count=1
+OK REGISTER id=two rev=2 count=2
+OK REGISTER id=three rev=3 count=3
+RESULT count=3
+TASK id=one title=one priority=1 start=0 duration=30 status=PLANNED
+TASK id=two title=two priority=3 start=100 duration=20 status=PLANNED
+TASK id=three title=three priority=2 start=200 duration=40 status=PLANNED
+END count=3
+OK REMOVE id=two rev=4 count=2
+RESULT count=2
+TASK id=one title=one priority=1 start=0 duration=30 status=PLANNED
+TASK id=three title=three priority=2 start=200 duration=40 status=PLANNED
+END count=2
+REPORT count=2 planned=2 done=0 skipped=0 minutes=70 avg_priority_bps=15000 median_duration=30 p90_duration=40 completion_bps=0 load_bps=486

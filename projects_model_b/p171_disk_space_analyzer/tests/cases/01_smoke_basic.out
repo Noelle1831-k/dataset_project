@@ -1,0 +1,9 @@
+OK ADD path=/docs/a.txt size=1200
+OK ADD path=/docs/b.bin size=7200000
+ALERT path=/docs/b.bin threshold=1000000
+OK ADD path=/cache size=50000000000
+ALERT path=/cache threshold=1000000
+OK TOP count=2
+ITEM path=/cache size=50000000000 kind=DIR
+ITEM path=/docs/b.bin size=7200000 kind=FILE
+OK REPORT entries=3 total=50007201200 mean=16669067066 median=7200000 largest=/cache

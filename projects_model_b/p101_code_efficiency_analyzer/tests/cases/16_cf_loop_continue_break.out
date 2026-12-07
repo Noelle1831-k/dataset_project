@@ -1,0 +1,15 @@
+OK REGISTER 1 eff=9999 class=LINEAR seq=1
+ERR SYNTAX
+ERR BAD_ARG
+ERR BAD_ARG
+OK REGISTER 2 eff=8885 class=LINEAR seq=2
+ERR BAD_ARG
+FILTER count=2
+1 PY eff=9999 class=LINEAR time=1 space=1
+2 JS eff=8885 class=LINEAR time=1024 space=64
+ERR RANGE
+INSPECT count=2 mean_eff=9442 median_eff=9442 p90_eff=9999 outliers=0 mutations=2 journal=2
+OK REMOVE 2
+ERR RANGE
+FILTER count=1
+1 PY eff=9999 class=LINEAR time=1 space=1

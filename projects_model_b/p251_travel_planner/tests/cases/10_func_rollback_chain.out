@@ -1,0 +1,11 @@
+OK ROUTE id=R1 mode=rail cost=2500 time=43 score=965 over=0
+OK ROUTE id=R2 mode=bus cost=2053 time=105 score=849 over=0
+OK UPDATE id=R1 mode=rail cost=11300 time=115 score=947 over=0
+OK UPDATE id=R2 mode=bus cost=2053 time=105 score=399 over=1
+OK ROLLBACK steps=1 restored=2
+REPORT count=2 total_cost=13353 mean_cost=6676 median_cost=6676 p90_cost=11300 min_cost=2053 max_cost=11300 over_budget=0 modes=rail:1,bus:1
+MODE rail count=1 mean_cost=11300
+MODE bus count=1 mean_cost=2053
+OK ROLLBACK steps=2 restored=1
+EMPTY PLAN
+OK ROLLBACK steps=1 restored=0

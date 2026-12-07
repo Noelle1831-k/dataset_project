@@ -1,0 +1,7 @@
+OK ADD path=/small size=999999
+OK ADD path=/large size=1000000
+ALERT path=/large threshold=1000000
+OK UPDATE path=/small size=1000001
+ALERT path=/small threshold=1000000
+OK UPDATE path=/small size=12
+OK REPORT entries=2 total=1000012 mean=500006 median=500006 largest=/large

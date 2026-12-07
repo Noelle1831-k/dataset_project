@@ -1,0 +1,16 @@
+OK INIT capacity=100 budget=20000
+OK ADD sku=A price=200 cost=100 reorder=5
+OK RECEIVE sku=A qty=60 stock=60 unit_cost=100 cash=14000
+ERR CAPACITY
+ERR FUNDS
+ERR DUP
+ERR NOTFOUND
+ERR NOTFOUND
+ERR ROLLBACK
+ERR ARG
+ERR RANGE
+OK ADD sku=B price=100 cost=30 reorder=2
+OK SELL sku=A qty=10 sold=10 stock=50 revenue=2000 stockout=0
+OK ROLLBACK steps=2 remaining=2
+REPORT skus=1 units=60 value=6000 cash=14000 revenue=0 cogs=0 profit=0 demand=0 filled=0 stockouts=0 fill_bps=0 turnover_bps=0 avg_stock=60 median_stock=60 p90_stock=60 low=0 out=0
+RANK rank=1 sku=A score=0 sold=0 received=60 stock=60

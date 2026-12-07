@@ -1,0 +1,11 @@
+OK ADD path=/s size=0
+OK ADD path=/t size=500
+OK ADD path=/u size=500
+OK ADD path=/v size=1000000
+ALERT path=/v threshold=1000000
+OK FILTER count=1
+ITEM path=/u size=500 kind=FILE
+OK FILTER count=2
+ITEM path=/t size=500 kind=DIR
+ITEM path=/v size=1000000 kind=DIR
+OK FILTER count=0

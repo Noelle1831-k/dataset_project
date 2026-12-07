@@ -1,0 +1,25 @@
+ERR RANGE
+OK ENROLL id=r1 risk=2000
+ERR RANGE
+OK THREAT id=r1 risk=3300 blocked=0
+ERR NOTFOUND
+ERR RANGE
+OK UPDATE id=r1 risk=7300
+ERR RANGE
+REPORT count=1 blocked=1 threats=1
+REPORT mean=7300 median=7300 max=7300 p90=7300
+ROLLBACK steps=1 seq=4
+REPORT count=1 blocked=0 threats=1
+REPORT mean=3300 median=3300 max=3300 p90=3300
+ERR RANGE
+ROLLBACK steps=2 seq=5
+OK ENROLL id=r1 risk=9000
+ERR DUP
+OK ENROLL id=r3 risk=5000
+SCAN id=r3 exposure=5000 verdict=FAIL coverage=40
+OK THREAT id=r3 risk=5520 blocked=0
+RANK 1 id=r1 risk=9000 threats=0 posture=10
+RANK 2 id=r3 risk=5520 threats=1 posture=50
+RANK TOTAL 2
+REPORT count=2 blocked=1 threats=1
+REPORT mean=7260 median=5520 max=9000 p90=5520

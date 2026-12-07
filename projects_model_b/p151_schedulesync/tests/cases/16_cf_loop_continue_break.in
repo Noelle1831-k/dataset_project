@@ -1,0 +1,13 @@
+
+FILTER status=PLANNED
+FILTER broken
+BOGUS
+REGISTER id=loop title=loop priority=2 start=0 duration=20
+REGISTER id=loop title=loop priority=2 start=0 duration=20
+FILTER priority=2
+UPDATE id=loop status=DONE
+UPDATE id=loop status=SKIPPED
+FILTER status=DONE
+REPORT
+EXIT
+REGISTER id=after title=after priority=1 start=40 duration=10

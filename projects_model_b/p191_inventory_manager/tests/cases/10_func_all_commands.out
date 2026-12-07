@@ -1,0 +1,16 @@
+OK INIT capacity=60 budget=8000
+OK ADD sku=ONE price=100 cost=40 reorder=2
+OK ADD sku=TWO price=80 cost=25 reorder=2
+OK RECEIVE sku=ONE qty=4 stock=4 unit_cost=40 cash=7840
+OK RECEIVE sku=TWO qty=6 stock=6 unit_cost=25 cash=7690
+OK FILTER count=2
+ITEM sku=TWO stock=6 cost=25 price=80 reorder=2 value=150 status=OK
+ITEM sku=ONE stock=4 cost=40 price=100 reorder=2 value=160 status=OK
+OK SELL sku=ONE qty=3 sold=3 stock=1 revenue=330 stockout=0
+OK SELL sku=TWO qty=7 sold=6 stock=0 revenue=510 stockout=1
+OK ROLLBACK steps=2 remaining=4
+REPORT skus=2 units=10 value=310 cash=7690 revenue=0 cogs=0 profit=0 demand=0 filled=0 stockouts=0 fill_bps=0 turnover_bps=0 avg_stock=5 median_stock=4 p90_stock=4 low=0 out=0
+SKU sku=TWO stock=6 cost=25 price=80 reorder=2 value=150 status=OK received=6 sold=0 stockouts=0 service_bps=0
+REPORT skus=2 units=10 value=310 cash=7690 revenue=0 cogs=0 profit=0 demand=0 filled=0 stockouts=0 fill_bps=0 turnover_bps=0 avg_stock=5 median_stock=4 p90_stock=4 low=0 out=0
+RANK rank=1 sku=ONE score=0 sold=0 received=4 stock=4
+RANK rank=2 sku=TWO score=0 sold=0 received=6 stock=6

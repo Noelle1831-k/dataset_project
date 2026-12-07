@@ -1,0 +1,13 @@
+
+REGISTER loop 2 8
+FILTER status=active
+
+UPDATE loop placed=3
+FILTER status=complete
+BOGUS x
+UPDATE loop placed=5 moves=9
+REMOVE loop
+
+ROLLBACK 1
+LEADERBOARD
+QUIT

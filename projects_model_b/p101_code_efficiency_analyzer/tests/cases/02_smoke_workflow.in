@@ -1,0 +1,10 @@
+REGISTER id=1 lang=PY time=1 space=0 loops=0 depth=0
+REGISTER id=2 lang=C time=1024 space=64 loops=1 depth=1
+REGISTER id=3 lang=JS time=1025 space=512 loops=2 depth=3
+REGISTER id=4 lang=CPP time=32768 space=2048 loops=3 depth=4
+UPDATE id=2 field=time value=2048
+FILTER sort=eff order=desc
+LEADERBOARD top=3 metric=eff
+ROLLBACK n=1
+INSPECT
+EXIT

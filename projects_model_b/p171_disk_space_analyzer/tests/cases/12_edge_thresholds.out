@@ -1,0 +1,15 @@
+OK ADD path=/p size=999999
+OK ADD path=/q size=1000000
+ALERT path=/q threshold=1000000
+OK ADD path=/r size=1000001
+ALERT path=/r threshold=1000000
+OK FILTER count=2
+ITEM path=/q size=1000000 kind=FILE
+ITEM path=/r size=1000001 kind=FILE
+OK UPDATE path=/p size=1000000
+ALERT path=/p threshold=1000000
+OK REPORT entries=3 total=3000001 mean=1000000 median=1000000 largest=/r
+OK TOP count=3
+ITEM path=/r size=1000001 kind=FILE
+ITEM path=/p size=1000000 kind=FILE
+ITEM path=/q size=1000000 kind=FILE

@@ -1,0 +1,15 @@
+OK REGISTER 1 eff=10000 class=LINEAR seq=1
+OK REGISTER 2 eff=8885 class=LINEAR seq=2
+OK REGISTER 3 eff=8075 class=LOGLINEAR seq=3
+OK REGISTER 4 eff=4195 class=LOGLINEAR seq=4
+OK UPDATE 1 time=100000 eff=6158
+OK REMOVE 2
+OK UPDATE 3 loops=9 eff=7175
+OK REMOVE 4
+OK ROLLBACK undone=1 size=7
+INSPECT count=3 mean_eff=5842 median_eff=6158 p90_eff=7175 outliers=0 mutations=8 journal=7
+OK ROLLBACK undone=2 size=5
+REPORT 3 lang=JS time=1025 space=512 loops=2 depth=3 class=LOGLINEAR eff=8075 total=1537 verdict=GOOD
+OK ROLLBACK undone=5 size=0
+FILTER count=0
+ERR JOURNAL_EMPTY

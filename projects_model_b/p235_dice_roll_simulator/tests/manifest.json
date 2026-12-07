@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p235_dice_roll_simulator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "default init, one roll, eval and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "custom table, two rolls, undo and quit"
+    },
+    {
+      "id": "03_func_init_defaults",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_defaults.in",
+      "out_file": "cases/03_func_init_defaults.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "defaults versus explicit configuration"
+    },
+    {
+      "id": "04_func_roll_sequence",
+      "tag": "functional",
+      "in_file": "cases/04_func_roll_sequence.in",
+      "out_file": "cases/04_func_roll_sequence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "seeded sequence and addressed eval"
+    },
+    {
+      "id": "05_func_eval_scoring",
+      "tag": "functional",
+      "in_file": "cases/05_func_eval_scoring.in",
+      "out_file": "cases/05_func_eval_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two-sided dice trigger uniform, straight and triple bonuses"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two staged rollbacks with queries between"
+    },
+    {
+      "id": "07_func_alert_threshold",
+      "tag": "functional",
+      "in_file": "cases/07_func_alert_threshold.in",
+      "out_file": "cases/07_func_alert_threshold.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "threshold hits and three-roll alert streak"
+    },
+    {
+      "id": "08_func_report_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_ranking.in",
+      "out_file": "cases/08_func_report_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key ranking and filtered leaderboard"
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "odd and even sample medians with quartiles"
+    },
+    {
+      "id": "10_func_reinit_reset",
+      "tag": "functional",
+      "in_file": "cases/10_func_reinit_reset.in",
+      "out_file": "cases/10_func_reinit_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "second INIT clears table, journal and RNG"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty-table queries yield ERR EMPTY before recovery"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "threshold equality sweeps at 2, 3 and 4"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "seed zero, maximum seed, max dice and unreachable threshold"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-sample stats and tied report ranks"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, explicit exit and ignored trailing input"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating guards, continues and recoveries"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, duplicate, unknown and range errors with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "state, not-found and empty rollback errors recover"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands against a live table"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "repeated re-init and create/undo/report cycles"
+    },
+    {
+      "id": "21_func_filter_boundary",
+      "tag": "functional",
+      "in_file": "cases/21_func_filter_boundary.in",
+      "out_file": "cases/21_func_filter_boundary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard min filter inclusive boundaries"
+    },
+    {
+      "id": "22_edge_max_scale",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_max_scale.in",
+      "out_file": "cases/22_edge_max_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ten hundred-sided dice across the maximum repeat count"
+    }
+  ]
+}

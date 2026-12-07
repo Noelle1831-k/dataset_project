@@ -1,0 +1,15 @@
+ROUTE id=G1 from=AAA to=BBB mode=rail distance=100 budget=0
+ROUTE id=G1 from=AAA to=BBB mode=bus distance=100 budget=0
+UPDATE id=NOPE distance=1
+REMOVE id=NOPE
+PLAN to=BBB
+PLAN from=AAA
+UPDATE id=G1 mode=boat
+UPDATE id=G1 distance=20001
+UPDATE id=G1
+UPDATE id=G1 distance=140
+PLAN from=AAA to=BBB
+ROLLBACK
+REMOVE id=G1
+ROLLBACK steps=1
+REPORT

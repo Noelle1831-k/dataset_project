@@ -1,0 +1,19 @@
+OK ENROLL id=j1 risk=3000
+OK THREAT id=j1 risk=3520 blocked=0
+OK UPDATE id=j1 risk=6520
+OK THREAT id=j1 risk=7560 blocked=1
+OK ENROLL id=j2 risk=8000
+REPORT count=2 blocked=2 threats=2
+REPORT mean=7780 median=7560 max=8000 p90=7560
+ROLLBACK steps=1 seq=6
+REPORT count=1 blocked=1 threats=2
+REPORT mean=7560 median=7560 max=7560 p90=7560
+ROLLBACK steps=2 seq=7
+RANK 1 id=j1 risk=3520 threats=1 posture=70
+RANK TOTAL 1
+REPORT count=1 blocked=0 threats=1
+REPORT mean=3520 median=3520 max=3520 p90=3520
+ROLLBACK steps=1 seq=8
+ROLLBACK steps=1 seq=9
+REPORT EMPTY
+ERR EMPTY

@@ -1,0 +1,22 @@
+OK INIT capacity=300 budget=50000
+OK ADD sku=S1 price=100 cost=50 reorder=1
+OK ADD sku=S2 price=500 cost=250 reorder=2
+OK ADD sku=S3 price=50 cost=20 reorder=0
+OK ADD sku=S4 price=900 cost=400 reorder=1
+OK RECEIVE sku=S1 qty=5 stock=5 unit_cost=50 cash=49750
+OK RECEIVE sku=S2 qty=2 stock=2 unit_cost=250 cash=49250
+OK RECEIVE sku=S3 qty=7 stock=7 unit_cost=20 cash=49110
+OK RECEIVE sku=S4 qty=1 stock=1 unit_cost=400 cash=48710
+OK FILTER count=3
+ITEM sku=S3 stock=7 cost=20 price=50 reorder=0 value=140 status=OK
+ITEM sku=S1 stock=5 cost=50 price=100 reorder=1 value=250 status=OK
+ITEM sku=S2 stock=2 cost=250 price=500 reorder=2 value=500 status=LOW
+OK FILTER count=4
+ITEM sku=S2 stock=2 cost=250 price=500 reorder=2 value=500 status=LOW
+ITEM sku=S4 stock=1 cost=400 price=900 reorder=1 value=400 status=LOW
+ITEM sku=S1 stock=5 cost=50 price=100 reorder=1 value=250 status=OK
+ITEM sku=S3 stock=7 cost=20 price=50 reorder=0 value=140 status=OK
+OK FILTER count=2
+ITEM sku=S1 stock=5 cost=50 price=100 reorder=1 value=250 status=OK
+ITEM sku=S2 stock=2 cost=250 price=500 reorder=2 value=500 status=LOW
+OK FILTER count=0

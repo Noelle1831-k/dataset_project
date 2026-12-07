@@ -1,0 +1,16 @@
+ROLLBACK n=1
+UPDATE id=7 field=time value=5
+REMOVE id=7
+REPORT id=7
+REGISTER id=1 lang=PY time=1 space=1 loops=0 depth=0
+REGISTER id=1 lang=C time=2 space=2 loops=1 depth=1
+UPDATE id=1 field=lang value=JS
+UPDATE id=1 field=fieldname value=3
+UPDATE id=1 field=time value=500
+REPORT id=1
+REMOVE id=1
+ROLLBACK n=1
+ROLLBACK n=1
+REPORT id=1
+INSPECT
+EXIT

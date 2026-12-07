@@ -1,0 +1,12 @@
+INIT capacity=100 budget=10000
+ADD sku=T price=100 cost=40 reorder=3
+FILTER min_stock=0 max_stock=0
+RECEIVE sku=T qty=3 unit_cost=40
+FILTER min_stock=3 max_stock=3
+FILTER max_stock=2
+REPORT sku=T
+SELL sku=T qty=1
+FILTER min_stock=3 max_stock=3
+FILTER min_stock=2 max_stock=2
+SELL sku=T qty=2
+REPORT sku=T

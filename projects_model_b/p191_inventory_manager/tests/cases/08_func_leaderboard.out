@@ -1,0 +1,20 @@
+OK INIT capacity=500 budget=100000
+OK ADD sku=A price=200 cost=80 reorder=2
+OK ADD sku=B price=200 cost=80 reorder=2
+OK ADD sku=C price=300 cost=120 reorder=2
+OK ADD sku=D price=100 cost=40 reorder=1
+OK RECEIVE sku=A qty=10 stock=10 unit_cost=80 cash=99200
+OK RECEIVE sku=B qty=10 stock=10 unit_cost=80 cash=98400
+OK RECEIVE sku=C qty=8 stock=8 unit_cost=120 cash=97440
+OK RECEIVE sku=D qty=4 stock=4 unit_cost=40 cash=97280
+OK SELL sku=A qty=5 sold=5 stock=5 revenue=1000 stockout=0
+OK SELL sku=B qty=5 sold=5 stock=5 revenue=1000 stockout=0
+OK SELL sku=C qty=2 sold=2 stock=6 revenue=600 stockout=0
+OK SELL sku=D qty=3 sold=3 stock=1 revenue=300 stockout=0
+REPORT skus=4 units=17 value=1560 cash=100180 revenue=2900 cogs=1160 profit=1740 demand=15 filled=15 stockouts=0 fill_bps=10000 turnover_bps=7435 avg_stock=4 median_stock=5 p90_stock=5 low=1 out=0
+RANK rank=1 sku=D score=7500 sold=3 received=4 stock=1
+RANK rank=2 sku=A score=5000 sold=5 received=10 stock=5
+RANK rank=3 sku=B score=5000 sold=5 received=10 stock=5
+RANK rank=4 sku=C score=2500 sold=2 received=8 stock=6
+OK FILTER count=1
+ITEM sku=D stock=1 cost=40 price=100 reorder=1 value=40 status=LOW

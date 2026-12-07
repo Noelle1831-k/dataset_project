@@ -1,0 +1,17 @@
+OK REGISTER id=a rev=1 count=1
+ERR EXISTS
+ERR CONFLICT
+ERR NOT_FOUND
+ERR EMPTY
+OK UPDATE id=a rev=2 count=1
+ERR STATE
+OK REGISTER id=c rev=3 count=2
+OK UPDATE id=c rev=4 count=2
+ERR STATE
+REPORT count=2 planned=0 done=1 skipped=1 minutes=0 avg_priority_bps=30000 median_duration=20 p90_duration=20 completion_bps=5000 load_bps=0
+OK REGISTER id=d rev=5 count=3
+RESULT count=3
+TASK id=a title=a priority=2 start=0 duration=20 status=DONE
+TASK id=c title=c priority=4 start=30 duration=20 status=SKIPPED
+TASK id=d title=d priority=3 start=50 duration=10 status=PLANNED
+END count=3

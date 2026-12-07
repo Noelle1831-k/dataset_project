@@ -1,0 +1,14 @@
+INIT capacity=100 budget=10000
+BOGUS
+INIT capacity
+INIT capacity=100 budget=1000 budget=2000
+ADD sku=A price=10 cost=5 reorder=1 junk=2
+ADD sku=A price=10 cost=5
+REPORT sku=NOPE
+INIT capacity=100 budget=10000
+ADD sku=OK price=50 cost=20 reorder=2
+RECEIVE sku=OK qty=0
+RECEIVE sku=OK qty=3 unit_cost=-5
+SELL sku=OK qty=2 price=100
+REPORT sku=OK
+EXIT

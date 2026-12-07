@@ -1,0 +1,14 @@
+OK REGISTER id=a rev=1 count=1
+OK REGISTER id=b rev=2 count=2
+OK REGISTER id=c rev=3 count=3
+RESULT count=3
+TASK id=a title=a priority=3 start=0 duration=10 status=PLANNED
+TASK id=b title=b priority=4 start=20 duration=10 status=PLANNED
+TASK id=c title=c priority=2 start=40 duration=10 status=PLANNED
+END count=3
+OK ROLLBACK steps=1 rev=2 count=2
+RESULT count=2
+TASK id=a title=a priority=3 start=0 duration=10 status=PLANNED
+TASK id=b title=b priority=4 start=20 duration=10 status=PLANNED
+END count=2
+REPORT count=2 planned=2 done=0 skipped=0 minutes=20 avg_priority_bps=35000 median_duration=10 p90_duration=10 completion_bps=0 load_bps=138

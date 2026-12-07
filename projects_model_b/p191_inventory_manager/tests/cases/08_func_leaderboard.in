@@ -1,0 +1,16 @@
+INIT capacity=500 budget=100000
+ADD sku=A price=200 cost=80 reorder=2
+ADD sku=B price=200 cost=80 reorder=2
+ADD sku=C price=300 cost=120 reorder=2
+ADD sku=D price=100 cost=40 reorder=1
+RECEIVE sku=A qty=10 unit_cost=80
+RECEIVE sku=B qty=10 unit_cost=80
+RECEIVE sku=C qty=8 unit_cost=120
+RECEIVE sku=D qty=4 unit_cost=40
+SELL sku=A qty=5 price=200
+SELL sku=B qty=5 price=200
+SELL sku=C qty=2 price=300
+SELL sku=D qty=3 price=100
+REPORT top=4
+FILTER max_stock=2 sort=stock
+EXIT

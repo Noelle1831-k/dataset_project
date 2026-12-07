@@ -1,0 +1,17 @@
+OK ROUTE id=M0 mode=car cost=10212 time=144 score=412 over=1
+OK ROUTE id=M1 mode=rail cost=7835 time=86 score=503 over=1
+OK ROUTE id=M2 mode=bus cost=6437 time=304 score=349 over=1
+OK ROUTE id=M3 mode=air cost=26820 time=121 score=446 over=1
+PLAN 4
+PICK 1 id=M1 mode=rail cost=7835 time=86 score=503
+PICK 2 id=M3 mode=air cost=26820 time=121 score=446
+PICK 3 id=M0 mode=car cost=10212 time=144 score=412
+PICK 4 id=M2 mode=bus cost=6437 time=304 score=349
+FILTER 2
+ITEM id=M2 mode=bus cost=6437 time=304 score=349
+ITEM id=M1 mode=rail cost=7835 time=86 score=503
+REPORT count=4 total_cost=51304 mean_cost=12826 median_cost=9023 p90_cost=26820 min_cost=6437 max_cost=26820 over_budget=4 modes=car:1,rail:1,bus:1,air:1
+MODE car count=1 mean_cost=10212
+MODE rail count=1 mean_cost=7835
+MODE bus count=1 mean_cost=6437
+MODE air count=1 mean_cost=26820

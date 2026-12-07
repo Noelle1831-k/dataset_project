@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p271_sportmatch_predictor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two fixtures, predict both, report one."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One complete match lifecycle through every aggregate."
+    },
+    {
+      "id": "03_func_lifecycle_guards",
+      "tag": "functional",
+      "in_file": "cases/03_func_lifecycle_guards.in",
+      "out_file": "cases/03_func_lifecycle_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise PENDING/PREDICTED/RESOLVED transitions and their guards."
+    },
+    {
+      "id": "04_func_predict_model",
+      "tag": "functional",
+      "in_file": "cases/04_func_predict_model.in",
+      "out_file": "cases/04_func_predict_model.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Probability sweep reaching each pick branch and the HOME-first tie rule."
+    },
+    {
+      "id": "05_func_result_scoring",
+      "tag": "functional",
+      "in_file": "cases/05_func_result_scoring.in",
+      "out_file": "cases/05_func_result_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Accuracy score and hit flag across all three outcome branches."
+    },
+    {
+      "id": "06_func_report_views",
+      "tag": "functional",
+      "in_file": "cases/06_func_report_views.in",
+      "out_file": "cases/06_func_report_views.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "PROB PENDING vs probed triple, PICK=NONE vs named pick."
+    },
+    {
+      "id": "07_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_sort.in",
+      "out_file": "cases/07_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate scan plus descending probability ordering and id tie-break."
+    },
+    {
+      "id": "08_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_ties.in",
+      "out_file": "cases/08_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K truncation, empty range and deterministic score ties."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot replay after chained mutations, including ERR NO_HISTORY."
+    },
+    {
+      "id": "10_func_cross_state_recompute",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state_recompute.in",
+      "out_file": "cases/10_func_cross_state_recompute.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "PREDICT -> FEATURE -> PREDICT recompute, then resolve and aggregate."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines ignored; empty aggregates stay well formed."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "0/1000 forms, 500 advantage, 0/99 goals, 0/10000 floors, k 1/1000."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed tokens rejected by bounded decoding; zero predicate still predicts."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One entity aggregates, duplicate probabilities and K larger than rows."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trailing EXIT argument errors then halts; later lines never execute."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "continue on blanks, alternating valid/invalid lines, QUIT terminates."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing/extra args, non-numeric tokens and unknown verbs, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, unknown sport, bad team chars, missing ids and closed state."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scale run with 540 deterministic commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Churn run with 463 deterministic commands."
+    }
+  ]
+}

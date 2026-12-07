@@ -1,0 +1,11 @@
+OK ADD path=/one size=7
+OK ADD path=/two size=11
+OK UPDATE path=/one size=7000000
+ALERT path=/one threshold=1000000
+OK REMOVE path=/two
+OK ROLLBACK steps=1 restored=1
+OK FILTER count=1
+ITEM path=/two size=11 kind=DIR
+OK TOP count=1
+ITEM path=/one size=7000000 kind=FILE
+OK REPORT entries=2 total=7000011 mean=3500005 median=3500005 largest=/one

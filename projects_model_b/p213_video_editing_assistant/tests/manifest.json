@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p213_video_editing_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty report followed by one registration and summary."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command CRUD, rollback and query workflow."
+    },
+    {
+      "id": "03_func_actions",
+      "tag": "functional",
+      "in_file": "cases/03_func_actions.in",
+      "out_file": "cases/03_func_actions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every edit-action priority branch is exercised."
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated recomputation and an empty update."
+    },
+    {
+      "id": "05_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_rollback_chain.in",
+      "out_file": "cases/05_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback chain restores prior snapshots."
+    },
+    {
+      "id": "06_func_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter.in",
+      "out_file": "cases/06_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quality, duration, action and empty predicate filters."
+    },
+    {
+      "id": "07_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_sort_ties.in",
+      "out_file": "cases/07_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stable id tie-breaks across every sort mode."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Metric ranking, ascending order and oversized K."
+    },
+    {
+      "id": "09_func_journal",
+      "tag": "functional",
+      "in_file": "cases/09_func_journal.in",
+      "out_file": "cases/09_func_journal.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Journal depth and branch truncation."
+    },
+    {
+      "id": "10_func_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_report.in",
+      "out_file": "cases/10_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, even median, p90 and modal-action rollups."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input, empty filter and empty report."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact <, <=, >= and priority threshold sweeps."
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, maximum, negative and inverted-bound inputs."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One clip, K edges and no-value update."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits remaining stdin lines."
+    },
+    {
+      "id": "16_cf_recovery_loop",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_recovery_loop.in",
+      "out_file": "cases/16_cf_recovery_loop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and loop continuation after errors."
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, malformed pairs and bad enums followed by recovery."
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors, duplicate ids and unavailable rollback recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "More than 500 deterministic mixed mutations and queries."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove and rollback churn."
+    }
+  ]
+}

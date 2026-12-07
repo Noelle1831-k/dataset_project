@@ -1,0 +1,12 @@
+ROLLBACK n=1
+REGISTER id=x dur=50000 quality=50 motion=50 tilt=50
+REGISTER id=x dur=60000 quality=70 motion=40 tilt=50
+UPDATE id=none quality=90
+REMOVE id=none
+ROLLBACK n=99
+UPDATE id=x quality=50 motion=50 tilt=50
+REMOVE id=x
+ROLLBACK n=2
+ROLLBACK n=1
+REPORT
+EXIT
