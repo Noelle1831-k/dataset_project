@@ -1,0 +1,18 @@
+OK DEF one
+OK PUSH one 1 1
+TRACK one Solo neon rate=44100 zoom=100 pan=0 rot=0
+METRIC count=1 peak=1 energy=1 mean=1 rms=1 zcr=0 crest=1000 median=1
+WAVE one A
+OK DEF two
+OK DEF three
+OK PUSH two 1 1
+OK PUSH three 1 1
+TOP 3
+1 one Solo energy=1 peak=1 rms=1
+2 three Echo2 energy=0 peak=0 rms=0
+3 two Echo energy=0 peak=0 rms=0
+STATS tracks=3 samples=3 energy=1 peak=1 avg_count=1 top=one
+OK UNDO PUSH three
+OK UNDO PUSH two
+OK UNDO DEF three
+ERR NOT_FOUND

@@ -1,0 +1,16 @@
+STAT ghost
+COL ghost a int
+CONV ghost csv *
+DS live csv
+COL live p int
+ROW live 4
+SET live 3 p 1
+SET live 0 q 1
+SET live 0 p nope
+DELROW live 2
+TOP live p 2 desc
+CONV live xml *
+SORT live p asc
+UNDO 1
+CONV live csv *
+STAT live

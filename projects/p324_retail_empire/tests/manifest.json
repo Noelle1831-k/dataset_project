@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p324_retail_empire",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, two products, one tick and a stats snapshot"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "price change, restock, campaign, tick and undo"
+    },
+    {
+      "id": "03_func_catalog_price",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_price.in",
+      "out_file": "cases/03_func_catalog_price.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "catalog construction and repeated repricing"
+    },
+    {
+      "id": "04_func_restock_buy",
+      "tag": "functional",
+      "in_file": "cases/04_func_restock_buy.in",
+      "out_file": "cases/04_func_restock_buy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "restocking within and beyond free capacity"
+    },
+    {
+      "id": "05_func_market_awareness",
+      "tag": "functional",
+      "in_file": "cases/05_func_market_awareness.in",
+      "out_file": "cases/05_func_market_awareness.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "campaign spend, awareness cap and decay"
+    },
+    {
+      "id": "06_func_demand_curve",
+      "tag": "functional",
+      "in_file": "cases/06_func_demand_curve.in",
+      "out_file": "cases/06_func_demand_curve.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "price relative to fair value drives demand"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "consecutive undo frames and empty stack"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal revenue resolves by sold then ascending sku"
+    },
+    {
+      "id": "09_func_category_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_category_filter.in",
+      "out_file": "cases/09_func_category_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ranking restricted to a category"
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-tick aggregate accounting identity"
+    },
+    {
+      "id": "21_func_loss_making",
+      "tag": "functional",
+      "in_file": "cases/21_func_loss_making.in",
+      "out_file": "cases/21_func_loss_making.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "below-cost pricing yields negative gross profit"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stdin exits zero with no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity exactly full and price exactly at fair value"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero cash, zero stock and negative arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single product, oversized k and undo with no frames"
+    },
+    {
+      "id": "22_edge_awareness_cap",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_awareness_cap.in",
+      "out_file": "cases/22_edge_awareness_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "awareness clamps at 200 and decays after each tick"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guards before INIT and an early QUIT skip trailing input"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tick loop skips empty shelves and zero demand"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown verbs, wrong arity, bad integers and ranges"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain rejections followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic chained commands over twenty product lines"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add, price, restock, campaign, tick, undo, rank and stats"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+OK ADD alpha score=8225
+OK ADD beta score=5200
+OK UPDATE beta cov=9000 score=6325
+STATS cov count=2 sum=17200 mean=8600 median=8600 min=8200 max=9000
+REPORT count=2 mean_score=7275 gradeA=0 gradeB=1 gradeC=1 gradeD=0 gradeF=0 worst=beta best=alpha
+RECOMMEND beta 4
+- FIX_STYLE gain=1125
+- SPLIT_MODULE gain=400
+- DEDUPE gain=375
+- ADD_TESTS gain=250
+OK UNDO UPDATE beta
+MOD beta beta loc=900 cx=32 dup=6000 cov=4500 style=18 score=5200 grade=D flags=COMPLEXITY_HIGH,COVERAGE_LOW,DUP_HIGH,STYLE_DEBT
+RANK 2
+#1 alpha score=8225 grade=B
+#2 beta score=5200 grade=D

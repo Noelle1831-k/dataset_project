@@ -1,0 +1,24 @@
+OK DEF x1
+OK DEF x2
+OK PUSH x1 3 3
+OK PUSH x2 3 3
+TRACK x1 A neon rate=44100 zoom=100 pan=0 rot=0
+METRIC count=3 peak=30 energy=1400 mean=20 rms=21 zcr=0 crest=1428 median=20
+WAVE x1 AAA
+TRACK x2 B mono rate=44100 zoom=100 pan=0 rot=0
+METRIC count=3 peak=30 energy=1400 mean=-20 rms=21 zcr=0 crest=1428 median=-20
+WAVE x2 aaa
+OK VIEW x2 700 2 180
+OK PUSH x1 1 4
+TOP 2
+1 x1 A energy=100001400 peak=10000 rms=5000
+2 x2 B energy=1400 peak=30 rms=21
+OK DROP x1
+STATS tracks=1 samples=3 energy=1400 peak=30 avg_count=3 top=x2
+OK UNDO DROP x1
+TRACK x1 A neon rate=44100 zoom=100 pan=0 rot=0
+METRIC count=4 peak=10000 energy=100001400 mean=2515 rms=5000 zcr=0 crest=2000 median=25
+WAVE x1 AAAD
+TRACK x2 B mono rate=44100 zoom=700 pan=2 rot=180
+METRIC count=3 peak=30 energy=1400 mean=-20 rms=21 zcr=0 crest=1428 median=-20
+WAVE x2 A

@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p296_music_soundwave_visualizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one track, append samples, inspect metrics and quit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two tracks, views, ranking and aggregate stats before EOF."
+    },
+    {
+      "id": "03_func_def_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_def_show.in",
+      "out_file": "cases/03_func_def_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty track reporting uses zero metrics and the empty wave marker."
+    },
+    {
+      "id": "04_func_push_metrics",
+      "tag": "functional",
+      "in_file": "cases/04_func_push_metrics.in",
+      "out_file": "cases/04_func_push_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed extremes and an even median exercise mean, rms and crest."
+    },
+    {
+      "id": "05_func_view_transform",
+      "tag": "functional",
+      "in_file": "cases/05_func_view_transform.in",
+      "out_file": "cases/05_func_view_transform.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zoom, pan and rotation alter the rendered column projection."
+    },
+    {
+      "id": "06_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_top_ranking.in",
+      "out_file": "cases/06_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal energies fall back to peak and then lexicographic id order."
+    },
+    {
+      "id": "07_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_stack.in",
+      "out_file": "cases/07_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores previous view settings and earlier push lengths."
+    },
+    {
+      "id": "08_func_drop_restore",
+      "tag": "functional",
+      "in_file": "cases/08_func_drop_restore.in",
+      "out_file": "cases/08_func_drop_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dropping then undoing a delete restores samples and view state."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregates track count, sample total, energy, peak and champion."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved updates keep each track's metrics independent."
+    },
+    {
+      "id": "11_func_wave_render",
+      "tag": "functional",
+      "in_file": "cases/11_func_wave_render.in",
+      "out_file": "cases/11_func_wave_render.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wave columns cross every amplitude bucket after downsampling."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Only blank and whitespace lines arrive, so nothing is printed."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive limits for rate, amplitude, zoom, pan, rotation and k."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All-zero, all-negative and exact -10000 sample streams."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-sample tracks, duplicate energies and a large k request."
+    },
+    {
+      "id": "16_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_capacity.in",
+      "out_file": "cases/16_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Track slot limit and the 512 sample limit report ERR FULL."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject malformed prefixes before any state changes."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long push batches, repeated undo and empty-result loops."
+    },
+    {
+      "id": "19_cf_short_circuit",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_short_circuit.in",
+      "out_file": "cases/19_cf_short_circuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid and invalid tokens exercise compound guards."
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, integer syntax, unknown command and lowercase recovery."
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid commands that still mutate state."
+    },
+    {
+      "id": "22_err_history_empty",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_history_empty.in",
+      "out_file": "cases/22_err_history_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo exhaustion reports history_empty and later mutations recover."
+    },
+    {
+      "id": "23_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/23_stress_scale.in",
+      "out_file": "cases/23_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred mixed commands over sixteen tracks at scale."
+    },
+    {
+      "id": "24_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/24_stress_adversarial_churn.in",
+      "out_file": "cases/24_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/push/view/drop/undo plus invalid payloads."
+    }
+  ]
+}

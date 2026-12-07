@@ -1,0 +1,16 @@
+DS left tsv
+COL left key int
+COL left memo str
+ROW left 1 one
+ROW left 2 two
+ROW left 3 three
+DS right xml
+COL right key int
+COL right score int
+ROW right 1 40
+ROW right 2 90
+CONV left csv key,memo
+SORT right score desc
+TOP left key 2 desc
+UNDO 1
+STAT right

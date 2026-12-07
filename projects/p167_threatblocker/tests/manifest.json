@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p167_threatblocker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic add/list/stats/top/scan with QUIT short circuit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full lifecycle workflow including toggle and repeated undo"
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "distinct insertions and ordered listing"
+    },
+    {
+      "id": "04_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_delete.in",
+      "out_file": "cases/04_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update then delete transitions shrink the store"
+    },
+    {
+      "id": "05_func_scan_match",
+      "tag": "functional",
+      "in_file": "cases/05_func_scan_match.in",
+      "out_file": "cases/05_func_scan_match.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact hits threshold comparison across categories"
+    },
+    {
+      "id": "06_func_scan_multi",
+      "tag": "functional",
+      "in_file": "cases/06_func_scan_multi.in",
+      "out_file": "cases/06_func_scan_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi segment payload with dedupe and 10000 score clamp"
+    },
+    {
+      "id": "07_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ties.in",
+      "out_file": "cases/07_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "risk ties broken by ascending id and top-k overflow"
+    },
+    {
+      "id": "08_func_stats_mixed",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_mixed.in",
+      "out_file": "cases/08_func_stats_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "odd count median and enabled rate basis points"
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo restores successive snapshots including after re-add"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mutations change later scan results deterministically"
+    },
+    {
+      "id": "11_func_toggle_matrix",
+      "tag": "functional",
+      "in_file": "cases/11_func_toggle_matrix.in",
+      "out_file": "cases/11_func_toggle_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "enable flag participates in scan, list, stats and risk"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace only lines are ignored before empty-store queries"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "severity 1/100 and category 1/5 range edges plus exact hit equality"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zeros, negatives, plus-signed id and TOP zero handling"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single rule store then exact risk tie pair"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command, lowercase verbs and quit early exit"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scan loop skips non-matching segments and disabled rules"
+    },
+    {
+      "id": "18_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating.in",
+      "out_file": "cases/18_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating success and failure paths keep state coherent"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed command arities and payload shapes"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain validation errors followed by valid recovery commands"
+    },
+    {
+      "id": "21_err_capacity_full",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_capacity_full.in",
+      "out_file": "cases/21_err_capacity_full.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity of 64 rules enforced then freed by delete"
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed operations with capacity churn"
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "260 interleaved add/update/delete/undo/query operations"
+    }
+  ]
+}

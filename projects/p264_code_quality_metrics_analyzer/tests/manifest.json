@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p264_code_quality_metrics_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add three modules, inspect one and list all."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full add-update-stats-report-undo cycle."
+    },
+    {
+      "id": "03_func_add_show_delete",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_show_delete.in",
+      "out_file": "cases/03_func_add_show_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD lifecycle with delete and re-add."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every update alias mutates score deterministically."
+    },
+    {
+      "id": "05_func_list_threshold_limit",
+      "tag": "functional",
+      "in_file": "cases/05_func_list_threshold_limit.in",
+      "out_file": "cases/05_func_list_threshold_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threshold filtering and limit truncation."
+    },
+    {
+      "id": "06_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_tiebreak.in",
+      "out_file": "cases/06_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-metric modules break ties by ascending id."
+    },
+    {
+      "id": "07_func_stats_fields",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_fields.in",
+      "out_file": "cases/07_func_stats_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregates across all six numeric fields."
+    },
+    {
+      "id": "08_func_scan_ranges",
+      "tag": "functional",
+      "in_file": "cases/08_func_scan_ranges.in",
+      "out_file": "cases/08_func_scan_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range scans per field and bound errors."
+    },
+    {
+      "id": "09_func_recommend_gains",
+      "tag": "functional",
+      "in_file": "cases/09_func_recommend_gains.in",
+      "out_file": "cases/09_func_recommend_gains.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remediation priorities from composite deltas."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three nested mutations replay in reverse order."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input terminates cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact grade and flag threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero floors, maxima, signs and overflow rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One record, then duplicate metrics tied by id."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits the stream, blanks ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed case verbs, aliases and invalid noise."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed verbs and arities never abort the loop."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery traffic."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 500+ command mixed workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "120-step add/update/del/undo/query churn."
+    },
+    {
+      "id": "21_edge_capacity_overflow",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_capacity_overflow.in",
+      "out_file": "cases/21_edge_capacity_overflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "256-module ceiling, overflow and slot reuse."
+    },
+    {
+      "id": "22_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/22_func_cross_command_state.in",
+      "out_file": "cases/22_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mutations observed through every read command."
+    }
+  ]
+}

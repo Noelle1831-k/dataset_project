@@ -1,0 +1,24 @@
+OK ADD x1 score=7962
+OK ADD x2 score=8887
+STATS score count=2 sum=16849 mean=8424 median=8424 min=7962 max=8887
+SCAN 2
+MOD x1 a loc=800 cx=14 dup=2600 cov=7600 style=7 score=7962 grade=B flags=NONE
+MOD x2 b loc=640 cx=9 dup=1100 cov=8300 style=3 score=8887 grade=A flags=NONE
+OK UPDATE x1 cov=9800 score=8512
+STATS score count=2 sum=17399 mean=8699 median=8699 min=8512 max=8887
+SCAN 1
+MOD x1 a loc=800 cx=14 dup=2600 cov=9800 style=7 score=8512 grade=A flags=NONE
+LIST 2
+MOD x2 b loc=640 cx=9 dup=1100 cov=8300 style=3 score=8887 grade=A flags=NONE
+MOD x1 a loc=800 cx=14 dup=2600 cov=9800 style=7 score=8512 grade=A flags=NONE
+RANK 2
+#1 x2 score=8887 grade=A
+#2 x1 score=8512 grade=A
+OK DEL x2
+STATS score count=1 sum=8512 mean=8512 median=8512 min=8512 max=8512
+OK UNDO DEL x2
+STATS score count=2 sum=17399 mean=8699 median=8699 min=8512 max=8887
+LIST 2
+MOD x2 b loc=640 cx=9 dup=1100 cov=8300 style=3 score=8887 grade=A flags=NONE
+MOD x1 a loc=800 cx=14 dup=2600 cov=9800 style=7 score=8512 grade=A flags=NONE
+REPORT count=2 mean_score=8699 gradeA=2 gradeB=0 gradeC=0 gradeD=0 gradeF=0 worst=x1 best=x2

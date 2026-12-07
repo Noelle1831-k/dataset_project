@@ -1,0 +1,21 @@
+OK ADD c1 score=9925
+OK ADD c2 score=8800
+ERR SYNTAX
+MOD c1 alpha loc=100 cx=3 dup=0 cov=10000 style=0 score=9925 grade=A flags=NONE
+MOD c2 beta loc=200 cx=9 dup=900 cov=8000 style=4 score=8800 grade=A flags=NONE
+OK DEL c2
+ERR NO_ENTITY
+OK ADD c2 score=8800
+LIST 2
+MOD c1 alpha loc=100 cx=3 dup=0 cov=10000 style=0 score=9925 grade=A flags=NONE
+MOD c2 beta loc=200 cx=9 dup=900 cov=8000 style=4 score=8800 grade=A flags=NONE
+OK UPDATE c2 cov=9500 score=9175
+ERR BAD_ARG
+STATS cov count=2 sum=19500 mean=9750 median=9750 min=9500 max=10000
+OK UNDO UPDATE c2
+STATS cov count=2 sum=18000 mean=9000 median=9000 min=8000 max=10000
+RANK 2
+#1 c1 score=9925 grade=A
+#2 c2 score=8800 grade=A
+RECOMMEND c1 1
+- SPLIT_MODULE gain=50

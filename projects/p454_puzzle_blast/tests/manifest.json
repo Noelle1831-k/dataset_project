@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p454_puzzle_blast",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, inspect, move once and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Moves, rollback, hint and statistics workflow."
+    },
+    {
+      "id": "03_func_queries",
+      "tag": "functional",
+      "in_file": "cases/03_func_queries.in",
+      "out_file": "cases/03_func_queries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every read-only query form on one board."
+    },
+    {
+      "id": "04_func_cascades",
+      "tag": "functional",
+      "in_file": "cases/04_func_cascades.in",
+      "out_file": "cases/04_func_cascades.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated legal moves exercise gravity and refill cascades."
+    },
+    {
+      "id": "05_func_scoring_level",
+      "tag": "functional",
+      "in_file": "cases/05_func_scoring_level.in",
+      "out_file": "cases/05_func_scoring_level.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Low target forces target crossing, bonus moves and level growth."
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshots restore board, counters and score together."
+    },
+    {
+      "id": "07_func_best_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_best_ranking.in",
+      "out_file": "cases/07_func_best_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K candidate ranking with deterministic coordinate ties."
+    },
+    {
+      "id": "08_func_reinit_reset",
+      "tag": "functional",
+      "in_file": "cases/08_func_reinit_reset.in",
+      "out_file": "cases/08_func_reinit_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reinitialization resets score and undo history."
+    },
+    {
+      "id": "09_func_query_after_moves",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_after_moves.in",
+      "out_file": "cases/09_func_query_after_moves.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries track a changing board; undo re-exposes prior cells."
+    },
+    {
+      "id": "10_func_state_transitions",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_transitions.in",
+      "out_file": "cases/10_func_state_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exhaust one move into OVER, reject play, then undo back to PLAY."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only lines produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum legal dimensions, colors, moves and targets."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-range numeric arguments recover cleanly."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A tiny board stresses tied rankings and one surviving path."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream immediately; trailing commands are ignored."
+    },
+    {
+      "id": "16_cf_loop_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_recovery.in",
+      "out_file": "cases/16_cf_loop_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating rejected and accepted swaps with rollback and guards."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed verbs and argument counts are followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad cells, bad colors, no-match and empty undo then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four large-board epochs with hundreds of moves, scans and reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fifty reinitializations interleave moves, rejected swaps, undos and queries."
+    }
+  ]
+}

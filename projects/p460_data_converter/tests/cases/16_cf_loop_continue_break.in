@@ -1,0 +1,25 @@
+DS loop csv
+COL loop v int
+COL loop s str
+ROW loop 4 s0
+ROW loop -3 s1
+ROW loop 0 s0
+ROW loop 8 s0
+ROW loop -3 s1
+ROW loop 2 s2
+ROW loop 8 s0
+ROW loop 0 s0
+ROW loop -9 s3
+ROW loop 2 s2
+SORT loop v asc
+TOP loop v 10 desc
+TOP loop s 3 asc
+SORT loop s desc
+SORT loop v desc
+TOP loop v 0 asc
+CONV loop json s,v
+STAT loop
+DELROW loop 3
+TOP loop v 2 desc
+UNDO
+TOP loop v 2 desc

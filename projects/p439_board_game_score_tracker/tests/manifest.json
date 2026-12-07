@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p439_board_game_score_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize two players, score them, query, rank, and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Configure a bonus rule, score three players, rank, and undo a batch."
+    },
+    {
+      "id": "03_func_init_score",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_score.in",
+      "out_file": "cases/03_func_init_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Start a second game session and verify that state and history reset."
+    },
+    {
+      "id": "04_func_rule_bonus",
+      "tag": "functional",
+      "in_file": "cases/04_func_rule_bonus.in",
+      "out_file": "cases/04_func_rule_bonus.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise threshold bonus, non-qualifying scores, and rule disable."
+    },
+    {
+      "id": "05_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_ties.in",
+      "out_file": "cases/05_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All players tie on total and must be ordered by ascending name."
+    },
+    {
+      "id": "06_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_replay.in",
+      "out_file": "cases/06_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo a score batch across a rule transition, then replay and inspect."
+    },
+    {
+      "id": "07_func_query_median",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_median.in",
+      "out_file": "cases/07_func_query_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Query one middle-ranked player and compute an odd-count median."
+    },
+    {
+      "id": "08_func_negative_scores",
+      "tag": "functional",
+      "in_file": "cases/08_func_negative_scores.in",
+      "out_file": "cases/08_func_negative_scores.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative scores, a negative threshold, best-score floors, and rank."
+    },
+    {
+      "id": "09_func_multi_game",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_game.in",
+      "out_file": "cases/09_func_multi_game.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reinitialize into a different game and confirm fresh history and scores."
+    },
+    {
+      "id": "10_func_even_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_even_median.in",
+      "out_file": "cases/10_func_even_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even player count uses the lower median and truncating integer mean."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only lines are ignored and QUIT still exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact threshold equality, just-below values, and a negative rule."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative extreme, positive extreme, and signed aggregate mean."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum player count, zero scores, top-one ranking, and lower median."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject pre-init queries and a missing player before recovery."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and unknown lines are skipped while later commands continue."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, duplicate names, overflow, and invalid numbers are recoverable."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are followed by valid events and a second clean session."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A 680-command deterministic mixed workload over six players."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved score, undo, rule, rank, query, and stats churn over eight players."
+    }
+  ]
+}

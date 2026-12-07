@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p437_transportation_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic add, rank, stats and history"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "plan then undo then stats workflow"
+    },
+    {
+      "id": "03_func_plan_cheapest",
+      "tag": "functional",
+      "in_file": "cases/03_func_plan_cheapest.in",
+      "out_file": "cases/03_func_plan_cheapest.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cheapest multi-hop itinerary search"
+    },
+    {
+      "id": "04_func_plan_constraints",
+      "tag": "functional",
+      "in_file": "cases/04_func_plan_constraints.in",
+      "out_file": "cases/04_func_plan_constraints.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duration and budget pruning edges"
+    },
+    {
+      "id": "05_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_tiebreak.in",
+      "out_file": "cases/05_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rank score and tie-break ordering"
+    },
+    {
+      "id": "06_func_stats_even",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats_even.in",
+      "out_file": "cases/06_func_stats_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate stats with even median and outliers"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained undo of add, update and delete"
+    },
+    {
+      "id": "08_func_cache_invalidation",
+      "tag": "functional",
+      "in_file": "cases/08_func_cache_invalidation.in",
+      "out_file": "cases/08_func_cache_invalidation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "adjacency refresh after mutations"
+    },
+    {
+      "id": "09_func_normalize",
+      "tag": "functional",
+      "in_file": "cases/09_func_normalize.in",
+      "out_file": "cases/09_func_normalize.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "case-insensitive commands, nodes and modes"
+    },
+    {
+      "id": "10_func_rank_window",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_window.in",
+      "out_file": "cases/10_func_rank_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rank window sizes and mode filters"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace-only input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive limits and one-past ranges"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero costs and negative arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single route and exact duplicate metrics"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "quit terminates stream and blank lines skip"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "invalid injections inside add loops"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and numeric syntax failures then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate, mode, range and missing-id recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 command scale run with graph search"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved mutation, undo and query churn"
+    }
+  ]
+}
