@@ -1,0 +1,21 @@
+INIT size=9 start=4,4 goal=8,4
+PLACE id=m0 x=4 y=4 dir=R
+ROTATE id=m0 steps=2
+ROTATE id=m0 steps=2
+PLACE id=m1 x=5 y=4 dir=R
+PLACE id=m2 x=6 y=4 dir=R
+PLACE id=m3 x=7 y=4 dir=R
+STEP n=6
+EVAL
+QUERY sort=x limit=2
+RANK k=2
+STATS
+UNDO n=2
+STATE
+REMOVE id=m3
+QUERY dir=R
+PLACE id=m4 x=7 y=4 dir=U
+STEP n=3
+STATE
+EVAL
+EXIT

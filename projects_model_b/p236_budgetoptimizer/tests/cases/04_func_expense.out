@@ -1,0 +1,11 @@
+OK CATEGORY name=food budget=1000
+OK CATEGORY name=rent budget=5000
+OK EXPENSE name=food amount=100 day=1 spent=100 remaining=900 status=under
+OK EXPENSE name=food amount=200 day=2 spent=300 remaining=700 status=under
+OK EXPENSE name=food amount=700 day=3 spent=1000 remaining=0 status=exact
+OK EXPENSE name=rent amount=6000 day=4 spent=6000 remaining=0 status=over
+OK EXPENSE name=rent amount=1 day=5 spent=6001 remaining=0 status=over
+RESULT count=1
+ROW name=rent budget=5000 spent=6001 util=12002 status=over count=2
+REPORT cats=2 income=0 budget=6000 spent=7001 remaining=-7001 util=11668 median=3000 p90=1000 over=1
+ADVICE name=rent overspend=1001 cut=1001

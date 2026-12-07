@@ -1,0 +1,10 @@
+OK REGISTER file=F1 open=0 risk=0 rev=1
+OK REGISTER file=F2 open=0 risk=0 rev=2
+OK RAISE issue=I1 file=F1 weight=10 rev=3
+OK RAISE issue=I2 file=F2 weight=90 rev=4
+FIND issue=I1 file=F1 rule=STYLE severity=LOW line=1
+FIND issue=I2 file=F2 rule=BUGS severity=CRITICAL line=1000000
+END FIND count=2
+ERR RANGE
+ERR RANGE
+REPORT files=2 issues=2 risk=100 median=50 p90=90 critical=1 rev=4

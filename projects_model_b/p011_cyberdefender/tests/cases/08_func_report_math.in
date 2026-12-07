@@ -1,0 +1,13 @@
+REGISTER id=R1 severity=1 confidence=0 source=net
+REGISTER id=R2 severity=2 confidence=0 source=host
+REGISTER id=R3 severity=3 confidence=0 source=cloud
+UPDATE R2 status=MITIGATED
+UPDATE R3 status=IGNORED
+REGISTER id=R4 severity=4 confidence=0 source=net
+REGISTER id=R5 severity=5 confidence=0 source=host
+REPORT
+REGISTER id=R6 severity=4 confidence=8500 source=net
+REPORT
+UPDATE R6 status=IGNORED
+REPORT
+EXIT

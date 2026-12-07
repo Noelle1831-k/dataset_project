@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p092_board_game_event_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one event and game, join two players, plan and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Planning, undo and replanning across a small event."
+    },
+    {
+      "id": "03_func_event_catalog",
+      "tag": "functional",
+      "in_file": "cases/03_func_event_catalog.in",
+      "out_file": "cases/03_func_event_catalog.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Event catalog creation, duplicate rejection and empty report."
+    },
+    {
+      "id": "04_func_game_catalog",
+      "tag": "functional",
+      "in_file": "cases/04_func_game_catalog.in",
+      "out_file": "cases/04_func_game_catalog.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Game catalog flags, tie-ready ordering and reversed player range."
+    },
+    {
+      "id": "05_func_join_membership",
+      "tag": "functional",
+      "in_file": "cases/05_func_join_membership.in",
+      "out_file": "cases/05_func_join_membership.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unique attendance, duplicate member and capacity branches."
+    },
+    {
+      "id": "06_func_plan_policy",
+      "tag": "functional",
+      "in_file": "cases/06_func_plan_policy.in",
+      "out_file": "cases/06_func_plan_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Player range, duration and duplicate-game plan guard clauses."
+    },
+    {
+      "id": "07_func_cancel_attendee",
+      "tag": "functional",
+      "in_file": "cases/07_func_cancel_attendee.in",
+      "out_file": "cases/07_func_cancel_attendee.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Attendee removal keeps planned sessions while reports recount guests."
+    },
+    {
+      "id": "08_func_cancel_plan",
+      "tag": "functional",
+      "in_file": "cases/08_func_cancel_plan.in",
+      "out_file": "cases/08_func_cancel_plan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cancel plan removes its journal record; undo follows surviving stack."
+    },
+    {
+      "id": "09_func_report_recommend",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_recommend.in",
+      "out_file": "cases/09_func_report_recommend.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recommendation filters and stable complexity/minutes/id ordering."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-deep rollback chain and empty-stack recovery."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lookup failures before state exists and reports for an empty event."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive lower and upper bounds for every numeric domain field."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zeros, negatives and out-of-range extremes rejected; signed valid input accepted."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-player eligibility plus duplicate sort keys resolved by game id."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop and discards all later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and failures continue; QUIT breaks the input loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing, duplicate, unknown and non key=value arguments plus unknown command."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands in the same session."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "636 deterministic commands mix creation, attendance, plans, reports and churn."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved attendance, plan, cancel, undo and filtered report cycles."
+    }
+  ]
+}

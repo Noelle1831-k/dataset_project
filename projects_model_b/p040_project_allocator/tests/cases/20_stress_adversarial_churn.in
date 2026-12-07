@@ -1,0 +1,622 @@
+INIT budget=20000 deadline=45
+ROLE name=crew0 skill=2 rate=0
+ROLE name=crew1 skill=3 rate=1
+ROLE name=crew2 skill=4 rate=2
+ROLE name=crew3 skill=5 rate=3
+ROLE name=crew4 skill=6 rate=4
+ROLE name=crew5 skill=7 rate=0
+ROLE name=crew6 skill=8 rate=1
+ROLE name=crew7 skill=2 rate=2
+ASSIGN id=w00 role=crew0 effort=2 priority=1 dep=-
+ASSIGN id=w01 role=crew1 effort=13 priority=2 dep=-
+ASSIGN id=w02 role=crew2 effort=24 priority=3 dep=-
+ASSIGN id=w03 role=crew3 effort=35 priority=4 dep=-
+ASSIGN id=w04 role=crew4 effort=46 priority=5 dep=-
+ASSIGN id=w05 role=crew5 effort=57 priority=1 dep=w00
+ASSIGN id=w06 role=crew6 effort=8 priority=2 dep=w01
+ASSIGN id=w07 role=crew7 effort=19 priority=3 dep=w02
+ASSIGN id=w08 role=crew0 effort=30 priority=4 dep=w03
+ASSIGN id=w09 role=crew1 effort=41 priority=5 dep=w04
+ASSIGN id=w10 role=crew2 effort=52 priority=1 dep=w05
+ASSIGN id=w11 role=crew3 effort=3 priority=2 dep=w06
+ASSIGN id=w12 role=crew4 effort=14 priority=3 dep=w07
+ASSIGN id=w13 role=crew5 effort=25 priority=4 dep=w08
+ASSIGN id=w14 role=crew6 effort=36 priority=5 dep=w09
+ASSIGN id=w15 role=crew7 effort=47 priority=1 dep=w10
+ASSIGN id=w16 role=crew0 effort=58 priority=2 dep=w11
+ASSIGN id=w17 role=crew1 effort=9 priority=3 dep=w12
+ASSIGN id=w18 role=crew2 effort=20 priority=4 dep=w13
+ASSIGN id=w19 role=crew3 effort=31 priority=5 dep=w14
+ASSIGN id=w20 role=crew4 effort=42 priority=1 dep=w15
+ASSIGN id=w21 role=crew5 effort=53 priority=2 dep=w16
+ASSIGN id=w22 role=crew6 effort=4 priority=3 dep=w17
+ASSIGN id=w23 role=crew7 effort=15 priority=4 dep=w18
+ASSIGN id=w24 role=crew0 effort=26 priority=5 dep=w19
+ASSIGN id=w25 role=crew1 effort=37 priority=1 dep=w20
+ASSIGN id=w26 role=crew2 effort=48 priority=2 dep=w21
+ASSIGN id=w27 role=crew3 effort=59 priority=3 dep=w22
+ASSIGN id=w28 role=crew4 effort=10 priority=4 dep=w23
+ASSIGN id=w29 role=crew5 effort=21 priority=5 dep=w24
+UNDO steps=3
+FILTER id=w07
+ASSIGN id=w30 role=crew6 effort=3 priority=5 dep=w00
+ADVANCE ticks=1
+ASSIGN id=w31 role=crew7 effort=7 priority=3 dep=w03
+FILTER id=w12
+ADVANCE ticks=1
+ASSIGN id=w32 role=crew0 effort=9 priority=1 dep=w31
+ASSIGN id=w33 role=crew1 effort=1 priority=4 dep=w04
+ASSIGN id=w34 role=crew2 effort=27 priority=5 dep=w28
+ADVANCE ticks=1
+FILTER status=done sort=id
+ASSIGN id=w35 role=crew3 effort=29 priority=2 dep=w30
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+ASSIGN id=w36 role=crew4 effort=3 priority=1 dep=w21
+ASSIGN id=w37 role=crew5 effort=29 priority=3 dep=w07
+ADVANCE ticks=1
+ADVANCE ticks=1
+REPORT
+UNDO steps=3
+ASSIGN id=w38 role=crew6 effort=1 priority=1 dep=w31
+FILTER status=done sort=status
+REPORT
+REPORT
+UNDO steps=1
+FILTER status=late sort=remaining
+FILTER status=blocked sort=remaining
+UNDO steps=2
+ASSIGN id=w39 role=crew7 effort=26 priority=1 dep=w04
+ASSIGN id=w40 role=crew0 effort=30 priority=3 dep=w33
+UNDO steps=3
+ADVANCE ticks=1
+ASSIGN id=w41 role=crew1 effort=27 priority=5 dep=w22
+ADVANCE ticks=1
+UNDO steps=2
+UNDO steps=3
+FILTER id=w02
+FILTER id=w06
+ADVANCE ticks=1
+ASSIGN id=w42 role=crew2 effort=19 priority=2 dep=w33
+UNDO steps=3
+REPORT
+ASSIGN id=w43 role=crew3 effort=23 priority=3 dep=w11
+ASSIGN id=w44 role=crew4 effort=1 priority=3 dep=w39
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=1
+ADVANCE ticks=1
+ASSIGN id=w45 role=crew5 effort=4 priority=1 dep=w08
+ADVANCE ticks=1
+REPORT
+UNDO steps=1
+REPORT
+FILTER status=done sort=remaining
+ADVANCE ticks=1
+ASSIGN id=w46 role=crew6 effort=25 priority=3 dep=w21
+ASSIGN id=w47 role=crew7 effort=9 priority=4 dep=w14
+UNDO steps=1
+ASSIGN id=w48 role=crew0 effort=6 priority=4 dep=w25
+FILTER status=late sort=remaining
+ADVANCE ticks=1
+UNDO steps=1
+FILTER status=blocked sort=priority
+FILTER status=blocked sort=remaining
+ADVANCE ticks=1
+FILTER status=done sort=id
+ASSIGN id=w49 role=crew1 effort=16 priority=1 dep=w01
+ADVANCE ticks=1
+ASSIGN id=w50 role=crew2 effort=2 priority=2 dep=w39
+UNDO steps=3
+ASSIGN id=w51 role=crew3 effort=22 priority=2 dep=w09
+ADVANCE ticks=1
+FILTER id=w01
+ASSIGN id=w52 role=crew4 effort=22 priority=1 dep=w29
+FILTER status=blocked sort=priority
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=active sort=remaining
+REPORT
+FILTER status=active sort=priority
+FILTER id=w36
+ADVANCE ticks=1
+REPORT
+UNDO steps=1
+UNDO steps=1
+ADVANCE ticks=1
+ASSIGN id=w53 role=crew5 effort=29 priority=1 dep=w21
+FILTER status=active sort=id
+FILTER status=active sort=remaining
+REPORT
+ASSIGN id=w54 role=crew6 effort=28 priority=1 dep=w12
+REPORT
+UNDO steps=1
+UNDO steps=1
+FILTER status=blocked sort=status
+ASSIGN id=w55 role=crew7 effort=15 priority=5 dep=w40
+FILTER status=blocked sort=id
+REPORT
+UNDO steps=1
+ADVANCE ticks=1
+REPORT
+UNDO steps=1
+UNDO steps=3
+ADVANCE ticks=1
+ADVANCE ticks=1
+REPORT
+FILTER status=blocked sort=status
+FILTER id=w20
+ADVANCE ticks=1
+FILTER status=active sort=status
+UNDO steps=1
+ADVANCE ticks=1
+UNDO steps=1
+FILTER id=w44
+ADVANCE ticks=1
+ADVANCE ticks=1
+ASSIGN id=w56 role=crew0 effort=18 priority=5 dep=w55
+ADVANCE ticks=1
+UNDO steps=3
+ADVANCE ticks=1
+REPORT
+FILTER status=late sort=priority
+FILTER id=w53
+REPORT
+REPORT
+REPORT
+ASSIGN id=w57 role=crew1 effort=5 priority=1 dep=w01
+FILTER status=done sort=status
+UNDO steps=3
+ASSIGN id=w58 role=crew2 effort=1 priority=3 dep=w07
+UNDO steps=3
+FILTER status=late sort=id
+FILTER status=active sort=id
+UNDO steps=1
+REPORT
+REPORT
+REPORT
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=late sort=priority
+UNDO steps=2
+FILTER status=blocked sort=id
+FILTER status=active sort=id
+ADVANCE ticks=1
+FILTER status=late sort=status
+FILTER id=w32
+REPORT
+REPORT
+ADVANCE ticks=1
+ASSIGN id=w59 role=crew3 effort=28 priority=2 dep=w41
+ASSIGN id=w60 role=crew4 effort=3 priority=2 dep=w26
+ASSIGN id=w61 role=crew5 effort=16 priority=4 dep=w33
+ADVANCE ticks=1
+ASSIGN id=w62 role=crew6 effort=18 priority=4 dep=w45
+REPORT
+ADVANCE ticks=1
+UNDO steps=1
+ASSIGN id=w63 role=crew7 effort=1 priority=4 dep=w21
+ADVANCE ticks=1
+FILTER status=active sort=priority
+UNDO steps=2
+FILTER id=w13
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=done sort=id
+UNDO steps=3
+UNDO steps=2
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=blocked sort=priority
+ASSIGN id=w64 role=crew0 effort=8 priority=5 dep=w00
+FILTER status=blocked sort=id
+ASSIGN id=w65 role=crew1 effort=20 priority=4 dep=w04
+FILTER status=blocked sort=status
+FILTER status=done sort=status
+ASSIGN id=w66 role=crew2 effort=16 priority=1 dep=w11
+ADVANCE ticks=1
+FILTER status=blocked sort=remaining
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=late sort=priority
+ADVANCE ticks=1
+FILTER status=late sort=remaining
+ASSIGN id=w67 role=crew3 effort=12 priority=2 dep=w15
+ADVANCE ticks=1
+UNDO steps=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+REPORT
+ASSIGN id=w68 role=crew4 effort=12 priority=1 dep=w49
+ADVANCE ticks=1
+REPORT
+ASSIGN id=w69 role=crew5 effort=10 priority=5 dep=w45
+ADVANCE ticks=1
+ASSIGN id=w70 role=crew6 effort=25 priority=1 dep=w60
+ADVANCE ticks=1
+FILTER status=done sort=priority
+ADVANCE ticks=1
+UNDO steps=3
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=1
+UNDO steps=2
+FILTER status=active sort=id
+ADVANCE ticks=1
+ASSIGN id=w71 role=crew7 effort=13 priority=1 dep=w48
+UNDO steps=2
+ASSIGN id=w72 role=crew0 effort=25 priority=1 dep=w52
+FILTER status=active sort=id
+FILTER status=active sort=remaining
+REPORT
+UNDO steps=2
+ADVANCE ticks=1
+ASSIGN id=w73 role=crew1 effort=1 priority=4 dep=w70
+ADVANCE ticks=1
+FILTER status=done sort=remaining
+ASSIGN id=w74 role=crew2 effort=2 priority=3 dep=w73
+ADVANCE ticks=1
+FILTER status=done sort=id
+UNDO steps=2
+ASSIGN id=w75 role=crew3 effort=19 priority=1 dep=w10
+ASSIGN id=w76 role=crew4 effort=1 priority=5 dep=w55
+FILTER status=active sort=priority
+UNDO steps=3
+UNDO steps=3
+UNDO steps=2
+ADVANCE ticks=1
+ASSIGN id=w77 role=crew5 effort=2 priority=4 dep=w16
+UNDO steps=2
+UNDO steps=3
+ADVANCE ticks=1
+ASSIGN id=w78 role=crew6 effort=22 priority=2 dep=w33
+FILTER status=blocked sort=id
+ASSIGN id=w79 role=crew7 effort=10 priority=1 dep=w61
+ASSIGN id=w80 role=crew0 effort=27 priority=5 dep=w58
+REPORT
+ASSIGN id=w81 role=crew1 effort=18 priority=4 dep=w03
+FILTER status=late sort=remaining
+ASSIGN id=w82 role=crew2 effort=23 priority=5 dep=w76
+ADVANCE ticks=1
+UNDO steps=1
+FILTER status=blocked sort=id
+FILTER status=active sort=status
+UNDO steps=2
+ADVANCE ticks=1
+FILTER status=active sort=id
+ADVANCE ticks=1
+UNDO steps=1
+ADVANCE ticks=1
+FILTER id=w53
+FILTER status=blocked sort=status
+REPORT
+ADVANCE ticks=1
+FILTER status=active sort=remaining
+REPORT
+REPORT
+ADVANCE ticks=1
+FILTER id=w78
+FILTER status=active sort=status
+UNDO steps=2
+ASSIGN id=w83 role=crew3 effort=15 priority=1 dep=w08
+FILTER id=w01
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=3
+REPORT
+ASSIGN id=w84 role=crew4 effort=29 priority=4 dep=w83
+ASSIGN id=w85 role=crew5 effort=22 priority=1 dep=w44
+FILTER id=w44
+FILTER id=w07
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=1
+UNDO steps=3
+FILTER status=blocked sort=priority
+ASSIGN id=w86 role=crew6 effort=13 priority=5 dep=w13
+FILTER status=blocked sort=remaining
+REPORT
+ASSIGN id=w87 role=crew7 effort=4 priority=3 dep=w16
+UNDO steps=2
+ASSIGN id=w88 role=crew0 effort=13 priority=2 dep=w87
+FILTER status=done sort=id
+UNDO steps=1
+ADVANCE ticks=1
+UNDO steps=1
+REPORT
+FILTER id=w67
+ASSIGN id=w89 role=crew1 effort=26 priority=1 dep=w78
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=active sort=status
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER status=blocked sort=id
+ADVANCE ticks=1
+ASSIGN id=w90 role=crew2 effort=30 priority=5 dep=w62
+REPORT
+FILTER id=w54
+ASSIGN id=w91 role=crew3 effort=14 priority=4 dep=w83
+UNDO steps=1
+UNDO steps=2
+REPORT
+UNDO steps=1
+FILTER status=active sort=remaining
+UNDO steps=2
+ADVANCE ticks=1
+FILTER status=late sort=id
+ASSIGN id=w92 role=crew4 effort=18 priority=4 dep=w17
+ADVANCE ticks=1
+UNDO steps=3
+ASSIGN id=w93 role=crew5 effort=2 priority=2 dep=w80
+ASSIGN id=w94 role=crew6 effort=18 priority=4 dep=w28
+ASSIGN id=w95 role=crew7 effort=16 priority=1 dep=w27
+FILTER status=late sort=remaining
+ADVANCE ticks=1
+UNDO steps=1
+FILTER status=done sort=id
+FILTER id=w14
+FILTER status=blocked sort=id
+REPORT
+REPORT
+ADVANCE ticks=1
+ASSIGN id=w96 role=crew0 effort=30 priority=4 dep=w78
+FILTER id=w45
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=1
+UNDO steps=3
+FILTER id=w77
+FILTER id=w78
+ASSIGN id=w97 role=crew1 effort=25 priority=5 dep=w84
+UNDO steps=1
+UNDO steps=1
+ADVANCE ticks=1
+FILTER status=active sort=id
+FILTER status=blocked sort=remaining
+ADVANCE ticks=1
+REPORT
+FILTER status=late sort=remaining
+ADVANCE ticks=1
+FILTER id=w43
+UNDO steps=1
+REPORT
+REPORT
+ADVANCE ticks=1
+UNDO steps=3
+UNDO steps=1
+ASSIGN id=w98 role=crew2 effort=5 priority=3 dep=w89
+ADVANCE ticks=1
+FILTER status=blocked sort=priority
+ADVANCE ticks=1
+ASSIGN id=w99 role=crew3 effort=10 priority=4 dep=w29
+FILTER status=blocked sort=remaining
+FILTER status=blocked sort=priority
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=3
+ADVANCE ticks=1
+FILTER id=w98
+UNDO steps=1
+ADVANCE ticks=1
+FILTER id=w22
+REPORT
+ASSIGN id=w100 role=crew4 effort=3 priority=2 dep=w53
+ADVANCE ticks=1
+FILTER status=blocked sort=priority
+FILTER id=w17
+ASSIGN id=w101 role=crew5 effort=27 priority=5 dep=w50
+ADVANCE ticks=1
+UNDO steps=3
+ADVANCE ticks=1
+REPORT
+FILTER status=done sort=remaining
+REPORT
+UNDO steps=1
+FILTER status=late sort=status
+UNDO steps=3
+ASSIGN id=w102 role=crew6 effort=13 priority=3 dep=w55
+REPORT
+REPORT
+FILTER status=blocked sort=status
+FILTER status=late sort=remaining
+REPORT
+ASSIGN id=w103 role=crew7 effort=24 priority=3 dep=w89
+ASSIGN id=w104 role=crew0 effort=8 priority=1 dep=w45
+UNDO steps=1
+ASSIGN id=w105 role=crew1 effort=27 priority=5 dep=w86
+UNDO steps=2
+ASSIGN id=w106 role=crew2 effort=14 priority=3 dep=w15
+ADVANCE ticks=1
+UNDO steps=2
+UNDO steps=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+REPORT
+ADVANCE ticks=1
+FILTER status=done sort=remaining
+ASSIGN id=w107 role=crew3 effort=5 priority=4 dep=w80
+UNDO steps=3
+ADVANCE ticks=1
+FILTER status=late sort=priority
+REPORT
+FILTER status=done sort=status
+ASSIGN id=w108 role=crew4 effort=14 priority=3 dep=w103
+UNDO steps=1
+ASSIGN id=w109 role=crew5 effort=17 priority=3 dep=w87
+ASSIGN id=w110 role=crew6 effort=21 priority=4 dep=w80
+FILTER id=w56
+FILTER id=w43
+UNDO steps=3
+ADVANCE ticks=1
+UNDO steps=2
+UNDO steps=3
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=2
+ADVANCE ticks=1
+ASSIGN id=w111 role=crew7 effort=25 priority=3 dep=w73
+UNDO steps=3
+ADVANCE ticks=1
+UNDO steps=3
+ADVANCE ticks=1
+FILTER status=done sort=status
+UNDO steps=2
+ADVANCE ticks=1
+REPORT
+REPORT
+ADVANCE ticks=1
+UNDO steps=1
+FILTER status=done sort=id
+REPORT
+ADVANCE ticks=1
+UNDO steps=2
+FILTER status=done sort=id
+REPORT
+UNDO steps=3
+ADVANCE ticks=1
+ASSIGN id=w112 role=crew0 effort=12 priority=4 dep=w01
+FILTER status=active sort=id
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=1
+ASSIGN id=w113 role=crew1 effort=19 priority=2 dep=w71
+FILTER id=w66
+ASSIGN id=w114 role=crew2 effort=24 priority=2 dep=w32
+ADVANCE ticks=1
+ASSIGN id=w115 role=crew3 effort=30 priority=1 dep=w109
+ADVANCE ticks=1
+REPORT
+FILTER id=w100
+FILTER status=late sort=priority
+ASSIGN id=w116 role=crew4 effort=24 priority=4 dep=w25
+FILTER status=blocked sort=priority
+FILTER status=blocked sort=id
+UNDO steps=2
+ADVANCE ticks=1
+UNDO steps=3
+ADVANCE ticks=1
+ASSIGN id=w117 role=crew5 effort=21 priority=5 dep=w20
+ADVANCE ticks=1
+UNDO steps=1
+ADVANCE ticks=1
+UNDO steps=2
+UNDO steps=3
+UNDO steps=3
+ASSIGN id=w118 role=crew6 effort=24 priority=4 dep=w88
+FILTER status=active sort=id
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=3
+ASSIGN id=w119 role=crew7 effort=25 priority=3 dep=w56
+REPORT
+FILTER status=active sort=status
+UNDO steps=2
+FILTER status=blocked sort=status
+REPORT
+UNDO steps=2
+ADVANCE ticks=1
+REPORT
+FILTER status=blocked sort=status
+ADVANCE ticks=1
+UNDO steps=3
+UNDO steps=2
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=1
+FILTER status=done sort=remaining
+FILTER status=done sort=status
+ADVANCE ticks=1
+ADVANCE ticks=1
+UNDO steps=3
+FILTER status=late sort=priority
+UNDO steps=2
+ADVANCE ticks=1
+UNDO steps=1
+FILTER status=done sort=priority
+FILTER status=active sort=id
+UNDO steps=2
+UNDO steps=3
+ADVANCE ticks=1
+FILTER status=active sort=status
+FILTER status=active sort=status
+ADVANCE ticks=1
+UNDO steps=3
+FILTER status=late sort=id
+ADVANCE ticks=1
+UNDO steps=1
+REPORT
+FILTER status=active sort=priority
+UNDO steps=1
+FILTER status=late sort=remaining
+UNDO steps=2
+UNDO steps=3
+UNDO steps=2
+FILTER status=late sort=status
+UNDO steps=1
+ADVANCE ticks=1
+UNDO steps=2
+ADVANCE ticks=1
+FILTER id=w10
+ADVANCE ticks=1
+REPORT
+FILTER status=late sort=remaining
+ADVANCE ticks=1
+FILTER id=w103
+FILTER id=w50
+REPORT
+UNDO steps=1
+REPORT
+FILTER status=active sort=priority
+FILTER status=done sort=remaining
+UNDO steps=3
+FILTER id=w14
+FILTER status=active sort=id
+REPORT
+UNDO steps=3
+FILTER status=active sort=id
+REPORT
+UNDO steps=3
+UNDO steps=3
+UNDO steps=3
+FILTER status=active sort=id
+UNDO steps=2
+ADVANCE ticks=1
+REPORT
+ADVANCE ticks=1
+UNDO steps=2
+UNDO steps=1
+FILTER status=done sort=id
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+ADVANCE ticks=1
+FILTER id=w97
+UNDO steps=2
+REPORT
+ADVANCE ticks=1
+REPORT
+REPORT
+FILTER status=done sort=id
+UNDO steps=2
+REPORT
+REPORT
+FILTER status=done sort=remaining
+ADVANCE ticks=1
+UNDO steps=3
+UNDO steps=2
+UNDO steps=2
+UNDO steps=2
+ADVANCE ticks=1
+REPORT
+EXIT

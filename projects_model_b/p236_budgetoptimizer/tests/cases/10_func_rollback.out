@@ -1,0 +1,17 @@
+OK INCOME total=50000 entries=1
+OK CATEGORY name=food budget=10000
+OK CATEGORY name=rent budget=20000
+OK EXPENSE name=food amount=3000 day=1 spent=3000 remaining=7000 status=under
+OK EXPENSE name=rent amount=5000 day=2 spent=5000 remaining=15000 status=under
+OK ROLLBACK steps=2 cats=2 income=50000
+RESULT count=2
+ROW name=food budget=10000 spent=0 util=0 status=under count=0
+ROW name=rent budget=20000 spent=0 util=0 status=under count=0
+OK EXPENSE name=food amount=1000 day=3 spent=1000 remaining=9000 status=under
+OK INCOME total=51000 entries=2
+OK ROLLBACK steps=1 cats=2 income=50000
+REPORT cats=2 income=50000 budget=30000 spent=1000 remaining=49000 util=333 median=15000 p90=10000 over=0
+OK ROLLBACK steps=2 cats=1 income=50000
+RESULT count=1
+ROW name=food budget=10000 spent=0 util=0 status=under count=0
+ERR RANGE

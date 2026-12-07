@@ -1,0 +1,14 @@
+REGISTER id=RB1 severity=2 confidence=2000 source=net
+REGISTER id=RB2 severity=3 confidence=3000 source=host
+REGISTER id=RB3 severity=4 confidence=9000 source=cloud
+UPDATE RB1 confidence=2500
+UPDATE RB1 status=IGNORED
+REMOVE RB2
+UPDATE RB3 severity=5
+ROLLBACK 2
+REPORT
+FILTER status=ANY
+ROLLBACK 5
+REPORT
+FILTER
+EXIT

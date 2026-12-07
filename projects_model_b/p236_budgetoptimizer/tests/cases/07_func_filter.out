@@ -1,0 +1,19 @@
+OK CATEGORY name=alpha budget=1000
+OK CATEGORY name=beta budget=2000
+OK CATEGORY name=gamma budget=3000
+OK CATEGORY name=delta budget=4000
+OK EXPENSE name=alpha amount=500 day=1 spent=500 remaining=500 status=under
+OK EXPENSE name=beta amount=2000 day=2 spent=2000 remaining=0 status=exact
+OK EXPENSE name=gamma amount=3100 day=3 spent=3100 remaining=0 status=over
+OK EXPENSE name=delta amount=4000 day=4 spent=4000 remaining=0 status=exact
+RESULT count=2
+ROW name=gamma budget=3000 spent=3100 util=10333 status=over count=1
+ROW name=beta budget=2000 spent=2000 util=10000 status=exact count=1
+RESULT count=1
+ROW name=gamma budget=3000 spent=3100 util=10333 status=over count=1
+RESULT count=1
+ROW name=beta budget=2000 spent=2000 util=10000 status=exact count=1
+RESULT count=2
+ROW name=gamma budget=3000 spent=3100 util=10333 status=over count=1
+ROW name=alpha budget=1000 spent=500 util=5000 status=under count=1
+RESULT count=0

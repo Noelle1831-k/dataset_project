@@ -1,0 +1,19 @@
+OK REGISTERED id=RB1 risk=22000 status=OPEN
+OK REGISTERED id=RB2 risk=33000 status=OPEN
+OK REGISTERED id=RB3 risk=49000 status=OPEN
+ALERT CRITICAL id=RB3 severity=4 confidence=9000 risk=49000
+OK UPDATED id=RB1 risk=22500 status=OPEN revision=1
+OK UPDATED id=RB1 risk=22500 status=IGNORED revision=2
+OK REMOVED id=RB2
+OK UPDATED id=RB3 risk=59000 status=OPEN revision=1
+ALERT CRITICAL id=RB3 severity=5 confidence=9000 risk=59000
+OK ROLLBACK applied=2 remaining=2
+OK REPORT total=2 open=1 mitigated=0 ignored=1 critical=1 mean_risk=35750 median_risk=35750 max_risk=49000
+OK FILTER count=2
+THREAT id=RB3 severity=4 confidence=9000 status=OPEN source=cloud risk=49000 revision=0
+THREAT id=RB1 severity=2 confidence=2500 status=IGNORED source=net risk=22500 revision=2
+OK ROLLBACK applied=2 remaining=0
+OK REPORT total=2 open=2 mitigated=0 ignored=0 critical=1 mean_risk=35500 median_risk=35500 max_risk=49000
+OK FILTER count=2
+THREAT id=RB3 severity=4 confidence=9000 status=OPEN source=cloud risk=49000 revision=0
+THREAT id=RB1 severity=2 confidence=2000 status=OPEN source=net risk=22000 revision=0

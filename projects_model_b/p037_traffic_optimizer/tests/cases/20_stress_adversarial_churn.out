@@ -1,0 +1,224 @@
+OK REGISTER id=C00
+OK UPDATE id=C00 congestion_bps=0 minutes=4 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=1 roads=C00
+OK ROLLBACK steps=1 roads=1
+OK REMOVE id=C00
+OK REGISTER id=C01
+OK UPDATE id=C01 congestion_bps=202 minutes=13 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=1 roads=C01
+OK REGISTER id=C02
+OK UPDATE id=C02 congestion_bps=270 minutes=22 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=2 roads=C01,C02
+OK REGISTER id=C03
+OK UPDATE id=C03 congestion_bps=1216 minutes=7 alert=LOW
+OK ROUTE mode=fastest cost=42 distance=942 minutes=42 roads=C01|C02|C03
+OK FILTER status=all count=3 roads=C01,C02,C03
+OK REGISTER id=C04
+OK UPDATE id=C04 congestion_bps=811 minutes=16 alert=LOW
+OK ROUTE mode=shortest cost=963 distance=963 minutes=45 roads=C02|C03|C04
+OK FILTER status=all count=4 roads=C01,C02,C03,C04
+OK ROLLBACK steps=2 roads=3
+OK REGISTER id=C05
+OK UPDATE id=C05 congestion_bps=675 minutes=25 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=4 roads=C01,C02,C03,C05
+OK REMOVE id=C02
+OK REGISTER id=C06
+OK UPDATE id=C06 congestion_bps=2433 minutes=12 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=4 roads=C01,C03,C05,C06
+OK REGISTER id=C07
+OK UPDATE id=C07 congestion_bps=1419 minutes=20 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=5 roads=C01,C03,C05,C06,C07
+OK REGISTER id=C08
+OK UPDATE id=C08 congestion_bps=1081 minutes=29 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=6 roads=C01,C03,C05,C06,C07,C08
+OK ROLLBACK steps=3 roads=5
+OK REGISTER id=C09
+OK UPDATE id=C09 congestion_bps=3650 minutes=5 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=6 roads=C01,C03,C05,C06,C07,C09
+OK REGISTER id=C10
+OK UPDATE id=C10 congestion_bps=2027 minutes=14 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=7 roads=C01,C03,C05,C06,C07,C09,C10
+OK REMOVE id=C07
+OK REGISTER id=C11
+OK UPDATE id=C11 congestion_bps=1487 minutes=22 alert=LOW
+OK ROUTE mode=balanced cost=233 distance=1110 minutes=41 roads=C09|C10|C11
+OK FILTER status=all count=7 roads=C01,C03,C05,C06,C09,C10,C11
+OK REGISTER id=C12
+OK UPDATE id=C12 congestion_bps=4866 minutes=10 alert=LOW
+OK ROUTE mode=fastest cost=46 distance=1131 minutes=46 roads=C10|C11|C12
+OK FILTER status=all count=8 roads=C01,C03,C05,C06,C09,C10,C11,C12
+OK ROLLBACK steps=1 roads=8
+OK REGISTER id=C13
+OK UPDATE id=C13 congestion_bps=2636 minutes=18 alert=LOW
+OK ROUTE mode=shortest cost=1152 distance=1152 minutes=47 roads=C11|C12|C13
+OK FILTER status=all count=9 roads=C01,C03,C05,C06,C09,C10,C11,C12,C13
+OK REGISTER id=C14
+OK UPDATE id=C14 congestion_bps=1892 minutes=26 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=10 roads=C01,C03,C05,C06,C09,C10,C11,C12,C13,C14
+OK REGISTER id=C15
+OK UPDATE id=C15 congestion_bps=6083 minutes=16 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=11 roads=C01,C03,C05,C06,C09,C10,C11,C12,C13,C14,C15
+OK REMOVE id=C12
+OK REGISTER id=C16
+OK UPDATE id=C16 congestion_bps=3244 minutes=22 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=11 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C16
+OK ROLLBACK steps=2 roads=10
+OK REGISTER id=C17
+OK UPDATE id=C17 congestion_bps=2298 minutes=30 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=11 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C17
+OK REGISTER id=C18
+OK UPDATE id=C18 congestion_bps=7300 minutes=6 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=12 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C17,C18
+OK REGISTER id=C19
+OK UPDATE id=C19 congestion_bps=3852 minutes=14 alert=LOW
+OK ROUTE mode=shortest cost=1278 distance=1278 minutes=50 roads=C17|C18|C19
+OK FILTER status=all count=13 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C17,C18,C19
+OK REGISTER id=C20
+OK UPDATE id=C20 congestion_bps=2703 minutes=23 alert=LOW
+OK ROUTE mode=balanced cost=258 distance=1299 minutes=43 roads=C18|C19|C20
+OK FILTER status=all count=14 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C17,C18,C19,C20
+OK ROLLBACK steps=3 roads=13
+OK REMOVE id=C17
+OK REGISTER id=C21
+OK UPDATE id=C21 congestion_bps=8516 minutes=12 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=13 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21
+OK REGISTER id=C22
+OK UPDATE id=C22 congestion_bps=4461 minutes=19 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=14 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C22
+OK REGISTER id=C23
+OK UPDATE id=C23 congestion_bps=3109 minutes=27 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=15 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C22,C23
+OK REGISTER id=C24
+OK UPDATE id=C24 congestion_bps=9733 minutes=19 alert=HIGH
+OK ROUTE mode=fastest cost=65 distance=1383 minutes=65 roads=C22|C23|C24
+OK FILTER status=all count=16 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C22,C23,C24
+OK ROLLBACK steps=1 roads=16
+OK REGISTER id=C25
+OK UPDATE id=C25 congestion_bps=5069 minutes=24 alert=LOW
+OK ROUTE mode=shortest cost=1404 distance=1404 minutes=61 roads=C23|C24|C25
+OK FILTER status=all count=17 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C22,C23,C24,C25
+OK REMOVE id=C22
+OK REGISTER id=C26
+OK UPDATE id=C26 congestion_bps=3514 minutes=32 alert=LOW
+OK ROUTE mode=balanced cost=339 distance=1425 minutes=66 roads=C24|C25|C26
+OK FILTER status=all count=17 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26
+OK REGISTER id=C27
+OK UPDATE id=C27 congestion_bps=10950 minutes=8 alert=HIGH
+OK ROUTE mode=fastest cost=64 distance=1446 minutes=64 roads=C25|C26|C27
+OK FILTER status=all count=18 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C27
+OK REGISTER id=C28
+OK UPDATE id=C28 congestion_bps=5677 minutes=15 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=19 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C27,C28
+OK ROLLBACK steps=2 roads=18
+OK REGISTER id=C29
+OK UPDATE id=C29 congestion_bps=3920 minutes=24 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=19 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C27,C29
+OK REGISTER id=C30
+OK UPDATE id=C30 congestion_bps=12166 minutes=15 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=20 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C27,C29,C30
+OK REMOVE id=C27
+OK REGISTER id=C31
+OK UPDATE id=C31 congestion_bps=6286 minutes=21 alert=LOW
+OK ROUTE mode=shortest cost=1530 distance=1530 minutes=60 roads=C29|C30|C31
+OK FILTER status=all count=20 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31
+OK REGISTER id=C32
+OK UPDATE id=C32 congestion_bps=4325 minutes=28 alert=LOW
+OK ROUTE mode=balanced cost=346 distance=1551 minutes=64 roads=C30|C31|C32
+OK FILTER status=all count=21 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C32
+OK ROLLBACK steps=3 roads=20
+OK REGISTER id=C33
+OK UPDATE id=C33 congestion_bps=13383 minutes=23 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=21 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33
+OK REGISTER id=C34
+OK UPDATE id=C34 congestion_bps=6894 minutes=26 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=22 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34
+OK REGISTER id=C35
+OK UPDATE id=C35 congestion_bps=4731 minutes=33 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=23 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35
+ERR NOT_FOUND
+OK REGISTER id=C36
+OK UPDATE id=C36 congestion_bps=14600 minutes=9 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=24 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36
+OK ROLLBACK steps=1 roads=24
+OK REGISTER id=C37
+OK UPDATE id=C37 congestion_bps=7502 minutes=16 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=25 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C37
+OK REGISTER id=C38
+OK UPDATE id=C38 congestion_bps=5137 minutes=25 alert=LOW
+OK ROUTE mode=balanced cost=301 distance=1677 minutes=45 roads=C36|C37|C38
+OK FILTER status=all count=26 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C37,C38
+OK REGISTER id=C39
+OK UPDATE id=C39 congestion_bps=15816 minutes=18 alert=HIGH
+OK ROUTE mode=fastest cost=59 distance=1698 minutes=59 roads=C37|C38|C39
+OK FILTER status=all count=27 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C37,C38,C39
+OK REGISTER id=C40
+OK UPDATE id=C40 congestion_bps=8111 minutes=22 alert=HIGH
+OK ROUTE mode=shortest cost=1719 distance=1719 minutes=65 roads=C38|C39|C40
+OK FILTER status=all count=28 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C37,C38,C39,C40
+OK ROLLBACK steps=2 roads=27
+OK REMOVE id=C37
+OK REGISTER id=C41
+OK UPDATE id=C41 congestion_bps=5542 minutes=29 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=27 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41
+OK REGISTER id=C42
+OK UPDATE id=C42 congestion_bps=17033 minutes=27 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=28 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C42
+OK REGISTER id=C43
+OK UPDATE id=C43 congestion_bps=8719 minutes=28 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=29 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C42,C43
+OK REGISTER id=C44
+OK UPDATE id=C44 congestion_bps=5948 minutes=35 alert=LOW
+ERR NO_ROUTE
+OK FILTER status=all count=30 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C42,C43,C44
+OK ROLLBACK steps=3 roads=29
+OK REGISTER id=C45
+OK UPDATE id=C45 congestion_bps=18250 minutes=11 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=30 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C42,C43,C45
+OK REMOVE id=C42
+OK REGISTER id=C46
+OK UPDATE id=C46 congestion_bps=9327 minutes=17 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=30 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C43,C45,C46
+OK REGISTER id=C47
+OK UPDATE id=C47 congestion_bps=6353 minutes=25 alert=LOW
+OK ROUTE mode=balanced cost=344 distance=1866 minutes=53 roads=C45|C46|C47
+OK FILTER status=all count=31 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C43,C45,C46,C47
+OK REGISTER id=C48
+OK UPDATE id=C48 congestion_bps=19466 minutes=20 alert=HIGH
+OK ROUTE mode=fastest cost=62 distance=1887 minutes=62 roads=C46|C47|C48
+OK FILTER status=all count=32 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C43,C45,C46,C47,C48
+OK ROLLBACK steps=1 roads=32
+OK REGISTER id=C49
+OK UPDATE id=C49 congestion_bps=9936 minutes=23 alert=HIGH
+ERR NO_ROUTE
+OK FILTER status=all count=33 roads=C01,C03,C05,C06,C09,C10,C11,C13,C14,C15,C18,C19,C21,C23,C24,C25,C26,C29,C30,C31,C33,C34,C35,C36,C38,C39,C41,C43,C45,C46,C47,C48,C49
+OK REPORT total=33 open=29 closed=4 mean_congestion_bps=4886 median_minutes=17 top=C45,C39,C33

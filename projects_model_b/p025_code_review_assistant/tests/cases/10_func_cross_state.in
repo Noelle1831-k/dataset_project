@@ -1,0 +1,11 @@
+REGISTER file=F1 lang=py loc=40
+REGISTER file=F2 lang=js loc=40
+RAISE issue=I1 file=F1 rule=STYLE severity=LOW line=5
+RAISE issue=I2 file=F2 rule=BUGS severity=HIGH line=6
+AMEND issue=I1 severity=CRITICAL
+ROLLBACK rev=3
+RAISE issue=I2 file=F2 rule=SECURITY severity=MEDIUM line=33
+REPORT mode=leaderboard top=5
+REPORT mode=inspect issue=I1
+REPORT mode=summary
+EXIT

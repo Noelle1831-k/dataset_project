@@ -1,0 +1,25 @@
+OK CATEGORY name=solo budget=500
+RESULT count=1
+ROW name=solo budget=500 spent=0 util=0 status=under count=0
+RESULT count=1
+ROW name=solo budget=500 spent=0 util=0 status=under count=0
+OK EXPENSE name=solo amount=500 day=15 spent=500 remaining=0 status=exact
+RESULT count=1
+ROW name=solo budget=500 spent=500 util=10000 status=exact count=1
+RESULT count=1
+RANK 1 name=solo value=0 spent=500 budget=500 util=10000
+OK CATEGORY name=twin_a budget=100
+OK CATEGORY name=twin_b budget=100
+OK CATEGORY name=twin_c budget=100
+OK EXPENSE name=twin_a amount=150 day=1 spent=150 remaining=0 status=over
+OK EXPENSE name=twin_b amount=150 day=2 spent=150 remaining=0 status=over
+OK EXPENSE name=twin_c amount=150 day=3 spent=150 remaining=0 status=over
+RESULT count=4
+ROW name=twin_a budget=100 spent=150 util=15000 status=over count=1
+ROW name=twin_b budget=100 spent=150 util=15000 status=over count=1
+ROW name=twin_c budget=100 spent=150 util=15000 status=over count=1
+ROW name=solo budget=500 spent=500 util=10000 status=exact count=1
+RESULT count=3
+RANK 1 name=twin_a value=50 spent=150 budget=100 util=15000
+RANK 2 name=twin_b value=50 spent=150 budget=100 util=15000
+RANK 3 name=twin_c value=50 spent=150 budget=100 util=15000

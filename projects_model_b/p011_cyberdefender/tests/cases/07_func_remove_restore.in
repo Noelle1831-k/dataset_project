@@ -1,0 +1,13 @@
+REGISTER id=X1 severity=4 confidence=9000 source=net
+REMOVE X1
+FILTER status=ANY
+ROLLBACK 1
+UPDATE X1 status=IGNORED
+ROLLBACK 1
+UPDATE X1 severity=2
+REMOVE X1
+REGISTER id=X1 severity=1 confidence=0 source=host
+REMOVE X1
+ROLLBACK 2
+FILTER status=ANY
+EXIT

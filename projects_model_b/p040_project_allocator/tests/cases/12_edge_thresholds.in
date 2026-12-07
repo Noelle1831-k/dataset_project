@@ -1,0 +1,12 @@
+INIT budget=100 deadline=5
+ROLE name=a skill=5 rate=0
+ROLE name=b skill=1 rate=100
+ASSIGN id=e0 role=b effort=1 priority=5 dep=-
+ASSIGN id=e1 role=a effort=5 priority=4 dep=-
+ADVANCE ticks=1
+FILTER effort_min=1 effort_max=1 sort=id
+FILTER min_priority=5
+ADVANCE ticks=4
+FILTER status=late
+REPORT
+EXIT

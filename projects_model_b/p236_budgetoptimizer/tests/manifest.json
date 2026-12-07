@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p236_budgetoptimizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create categories, record expenses and income, print a report and filter."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-category workflow with overspending, leaderboard and QUIT."
+    },
+    {
+      "id": "03_func_category",
+      "tag": "functional",
+      "in_file": "cases/03_func_category.in",
+      "out_file": "cases/03_func_category.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category creation including zero budget, large budget and duplicate rejection."
+    },
+    {
+      "id": "04_func_expense",
+      "tag": "functional",
+      "in_file": "cases/04_func_expense.in",
+      "out_file": "cases/04_func_expense.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Accumulating expenses, exact and overspent status transitions."
+    },
+    {
+      "id": "05_func_income_update",
+      "tag": "functional",
+      "in_file": "cases/05_func_income_update.in",
+      "out_file": "cases/05_func_income_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Income accumulation and repeated budget updates before and after spending."
+    },
+    {
+      "id": "06_func_remove",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove.in",
+      "out_file": "cases/06_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removing categories drops their expenses and makes later references unknown."
+    },
+    {
+      "id": "07_func_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter.in",
+      "out_file": "cases/07_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range, status, name and sort predicates over a mixed category set."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard metrics with equal-value ties resolved by name."
+    },
+    {
+      "id": "09_func_report",
+      "tag": "functional",
+      "in_file": "cases/09_func_report.in",
+      "out_file": "cases/09_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Report statistics, median parity switch and five-row advice cap."
+    },
+    {
+      "id": "10_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback.in",
+      "out_file": "cases/10_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained rollbacks across expenses, categories and income."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries and blank input lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact, one-below and one-above budget boundaries plus zero budget."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative values, maximum budget, maximum income and zero-budget utilization."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-category scans and fully-tied multi-key ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase quit short-circuits the loop and later commands are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and range guards continue the loop after errors."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed verbs, arity, names, numbers and option keys each return a code."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are followed by valid mutations and deep rollbacks."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands over 30 categories"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, rollback and query cycles"
+    }
+  ]
+}

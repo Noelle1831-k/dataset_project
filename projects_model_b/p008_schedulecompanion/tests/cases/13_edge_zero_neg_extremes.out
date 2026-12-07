@@ -1,0 +1,18 @@
+OK ADD z1 score=455
+OK ADD z2 score=1000
+PLAN budget=5 used=5 skipped=1 util=10000
+SLOT z1 start=0 end=5 pri=1
+END used=5
+PLAN budget=2400 used=485 skipped=0 util=2020
+SLOT z2 start=0 end=480 pri=5
+SLOT z1 start=480 end=485 pri=1
+END used=485
+OK UPDATE z2 score=1200
+REPORT count=2 total=485 mean=242 median=242 p90=480 overdue=2 bands=2/0/0/0
+TOP z2 score=1200
+TOP z1 score=455
+END count=2
+OK ROLLBACK 1 rev=3
+OK ROLLBACK 2 rev=1
+REPORT count=0 total=0 mean=0 median=0 p90=0 overdue=0 bands=0/0/0/0
+END count=0

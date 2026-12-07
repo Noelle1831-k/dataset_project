@@ -1,0 +1,814 @@
+EVENT churn day=99 duration=300 capacity=8
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c2 players=2-6 minutes=60 complexity=3
+GAME c3 players=2-6 minutes=80 complexity=4
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+JOIN churn ana attendees=1
+JOIN churn bo attendees=2
+JOIN churn cy attendees=3
+PLAN churn seq=1 game=c0 players=3 minutes=20
+PLAN churn seq=2 game=c2 players=3 minutes=60
+REPORT churn attendees=3 capacity=8 plans=2 total_minutes=80 complexity_bp=20000 median_minutes=60
+REC churn count=1
+GAME c4 players=2-6 minutes=100 complexity=1
+TOP churn count=2
+SESSION 2 game=c2 players=3 minutes=60 complexity=3
+SESSION 1 game=c0 players=3 minutes=20 complexity=1
+CANCEL churn player=ana attendees=2
+UNDO churn seq=2
+PLAN churn seq=3 game=c3 players=2 minutes=80
+REPORT churn attendees=2 capacity=8 plans=2 total_minutes=100 complexity_bp=25000 median_minutes=80
+REC churn count=4
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+GAME c2 players=2-6 minutes=60 complexity=3
+TOP churn count=2
+SESSION 3 game=c3 players=2 minutes=80 complexity=4
+SESSION 1 game=c0 players=3 minutes=20 complexity=1
+CANCEL churn plan=1 plans=1
+UNDO churn seq=3
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn di attendees=3
+PLAN churn seq=4 game=c1 players=3 minutes=40
+PLAN churn seq=5 game=c3 players=3 minutes=80
+REPORT churn attendees=3 capacity=8 plans=2 total_minutes=120 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=2
+SESSION 5 game=c3 players=3 minutes=80 complexity=4
+SESSION 4 game=c1 players=3 minutes=40 complexity=2
+CANCEL churn player=bo attendees=2
+UNDO churn seq=5
+PLAN churn seq=6 game=c4 players=2 minutes=100
+REPORT churn attendees=2 capacity=8 plans=2 total_minutes=140 complexity_bp=15000 median_minutes=100
+REC churn count=4
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+GAME c2 players=2-6 minutes=60 complexity=3
+GAME c3 players=2-6 minutes=80 complexity=4
+TOP churn count=2
+SESSION 4 game=c1 players=3 minutes=40 complexity=2
+SESSION 6 game=c4 players=2 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=6
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn eli attendees=3
+PLAN churn seq=7 game=c2 players=3 minutes=60
+PLAN churn seq=8 game=c4 players=3 minutes=100
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=200 complexity_bp=20000 median_minutes=60
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 4 game=c1 players=3 minutes=40 complexity=2
+SESSION 8 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=cy attendees=2
+UNDO churn seq=8
+PLAN churn seq=9 game=c5 players=2 minutes=120
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=220 complexity_bp=23333 median_minutes=60
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c3 players=2-6 minutes=80 complexity=4
+TOP churn count=3
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 9 game=c5 players=2 minutes=120 complexity=2
+SESSION 4 game=c1 players=3 minutes=40 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=9
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn fin attendees=3
+PLAN churn seq=10 game=c3 players=3 minutes=80
+PLAN churn seq=11 game=c5 players=3 minutes=120
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=300 complexity_bp=27500 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 11 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=di attendees=2
+UNDO churn seq=11
+PLAN churn seq=12 game=c0 players=2 minutes=20
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=200 complexity_bp=25000 median_minutes=60
+REC churn count=2
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 4 game=c1 players=3 minutes=40 complexity=2
+CANCEL churn plan=4 plans=3
+UNDO churn seq=12
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn gus attendees=3
+PLAN churn seq=13 game=c4 players=3 minutes=100
+PLAN churn seq=14 game=c0 players=3 minutes=20
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 13 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=eli attendees=2
+UNDO churn seq=14
+PLAN churn seq=15 game=c1 players=2 minutes=40
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=280 complexity_bp=25000 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 15 game=c1 players=2 minutes=40 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=15
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn hal attendees=3
+PLAN churn seq=16 game=c5 players=3 minutes=120
+PLAN churn seq=17 game=c1 players=3 minutes=40
+REPORT churn attendees=3 capacity=8 plans=5 total_minutes=400 complexity_bp=24000 median_minutes=80
+REC churn count=1
+GAME c0 players=2-6 minutes=20 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 16 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=fin attendees=2
+UNDO churn seq=17
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=360 complexity_bp=25000 median_minutes=100
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 16 game=c5 players=3 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=16
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn ana attendees=3
+PLAN churn seq=18 game=c0 players=3 minutes=20
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 13 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=gus attendees=2
+UNDO churn seq=18
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 7 game=c2 players=3 minutes=60 complexity=3
+SESSION 13 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn plan=7 plans=2
+UNDO churn seq=13
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn bo attendees=3
+PLAN churn seq=19 game=c1 players=3 minutes=40
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=2 total_minutes=120 complexity_bp=30000 median_minutes=80
+REC churn count=4
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+GAME c2 players=2-6 minutes=60 complexity=3
+TOP churn count=2
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 19 game=c1 players=3 minutes=40 complexity=2
+CANCEL churn player=hal attendees=2
+UNDO churn seq=19
+PLAN churn seq=20 game=c4 players=2 minutes=100
+REPORT churn attendees=2 capacity=8 plans=2 total_minutes=180 complexity_bp=25000 median_minutes=100
+REC churn count=4
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+GAME c2 players=2-6 minutes=60 complexity=3
+TOP churn count=2
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 20 game=c4 players=2 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=20
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn cy attendees=3
+PLAN churn seq=21 game=c2 players=3 minutes=60
+PLAN churn seq=22 game=c4 players=3 minutes=100
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 22 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=ana attendees=2
+UNDO churn seq=22
+PLAN churn seq=23 game=c5 players=2 minutes=120
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 23 game=c5 players=2 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=23
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn di attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=24 game=c5 players=3 minutes=120
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 24 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=bo attendees=2
+UNDO churn seq=24
+PLAN churn seq=25 game=c0 players=2 minutes=20
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=160 complexity_bp=26666 median_minutes=60
+REC churn count=3
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 25 game=c0 players=2 minutes=20 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=25
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn eli attendees=3
+PLAN churn seq=26 game=c4 players=3 minutes=100
+PLAN churn seq=27 game=c0 players=3 minutes=20
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=0
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 26 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=cy attendees=2
+UNDO churn seq=27
+PLAN churn seq=28 game=c1 players=2 minutes=40
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=280 complexity_bp=25000 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 28 game=c1 players=2 minutes=40 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=28
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn fin attendees=3
+PLAN churn seq=29 game=c5 players=3 minutes=120
+PLAN churn seq=30 game=c1 players=3 minutes=40
+REPORT churn attendees=3 capacity=8 plans=5 total_minutes=400 complexity_bp=24000 median_minutes=80
+REC churn count=1
+GAME c0 players=2-6 minutes=20 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 29 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=di attendees=2
+UNDO churn seq=30
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=360 complexity_bp=25000 median_minutes=100
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 29 game=c5 players=3 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=29
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn gus attendees=3
+PLAN churn seq=31 game=c0 players=3 minutes=20
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 26 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=eli attendees=2
+UNDO churn seq=31
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 26 game=c4 players=3 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=26
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn hal attendees=3
+PLAN churn seq=32 game=c1 players=3 minutes=40
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=180 complexity_bp=30000 median_minutes=60
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 32 game=c1 players=3 minutes=40 complexity=2
+CANCEL churn player=fin attendees=2
+UNDO churn seq=32
+PLAN churn seq=33 game=c4 players=2 minutes=100
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 33 game=c4 players=2 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=33
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn ana attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=34 game=c4 players=3 minutes=100
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 34 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=gus attendees=2
+UNDO churn seq=34
+PLAN churn seq=35 game=c5 players=2 minutes=120
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 35 game=c5 players=2 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=35
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn bo attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=36 game=c5 players=3 minutes=120
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 36 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=hal attendees=2
+UNDO churn seq=36
+PLAN churn seq=37 game=c0 players=2 minutes=20
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=160 complexity_bp=26666 median_minutes=60
+REC churn count=3
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 37 game=c0 players=2 minutes=20 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=37
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn cy attendees=3
+PLAN churn seq=38 game=c4 players=3 minutes=100
+PLAN churn seq=39 game=c0 players=3 minutes=20
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 38 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=ana attendees=2
+UNDO churn seq=39
+PLAN churn seq=40 game=c1 players=2 minutes=40
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=280 complexity_bp=25000 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 40 game=c1 players=2 minutes=40 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=40
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn di attendees=3
+PLAN churn seq=41 game=c5 players=3 minutes=120
+PLAN churn seq=42 game=c1 players=3 minutes=40
+REPORT churn attendees=3 capacity=8 plans=5 total_minutes=400 complexity_bp=24000 median_minutes=80
+REC churn count=1
+GAME c0 players=2-6 minutes=20 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 41 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=bo attendees=2
+UNDO churn seq=42
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=360 complexity_bp=25000 median_minutes=100
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 41 game=c5 players=3 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=41
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn eli attendees=3
+PLAN churn seq=43 game=c0 players=3 minutes=20
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 38 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=cy attendees=2
+UNDO churn seq=43
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 38 game=c4 players=3 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=38
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn fin attendees=3
+PLAN churn seq=44 game=c1 players=3 minutes=40
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=180 complexity_bp=30000 median_minutes=60
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 44 game=c1 players=3 minutes=40 complexity=2
+CANCEL churn player=di attendees=2
+UNDO churn seq=44
+PLAN churn seq=45 game=c4 players=2 minutes=100
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 45 game=c4 players=2 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=45
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn gus attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=46 game=c4 players=3 minutes=100
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=1
+GAME c0 players=2-6 minutes=20 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 46 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=eli attendees=2
+UNDO churn seq=46
+PLAN churn seq=47 game=c5 players=2 minutes=120
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 47 game=c5 players=2 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=47
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn hal attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=48 game=c5 players=3 minutes=120
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 48 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=fin attendees=2
+UNDO churn seq=48
+PLAN churn seq=49 game=c0 players=2 minutes=20
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=160 complexity_bp=26666 median_minutes=60
+REC churn count=3
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 49 game=c0 players=2 minutes=20 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=49
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn ana attendees=3
+PLAN churn seq=50 game=c4 players=3 minutes=100
+PLAN churn seq=51 game=c0 players=3 minutes=20
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 50 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=gus attendees=2
+UNDO churn seq=51
+PLAN churn seq=52 game=c1 players=2 minutes=40
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=280 complexity_bp=25000 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 52 game=c1 players=2 minutes=40 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=52
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn bo attendees=3
+PLAN churn seq=53 game=c5 players=3 minutes=120
+PLAN churn seq=54 game=c1 players=3 minutes=40
+REPORT churn attendees=3 capacity=8 plans=5 total_minutes=400 complexity_bp=24000 median_minutes=80
+REC churn count=1
+GAME c0 players=2-6 minutes=20 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 53 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=hal attendees=2
+UNDO churn seq=54
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=360 complexity_bp=25000 median_minutes=100
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 53 game=c5 players=3 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=53
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn cy attendees=3
+PLAN churn seq=55 game=c0 players=3 minutes=20
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 50 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=ana attendees=2
+UNDO churn seq=55
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 50 game=c4 players=3 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=50
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn di attendees=3
+PLAN churn seq=56 game=c1 players=3 minutes=40
+ERR GAME_PLANNED
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=180 complexity_bp=30000 median_minutes=60
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 56 game=c1 players=3 minutes=40 complexity=2
+CANCEL churn player=bo attendees=2
+UNDO churn seq=56
+PLAN churn seq=57 game=c4 players=2 minutes=100
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 57 game=c4 players=2 minutes=100 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=57
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn eli attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=58 game=c4 players=3 minutes=100
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 58 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=cy attendees=2
+UNDO churn seq=58
+PLAN churn seq=59 game=c5 players=2 minutes=120
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 59 game=c5 players=2 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=59
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn fin attendees=3
+ERR GAME_PLANNED
+PLAN churn seq=60 game=c5 players=3 minutes=120
+REPORT churn attendees=3 capacity=8 plans=3 total_minutes=260 complexity_bp=30000 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 60 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=di attendees=2
+UNDO churn seq=60
+PLAN churn seq=61 game=c0 players=2 minutes=20
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=160 complexity_bp=26666 median_minutes=60
+REC churn count=3
+GAME c4 players=2-6 minutes=100 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 61 game=c0 players=2 minutes=20 complexity=1
+ERR NOT_FOUND
+UNDO churn seq=61
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn gus attendees=3
+PLAN churn seq=62 game=c4 players=3 minutes=100
+PLAN churn seq=63 game=c0 players=3 minutes=20
+REPORT churn attendees=3 capacity=8 plans=4 total_minutes=260 complexity_bp=22500 median_minutes=80
+REC churn count=2
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 62 game=c4 players=3 minutes=100 complexity=1
+CANCEL churn player=eli attendees=2
+UNDO churn seq=63
+PLAN churn seq=64 game=c1 players=2 minutes=40
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=280 complexity_bp=25000 median_minutes=80
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 64 game=c1 players=2 minutes=40 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=64
+ERR DUPLICATE_PLAYER
+ERR DUPLICATE_PLAYER
+JOIN churn hal attendees=3
+PLAN churn seq=65 game=c5 players=3 minutes=120
+PLAN churn seq=66 game=c1 players=3 minutes=40
+REPORT churn attendees=3 capacity=8 plans=5 total_minutes=400 complexity_bp=24000 median_minutes=80
+REC churn count=1
+GAME c0 players=2-6 minutes=20 complexity=1
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 65 game=c5 players=3 minutes=120 complexity=2
+CANCEL churn player=fin attendees=2
+UNDO churn seq=66
+ERR GAME_PLANNED
+REPORT churn attendees=2 capacity=8 plans=4 total_minutes=360 complexity_bp=25000 median_minutes=100
+REC churn count=2
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 65 game=c5 players=3 minutes=120 complexity=2
+ERR NOT_FOUND
+UNDO churn seq=65
+REPORT churn attendees=2 capacity=8 plans=3 total_minutes=240 complexity_bp=26666 median_minutes=80
+REC churn count=3
+GAME c0 players=2-6 minutes=20 complexity=1
+GAME c1 players=2-6 minutes=40 complexity=2
+GAME c5 players=2-6 minutes=120 complexity=2
+TOP churn count=3
+SESSION 10 game=c3 players=3 minutes=80 complexity=4
+SESSION 21 game=c2 players=3 minutes=60 complexity=3
+SESSION 62 game=c4 players=3 minutes=100 complexity=1

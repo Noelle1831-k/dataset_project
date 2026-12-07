@@ -1,0 +1,18 @@
+OK CATEGORY name=rent budget=200000
+OK CATEGORY name=food budget=60000
+OK CATEGORY name=fun budget=10000
+OK INCOME total=300000 entries=1
+OK EXPENSE name=rent amount=200000 day=1 spent=200000 remaining=0 status=exact
+OK EXPENSE name=food amount=15000 day=2 spent=15000 remaining=45000 status=under
+OK EXPENSE name=food amount=30000 day=9 spent=45000 remaining=15000 status=under
+OK EXPENSE name=fun amount=12000 day=10 spent=12000 remaining=0 status=over
+RESULT count=3
+ROW name=rent budget=200000 spent=200000 util=10000 status=exact count=1
+ROW name=food budget=60000 spent=45000 util=7500 status=under count=2
+ROW name=fun budget=10000 spent=12000 util=12000 status=over count=1
+REPORT cats=3 income=300000 budget=270000 spent=257000 remaining=43000 util=9518 median=60000 p90=60000 over=1
+ADVICE name=fun overspend=2000 cut=2000
+RESULT count=3
+RANK 1 name=fun value=2000 spent=12000 budget=10000 util=12000
+RANK 2 name=food value=0 spent=45000 budget=60000 util=7500
+RANK 3 name=rent value=0 spent=200000 budget=200000 util=10000

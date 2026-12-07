@@ -1,0 +1,189 @@
+REGISTER id=cy000 target=/churn/0 mode=FULL size=10 ratio=0
+UPDATE id=cy000 size=5
+REMOVE id=cy000
+ROLLBACK steps=1
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+RESTORE id=cy000 budget=0
+REPORT
+REGISTER id=cy001 target=/churn/1 mode=INCR size=13 ratio=137
+UPDATE id=cy001 size=7
+REGISTER id=cy002 target=/churn/2 mode=FULL size=16 ratio=274
+UPDATE id=cy002 size=9
+REGISTER id=cy003 target=/churn/3 mode=INCR size=19 ratio=411
+UPDATE id=cy003 size=11
+REMOVE id=cy002
+REGISTER id=cy004 target=/churn/4 mode=FULL size=22 ratio=548
+UPDATE id=cy004 size=13
+ROLLBACK steps=2
+REGISTER id=cy005 target=/churn/5 mode=INCR size=25 ratio=685
+UPDATE id=cy005 size=15
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy006 target=/churn/6 mode=FULL size=28 ratio=822
+UPDATE id=cy006 size=17
+REMOVE id=cy005
+REPORT
+REGISTER id=cy007 target=/churn/0 mode=INCR size=31 ratio=959
+UPDATE id=cy007 size=19
+RESTORE id=cy007 budget=77
+REGISTER id=cy008 target=/churn/1 mode=FULL size=34 ratio=1096
+UPDATE id=cy008 size=21
+ROLLBACK steps=3
+REGISTER id=cy009 target=/churn/2 mode=INCR size=37 ratio=1233
+UPDATE id=cy009 size=23
+REMOVE id=cy008
+REGISTER id=cy010 target=/churn/3 mode=FULL size=40 ratio=1370
+UPDATE id=cy010 size=25
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy011 target=/churn/4 mode=INCR size=43 ratio=1507
+UPDATE id=cy011 size=27
+REGISTER id=cy012 target=/churn/5 mode=FULL size=46 ratio=1644
+UPDATE id=cy012 size=29
+REMOVE id=cy011
+ROLLBACK steps=1
+REPORT
+REGISTER id=cy013 target=/churn/6 mode=INCR size=49 ratio=1781
+UPDATE id=cy013 size=31
+REGISTER id=cy014 target=/churn/0 mode=FULL size=52 ratio=1918
+UPDATE id=cy014 size=33
+RESTORE id=cy014 budget=154
+REGISTER id=cy015 target=/churn/1 mode=INCR size=55 ratio=2055
+UPDATE id=cy015 size=35
+REMOVE id=cy014
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy016 target=/churn/2 mode=FULL size=58 ratio=2192
+UPDATE id=cy016 size=37
+ROLLBACK steps=2
+REGISTER id=cy017 target=/churn/3 mode=INCR size=61 ratio=2329
+UPDATE id=cy017 size=39
+REGISTER id=cy018 target=/churn/4 mode=FULL size=64 ratio=2466
+UPDATE id=cy018 size=41
+REMOVE id=cy017
+REPORT
+REGISTER id=cy019 target=/churn/5 mode=INCR size=67 ratio=2603
+UPDATE id=cy019 size=43
+REGISTER id=cy020 target=/churn/6 mode=FULL size=70 ratio=2740
+UPDATE id=cy020 size=45
+ROLLBACK steps=3
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy021 target=/churn/0 mode=INCR size=73 ratio=2877
+UPDATE id=cy021 size=47
+REMOVE id=cy020
+RESTORE id=cy021 budget=231
+REGISTER id=cy022 target=/churn/1 mode=FULL size=76 ratio=3014
+UPDATE id=cy022 size=49
+REGISTER id=cy023 target=/churn/2 mode=INCR size=79 ratio=3151
+UPDATE id=cy023 size=51
+REGISTER id=cy024 target=/churn/3 mode=FULL size=82 ratio=3288
+UPDATE id=cy024 size=53
+REMOVE id=cy023
+ROLLBACK steps=1
+REPORT
+REGISTER id=cy025 target=/churn/4 mode=INCR size=85 ratio=3425
+UPDATE id=cy025 size=55
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy026 target=/churn/5 mode=FULL size=88 ratio=3562
+UPDATE id=cy026 size=57
+REGISTER id=cy027 target=/churn/6 mode=INCR size=91 ratio=3699
+UPDATE id=cy027 size=59
+REMOVE id=cy026
+REGISTER id=cy028 target=/churn/0 mode=FULL size=94 ratio=3836
+UPDATE id=cy028 size=61
+ROLLBACK steps=2
+RESTORE id=cy028 budget=308
+REGISTER id=cy029 target=/churn/1 mode=INCR size=97 ratio=3973
+UPDATE id=cy029 size=63
+REGISTER id=cy030 target=/churn/2 mode=FULL size=100 ratio=4110
+UPDATE id=cy030 size=65
+REMOVE id=cy029
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REPORT
+REGISTER id=cy031 target=/churn/3 mode=INCR size=103 ratio=4247
+UPDATE id=cy031 size=67
+REGISTER id=cy032 target=/churn/4 mode=FULL size=106 ratio=4384
+UPDATE id=cy032 size=69
+ROLLBACK steps=3
+REGISTER id=cy033 target=/churn/5 mode=INCR size=109 ratio=4521
+UPDATE id=cy033 size=71
+REMOVE id=cy032
+REGISTER id=cy034 target=/churn/6 mode=FULL size=112 ratio=4658
+UPDATE id=cy034 size=73
+REGISTER id=cy035 target=/churn/0 mode=INCR size=115 ratio=4795
+UPDATE id=cy035 size=75
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+RESTORE id=cy035 budget=385
+REGISTER id=cy036 target=/churn/1 mode=FULL size=118 ratio=4932
+UPDATE id=cy036 size=77
+REMOVE id=cy035
+ROLLBACK steps=1
+REPORT
+REGISTER id=cy037 target=/churn/2 mode=INCR size=121 ratio=5069
+UPDATE id=cy037 size=79
+REGISTER id=cy038 target=/churn/3 mode=FULL size=124 ratio=5206
+UPDATE id=cy038 size=81
+REGISTER id=cy039 target=/churn/4 mode=INCR size=127 ratio=5343
+UPDATE id=cy039 size=83
+REMOVE id=cy038
+REGISTER id=cy040 target=/churn/5 mode=FULL size=130 ratio=5480
+UPDATE id=cy040 size=85
+ROLLBACK steps=2
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy041 target=/churn/6 mode=INCR size=133 ratio=5617
+UPDATE id=cy041 size=87
+REGISTER id=cy042 target=/churn/0 mode=FULL size=136 ratio=5754
+UPDATE id=cy042 size=89
+REMOVE id=cy041
+RESTORE id=cy042 budget=462
+REPORT
+REGISTER id=cy043 target=/churn/1 mode=INCR size=139 ratio=5891
+UPDATE id=cy043 size=91
+REGISTER id=cy044 target=/churn/2 mode=FULL size=142 ratio=6028
+UPDATE id=cy044 size=93
+ROLLBACK steps=3
+REGISTER id=cy045 target=/churn/3 mode=INCR size=145 ratio=6165
+UPDATE id=cy045 size=95
+REMOVE id=cy044
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy046 target=/churn/4 mode=FULL size=148 ratio=6302
+UPDATE id=cy046 size=97
+REGISTER id=cy047 target=/churn/5 mode=INCR size=151 ratio=6439
+UPDATE id=cy047 size=99
+REGISTER id=cy048 target=/churn/6 mode=FULL size=154 ratio=6576
+UPDATE id=cy048 size=101
+REMOVE id=cy047
+ROLLBACK steps=1
+REPORT
+REGISTER id=cy049 target=/churn/0 mode=INCR size=157 ratio=6713
+UPDATE id=cy049 size=103
+RESTORE id=cy049 budget=539
+REGISTER id=cy050 target=/churn/1 mode=FULL size=160 ratio=6850
+UPDATE id=cy050 size=105
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy051 target=/churn/2 mode=INCR size=163 ratio=6987
+UPDATE id=cy051 size=107
+REMOVE id=cy050
+REGISTER id=cy052 target=/churn/3 mode=FULL size=166 ratio=7124
+UPDATE id=cy052 size=109
+ROLLBACK steps=2
+REGISTER id=cy053 target=/churn/4 mode=INCR size=169 ratio=7261
+UPDATE id=cy053 size=111
+REGISTER id=cy054 target=/churn/5 mode=FULL size=172 ratio=7398
+UPDATE id=cy054 size=113
+REMOVE id=cy053
+REPORT
+REGISTER id=cy055 target=/churn/6 mode=INCR size=175 ratio=7535
+UPDATE id=cy055 size=115
+FILTER mode=ALL min=0 max=500 sort=size dir=desc topk=3
+REGISTER id=cy056 target=/churn/0 mode=FULL size=178 ratio=7672
+UPDATE id=cy056 size=117
+ROLLBACK steps=3
+RESTORE id=cy056 budget=616
+REGISTER id=cy057 target=/churn/1 mode=INCR size=181 ratio=7809
+UPDATE id=cy057 size=119
+REMOVE id=cy056
+REGISTER id=cy058 target=/churn/2 mode=FULL size=184 ratio=7946
+UPDATE id=cy058 size=121
+REGISTER id=cy059 target=/churn/3 mode=INCR size=187 ratio=8083
+UPDATE id=cy059 size=123
+FILTER
+REPORT
+EXIT

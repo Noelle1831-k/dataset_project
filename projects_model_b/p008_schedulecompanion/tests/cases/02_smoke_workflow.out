@@ -1,0 +1,23 @@
+OK ADD plan1 score=1003
+OK ADD plan2 score=772
+OK ADD read1 score=631
+OK UPDATE plan2 score=1172
+FILTER count=2
+TASK plan2 pri=5 dur=120 due=7 tag=work score=1172
+TASK plan1 pri=4 dur=45 due=3 tag=work score=1003
+END count=2
+PLAN budget=180 used=165 skipped=1 util=9166
+SLOT plan2 start=0 end=120 pri=5
+SLOT plan1 start=120 end=165 pri=4
+END used=165
+REPORT count=3 total=190 mean=63 median=45 p90=120 overdue=0 bands=0/2/1/0
+TOP plan2 score=1172
+TOP plan1 score=1003
+TOP read1 score=631
+END count=3
+OK ROLLBACK 1 rev=4
+REPORT count=3 total=190 mean=63 median=45 p90=120 overdue=0 bands=0/2/1/0
+TOP plan1 score=1003
+TOP plan2 score=772
+TOP read1 score=631
+END count=3

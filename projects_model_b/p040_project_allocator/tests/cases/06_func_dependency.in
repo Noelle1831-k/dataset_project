@@ -1,0 +1,12 @@
+INIT budget=180 deadline=12
+ROLE name=alice skill=5 rate=2
+ROLE name=bob skill=3 rate=1
+ASSIGN id=foundation role=alice effort=5 priority=5 dep=-
+ASSIGN id=walls role=bob effort=6 priority=4 dep=foundation
+ASSIGN id=roof role=alice effort=5 priority=3 dep=walls
+ADVANCE ticks=2
+FILTER sort=priority
+REPORT
+ADVANCE ticks=3
+FILTER status=done
+EXIT

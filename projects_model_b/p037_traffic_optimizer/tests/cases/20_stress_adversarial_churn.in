@@ -1,0 +1,225 @@
+REGISTER id=C00 from=P0 to=P1 distance=300 base=4 lanes=1
+UPDATE id=C00 flow=0 accidents=0 closed=1
+ROUTE from=P0 to=P1 mode=fastest
+FILTER status=all
+ROLLBACK steps=1
+REMOVE C00
+REGISTER id=C01 from=P1 to=P2 distance=307 base=5 lanes=2
+UPDATE id=C01 flow=73 accidents=1 closed=0
+ROUTE from=P0 to=P2 mode=shortest
+FILTER status=all
+REGISTER id=C02 from=P2 to=P3 distance=314 base=6 lanes=3
+UPDATE id=C02 flow=146 accidents=2 closed=0
+ROUTE from=P0 to=P3 mode=balanced
+FILTER status=all
+REGISTER id=C03 from=P3 to=P4 distance=321 base=7 lanes=1
+UPDATE id=C03 flow=219 accidents=0 closed=0
+ROUTE from=P1 to=P4 mode=fastest
+FILTER status=all
+REGISTER id=C04 from=P4 to=P5 distance=328 base=8 lanes=2
+UPDATE id=C04 flow=292 accidents=1 closed=0
+ROUTE from=P2 to=P5 mode=shortest
+FILTER status=all
+ROLLBACK steps=2
+REGISTER id=C05 from=P5 to=P6 distance=335 base=9 lanes=3
+UPDATE id=C05 flow=365 accidents=2 closed=0
+ROUTE from=P3 to=P6 mode=balanced
+FILTER status=all
+REMOVE C02
+REGISTER id=C06 from=P6 to=P7 distance=342 base=10 lanes=1
+UPDATE id=C06 flow=438 accidents=0 closed=0
+ROUTE from=P4 to=P7 mode=fastest
+FILTER status=all
+REGISTER id=C07 from=P7 to=P8 distance=349 base=11 lanes=2
+UPDATE id=C07 flow=511 accidents=1 closed=1
+ROUTE from=P5 to=P8 mode=shortest
+FILTER status=all
+REGISTER id=C08 from=P8 to=P9 distance=356 base=12 lanes=3
+UPDATE id=C08 flow=584 accidents=2 closed=0
+ROUTE from=P6 to=P9 mode=balanced
+FILTER status=all
+ROLLBACK steps=3
+REGISTER id=C09 from=P9 to=P10 distance=363 base=4 lanes=1
+UPDATE id=C09 flow=657 accidents=0 closed=0
+ROUTE from=P7 to=P10 mode=fastest
+FILTER status=all
+REGISTER id=C10 from=P10 to=P11 distance=370 base=5 lanes=2
+UPDATE id=C10 flow=730 accidents=1 closed=0
+ROUTE from=P8 to=P11 mode=shortest
+FILTER status=all
+REMOVE C07
+REGISTER id=C11 from=P11 to=P12 distance=377 base=6 lanes=3
+UPDATE id=C11 flow=803 accidents=2 closed=0
+ROUTE from=P9 to=P12 mode=balanced
+FILTER status=all
+REGISTER id=C12 from=P12 to=P13 distance=384 base=7 lanes=1
+UPDATE id=C12 flow=876 accidents=0 closed=0
+ROUTE from=P10 to=P13 mode=fastest
+FILTER status=all
+ROLLBACK steps=1
+REGISTER id=C13 from=P13 to=P14 distance=391 base=8 lanes=2
+UPDATE id=C13 flow=949 accidents=1 closed=0
+ROUTE from=P11 to=P14 mode=shortest
+FILTER status=all
+REGISTER id=C14 from=P14 to=P15 distance=398 base=9 lanes=3
+UPDATE id=C14 flow=1022 accidents=2 closed=1
+ROUTE from=P12 to=P15 mode=balanced
+FILTER status=all
+REGISTER id=C15 from=P15 to=P16 distance=405 base=10 lanes=1
+UPDATE id=C15 flow=1095 accidents=0 closed=0
+ROUTE from=P13 to=P16 mode=fastest
+FILTER status=all
+REMOVE C12
+REGISTER id=C16 from=P16 to=P17 distance=412 base=11 lanes=2
+UPDATE id=C16 flow=1168 accidents=1 closed=0
+ROUTE from=P14 to=P17 mode=shortest
+FILTER status=all
+ROLLBACK steps=2
+REGISTER id=C17 from=P17 to=P18 distance=419 base=12 lanes=3
+UPDATE id=C17 flow=1241 accidents=2 closed=0
+ROUTE from=P15 to=P18 mode=balanced
+FILTER status=all
+REGISTER id=C18 from=P18 to=P19 distance=426 base=4 lanes=1
+UPDATE id=C18 flow=1314 accidents=0 closed=0
+ROUTE from=P16 to=P19 mode=fastest
+FILTER status=all
+REGISTER id=C19 from=P19 to=P20 distance=433 base=5 lanes=2
+UPDATE id=C19 flow=1387 accidents=1 closed=0
+ROUTE from=P17 to=P20 mode=shortest
+FILTER status=all
+REGISTER id=C20 from=P20 to=P21 distance=440 base=6 lanes=3
+UPDATE id=C20 flow=1460 accidents=2 closed=0
+ROUTE from=P18 to=P21 mode=balanced
+FILTER status=all
+ROLLBACK steps=3
+REMOVE C17
+REGISTER id=C21 from=P21 to=P22 distance=447 base=7 lanes=1
+UPDATE id=C21 flow=1533 accidents=0 closed=1
+ROUTE from=P19 to=P22 mode=fastest
+FILTER status=all
+REGISTER id=C22 from=P22 to=P23 distance=454 base=8 lanes=2
+UPDATE id=C22 flow=1606 accidents=1 closed=0
+ROUTE from=P20 to=P23 mode=shortest
+FILTER status=all
+REGISTER id=C23 from=P23 to=P24 distance=461 base=9 lanes=3
+UPDATE id=C23 flow=1679 accidents=2 closed=0
+ROUTE from=P21 to=P24 mode=balanced
+FILTER status=all
+REGISTER id=C24 from=P24 to=P25 distance=468 base=10 lanes=1
+UPDATE id=C24 flow=1752 accidents=0 closed=0
+ROUTE from=P22 to=P25 mode=fastest
+FILTER status=all
+ROLLBACK steps=1
+REGISTER id=C25 from=P25 to=P26 distance=475 base=11 lanes=2
+UPDATE id=C25 flow=1825 accidents=1 closed=0
+ROUTE from=P23 to=P26 mode=shortest
+FILTER status=all
+REMOVE C22
+REGISTER id=C26 from=P26 to=P27 distance=482 base=12 lanes=3
+UPDATE id=C26 flow=1898 accidents=2 closed=0
+ROUTE from=P24 to=P27 mode=balanced
+FILTER status=all
+REGISTER id=C27 from=P27 to=P28 distance=489 base=4 lanes=1
+UPDATE id=C27 flow=1971 accidents=0 closed=0
+ROUTE from=P25 to=P28 mode=fastest
+FILTER status=all
+REGISTER id=C28 from=P28 to=P29 distance=496 base=5 lanes=2
+UPDATE id=C28 flow=2044 accidents=1 closed=1
+ROUTE from=P26 to=P29 mode=shortest
+FILTER status=all
+ROLLBACK steps=2
+REGISTER id=C29 from=P29 to=P30 distance=503 base=6 lanes=3
+UPDATE id=C29 flow=2117 accidents=2 closed=0
+ROUTE from=P27 to=P30 mode=balanced
+FILTER status=all
+REGISTER id=C30 from=P30 to=P31 distance=510 base=7 lanes=1
+UPDATE id=C30 flow=2190 accidents=0 closed=0
+ROUTE from=P28 to=P31 mode=fastest
+FILTER status=all
+REMOVE C27
+REGISTER id=C31 from=P31 to=P32 distance=517 base=8 lanes=2
+UPDATE id=C31 flow=2263 accidents=1 closed=0
+ROUTE from=P29 to=P32 mode=shortest
+FILTER status=all
+REGISTER id=C32 from=P32 to=P33 distance=524 base=9 lanes=3
+UPDATE id=C32 flow=2336 accidents=2 closed=0
+ROUTE from=P30 to=P33 mode=balanced
+FILTER status=all
+ROLLBACK steps=3
+REGISTER id=C33 from=P33 to=P34 distance=531 base=10 lanes=1
+UPDATE id=C33 flow=2409 accidents=0 closed=0
+ROUTE from=P31 to=P34 mode=fastest
+FILTER status=all
+REGISTER id=C34 from=P34 to=P35 distance=538 base=11 lanes=2
+UPDATE id=C34 flow=2482 accidents=1 closed=0
+ROUTE from=P32 to=P35 mode=shortest
+FILTER status=all
+REGISTER id=C35 from=P35 to=P36 distance=545 base=12 lanes=3
+UPDATE id=C35 flow=2555 accidents=2 closed=1
+ROUTE from=P33 to=P36 mode=balanced
+FILTER status=all
+REMOVE C32
+REGISTER id=C36 from=P36 to=P37 distance=552 base=4 lanes=1
+UPDATE id=C36 flow=2628 accidents=0 closed=0
+ROUTE from=P34 to=P37 mode=fastest
+FILTER status=all
+ROLLBACK steps=1
+REGISTER id=C37 from=P37 to=P38 distance=559 base=5 lanes=2
+UPDATE id=C37 flow=2701 accidents=1 closed=0
+ROUTE from=P35 to=P38 mode=shortest
+FILTER status=all
+REGISTER id=C38 from=P38 to=P39 distance=566 base=6 lanes=3
+UPDATE id=C38 flow=2774 accidents=2 closed=0
+ROUTE from=P36 to=P39 mode=balanced
+FILTER status=all
+REGISTER id=C39 from=P39 to=P40 distance=573 base=7 lanes=1
+UPDATE id=C39 flow=2847 accidents=0 closed=0
+ROUTE from=P37 to=P40 mode=fastest
+FILTER status=all
+REGISTER id=C40 from=P40 to=P41 distance=580 base=8 lanes=2
+UPDATE id=C40 flow=2920 accidents=1 closed=0
+ROUTE from=P38 to=P41 mode=shortest
+FILTER status=all
+ROLLBACK steps=2
+REMOVE C37
+REGISTER id=C41 from=P41 to=P42 distance=587 base=9 lanes=3
+UPDATE id=C41 flow=2993 accidents=2 closed=0
+ROUTE from=P39 to=P42 mode=balanced
+FILTER status=all
+REGISTER id=C42 from=P42 to=P43 distance=594 base=10 lanes=1
+UPDATE id=C42 flow=3066 accidents=0 closed=1
+ROUTE from=P40 to=P43 mode=fastest
+FILTER status=all
+REGISTER id=C43 from=P43 to=P44 distance=601 base=11 lanes=2
+UPDATE id=C43 flow=3139 accidents=1 closed=0
+ROUTE from=P41 to=P44 mode=shortest
+FILTER status=all
+REGISTER id=C44 from=P44 to=P45 distance=608 base=12 lanes=3
+UPDATE id=C44 flow=3212 accidents=2 closed=0
+ROUTE from=P42 to=P45 mode=balanced
+FILTER status=all
+ROLLBACK steps=3
+REGISTER id=C45 from=P45 to=P46 distance=615 base=4 lanes=1
+UPDATE id=C45 flow=3285 accidents=0 closed=0
+ROUTE from=P43 to=P46 mode=fastest
+FILTER status=all
+REMOVE C42
+REGISTER id=C46 from=P46 to=P47 distance=622 base=5 lanes=2
+UPDATE id=C46 flow=3358 accidents=1 closed=0
+ROUTE from=P44 to=P47 mode=shortest
+FILTER status=all
+REGISTER id=C47 from=P47 to=P48 distance=629 base=6 lanes=3
+UPDATE id=C47 flow=3431 accidents=2 closed=0
+ROUTE from=P45 to=P48 mode=balanced
+FILTER status=all
+REGISTER id=C48 from=P48 to=P49 distance=636 base=7 lanes=1
+UPDATE id=C48 flow=3504 accidents=0 closed=0
+ROUTE from=P46 to=P49 mode=fastest
+FILTER status=all
+ROLLBACK steps=1
+REGISTER id=C49 from=P49 to=P50 distance=643 base=8 lanes=2
+UPDATE id=C49 flow=3577 accidents=1 closed=1
+ROUTE from=P47 to=P50 mode=shortest
+FILTER status=all
+REPORT
+EXIT

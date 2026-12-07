@@ -1,0 +1,15 @@
+INIT budget=75 deadline=9
+ROLE name=r1 skill=1 rate=1
+ROLE name=r2 skill=3 rate=2
+ROLE name=r3 skill=10 rate=0
+ASSIGN id=blocked role=r1 effort=5 priority=5 dep=source
+ASSIGN id=source role=r1 effort=2 priority=4 dep=-
+ASSIGN id=free role=r3 effort=7 priority=5 dep=-
+ASSIGN id=later role=r1 effort=4 priority=3 dep=source
+ADVANCE ticks=3
+FILTER status=blocked
+ASSIGN id=late role=r2 effort=1 priority=1 dep=-
+ADVANCE ticks=6
+FILTER status=active
+REPORT
+EXIT

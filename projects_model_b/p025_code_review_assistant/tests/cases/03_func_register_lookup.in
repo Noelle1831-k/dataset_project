@@ -1,0 +1,10 @@
+REGISTER file=F1 lang=py loc=200
+REGISTER file=F2 lang=js loc=90
+REGISTER file=F3 lang=cpp loc=300
+RAISE issue=I1 file=F1 rule=NAMING severity=LOW line=5
+RAISE issue=I2 file=F2 rule=SECURITY severity=HIGH line=40
+FILTER lang=js
+FILTER lang=cpp
+REPORT mode=inspect issue=I2
+FILTER severity=HIGH sort=id
+EXIT

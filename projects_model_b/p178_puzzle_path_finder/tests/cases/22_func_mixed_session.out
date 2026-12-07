@@ -1,0 +1,27 @@
+INIT size=9 start=4,4 goal=8,4
+PLACE id=m0 x=4 y=4 dir=R count=1
+ROTATE id=m0 dir=L steps=2
+ROTATE id=m0 dir=R steps=2
+PLACE id=m1 x=5 y=4 dir=R count=2
+PLACE id=m2 x=6 y=4 dir=R count=3
+PLACE id=m3 x=7 y=4 dir=R count=4
+STEP ticks=4 pos=8,4 status=COMPLETE
+EVAL arrows=4 ticks=4 dist=0 score=8600 grade=B optimal=4 efficiency=10000
+ARROW id=m0 x=4 y=4 dir=R
+ARROW id=m1 x=5 y=4 dir=R
+QUERY count=4 shown=2
+RANK i=1 id=m3 dist=1
+RANK i=2 id=m2 dist=2
+RANK_TOTAL shown=2 total=4
+STATS arrows=4 mean_x100=250 median=2 p90=4 outliers=0 up=0 right=4 down=0 left=0
+UNDO n=2 depth=5 status=RUNNING pos=4,4 ticks=0
+STATE size=9 pos=4,4 start=4,4 goal=8,4 arrows=3 walls=0 ticks=0 steps=0 status=RUNNING
+ERR NOT_FOUND
+ARROW id=m0 x=4 y=4 dir=R
+ARROW id=m1 x=5 y=4 dir=R
+ARROW id=m2 x=6 y=4 dir=R
+QUERY count=3 shown=3
+PLACE id=m4 x=7 y=4 dir=U count=4
+STEP ticks=3 pos=7,4 status=RUNNING
+STATE size=9 pos=7,4 start=4,4 goal=8,4 arrows=4 walls=0 ticks=3 steps=1 status=RUNNING
+EVAL arrows=4 ticks=3 dist=1 score=8625 grade=B optimal=4 efficiency=10000

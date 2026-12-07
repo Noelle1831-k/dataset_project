@@ -1,0 +1,14 @@
+OK CATEGORY name=a budget=100
+OK EXPENSE name=a amount=50 day=1 spent=50 remaining=50 status=under
+ERR RANGE
+RESULT count=0
+OK CATEGORY name=b budget=200
+OK EXPENSE name=b amount=200 day=2 spent=200 remaining=0 status=exact
+RESULT count=1
+ROW name=b budget=200 spent=200 util=10000 status=exact count=1
+RESULT count=1
+ROW name=b budget=200 spent=200 util=10000 status=exact count=1
+ERR RANGE
+RESULT count=2
+ROW name=a budget=100 spent=50 util=5000 status=under count=1
+ROW name=b budget=200 spent=200 util=10000 status=exact count=1

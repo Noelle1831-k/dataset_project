@@ -1,0 +1,11 @@
+REGISTER id=r1 target=/opt/one mode=FULL size=100
+REGISTER id=r2 target=/opt/two mode=INCR size=40
+RESTORE id=r1 budget=142
+RESTORE id=r1 budget=141
+RESTORE id=r1 budget=0
+REMOVE id=r1
+RESTORE id=r1
+RESTORE id=r2 budget=25
+RESTORE id=r2 budget=24
+ROLLBACK steps=2
+FILTER sort=size dir=desc

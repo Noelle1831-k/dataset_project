@@ -1,0 +1,11 @@
+OK CATEGORY name=a budget=100
+OK CATEGORY name=b budget=200
+OK CATEGORY name=c budget=300
+OK EXPENSE name=a amount=50 day=1 spent=50 remaining=50 status=under
+OK EXPENSE name=b amount=250 day=2 spent=250 remaining=0 status=over
+OK REMOVE name=a cats=2
+OK REMOVE name=b cats=1
+RESULT count=1
+ROW name=c budget=300 spent=0 util=0 status=under count=0
+REPORT cats=1 income=0 budget=300 spent=0 remaining=0 util=0 median=300 p90=300 over=0
+ERR UNKNOWN

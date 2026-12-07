@@ -1,0 +1,14 @@
+
+ADD id=l1 pri=5 dur=70 due=3 tag=loop
+
+ADD id=l2 pri=4 dur=60 due=5 tag=loop
+ADD id=l3 pri=2 dur=12 due=9 tag=loop
+PLAN budget=80
+PLAN budget=150
+PLAN budget=300
+FILTER due_max=4
+FILTER due_max=3
+ROLLBACK steps=1
+ADD id=l4 pri=3 dur=33 due=0 tag=loop
+PLAN budget=68
+REPORT

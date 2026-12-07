@@ -1,0 +1,18 @@
+EVENT id=e name=E day=22 duration=100 capacity=2
+EVENT id=e name=E day=23 duration=100 capacity=2
+GAME id=g name=G min=3 max=2 minutes=40 complexity=2
+GAME id=g name=G min=2 max=3 minutes=40 complexity=2
+GAME id=g name=G min=2 max=3 minutes=40 complexity=2
+JOIN event=none player=ana
+JOIN event=e player=ana
+JOIN event=e player=bo
+JOIN event=e player=cy
+PLAN event=e game=ghost
+PLAN event=e game=g
+PLAN event=e game=g
+CANCEL event=e
+CANCEL event=e player=ana seq=9
+CANCEL event=e seq=999
+UNDO event=e
+REPORT event=e
+QUIT

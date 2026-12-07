@@ -1,0 +1,9 @@
+REGISTER id=R1 from=A to=B distance=100 base=1 lanes=1
+REGISTER id=R2 from=B to=C distance=200 base=2 lanes=1
+REGISTER id=R3 from=C to=D distance=300 base=3 lanes=1
+UPDATE id=R1 flow=50 accidents=0 closed=0
+UPDATE id=R2 flow=500 accidents=1 closed=0
+UPDATE id=R3 flow=0 accidents=0 closed=1
+FILTER status=open min_flow=50
+FILTER status=closed min_flow=0
+FILTER status=all min_flow=500

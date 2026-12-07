@@ -1,0 +1,17 @@
+OK INIT budget=180 deadline=12
+OK ROLE name=alice skill=5 rate=2
+OK ROLE name=bob skill=3 rate=1
+OK ASSIGN id=p5 role=alice effort=7 priority=5 dep=-
+OK ASSIGN id=a5 role=bob effort=2 priority=5 dep=-
+OK ASSIGN id=p3 role=alice effort=9 priority=3 dep=p5
+OK ASSIGN id=p1 role=bob effort=4 priority=1 dep=-
+OK ADVANCE elapsed=2/12 spent=20/180 done=3/4
+OK FILTER count=0
+END
+OK FILTER count=0
+END
+OK FILTER count=1
+TASK id=p5 role=alice status=done rem=0 effort=7 priority=5 dep=- done_at=2
+END
+OK FILTER count=0
+END

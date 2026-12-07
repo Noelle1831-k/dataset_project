@@ -1,0 +1,12 @@
+REGISTER id=R1 from=A to=B distance=1200 base=4 lanes=1
+UPDATE id=R1 flow=1800 accidents=2 closed=0
+FILTER status=open min_flow=1800
+FILTER status=closed
+ROUTE from=A to=B mode=fastest
+UPDATE id=R1 flow=0 accidents=0 closed=1
+ROUTE from=A to=B mode=balanced
+FILTER status=closed
+ROLLBACK steps=1
+REPORT
+QUIT
+REMOVE R1

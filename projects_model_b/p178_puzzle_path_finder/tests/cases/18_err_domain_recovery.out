@@ -1,0 +1,20 @@
+INIT size=4 start=0,0 goal=0,3
+PLACE id=a x=0 y=0 dir=R count=1
+PLACE id=b x=1 y=0 dir=D count=2
+ERR OCCUPIED
+ERR BAD_CELL
+ERR BAD_CELL
+WALL x=2 y=1 on=1 count=1
+STEP ticks=1 pos=1,0 status=RUNNING
+STATE size=4 pos=1,0 start=0,0 goal=0,3 arrows=2 walls=1 ticks=1 steps=1 status=RUNNING
+REMOVE id=b count=1
+ERR NOT_FOUND
+REMOVE id=a count=0
+PLACE id=c x=1 y=0 dir=L count=1
+PLACE id=d x=0 y=0 dir=D count=2
+PLACE id=e x=0 y=1 dir=D count=3
+PLACE id=f x=0 y=2 dir=D count=4
+STEP ticks=5 pos=0,3 status=COMPLETE
+EVAL arrows=4 ticks=5 dist=0 score=8550 grade=B optimal=3 efficiency=6000
+UNDO n=5 depth=6 status=RUNNING pos=1,0 ticks=1
+STATE size=4 pos=1,0 start=0,0 goal=0,3 arrows=0 walls=1 ticks=1 steps=1 status=RUNNING

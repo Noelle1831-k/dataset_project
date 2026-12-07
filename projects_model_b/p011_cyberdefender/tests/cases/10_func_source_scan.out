@@ -1,0 +1,18 @@
+OK REGISTERED id=SS1 risk=21000 status=OPEN
+OK REGISTERED id=SS2 risk=49000 status=OPEN
+ALERT CRITICAL id=SS2 severity=4 confidence=9000 risk=49000
+OK REGISTERED id=SS3 risk=35000 status=OPEN
+OK REGISTERED id=SS4 risk=10100 status=OPEN
+OK FILTER count=2
+THREAT id=SS2 severity=4 confidence=9000 status=OPEN source=net risk=49000 revision=0
+THREAT id=SS1 severity=2 confidence=1000 status=OPEN source=net risk=21000 revision=0
+OK FILTER count=1
+THREAT id=SS4 severity=1 confidence=100 status=OPEN source=Net risk=10100 revision=0
+OK FILTER count=0
+OK FILTER count=1
+THREAT id=SS2 severity=4 confidence=9000 status=OPEN source=net risk=49000 revision=0
+OK LEADERBOARD count=4
+RANK 1 id=SS2 risk=49000 severity=4 confidence=9000
+RANK 2 id=SS3 risk=35000 severity=3 confidence=5000
+RANK 3 id=SS1 risk=21000 severity=2 confidence=1000
+RANK 4 id=SS4 risk=10100 severity=1 confidence=100

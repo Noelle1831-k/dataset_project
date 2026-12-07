@@ -1,0 +1,9 @@
+REGISTER id=R1 from=A to=B distance=1000 base=8 lanes=2
+REGISTER id=R2 from=B to=C distance=1000 base=8 lanes=2
+UPDATE id=R2 flow=4000 accidents=2 closed=1
+ROUTE from=A to=C mode=fastest
+FILTER status=closed
+REMOVE R2
+ROUTE from=A to=C mode=fastest
+ROLLBACK steps=1
+ROUTE from=A to=C mode=shortest

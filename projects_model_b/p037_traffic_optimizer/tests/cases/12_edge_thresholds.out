@@ -1,0 +1,9 @@
+OK REGISTER id=R1
+OK UPDATE id=R1 congestion_bps=7494 minutes=17 alert=LOW
+OK UPDATE id=R1 congestion_bps=7500 minutes=17 alert=HIGH
+OK REGISTER id=R2
+OK UPDATE id=R2 congestion_bps=19994 minutes=29 alert=HIGH
+OK UPDATE id=R2 congestion_bps=20000 minutes=30 alert=HIGH
+OK UPDATE id=R2 congestion_bps=20000 minutes=30 alert=HIGH
+OK FILTER status=open count=2 roads=R1,R2
+OK REPORT total=2 open=2 closed=0 mean_congestion_bps=13750 median_minutes=23 top=R2,R1

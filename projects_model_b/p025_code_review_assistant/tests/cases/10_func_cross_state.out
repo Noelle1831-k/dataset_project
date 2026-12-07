@@ -1,0 +1,12 @@
+OK REGISTER file=F1 open=0 risk=0 rev=1
+OK REGISTER file=F2 open=0 risk=0 rev=2
+OK RAISE issue=I1 file=F1 weight=10 rev=3
+OK RAISE issue=I2 file=F2 weight=50 rev=4
+OK AMEND issue=I1 severity=CRITICAL line=5 rev=5
+OK ROLLBACK target=3 rev=6
+OK RAISE issue=I2 file=F2 weight=25 rev=7
+RANK 1 file=F2 open=1 risk=25
+RANK 2 file=F1 open=1 risk=10
+END RANKS=2
+ISSUE I1 file=F1 rule=STYLE severity=LOW line=5 weight=10
+REPORT files=2 issues=2 risk=35 median=17 p90=25 critical=0 rev=7

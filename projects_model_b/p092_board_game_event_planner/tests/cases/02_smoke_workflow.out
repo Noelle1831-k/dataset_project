@@ -1,0 +1,14 @@
+EVENT summer day=40 duration=300 capacity=5
+GAME g1 players=2-4 minutes=30 complexity=1
+GAME g2 players=3-5 minutes=90 complexity=4
+JOIN summer ana attendees=1
+JOIN summer bo attendees=2
+JOIN summer cy attendees=3
+PLAN summer seq=1 game=g1 players=3 minutes=30
+UNDO summer seq=1
+PLAN summer seq=2 game=g2 players=3 minutes=90
+REPORT summer attendees=3 capacity=5 plans=1 total_minutes=90 complexity_bp=40000 median_minutes=90
+REC summer count=1
+GAME g1 players=2-4 minutes=30 complexity=1
+TOP summer count=1
+SESSION 2 game=g2 players=3 minutes=90 complexity=4

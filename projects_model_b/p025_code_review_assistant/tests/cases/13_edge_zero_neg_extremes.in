@@ -1,0 +1,12 @@
+REGISTER file=F0 lang=py loc=0
+REGISTER file=F1 lang=py loc=-5
+REGISTER file=F2 lang=py loc=10
+RAISE issue=I0 file=F2 rule=STYLE severity=LOW line=0
+RAISE issue=I1 file=F2 rule=BUGS severity=HIGH line=-2
+RAISE issue=I1 file=F2 rule=BUGS severity=HIGH line=5
+FILTER minline=-1
+REPORT mode=leaderboard top=0
+FILTER limit=0
+AMEND issue=I1 severity=CRITICAL line=10
+REPORT mode=summary
+EXIT

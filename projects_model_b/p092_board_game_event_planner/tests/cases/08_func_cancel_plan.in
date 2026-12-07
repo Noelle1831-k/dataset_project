@@ -1,0 +1,16 @@
+EVENT id=e name=Back day=12 duration=300 capacity=5
+GAME id=g1 name=One min=2 max=4 minutes=40 complexity=1
+GAME id=g2 name=Two min=2 max=4 minutes=80 complexity=3
+GAME id=g3 name=Three min=2 max=4 minutes=120 complexity=5
+JOIN event=e player=ana
+JOIN event=e player=bo
+PLAN event=e game=g1
+PLAN event=e game=g2
+PLAN event=e game=g3
+CANCEL event=e seq=2
+UNDO event=e
+CANCEL event=e seq=2
+UNDO event=e
+CANCEL event=e seq=1
+UNDO event=e
+EXIT

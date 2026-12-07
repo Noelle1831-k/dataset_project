@@ -1,0 +1,19 @@
+EVENT e day=14 duration=250 capacity=6
+GAME g1 players=2-4 minutes=30 complexity=1
+GAME g2 players=2-4 minutes=60 complexity=2
+GAME g3 players=2-4 minutes=90 complexity=3
+JOIN e ana attendees=1
+JOIN e bo attendees=2
+PLAN e seq=1 game=g1 players=2 minutes=30
+PLAN e seq=2 game=g2 players=2 minutes=60
+PLAN e seq=3 game=g3 players=2 minutes=90
+UNDO e seq=3
+UNDO e seq=2
+UNDO e seq=1
+ERR NO_PLAN
+REPORT e attendees=2 capacity=6 plans=0 total_minutes=0 complexity_bp=0 median_minutes=0
+REC e count=3
+GAME g1 players=2-4 minutes=30 complexity=1
+GAME g2 players=2-4 minutes=60 complexity=2
+GAME g3 players=2-4 minutes=90 complexity=3
+TOP e count=0

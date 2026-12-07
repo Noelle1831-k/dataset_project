@@ -1,0 +1,28 @@
+OK INIT budget=180 deadline=12
+OK ROLE name=alice skill=5 rate=2
+OK ROLE name=bob skill=3 rate=1
+OK ASSIGN id=design role=alice effort=12 priority=4 dep=-
+OK ASSIGN id=build role=bob effort=9 priority=5 dep=-
+OK ASSIGN id=review role=alice effort=6 priority=3 dep=build
+OK ASSIGN id=deploy role=bob effort=4 priority=2 dep=review
+OK ADVANCE elapsed=3/12 spent=33/180 done=2/4
+OK REPORT tasks=4 done=2 late=0 blocked=1
+WORK capacity=24 used=21 utilization_bp=8750
+FIN budget=180 spent=33 budget_bp=8166 deadline=12 elapsed=3 deadline_bp=10000
+SCORE completion_bp=5000 final=7070 rating=B
+STATS mean_effort=7 median_remaining=2 p90_priority=4 outliers=0
+ROLE name=alice skill=5 rate=2 worked=12
+ROLE name=bob skill=3 rate=1 worked=9
+END
+OK UNDO steps=2 elapsed=0
+OK FILTER count=0
+END
+OK UNDO steps=1 elapsed=0
+OK REPORT tasks=2 done=0 late=0 blocked=0
+WORK capacity=0 used=0 utilization_bp=0
+FIN budget=180 spent=0 budget_bp=10000 deadline=12 elapsed=0 deadline_bp=10000
+SCORE completion_bp=0 final=3000 rating=D
+STATS mean_effort=10 median_remaining=10 p90_priority=4 outliers=0
+ROLE name=alice skill=5 rate=2 worked=0
+ROLE name=bob skill=3 rate=1 worked=0
+END

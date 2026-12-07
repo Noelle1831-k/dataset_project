@@ -1,0 +1,15 @@
+OK CATEGORY name=max budget=10000000000
+ERR RANGE
+OK EXPENSE name=max amount=10000000000 day=31 spent=10000000000 remaining=0 status=exact
+ERR RANGE
+ERR RANGE
+OK INCOME total=100000000000 entries=1
+OK UPDATE name=max budget=0 spent=10000000000 status=over
+RESULT count=1
+ROW name=max budget=0 spent=10000000000 util=10000 status=over count=1
+REPORT cats=1 income=100000000000 budget=0 spent=10000000000 remaining=90000000000 util=10000 median=0 p90=0 over=1
+ADVICE name=max overspend=10000000000 cut=10000000000
+OK CATEGORY name=tiny budget=1
+OK EXPENSE name=tiny amount=2 day=1 spent=2 remaining=0 status=over
+ERR RANGE
+OK ROLLBACK steps=1 cats=2 income=100000000000

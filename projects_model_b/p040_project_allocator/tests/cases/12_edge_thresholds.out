@@ -1,0 +1,22 @@
+OK INIT budget=100 deadline=5
+OK ROLE name=a skill=5 rate=0
+OK ROLE name=b skill=1 rate=100
+OK ASSIGN id=e0 role=b effort=1 priority=5 dep=-
+OK ASSIGN id=e1 role=a effort=5 priority=4 dep=-
+OK ADVANCE elapsed=1/5 spent=100/100 done=2/2
+OK FILTER count=1
+TASK id=e0 role=b status=done rem=0 effort=1 priority=5 dep=- done_at=1
+END
+OK FILTER count=0
+END
+OK ADVANCE elapsed=5/5 spent=100/100 done=2/2
+OK FILTER count=0
+END
+OK REPORT tasks=2 done=2 late=0 blocked=0
+WORK capacity=30 used=6 utilization_bp=2000
+FIN budget=100 spent=100 budget_bp=0 deadline=5 elapsed=5 deadline_bp=10000
+SCORE completion_bp=10000 final=6000 rating=C
+STATS mean_effort=3 median_remaining=0 p90_priority=4 outliers=0
+ROLE name=a skill=5 rate=0 worked=5
+ROLE name=b skill=1 rate=100 worked=1
+END

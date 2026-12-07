@@ -1,0 +1,11 @@
+REGISTER id=R1 from=A to=B distance=10 base=2 lanes=1
+REGISTER id=R1 from=A to=B distance=10 base=2 lanes=1
+UPDATE id=GHOST flow=1 accidents=0 closed=0
+REMOVE GHOST
+ROUTE from=X to=Y mode=fastest
+ROLLBACK steps=9
+UPDATE id=R1 flow=450 accidents=1 closed=0
+FILTER status=open
+REPORT
+REGISTER id=R2 from=B to=C distance=20 base=3 lanes=1
+ROUTE from=A to=C mode=shortest

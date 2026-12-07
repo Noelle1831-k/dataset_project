@@ -1,0 +1,10 @@
+REGISTER id=cx1 target=/cross/one mode=INCR size=90 ratio=5000
+REGISTER id=cx2 target=/cross/two mode=FULL size=90
+FILTER sort=id
+UPDATE id=cx1 mode=FULL size=200
+FILTER sort=size dir=desc
+RESTORE id=cx1 budget=200
+ROLLBACK steps=1
+FILTER sort=size dir=desc
+UPDATE id=cx2 ratio=10000
+REPORT

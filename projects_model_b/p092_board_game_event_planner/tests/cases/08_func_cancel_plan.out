@@ -1,0 +1,15 @@
+EVENT e day=12 duration=300 capacity=5
+GAME g1 players=2-4 minutes=40 complexity=1
+GAME g2 players=2-4 minutes=80 complexity=3
+GAME g3 players=2-4 minutes=120 complexity=5
+JOIN e ana attendees=1
+JOIN e bo attendees=2
+PLAN e seq=1 game=g1 players=2 minutes=40
+PLAN e seq=2 game=g2 players=2 minutes=80
+PLAN e seq=3 game=g3 players=2 minutes=120
+CANCEL e plan=2 plans=2
+UNDO e seq=3
+ERR NOT_FOUND
+UNDO e seq=1
+ERR NOT_FOUND
+ERR NO_PLAN

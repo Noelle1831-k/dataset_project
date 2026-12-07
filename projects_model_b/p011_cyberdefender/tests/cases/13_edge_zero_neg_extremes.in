@@ -1,0 +1,23 @@
+REGISTER id=Z1 severity=1 confidence=0 source=net
+REMOVE Z1
+ROLLBACK 1
+REGISTER id=Z2 severity=0 confidence=0 source=net
+REGISTER id=Z3 severity=6 confidence=0 source=net
+REGISTER id=Z4 severity=1 confidence=-1 source=net
+UPDATE Z1 confidence=-5
+UPDATE Z1 severity=0
+UPDATE Z1 confidence=10001
+ROLLBACK 0
+ROLLBACK -3
+ROLLBACK 51
+LEADERBOARD 0
+LEADERBOARD 51
+FILTER min_confidence=10001
+FILTER min_severity=6
+FILTER limit=0
+FILTER limit=201
+REGISTER id=Z5 severity=5 confidence=99999999999999999999 source=net
+UPDATE Z1 confidence=10000
+ROLLBACK 2
+REPORT
+EXIT

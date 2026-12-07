@@ -1,0 +1,15 @@
+REGISTER id=bad! target=/x mode=FULL size=1
+REGISTER id=ok target=/bad*target mode=FULL size=1
+REGISTER id=ok target=/x mode=DIFF size=1
+REGISTER id=ok target=/x mode=FULL size=1000001
+REGISTER id=ok target=/x mode=FULL size=10
+REGISTER id=ok target=/y mode=FULL size=10
+UPDATE id=ok
+UPDATE id=ghost size=5
+FILTER sort=bogus
+FILTER dir=sideways
+FILTER mode=PARTIAL
+ROLLBACK steps=0
+ROLLBACK steps=5
+FILTER
+REPORT

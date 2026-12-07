@@ -1,0 +1,28 @@
+OK ADD lo score=455
+OK ADD hi score=1000
+OK ADD mid score=600
+FILTER count=3
+TASK hi pri=5 dur=480 due=365 tag=edge score=1000
+TASK mid pri=3 dur=240 due=50 tag=edge score=600
+TASK lo pri=1 dur=5 due=0 tag=edge score=455
+END count=3
+FILTER count=0
+END count=0
+FILTER count=2
+TASK mid pri=3 dur=240 due=50 tag=edge score=600
+TASK lo pri=1 dur=5 due=0 tag=edge score=455
+END count=2
+PLAN budget=5 used=5 skipped=2 util=10000
+SLOT lo start=0 end=5 pri=1
+END used=5
+PLAN budget=2400 used=725 skipped=0 util=3020
+SLOT hi start=0 end=480 pri=5
+SLOT mid start=480 end=720 pri=3
+SLOT lo start=720 end=725 pri=1
+END used=725
+OK UPDATE lo score=1000
+REPORT count=3 total=1200 mean=400 median=480 p90=480 overdue=0 bands=0/0/0/3
+TOP hi score=1000
+TOP lo score=1000
+TOP mid score=600
+END count=3

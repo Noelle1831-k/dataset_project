@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p178_puzzle_path_finder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Straight three-tick run to the goal."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Walls, rotation, readers, then rollback."
+    },
+    {
+      "id": "03_func_init_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_state.in",
+      "out_file": "cases/03_func_init_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated INIT resets counters and journal."
+    },
+    {
+      "id": "04_func_place_rotate",
+      "tag": "functional",
+      "in_file": "cases/04_func_place_rotate.in",
+      "out_file": "cases/04_func_place_rotate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rotation modulo four plus place conflicts."
+    },
+    {
+      "id": "05_func_step_complete",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_complete.in",
+      "out_file": "cases/05_func_step_complete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five-tick L shaped route reaches COMPLETE."
+    },
+    {
+      "id": "06_func_step_stuck",
+      "tag": "functional",
+      "in_file": "cases/06_func_step_stuck.in",
+      "out_file": "cases/06_func_step_stuck.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing arrow and wall-block branches both STUCK."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Journal clamp, multi-step replay and empty undo."
+    },
+    {
+      "id": "08_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_filters.in",
+      "out_file": "cases/08_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Direction/cell filters, all sort modes, limit sweep."
+    },
+    {
+      "id": "09_func_rank_topk",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_topk.in",
+      "out_file": "cases/09_func_rank_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Distance leaderboard with id tie-breaking."
+    },
+    {
+      "id": "10_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_rollup.in",
+      "out_file": "cases/10_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd-count median, mean scaled by 100, p90, outliers."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Idle-state readers, blank lines and degenerate INITs."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact accepted/rejected edges for size, steps, n, limit, k."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed values, integer overflow guard, zero operands."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One arrow, then three equal-distance ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the loop before trailing garbage runs."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop breaks: missing arrow, off-grid, guard on finished run."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase verbs, malformed pairs, bad types, unknown command."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by fully valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands on a 10x10 board."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query cycles."
+    },
+    {
+      "id": "21_func_journal_cap",
+      "tag": "functional",
+      "in_file": "cases/21_func_journal_cap.in",
+      "out_file": "cases/21_func_journal_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seventy snapshots exercise the 64-deep journal eviction."
+    },
+    {
+      "id": "22_func_mixed_session",
+      "tag": "functional",
+      "in_file": "cases/22_func_mixed_session.in",
+      "out_file": "cases/22_func_mixed_session.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long mixed session: rotate back, run, rollback, reroute."
+    }
+  ]
+}

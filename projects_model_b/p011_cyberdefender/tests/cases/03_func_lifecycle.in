@@ -1,0 +1,14 @@
+REGISTER id=LC01 severity=2 confidence=5000 source=host
+REGISTER id=LC02 severity=5 confidence=8800 source=net
+UPDATE LC01 status=MITIGATED
+UPDATE LC01 status=OPEN
+UPDATE LC01 status=IGNORED
+UPDATE LC02 severity=4
+UPDATE LC02 confidence=8600
+UPDATE LC02 status=MITIGATED
+REPORT
+FILTER status=IGNORED
+FILTER status=MITIGATED
+ROLLBACK 3
+REPORT
+EXIT

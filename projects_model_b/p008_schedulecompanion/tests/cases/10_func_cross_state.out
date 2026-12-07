@@ -1,0 +1,24 @@
+OK ADD s1 score=611
+OK ADD s2 score=1225
+OK ADD s3 score=744
+OK UPDATE s3 score=1196
+PLAN budget=70 used=60 skipped=1 util=8571
+SLOT s2 start=0 end=35 pri=5
+SLOT s1 start=35 end=60 pri=2
+END used=60
+OK REMOVE s2 remaining=2
+FILTER count=1
+TASK s1 pri=2 dur=25 due=6 tag=alpha score=611
+END count=1
+OK UPDATE s1 score=626
+REPORT count=2 total=70 mean=35 median=35 p90=60 overdue=0 bands=0/1/1/0
+TOP s3 score=1196
+TOP s1 score=626
+END count=2
+PLAN budget=40 used=10 skipped=1 util=2500
+SLOT s1 start=0 end=10 pri=2
+END used=10
+OK REMOVE s3 remaining=1
+REPORT count=1 total=10 mean=10 median=10 p90=10 overdue=0 bands=0/0/1/0
+TOP s1 score=626
+END count=1

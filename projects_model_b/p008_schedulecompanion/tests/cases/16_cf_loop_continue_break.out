@@ -1,0 +1,32 @@
+OK ADD l1 score=1188
+OK ADD l2 score=980
+OK ADD l3 score=612
+PLAN budget=80 used=70 skipped=2 util=8750
+SLOT l1 start=0 end=70 pri=5
+END used=70
+PLAN budget=150 used=142 skipped=0 util=9466
+SLOT l1 start=0 end=70 pri=5
+SLOT l2 start=70 end=130 pri=4
+SLOT l3 start=130 end=142 pri=2
+END used=142
+PLAN budget=300 used=142 skipped=0 util=4733
+SLOT l1 start=0 end=70 pri=5
+SLOT l2 start=70 end=130 pri=4
+SLOT l3 start=130 end=142 pri=2
+END used=142
+FILTER count=1
+TASK l1 pri=5 dur=70 due=3 tag=loop score=1188
+END count=1
+FILTER count=1
+TASK l1 pri=5 dur=70 due=3 tag=loop score=1188
+END count=1
+OK ROLLBACK 1 rev=3
+OK ADD l4 score=827
+PLAN budget=68 used=60 skipped=2 util=8823
+SLOT l2 start=0 end=60 pri=4
+END used=60
+REPORT count=3 total=163 mean=54 median=60 p90=70 overdue=1 bands=1/1/1/0
+TOP l1 score=1188
+TOP l2 score=980
+TOP l4 score=827
+END count=3

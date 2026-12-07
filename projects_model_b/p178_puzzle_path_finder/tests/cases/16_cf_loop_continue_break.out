@@ -1,0 +1,13 @@
+INIT size=6 start=0,0 goal=5,0
+PLACE id=r0 x=0 y=0 dir=R count=1
+PLACE id=r1 x=1 y=0 dir=R count=2
+WALL x=3 y=0 on=1 count=1
+STEP ticks=2 pos=2,0 status=STUCK
+UNDO n=1 depth=3 status=RUNNING pos=0,0 ticks=0
+ROTATE id=r1 dir=D steps=1
+STEP ticks=2 pos=1,1 status=STUCK
+UNDO n=1 depth=4 status=RUNNING pos=0,0 ticks=0
+ROTATE id=r1 dir=R steps=3
+STEP ticks=2 pos=2,0 status=STUCK
+STATE size=6 pos=2,0 start=0,0 goal=5,0 arrows=2 walls=1 ticks=2 steps=1 status=STUCK
+EVAL arrows=2 ticks=2 dist=3 score=9225 grade=B optimal=5 efficiency=10000

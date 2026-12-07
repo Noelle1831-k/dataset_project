@@ -1,0 +1,9 @@
+REGISTER file=F1 lang=py loc=1
+REGISTER file=F2 lang=js loc=1000000
+RAISE issue=I1 file=F1 rule=STYLE severity=LOW line=1
+RAISE issue=I2 file=F2 rule=BUGS severity=CRITICAL line=1000000
+FILTER minline=0 maxline=1000000 sort=line
+RAISE issue=I3 file=F1 rule=TESTS severity=HIGH line=2
+AMEND issue=I1 line=2
+REPORT mode=summary
+EXIT

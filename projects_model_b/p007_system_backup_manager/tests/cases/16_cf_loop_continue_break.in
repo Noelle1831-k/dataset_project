@@ -1,0 +1,14 @@
+REGISTER id=g1 target=/g1 mode=FULL size=10
+BOGUS id=g1
+FILTER mode=ALL min=0 max=10 target=g
+REGISTER id=g2 target=/g2 mode=FULL size=30
+FILTER mode=FULL min=20 max=40
+UPDATE id=g1 size=notanint
+UPDATE id=g1 size=20
+FILTER mode=FULL min=20 max=30 target=g
+REPORT extra=1
+REPORT
+REMOVE id=g2
+ROLLBACK steps=1
+FILTER
+EXIT

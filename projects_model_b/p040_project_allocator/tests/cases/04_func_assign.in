@@ -1,0 +1,11 @@
+INIT budget=180 deadline=12
+ROLE name=alice skill=5 rate=2
+ROLE name=bob skill=3 rate=1
+ASSIGN id=z1 role=alice effort=1 priority=5 dep=-
+ASSIGN id=a2 role=bob effort=8 priority=5 dep=z1
+ASSIGN id=m3 role=alice effort=3 priority=1 dep=a2
+ASSIGN id=a2 role=alice effort=3 priority=1 dep=-
+ASSIGN id=x4 role=ghost effort=3 priority=1 dep=-
+ASSIGN id=x5 role=alice effort=3 priority=1 dep=missing
+FILTER sort=id
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=F01 severity=1 confidence=0 source=net
+REGISTER id=F02 severity=2 confidence=1000 source=net
+REGISTER id=F03 severity=3 confidence=5000 source=host
+REGISTER id=F04 severity=4 confidence=8500 source=host
+REGISTER id=F05 severity=5 confidence=10000 source=cloud
+REGISTER id=F06 severity=4 confidence=8500 source=net
+FILTER status=OPEN min_severity=4
+FILTER min_confidence=8500
+FILTER source=net
+FILTER status=OPEN limit=2
+FILTER status=OPEN min_severity=5 min_confidence=10000
+FILTER status=MITIGATED
+FILTER status=ANY min_severity=3 min_confidence=5000 source=host limit=200
+EXIT

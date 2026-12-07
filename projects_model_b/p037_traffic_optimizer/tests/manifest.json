@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p037_traffic_optimizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single road registration, update, route, filter and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-road workflow with one-step undo"
+    },
+    {
+      "id": "03_func_register_remove",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_remove.in",
+      "out_file": "cases/03_func_register_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, remove and empty aggregates"
+    },
+    {
+      "id": "04_func_update_alerts",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_alerts.in",
+      "out_file": "cases/04_func_update_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alert boundary and incident delay"
+    },
+    {
+      "id": "05_func_route_modes",
+      "tag": "functional",
+      "in_file": "cases/05_func_route_modes.in",
+      "out_file": "cases/05_func_route_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "fastest versus shortest versus balanced route costs"
+    },
+    {
+      "id": "06_func_route_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_route_ties.in",
+      "out_file": "cases/06_func_route_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "lexicographic road-id tie break"
+    },
+    {
+      "id": "07_func_filter_range",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_range.in",
+      "out_file": "cases/07_func_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "status and minimum-flow predicates"
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean, median and top-three report"
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested rollback chain across mutations"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "closed-road routing failure repaired by rollback"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty repository and missing entities"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "congestion bps exact boundary and saturation sweep"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero values, negative rejection and invalid bounds"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-edge ties and identity route"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "early EXIT stops before trailing commands"
+    },
+    {
+      "id": "16_cf_guard_branches",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guard_branches.in",
+      "out_file": "cases/16_cf_guard_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating branch guards, closure and QUIT"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, missing keys and unknown options then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid stateful recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deterministic 580-command scale workload"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create, update, query, rollback and remove churn"
+    }
+  ]
+}

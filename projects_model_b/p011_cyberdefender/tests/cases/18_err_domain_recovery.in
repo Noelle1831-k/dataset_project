@@ -1,0 +1,15 @@
+REGISTER id=D1 severity=2 confidence=1000 source=net
+UPDATE D1 status=MITIGATED
+UPDATE D1 status=IGNORED
+REMOVE D2
+REGISTER id=D1 severity=1 confidence=0 source=host
+FILTER status=OPEN
+ROLLBACK 1
+REMOVE D1
+ROLLBACK 1
+ROLLBACK 1
+ROLLBACK 1
+REGISTER id=D2 severity=4 confidence=8600 source=cloud
+UPDATE D2 status=OPEN
+REPORT
+EXIT

@@ -1,0 +1,23 @@
+OK CATEGORY name=a budget=1000
+OK CATEGORY name=b budget=1000
+OK CATEGORY name=c budget=2000
+OK CATEGORY name=d budget=500
+OK EXPENSE name=a amount=900 day=1 spent=900 remaining=100 status=under
+OK EXPENSE name=b amount=900 day=2 spent=900 remaining=100 status=under
+OK EXPENSE name=c amount=100 day=3 spent=100 remaining=1900 status=under
+OK EXPENSE name=d amount=1000 day=4 spent=1000 remaining=0 status=over
+RESULT count=4
+RANK 1 name=d value=500 spent=1000 budget=500 util=20000
+RANK 2 name=a value=0 spent=900 budget=1000 util=9000
+RANK 3 name=b value=0 spent=900 budget=1000 util=9000
+RANK 4 name=c value=0 spent=100 budget=2000 util=500
+RESULT count=2
+RANK 1 name=d value=1000 spent=1000 budget=500 util=20000
+RANK 2 name=a value=900 spent=900 budget=1000 util=9000
+RESULT count=4
+RANK 1 name=d value=20000 spent=1000 budget=500 util=20000
+RANK 2 name=a value=9000 spent=900 budget=1000 util=9000
+RANK 3 name=b value=9000 spent=900 budget=1000 util=9000
+RANK 4 name=c value=500 spent=100 budget=2000 util=500
+RESULT count=1
+RANK 1 name=d value=500 spent=1000 budget=500 util=20000

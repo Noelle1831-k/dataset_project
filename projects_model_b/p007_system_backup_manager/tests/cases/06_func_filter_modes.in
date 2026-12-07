@@ -1,0 +1,9 @@
+REGISTER id=f10 target=/vol/full10 mode=FULL size=10
+REGISTER id=f20 target=/vol/full20 mode=FULL size=20
+REGISTER id=i10 target=/vol/inc10 mode=INCR size=10 ratio=4000
+REGISTER id=i30 target=/vol/inc30 mode=INCR size=30 ratio=8000
+FILTER mode=FULL
+FILTER mode=incr min=15
+FILTER mode=ALL min=10 max=20 target=vol
+FILTER target=inc sort=size dir=asc
+FILTER mode=FULL min=21

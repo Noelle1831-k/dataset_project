@@ -1,0 +1,21 @@
+ROLE name=a skill=2 rate=1
+ASSIGN id=t role=a effort=3 priority=1
+ADVANCE ticks=1
+FILTER
+REPORT
+UNDO
+INIT budget=60 deadline=6
+ROLE name=a skill=2 rate=1
+ROLE name=a skill=3 rate=2
+ASSIGN id=t role=a effort=3 priority=1
+ASSIGN id=t role=a effort=3 priority=1
+ASSIGN id=u role=z effort=3 priority=1
+ASSIGN id=v role=a effort=3 priority=1 dep=v
+UNDO steps=50
+UNDO steps=2
+FILTER role=a
+REPORT
+ASSIGN id=u role=a effort=2 priority=5 dep=t
+UNDO steps=1
+REPORT
+EXIT

@@ -1,0 +1,29 @@
+OK CATEGORY name=zero budget=0
+OK CATEGORY name=exact budget=1000
+OK CATEGORY name=under budget=1000
+OK CATEGORY name=over budget=1000
+OK EXPENSE name=exact amount=1000 day=1 spent=1000 remaining=0 status=exact
+OK EXPENSE name=under amount=999 day=1 spent=999 remaining=1 status=under
+OK EXPENSE name=over amount=1001 day=1 spent=1001 remaining=0 status=over
+RESULT count=3
+ROW name=over budget=1000 spent=1001 util=10010 status=over count=1
+ROW name=exact budget=1000 spent=1000 util=10000 status=exact count=1
+ROW name=under budget=1000 spent=999 util=9990 status=under count=1
+RESULT count=2
+ROW name=exact budget=1000 spent=1000 util=10000 status=exact count=1
+ROW name=zero budget=0 spent=0 util=0 status=exact count=0
+RESULT count=1
+ROW name=under budget=1000 spent=999 util=9990 status=under count=1
+RESULT count=1
+ROW name=over budget=1000 spent=1001 util=10010 status=over count=1
+RESULT count=4
+RANK 1 name=over value=10010 spent=1001 budget=1000 util=10010
+RANK 2 name=exact value=10000 spent=1000 budget=1000 util=10000
+RANK 3 name=under value=9990 spent=999 budget=1000 util=9990
+RANK 4 name=zero value=0 spent=0 budget=0 util=0
+REPORT cats=4 income=0 budget=3000 spent=3000 remaining=-3000 util=10000 median=1000 p90=1000 over=1
+ADVICE name=over overspend=1 cut=1
+OK EXPENSE name=zero amount=1 day=1 spent=1 remaining=0 status=over
+RESULT count=2
+ROW name=over budget=1000 spent=1001 util=10010 status=over count=1
+ROW name=zero budget=0 spent=1 util=10000 status=over count=1

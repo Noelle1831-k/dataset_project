@@ -1,0 +1,14 @@
+ADD id=d1 pri=3 dur=30 due=2 tag=d
+ADD id=d1 pri=5 dur=15 due=0 tag=d
+UPDATE id=missing pri=4
+REMOVE id=missing
+ROLLBACK steps=9
+UPDATE id=d1 pri=6
+UPDATE id=d1 due=400
+UPDATE id=d1
+FILTER due_max=999
+ADD id=d2 pri=2 dur=44 due=4 tag=d
+UPDATE id=d2 dur=4800
+UPDATE id=d2 dur=480
+PLAN budget=500
+REPORT

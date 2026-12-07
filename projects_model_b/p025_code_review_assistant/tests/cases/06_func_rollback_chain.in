@@ -1,0 +1,11 @@
+REGISTER file=F1 lang=py loc=90
+RAISE issue=I1 file=F1 rule=STYLE severity=LOW line=8
+RAISE issue=I2 file=F1 rule=BUGS severity=HIGH line=40
+AMEND issue=I1 severity=HIGH
+ROLLBACK rev=2
+AMEND issue=I1 severity=CRITICAL
+REMOVE issue=I1
+ROLLBACK rev=5
+REPORT mode=summary
+FILTER sort=risk
+EXIT

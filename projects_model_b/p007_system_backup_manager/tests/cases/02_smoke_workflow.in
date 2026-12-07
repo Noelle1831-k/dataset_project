@@ -1,0 +1,7 @@
+REGISTER id=db1 target=/srv/db mode=FULL size=500
+REGISTER id=web1 target=/srv/www mode=INCR size=200 ratio=6000
+UPDATE id=db1 size=640
+RESTORE id=db1 budget=900
+REMOVE id=web1
+ROLLBACK steps=2
+REPORT

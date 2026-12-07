@@ -1,0 +1,12 @@
+EVENT e day=11 duration=200 capacity=4
+GAME g players=2-3 minutes=50 complexity=2
+JOIN e ana attendees=1
+JOIN e bo attendees=2
+JOIN e cy attendees=3
+PLAN e seq=1 game=g players=3 minutes=50
+CANCEL e player=ana attendees=2
+ERR MISSING_ATTENDEE
+REPORT e attendees=2 capacity=4 plans=1 total_minutes=50 complexity_bp=20000 median_minutes=50
+REC e count=0
+TOP e count=1
+SESSION 1 game=g players=3 minutes=50 complexity=2

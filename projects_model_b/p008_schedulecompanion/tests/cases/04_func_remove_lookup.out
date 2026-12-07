@@ -1,0 +1,17 @@
+OK ADD r1 score=1022
+OK ADD r2 score=780
+OK ADD r3 score=641
+OK ADD r4 score=1168
+OK REMOVE r2 remaining=3
+FILTER count=1
+TASK r1 pri=4 dur=30 due=2 tag=work score=1022
+END count=1
+OK REMOVE r4 remaining=2
+REPORT count=2 total=45 mean=22 median=22 p90=30 overdue=0 bands=0/2/0/0
+TOP r1 score=1022
+TOP r3 score=641
+END count=2
+PLAN budget=60 used=45 skipped=0 util=7500
+SLOT r1 start=0 end=30 pri=4
+SLOT r3 start=30 end=45 pri=2
+END used=45

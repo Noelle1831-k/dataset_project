@@ -1,0 +1,21 @@
+OK INCOME total=5000 entries=1
+OK CATEGORY name=food budget=1000
+OK EXPENSE name=food amount=200 day=1 spent=200 remaining=800 status=under
+OK REMOVE name=food cats=0
+ERR UNKNOWN
+OK CATEGORY name=food budget=900
+OK EXPENSE name=food amount=900 day=3 spent=900 remaining=0 status=exact
+OK UPDATE name=food budget=500 spent=900 status=over
+OK EXPENSE name=food amount=100 day=4 spent=1000 remaining=0 status=over
+RESULT count=1
+ROW name=food budget=500 spent=1000 util=20000 status=over count=2
+OK ROLLBACK steps=5 cats=1 income=5000
+REPORT cats=1 income=5000 budget=1000 spent=200 remaining=4800 util=2000 median=1000 p90=1000 over=0
+OK ROLLBACK steps=1 cats=1 income=5000
+ERR UNKNOWN
+OK CATEGORY name=ghost budget=1
+RESULT count=2
+ROW name=food budget=1000 spent=0 util=0 status=under count=0
+ROW name=ghost budget=1 spent=0 util=0 status=under count=0
+OK ROLLBACK steps=3 cats=0 income=0
+RESULT count=0
