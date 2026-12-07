@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p202_route_finder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, route, stats and undo on one road."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Small network workflow with update and ranking."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, delete and undo CRUD transitions."
+    },
+    {
+      "id": "04_func_route_opt",
+      "tag": "functional",
+      "in_file": "cases/04_func_route_opt.in",
+      "out_file": "cases/04_func_route_opt.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Route chooses the minimum weighted path."
+    },
+    {
+      "id": "05_func_route_tie",
+      "tag": "functional",
+      "in_file": "cases/05_func_route_tie.in",
+      "out_file": "cases/05_func_route_tie.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-cost routes use lexicographic node tie-break."
+    },
+    {
+      "id": "06_func_rank_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_filter.in",
+      "out_file": "cases/06_func_rank_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking filters, scores and deterministic ties."
+    },
+    {
+      "id": "07_func_stats_components",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_components.in",
+      "out_file": "cases/07_func_stats_components.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Components, incident count and averages."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo restores every inverse transition."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates change later route and aggregate results."
+    },
+    {
+      "id": "10_func_multi_route",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_route.in",
+      "out_file": "cases/10_func_multi_route.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Several source-target route queries over one network."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input and QUIT produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact traffic, quality and distance boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject zero and negative metrics then accept extremes."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single road, exact score tie, delete undo cycle."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses for missing data followed by recovery."
+    },
+    {
+      "id": "16_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break.in",
+      "out_file": "cases/16_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated ranking limits and alternating path choices."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed command and arity errors recover cleanly."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations and missing ids followed by success."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands over a dense sixty-node network."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations, undo and queries under churn."
+    }
+  ]
+}

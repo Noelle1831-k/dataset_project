@@ -1,0 +1,16 @@
+OK INIT cash=900000 capacity=5 fee=500
+OK ADD id=x stock=12 cash=898560
+OK ADD id=y stock=18 cash=897300
+OK ADVANCE days=2 sold=24 revenue=5880 fees=1000 cash=902180
+OK UPDATE id=x price=280 stock=7 promo=2000 cash=901340
+OK ADD id=z stock=25 cash=900590
+OK DELETE id=y products=2 cash=900590
+OK UNDO reverted=2 cash=901340 products=2
+P id=x name=Xray category=tech stock=7 price=280 eff=224 promo=2000 sold=12 revenue=3600 profit=2160
+P id=y name=Yankee category=home stock=6 price=190 eff=190 promo=0 sold=12 revenue=2280 profit=1440
+DONE count=2
+R rank=1 id=x profit=2160 sold=12
+DONE count=1
+STATS products=2 stock=13 sold=24 revenue=5880 profit=3600 cash=901340 fees=1000 mean_price=235 median_price=235 top=x
+OK UNDO reverted=1 cash=902180 products=2
+STATS products=2 stock=6 sold=24 revenue=5880 profit=3600 cash=902180 fees=1000 mean_price=245 median_price=245 top=x

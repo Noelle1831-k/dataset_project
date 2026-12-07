@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p027_ancient_civilization_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "initialize, build three kinds, list and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "build, advance ticks, upgrade, rank"
+    },
+    {
+      "id": "03_func_build_costs",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_costs.in",
+      "out_file": "cases/03_func_build_costs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cost deduction and resource rejection per kind"
+    },
+    {
+      "id": "04_func_upgrade_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_chain.in",
+      "out_file": "cases/04_func_upgrade_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "upgrade costs scale with level up to five"
+    },
+    {
+      "id": "05_func_raze_semantics",
+      "tag": "functional",
+      "in_file": "cases/05_func_raze_semantics.in",
+      "out_file": "cases/05_func_raze_semantics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "razed structures stop producing and filtering"
+    },
+    {
+      "id": "06_func_step_income",
+      "tag": "functional",
+      "in_file": "cases/06_func_step_income.in",
+      "out_file": "cases/06_func_step_income.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "per-kind income and food consumption"
+    },
+    {
+      "id": "07_func_golden_age",
+      "tag": "functional",
+      "in_file": "cases/07_func_golden_age.in",
+      "out_file": "cases/07_func_golden_age.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "faith doubles on every fifth tick"
+    },
+    {
+      "id": "08_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_stack.in",
+      "out_file": "cases/08_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo replays build upgrade raze and step"
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ranking ties break by ascending id"
+    },
+    {
+      "id": "10_func_list_order",
+      "tag": "functional",
+      "in_file": "cases/10_func_list_order.in",
+      "out_file": "cases/10_func_list_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "list ordering and id monotonicity after raze"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and whitespace are ignored"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact step and level boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero resources, negative args, extreme workers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single structure and identical scores"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses reject commands before INIT"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "loops skip inactive structures mid-list"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity, bad numbers, bad kind then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hundreds of deterministic build step rank cycles"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved build upgrade raze undo and queries"
+    }
+  ]
+}

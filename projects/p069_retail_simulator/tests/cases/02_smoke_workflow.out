@@ -1,0 +1,16 @@
+OK INIT cash=1000000 capacity=4 fee=900
+OK ADD id=tea stock=20 cash=997600
+OK ADD id=mug stock=10 cash=996800
+OK ADD id=bean stock=15 cash=995900
+P id=bean name=Bean category=cafe stock=15 price=180 eff=180 promo=0 sold=0 revenue=0 profit=0
+P id=tea name=Tea category=cafe stock=20 price=300 eff=300 promo=0 sold=0 revenue=0 profit=0
+DONE count=2
+OK ADVANCE days=3 sold=45 revenue=10900 fees=2700 cash=1004100
+R rank=1 id=tea profit=3600 sold=20
+R rank=2 id=bean profit=1800 sold=15
+DONE count=2
+OK UNDO reverted=1 cash=995900 products=3
+R rank=1 id=bean profit=0 sold=0
+R rank=2 id=mug profit=0 sold=0
+R rank=3 id=tea profit=0 sold=0
+DONE count=3

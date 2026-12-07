@@ -1,0 +1,18 @@
+INIT level=2 rows=6 cols=6 player=0,0 exit=5,5 blocks=3
+STATE level=2 rows=6 cols=6 player=0,0 exit=5,5 status=ACTIVE blocks=3 moves=0 slides=0 ticks=0 history=0
+MOVE dir=D player=1,0 moves=1 status=ACTIVE
+ERR ARG
+MOVE dir=D player=2,0 moves=2 status=ACTIVE
+BLOCK MOVE id=B3 dir=L steps=1 r=4 c=0
+STATE BLOCK id=B3 r=4 c=0 w=3 h=1
+MOVE dir=R player=2,1 moves=3 status=ACTIVE
+ERR NO_BLOCK
+MOVE dir=R player=2,2 moves=4 status=ACTIVE
+MOVE dir=D player=3,2 moves=5 status=ACTIVE
+UNDO n=1 status=ACTIVE player=2,2 history=5
+MOVE dir=D player=3,2 moves=5 status=ACTIVE
+ERR BLOCKED
+ERR BLOCKED
+STATE level=2 rows=6 cols=6 player=3,2 exit=5,5 status=ACTIVE blocks=3 moves=5 slides=1 ticks=6 history=6
+RANK total=0 shown=0
+STATS runs=1 escaped=0 moves=6 slides=1 undos=1 failed=4 records=0 avg_actions=0 best_actions=0

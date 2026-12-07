@@ -1,0 +1,18 @@
+OK INIT cash=1000 capacity=3 fee=0
+OK ADD id=a stock=5 cash=500
+ERR DUPLICATE
+OK ADD id=b stock=5 cash=0
+ERR FUNDS
+OK ADD id=d stock=0 cash=0
+ERR CAPACITY
+ERR NOT_FOUND
+OK UNDO reverted=1 cash=0 products=2
+ERR FUNDS
+ERR UNKNOWN
+R rank=1 id=a profit=0 sold=0
+R rank=2 id=b profit=0 sold=0
+DONE count=2
+ERR HISTORY
+P id=a name=A category=misc stock=5 price=200 eff=200 promo=0 sold=0 revenue=0 profit=0
+P id=b name=B category=misc stock=5 price=200 eff=200 promo=0 sold=0 revenue=0 profit=0
+DONE count=2

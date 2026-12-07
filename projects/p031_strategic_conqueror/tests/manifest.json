@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p031_strategic_conqueror",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, state, query and stats basics"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Training, transfer, battle and double undo"
+    },
+    {
+      "id": "03_func_recruit_limits",
+      "tag": "functional",
+      "in_file": "cases/03_func_recruit_limits.in",
+      "out_file": "cases/03_func_recruit_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recruit until gold runs out"
+    },
+    {
+      "id": "04_func_move_cost",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_cost.in",
+      "out_file": "cases/04_func_move_cost.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Move gold cost differs per terrain"
+    },
+    {
+      "id": "05_func_attack_win",
+      "tag": "functional",
+      "in_file": "cases/05_func_attack_win.in",
+      "out_file": "cases/05_func_attack_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cavalry conquest transfers owner and plunder"
+    },
+    {
+      "id": "06_func_attack_loss",
+      "tag": "functional",
+      "in_file": "cases/06_func_attack_loss.in",
+      "out_file": "cases/06_func_attack_loss.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fort defence repels infantry"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo unwinds failed and successful mutations"
+    },
+    {
+      "id": "08_func_query_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_aggregate.in",
+      "out_file": "cases/08_func_query_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Owner query aggregates count, troops and gold"
+    },
+    {
+      "id": "09_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_ranking_ties.in",
+      "out_file": "cases/09_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top three ordering with deterministic tie break"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conquest then economy on the captured territory"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty stdin exits cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality boundaries for cost and combat"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative numerics rejected"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-territory world and equal-power ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses exit before state changes"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed guard branches with continue-style skips"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity and type errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred commands across forty territories"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved churn with constant undo"
+    },
+    {
+      "id": "21_func_self_target",
+      "tag": "functional",
+      "in_file": "cases/21_func_self_target.in",
+      "out_file": "cases/21_func_self_target.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Self-target guards for move and attack"
+    },
+    {
+      "id": "22_err_undo_empty",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_undo_empty.in",
+      "out_file": "cases/22_err_undo_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo stack drained to empty"
+    },
+    {
+      "id": "23_func_reset_undo",
+      "tag": "functional",
+      "in_file": "cases/23_func_reset_undo.in",
+      "out_file": "cases/23_func_reset_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty INIT reset is undoable"
+    },
+    {
+      "id": "24_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/24_edge_capacity.in",
+      "out_file": "cases/24_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Territory capacity boundary sweep"
+    }
+  ]
+}
