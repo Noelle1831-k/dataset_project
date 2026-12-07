@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p224_travel_companion",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three legs, one lookup, unfiltered list and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Happy path across add, update, rank, plan, undo, delete."
+    },
+    {
+      "id": "03_func_add_get",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_get.in",
+      "out_file": "cases/03_func_add_get.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated inserts, point lookups, duplicate and unknown id."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field plus rejected field values."
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletes followed by inverse replay down to empty history."
+    },
+    {
+      "id": "06_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filters.in",
+      "out_file": "cases/06_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mode filters, cost caps and empty selections."
+    },
+    {
+      "id": "07_func_rank_keys",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_keys.in",
+      "out_file": "cases/07_func_rank_keys.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four ranking keys, top-k truncation and id tie-breaks."
+    },
+    {
+      "id": "08_func_plan_windows",
+      "tag": "functional",
+      "in_file": "cases/08_func_plan_windows.in",
+      "out_file": "cases/08_func_plan_windows.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted interval scheduling over nested and disjoint windows."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Totals, integer means, lower median with odd and even counts."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update then undo then rank, plan and stats see the same state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum, maximum, zero and k=200 boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, zero and out-of-range numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single leg plus equal-value ranking ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT truncates the stream and later commands never run."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops skip rows while plan loops break early."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, unknown command, type and token errors then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, empty-history and window errors with recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands over a large leg set."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "420 interleaved inserts, edits, deletes, undos and plans."
+    },
+    {
+      "id": "21_func_update_guard",
+      "tag": "functional",
+      "in_file": "cases/21_func_update_guard.in",
+      "out_file": "cases/21_func_update_guard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates that would invert the interval are rejected atomically."
+    },
+    {
+      "id": "22_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity.in",
+      "out_file": "cases/22_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceiling, overflow error and reuse after delete."
+    },
+    {
+      "id": "23_func_plan_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/23_func_plan_tiebreak.in",
+      "out_file": "cases/23_func_plan_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-value plans resolve by cost, leg count and sequence sum."
+    },
+    {
+      "id": "24_stress_plan",
+      "tag": "stress",
+      "in_file": "cases/24_stress_plan.in",
+      "out_file": "cases/24_stress_plan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "120 chained segments with repeated windowed optimisation."
+    }
+  ]
+}

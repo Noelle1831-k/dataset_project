@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p132_teammanager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, recruit five players, two matches and a full listing"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "end-to-end workflow with training, matches, release and undo"
+    },
+    {
+      "id": "03_func_recruit_roster",
+      "tag": "functional",
+      "in_file": "cases/03_func_recruit_roster.in",
+      "out_file": "cases/03_func_recruit_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signing fees, duplicate guard, roster cap and replacement"
+    },
+    {
+      "id": "04_func_training_curve",
+      "tag": "functional",
+      "in_file": "cases/04_func_training_curve.in",
+      "out_file": "cases/04_func_training_curve.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "training cost ladder, fatigue growth and skill ceiling"
+    },
+    {
+      "id": "05_func_release_refund",
+      "tag": "functional",
+      "in_file": "cases/05_func_release_refund.in",
+      "out_file": "cases/05_func_release_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer half-salary refunds for odd and even wages"
+    },
+    {
+      "id": "06_func_match_outcomes",
+      "tag": "functional",
+      "in_file": "cases/06_func_match_outcomes.in",
+      "out_file": "cases/06_func_match_outcomes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact draw, win and loss thresholds of the match engine"
+    },
+    {
+      "id": "07_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_stack.in",
+      "out_file": "cases/07_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "four-deep undo replay restores the pre-history state"
+    },
+    {
+      "id": "08_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_filters.in",
+      "out_file": "cases/08_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "role filter, skill floor sweep and top-k ranking"
+    },
+    {
+      "id": "09_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_ranking_ties.in",
+      "out_file": "cases/09_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie-breaking by skill then ascending identifier"
+    },
+    {
+      "id": "10_func_stats_aggregation",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregation.in",
+      "out_file": "cases/10_func_stats_aggregation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer means, max skill, power total and role counts"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty stdin with no command produces no output"
+    },
+    {
+      "id": "11b_edge_blank",
+      "tag": "boundary",
+      "in_file": "cases/11b_edge_blank.in",
+      "out_file": "cases/11b_edge_blank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only lines are ignored"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive boundaries for budget, roster, skill and train delta"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed, zero, oversized and out-of-range numeric arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-player club, empty roster and repeated undo on one entry"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream and trailing commands never run"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "repeated interleaved blocks with releases and ranking rescans"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, type, identifier and mode syntax errors on every command"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain failures each followed by a successful recovery command"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "691 deterministic commands spanning sign, train, match and query"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 interleaved mutations, undo and statistics over a churning roster"
+    }
+  ]
+}

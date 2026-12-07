@@ -1,0 +1,21 @@
+INIT 100
+ADD spd_lo 9 100 50
+ADD spd_ok 10 10 1
+ADD spd_hi 300 1000 100
+ADD spd_over 301 100 50
+ADD grip_lo 100 100 0
+ADD grip_hi 100 100 100
+ADD fuel_lo 100 9 50
+ADD fuel_ok 100 10 50
+ADD fuel_over 100 1001 50
+STEP spd_lo 0
+STEP spd_ok -1
+STEP spd_ok 0
+STEP spd_ok 100
+STEP spd_ok 101
+UNDO 0
+UNDO 1
+QUERY spd_ok
+RANK
+STATS
+QUIT

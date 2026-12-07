@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p164_mystic_maze",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT, one FIGHT and STATS on a three-chamber maze."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Small end-to-end crawl with spawn, move, fight, use, rank and undo."
+    },
+    {
+      "id": "03_func_init_spawn",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_spawn.in",
+      "out_file": "cases/03_func_init_spawn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init guard, lowercase INIT, roster spawn and duplicate rejection."
+    },
+    {
+      "id": "04_func_move_traps",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_traps.in",
+      "out_file": "cases/04_func_move_traps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trap damage while walking forward then backward through the maze."
+    },
+    {
+      "id": "05_func_fight_loot",
+      "tag": "functional",
+      "in_file": "cases/05_func_fight_loot.in",
+      "out_file": "cases/05_func_fight_loot.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential chamber fights accumulating loot, score and items."
+    },
+    {
+      "id": "06_func_use_items",
+      "tag": "functional",
+      "in_file": "cases/06_func_use_items.in",
+      "out_file": "cases/06_func_use_items.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Collect all three power-ups and consume them in order."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot rollback of one, several and all recorded mutations."
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score/hp/id tie-breaking order across a five-hero roster."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, lower median, loot and hp aggregates."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations and queries sharing one state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no records."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact legal bounds for chambers, stats, spawn, rank and undo."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero deltas, negatives, overflow-sized integers and bad ranges."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-chamber maze plus equal score/hp heroes."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream early; guards run before mutations."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Crawl loops stop at walls, skip cleared chambers and break on death."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, item-name and unknown-command errors recovered on the next line."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing heroes, duplicate spawn, empty bag and cleared chamber, then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "626-command deterministic crawl over six heroes and forty chambers."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700-command interleaved spawn/move/fight/undo/query churn with junk lines."
+    },
+    {
+      "id": "21_func_multihero_route",
+      "tag": "functional",
+      "in_file": "cases/21_func_multihero_route.in",
+      "out_file": "cases/21_func_multihero_route.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three heroes routed independently then reconciled by rank and undo."
+    }
+  ]
+}

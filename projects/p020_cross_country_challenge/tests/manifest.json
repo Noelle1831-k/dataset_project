@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p020_cross_country_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal initialize, add, step, query, rank and stats flow."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two vehicles with undo and a truncated ranking."
+    },
+    {
+      "id": "03_func_setup_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_setup_query.in",
+      "out_file": "cases/03_func_setup_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Vehicle setup, repeated query scans and default rank."
+    },
+    {
+      "id": "04_func_terrain_steps",
+      "tag": "functional",
+      "in_file": "cases/04_func_terrain_steps.in",
+      "out_file": "cases/04_func_terrain_steps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long stepping run crossing several terrain segments."
+    },
+    {
+      "id": "05_func_fuel_shortage",
+      "tag": "functional",
+      "in_file": "cases/05_func_fuel_shortage.in",
+      "out_file": "cases/05_func_fuel_shortage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum fuel drains to empty and triggers crawling."
+    },
+    {
+      "id": "06_func_damage_finish",
+      "tag": "functional",
+      "in_file": "cases/06_func_damage_finish.in",
+      "out_file": "cases/06_func_damage_finish.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fragile high-speed vehicle finishes then rejects more steps."
+    },
+    {
+      "id": "07_func_undo_state",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_state.in",
+      "out_file": "cases/07_func_undo_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo across add and step records, then rebuild state."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical progress ties resolve by id, then a finish tie resolves by time."
+    },
+    {
+      "id": "09_func_stats_mixed",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_mixed.in",
+      "out_file": "cases/09_func_stats_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finished and unfinished vehicles contribute to aggregate statistics."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state checks before and after a multi-record undo."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no protocol output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every inclusive vehicle boundary, throttle edge and undo zero."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero throttle, signed input and numeric extremes at domain edges."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-vehicle race at the minimum track length and equal-key ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and early error exits do not disturb later valid state."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating loop steps, a finish break point and undo replay."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, types and trailing arguments followed by a valid command."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, throttle and undo domain errors followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic scale commands over twelve vehicles."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, step, undo, query, rank and stats churn."
+    }
+  ]
+}

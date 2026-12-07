@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p029_city_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one road, two buildings and a stats snapshot"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "median city with two ticks, query, list, rank and stats"
+    },
+    {
+      "id": "03_func_placement",
+      "tag": "functional",
+      "in_file": "cases/03_func_placement.in",
+      "out_file": "cases/03_func_placement.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every land-use type, level variants, duplicate and bad-type rejects"
+    },
+    {
+      "id": "04_func_upgrade_budget",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_budget.in",
+      "out_file": "cases/04_func_upgrade_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cost schedule 1->5, level cap rejection and road upgrade refusal"
+    },
+    {
+      "id": "05_func_demolish_refund",
+      "tag": "functional",
+      "in_file": "cases/05_func_demolish_refund.in",
+      "out_file": "cases/05_func_demolish_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "floor-halved refunds, missing id, cell reuse after demolition"
+    },
+    {
+      "id": "06_func_road_connectivity",
+      "tag": "functional",
+      "in_file": "cases/06_func_road_connectivity.in",
+      "out_file": "cases/06_func_road_connectivity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "BFS distance cutoff at 4 and a fully walled-in building at -1"
+    },
+    {
+      "id": "07_func_step_economy",
+      "tag": "functional",
+      "in_file": "cases/07_func_step_economy.in",
+      "out_file": "cases/07_func_step_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "revenue/upkeep accumulation across ticks and a mid-run demolition"
+    },
+    {
+      "id": "08_func_query_list",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_list.in",
+      "out_file": "cases/08_func_query_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "listing per type, empty type, and query after removal"
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal values tie-broken by ascending id, K overrun and type filters"
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "four-deep rollback chain ending in an empty-stack rejection"
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "road removal flips SERVED and population, rebuild restores it"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace lines only, QUIT swallows trailing input"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact-budget success, cost-exceeded failure, level 5 cap and tax extremes"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero treasury, negative coordinates, overflow tokens and signed/zero-padded ints"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-cell city, full 2x2 tie block and deterministic rank order"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses and early returns, then QUIT discards trailing lines"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "long loop with continue/break and the 1000-step boundary"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "wrong arities, lowercase verbs, non-numeric ids and unknown commands"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain rejections each followed by a valid recovery command"
+    },
+    {
+      "id": "20_err_state_and_undo",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_state_and_undo.in",
+      "out_file": "cases/20_err_state_and_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pre-INIT state violations and undo without any recorded frame"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "600 deterministic operations over a 40x40 grid with periodic ticks"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "interleaved add/upgrade/demolish/undo churn mixed with queries"
+    }
+  ]
+}
