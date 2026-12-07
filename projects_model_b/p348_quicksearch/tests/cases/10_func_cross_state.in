@@ -1,0 +1,12 @@
+REGISTER id=4 title=Atlas author=Smith year=1999 genre=Geography words=12000 rating=8700
+REGISTER id=2 title=Ocean author=Jones year=2005 genre=Science words=8000 rating=9100
+SEARCH query=atlas
+UPDATE id=4 words=13000 rating=9300
+FILTER genre=Geography sort=rating order=desc
+ROLLBACK steps=1
+FILTER genre=Geography
+REMOVE id=2
+SEARCH query=ocean
+ROLLBACK steps=1
+FILTER sort=id order=asc
+EXIT

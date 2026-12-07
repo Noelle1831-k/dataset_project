@@ -1,0 +1,10 @@
+OK REGISTER offer=A landed=1000 score=800000 rev=1
+OK REGISTER offer=B landed=2600 score=365384 rev=1
+OK UPDATE offer=A landed=1250 score=640000 rev=2
+OK REMOVE offer=B remaining=1
+OK ROLLBACK steps=2 offers=2
+FILTER product=P1 matched=1
+OFFER id=A product=P1 retailer=R1 landed=1000 score=800000 rating=800 stock=4 rev=1
+FILTER product=P2 matched=1
+OFFER id=B product=P2 retailer=R2 landed=2600 score=365384 rating=950 stock=1 rev=1
+REPORT scope=all offers=2 products=2 retailers=2 instock=2 mean_landed=1800 median_landed=1000 p90_landed=2600 min_landed=1000 max_landed=2600 avg_rating=875 outliers=1

@@ -1,0 +1,14 @@
+REGISTER athlete=rec sport=running
+LOG athlete=ghost game=g score=5 minutes=5
+LOG athlete=rec game=g score=5 minutes=5
+LOG athlete=rec game=g score=6 minutes=6
+UPDATE athlete=rec game=missing score=5 minutes=5
+REMOVE athlete=rec game=missing
+REGISTER athlete=rec sport=chess
+ROLLBACK steps=99
+UPDATE athlete=rec game=g score=800 minutes=20
+REPORT athlete=rec
+ROLLBACK steps=2
+REPORT athlete=rec
+RANK sport=running
+EXIT

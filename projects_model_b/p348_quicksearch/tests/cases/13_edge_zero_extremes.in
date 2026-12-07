@@ -1,0 +1,14 @@
+REGISTER id=0 title=Bad author=A year=0 genre=G words=0 rating=0
+REGISTER id=-1 title=Bad author=A year=0 genre=G words=0 rating=0
+REGISTER id=1000001 title=Bad author=A year=0 genre=G words=0 rating=0
+REGISTER id=9 title=Zero author=A year=-0 genre=G words=-0 rating=-0
+REGISTER id=8 title=NegWords author=A year=1 genre=G words=-1 rating=0
+REGISTER id=7 title=NegYear author=A year=-1 genre=G words=0 rating=0
+REGISTER id=6 title=High author=A year=10000 genre=G words=0 rating=10001
+REGISTER id=1000000 title=Limit author=A year=9999 genre=G words=10000000 rating=10000
+FILTER min_rating=10001
+FILTER limit=0
+SEARCH query=limit limit=51
+ROLLBACK steps=-1
+FILTER sort=id order=asc limit=1
+EXIT

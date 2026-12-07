@@ -1,0 +1,22 @@
+OK REGISTER id=z start=0 end=100 dur=100 score=0 label=zero
+OK REGISTER id=lo start=100 end=200 dur=100 score=1999 label=low
+OK REGISTER id=mid start=200 end=300 dur=100 score=5000 label=mid
+OK REGISTER id=hi start=300 end=400 dur=100 score=9999 label=high
+OK REGISTER id=top start=400 end=500 dur=100 score=10000 label=top
+FILTER count=1
+SCENE id=z start=0 end=100 dur=100 score=0 label=zero
+FILTER count=1
+SCENE id=top start=400 end=500 dur=100 score=10000 label=top
+ERR RANGE
+FILTER count=2
+SCENE id=lo start=100 end=200 dur=100 score=1999 label=low
+SCENE id=mid start=200 end=300 dur=100 score=5000 label=mid
+LEADERBOARD count=1
+RANK rank=1 id=top score=10000 dur=100 label=top
+LEADERBOARD count=5
+RANK rank=1 id=top score=10000 dur=100 label=top
+RANK rank=2 id=hi score=9999 dur=100 label=high
+RANK rank=3 id=mid score=5000 dur=100 label=mid
+RANK rank=4 id=lo score=1999 dur=100 label=low
+RANK rank=5 id=z score=0 dur=100 label=zero
+REPORT count=5 total_duration=500 mean_score=5399 median_score=5000 p90_score=10000 outliers=4

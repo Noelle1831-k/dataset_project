@@ -1,0 +1,20 @@
+OK REGISTER 1 1
+OK REGISTER 2 2
+OK REGISTER 3 3
+OK REMOVE 2 2
+ERR NOT_FOUND
+SEARCH 2
+RESULT 3 1500 Forest Brown 2002 Reference 3000 6000
+RESULT 1 300 Atlas Smith 2000 Geography 1000 8000
+STATS count=2 mean_rating=7000 median_year=2000 p90_words=3000 spread=2000
+OK REMOVE 1 1
+SEARCH 1
+RESULT 3 1500 Forest Brown 2002 Reference 3000 6000
+STATS count=1 mean_rating=6000 median_year=2002 p90_words=3000 spread=0
+OK ROLLBACK 2 3 3
+FILTER 3
+RESULT 1 0 Atlas Smith 2000 Geography 1000 8000
+RESULT 2 0 Ocean Jones 2001 Science 2000 7000
+RESULT 3 0 Forest Brown 2002 Reference 3000 6000
+STATS count=3 mean_rating=7000 median_year=2001 p90_words=3000 spread=2000
+BYE

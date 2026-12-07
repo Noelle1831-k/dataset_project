@@ -1,0 +1,21 @@
+OK CREATE t1 band p=1 dur=0
+OK CREATE t2 band p=5 dur=60000
+ERR RANGE
+ERR RANGE
+ERR RANGE
+OK UPDATE t1 PASS dur=0 attempts=1
+OK UPDATE t2 BLOCK dur=60000 attempts=1
+ERR NOTFOUND
+ERR NOTFOUND
+ERR NOTFOUND
+CASE t1 band p=1 PASS 0 10000
+CASE t2 band p=5 BLOCK 60000 500
+COUNT 2
+CASE t1 band p=1 PASS 0 10000
+CASE t2 band p=5 BLOCK 60000 500
+COUNT 2
+CASE t1 band p=1 PASS 0 10000
+COUNT 1
+RUN 1 t1 p=1 start=0 end=0 status=PASS score=10000
+RUN 2 t2 p=5 start=0 end=60000 status=BLOCK score=500
+SUMMARY suite=band taken=2 pass=1 fail=0 skip=0 block=1 pending=0 score=5250

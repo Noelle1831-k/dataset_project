@@ -1,0 +1,16 @@
+OK REGISTER athlete=a1 sport=soccer readiness=72
+OK REGISTER athlete=a2 sport=soccer readiness=72
+OK LOG episode=E1 athlete=a1 status=open
+OK LOG episode=E2 athlete=a2 status=open
+OK UPDATE episode=E1 progress=100 status=cleared
+OK FILTER count=1
+EP E1 athlete=a1 injury=ankle severity=4 days=40 status=cleared progress=100
+OK LEADERBOARD count=2
+RANK 1 a1 score=72 open=0 rehab=0 cleared=1
+RANK 2 a2 score=50 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=4
+OK PLAN athlete=a1 score=53 open=1 rehab=0 cleared=0 avg_severity=4 median_days=40 advice=MOBILITY
+OK UPDATE episode=E1 progress=100 status=cleared
+OK PLAN athlete=a1 score=72 open=0 rehab=0 cleared=1 avg_severity=4 median_days=40 advice=DYNAMIC
+OK FILTER count=1
+EP E1 athlete=a1 injury=ankle severity=4 days=40 status=cleared progress=100

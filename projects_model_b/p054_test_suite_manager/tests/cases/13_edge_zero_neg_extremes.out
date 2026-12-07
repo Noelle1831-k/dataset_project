@@ -1,0 +1,12 @@
+OK CREATE n1 neg p=1 dur=0
+ERR RANGE
+OK CREATE n3 neg p=3 dur=0
+ERR SYNTAX
+ERR RANGE
+OK UPDATE n1 PASS dur=0 attempts=1
+OK UPDATE n1 PASS dur=0 attempts=2
+CASE n1 neg p=1 PASS 0 10000
+CASE n3 neg p=3 PENDING 0 0
+COUNT 2
+REPORT cases=2 suites=1 pass=1 fail=0 skip=0 block=0 pending=1 mean=0 median=0 p95=0 score=5000
+SUITE neg cases=2 score=5000

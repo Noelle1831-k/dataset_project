@@ -1,0 +1,15 @@
+REGISTER id=D1 rest=R1 price=500 prep=5
+REGISTER id=D2 rest=R2 price=600 prep=5
+ORDER id=O1 dish=D1 qty=1 mode=pickup slot=20
+MODIFY id=O1 qty=2 note=extra
+REGISTER id=D3 rest=R3 price=700 prep=5
+CANCEL id=O1
+ROLLBACK steps=10
+ROLLBACK steps=9
+ROLLBACK steps=2
+FILTER type=order
+ROLLBACK steps=1
+FILTER type=order
+FILTER type=dish
+REPORT
+EXIT

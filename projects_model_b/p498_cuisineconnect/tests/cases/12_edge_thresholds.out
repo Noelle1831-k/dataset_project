@@ -1,0 +1,16 @@
+OK REGISTER id=D0
+ERR SLOT_WINDOW
+OK ORDER id=O1 total=299
+ERR SLOT_WINDOW
+OK ORDER id=O2 total=0
+ERR BAD_RANGE
+OK ORDER id=O3 total=299
+ERR BAD_RANGE
+OK MODIFY id=O3 total=299
+OK MODIFY id=O1 total=0
+ORDER id=O2 dish=D0 rest=R1 qty=1 mode=pickup slot=10 total=0 status=active
+ORDER id=O1 dish=D0 rest=R1 qty=1 mode=pickup slot=15 total=0 status=active
+ORDER id=O3 dish=D0 rest=R1 qty=9 mode=delivery slot=1440 total=299 status=active
+END count=3
+REPORT dishes=1 orders=3 active=3 cancelled=0 revenue=299 avg_ticket=99 median_ticket=0 p90_ticket=299 outliers=1
+RANK rank=1 rest=R1 orders=3 revenue=0

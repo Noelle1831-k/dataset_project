@@ -1,0 +1,11 @@
+REGISTER id=dup start=0 end=100 score=100 label=first
+REGISTER id=dup start=100 end=200 score=200 label=second
+UPDATE id=dup
+UPDATE id=dup start=500 end=400
+UPDATE id=dup label=bad!
+REMOVE id=absent
+ROLLBACK n=text
+UPDATE id=dup score=7777 label=fixed
+ROLLBACK n=1
+FILTER sort=id
+REPORT

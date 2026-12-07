@@ -1,0 +1,14 @@
+REGISTER id=D1 rest=R1 price=500 prep=5 tags=spicy
+REGISTER id=D2 rest=R2 price=900 prep=10 tags=vegan
+REGISTER id=D3 rest=R1 price=100 prep=0
+ORDER id=O1 dish=D1 qty=2 mode=pickup slot=15
+ORDER id=O2 dish=D2 qty=1 mode=delivery slot=25
+ORDER id=O3 dish=D3 qty=9 mode=pickup slot=10
+ORDER id=O4 dish=D1 qty=1 mode=delivery slot=20
+CANCEL id=O2
+FILTER type=order sort=total order=desc top=3
+FILTER type=order rest=R1 sort=total
+FILTER type=order tag=vegan status=cancelled
+FILTER type=order mode=pickup sort=qty order=desc
+FILTER type=order sort=price
+EXIT

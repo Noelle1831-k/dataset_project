@@ -1,0 +1,10 @@
+REGISTER id=open start=0 end=2000 score=9100 label=title
+REGISTER id=walk start=2000 end=4600 score=7300 label=street
+REGISTER id=talk start=4600 end=6200 score=5100 label=dialogue
+UPDATE id=talk score=6200 label=conversation
+REMOVE id=walk
+ROLLBACK n=1
+FILTER min_score=5000 sort=score order=desc
+LEADERBOARD k=2
+REPORT
+QUIT

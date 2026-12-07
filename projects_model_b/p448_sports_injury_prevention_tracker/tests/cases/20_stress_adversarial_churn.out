@@ -1,0 +1,556 @@
+OK REGISTER athlete=c0 sport=running readiness=40
+OK LOG episode=E1 athlete=c0 status=open
+OK PLAN athlete=c0 score=34 open=1 rehab=0 cleared=0 avg_severity=1 median_days=10 advice=CLINICAL
+OK UPDATE episode=E1 progress=0 status=open
+OK LEADERBOARD count=1
+RANK 1 c0 score=34 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=2
+OK FILTER count=1
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LOG episode=E2 athlete=c0 status=open
+OK UPDATE episode=E1 progress=100 status=cleared
+OK PLAN athlete=c0 score=26 open=1 rehab=0 cleared=1 avg_severity=2 median_days=15 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=2
+ERR DUP_ID
+OK FILTER count=1
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=1
+RANK 1 c0 score=34 open=1 rehab=0 cleared=0
+OK PLAN athlete=c0 score=34 open=1 rehab=0 cleared=0 avg_severity=1 median_days=10 advice=CLINICAL
+OK REGISTER athlete=c1 sport=soccer readiness=43
+OK LOG episode=E2 athlete=c1 status=open
+OK PLAN athlete=c1 score=33 open=1 rehab=0 cleared=0 avg_severity=2 median_days=11 advice=CLINICAL
+OK UPDATE episode=E1 progress=17 status=rehab
+OK LEADERBOARD count=2
+RANK 1 c0 score=34 open=0 rehab=1 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=4
+OK FILTER count=1
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+OK LOG episode=E3 athlete=c1 status=open
+OK UPDATE episode=E1 progress=99 status=rehab
+OK PLAN athlete=c1 score=15 open=2 rehab=0 cleared=0 avg_severity=3 median_days=16 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=4
+ERR DUP_ID
+OK FILTER count=2
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=2
+RANK 1 c0 score=34 open=1 rehab=0 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+OK PLAN athlete=c1 score=33 open=1 rehab=0 cleared=0 avg_severity=2 median_days=11 advice=CLINICAL
+OK REGISTER athlete=c2 sport=basketball readiness=46
+OK LOG episode=E3 athlete=c2 status=open
+OK PLAN athlete=c2 score=32 open=1 rehab=0 cleared=0 avg_severity=3 median_days=12 advice=CLINICAL
+OK UPDATE episode=E1 progress=34 status=rehab
+OK LEADERBOARD count=3
+RANK 1 c0 score=34 open=0 rehab=1 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+RANK 3 c2 score=32 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=6
+OK FILTER count=1
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+OK LOG episode=E4 athlete=c2 status=open
+OK UPDATE episode=E1 progress=98 status=rehab
+OK PLAN athlete=c2 score=10 open=2 rehab=0 cleared=0 avg_severity=4 median_days=17 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=6
+ERR DUP_ID
+OK FILTER count=3
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=3
+RANK 1 c0 score=34 open=1 rehab=0 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+RANK 3 c2 score=32 open=1 rehab=0 cleared=0
+OK PLAN athlete=c2 score=32 open=1 rehab=0 cleared=0 avg_severity=3 median_days=12 advice=CLINICAL
+OK REGISTER athlete=c3 sport=swimming readiness=49
+OK LOG episode=E4 athlete=c3 status=open
+OK PLAN athlete=c3 score=31 open=1 rehab=0 cleared=0 avg_severity=4 median_days=13 advice=CLINICAL
+OK UPDATE episode=E1 progress=51 status=rehab
+OK LEADERBOARD count=4
+RANK 1 c0 score=36 open=0 rehab=1 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+RANK 3 c2 score=32 open=1 rehab=0 cleared=0
+RANK 4 c3 score=31 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=8
+OK FILTER count=1
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+OK LOG episode=E5 athlete=c3 status=open
+OK UPDATE episode=E1 progress=97 status=rehab
+OK PLAN athlete=c3 score=25 open=2 rehab=0 cleared=0 avg_severity=2 median_days=18 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=8
+ERR DUP_ID
+OK FILTER count=4
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=4
+RANK 1 c0 score=34 open=1 rehab=0 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+RANK 3 c2 score=32 open=1 rehab=0 cleared=0
+RANK 4 c3 score=31 open=1 rehab=0 cleared=0
+OK PLAN athlete=c3 score=31 open=1 rehab=0 cleared=0 avg_severity=4 median_days=13 advice=CLINICAL
+OK REGISTER athlete=c4 sport=cycling readiness=52
+OK LOG episode=E5 athlete=c4 status=open
+OK PLAN athlete=c4 score=30 open=1 rehab=0 cleared=0 avg_severity=5 median_days=14 advice=CLINICAL
+OK UPDATE episode=E1 progress=68 status=rehab
+OK LEADERBOARD count=5
+RANK 1 c0 score=36 open=0 rehab=1 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+RANK 3 c2 score=32 open=1 rehab=0 cleared=0
+RANK 4 c3 score=31 open=1 rehab=0 cleared=0
+RANK 5 c4 score=30 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=10
+OK FILTER count=1
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+OK LOG episode=E6 athlete=c4 status=open
+OK UPDATE episode=E1 progress=96 status=rehab
+OK PLAN athlete=c4 score=20 open=2 rehab=0 cleared=0 avg_severity=3 median_days=19 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=10
+ERR DUP_ID
+OK FILTER count=5
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=5
+RANK 1 c0 score=34 open=1 rehab=0 cleared=0
+RANK 2 c1 score=33 open=1 rehab=0 cleared=0
+RANK 3 c2 score=32 open=1 rehab=0 cleared=0
+RANK 4 c3 score=31 open=1 rehab=0 cleared=0
+RANK 5 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c4 score=30 open=1 rehab=0 cleared=0 avg_severity=5 median_days=14 advice=CLINICAL
+OK REGISTER athlete=c5 sport=tennis readiness=55
+OK LOG episode=E6 athlete=c5 status=open
+OK PLAN athlete=c5 score=49 open=1 rehab=0 cleared=0 avg_severity=1 median_days=15 advice=CLINICAL
+OK UPDATE episode=E1 progress=85 status=rehab
+OK LEADERBOARD count=6
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c0 score=36 open=0 rehab=1 cleared=0
+RANK 3 c1 score=33 open=1 rehab=0 cleared=0
+RANK 4 c2 score=32 open=1 rehab=0 cleared=0
+RANK 5 c3 score=31 open=1 rehab=0 cleared=0
+RANK 6 c4 score=30 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=12
+OK FILTER count=1
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+OK LOG episode=E7 athlete=c5 status=open
+OK UPDATE episode=E1 progress=95 status=rehab
+OK PLAN athlete=c5 score=35 open=2 rehab=0 cleared=0 avg_severity=2 median_days=20 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=12
+ERR DUP_ID
+OK FILTER count=6
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=6
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c0 score=34 open=1 rehab=0 cleared=0
+RANK 3 c1 score=33 open=1 rehab=0 cleared=0
+RANK 4 c2 score=32 open=1 rehab=0 cleared=0
+RANK 5 c3 score=31 open=1 rehab=0 cleared=0
+RANK 6 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c5 score=49 open=1 rehab=0 cleared=0 avg_severity=1 median_days=15 advice=CLINICAL
+OK REGISTER athlete=c6 sport=running readiness=58
+OK LOG episode=E7 athlete=c6 status=open
+OK PLAN athlete=c6 score=48 open=1 rehab=0 cleared=0 avg_severity=2 median_days=16 advice=CLINICAL
+OK UPDATE episode=E1 progress=1 status=rehab
+OK LEADERBOARD count=7
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+RANK 3 c0 score=34 open=0 rehab=1 cleared=0
+RANK 4 c1 score=33 open=1 rehab=0 cleared=0
+RANK 5 c2 score=32 open=1 rehab=0 cleared=0
+RANK 6 c3 score=31 open=1 rehab=0 cleared=0
+RANK 7 c4 score=30 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=14
+OK FILTER count=2
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LOG episode=E8 athlete=c6 status=open
+OK UPDATE episode=E1 progress=94 status=rehab
+OK PLAN athlete=c6 score=30 open=2 rehab=0 cleared=0 avg_severity=3 median_days=21 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=14
+ERR DUP_ID
+OK FILTER count=7
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=7
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+RANK 3 c0 score=34 open=1 rehab=0 cleared=0
+RANK 4 c1 score=33 open=1 rehab=0 cleared=0
+RANK 5 c2 score=32 open=1 rehab=0 cleared=0
+RANK 6 c3 score=31 open=1 rehab=0 cleared=0
+RANK 7 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c6 score=48 open=1 rehab=0 cleared=0 avg_severity=2 median_days=16 advice=CLINICAL
+OK REGISTER athlete=c7 sport=soccer readiness=61
+OK LOG episode=E8 athlete=c7 status=open
+OK PLAN athlete=c7 score=47 open=1 rehab=0 cleared=0 avg_severity=3 median_days=17 advice=CLINICAL
+OK UPDATE episode=E1 progress=18 status=rehab
+OK LEADERBOARD count=8
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+RANK 3 c7 score=47 open=1 rehab=0 cleared=0
+RANK 4 c0 score=34 open=0 rehab=1 cleared=0
+RANK 5 c1 score=33 open=1 rehab=0 cleared=0
+RANK 6 c2 score=32 open=1 rehab=0 cleared=0
+RANK 7 c3 score=31 open=1 rehab=0 cleared=0
+RANK 8 c4 score=30 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=16
+OK FILTER count=2
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+OK LOG episode=E9 athlete=c7 status=open
+OK UPDATE episode=E1 progress=93 status=rehab
+OK PLAN athlete=c7 score=25 open=2 rehab=0 cleared=0 avg_severity=4 median_days=22 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=16
+ERR DUP_ID
+OK FILTER count=8
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=8
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+RANK 3 c7 score=47 open=1 rehab=0 cleared=0
+RANK 4 c0 score=34 open=1 rehab=0 cleared=0
+RANK 5 c1 score=33 open=1 rehab=0 cleared=0
+RANK 6 c2 score=32 open=1 rehab=0 cleared=0
+RANK 7 c3 score=31 open=1 rehab=0 cleared=0
+RANK 8 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c7 score=47 open=1 rehab=0 cleared=0 avg_severity=3 median_days=17 advice=CLINICAL
+OK REGISTER athlete=c8 sport=basketball readiness=64
+OK LOG episode=E9 athlete=c8 status=open
+OK PLAN athlete=c8 score=46 open=1 rehab=0 cleared=0 avg_severity=4 median_days=18 advice=CLINICAL
+OK UPDATE episode=E1 progress=35 status=rehab
+OK LEADERBOARD count=1
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=18
+OK FILTER count=2
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+OK LOG episode=E10 athlete=c8 status=open
+OK UPDATE episode=E1 progress=92 status=rehab
+OK PLAN athlete=c8 score=40 open=2 rehab=0 cleared=0 avg_severity=2 median_days=23 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=18
+ERR DUP_ID
+OK FILTER count=9
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=9
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+RANK 3 c7 score=47 open=1 rehab=0 cleared=0
+RANK 4 c8 score=46 open=1 rehab=0 cleared=0
+RANK 5 c0 score=34 open=1 rehab=0 cleared=0
+RANK 6 c1 score=33 open=1 rehab=0 cleared=0
+RANK 7 c2 score=32 open=1 rehab=0 cleared=0
+RANK 8 c3 score=31 open=1 rehab=0 cleared=0
+RANK 9 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c8 score=46 open=1 rehab=0 cleared=0 avg_severity=4 median_days=18 advice=CLINICAL
+OK REGISTER athlete=c9 sport=swimming readiness=67
+OK LOG episode=E10 athlete=c9 status=open
+OK PLAN athlete=c9 score=45 open=1 rehab=0 cleared=0 avg_severity=5 median_days=19 advice=CLINICAL
+OK UPDATE episode=E1 progress=52 status=rehab
+OK LEADERBOARD count=2
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=20
+OK FILTER count=2
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+OK LOG episode=E11 athlete=c9 status=open
+OK UPDATE episode=E1 progress=91 status=rehab
+OK PLAN athlete=c9 score=35 open=2 rehab=0 cleared=0 avg_severity=3 median_days=24 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=20
+ERR DUP_ID
+OK FILTER count=10
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=10
+RANK 1 c5 score=49 open=1 rehab=0 cleared=0
+RANK 2 c6 score=48 open=1 rehab=0 cleared=0
+RANK 3 c7 score=47 open=1 rehab=0 cleared=0
+RANK 4 c8 score=46 open=1 rehab=0 cleared=0
+RANK 5 c9 score=45 open=1 rehab=0 cleared=0
+RANK 6 c0 score=34 open=1 rehab=0 cleared=0
+RANK 7 c1 score=33 open=1 rehab=0 cleared=0
+RANK 8 c2 score=32 open=1 rehab=0 cleared=0
+RANK 9 c3 score=31 open=1 rehab=0 cleared=0
+RANK 10 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c9 score=45 open=1 rehab=0 cleared=0 avg_severity=5 median_days=19 advice=CLINICAL
+OK REGISTER athlete=c10 sport=cycling readiness=70
+OK LOG episode=E11 athlete=c10 status=open
+OK PLAN athlete=c10 score=64 open=1 rehab=0 cleared=0 avg_severity=1 median_days=20 advice=MOBILITY
+OK UPDATE episode=E1 progress=69 status=rehab
+OK LEADERBOARD count=3
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c5 score=49 open=1 rehab=0 cleared=0
+RANK 3 c6 score=48 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=22
+OK FILTER count=2
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E11 athlete=c10 injury=hip severity=1 days=20 status=open progress=0
+OK LOG episode=E12 athlete=c10 status=open
+OK UPDATE episode=E1 progress=90 status=rehab
+OK PLAN athlete=c10 score=49 open=2 rehab=0 cleared=0 avg_severity=2 median_days=25 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=22
+ERR DUP_ID
+OK FILTER count=11
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E11 athlete=c10 injury=hip severity=1 days=20 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=11
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c5 score=49 open=1 rehab=0 cleared=0
+RANK 3 c6 score=48 open=1 rehab=0 cleared=0
+RANK 4 c7 score=47 open=1 rehab=0 cleared=0
+RANK 5 c8 score=46 open=1 rehab=0 cleared=0
+RANK 6 c9 score=45 open=1 rehab=0 cleared=0
+RANK 7 c0 score=34 open=1 rehab=0 cleared=0
+RANK 8 c1 score=33 open=1 rehab=0 cleared=0
+RANK 9 c2 score=32 open=1 rehab=0 cleared=0
+RANK 10 c3 score=31 open=1 rehab=0 cleared=0
+RANK 11 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c10 score=64 open=1 rehab=0 cleared=0 avg_severity=1 median_days=20 advice=MOBILITY
+OK REGISTER athlete=c11 sport=tennis readiness=73
+OK LOG episode=E12 athlete=c11 status=open
+OK PLAN athlete=c11 score=63 open=1 rehab=0 cleared=0 avg_severity=2 median_days=21 advice=MOBILITY
+OK UPDATE episode=E1 progress=86 status=rehab
+OK LEADERBOARD count=4
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c5 score=49 open=1 rehab=0 cleared=0
+RANK 4 c6 score=48 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=24
+OK FILTER count=2
+EP E12 athlete=c11 injury=calf severity=2 days=21 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+OK LOG episode=E13 athlete=c11 status=open
+OK UPDATE episode=E1 progress=89 status=rehab
+OK PLAN athlete=c11 score=44 open=2 rehab=0 cleared=0 avg_severity=3 median_days=26 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=24
+ERR DUP_ID
+OK FILTER count=12
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E12 athlete=c11 injury=calf severity=2 days=21 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E11 athlete=c10 injury=hip severity=1 days=20 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=12
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c5 score=49 open=1 rehab=0 cleared=0
+RANK 4 c6 score=48 open=1 rehab=0 cleared=0
+RANK 5 c7 score=47 open=1 rehab=0 cleared=0
+RANK 6 c8 score=46 open=1 rehab=0 cleared=0
+RANK 7 c9 score=45 open=1 rehab=0 cleared=0
+RANK 8 c0 score=34 open=1 rehab=0 cleared=0
+RANK 9 c1 score=33 open=1 rehab=0 cleared=0
+RANK 10 c2 score=32 open=1 rehab=0 cleared=0
+RANK 11 c3 score=31 open=1 rehab=0 cleared=0
+RANK 12 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c11 score=63 open=1 rehab=0 cleared=0 avg_severity=2 median_days=21 advice=MOBILITY
+OK REGISTER athlete=c12 sport=running readiness=76
+OK LOG episode=E13 athlete=c12 status=open
+OK PLAN athlete=c12 score=62 open=1 rehab=0 cleared=0 avg_severity=3 median_days=22 advice=MOBILITY
+OK UPDATE episode=E1 progress=2 status=rehab
+OK LEADERBOARD count=5
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c12 score=62 open=1 rehab=0 cleared=0
+RANK 4 c5 score=49 open=1 rehab=0 cleared=0
+RANK 5 c6 score=48 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=26
+OK FILTER count=3
+EP E13 athlete=c12 injury=shoulder severity=3 days=22 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LOG episode=E14 athlete=c12 status=open
+OK UPDATE episode=E1 progress=88 status=rehab
+OK PLAN athlete=c12 score=39 open=2 rehab=0 cleared=0 avg_severity=4 median_days=27 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=26
+ERR DUP_ID
+OK FILTER count=13
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E13 athlete=c12 injury=shoulder severity=3 days=22 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E12 athlete=c11 injury=calf severity=2 days=21 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E11 athlete=c10 injury=hip severity=1 days=20 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=13
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c12 score=62 open=1 rehab=0 cleared=0
+RANK 4 c5 score=49 open=1 rehab=0 cleared=0
+RANK 5 c6 score=48 open=1 rehab=0 cleared=0
+RANK 6 c7 score=47 open=1 rehab=0 cleared=0
+RANK 7 c8 score=46 open=1 rehab=0 cleared=0
+RANK 8 c9 score=45 open=1 rehab=0 cleared=0
+RANK 9 c0 score=34 open=1 rehab=0 cleared=0
+RANK 10 c1 score=33 open=1 rehab=0 cleared=0
+RANK 11 c2 score=32 open=1 rehab=0 cleared=0
+RANK 12 c3 score=31 open=1 rehab=0 cleared=0
+RANK 13 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c12 score=62 open=1 rehab=0 cleared=0 avg_severity=3 median_days=22 advice=MOBILITY
+OK REGISTER athlete=c13 sport=soccer readiness=79
+OK LOG episode=E14 athlete=c13 status=open
+OK PLAN athlete=c13 score=61 open=1 rehab=0 cleared=0 avg_severity=4 median_days=23 advice=MOBILITY
+OK UPDATE episode=E1 progress=19 status=rehab
+OK LEADERBOARD count=6
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c12 score=62 open=1 rehab=0 cleared=0
+RANK 4 c13 score=61 open=1 rehab=0 cleared=0
+RANK 5 c5 score=49 open=1 rehab=0 cleared=0
+RANK 6 c6 score=48 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=28
+OK FILTER count=3
+EP E14 athlete=c13 injury=wrist severity=4 days=23 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+OK LOG episode=E15 athlete=c13 status=open
+OK UPDATE episode=E1 progress=87 status=rehab
+OK PLAN athlete=c13 score=54 open=2 rehab=0 cleared=0 avg_severity=2 median_days=28 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=28
+ERR DUP_ID
+OK FILTER count=14
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E14 athlete=c13 injury=wrist severity=4 days=23 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E13 athlete=c12 injury=shoulder severity=3 days=22 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E12 athlete=c11 injury=calf severity=2 days=21 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E11 athlete=c10 injury=hip severity=1 days=20 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=14
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c12 score=62 open=1 rehab=0 cleared=0
+RANK 4 c13 score=61 open=1 rehab=0 cleared=0
+RANK 5 c5 score=49 open=1 rehab=0 cleared=0
+RANK 6 c6 score=48 open=1 rehab=0 cleared=0
+RANK 7 c7 score=47 open=1 rehab=0 cleared=0
+RANK 8 c8 score=46 open=1 rehab=0 cleared=0
+RANK 9 c9 score=45 open=1 rehab=0 cleared=0
+RANK 10 c0 score=34 open=1 rehab=0 cleared=0
+RANK 11 c1 score=33 open=1 rehab=0 cleared=0
+RANK 12 c2 score=32 open=1 rehab=0 cleared=0
+RANK 13 c3 score=31 open=1 rehab=0 cleared=0
+RANK 14 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c13 score=61 open=1 rehab=0 cleared=0 avg_severity=4 median_days=23 advice=MOBILITY
+OK REGISTER athlete=c14 sport=basketball readiness=82
+OK LOG episode=E15 athlete=c14 status=open
+OK PLAN athlete=c14 score=60 open=1 rehab=0 cleared=0 avg_severity=5 median_days=24 advice=MOBILITY
+OK UPDATE episode=E1 progress=36 status=rehab
+OK LEADERBOARD count=7
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c12 score=62 open=1 rehab=0 cleared=0
+RANK 4 c13 score=61 open=1 rehab=0 cleared=0
+RANK 5 c14 score=60 open=1 rehab=0 cleared=0
+RANK 6 c5 score=49 open=1 rehab=0 cleared=0
+RANK 7 c6 score=48 open=1 rehab=0 cleared=0
+OK ROLLBACK reverted=1 remaining=30
+OK FILTER count=3
+EP E15 athlete=c14 injury=shin severity=5 days=24 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+OK LOG episode=E16 athlete=c14 status=open
+OK UPDATE episode=E1 progress=86 status=rehab
+OK PLAN athlete=c14 score=49 open=2 rehab=0 cleared=0 avg_severity=3 median_days=29 advice=CLINICAL
+OK ROLLBACK reverted=2 remaining=30
+ERR DUP_ID
+OK FILTER count=15
+EP E15 athlete=c14 injury=shin severity=5 days=24 status=open progress=0
+EP E10 athlete=c9 injury=knee severity=5 days=19 status=open progress=0
+EP E5 athlete=c4 injury=shoulder severity=5 days=14 status=open progress=0
+EP E14 athlete=c13 injury=wrist severity=4 days=23 status=open progress=0
+EP E9 athlete=c8 injury=ankle severity=4 days=18 status=open progress=0
+EP E4 athlete=c3 injury=calf severity=4 days=13 status=open progress=0
+EP E13 athlete=c12 injury=shoulder severity=3 days=22 status=open progress=0
+EP E8 athlete=c7 injury=arm severity=3 days=17 status=open progress=0
+EP E3 athlete=c2 injury=hip severity=3 days=12 status=open progress=0
+EP E12 athlete=c11 injury=calf severity=2 days=21 status=open progress=0
+EP E7 athlete=c6 injury=shin severity=2 days=16 status=open progress=0
+EP E2 athlete=c1 injury=knee severity=2 days=11 status=open progress=0
+EP E11 athlete=c10 injury=hip severity=1 days=20 status=open progress=0
+EP E6 athlete=c5 injury=wrist severity=1 days=15 status=open progress=0
+EP E1 athlete=c0 injury=ankle severity=1 days=10 status=open progress=0
+OK LEADERBOARD count=15
+RANK 1 c10 score=64 open=1 rehab=0 cleared=0
+RANK 2 c11 score=63 open=1 rehab=0 cleared=0
+RANK 3 c12 score=62 open=1 rehab=0 cleared=0
+RANK 4 c13 score=61 open=1 rehab=0 cleared=0
+RANK 5 c14 score=60 open=1 rehab=0 cleared=0
+RANK 6 c5 score=49 open=1 rehab=0 cleared=0
+RANK 7 c6 score=48 open=1 rehab=0 cleared=0
+RANK 8 c7 score=47 open=1 rehab=0 cleared=0
+RANK 9 c8 score=46 open=1 rehab=0 cleared=0
+RANK 10 c9 score=45 open=1 rehab=0 cleared=0
+RANK 11 c0 score=34 open=1 rehab=0 cleared=0
+RANK 12 c1 score=33 open=1 rehab=0 cleared=0
+RANK 13 c2 score=32 open=1 rehab=0 cleared=0
+RANK 14 c3 score=31 open=1 rehab=0 cleared=0
+RANK 15 c4 score=30 open=1 rehab=0 cleared=0
+OK PLAN athlete=c14 score=60 open=1 rehab=0 cleared=0 avg_severity=5 median_days=24 advice=MOBILITY

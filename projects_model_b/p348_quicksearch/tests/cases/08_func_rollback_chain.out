@@ -1,0 +1,16 @@
+OK REGISTER 1 1
+OK UPDATE 1 1
+OK UPDATE 1 1
+OK REMOVE 1 0
+FILTER 0
+STATS count=0 mean_rating=0 median_year=0 p90_words=0 spread=0
+OK ROLLBACK 2 2 1
+FILTER 1
+RESULT 1 0 One Smith 2000 Science 1000 6000
+STATS count=1 mean_rating=6000 median_year=2000 p90_words=1000 spread=0
+OK ROLLBACK 1 1 1
+FILTER 1
+RESULT 1 0 One Smith 2000 Science 1000 5000
+STATS count=1 mean_rating=5000 median_year=2000 p90_words=1000 spread=0
+ERR RANGE
+BYE

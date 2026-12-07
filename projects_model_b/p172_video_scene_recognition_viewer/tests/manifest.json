@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p172_video_scene_recognition_viewer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two scenes and summarize the empty-safe viewer."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Run a compact CRUD, rollback, query workflow."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise full and partial update replacements."
+    },
+    {
+      "id": "04_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_rollback.in",
+      "out_file": "cases/04_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove entries and replay pre-mutation frames."
+    },
+    {
+      "id": "05_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_ranges.in",
+      "out_file": "cases/05_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep score windows and label predicates."
+    },
+    {
+      "id": "06_func_sort_tiebreaks",
+      "tag": "functional",
+      "in_file": "cases/06_func_sort_tiebreaks.in",
+      "out_file": "cases/06_func_sort_tiebreaks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check score, start, and identifier tie ordering."
+    },
+    {
+      "id": "07_func_leaderboard_topk",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_topk.in",
+      "out_file": "cases/07_func_leaderboard_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Select one, several, and more than available ranks."
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compute mean, median, percentile, and outlier statistics."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Walk a multi-frame undo chain and rebuild state."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross command state after undo and sorting."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries and rollback against a completely empty registry."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact score and score-window endpoints."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject negative and equal bounds, then recover."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single element and all-score tie behavior."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT must short-circuit all following input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and invalid lines continue before a valid run."
+    },
+    {
+      "id": "17_cf_guards_mixed",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guards_mixed.in",
+      "out_file": "cases/17_cf_guards_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses across malformed and valid query branches."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, argument, and unknown-command recovery."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain collisions and boundary failures followed by repair."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic registry churn with reports and rankings."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, rollback, and query cycles."
+    }
+  ]
+}

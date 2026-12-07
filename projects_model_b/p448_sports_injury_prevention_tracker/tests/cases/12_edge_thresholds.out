@@ -1,0 +1,16 @@
+OK REGISTER athlete=low sport=swimming readiness=0
+OK REGISTER athlete=high sport=cycling readiness=100
+OK LOG episode=E1 athlete=low status=open
+OK LOG episode=E2 athlete=high status=open
+OK UPDATE episode=E1 progress=49 status=rehab
+OK UPDATE episode=E1 progress=50 status=rehab
+OK UPDATE episode=E2 progress=99 status=rehab
+OK UPDATE episode=E2 progress=100 status=cleared
+OK FILTER count=2
+EP E1 athlete=low injury=knee severity=5 days=365 status=rehab progress=50
+EP E2 athlete=high injury=ankle severity=1 days=1 status=cleared progress=100
+OK FILTER count=1
+EP E1 athlete=low injury=knee severity=5 days=365 status=rehab progress=50
+OK LEADERBOARD count=2
+RANK 1 high score=100 open=0 rehab=0 cleared=1
+RANK 2 low score=0 open=0 rehab=1 cleared=0

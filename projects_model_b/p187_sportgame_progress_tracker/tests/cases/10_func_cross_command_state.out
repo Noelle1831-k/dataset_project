@@ -1,0 +1,15 @@
+OK REGISTER athlete=a sport=running
+OK REGISTER athlete=b sport=running
+OK REGISTER athlete=c sport=cycling
+OK LOG athlete=a game=x score=420 minutes=15
+OK LOG athlete=a game=y score=910 minutes=25
+OK LOG athlete=b game=x score=910 minutes=30
+OK LOG athlete=c game=x score=650 minutes=40
+OK UPDATE athlete=b game=x score=500 minutes=31 prev_score=910 prev_minutes=30
+RANK sport=running count=2
+RANK pos=1 athlete=a best=910 total=1330 games=2
+RANK pos=2 athlete=b best=500 total=500 games=1
+RANK sport=cycling count=1
+RANK pos=1 athlete=c best=650 total=650 games=1
+OK ROLLBACK steps=2 applied=2
+REPORT athlete=b sport=running games=1 total=910 mean=910 median=910 best=910 worst=910 spread=0 consistency=10000 minutes=30 delta=0 outliers=0

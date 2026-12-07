@@ -1,0 +1,17 @@
+OK REGISTER id=D1
+OK REGISTER id=D2
+OK ORDER id=O1 total=500
+OK ORDER id=O2 total=999
+OK CANCEL id=O1
+ERR NOT_ACTIVE
+ORDER id=O1 dish=D1 rest=R1 qty=1 mode=pickup slot=30 total=500 status=cancelled
+END count=1
+ORDER id=O2 dish=D2 rest=R2 qty=1 mode=delivery slot=30 total=999 status=active
+END count=1
+OK ROLLBACK steps=1 state=RESTORED
+ORDER id=O1 dish=D1 rest=R1 qty=1 mode=pickup slot=30 total=500 status=active
+ORDER id=O2 dish=D2 rest=R2 qty=1 mode=delivery slot=30 total=999 status=active
+END count=2
+REPORT dishes=2 orders=2 active=2 cancelled=0 revenue=1499 avg_ticket=749 median_ticket=749 p90_ticket=999 outliers=0
+RANK rank=1 rest=R2 orders=1 revenue=700
+RANK rank=2 rest=R1 orders=1 revenue=500

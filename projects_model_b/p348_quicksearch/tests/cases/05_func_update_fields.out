@@ -1,0 +1,14 @@
+OK REGISTER 7 1
+OK UPDATE 7 1
+FILTER 1
+RESULT 7 0 New_Title New_Author 2001 Reference 7000 8800
+STATS count=1 mean_rating=8800 median_year=2001 p90_words=7000 spread=0
+SEARCH 1
+RESULT 7 1500 New_Title New_Author 2001 Reference 7000 8800
+STATS count=1 mean_rating=8800 median_year=2001 p90_words=7000 spread=0
+OK UPDATE 7 1
+OK ROLLBACK 1 2 1
+SEARCH 1
+RESULT 7 1500 New_Title New_Author 2001 Reference 7000 8800
+STATS count=1 mean_rating=8800 median_year=2001 p90_words=7000 spread=0
+BYE

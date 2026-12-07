@@ -1,0 +1,18 @@
+REGISTER id=5 title=Valid author=Smith year=2000 genre=Science words=1000 rating=8000
+REGISTER id=5 title=Dup author=Jones year=2001 genre=History words=1100 rating=7000
+REGISTER id=0 title=Bad author=Jones year=2001 genre=History words=1100 rating=7000
+REGISTER id=1000001 title=Bad author=Jones year=2001 genre=History words=1100 rating=7000
+REGISTER id=6 title=BadYear author=Jones year=10000 genre=History words=1100 rating=7000
+REGISTER id=7 title=BadWords author=Jones year=2001 genre=History words=10000001 rating=7000
+REGISTER id=8 title=BadRating author=Jones year=2001 genre=History words=1100 rating=10001
+REGISTER id=9 title=abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx author=A year=2000 genre=G words=1 rating=1
+UPDATE id=77 rating=7000
+UPDATE id=5
+UPDATE id=5 rating=-1
+REMOVE id=5 extra=1
+REMOVE id=5
+ROLLBACK steps=abc
+ROLLBACK steps=9
+register id=5 title=Recreated author=Smith year=2002 genre=Science words=1200 rating=8100
+SEARCH query=recreated
+EXIT

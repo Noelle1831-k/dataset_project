@@ -1,0 +1,14 @@
+INIT id=31 call=ACE role=assault zone=north threat=20 ammo=60 medkits=1
+INIT id=32 call=BOLT role=recon zone=south threat=30 ammo=60 medkits=1
+INIT id=33 call=CRUX role=assault zone=north threat=70 ammo=60 medkits=1
+INIT id=34 call=DUST role=heavy zone=east threat=70 ammo=60 medkits=1
+INIT id=35 call=EDGE role=support zone=south threat=90 ammo=60 medkits=1
+ENGAGE id=31 target=grunt shots=2 power=2
+ENGAGE id=33 target=elite shots=2 power=5
+ENGAGE id=34 target=boss shots=2 power=5
+FILTER role=assault sort=score_desc limit=5
+FILTER zone=north sort=call_asc
+FILTER min_score=10 max_score=100 sort=score_asc
+FILTER status=critical sort=threat_desc limit=2
+FILTER sort=id_asc limit=0
+FILTER id=999

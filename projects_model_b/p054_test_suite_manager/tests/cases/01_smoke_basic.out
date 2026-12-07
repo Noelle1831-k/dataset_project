@@ -1,0 +1,10 @@
+OK CREATE alpha core p=2 dur=120
+OK CREATE beta core p=4 dur=30
+OK CREATE gamma ui p=1 dur=200
+OK UPDATE alpha PASS dur=110 attempts=1
+RUN 1 alpha p=2 start=0 end=110 status=PASS score=8000
+RUN 2 beta p=4 start=110 end=140 status=PENDING score=0
+SUMMARY suite=core taken=2 pass=1 fail=0 skip=0 block=0 pending=1 score=4000
+REPORT cases=3 suites=2 pass=1 fail=0 skip=0 block=0 pending=2 mean=113 median=110 p95=200 score=2666
+SUITE core cases=2 score=4000
+SUITE ui cases=1 score=0

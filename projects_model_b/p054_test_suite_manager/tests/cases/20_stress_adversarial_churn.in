@@ -1,0 +1,176 @@
+CREATE x00 churn 1 10
+UPDATE x00 PASS 10
+REMOVE x00
+ROLLBACK 3
+FILTER suite=churn
+RUN churn
+CREATE x01 churn 2 11
+UPDATE x01 FAIL 11
+FILTER suite=churn
+CREATE x02 churn 3 12
+UPDATE x02 PASS 12
+FILTER suite=churn
+CREATE x03 churn 4 13
+UPDATE x03 FAIL 13
+REMOVE x00
+FILTER suite=churn
+CREATE x04 churn 5 14
+UPDATE x04 PASS 14
+ROLLBACK 2
+FILTER suite=churn
+CREATE x05 churn 1 15
+UPDATE x05 FAIL 15
+FILTER suite=churn
+RUN churn
+CREATE x06 churn 2 16
+UPDATE x06 PASS 16
+REMOVE x04
+FILTER suite=churn
+CREATE x07 churn 3 17
+UPDATE x07 FAIL 17
+FILTER suite=churn
+CREATE x08 churn 4 18
+UPDATE x08 PASS 18
+ROLLBACK 1
+FILTER suite=churn
+CREATE x09 churn 5 19
+UPDATE x09 FAIL 19
+REMOVE x04
+FILTER suite=churn
+CREATE x10 churn 1 20
+UPDATE x10 PASS 20
+FILTER suite=churn
+RUN churn
+CREATE x11 churn 2 21
+UPDATE x11 FAIL 21
+FILTER suite=churn
+CREATE x12 churn 3 22
+UPDATE x12 PASS 22
+REMOVE x08
+ROLLBACK 2
+FILTER suite=churn
+CREATE x13 churn 4 23
+UPDATE x13 FAIL 23
+FILTER suite=churn
+CREATE x14 churn 5 24
+UPDATE x14 PASS 24
+FILTER suite=churn
+CREATE x15 churn 1 25
+UPDATE x15 FAIL 25
+REMOVE x07
+FILTER suite=churn
+RUN churn
+CREATE x16 churn 2 26
+UPDATE x16 PASS 26
+ROLLBACK 2
+FILTER suite=churn
+CREATE x17 churn 3 27
+UPDATE x17 FAIL 27
+FILTER suite=churn
+CREATE x18 churn 4 28
+UPDATE x18 PASS 28
+REMOVE x07
+FILTER suite=churn
+CREATE x19 churn 5 29
+UPDATE x19 FAIL 29
+FILTER suite=churn
+CREATE x20 churn 1 30
+UPDATE x20 PASS 30
+ROLLBACK 1
+FILTER suite=churn
+RUN churn
+CREATE x21 churn 2 31
+UPDATE x21 FAIL 31
+REMOVE x17
+FILTER suite=churn
+CREATE x22 churn 3 32
+UPDATE x22 PASS 32
+FILTER suite=churn
+CREATE x23 churn 4 33
+UPDATE x23 FAIL 33
+FILTER suite=churn
+CREATE x24 churn 5 34
+UPDATE x24 PASS 34
+REMOVE x09
+ROLLBACK 1
+FILTER suite=churn
+CREATE x25 churn 1 35
+UPDATE x25 FAIL 35
+FILTER suite=churn
+RUN churn
+CREATE x26 churn 2 36
+UPDATE x26 PASS 36
+FILTER suite=churn
+CREATE x27 churn 3 37
+UPDATE x27 FAIL 37
+REMOVE x00
+FILTER suite=churn
+CREATE x28 churn 4 38
+UPDATE x28 PASS 38
+ROLLBACK 1
+FILTER suite=churn
+CREATE x29 churn 5 39
+UPDATE x29 FAIL 39
+FILTER suite=churn
+CREATE dup0 churn 2 50
+RUN churn
+REMOVE dup0
+CREATE dup1 churn 2 51
+RUN churn
+REMOVE dup1
+CREATE dup2 churn 2 52
+RUN churn
+REMOVE dup2
+CREATE dup3 churn 2 53
+RUN churn
+REMOVE dup3
+CREATE dup4 churn 2 54
+RUN churn
+REMOVE dup4
+CREATE dup5 churn 2 55
+RUN churn
+REMOVE dup5
+CREATE dup6 churn 2 56
+RUN churn
+REMOVE dup6
+CREATE dup7 churn 2 57
+RUN churn
+REMOVE dup7
+CREATE dup8 churn 2 58
+RUN churn
+REMOVE dup8
+CREATE dup9 churn 2 59
+RUN churn
+REMOVE dup9
+CREATE dup10 churn 2 60
+RUN churn
+REMOVE dup10
+CREATE dup11 churn 2 61
+RUN churn
+REMOVE dup11
+CREATE dup12 churn 2 62
+RUN churn
+REMOVE dup12
+CREATE dup13 churn 2 63
+RUN churn
+REMOVE dup13
+CREATE dup14 churn 2 64
+RUN churn
+REMOVE dup14
+CREATE dup15 churn 2 65
+RUN churn
+REMOVE dup15
+CREATE dup16 churn 2 66
+RUN churn
+REMOVE dup16
+CREATE dup17 churn 2 67
+RUN churn
+REMOVE dup17
+CREATE dup18 churn 2 68
+RUN churn
+REMOVE dup18
+CREATE dup19 churn 2 69
+RUN churn
+REMOVE dup19
+REPORT
+EXIT

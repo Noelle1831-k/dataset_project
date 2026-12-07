@@ -1,0 +1,14 @@
+OK REGISTER athlete=bea sport=cycling
+OK REGISTER athlete=cal sport=cycling
+OK LOG athlete=bea game=g1 score=640 minutes=45
+OK LOG athlete=bea game=g2 score=720 minutes=50
+OK LOG athlete=cal game=g1 score=810 minutes=40
+RANK sport=cycling count=2
+RANK pos=1 athlete=cal best=810 total=810 games=1
+RANK pos=2 athlete=bea best=720 total=1360 games=2
+OK UPDATE athlete=bea game=g1 score=700 minutes=47 prev_score=640 prev_minutes=45
+REPORT athlete=bea sport=cycling games=2 total=1420 mean=710 median=710 best=720 worst=700 spread=20 consistency=9800 minutes=97 delta=20 outliers=0
+OK REMOVE athlete=cal game=g1 score=810 minutes=40
+OK ROLLBACK steps=1 applied=1
+RANK sport=cycling count=2
+RANK pos=1 athlete=cal best=810 total=810 games=1

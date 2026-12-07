@@ -1,0 +1,9 @@
+EXIT now
+REGISTER g1 P A 1000 0 1 500
+FILTER P max_landed=1000 in_stock=1
+FILTER P max_landed=999 in_stock=1
+FILTER P min_rating=10000
+COMPARE P limit=1
+ROLLBACK 0
+REPORT product=P
+EXIT

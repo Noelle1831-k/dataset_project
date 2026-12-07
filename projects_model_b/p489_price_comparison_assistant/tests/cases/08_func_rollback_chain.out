@@ -1,0 +1,15 @@
+OK REGISTER offer=A landed=1000 score=800000 rev=1
+OK REGISTER offer=B landed=1100 score=772727 rev=1
+OK REGISTER offer=C landed=900 score=777777 rev=1
+OK UPDATE offer=A landed=1400 score=571428 rev=2
+OK REMOVE offer=B remaining=2
+OK ROLLBACK steps=1 offers=3
+FILTER product=P1 matched=2
+OFFER id=B product=P1 retailer=R2 landed=1100 score=772727 rating=850 stock=3 rev=1
+OFFER id=A product=P1 retailer=R1 landed=1400 score=571428 rating=800 stock=4 rev=2
+OK ROLLBACK steps=2 offers=2
+FILTER product=P1 matched=2
+OFFER id=A product=P1 retailer=R1 landed=1000 score=800000 rating=800 stock=4 rev=1
+OFFER id=B product=P1 retailer=R2 landed=1100 score=772727 rating=850 stock=3 rev=1
+OK ROLLBACK steps=2 offers=0
+ERR EMPTY

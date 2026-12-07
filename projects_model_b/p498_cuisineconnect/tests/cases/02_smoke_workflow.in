@@ -1,0 +1,10 @@
+REGISTER id=D1 rest=R1 price=1000 prep=8 tags=vegan
+REGISTER id=D2 rest=R2 price=1500 prep=15 tags=spicy
+ORDER id=O1 dish=D1 qty=2 mode=pickup slot=18
+ORDER id=O2 dish=D2 qty=1 mode=delivery slot=40
+MODIFY id=O2 qty=3 mode=pickup slot=40 note=no-onion
+FILTER type=order sort=total order=desc
+CANCEL id=O1
+ROLLBACK steps=2
+REPORT top=2
+EXIT

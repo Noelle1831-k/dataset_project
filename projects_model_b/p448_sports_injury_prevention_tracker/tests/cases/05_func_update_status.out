@@ -1,0 +1,15 @@
+OK REGISTER athlete=a1 sport=cycling readiness=70
+OK LOG episode=E1 athlete=a1 status=open
+OK LOG episode=E2 athlete=a1 status=open
+OK LOG episode=E3 athlete=a1 status=open
+OK UPDATE episode=E1 progress=0 status=open
+OK UPDATE episode=E1 progress=1 status=rehab
+OK UPDATE episode=E1 progress=49 status=rehab
+OK UPDATE episode=E1 progress=50 status=rehab
+OK UPDATE episode=E1 progress=99 status=rehab
+OK UPDATE episode=E1 progress=100 status=cleared
+OK FILTER count=3
+EP E1 athlete=a1 injury=ankle severity=4 days=30 status=cleared progress=100
+EP E2 athlete=a1 injury=knee severity=3 days=60 status=open progress=0
+EP E3 athlete=a1 injury=wrist severity=2 days=10 status=open progress=0
+OK PLAN athlete=a1 score=44 open=2 rehab=0 cleared=1 avg_severity=3 median_days=30 advice=CLINICAL

@@ -1,0 +1,13 @@
+REGISTER athlete=r1 sport=cycling
+LOG athlete=r1 game=g1 score=400 minutes=20
+REGISTER athlete=r2 sport=cycling
+LOG athlete=r2 game=g1 score=500 minutes=25
+UPDATE athlete=r1 game=g1 score=600 minutes=30
+REMOVE athlete=r2 game=g1
+ROLLBACK steps=2
+REPORT athlete=r2
+REPORT athlete=r1
+ROLLBACK steps=2
+REPORT athlete=r2
+RANK sport=cycling
+EXIT

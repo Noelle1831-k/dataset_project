@@ -1,0 +1,20 @@
+OK INIT id=101 status=active score=0
+OK INIT id=102 status=alert score=0
+OK INIT id=103 status=alert score=0
+OK INIT id=104 status=critical score=0
+OK INIT id=105 status=critical score=0
+FILTER count=5 matched=5
+AGENT id=101 call=T24 role=recon zone=a status=active threat=24 ammo=30 medkits=1 score=0 kills=0 shots=0 engagements=0
+AGENT id=102 call=T25 role=recon zone=b status=alert threat=25 ammo=30 medkits=1 score=0 kills=0 shots=0 engagements=0
+AGENT id=103 call=T59 role=recon zone=c status=alert threat=59 ammo=30 medkits=1 score=0 kills=0 shots=0 engagements=0
+AGENT id=104 call=T60 role=recon zone=d status=critical threat=60 ammo=30 medkits=1 score=0 kills=0 shots=0 engagements=0
+AGENT id=105 call=T100 role=recon zone=e status=critical threat=100 ammo=30 medkits=1 score=0 kills=0 shots=0 engagements=0
+OK ENGAGE id=101 target=grunt kill=0 damage=7 score=3 threat=24 ammo=23
+OK ENGAGE id=101 target=grunt kill=1 damage=8 score=91 threat=19 ammo=15
+OK ENGAGE id=103 target=boss kill=0 damage=20 score=10 threat=59 ammo=10
+OK ENGAGE id=104 target=boss kill=0 damage=20 score=10 threat=60 ammo=10
+REPORT agents=5 active=1 alert=2 critical=2 kills=1 shots=55 engagements=4 score_total=111 score_mean=22 score_median=10 score_p90=91 ammo_total=95
+LEADERBOARD count=3 total=5 avg_score=22 median_score=10 p90=91
+RANK rank=1 id=101 call=T24 role=recon status=active score=91 kills=1 shots=15
+RANK rank=2 id=103 call=T59 role=recon status=alert score=10 kills=0 shots=20
+RANK rank=3 id=104 call=T60 role=recon status=critical score=10 kills=0 shots=20

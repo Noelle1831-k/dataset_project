@@ -1,0 +1,13 @@
+REGISTER athlete=a sport=running
+REGISTER athlete=b sport=running
+REGISTER athlete=c sport=cycling
+LOG athlete=a game=x score=420 minutes=15
+LOG athlete=a game=y score=910 minutes=25
+LOG athlete=b game=x score=910 minutes=30
+LOG athlete=c game=x score=650 minutes=40
+UPDATE athlete=b game=x score=500 minutes=31
+RANK sport=running limit=2
+RANK sport=cycling limit=2
+ROLLBACK steps=2
+REPORT athlete=b
+EXIT

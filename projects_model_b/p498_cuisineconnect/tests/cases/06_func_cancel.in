@@ -1,0 +1,12 @@
+REGISTER id=D1 rest=R1 price=500 prep=10 tags=vegan
+REGISTER id=D2 rest=R2 price=700 prep=10 tags=spicy
+ORDER id=O1 dish=D1 qty=1 mode=pickup slot=30
+ORDER id=O2 dish=D2 qty=1 mode=delivery slot=30
+CANCEL id=O1
+CANCEL id=O1
+FILTER type=order status=cancelled
+FILTER type=order status=active
+ROLLBACK steps=1
+FILTER type=order status=active
+REPORT top=2
+EXIT

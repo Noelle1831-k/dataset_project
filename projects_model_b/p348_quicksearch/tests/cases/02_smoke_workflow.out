@@ -1,0 +1,16 @@
+OK REGISTER 1 1
+OK REGISTER 2 2
+OK REGISTER 3 3
+FILTER 1
+RESULT 1 0 Atlas Smith 1999 Geography 12000 8700
+STATS count=1 mean_rating=8700 median_year=1999 p90_words=12000 spread=0
+FILTER 2
+RESULT 2 0 Ocean Jones 2005 Science 8000 9100
+RESULT 1 0 Atlas Smith 1999 Geography 12000 8700
+STATS count=2 mean_rating=8900 median_year=1999 p90_words=12000 spread=400
+OK ROLLBACK 1 2 2
+FILTER 2
+RESULT 2 0 Ocean Jones 2005 Science 8000 9100
+RESULT 1 0 Atlas Smith 1999 Geography 12000 8700
+STATS count=2 mean_rating=8900 median_year=1999 p90_words=12000 spread=400
+BYE

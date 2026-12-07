@@ -1,0 +1,181 @@
+REGISTER c00 18 berlin books,travel,yoga,food
+REGISTER c01 19 lisbon film,music
+REGISTER c02 20 oslo film,surf,music,books
+REGISTER c03 21 porto film,chess,books,surf,yoga
+REGISTER c04 22 kyoto chess,books,travel,food,surf
+REGISTER c05 23 berlin chess,yoga,film,music
+REGISTER c06 24 lisbon surf,books
+REGISTER c07 25 oslo yoga,food,travel,music
+REGISTER c08 26 porto yoga,books,music,travel
+REGISTER c09 27 kyoto books,chess,yoga,film,food
+REGISTER c10 28 berlin food,travel
+REGISTER c11 29 lisbon film,yoga,books,food,music
+REGISTER c12 30 oslo books,food
+REGISTER c13 31 porto travel,food,books
+REGISTER c14 32 kyoto surf,film
+REGISTER c15 33 berlin music,travel,chess,books
+REGISTER c16 34 lisbon travel,books,chess
+REGISTER c17 35 oslo surf,food
+REGISTER c18 36 porto travel,yoga,film,chess
+REGISTER c19 37 kyoto chess,travel,film,food
+REGISTER c20 38 berlin music,yoga,film,travel
+REGISTER c21 39 lisbon music,yoga,chess,film
+REGISTER c22 40 oslo chess,music,film
+REGISTER c23 41 porto surf,books,film,travel,chess
+REGISTER c24 42 kyoto chess,music,surf,books
+REGISTER c25 43 berlin books,music,film
+REGISTER c26 44 lisbon film,chess
+REGISTER c27 45 oslo books,music,food,travel,yoga
+REGISTER c28 46 porto music,travel,books
+REGISTER c29 47 kyoto surf,film,yoga,music
+REGISTER c30 48 berlin film,music,books,chess
+REGISTER c31 49 lisbon travel,surf,film
+REGISTER c32 50 oslo chess,music,food,travel,film
+REGISTER c33 51 porto music,chess,food,travel,film
+REGISTER c34 52 kyoto chess,yoga,surf
+REGISTER c35 53 berlin film,food,yoga,surf,music
+REGISTER c36 54 lisbon music,surf,travel,chess
+REGISTER c37 55 oslo books,music,travel,yoga
+REGISTER c38 56 porto film,music,books
+REGISTER c39 57 kyoto yoga,books,film,food,chess
+UPDATE c00 18 berlin film,music
+MATCH c00 5
+REMOVE missing0
+ROLLBACK 1
+FILTER 18 40 any food
+UPDATE c01 19 lisbon yoga,food,film,chess
+MATCH c01 3
+REMOVE c11
+ROLLBACK 1
+FILTER 19 41 any surf
+UPDATE c02 20 oslo chess,surf,books
+MATCH c02 2
+REMOVE c12
+ROLLBACK 1
+FILTER 20 42 any yoga
+UPDATE c03 21 porto yoga,surf,chess
+MATCH c03 3
+REMOVE c13
+ROLLBACK 1
+FILTER 21 43 any travel
+UPDATE c04 22 kyoto travel,books
+MATCH c04 5
+REMOVE missing4
+ROLLBACK 1
+FILTER 22 44 any food
+UPDATE c05 23 berlin chess,food,film
+MATCH c05 2
+REMOVE c15
+ROLLBACK 1
+FILTER 23 45 any surf
+UPDATE c06 24 lisbon music,books,food,film,travel
+MATCH c06 5
+REMOVE c16
+ROLLBACK 1
+FILTER 24 46 any chess
+UPDATE c07 25 oslo books,music
+MATCH c07 3
+REMOVE c17
+ROLLBACK 1
+FILTER 25 47 any chess
+UPDATE c08 26 porto food,travel,chess
+MATCH c08 3
+REMOVE missing8
+ROLLBACK 1
+FILTER 26 48 any travel
+UPDATE c09 27 kyoto music,yoga
+MATCH c09 6
+REMOVE c19
+ROLLBACK 1
+FILTER 27 49 any travel
+UPDATE c10 28 berlin chess,travel,film
+MATCH c10 6
+REMOVE c20
+ROLLBACK 1
+FILTER 28 50 any yoga
+UPDATE c11 29 lisbon chess
+MATCH c11 3
+REMOVE c21
+ROLLBACK 1
+FILTER 29 51 any yoga
+UPDATE c12 30 oslo surf,travel,music
+MATCH c12 3
+REMOVE missing12
+ROLLBACK 1
+FILTER 30 52 any yoga
+UPDATE c13 31 porto chess,food
+MATCH c13 2
+REMOVE c23
+ROLLBACK 1
+FILTER 31 53 any travel
+UPDATE c14 32 kyoto music,surf,books,food,chess
+MATCH c14 6
+REMOVE c24
+ROLLBACK 1
+FILTER 32 54 any travel
+UPDATE c15 33 berlin surf,chess,music,food
+MATCH c15 3
+REMOVE c25
+ROLLBACK 1
+FILTER 33 55 any yoga
+UPDATE c16 34 lisbon travel
+MATCH c16 4
+REMOVE missing16
+ROLLBACK 1
+FILTER 34 56 any surf
+UPDATE c17 35 oslo chess,film,surf,food,music
+MATCH c17 3
+REMOVE c27
+ROLLBACK 1
+FILTER 35 57 any film
+UPDATE c18 36 porto film,yoga
+MATCH c18 5
+REMOVE c28
+ROLLBACK 1
+FILTER 36 58 any food
+UPDATE c19 37 kyoto food,yoga,surf,travel,books
+MATCH c19 2
+REMOVE c29
+ROLLBACK 1
+FILTER 37 59 any surf
+REGISTER n00 25 berlin film,yoga,books
+REPORT
+REGISTER n01 26 lisbon books,film,yoga
+ROLLBACK 0
+REGISTER n02 27 oslo film,books,travel
+ROLLBACK 0
+REGISTER n03 28 porto yoga,surf,chess
+ROLLBACK 0
+REGISTER n04 29 kyoto travel,yoga,film
+ROLLBACK 0
+REGISTER n05 30 berlin books,yoga,chess
+REPORT
+REGISTER n06 31 lisbon surf,food,travel
+ROLLBACK 0
+REGISTER n07 32 oslo travel,books,yoga
+ROLLBACK 0
+REGISTER n08 33 porto music,chess,food
+ROLLBACK 0
+REGISTER n09 34 kyoto travel,music,film
+ROLLBACK 0
+REGISTER n10 35 berlin travel,food,surf
+REPORT
+REGISTER n11 36 lisbon books,yoga,film
+ROLLBACK 0
+REGISTER n12 37 oslo travel,yoga,film
+ROLLBACK 0
+REGISTER n13 38 porto travel,surf,food
+ROLLBACK 0
+REGISTER n14 39 kyoto surf,chess,film
+ROLLBACK 0
+REGISTER n15 40 berlin yoga,travel,film
+REPORT
+REGISTER n16 41 lisbon food,yoga,surf
+ROLLBACK 0
+REGISTER n17 42 oslo film,books,chess
+ROLLBACK 0
+REGISTER n18 43 porto food,film,books
+ROLLBACK 0
+REGISTER n19 44 kyoto books,yoga,film
+ROLLBACK 0
+EXIT

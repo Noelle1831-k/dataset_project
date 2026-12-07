@@ -1,0 +1,13 @@
+OK CREATE d0 zero p=3 dur=0
+OK CREATE d1 mid p=3 dur=100
+OK CREATE d2 mid p=3 dur=250
+OK CREATE d3 slow p=3 dur=60000
+OK UPDATE d0 BLOCK dur=0 attempts=1
+CASE d1 mid p=3 PENDING 100 0
+CASE d2 mid p=3 PENDING 250 0
+COUNT 2
+CASE d3 slow p=3 PENDING 60000 0
+COUNT 1
+CASE d0 zero p=3 BLOCK 0 1500
+COUNT 1
+COUNT 0

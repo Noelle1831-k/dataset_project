@@ -1,0 +1,11 @@
+REGISTER id=r1 start=0 end=1000 score=2000 label=one
+REGISTER id=r2 start=1000 end=2200 score=7000 label=two
+REGISTER id=r3 start=2200 end=3900 score=9000 label=three
+REMOVE id=r2
+ROLLBACK n=1
+FILTER sort=id
+UPDATE id=r1 score=3300
+REMOVE id=r1
+REMOVE id=r3
+ROLLBACK n=1
+REPORT

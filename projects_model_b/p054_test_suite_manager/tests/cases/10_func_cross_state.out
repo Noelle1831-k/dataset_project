@@ -1,0 +1,17 @@
+OK CREATE q1 mix p=1 dur=10
+OK CREATE q2 mix p=1 dur=10
+OK CREATE q3 other p=2 dur=20
+OK UPDATE q1 PASS dur=12 attempts=1
+OK UPDATE q2 PASS dur=14 attempts=1
+RUN 1 q1 p=1 start=0 end=12 status=PASS score=10000
+RUN 2 q2 p=1 start=12 end=26 status=PASS score=10000
+SUMMARY suite=mix taken=2 pass=2 fail=0 skip=0 block=0 pending=0 score=10000
+OK REMOVE q3 total=2
+COUNT 0
+OK ROLLBACK 2 total=3
+CASE q1 mix p=1 PASS 12 10000
+COUNT 1
+OK ROLLBACK 3 total=1
+OK UPDATE q1 SKIP dur=9 attempts=1
+REPORT cases=1 suites=1 pass=0 fail=0 skip=1 block=0 pending=0 mean=9 median=9 p95=9 score=5000
+SUITE mix cases=1 score=5000

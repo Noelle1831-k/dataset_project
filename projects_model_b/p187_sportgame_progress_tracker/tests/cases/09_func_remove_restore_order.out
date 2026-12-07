@@ -1,0 +1,8 @@
+OK REGISTER athlete=seq sport=swimming
+OK LOG athlete=seq game=g1 score=300 minutes=10
+OK LOG athlete=seq game=g2 score=700 minutes=20
+OK LOG athlete=seq game=g3 score=500 minutes=30
+OK REMOVE athlete=seq game=g2 score=700 minutes=20
+REPORT athlete=seq sport=swimming games=2 total=800 mean=400 median=400 best=500 worst=300 spread=200 consistency=8000 minutes=40 delta=200 outliers=1
+OK ROLLBACK steps=1 applied=1
+REPORT athlete=seq sport=swimming games=3 total=1500 mean=500 median=500 best=700 worst=300 spread=400 consistency=6000 minutes=60 delta=200 outliers=1

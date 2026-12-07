@@ -1,0 +1,23 @@
+OK CREATE a1 alpha p=1 dur=100
+OK CREATE a2 alpha p=2 dur=100
+OK CREATE b1 beta p=3 dur=100
+OK CREATE b2 beta p=4 dur=100
+OK CREATE g1 gamma p=1 dur=100
+OK CREATE g2 gamma p=1 dur=100
+OK CREATE d1 delta p=5 dur=100
+OK CREATE e1 echo p=2 dur=100
+OK CREATE z1 zeta p=2 dur=100
+OK UPDATE a1 PASS dur=100 attempts=1
+OK UPDATE a2 PASS dur=100 attempts=1
+OK UPDATE g1 PASS dur=100 attempts=1
+OK UPDATE g2 PASS dur=100 attempts=1
+OK UPDATE b2 SKIP dur=100 attempts=1
+OK UPDATE d1 BLOCK dur=100 attempts=1
+OK UPDATE e1 PASS dur=100 attempts=1
+OK UPDATE z1 SKIP dur=100 attempts=1
+REPORT cases=9 suites=6 pass=5 fail=0 skip=2 block=1 pending=1 mean=100 median=100 p95=100 score=5833
+SUITE gamma cases=2 score=10000
+SUITE alpha cases=2 score=9000
+SUITE echo cases=1 score=8000
+SUITE zeta cases=1 score=4000
+SUITE beta cases=2 score=1000

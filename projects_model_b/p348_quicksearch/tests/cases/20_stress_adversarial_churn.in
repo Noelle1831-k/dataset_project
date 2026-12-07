@@ -1,0 +1,441 @@
+REGISTER id=1 title=Book_001_Atlas author=Jones year=1951 genre=History words=1037 rating=97
+REGISTER id=2 title=Book_002_Atlas author=Nguyen year=1952 genre=Travel words=1074 rating=194
+REGISTER id=3 title=Book_003_Atlas author=Garcia year=1953 genre=Geography words=1111 rating=291
+REGISTER id=4 title=Book_004_Atlas author=Miller year=1954 genre=Fiction words=1148 rating=388
+REGISTER id=5 title=Book_005_Atlas author=Brown year=1955 genre=Reference words=1185 rating=485
+REGISTER id=6 title=Book_006_Atlas author=Smith year=1956 genre=Science words=1222 rating=582
+REGISTER id=7 title=Book_007_Atlas author=Jones year=1957 genre=History words=1259 rating=679
+REGISTER id=8 title=Book_008_Atlas author=Nguyen year=1958 genre=Travel words=1296 rating=776
+REGISTER id=9 title=Book_009_Atlas author=Garcia year=1959 genre=Geography words=1333 rating=873
+REGISTER id=10 title=Book_010_Atlas author=Miller year=1960 genre=Fiction words=1370 rating=970
+REGISTER id=11 title=Book_011_Atlas author=Brown year=1961 genre=Reference words=1407 rating=1067
+REGISTER id=12 title=Book_012_Atlas author=Smith year=1962 genre=Science words=1444 rating=1164
+REGISTER id=13 title=Book_013_Atlas author=Jones year=1963 genre=History words=1481 rating=1261
+REGISTER id=14 title=Book_014_Atlas author=Nguyen year=1964 genre=Travel words=1518 rating=1358
+REGISTER id=15 title=Book_015_Atlas author=Garcia year=1965 genre=Geography words=1555 rating=1455
+REGISTER id=16 title=Book_016_Atlas author=Miller year=1966 genre=Fiction words=1592 rating=1552
+REGISTER id=17 title=Book_017_Atlas author=Brown year=1967 genre=Reference words=1629 rating=1649
+REGISTER id=18 title=Book_018_Atlas author=Smith year=1968 genre=Science words=1666 rating=1746
+REGISTER id=19 title=Book_019_Atlas author=Jones year=1969 genre=History words=1703 rating=1843
+REGISTER id=20 title=Book_020_Atlas author=Nguyen year=1970 genre=Travel words=1740 rating=1940
+REGISTER id=21 title=Book_021_Atlas author=Garcia year=1971 genre=Geography words=1777 rating=2037
+REGISTER id=22 title=Book_022_Atlas author=Miller year=1972 genre=Fiction words=1814 rating=2134
+REGISTER id=23 title=Book_023_Atlas author=Brown year=1973 genre=Reference words=1851 rating=2231
+REGISTER id=24 title=Book_024_Atlas author=Smith year=1974 genre=Science words=1888 rating=2328
+REGISTER id=25 title=Book_025_Atlas author=Jones year=1975 genre=History words=1925 rating=2425
+REGISTER id=26 title=Book_026_Atlas author=Nguyen year=1976 genre=Travel words=1962 rating=2522
+REGISTER id=27 title=Book_027_Atlas author=Garcia year=1977 genre=Geography words=1999 rating=2619
+REGISTER id=28 title=Book_028_Atlas author=Miller year=1978 genre=Fiction words=2036 rating=2716
+REGISTER id=29 title=Book_029_Atlas author=Brown year=1979 genre=Reference words=2073 rating=2813
+REGISTER id=30 title=Book_030_Atlas author=Smith year=1980 genre=Science words=2110 rating=2910
+REGISTER id=31 title=Book_031_Atlas author=Jones year=1981 genre=History words=2147 rating=3007
+REGISTER id=32 title=Book_032_Atlas author=Nguyen year=1982 genre=Travel words=2184 rating=3104
+REGISTER id=33 title=Book_033_Atlas author=Garcia year=1983 genre=Geography words=2221 rating=3201
+REGISTER id=34 title=Book_034_Atlas author=Miller year=1984 genre=Fiction words=2258 rating=3298
+REGISTER id=35 title=Book_035_Atlas author=Brown year=1985 genre=Reference words=2295 rating=3395
+REGISTER id=36 title=Book_036_Atlas author=Smith year=1986 genre=Science words=2332 rating=3492
+REGISTER id=37 title=Book_037_Atlas author=Jones year=1987 genre=History words=2369 rating=3589
+REGISTER id=38 title=Book_038_Atlas author=Nguyen year=1988 genre=Travel words=2406 rating=3686
+REGISTER id=39 title=Book_039_Atlas author=Garcia year=1989 genre=Geography words=2443 rating=3783
+REGISTER id=40 title=Book_040_Atlas author=Miller year=1990 genre=Fiction words=2480 rating=3880
+REGISTER id=200 title=Cycle_000_00 author=Smith year=1980 genre=Science words=1000 rating=4000
+REGISTER id=201 title=Cycle_000_01 author=Jones year=1980 genre=History words=1001 rating=4000
+REGISTER id=202 title=Cycle_000_02 author=Nguyen year=1980 genre=Travel words=1002 rating=4000
+REGISTER id=203 title=Cycle_000_03 author=Garcia year=1980 genre=Geography words=1003 rating=4000
+UPDATE id=14 rating=9552
+UPDATE id=33 rating=9623
+UPDATE id=22 rating=700
+REMOVE id=25
+REMOVE id=25
+ROLLBACK steps=1
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3000 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3000 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3000 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=204 title=Cycle_001_00 author=Smith year=1981 genre=History words=1101 rating=4097
+REGISTER id=205 title=Cycle_001_01 author=Jones year=1981 genre=Travel words=1102 rating=4097
+REGISTER id=206 title=Cycle_001_02 author=Nguyen year=1981 genre=Geography words=1103 rating=4097
+REGISTER id=207 title=Cycle_001_03 author=Garcia year=1981 genre=Fiction words=1104 rating=4097
+UPDATE id=3 rating=1082
+UPDATE id=20 rating=565
+UPDATE id=26 rating=1948
+REMOVE id=11
+REMOVE id=32
+ROLLBACK steps=2
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3031 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3031 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3031 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=208 title=Cycle_002_00 author=Smith year=1982 genre=Travel words=1202 rating=4194
+REGISTER id=209 title=Cycle_002_01 author=Jones year=1982 genre=Geography words=1203 rating=4194
+REGISTER id=210 title=Cycle_002_02 author=Nguyen year=1982 genre=Fiction words=1204 rating=4194
+REGISTER id=211 title=Cycle_002_03 author=Garcia year=1982 genre=Reference words=1205 rating=4194
+UPDATE id=1 rating=7609
+UPDATE id=34 rating=9208
+UPDATE id=22 rating=7941
+REMOVE id=25
+REMOVE id=35
+ROLLBACK steps=3
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3062 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3062 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3062 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=212 title=Cycle_003_00 author=Smith year=1983 genre=Geography words=1303 rating=4291
+REGISTER id=213 title=Cycle_003_01 author=Jones year=1983 genre=Fiction words=1304 rating=4291
+REGISTER id=214 title=Cycle_003_02 author=Nguyen year=1983 genre=Reference words=1305 rating=4291
+REGISTER id=215 title=Cycle_003_03 author=Garcia year=1983 genre=Science words=1306 rating=4291
+UPDATE id=23 rating=5773
+UPDATE id=10 rating=6076
+UPDATE id=18 rating=6627
+REMOVE id=28
+REMOVE id=35
+ROLLBACK steps=4
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3093 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3093 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3093 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=216 title=Cycle_004_00 author=Smith year=1984 genre=Fiction words=1404 rating=4388
+REGISTER id=217 title=Cycle_004_01 author=Jones year=1984 genre=Reference words=1405 rating=4388
+REGISTER id=218 title=Cycle_004_02 author=Nguyen year=1984 genre=Science words=1406 rating=4388
+REGISTER id=219 title=Cycle_004_03 author=Garcia year=1984 genre=History words=1407 rating=4388
+UPDATE id=10 rating=6497
+UPDATE id=37 rating=1436
+UPDATE id=15 rating=4393
+REMOVE id=8
+REMOVE id=28
+ROLLBACK steps=1
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3124 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3124 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3124 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=220 title=Cycle_005_00 author=Smith year=1985 genre=Reference words=1505 rating=4485
+REGISTER id=221 title=Cycle_005_01 author=Jones year=1985 genre=Science words=1506 rating=4485
+REGISTER id=222 title=Cycle_005_02 author=Nguyen year=1985 genre=History words=1507 rating=4485
+REGISTER id=223 title=Cycle_005_03 author=Garcia year=1985 genre=Travel words=1508 rating=4485
+UPDATE id=12 rating=4965
+UPDATE id=6 rating=8792
+UPDATE id=25 rating=716
+REMOVE id=29
+REMOVE id=7
+ROLLBACK steps=2
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3155 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3155 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3155 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=224 title=Cycle_006_00 author=Smith year=1986 genre=Science words=1606 rating=4582
+REGISTER id=225 title=Cycle_006_01 author=Jones year=1986 genre=History words=1607 rating=4582
+REGISTER id=226 title=Cycle_006_02 author=Nguyen year=1986 genre=Travel words=1608 rating=4582
+REGISTER id=227 title=Cycle_006_03 author=Garcia year=1986 genre=Geography words=1609 rating=4582
+UPDATE id=39 rating=4536
+UPDATE id=24 rating=1170
+UPDATE id=17 rating=2074
+REMOVE id=11
+REMOVE id=32
+ROLLBACK steps=3
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3186 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3186 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3186 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=228 title=Cycle_007_00 author=Smith year=1987 genre=History words=1707 rating=4679
+REGISTER id=229 title=Cycle_007_01 author=Jones year=1987 genre=Travel words=1708 rating=4679
+REGISTER id=230 title=Cycle_007_02 author=Nguyen year=1987 genre=Geography words=1709 rating=4679
+REGISTER id=231 title=Cycle_007_03 author=Garcia year=1987 genre=Fiction words=1710 rating=4679
+UPDATE id=39 rating=6960
+UPDATE id=14 rating=5251
+UPDATE id=34 rating=3834
+REMOVE id=18
+REMOVE id=37
+ROLLBACK steps=4
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3217 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3217 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3217 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=232 title=Cycle_008_00 author=Smith year=1988 genre=Travel words=1808 rating=4776
+REGISTER id=233 title=Cycle_008_01 author=Jones year=1988 genre=Geography words=1809 rating=4776
+REGISTER id=234 title=Cycle_008_02 author=Nguyen year=1988 genre=Fiction words=1810 rating=4776
+REGISTER id=235 title=Cycle_008_03 author=Garcia year=1988 genre=Reference words=1811 rating=4776
+UPDATE id=21 rating=3370
+UPDATE id=8 rating=8245
+UPDATE id=20 rating=9478
+REMOVE id=16
+REMOVE id=13
+ROLLBACK steps=1
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3248 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3248 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3248 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=236 title=Cycle_009_00 author=Smith year=1989 genre=Geography words=1909 rating=4873
+REGISTER id=237 title=Cycle_009_01 author=Jones year=1989 genre=Fiction words=1910 rating=4873
+REGISTER id=238 title=Cycle_009_02 author=Nguyen year=1989 genre=Reference words=1911 rating=4873
+REGISTER id=239 title=Cycle_009_03 author=Garcia year=1989 genre=Science words=1912 rating=4873
+UPDATE id=14 rating=7066
+UPDATE id=17 rating=16
+UPDATE id=33 rating=3907
+REMOVE id=16
+REMOVE id=5
+ROLLBACK steps=2
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3279 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3279 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3279 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=240 title=Cycle_010_00 author=Smith year=1990 genre=Fiction words=2010 rating=4970
+REGISTER id=241 title=Cycle_010_01 author=Jones year=1990 genre=Reference words=2011 rating=4970
+REGISTER id=242 title=Cycle_010_02 author=Nguyen year=1990 genre=Science words=2012 rating=4970
+REGISTER id=243 title=Cycle_010_03 author=Garcia year=1990 genre=History words=2013 rating=4970
+UPDATE id=7 rating=7796
+UPDATE id=39 rating=9073
+UPDATE id=29 rating=149
+REMOVE id=18
+REMOVE id=13
+ROLLBACK steps=3
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3310 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3310 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3310 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=244 title=Cycle_011_00 author=Smith year=1991 genre=Reference words=2111 rating=5067
+REGISTER id=245 title=Cycle_011_01 author=Jones year=1991 genre=Science words=2112 rating=5067
+REGISTER id=246 title=Cycle_011_02 author=Nguyen year=1991 genre=History words=2113 rating=5067
+REGISTER id=247 title=Cycle_011_03 author=Garcia year=1991 genre=Travel words=2114 rating=5067
+UPDATE id=1 rating=3469
+UPDATE id=35 rating=6086
+UPDATE id=27 rating=7675
+REMOVE id=1
+REMOVE id=21
+ROLLBACK steps=4
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3341 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3341 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3341 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=248 title=Cycle_012_00 author=Smith year=1992 genre=Science words=2212 rating=5164
+REGISTER id=249 title=Cycle_012_01 author=Jones year=1992 genre=History words=2213 rating=5164
+REGISTER id=250 title=Cycle_012_02 author=Nguyen year=1992 genre=Travel words=2214 rating=5164
+REGISTER id=251 title=Cycle_012_03 author=Garcia year=1992 genre=Geography words=2215 rating=5164
+UPDATE id=12 rating=8560
+UPDATE id=24 rating=6177
+UPDATE id=18 rating=4661
+REMOVE id=7
+REMOVE id=29
+ROLLBACK steps=1
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3372 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3372 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3372 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=252 title=Cycle_013_00 author=Smith year=1993 genre=History words=2313 rating=5261
+REGISTER id=253 title=Cycle_013_01 author=Jones year=1993 genre=Travel words=2314 rating=5261
+REGISTER id=254 title=Cycle_013_02 author=Nguyen year=1993 genre=Geography words=2315 rating=5261
+REGISTER id=255 title=Cycle_013_03 author=Garcia year=1993 genre=Fiction words=2316 rating=5261
+UPDATE id=7 rating=1676
+UPDATE id=30 rating=1340
+UPDATE id=1 rating=5481
+REMOVE id=15
+REMOVE id=2
+ROLLBACK steps=2
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3403 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3403 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3403 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=256 title=Cycle_014_00 author=Smith year=1994 genre=Travel words=2414 rating=5358
+REGISTER id=257 title=Cycle_014_01 author=Jones year=1994 genre=Geography words=2415 rating=5358
+REGISTER id=258 title=Cycle_014_02 author=Nguyen year=1994 genre=Fiction words=2416 rating=5358
+REGISTER id=259 title=Cycle_014_03 author=Garcia year=1994 genre=Reference words=2417 rating=5358
+UPDATE id=17 rating=1626
+UPDATE id=16 rating=8142
+UPDATE id=19 rating=6565
+REMOVE id=27
+REMOVE id=32
+ROLLBACK steps=3
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3434 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3434 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3434 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=260 title=Cycle_015_00 author=Smith year=1995 genre=Geography words=2515 rating=5455
+REGISTER id=261 title=Cycle_015_01 author=Jones year=1995 genre=Fiction words=2516 rating=5455
+REGISTER id=262 title=Cycle_015_02 author=Nguyen year=1995 genre=Reference words=2517 rating=5455
+REGISTER id=263 title=Cycle_015_03 author=Garcia year=1995 genre=Science words=2518 rating=5455
+UPDATE id=40 rating=2436
+UPDATE id=34 rating=7136
+UPDATE id=23 rating=2505
+REMOVE id=27
+REMOVE id=34
+ROLLBACK steps=4
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3465 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3465 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3465 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=264 title=Cycle_016_00 author=Smith year=1996 genre=Fiction words=2616 rating=5552
+REGISTER id=265 title=Cycle_016_01 author=Jones year=1996 genre=Reference words=2617 rating=5552
+REGISTER id=266 title=Cycle_016_02 author=Nguyen year=1996 genre=Science words=2618 rating=5552
+REGISTER id=267 title=Cycle_016_03 author=Garcia year=1996 genre=History words=2619 rating=5552
+UPDATE id=39 rating=9852
+UPDATE id=1 rating=3349
+UPDATE id=8 rating=1486
+REMOVE id=6
+REMOVE id=25
+ROLLBACK steps=1
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3496 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3496 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3496 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=268 title=Cycle_017_00 author=Smith year=1997 genre=Reference words=2717 rating=5649
+REGISTER id=269 title=Cycle_017_01 author=Jones year=1997 genre=Science words=2718 rating=5649
+REGISTER id=270 title=Cycle_017_02 author=Nguyen year=1997 genre=History words=2719 rating=5649
+REGISTER id=271 title=Cycle_017_03 author=Garcia year=1997 genre=Travel words=2720 rating=5649
+UPDATE id=36 rating=3015
+UPDATE id=40 rating=5093
+UPDATE id=30 rating=8042
+REMOVE id=27
+REMOVE id=24
+ROLLBACK steps=2
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3527 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3527 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3527 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=272 title=Cycle_018_00 author=Smith year=1998 genre=Science words=2818 rating=5746
+REGISTER id=273 title=Cycle_018_01 author=Jones year=1998 genre=History words=2819 rating=5746
+REGISTER id=274 title=Cycle_018_02 author=Nguyen year=1998 genre=Travel words=2820 rating=5746
+REGISTER id=275 title=Cycle_018_03 author=Garcia year=1998 genre=Geography words=2821 rating=5746
+UPDATE id=8 rating=9246
+UPDATE id=22 rating=3248
+UPDATE id=20 rating=263
+REMOVE id=11
+REMOVE id=19
+ROLLBACK steps=3
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3558 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3558 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3558 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+REGISTER id=276 title=Cycle_019_00 author=Smith year=1999 genre=History words=2919 rating=5843
+REGISTER id=277 title=Cycle_019_01 author=Jones year=1999 genre=Travel words=2920 rating=5843
+REGISTER id=278 title=Cycle_019_02 author=Nguyen year=1999 genre=Geography words=2921 rating=5843
+REGISTER id=279 title=Cycle_019_03 author=Garcia year=1999 genre=Fiction words=2922 rating=5843
+UPDATE id=6 rating=1265
+UPDATE id=29 rating=7594
+UPDATE id=19 rating=201
+REMOVE id=6
+REMOVE id=14
+ROLLBACK steps=4
+SEARCH query=atlas limit=1
+SEARCH query=cycle limit=2
+SEARCH query=history limit=3
+SEARCH query=smith limit=4
+SEARCH query=science limit=5
+FILTER genre=Science min_rating=3589 sort=rating order=desc limit=5
+FILTER genre=History min_rating=3589 sort=year order=asc limit=5
+FILTER genre=Travel min_rating=3589 sort=title order=desc limit=5
+UPDATE id=999999 rating=1
+ROLLBACK steps=999
+EXIT

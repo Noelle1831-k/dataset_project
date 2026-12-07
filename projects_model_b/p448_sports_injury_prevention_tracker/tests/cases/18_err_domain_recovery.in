@@ -1,0 +1,14 @@
+REGISTER id=b1 sport=hockey readiness=50
+REGISTER id=b1 sport=soccer readiness=50
+REGISTER id=b1 sport=running readiness=60
+LOG athlete=b1 injury=ankle severity=3 days=20
+UPDATE episode=E99 progress=55
+FILTER status=healed
+UPDATE episode=E1 progress=101
+PLAN athlete=none
+LOG athlete=none injury=knee severity=3 days=2
+FILTER status=open
+ROLLBACK steps=1
+FILTER
+PLAN athlete=b1
+EXIT

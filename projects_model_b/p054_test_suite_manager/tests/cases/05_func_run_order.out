@@ -1,0 +1,13 @@
+OK CREATE c1 s p=2 dur=100
+OK CREATE c2 s p=2 dur=100
+OK CREATE c3 s p=1 dur=500
+OK CREATE c4 s p=2 dur=50
+OK CREATE c5 s p=5 dur=0
+OK UPDATE c1 PASS dur=100 attempts=1
+OK UPDATE c4 SKIP dur=50 attempts=1
+RUN 1 c3 p=1 start=0 end=500 status=PENDING score=0
+RUN 2 c4 p=2 start=500 end=550 status=SKIP score=4000
+RUN 3 c1 p=2 start=550 end=650 status=PASS score=8000
+RUN 4 c2 p=2 start=650 end=750 status=PENDING score=0
+RUN 5 c5 p=5 start=750 end=750 status=PENDING score=0
+SUMMARY suite=s taken=5 pass=1 fail=0 skip=1 block=0 pending=3 score=2400

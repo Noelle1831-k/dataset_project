@@ -1,0 +1,22 @@
+OK REGISTER athlete=a1 sport=soccer readiness=80
+OK REGISTER athlete=a2 sport=running readiness=75
+OK LOG episode=E1 athlete=a1 status=open
+OK LOG episode=E2 athlete=a1 status=open
+OK LOG episode=E3 athlete=a1 status=open
+OK LOG episode=E4 athlete=a2 status=open
+OK FILTER count=4
+EP E4 athlete=a2 injury=shin severity=5 days=2 status=open progress=0
+EP E3 athlete=a1 injury=hip severity=5 days=1 status=open progress=0
+EP E1 athlete=a1 injury=ankle severity=3 days=20 status=open progress=0
+EP E2 athlete=a1 injury=knee severity=3 days=20 status=open progress=0
+OK FILTER count=3
+EP E3 athlete=a1 injury=hip severity=5 days=1 status=open progress=0
+EP E1 athlete=a1 injury=ankle severity=3 days=20 status=open progress=0
+EP E2 athlete=a1 injury=knee severity=3 days=20 status=open progress=0
+OK UPDATE episode=E1 progress=100 status=cleared
+OK FILTER count=3
+EP E4 athlete=a2 injury=shin severity=5 days=2 status=open progress=0
+EP E3 athlete=a1 injury=hip severity=5 days=1 status=open progress=0
+EP E2 athlete=a1 injury=knee severity=3 days=20 status=open progress=0
+OK FILTER count=1
+EP E1 athlete=a1 injury=ankle severity=3 days=20 status=cleared progress=100

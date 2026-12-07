@@ -1,0 +1,12 @@
+
+report
+REGISTER id=D1 rest=R1 price=100 prep=1 tags=vegan
+ORDER id=O1 dish=D1 mode=pickup slot=11
+FILTER type=order sort=id
+BOGUS
+ORDER id=O2 dish=D1 qty=2 mode=delivery slot=100
+MODIFY id=O2 qty=2
+FILTER type=order sort=qty order=desc
+REPORT top=1
+QUIT
+REGISTER id=X rest=R1 price=1 prep=1

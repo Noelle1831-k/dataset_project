@@ -1,0 +1,16 @@
+OK REGISTER id=x1 start=0 end=400 dur=400 score=4100 label=alpha
+OK REGISTER id=x2 start=400 end=1200 dur=800 score=7400 label=beta
+OK REGISTER id=x3 start=1200 end=2000 dur=800 score=9800 label=alpha
+OK UPDATE id=x2 start=400 end=1200 dur=800 score=9900 label=beta
+OK ROLLBACK applied=1 history=3
+FILTER count=2
+SCENE id=x3 start=1200 end=2000 dur=800 score=9800 label=alpha
+SCENE id=x1 start=0 end=400 dur=400 score=4100 label=alpha
+LEADERBOARD count=2
+RANK rank=1 id=x3 score=9800 dur=800 label=alpha
+RANK rank=2 id=x2 score=7400 dur=800 label=beta
+OK UPDATE id=x1 start=0 end=400 dur=400 score=4100 label=beta
+FILTER count=2
+SCENE id=x1 start=0 end=400 dur=400 score=4100 label=beta
+SCENE id=x2 start=400 end=1200 dur=800 score=7400 label=beta
+REPORT count=3 total_duration=2000 mean_score=7100 median_score=7400 p90_score=9800 outliers=2

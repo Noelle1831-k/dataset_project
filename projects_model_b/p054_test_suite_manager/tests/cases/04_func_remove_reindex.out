@@ -1,0 +1,11 @@
+OK CREATE r1 regress p=2 dur=50
+OK CREATE r2 regress p=3 dur=60
+OK REMOVE r1 total=1
+ERR NOTFOUND
+CASE r2 regress p=3 PENDING 60 0
+COUNT 1
+OK REMOVE r2 total=0
+REPORT cases=0 suites=0 pass=0 fail=0 skip=0 block=0 pending=0 mean=0 median=0 p95=0 score=0
+OK CREATE r2 regress p=5 dur=70
+CASE r2 regress p=5 PENDING 70 0
+COUNT 1

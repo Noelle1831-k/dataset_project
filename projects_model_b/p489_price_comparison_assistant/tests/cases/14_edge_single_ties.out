@@ -1,0 +1,17 @@
+OK REGISTER offer=solo landed=1500 score=3333333 rev=1
+FILTER product=P matched=1
+OFFER id=solo product=P retailer=S landed=1500 score=3333333 rating=5000 stock=1 rev=1
+COMPARE product=P matched=1 ranked=1 best=solo best_landed=1500 best_score=3333333 savings=0
+RANK pos=1 offer=solo landed=1500 score=3333333
+REPORT scope=all offers=1 products=1 retailers=1 instock=1 mean_landed=1500 median_landed=1500 p90_landed=1500 min_landed=1500 max_landed=1500 avg_rating=5000 outliers=0
+OK REGISTER offer=t1 landed=1000 score=800000 rev=1
+OK REGISTER offer=t2 landed=1000 score=800000 rev=1
+OK REGISTER offer=t3 landed=1000 score=800000 rev=1
+FILTER product=Q matched=3
+OFFER id=t1 product=Q retailer=A landed=1000 score=800000 rating=800 stock=2 rev=1
+OFFER id=t2 product=Q retailer=B landed=1000 score=800000 rating=800 stock=2 rev=1
+OFFER id=t3 product=Q retailer=C landed=1000 score=800000 rating=800 stock=2 rev=1
+COMPARE product=Q matched=3 ranked=2 best=t1 best_landed=1000 best_score=800000 savings=0
+RANK pos=1 offer=t1 landed=1000 score=800000
+RANK pos=2 offer=t2 landed=1000 score=800000
+REPORT scope=Q offers=3 products=1 retailers=3 instock=3 mean_landed=1000 median_landed=1000 p90_landed=1000 min_landed=1000 max_landed=1000 avg_rating=800 outliers=0

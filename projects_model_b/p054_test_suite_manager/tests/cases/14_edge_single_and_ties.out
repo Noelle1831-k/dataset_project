@@ -1,0 +1,20 @@
+OK CREATE solo solo p=3 dur=30
+OK UPDATE solo PASS dur=30 attempts=1
+RUN 1 solo p=3 start=0 end=30 status=PASS score=6000
+SUMMARY suite=solo taken=1 pass=1 fail=0 skip=0 block=0 pending=0 score=6000
+CASE solo solo p=3 PASS 30 6000
+COUNT 1
+OK CREATE u1 tie p=2 dur=40
+OK CREATE u2 tie p=2 dur=40
+OK CREATE u3 tie p=2 dur=40
+OK UPDATE u2 PASS dur=40 attempts=1
+OK UPDATE u3 SKIP dur=40 attempts=1
+RUN 1 u1 p=2 start=0 end=40 status=PENDING score=0
+RUN 2 u2 p=2 start=40 end=80 status=PASS score=8000
+RUN 3 u3 p=2 start=80 end=120 status=SKIP score=4000
+SUMMARY suite=tie taken=3 pass=1 fail=0 skip=1 block=0 pending=1 score=4000
+OK ROLLBACK 1 total=4
+RUN 1 u1 p=2 start=0 end=40 status=PENDING score=0
+RUN 2 u2 p=2 start=40 end=80 status=PASS score=8000
+RUN 3 u3 p=2 start=80 end=120 status=PENDING score=0
+SUMMARY suite=tie taken=3 pass=1 fail=0 skip=0 block=0 pending=2 score=2666

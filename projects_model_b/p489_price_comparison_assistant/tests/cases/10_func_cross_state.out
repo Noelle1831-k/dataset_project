@@ -1,0 +1,14 @@
+OK REGISTER offer=x1 landed=1200 score=583333 rev=1
+OK REGISTER offer=x2 landed=1199 score=750625 rev=1
+OK REGISTER offer=y1 landed=500 score=2000000 rev=1
+OK UPDATE offer=x1 landed=1200 score=791666 rev=2
+FILTER product=PX matched=2
+OFFER id=x2 product=PX retailer=B landed=1199 score=750625 rating=900 stock=1 rev=1
+OFFER id=x1 product=PX retailer=A landed=1200 score=791666 rating=950 stock=0 rev=2
+OK REMOVE offer=x2 remaining=2
+COMPARE product=PX matched=1 ranked=1 best=x1 best_landed=1200 best_score=791666 savings=0
+RANK pos=1 offer=x1 landed=1200 score=791666
+OK ROLLBACK steps=1 offers=3
+COMPARE product=PX matched=2 ranked=1 best=x1 best_landed=1200 best_score=791666 savings=0
+RANK pos=1 offer=x1 landed=1200 score=791666
+REPORT scope=PX offers=2 products=1 retailers=2 instock=1 mean_landed=1199 median_landed=1199 p90_landed=1200 min_landed=1199 max_landed=1200 avg_rating=925 outliers=0

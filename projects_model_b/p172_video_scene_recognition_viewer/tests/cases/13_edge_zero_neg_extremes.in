@@ -1,0 +1,9 @@
+REGISTER id=n1 start=-1 end=100 score=100 label=bad
+REGISTER id=n2 start=0 end=0 score=100 label=zero
+REGISTER id=n3 start=0 end=999999999 score=-1 label=neg
+REGISTER id=ok1 start=0 end=1 score=0 label=tiny
+REGISTER id=ok2 start=999999999 end=1000000000 score=10000 label=wide
+UPDATE id=ok1 end=0
+ROLLBACK n=-1
+ROLLBACK n=1000000
+FILTER sort=id

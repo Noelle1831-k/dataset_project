@@ -1,0 +1,13 @@
+CREATE solo solo 3 30
+UPDATE solo PASS 30
+RUN solo
+FILTER priority=3
+CREATE u1 tie 2 40
+CREATE u2 tie 2 40
+CREATE u3 tie 2 40
+UPDATE u2 PASS 40
+UPDATE u3 SKIP 40
+RUN tie
+ROLLBACK 1
+RUN tie
+EXIT

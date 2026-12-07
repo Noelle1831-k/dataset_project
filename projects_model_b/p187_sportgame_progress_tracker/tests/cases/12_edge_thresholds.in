@@ -1,0 +1,16 @@
+REGISTER athlete=abcdefghijklmnop sport=running
+REGISTER athlete=abcdefghijklmnopq sport=running
+LOG athlete=abcdefghijklmnop game=lo score=0 minutes=1
+LOG athlete=abcdefghijklmnop game=hi score=1000 minutes=600
+LOG athlete=abcdefghijklmnop game=bad1 score=-1 minutes=10
+LOG athlete=abcdefghijklmnop game=bad2 score=1001 minutes=10
+LOG athlete=abcdefghijklmnop game=bad3 score=10 minutes=0
+LOG athlete=abcdefghijklmnop game=bad4 score=10 minutes=601
+REPORT athlete=abcdefghijklmnop
+ROLLBACK steps=0
+ROLLBACK steps=101
+RANK sport=running limit=0
+RANK sport=running limit=21
+RANK sport=running limit=1
+RANK sport=running limit=20
+EXIT

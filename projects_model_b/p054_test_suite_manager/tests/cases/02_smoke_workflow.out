@@ -1,0 +1,13 @@
+OK CREATE login auth p=1 dur=250
+OK CREATE token auth p=3 dur=180
+OK UPDATE login PASS dur=240 attempts=1
+OK UPDATE token FAIL dur=400 attempts=1
+CASE login auth p=1 PASS 240 10000
+CASE token auth p=3 FAIL 400 0
+COUNT 2
+RUN 1 login p=1 start=0 end=240 status=PASS score=10000
+RUN 2 token p=3 start=240 end=640 status=FAIL score=0
+SUMMARY suite=auth taken=2 pass=1 fail=1 skip=0 block=0 pending=0 score=5000
+OK ROLLBACK 2 total=2
+REPORT cases=2 suites=1 pass=0 fail=0 skip=0 block=0 pending=2 mean=215 median=215 p95=250 score=0
+SUITE auth cases=2 score=0

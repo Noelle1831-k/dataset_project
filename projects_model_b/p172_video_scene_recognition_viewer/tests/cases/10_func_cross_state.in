@@ -1,0 +1,10 @@
+REGISTER id=x1 start=0 end=400 score=4100 label=alpha
+REGISTER id=x2 start=400 end=1200 score=7400 label=beta
+REGISTER id=x3 start=1200 end=2000 score=9800 label=alpha
+UPDATE id=x2 score=9900
+ROLLBACK n=1
+FILTER label=alpha sort=score order=desc
+LEADERBOARD k=2
+UPDATE id=x1 label=beta
+FILTER label=beta
+REPORT

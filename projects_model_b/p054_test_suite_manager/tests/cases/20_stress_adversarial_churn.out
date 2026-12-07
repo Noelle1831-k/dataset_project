@@ -1,0 +1,1131 @@
+OK CREATE x00 churn p=1 dur=10
+OK UPDATE x00 PASS dur=10 attempts=1
+OK REMOVE x00 total=0
+OK ROLLBACK 3 total=0
+COUNT 0
+ERR EMPTY
+OK CREATE x01 churn p=2 dur=11
+OK UPDATE x01 FAIL dur=11 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+COUNT 1
+OK CREATE x02 churn p=3 dur=12
+OK UPDATE x02 PASS dur=12 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+COUNT 2
+OK CREATE x03 churn p=4 dur=13
+OK UPDATE x03 FAIL dur=13 attempts=1
+ERR NOTFOUND
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+COUNT 3
+OK CREATE x04 churn p=5 dur=14
+OK UPDATE x04 PASS dur=14 attempts=1
+OK ROLLBACK 2 total=3
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+COUNT 3
+OK CREATE x05 churn p=1 dur=15
+OK UPDATE x05 FAIL dur=15 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+COUNT 4
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x01 p=2 start=15 end=26 status=FAIL score=0
+RUN 3 x02 p=3 start=26 end=38 status=PASS score=6000
+RUN 4 x03 p=4 start=38 end=51 status=FAIL score=0
+SUMMARY suite=churn taken=4 pass=1 fail=3 skip=0 block=0 pending=0 score=1500
+OK CREATE x06 churn p=2 dur=16
+OK UPDATE x06 PASS dur=16 attempts=1
+ERR NOTFOUND
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+COUNT 5
+OK CREATE x07 churn p=3 dur=17
+OK UPDATE x07 FAIL dur=17 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+COUNT 6
+OK CREATE x08 churn p=4 dur=18
+OK UPDATE x08 PASS dur=18 attempts=1
+OK ROLLBACK 1 total=7
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+COUNT 7
+OK CREATE x09 churn p=5 dur=19
+OK UPDATE x09 FAIL dur=19 attempts=1
+ERR NOTFOUND
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+COUNT 8
+OK CREATE x10 churn p=1 dur=20
+OK UPDATE x10 PASS dur=20 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+COUNT 9
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x01 p=2 start=35 end=46 status=FAIL score=0
+RUN 4 x06 p=2 start=46 end=62 status=PASS score=8000
+RUN 5 x02 p=3 start=62 end=74 status=PASS score=6000
+RUN 6 x07 p=3 start=74 end=91 status=FAIL score=0
+RUN 7 x03 p=4 start=91 end=104 status=FAIL score=0
+RUN 8 x08 p=4 start=104 end=122 status=PENDING score=0
+RUN 9 x09 p=5 start=122 end=141 status=FAIL score=0
+SUMMARY suite=churn taken=9 pass=3 fail=5 skip=0 block=0 pending=1 score=2666
+OK CREATE x11 churn p=2 dur=21
+OK UPDATE x11 FAIL dur=21 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+COUNT 10
+OK CREATE x12 churn p=3 dur=22
+OK UPDATE x12 PASS dur=22 attempts=1
+OK REMOVE x08 total=10
+OK ROLLBACK 2 total=11
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+COUNT 11
+OK CREATE x13 churn p=4 dur=23
+OK UPDATE x13 FAIL dur=23 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+COUNT 12
+OK CREATE x14 churn p=5 dur=24
+OK UPDATE x14 PASS dur=24 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x07 churn p=3 FAIL 17 0
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+COUNT 13
+OK CREATE x15 churn p=1 dur=25
+OK UPDATE x15 FAIL dur=25 attempts=1
+OK REMOVE x07 total=13
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+COUNT 13
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x01 p=2 start=60 end=71 status=FAIL score=0
+RUN 5 x06 p=2 start=71 end=87 status=PASS score=8000
+RUN 6 x11 p=2 start=87 end=108 status=FAIL score=0
+RUN 7 x02 p=3 start=108 end=120 status=PASS score=6000
+RUN 8 x12 p=3 start=120 end=142 status=PENDING score=0
+RUN 9 x03 p=4 start=142 end=155 status=FAIL score=0
+RUN 10 x08 p=4 start=155 end=173 status=PENDING score=0
+RUN 11 x13 p=4 start=173 end=196 status=FAIL score=0
+RUN 12 x09 p=5 start=196 end=215 status=FAIL score=0
+RUN 13 x14 p=5 start=215 end=239 status=PASS score=2000
+SUMMARY suite=churn taken=13 pass=4 fail=7 skip=0 block=0 pending=2 score=2000
+OK CREATE x16 churn p=2 dur=26
+OK UPDATE x16 PASS dur=26 attempts=1
+OK ROLLBACK 2 total=13
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+COUNT 13
+OK CREATE x17 churn p=3 dur=27
+OK UPDATE x17 FAIL dur=27 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x17 churn p=3 FAIL 27 0
+COUNT 14
+OK CREATE x18 churn p=4 dur=28
+OK UPDATE x18 PASS dur=28 attempts=1
+ERR NOTFOUND
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x17 churn p=3 FAIL 27 0
+CASE x18 churn p=4 PASS 28 4000
+COUNT 15
+OK CREATE x19 churn p=5 dur=29
+OK UPDATE x19 FAIL dur=29 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x17 churn p=3 FAIL 27 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+COUNT 16
+OK CREATE x20 churn p=1 dur=30
+OK UPDATE x20 PASS dur=30 attempts=1
+OK ROLLBACK 1 total=17
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x17 churn p=3 FAIL 27 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+COUNT 17
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x01 p=2 start=90 end=101 status=FAIL score=0
+RUN 6 x06 p=2 start=101 end=117 status=PASS score=8000
+RUN 7 x11 p=2 start=117 end=138 status=FAIL score=0
+RUN 8 x02 p=3 start=138 end=150 status=PASS score=6000
+RUN 9 x12 p=3 start=150 end=172 status=PENDING score=0
+RUN 10 x17 p=3 start=172 end=199 status=FAIL score=0
+RUN 11 x03 p=4 start=199 end=212 status=FAIL score=0
+RUN 12 x08 p=4 start=212 end=230 status=PENDING score=0
+RUN 13 x13 p=4 start=230 end=253 status=FAIL score=0
+RUN 14 x18 p=4 start=253 end=281 status=PASS score=4000
+RUN 15 x09 p=5 start=281 end=300 status=FAIL score=0
+RUN 16 x14 p=5 start=300 end=324 status=PASS score=2000
+RUN 17 x19 p=5 start=324 end=353 status=FAIL score=0
+SUMMARY suite=churn taken=17 pass=5 fail=9 skip=0 block=0 pending=3 score=1764
+OK CREATE x21 churn p=2 dur=31
+OK UPDATE x21 FAIL dur=31 attempts=1
+OK REMOVE x17 total=17
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+COUNT 17
+OK CREATE x22 churn p=3 dur=32
+OK UPDATE x22 PASS dur=32 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+COUNT 18
+OK CREATE x23 churn p=4 dur=33
+OK UPDATE x23 FAIL dur=33 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+COUNT 19
+OK CREATE x24 churn p=5 dur=34
+OK UPDATE x24 PASS dur=34 attempts=1
+OK REMOVE x09 total=19
+OK ROLLBACK 1 total=20
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+CASE x24 churn p=5 PASS 34 2000
+COUNT 20
+OK CREATE x25 churn p=1 dur=35
+OK UPDATE x25 FAIL dur=35 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+CASE x24 churn p=5 PASS 34 2000
+CASE x25 churn p=1 FAIL 35 0
+COUNT 21
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x02 p=3 start=204 end=216 status=PASS score=6000
+RUN 11 x12 p=3 start=216 end=238 status=PENDING score=0
+RUN 12 x22 p=3 start=238 end=270 status=PASS score=6000
+RUN 13 x03 p=4 start=270 end=283 status=FAIL score=0
+RUN 14 x08 p=4 start=283 end=301 status=PENDING score=0
+RUN 15 x13 p=4 start=301 end=324 status=FAIL score=0
+RUN 16 x18 p=4 start=324 end=352 status=PASS score=4000
+RUN 17 x23 p=4 start=352 end=385 status=FAIL score=0
+RUN 18 x09 p=5 start=385 end=404 status=FAIL score=0
+RUN 19 x14 p=5 start=404 end=428 status=PASS score=2000
+RUN 20 x19 p=5 start=428 end=457 status=FAIL score=0
+RUN 21 x24 p=5 start=457 end=491 status=PASS score=2000
+SUMMARY suite=churn taken=21 pass=7 fail=11 skip=0 block=0 pending=3 score=1809
+OK CREATE x26 churn p=2 dur=36
+OK UPDATE x26 PASS dur=36 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+CASE x24 churn p=5 PASS 34 2000
+CASE x25 churn p=1 FAIL 35 0
+CASE x26 churn p=2 PASS 36 8000
+COUNT 22
+OK CREATE x27 churn p=3 dur=37
+OK UPDATE x27 FAIL dur=37 attempts=1
+ERR NOTFOUND
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+CASE x24 churn p=5 PASS 34 2000
+CASE x25 churn p=1 FAIL 35 0
+CASE x26 churn p=2 PASS 36 8000
+CASE x27 churn p=3 FAIL 37 0
+COUNT 23
+OK CREATE x28 churn p=4 dur=38
+OK UPDATE x28 PASS dur=38 attempts=1
+OK ROLLBACK 1 total=24
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+CASE x24 churn p=5 PASS 34 2000
+CASE x25 churn p=1 FAIL 35 0
+CASE x26 churn p=2 PASS 36 8000
+CASE x27 churn p=3 FAIL 37 0
+CASE x28 churn p=4 PENDING 38 0
+COUNT 24
+OK CREATE x29 churn p=5 dur=39
+OK UPDATE x29 FAIL dur=39 attempts=1
+CASE x01 churn p=2 FAIL 11 0
+CASE x02 churn p=3 PASS 12 6000
+CASE x03 churn p=4 FAIL 13 0
+CASE x05 churn p=1 FAIL 15 0
+CASE x06 churn p=2 PASS 16 8000
+CASE x08 churn p=4 PENDING 18 0
+CASE x09 churn p=5 FAIL 19 0
+CASE x10 churn p=1 PASS 20 10000
+CASE x11 churn p=2 FAIL 21 0
+CASE x12 churn p=3 PENDING 22 0
+CASE x13 churn p=4 FAIL 23 0
+CASE x14 churn p=5 PASS 24 2000
+CASE x15 churn p=1 FAIL 25 0
+CASE x18 churn p=4 PASS 28 4000
+CASE x19 churn p=5 FAIL 29 0
+CASE x20 churn p=1 PENDING 30 0
+CASE x21 churn p=2 FAIL 31 0
+CASE x22 churn p=3 PASS 32 6000
+CASE x23 churn p=4 FAIL 33 0
+CASE x24 churn p=5 PASS 34 2000
+CASE x25 churn p=1 FAIL 35 0
+CASE x26 churn p=2 PASS 36 8000
+CASE x27 churn p=3 FAIL 37 0
+CASE x28 churn p=4 PENDING 38 0
+CASE x29 churn p=5 FAIL 39 0
+COUNT 25
+OK CREATE dup0 churn p=2 dur=50
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup0 p=2 start=240 end=290 status=PENDING score=0
+RUN 12 x02 p=3 start=290 end=302 status=PASS score=6000
+RUN 13 x12 p=3 start=302 end=324 status=PENDING score=0
+RUN 14 x22 p=3 start=324 end=356 status=PASS score=6000
+RUN 15 x27 p=3 start=356 end=393 status=FAIL score=0
+RUN 16 x03 p=4 start=393 end=406 status=FAIL score=0
+RUN 17 x08 p=4 start=406 end=424 status=PENDING score=0
+RUN 18 x13 p=4 start=424 end=447 status=FAIL score=0
+RUN 19 x18 p=4 start=447 end=475 status=PASS score=4000
+RUN 20 x23 p=4 start=475 end=508 status=FAIL score=0
+RUN 21 x28 p=4 start=508 end=546 status=PENDING score=0
+RUN 22 x09 p=5 start=546 end=565 status=FAIL score=0
+RUN 23 x14 p=5 start=565 end=589 status=PASS score=2000
+RUN 24 x19 p=5 start=589 end=618 status=FAIL score=0
+RUN 25 x24 p=5 start=618 end=652 status=PASS score=2000
+RUN 26 x29 p=5 start=652 end=691 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup0 total=25
+OK CREATE dup1 churn p=2 dur=51
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup1 p=2 start=240 end=291 status=PENDING score=0
+RUN 12 x02 p=3 start=291 end=303 status=PASS score=6000
+RUN 13 x12 p=3 start=303 end=325 status=PENDING score=0
+RUN 14 x22 p=3 start=325 end=357 status=PASS score=6000
+RUN 15 x27 p=3 start=357 end=394 status=FAIL score=0
+RUN 16 x03 p=4 start=394 end=407 status=FAIL score=0
+RUN 17 x08 p=4 start=407 end=425 status=PENDING score=0
+RUN 18 x13 p=4 start=425 end=448 status=FAIL score=0
+RUN 19 x18 p=4 start=448 end=476 status=PASS score=4000
+RUN 20 x23 p=4 start=476 end=509 status=FAIL score=0
+RUN 21 x28 p=4 start=509 end=547 status=PENDING score=0
+RUN 22 x09 p=5 start=547 end=566 status=FAIL score=0
+RUN 23 x14 p=5 start=566 end=590 status=PASS score=2000
+RUN 24 x19 p=5 start=590 end=619 status=FAIL score=0
+RUN 25 x24 p=5 start=619 end=653 status=PASS score=2000
+RUN 26 x29 p=5 start=653 end=692 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup1 total=25
+OK CREATE dup2 churn p=2 dur=52
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup2 p=2 start=240 end=292 status=PENDING score=0
+RUN 12 x02 p=3 start=292 end=304 status=PASS score=6000
+RUN 13 x12 p=3 start=304 end=326 status=PENDING score=0
+RUN 14 x22 p=3 start=326 end=358 status=PASS score=6000
+RUN 15 x27 p=3 start=358 end=395 status=FAIL score=0
+RUN 16 x03 p=4 start=395 end=408 status=FAIL score=0
+RUN 17 x08 p=4 start=408 end=426 status=PENDING score=0
+RUN 18 x13 p=4 start=426 end=449 status=FAIL score=0
+RUN 19 x18 p=4 start=449 end=477 status=PASS score=4000
+RUN 20 x23 p=4 start=477 end=510 status=FAIL score=0
+RUN 21 x28 p=4 start=510 end=548 status=PENDING score=0
+RUN 22 x09 p=5 start=548 end=567 status=FAIL score=0
+RUN 23 x14 p=5 start=567 end=591 status=PASS score=2000
+RUN 24 x19 p=5 start=591 end=620 status=FAIL score=0
+RUN 25 x24 p=5 start=620 end=654 status=PASS score=2000
+RUN 26 x29 p=5 start=654 end=693 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup2 total=25
+OK CREATE dup3 churn p=2 dur=53
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup3 p=2 start=240 end=293 status=PENDING score=0
+RUN 12 x02 p=3 start=293 end=305 status=PASS score=6000
+RUN 13 x12 p=3 start=305 end=327 status=PENDING score=0
+RUN 14 x22 p=3 start=327 end=359 status=PASS score=6000
+RUN 15 x27 p=3 start=359 end=396 status=FAIL score=0
+RUN 16 x03 p=4 start=396 end=409 status=FAIL score=0
+RUN 17 x08 p=4 start=409 end=427 status=PENDING score=0
+RUN 18 x13 p=4 start=427 end=450 status=FAIL score=0
+RUN 19 x18 p=4 start=450 end=478 status=PASS score=4000
+RUN 20 x23 p=4 start=478 end=511 status=FAIL score=0
+RUN 21 x28 p=4 start=511 end=549 status=PENDING score=0
+RUN 22 x09 p=5 start=549 end=568 status=FAIL score=0
+RUN 23 x14 p=5 start=568 end=592 status=PASS score=2000
+RUN 24 x19 p=5 start=592 end=621 status=FAIL score=0
+RUN 25 x24 p=5 start=621 end=655 status=PASS score=2000
+RUN 26 x29 p=5 start=655 end=694 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup3 total=25
+OK CREATE dup4 churn p=2 dur=54
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup4 p=2 start=240 end=294 status=PENDING score=0
+RUN 12 x02 p=3 start=294 end=306 status=PASS score=6000
+RUN 13 x12 p=3 start=306 end=328 status=PENDING score=0
+RUN 14 x22 p=3 start=328 end=360 status=PASS score=6000
+RUN 15 x27 p=3 start=360 end=397 status=FAIL score=0
+RUN 16 x03 p=4 start=397 end=410 status=FAIL score=0
+RUN 17 x08 p=4 start=410 end=428 status=PENDING score=0
+RUN 18 x13 p=4 start=428 end=451 status=FAIL score=0
+RUN 19 x18 p=4 start=451 end=479 status=PASS score=4000
+RUN 20 x23 p=4 start=479 end=512 status=FAIL score=0
+RUN 21 x28 p=4 start=512 end=550 status=PENDING score=0
+RUN 22 x09 p=5 start=550 end=569 status=FAIL score=0
+RUN 23 x14 p=5 start=569 end=593 status=PASS score=2000
+RUN 24 x19 p=5 start=593 end=622 status=FAIL score=0
+RUN 25 x24 p=5 start=622 end=656 status=PASS score=2000
+RUN 26 x29 p=5 start=656 end=695 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup4 total=25
+OK CREATE dup5 churn p=2 dur=55
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup5 p=2 start=240 end=295 status=PENDING score=0
+RUN 12 x02 p=3 start=295 end=307 status=PASS score=6000
+RUN 13 x12 p=3 start=307 end=329 status=PENDING score=0
+RUN 14 x22 p=3 start=329 end=361 status=PASS score=6000
+RUN 15 x27 p=3 start=361 end=398 status=FAIL score=0
+RUN 16 x03 p=4 start=398 end=411 status=FAIL score=0
+RUN 17 x08 p=4 start=411 end=429 status=PENDING score=0
+RUN 18 x13 p=4 start=429 end=452 status=FAIL score=0
+RUN 19 x18 p=4 start=452 end=480 status=PASS score=4000
+RUN 20 x23 p=4 start=480 end=513 status=FAIL score=0
+RUN 21 x28 p=4 start=513 end=551 status=PENDING score=0
+RUN 22 x09 p=5 start=551 end=570 status=FAIL score=0
+RUN 23 x14 p=5 start=570 end=594 status=PASS score=2000
+RUN 24 x19 p=5 start=594 end=623 status=FAIL score=0
+RUN 25 x24 p=5 start=623 end=657 status=PASS score=2000
+RUN 26 x29 p=5 start=657 end=696 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup5 total=25
+OK CREATE dup6 churn p=2 dur=56
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup6 p=2 start=240 end=296 status=PENDING score=0
+RUN 12 x02 p=3 start=296 end=308 status=PASS score=6000
+RUN 13 x12 p=3 start=308 end=330 status=PENDING score=0
+RUN 14 x22 p=3 start=330 end=362 status=PASS score=6000
+RUN 15 x27 p=3 start=362 end=399 status=FAIL score=0
+RUN 16 x03 p=4 start=399 end=412 status=FAIL score=0
+RUN 17 x08 p=4 start=412 end=430 status=PENDING score=0
+RUN 18 x13 p=4 start=430 end=453 status=FAIL score=0
+RUN 19 x18 p=4 start=453 end=481 status=PASS score=4000
+RUN 20 x23 p=4 start=481 end=514 status=FAIL score=0
+RUN 21 x28 p=4 start=514 end=552 status=PENDING score=0
+RUN 22 x09 p=5 start=552 end=571 status=FAIL score=0
+RUN 23 x14 p=5 start=571 end=595 status=PASS score=2000
+RUN 24 x19 p=5 start=595 end=624 status=FAIL score=0
+RUN 25 x24 p=5 start=624 end=658 status=PASS score=2000
+RUN 26 x29 p=5 start=658 end=697 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup6 total=25
+OK CREATE dup7 churn p=2 dur=57
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup7 p=2 start=240 end=297 status=PENDING score=0
+RUN 12 x02 p=3 start=297 end=309 status=PASS score=6000
+RUN 13 x12 p=3 start=309 end=331 status=PENDING score=0
+RUN 14 x22 p=3 start=331 end=363 status=PASS score=6000
+RUN 15 x27 p=3 start=363 end=400 status=FAIL score=0
+RUN 16 x03 p=4 start=400 end=413 status=FAIL score=0
+RUN 17 x08 p=4 start=413 end=431 status=PENDING score=0
+RUN 18 x13 p=4 start=431 end=454 status=FAIL score=0
+RUN 19 x18 p=4 start=454 end=482 status=PASS score=4000
+RUN 20 x23 p=4 start=482 end=515 status=FAIL score=0
+RUN 21 x28 p=4 start=515 end=553 status=PENDING score=0
+RUN 22 x09 p=5 start=553 end=572 status=FAIL score=0
+RUN 23 x14 p=5 start=572 end=596 status=PASS score=2000
+RUN 24 x19 p=5 start=596 end=625 status=FAIL score=0
+RUN 25 x24 p=5 start=625 end=659 status=PASS score=2000
+RUN 26 x29 p=5 start=659 end=698 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup7 total=25
+OK CREATE dup8 churn p=2 dur=58
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup8 p=2 start=240 end=298 status=PENDING score=0
+RUN 12 x02 p=3 start=298 end=310 status=PASS score=6000
+RUN 13 x12 p=3 start=310 end=332 status=PENDING score=0
+RUN 14 x22 p=3 start=332 end=364 status=PASS score=6000
+RUN 15 x27 p=3 start=364 end=401 status=FAIL score=0
+RUN 16 x03 p=4 start=401 end=414 status=FAIL score=0
+RUN 17 x08 p=4 start=414 end=432 status=PENDING score=0
+RUN 18 x13 p=4 start=432 end=455 status=FAIL score=0
+RUN 19 x18 p=4 start=455 end=483 status=PASS score=4000
+RUN 20 x23 p=4 start=483 end=516 status=FAIL score=0
+RUN 21 x28 p=4 start=516 end=554 status=PENDING score=0
+RUN 22 x09 p=5 start=554 end=573 status=FAIL score=0
+RUN 23 x14 p=5 start=573 end=597 status=PASS score=2000
+RUN 24 x19 p=5 start=597 end=626 status=FAIL score=0
+RUN 25 x24 p=5 start=626 end=660 status=PASS score=2000
+RUN 26 x29 p=5 start=660 end=699 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup8 total=25
+OK CREATE dup9 churn p=2 dur=59
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup9 p=2 start=240 end=299 status=PENDING score=0
+RUN 12 x02 p=3 start=299 end=311 status=PASS score=6000
+RUN 13 x12 p=3 start=311 end=333 status=PENDING score=0
+RUN 14 x22 p=3 start=333 end=365 status=PASS score=6000
+RUN 15 x27 p=3 start=365 end=402 status=FAIL score=0
+RUN 16 x03 p=4 start=402 end=415 status=FAIL score=0
+RUN 17 x08 p=4 start=415 end=433 status=PENDING score=0
+RUN 18 x13 p=4 start=433 end=456 status=FAIL score=0
+RUN 19 x18 p=4 start=456 end=484 status=PASS score=4000
+RUN 20 x23 p=4 start=484 end=517 status=FAIL score=0
+RUN 21 x28 p=4 start=517 end=555 status=PENDING score=0
+RUN 22 x09 p=5 start=555 end=574 status=FAIL score=0
+RUN 23 x14 p=5 start=574 end=598 status=PASS score=2000
+RUN 24 x19 p=5 start=598 end=627 status=FAIL score=0
+RUN 25 x24 p=5 start=627 end=661 status=PASS score=2000
+RUN 26 x29 p=5 start=661 end=700 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup9 total=25
+OK CREATE dup10 churn p=2 dur=60
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup10 p=2 start=240 end=300 status=PENDING score=0
+RUN 12 x02 p=3 start=300 end=312 status=PASS score=6000
+RUN 13 x12 p=3 start=312 end=334 status=PENDING score=0
+RUN 14 x22 p=3 start=334 end=366 status=PASS score=6000
+RUN 15 x27 p=3 start=366 end=403 status=FAIL score=0
+RUN 16 x03 p=4 start=403 end=416 status=FAIL score=0
+RUN 17 x08 p=4 start=416 end=434 status=PENDING score=0
+RUN 18 x13 p=4 start=434 end=457 status=FAIL score=0
+RUN 19 x18 p=4 start=457 end=485 status=PASS score=4000
+RUN 20 x23 p=4 start=485 end=518 status=FAIL score=0
+RUN 21 x28 p=4 start=518 end=556 status=PENDING score=0
+RUN 22 x09 p=5 start=556 end=575 status=FAIL score=0
+RUN 23 x14 p=5 start=575 end=599 status=PASS score=2000
+RUN 24 x19 p=5 start=599 end=628 status=FAIL score=0
+RUN 25 x24 p=5 start=628 end=662 status=PASS score=2000
+RUN 26 x29 p=5 start=662 end=701 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup10 total=25
+OK CREATE dup11 churn p=2 dur=61
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup11 p=2 start=240 end=301 status=PENDING score=0
+RUN 12 x02 p=3 start=301 end=313 status=PASS score=6000
+RUN 13 x12 p=3 start=313 end=335 status=PENDING score=0
+RUN 14 x22 p=3 start=335 end=367 status=PASS score=6000
+RUN 15 x27 p=3 start=367 end=404 status=FAIL score=0
+RUN 16 x03 p=4 start=404 end=417 status=FAIL score=0
+RUN 17 x08 p=4 start=417 end=435 status=PENDING score=0
+RUN 18 x13 p=4 start=435 end=458 status=FAIL score=0
+RUN 19 x18 p=4 start=458 end=486 status=PASS score=4000
+RUN 20 x23 p=4 start=486 end=519 status=FAIL score=0
+RUN 21 x28 p=4 start=519 end=557 status=PENDING score=0
+RUN 22 x09 p=5 start=557 end=576 status=FAIL score=0
+RUN 23 x14 p=5 start=576 end=600 status=PASS score=2000
+RUN 24 x19 p=5 start=600 end=629 status=FAIL score=0
+RUN 25 x24 p=5 start=629 end=663 status=PASS score=2000
+RUN 26 x29 p=5 start=663 end=702 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup11 total=25
+OK CREATE dup12 churn p=2 dur=62
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup12 p=2 start=240 end=302 status=PENDING score=0
+RUN 12 x02 p=3 start=302 end=314 status=PASS score=6000
+RUN 13 x12 p=3 start=314 end=336 status=PENDING score=0
+RUN 14 x22 p=3 start=336 end=368 status=PASS score=6000
+RUN 15 x27 p=3 start=368 end=405 status=FAIL score=0
+RUN 16 x03 p=4 start=405 end=418 status=FAIL score=0
+RUN 17 x08 p=4 start=418 end=436 status=PENDING score=0
+RUN 18 x13 p=4 start=436 end=459 status=FAIL score=0
+RUN 19 x18 p=4 start=459 end=487 status=PASS score=4000
+RUN 20 x23 p=4 start=487 end=520 status=FAIL score=0
+RUN 21 x28 p=4 start=520 end=558 status=PENDING score=0
+RUN 22 x09 p=5 start=558 end=577 status=FAIL score=0
+RUN 23 x14 p=5 start=577 end=601 status=PASS score=2000
+RUN 24 x19 p=5 start=601 end=630 status=FAIL score=0
+RUN 25 x24 p=5 start=630 end=664 status=PASS score=2000
+RUN 26 x29 p=5 start=664 end=703 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup12 total=25
+OK CREATE dup13 churn p=2 dur=63
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup13 p=2 start=240 end=303 status=PENDING score=0
+RUN 12 x02 p=3 start=303 end=315 status=PASS score=6000
+RUN 13 x12 p=3 start=315 end=337 status=PENDING score=0
+RUN 14 x22 p=3 start=337 end=369 status=PASS score=6000
+RUN 15 x27 p=3 start=369 end=406 status=FAIL score=0
+RUN 16 x03 p=4 start=406 end=419 status=FAIL score=0
+RUN 17 x08 p=4 start=419 end=437 status=PENDING score=0
+RUN 18 x13 p=4 start=437 end=460 status=FAIL score=0
+RUN 19 x18 p=4 start=460 end=488 status=PASS score=4000
+RUN 20 x23 p=4 start=488 end=521 status=FAIL score=0
+RUN 21 x28 p=4 start=521 end=559 status=PENDING score=0
+RUN 22 x09 p=5 start=559 end=578 status=FAIL score=0
+RUN 23 x14 p=5 start=578 end=602 status=PASS score=2000
+RUN 24 x19 p=5 start=602 end=631 status=FAIL score=0
+RUN 25 x24 p=5 start=631 end=665 status=PASS score=2000
+RUN 26 x29 p=5 start=665 end=704 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup13 total=25
+OK CREATE dup14 churn p=2 dur=64
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup14 p=2 start=240 end=304 status=PENDING score=0
+RUN 12 x02 p=3 start=304 end=316 status=PASS score=6000
+RUN 13 x12 p=3 start=316 end=338 status=PENDING score=0
+RUN 14 x22 p=3 start=338 end=370 status=PASS score=6000
+RUN 15 x27 p=3 start=370 end=407 status=FAIL score=0
+RUN 16 x03 p=4 start=407 end=420 status=FAIL score=0
+RUN 17 x08 p=4 start=420 end=438 status=PENDING score=0
+RUN 18 x13 p=4 start=438 end=461 status=FAIL score=0
+RUN 19 x18 p=4 start=461 end=489 status=PASS score=4000
+RUN 20 x23 p=4 start=489 end=522 status=FAIL score=0
+RUN 21 x28 p=4 start=522 end=560 status=PENDING score=0
+RUN 22 x09 p=5 start=560 end=579 status=FAIL score=0
+RUN 23 x14 p=5 start=579 end=603 status=PASS score=2000
+RUN 24 x19 p=5 start=603 end=632 status=FAIL score=0
+RUN 25 x24 p=5 start=632 end=666 status=PASS score=2000
+RUN 26 x29 p=5 start=666 end=705 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup14 total=25
+OK CREATE dup15 churn p=2 dur=65
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup15 p=2 start=240 end=305 status=PENDING score=0
+RUN 12 x02 p=3 start=305 end=317 status=PASS score=6000
+RUN 13 x12 p=3 start=317 end=339 status=PENDING score=0
+RUN 14 x22 p=3 start=339 end=371 status=PASS score=6000
+RUN 15 x27 p=3 start=371 end=408 status=FAIL score=0
+RUN 16 x03 p=4 start=408 end=421 status=FAIL score=0
+RUN 17 x08 p=4 start=421 end=439 status=PENDING score=0
+RUN 18 x13 p=4 start=439 end=462 status=FAIL score=0
+RUN 19 x18 p=4 start=462 end=490 status=PASS score=4000
+RUN 20 x23 p=4 start=490 end=523 status=FAIL score=0
+RUN 21 x28 p=4 start=523 end=561 status=PENDING score=0
+RUN 22 x09 p=5 start=561 end=580 status=FAIL score=0
+RUN 23 x14 p=5 start=580 end=604 status=PASS score=2000
+RUN 24 x19 p=5 start=604 end=633 status=FAIL score=0
+RUN 25 x24 p=5 start=633 end=667 status=PASS score=2000
+RUN 26 x29 p=5 start=667 end=706 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup15 total=25
+OK CREATE dup16 churn p=2 dur=66
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup16 p=2 start=240 end=306 status=PENDING score=0
+RUN 12 x02 p=3 start=306 end=318 status=PASS score=6000
+RUN 13 x12 p=3 start=318 end=340 status=PENDING score=0
+RUN 14 x22 p=3 start=340 end=372 status=PASS score=6000
+RUN 15 x27 p=3 start=372 end=409 status=FAIL score=0
+RUN 16 x03 p=4 start=409 end=422 status=FAIL score=0
+RUN 17 x08 p=4 start=422 end=440 status=PENDING score=0
+RUN 18 x13 p=4 start=440 end=463 status=FAIL score=0
+RUN 19 x18 p=4 start=463 end=491 status=PASS score=4000
+RUN 20 x23 p=4 start=491 end=524 status=FAIL score=0
+RUN 21 x28 p=4 start=524 end=562 status=PENDING score=0
+RUN 22 x09 p=5 start=562 end=581 status=FAIL score=0
+RUN 23 x14 p=5 start=581 end=605 status=PASS score=2000
+RUN 24 x19 p=5 start=605 end=634 status=FAIL score=0
+RUN 25 x24 p=5 start=634 end=668 status=PASS score=2000
+RUN 26 x29 p=5 start=668 end=707 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup16 total=25
+OK CREATE dup17 churn p=2 dur=67
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup17 p=2 start=240 end=307 status=PENDING score=0
+RUN 12 x02 p=3 start=307 end=319 status=PASS score=6000
+RUN 13 x12 p=3 start=319 end=341 status=PENDING score=0
+RUN 14 x22 p=3 start=341 end=373 status=PASS score=6000
+RUN 15 x27 p=3 start=373 end=410 status=FAIL score=0
+RUN 16 x03 p=4 start=410 end=423 status=FAIL score=0
+RUN 17 x08 p=4 start=423 end=441 status=PENDING score=0
+RUN 18 x13 p=4 start=441 end=464 status=FAIL score=0
+RUN 19 x18 p=4 start=464 end=492 status=PASS score=4000
+RUN 20 x23 p=4 start=492 end=525 status=FAIL score=0
+RUN 21 x28 p=4 start=525 end=563 status=PENDING score=0
+RUN 22 x09 p=5 start=563 end=582 status=FAIL score=0
+RUN 23 x14 p=5 start=582 end=606 status=PASS score=2000
+RUN 24 x19 p=5 start=606 end=635 status=FAIL score=0
+RUN 25 x24 p=5 start=635 end=669 status=PASS score=2000
+RUN 26 x29 p=5 start=669 end=708 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup17 total=25
+OK CREATE dup18 churn p=2 dur=68
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup18 p=2 start=240 end=308 status=PENDING score=0
+RUN 12 x02 p=3 start=308 end=320 status=PASS score=6000
+RUN 13 x12 p=3 start=320 end=342 status=PENDING score=0
+RUN 14 x22 p=3 start=342 end=374 status=PASS score=6000
+RUN 15 x27 p=3 start=374 end=411 status=FAIL score=0
+RUN 16 x03 p=4 start=411 end=424 status=FAIL score=0
+RUN 17 x08 p=4 start=424 end=442 status=PENDING score=0
+RUN 18 x13 p=4 start=442 end=465 status=FAIL score=0
+RUN 19 x18 p=4 start=465 end=493 status=PASS score=4000
+RUN 20 x23 p=4 start=493 end=526 status=FAIL score=0
+RUN 21 x28 p=4 start=526 end=564 status=PENDING score=0
+RUN 22 x09 p=5 start=564 end=583 status=FAIL score=0
+RUN 23 x14 p=5 start=583 end=607 status=PASS score=2000
+RUN 24 x19 p=5 start=607 end=636 status=FAIL score=0
+RUN 25 x24 p=5 start=636 end=670 status=PASS score=2000
+RUN 26 x29 p=5 start=670 end=709 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup18 total=25
+OK CREATE dup19 churn p=2 dur=69
+RUN 1 x05 p=1 start=0 end=15 status=FAIL score=0
+RUN 2 x10 p=1 start=15 end=35 status=PASS score=10000
+RUN 3 x15 p=1 start=35 end=60 status=FAIL score=0
+RUN 4 x20 p=1 start=60 end=90 status=PENDING score=0
+RUN 5 x25 p=1 start=90 end=125 status=FAIL score=0
+RUN 6 x01 p=2 start=125 end=136 status=FAIL score=0
+RUN 7 x06 p=2 start=136 end=152 status=PASS score=8000
+RUN 8 x11 p=2 start=152 end=173 status=FAIL score=0
+RUN 9 x21 p=2 start=173 end=204 status=FAIL score=0
+RUN 10 x26 p=2 start=204 end=240 status=PASS score=8000
+RUN 11 dup19 p=2 start=240 end=309 status=PENDING score=0
+RUN 12 x02 p=3 start=309 end=321 status=PASS score=6000
+RUN 13 x12 p=3 start=321 end=343 status=PENDING score=0
+RUN 14 x22 p=3 start=343 end=375 status=PASS score=6000
+RUN 15 x27 p=3 start=375 end=412 status=FAIL score=0
+RUN 16 x03 p=4 start=412 end=425 status=FAIL score=0
+RUN 17 x08 p=4 start=425 end=443 status=PENDING score=0
+RUN 18 x13 p=4 start=443 end=466 status=FAIL score=0
+RUN 19 x18 p=4 start=466 end=494 status=PASS score=4000
+RUN 20 x23 p=4 start=494 end=527 status=FAIL score=0
+RUN 21 x28 p=4 start=527 end=565 status=PENDING score=0
+RUN 22 x09 p=5 start=565 end=584 status=FAIL score=0
+RUN 23 x14 p=5 start=584 end=608 status=PASS score=2000
+RUN 24 x19 p=5 start=608 end=637 status=FAIL score=0
+RUN 25 x24 p=5 start=637 end=671 status=PASS score=2000
+RUN 26 x29 p=5 start=671 end=710 status=FAIL score=0
+SUMMARY suite=churn taken=26 pass=8 fail=13 skip=0 block=0 pending=5 score=1769
+OK REMOVE dup19 total=25
+REPORT cases=25 suites=1 pass=8 fail=13 skip=0 block=0 pending=4 mean=25 median=25 p95=38 score=1840
+SUITE churn cases=25 score=1840

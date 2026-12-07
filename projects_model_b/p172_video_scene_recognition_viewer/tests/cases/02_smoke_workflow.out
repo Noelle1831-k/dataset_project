@@ -1,0 +1,14 @@
+OK REGISTER id=open start=0 end=2000 dur=2000 score=9100 label=title
+OK REGISTER id=walk start=2000 end=4600 dur=2600 score=7300 label=street
+OK REGISTER id=talk start=4600 end=6200 dur=1600 score=5100 label=dialogue
+OK UPDATE id=talk start=4600 end=6200 dur=1600 score=6200 label=conversation
+OK REMOVE id=walk
+OK ROLLBACK applied=1 history=4
+FILTER count=3
+SCENE id=open start=0 end=2000 dur=2000 score=9100 label=title
+SCENE id=walk start=2000 end=4600 dur=2600 score=7300 label=street
+SCENE id=talk start=4600 end=6200 dur=1600 score=6200 label=conversation
+LEADERBOARD count=2
+RANK rank=1 id=open score=9100 dur=2000 label=title
+RANK rank=2 id=walk score=7300 dur=2600 label=street
+REPORT count=3 total_duration=6200 mean_score=7533 median_score=7300 p90_score=9100 outliers=0

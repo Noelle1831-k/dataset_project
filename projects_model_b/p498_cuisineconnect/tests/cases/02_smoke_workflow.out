@@ -1,0 +1,13 @@
+OK REGISTER id=D1
+OK REGISTER id=D2
+OK ORDER id=O1 total=2000
+OK ORDER id=O2 total=1799
+OK MODIFY id=O2 total=4500
+ORDER id=O2 dish=D2 rest=R2 qty=3 mode=pickup slot=40 total=4500 status=active
+ORDER id=O1 dish=D1 rest=R1 qty=2 mode=pickup slot=18 total=2000 status=active
+END count=2
+OK CANCEL id=O1
+OK ROLLBACK steps=2 state=RESTORED
+REPORT dishes=2 orders=2 active=2 cancelled=0 revenue=3799 avg_ticket=1899 median_ticket=1899 p90_ticket=2000 outliers=0
+RANK rank=1 rest=R1 orders=1 revenue=2000
+RANK rank=2 rest=R2 orders=1 revenue=1500
