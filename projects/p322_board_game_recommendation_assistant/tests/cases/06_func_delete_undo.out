@@ -1,0 +1,17 @@
+OK ADD k1
+OK ADD k2
+OK ADD k3
+OK DEL k2
+STATS games=2 adds=3 undos=0 themes=2 avg_rating=60 avg_cx=2 avg_dur=60 top=party
+OK UNDO del
+STATS games=3 adds=3 undos=1 themes=3 avg_rating=60 avg_cx=2 avg_dur=60 top=party
+OK DEL k1
+OK DEL k3
+REC 1
+k2 760
+OK UNDO del
+OK UNDO del
+OK UNDO add
+STATS games=2 adds=3 undos=4 themes=2 avg_rating=50 avg_cx=1 avg_dur=45 top=party
+OK UNDO add
+STATS games=1 adds=3 undos=5 themes=1 avg_rating=40 avg_cx=1 avg_dur=30 top=party

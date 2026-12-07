@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p328_shape_twist",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, one square placement, stats, rank, full query."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ring board with triangle and circle, undo and re-rank."
+    },
+    {
+      "id": "03_func_masks",
+      "tag": "functional",
+      "in_file": "cases/03_func_masks.in",
+      "out_file": "cases/03_func_masks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All five silhouette masks with stats and full-range queries."
+    },
+    {
+      "id": "04_func_orientations",
+      "tag": "functional",
+      "in_file": "cases/04_func_orientations.in",
+      "out_file": "cases/04_func_orientations.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every rotation and flip of all three shape kinds ranked."
+    },
+    {
+      "id": "05_func_place_cover",
+      "tag": "functional",
+      "in_file": "cases/05_func_place_cover.in",
+      "out_file": "cases/05_func_place_cover.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential placements increasing covered silhouette cells."
+    },
+    {
+      "id": "06_func_failure_paths",
+      "tag": "functional",
+      "in_file": "cases/06_func_failure_paths.in",
+      "out_file": "cases/06_func_failure_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bounds, misfit, occupied and duplicate-anchor failures with recovery."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step undo restores coverage, then re-place and query."
+    },
+    {
+      "id": "08_func_query_ranges",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_ranges.in",
+      "out_file": "cases/08_func_query_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single cell, border, interior and full-board range scans."
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical fit counts resolved by ascending identifier."
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed kinds, placed ratio, mean footprint and history depth."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exit code zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Extreme board ratios, rot 3/4 and flip 0/1/2 boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized integers across commands."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-cell boards, zero-fit pieces and identifier ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject pre-init commands, QUIT stops the stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating successes and failures with periodic undo and re-init."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, bad integers, bad ids, bad kinds, unknown command, recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, unknown pieces, deep undo, bad rects, then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands on a full 10x10 silhouette."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, place, undo, query, rank, stats and re-init."
+    }
+  ]
+}

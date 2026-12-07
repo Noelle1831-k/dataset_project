@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "description": "Minimal init, add, advise and query flow.",
+      "expected_exit_code": 0,
+      "id": "01_smoke_basic",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "tag": "smoke",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Two clients, ticks, ranking and state.",
+      "expected_exit_code": 0,
+      "id": "02_smoke_workflow",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "tag": "smoke",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Risk bands swept against conservative, growth and cash plans.",
+      "expected_exit_code": 0,
+      "id": "03_func_scoring_matrix",
+      "in_file": "cases/03_func_scoring_matrix.in",
+      "out_file": "cases/03_func_scoring_matrix.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Compounding capital and fee accrual across tick batches.",
+      "expected_exit_code": 0,
+      "id": "04_func_tick_growth",
+      "in_file": "cases/04_func_tick_growth.in",
+      "out_file": "cases/04_func_tick_growth.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Repeated advise then undo restores allocation and score.",
+      "expected_exit_code": 0,
+      "id": "05_func_undo_advise",
+      "in_file": "cases/05_func_undo_advise.in",
+      "out_file": "cases/05_func_undo_advise.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Undo removes an added client and a delete restores one.",
+      "expected_exit_code": 0,
+      "id": "06_func_undo_add_delete",
+      "in_file": "cases/06_func_undo_add_delete.in",
+      "out_file": "cases/06_func_undo_add_delete.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Deactivation hides clients from list/rank until undo.",
+      "expected_exit_code": 0,
+      "id": "07_func_delete_and_list",
+      "in_file": "cases/07_func_delete_and_list.in",
+      "out_file": "cases/07_func_delete_and_list.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Equal scores fall back to capital then ascending id.",
+      "expected_exit_code": 0,
+      "id": "08_func_rank_tiebreak",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Mean, median and outlier figures shift with plan changes.",
+      "expected_exit_code": 0,
+      "id": "09_func_stats_aggregates",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Interleaved commands keep capital, tick and history coherent.",
+      "expected_exit_code": 0,
+      "id": "10_func_cross_command_state",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Whitespace and blank lines only yield no output.",
+      "expected_exit_code": 0,
+      "id": "11_edge_empty",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Exact 10000 sums, single-capacity world and zero capital.",
+      "expected_exit_code": 0,
+      "id": "12_edge_thresholds",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Zero capital, negative tokens and maximum tick batch.",
+      "expected_exit_code": 0,
+      "id": "13_edge_zero_neg_extremes",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Three identical clients must rank by ascending id.",
+      "expected_exit_code": 0,
+      "id": "14_edge_single_and_ties",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Guard clauses reject bad init and capacity before recovery.",
+      "expected_exit_code": 0,
+      "id": "15_cf_early_exits",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "tag": "control_flow",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Tick loops skip inactive clients and filters continue past misses.",
+      "expected_exit_code": 0,
+      "id": "16_cf_loop_continue_break",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "tag": "control_flow",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Arity and syntax faults followed by a working recovery.",
+      "expected_exit_code": 0,
+      "id": "17_err_syntax_args",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "tag": "error_handling",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Domain faults (dup, inactive, sum) recover on valid input.",
+      "expected_exit_code": 0,
+      "id": "18_err_domain_recovery",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "tag": "error_handling",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "581 deterministic commands over 40 clients and 150 tick batches.",
+      "expected_exit_code": 0,
+      "id": "19_stress_scale",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "tag": "stress",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Interleaved add/advise/del/undo/rank churn across 120 rounds.",
+      "expected_exit_code": 0,
+      "id": "20_stress_adversarial_churn",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "tag": "stress",
+      "timeout_ms": 2000
+    }
+  ],
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "schema_version": "2.0",
+  "task_id": "p246_financial_advisor"
+}

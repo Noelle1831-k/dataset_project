@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p322_board_game_recommendation_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two additions, one preference update, a recommendation and statistics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full lifecycle then QUIT; the trailing ADD after QUIT must be ignored."
+    },
+    {
+      "id": "03_func_add_stats",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_stats.in",
+      "out_file": "cases/03_func_add_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six-game catalogue with capacity-safe insertion and aggregate output."
+    },
+    {
+      "id": "04_func_pref_rec",
+      "tag": "functional",
+      "in_file": "cases/04_func_pref_rec.in",
+      "out_file": "cases/04_func_pref_rec.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Preference sweeps exercise each scoring branch of the recommender."
+    },
+    {
+      "id": "05_func_update_paths",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_paths.in",
+      "out_file": "cases/05_func_update_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field is rewritten in sequence before replaying queries."
+    },
+    {
+      "id": "06_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_undo.in",
+      "out_file": "cases/06_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletions followed by stacked undo replays restore the exact catalogue."
+    },
+    {
+      "id": "07_func_search_fields",
+      "tag": "functional",
+      "in_file": "cases/07_func_search_fields.in",
+      "out_file": "cases/07_func_search_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All five discovery predicates including empty result sets."
+    },
+    {
+      "id": "08_func_tie_break_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_tie_break_ranking.in",
+      "out_file": "cases/08_func_tie_break_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical scores and identical ratings force identifier tie-breaks."
+    },
+    {
+      "id": "09_func_undo_pref_and_replay",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_pref_and_replay.in",
+      "out_file": "cases/09_func_undo_pref_and_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Preference undo replays the default tuple and re-scores candidates."
+    },
+    {
+      "id": "10_func_cross_state_churn",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state_churn.in",
+      "out_file": "cases/10_func_cross_state_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command churn: preferences, updates, delete and undo interleaved."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines are ignored on an empty catalogue."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact distance boundaries 15/16, 45/46, 90/91 and complexity gaps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed tokens, zero and extreme values with explicit sign handling."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element catalogue, limit saturation and equal-score ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and duplicated keys precede a mid-stream QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long ranking loops with skipped ineligible records and truncated top-K."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, identifiers, numerals and fields all degrade gracefully."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations then valid recovery commands rebuild working state."
+    },
+    {
+      "id": "21_func_multi_theme_stats",
+      "tag": "functional",
+      "in_file": "cases/21_func_multi_theme_stats.in",
+      "out_file": "cases/21_func_multi_theme_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Theme histogram, top-theme tie-break by name and floor means."
+    },
+    {
+      "id": "22_cf_filters",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_filters.in",
+      "out_file": "cases/22_cf_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate skipping, alternating updates and delete/undo inside ranking."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "160 additions plus 240 mixed operations, deterministic pseudo-random order."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn with recovering state."
+    }
+  ]
+}

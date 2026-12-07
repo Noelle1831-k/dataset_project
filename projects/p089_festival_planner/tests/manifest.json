@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p089_festival_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two bookings, state dump and slot listing"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "price, two-day run, ranking and aggregate report"
+    },
+    {
+      "id": "03_func_init_reset",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_reset.in",
+      "out_file": "cases/03_func_init_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT clears bookings, counters and history"
+    },
+    {
+      "id": "04_func_book_upsert",
+      "tag": "functional",
+      "in_file": "cases/04_func_book_upsert.in",
+      "out_file": "cases/04_func_book_upsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update in place changes fee, draw and slot"
+    },
+    {
+      "id": "05_func_cancel_refund",
+      "tag": "functional",
+      "in_file": "cases/05_func_cancel_refund.in",
+      "out_file": "cases/05_func_cancel_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "90 percent refund on cancellation, floor rounding"
+    },
+    {
+      "id": "06_func_price_elasticity",
+      "tag": "functional",
+      "in_file": "cases/06_func_price_elasticity.in",
+      "out_file": "cases/06_func_price_elasticity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "demand slope across four price points"
+    },
+    {
+      "id": "07_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filter.in",
+      "out_file": "cases/07_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "genre filtering returns only matching rows"
+    },
+    {
+      "id": "08_func_top_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_tiebreak.in",
+      "out_file": "cases/08_func_top_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal value ties break by draw desc then id asc"
+    },
+    {
+      "id": "09_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_report.in",
+      "out_file": "cases/09_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "odd-count median and top genre by lexicographic tie"
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "repeated undo replays snapshots backwards"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace only input exits 0 with no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "price and slot boundaries on both sides of each comparison"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero budget, zero price, negative and overflow arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single booking aggregates and a three-way value tie"
+    },
+    {
+      "id": "15_edge_slot_capacity",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_slot_capacity.in",
+      "out_file": "cases/15_edge_slot_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full twelve-slot table, overflow and reuse after cancel"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses before INIT and early QUIT termination"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line continue, thirty-day loop and invalid day short-circuits"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax and arity errors followed by a valid recovery block"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown ids, occupied slots, budget limits and empty undo"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "six hundred deterministic mixed commands at scale"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved upserts, deletes, undo and queries under churn"
+    },
+    {
+      "id": "22_func_weather_cycle",
+      "tag": "functional",
+      "in_file": "cases/22_func_weather_cycle.in",
+      "out_file": "cases/22_func_weather_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "fourteen days cross every weather and competition branch"
+    }
+  ]
+}
