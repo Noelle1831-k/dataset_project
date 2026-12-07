@@ -1,0 +1,24 @@
+OK EVENT id=L1 sport=SOCCER capacity=2 fee=0 status=OPEN
+ERR DUP
+ERR NOTFOUND
+OK TEAM event=L1 team=T1 seed=1 count=1 status=OPEN
+ERR DUP
+ERR DUP
+OK REF event=L1 ref=R1 grade=2 refs=1
+ERR DUP
+OK TEAM event=L1 team=T2 seed=2 count=2 status=FULL
+OK FIXTURE event=L1 fixture=X1 home=T1 away=T2 ref=R1 slot=1 fixtures=1
+ERR DUP
+OK REF event=L1 ref=R2 grade=4 refs=2
+ERR DUP
+OK PLAY fixture=X1 home=T1 away=T2 hs=0 as=2 result=WIN_AWAY
+ERR STATE
+ERR NOTFOUND
+OK REPORT kind=table event=L1 rows=2
+ROW pos=1 team=T2 seed=2 played=1 w=1 d=0 l=0 gf=2 ga=0 gd=2 points=3
+ROW pos=2 team=T1 seed=1 played=1 w=0 d=0 l=1 gf=0 ga=2 gd=-2 points=0
+ERR ARG
+OK ROLLBACK n=1 depth=6
+OK REPORT kind=table event=L1 rows=2
+ROW pos=1 team=T1 seed=1 played=0 w=0 d=0 l=0 gf=0 ga=0 gd=0 points=0
+ROW pos=2 team=T2 seed=2 played=0 w=0 d=0 l=0 gf=0 ga=0 gd=0 points=0

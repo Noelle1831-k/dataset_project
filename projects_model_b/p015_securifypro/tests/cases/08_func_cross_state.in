@@ -1,0 +1,11 @@
+REGISTER id=X1 kind=HOST criticality=2 exposure=1000 threat=20
+REGISTER id=X2 kind=NETWORK criticality=4 exposure=3000 threat=50
+UPDATE id=X1 kind=SERVER exposure=9000 threat=95
+FILTER kind=SERVER
+FILTER status=ALERT
+UPDATE id=X2 criticality=1 exposure=200
+REMOVE id=X1
+FILTER
+REPORT
+ROLLBACK n=2
+REPORT id=X1

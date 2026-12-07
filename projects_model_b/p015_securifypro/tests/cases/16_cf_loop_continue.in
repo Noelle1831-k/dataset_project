@@ -1,0 +1,12 @@
+REGISTER id=L1 kind=HOST criticality=1 exposure=50 threat=0
+UPDATE id=L1 exposure=250
+UPDATE id=L1 threat=60
+UPDATE id=L1 criticality=4
+ROLLBACK n=3
+FILTER min_risk=1000
+UPDATE id=L1 exposure=-2
+UPDATE id=L1 exposure=8800 threat=80
+FILTER status=WATCH
+ROLLBACK n=99
+FILTER
+REPORT

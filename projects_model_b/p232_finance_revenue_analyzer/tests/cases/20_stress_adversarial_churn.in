@@ -1,0 +1,70 @@
+REGISTER id=c0 name=Cycle0 category=service target=20000
+REGISTER id=c1 name=Cycle1 category=service target=25000
+REGISTER id=c2 name=Cycle2 category=service target=30000
+REGISTER id=c3 name=Cycle3 category=service target=35000
+REGISTER id=c4 name=Cycle4 category=service target=40000
+REGISTER id=c5 name=Cycle5 category=service target=45000
+REGISTER id=c6 name=Cycle6 category=service target=50000
+REGISTER id=c7 name=Cycle7 category=service target=55000
+BOOK id=c0 amount=2500
+ADJUST id=c0 delta=-1000
+FILTER category=service min=0 max=999999
+REPORT
+ROLLBACK
+BOOK id=c1 amount=2625
+ADJUST id=c1 delta=750
+FILTER category=service min=500 max=999999
+REMOVE id=c1
+ROLLBACK
+BOOK id=c1 amount=401
+BOOK id=c2 amount=2750
+ADJUST id=c2 delta=750
+FILTER category=service min=1000 max=999999
+BOOK id=c3 amount=2875
+ADJUST id=c3 delta=-1000
+FILTER category=service min=1500 max=999999
+BOOK id=c4 amount=3000
+ADJUST id=c4 delta=750
+FILTER category=service min=2000 max=999999
+BOOK id=c5 amount=3125
+ADJUST id=c5 delta=750
+FILTER category=service min=2500 max=999999
+REMOVE id=c5
+ROLLBACK
+BOOK id=c5 amount=405
+REPORT
+BOOK id=c6 amount=3250
+ADJUST id=c6 delta=-1000
+FILTER category=service min=3000 max=999999
+BOOK id=c7 amount=3375
+ADJUST id=c7 delta=750
+FILTER category=service min=3500 max=999999
+ROLLBACK
+BOOK id=c0 amount=3500
+ADJUST id=c0 delta=750
+FILTER category=service min=4000 max=999999
+BOOK id=c1 amount=3625
+ADJUST id=c1 delta=-1000
+FILTER category=service min=4500 max=999999
+REMOVE id=c1
+ROLLBACK
+BOOK id=c1 amount=409
+BOOK id=c2 amount=3750
+ADJUST id=c2 delta=750
+FILTER category=service min=5000 max=999999
+REPORT
+BOOK id=c3 amount=3875
+ADJUST id=c3 delta=750
+FILTER category=service min=5500 max=999999
+BOOK id=c4 amount=4000
+ADJUST id=c4 delta=-1000
+FILTER category=service min=6000 max=999999
+BOOK id=c5 amount=4125
+ADJUST id=c5 delta=750
+FILTER category=service min=6500 max=999999
+REMOVE id=c5
+ROLLBACK
+BOOK id=c5 amount=413
+REPORT
+FILTER min=0 max=0
+EXIT

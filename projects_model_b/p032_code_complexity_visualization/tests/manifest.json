@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p032_code_complexity_visualization",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two snippets and inspect risk."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, rank, undo and report."
+    },
+    {
+      "id": "03_func_register_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_inspect.in",
+      "out_file": "cases/03_func_register_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four languages and full listing."
+    },
+    {
+      "id": "04_func_partial_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_partial_update.in",
+      "out_file": "cases/04_func_partial_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-field updates preserve unmentioned metrics."
+    },
+    {
+      "id": "05_func_remove_restore",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_restore.in",
+      "out_file": "cases/05_func_remove_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove a snippet and recover it through rollback."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reverse a three-entry mutation chain."
+    },
+    {
+      "id": "07_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_ranges.in",
+      "out_file": "cases/07_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compose range, language and grade predicates."
+    },
+    {
+      "id": "08_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort_ties.in",
+      "out_file": "cases/08_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Primary sorting always falls back to ascending id."
+    },
+    {
+      "id": "09_func_leaderboard_modes",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_modes.in",
+      "out_file": "cases/09_func_leaderboard_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank by risk, depth, duplication and size."
+    },
+    {
+      "id": "10_func_report_rollup",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_rollup.in",
+      "out_file": "cases/10_func_report_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Report totals, median, p90 and grade histogram."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-store queries remain well formed."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Walk a snippet across LOW, MEDIUM, HIGH and CRITICAL bands."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero metrics, maximum values and invalid negatives."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row top-K and four-way equal primary keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors continue, then EXIT halts before later mutations."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and recoverable errors loop; QUIT breaks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed pairs, bad numbers and unknown commands recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, duplicate ids and empty rollback then recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic operations over 120 snippets."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, rollback and query cycles."
+    }
+  ]
+}

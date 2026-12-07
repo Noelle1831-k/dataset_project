@@ -1,0 +1,13 @@
+OK REGISTER id=archive risk=9050 grade=CRITICAL
+OK REGISTER id=temp risk=1364 grade=LOW
+OK UPDATE id=archive risk=9119 grade=CRITICAL
+OK REMOVE id=archive
+FILTER count=1
+SNIPPET id=temp lang=js loc=60 cyclo=3 depth=1 dup=1 risk=1364 grade=LOW
+REPORT count=1 loc_total=60 cyclo_total=3 depth_total=1 dup_total=1 risk_avg=1364 risk_median=1364 risk_p90=1364 max_risk=1364 critical=0 high=0 medium=0 low=1
+TOP id=temp risk=1364 grade=LOW
+OK ROLLBACK reverted=1 remaining=3
+FILTER count=1
+SNIPPET id=archive lang=c loc=260 cyclo=18 depth=8 dup=90 risk=9119 grade=CRITICAL
+REPORT count=2 loc_total=320 cyclo_total=21 depth_total=9 dup_total=91 risk_avg=5241 risk_median=5241 risk_p90=9119 max_risk=9119 critical=1 high=0 medium=0 low=1
+TOP id=archive risk=9119 grade=CRITICAL

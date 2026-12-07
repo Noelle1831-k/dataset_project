@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p232_finance_revenue_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic registration, bookings, report and category filter."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Workflow with adjustment and one rollback."
+    },
+    {
+      "id": "03_func_register_book",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_book.in",
+      "out_file": "cases/03_func_register_book.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bookings accumulate with ranked filter ties."
+    },
+    {
+      "id": "04_func_adjust_state",
+      "tag": "functional",
+      "in_file": "cases/04_func_adjust_state.in",
+      "out_file": "cases/04_func_adjust_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed adjustments and non-negative state guard."
+    },
+    {
+      "id": "05_func_remove_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_filter.in",
+      "out_file": "cases/05_func_remove_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal followed by filter and count reset."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated rollback chain down to empty journal."
+    },
+    {
+      "id": "07_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_stats.in",
+      "out_file": "cases/07_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even median, mean, p90, outlier and target counters."
+    },
+    {
+      "id": "08_func_thresholds",
+      "tag": "functional",
+      "in_file": "cases/08_func_thresholds.in",
+      "out_file": "cases/08_func_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range sweep around exact target values."
+    },
+    {
+      "id": "09_func_category_range",
+      "tag": "functional",
+      "in_file": "cases/09_func_category_range.in",
+      "out_file": "cases/09_func_category_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category predicate combined with revenue range."
+    },
+    {
+      "id": "10_func_top_tie",
+      "tag": "functional",
+      "in_file": "cases/10_func_top_tie.in",
+      "out_file": "cases/10_func_top_tie.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard tie resolves by ascending source id."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state report and rollback errors with blank lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Less-than, equal and greater-than target sweeps."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero target, zero delta and extreme signed values."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-source metrics followed by a perfect tie."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown command then early EXIT stops remaining commands."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, empty filter branch and QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing, unknown, decimal and reversed-range arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, bad domain value, missing id, state error then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640-command deterministic booking, adjustment and reporting workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, rollback and query churn."
+    }
+  ]
+}

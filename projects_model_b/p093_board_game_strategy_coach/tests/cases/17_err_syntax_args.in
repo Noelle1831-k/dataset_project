@@ -1,0 +1,14 @@
+INIT budget=900 target=10
+INIT budget=abc target=10
+INIT budget=500 target=10 extra=1
+REGISTER id=ok role=2 pos=3
+REGISTER id=ok role=2 pos=3 res=10 res=20
+BOGUS
+REGISTER id=ok role=2 pos=3 res=10 goal=abc
+REGISTER id=ok role=9 pos=3 res=10
+UPDATE id=ok
+LEADERBOARD k=0
+EVAL
+ROLLBACK steps=abc
+REGISTER id=ok role=2 pos=3 res=10 goal=0
+EXIT

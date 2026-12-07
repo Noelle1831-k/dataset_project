@@ -1,0 +1,286 @@
+REGISTER id=C00 mode=BUS distance=2 minutes=8 fare=0 transfers=0 comfort=0
+REGISTER id=C01 mode=METRO distance=5 minutes=13 fare=90 transfers=1 comfort=9
+REGISTER id=C02 mode=TRAM distance=8 minutes=18 fare=180 transfers=2 comfort=18
+REGISTER id=C03 mode=RAIL distance=11 minutes=23 fare=270 transfers=0 comfort=27
+REGISTER id=C04 mode=BUS distance=14 minutes=28 fare=360 transfers=1 comfort=36
+REGISTER id=C05 mode=METRO distance=17 minutes=33 fare=450 transfers=2 comfort=45
+REGISTER id=C06 mode=TRAM distance=20 minutes=38 fare=540 transfers=0 comfort=54
+REGISTER id=C07 mode=RAIL distance=23 minutes=43 fare=630 transfers=1 comfort=63
+REGISTER id=C08 mode=BUS distance=26 minutes=48 fare=720 transfers=2 comfort=72
+REGISTER id=C09 mode=METRO distance=29 minutes=53 fare=10 transfers=0 comfort=81
+REGISTER id=C10 mode=TRAM distance=32 minutes=58 fare=100 transfers=1 comfort=90
+REGISTER id=C11 mode=RAIL distance=35 minutes=63 fare=190 transfers=2 comfort=99
+REGISTER id=C12 mode=BUS distance=38 minutes=8 fare=280 transfers=0 comfort=8
+REGISTER id=C13 mode=METRO distance=41 minutes=13 fare=370 transfers=1 comfort=17
+REGISTER id=C14 mode=TRAM distance=4 minutes=18 fare=460 transfers=2 comfort=26
+REGISTER id=C15 mode=RAIL distance=7 minutes=23 fare=550 transfers=0 comfort=35
+REGISTER id=C16 mode=BUS distance=10 minutes=28 fare=640 transfers=1 comfort=44
+REGISTER id=C17 mode=METRO distance=13 minutes=33 fare=730 transfers=2 comfort=53
+REGISTER id=C18 mode=TRAM distance=16 minutes=38 fare=20 transfers=0 comfort=62
+REGISTER id=C19 mode=RAIL distance=19 minutes=43 fare=110 transfers=1 comfort=71
+REGISTER id=C20 mode=BUS distance=22 minutes=48 fare=200 transfers=2 comfort=80
+REGISTER id=C21 mode=METRO distance=25 minutes=53 fare=290 transfers=0 comfort=89
+REGISTER id=C22 mode=TRAM distance=28 minutes=58 fare=380 transfers=1 comfort=98
+REGISTER id=C23 mode=RAIL distance=31 minutes=63 fare=470 transfers=2 comfort=7
+UPDATE id=C16 minutes=1
+REMOVE id=C14
+ROLLBACK n=3
+REGISTER id=C24 mode=RAIL distance=4 minutes=7 fare=93 transfers=3 comfort=21
+ROLLBACK n=1
+ROLLBACK n=2
+FILTER mode=METRO max_minutes=26 max_fare=56 max_transfers=2 sort=fare
+FILTER mode=TRAM max_minutes=27 max_fare=57 max_transfers=3 sort=id
+REGISTER id=C25 mode=BUS distance=9 minutes=12 fare=248 transfers=0 comfort=56
+FILTER mode=BUS max_minutes=29 max_fare=59 max_transfers=1 sort=time
+FILTER mode=METRO max_minutes=30 max_fare=60 max_transfers=2 sort=fare
+ROLLBACK n=4
+REPORT
+ROLLBACK n=2
+UPDATE id=C08 comfort=15
+ROLLBACK n=4
+REGISTER id=C26 mode=BUS distance=17 minutes=20 fare=496 transfers=0 comfort=11
+ROLLBACK n=2
+FILTER mode=METRO max_minutes=38 max_fare=68 max_transfers=2 sort=fare
+UPDATE id=C08 fare=20
+REMOVE id=C12
+REPORT
+REPORT
+REMOVE id=C00
+UPDATE id=C01 minutes=25
+UPDATE id=C25 fare=26
+ROLLBACK n=3
+ROLLBACK n=4
+REPORT
+ROLLBACK n=2
+ROLLBACK n=3
+UPDATE id=C04 fare=32
+REGISTER id=C27 mode=BUS distance=33 minutes=36 fare=92 transfers=0 comfort=22
+REMOVE id=C18
+FILTER mode=METRO max_minutes=54 max_fare=84 max_transfers=2 sort=fare
+UPDATE id=C15 comfort=36
+RANK mode=ALL k=1
+ROLLBACK n=2
+FILTER mode=METRO max_minutes=58 max_fare=88 max_transfers=2 sort=fare
+REGISTER id=C28 mode=RAIL distance=40 minutes=43 fare=309 transfers=3 comfort=71
+REMOVE id=C27
+REGISTER id=C29 mode=METRO distance=42 minutes=45 fare=371 transfers=1 comfort=85
+FILTER mode=METRO max_minutes=62 max_fare=92 max_transfers=2 sort=fare
+REGISTER id=C30 mode=RAIL distance=44 minutes=47 fare=433 transfers=3 comfort=99
+ROLLBACK n=1
+RANK mode=ALL k=4
+ROLLBACK n=3
+REGISTER id=C31 mode=RAIL distance=48 minutes=51 fare=557 transfers=3 comfort=26
+REPORT
+UPDATE id=C09 fare=50
+ROLLBACK n=3
+REMOVE id=C01
+FILTER mode=ALL max_minutes=72 max_fare=102 max_transfers=0 sort=score
+FILTER mode=BUS max_minutes=73 max_fare=103 max_transfers=1 sort=time
+RANK mode=ALL k=1
+REMOVE id=C09
+REGISTER id=C32 mode=BUS distance=2 minutes=60 fare=836 transfers=0 comfort=89
+REMOVE id=C07
+REGISTER id=C33 mode=TRAM distance=4 minutes=62 fare=898 transfers=2 comfort=2
+ROLLBACK n=4
+REPORT
+REPORT
+ROLLBACK n=3
+UPDATE id=C03 minutes=64
+UPDATE id=C29 fare=65
+FILTER mode=BUS max_minutes=85 max_fare=115 max_transfers=1 sort=time
+UPDATE id=C10 minutes=67
+ROLLBACK n=4
+REMOVE id=C11
+FILTER mode=BUS max_minutes=89 max_fare=119 max_transfers=1 sort=time
+FILTER mode=METRO max_minutes=90 max_fare=120 max_transfers=2 sort=fare
+REPORT
+RANK mode=ALL k=1
+REPORT
+REPORT
+UPDATE id=C16 minutes=76
+ROLLBACK n=1
+UPDATE id=C32 comfort=78
+REGISTER id=C34 mode=TRAM distance=24 minutes=82 fare=618 transfers=2 comfort=41
+REGISTER id=C35 mode=RAIL distance=25 minutes=83 fare=649 transfers=3 comfort=48
+REGISTER id=C36 mode=BUS distance=26 minutes=84 fare=680 transfers=0 comfort=55
+REMOVE id=C13
+REGISTER id=C37 mode=TRAM distance=28 minutes=86 fare=742 transfers=2 comfort=69
+REMOVE id=C06
+REMOVE id=C15
+REGISTER id=C38 mode=METRO distance=31 minutes=89 fare=835 transfers=1 comfort=90
+FILTER mode=METRO max_minutes=106 max_fare=136 max_transfers=2 sort=fare
+REMOVE id=C33
+ROLLBACK n=1
+REGISTER id=C39 mode=METRO distance=35 minutes=93 fare=59 transfers=1 comfort=17
+RANK mode=ALL k=1
+ROLLBACK n=4
+REMOVE id=C34
+UPDATE id=C30 minutes=94
+FILTER mode=METRO max_minutes=114 max_fare=144 max_transfers=2 sort=fare
+FILTER mode=TRAM max_minutes=115 max_fare=145 max_transfers=3 sort=id
+FILTER mode=ALL max_minutes=116 max_fare=146 max_transfers=0 sort=score
+UPDATE id=C02 fare=98
+ROLLBACK n=3
+REMOVE id=C39
+REGISTER id=C40 mode=BUS distance=46 minutes=14 fare=400 transfers=0 comfort=94
+UPDATE id=C29 comfort=102
+UPDATE id=C08 minutes=103
+UPDATE id=C32 fare=104
+REGISTER id=C41 mode=BUS distance=50 minutes=18 fare=524 transfers=0 comfort=21
+FILTER mode=BUS max_minutes=25 max_fare=155 max_transfers=1 sort=time
+FILTER mode=METRO max_minutes=26 max_fare=156 max_transfers=2 sort=fare
+REGISTER id=C42 mode=RAIL distance=53 minutes=21 fare=617 transfers=3 comfort=42
+RANK mode=ALL k=1
+REGISTER id=C43 mode=METRO distance=55 minutes=23 fare=679 transfers=1 comfort=56
+REGISTER id=C44 mode=TRAM distance=1 minutes=24 fare=710 transfers=2 comfort=63
+REPORT
+REGISTER id=C45 mode=BUS distance=3 minutes=26 fare=772 transfers=0 comfort=77
+REPORT
+REMOVE id=C44
+FILTER mode=TRAM max_minutes=35 max_fare=165 max_transfers=3 sort=id
+REPORT
+ROLLBACK n=2
+REPORT
+UPDATE id=C36 comfort=120
+ROLLBACK n=1
+REGISTER id=C46 mode=METRO distance=12 minutes=35 fare=151 transfers=1 comfort=39
+UPDATE id=C17 comfort=3
+REGISTER id=C47 mode=RAIL distance=14 minutes=37 fare=213 transfers=3 comfort=53
+UPDATE id=C38 fare=5
+REPORT
+RANK mode=ALL k=1
+FILTER mode=TRAM max_minutes=47 max_fare=177 max_transfers=3 sort=id
+REPORT
+UPDATE id=C35 minutes=10
+REPORT
+FILTER mode=TRAM max_minutes=51 max_fare=181 max_transfers=3 sort=id
+FILTER mode=ALL max_minutes=52 max_fare=182 max_transfers=0 sort=score
+REPORT
+UPDATE id=C22 comfort=15
+ROLLBACK n=4
+ROLLBACK n=1
+ROLLBACK n=2
+UPDATE id=C32 minutes=19
+UPDATE id=C35 fare=20
+REPORT
+UPDATE id=C24 minutes=22
+REMOVE id=C40
+REMOVE id=C23
+ROLLBACK n=1
+REGISTER id=C48 mode=METRO distance=36 minutes=59 fare=895 transfers=1 comfort=5
+UPDATE id=C08 comfort=27
+UPDATE id=C30 minutes=28
+ROLLBACK n=1
+REPORT
+ROLLBACK n=3
+REMOVE id=C42
+UPDATE id=C35 comfort=33
+ROLLBACK n=2
+UPDATE id=C43 fare=35
+REMOVE id=C31
+ROLLBACK n=1
+UPDATE id=C25 fare=38
+ROLLBACK n=3
+UPDATE id=C03 minutes=40
+ROLLBACK n=1
+REGISTER id=C49 mode=METRO distance=52 minutes=75 fare=491 transfers=1 comfort=16
+RANK mode=ALL k=1
+REGISTER id=C50 mode=RAIL distance=54 minutes=77 fare=553 transfers=3 comfort=30
+REPORT
+UPDATE id=C17 minutes=46
+REPORT
+REPORT
+REGISTER id=C51 mode=BUS distance=4 minutes=82 fare=708 transfers=0 comfort=65
+REGISTER id=C52 mode=METRO distance=5 minutes=83 fare=739 transfers=1 comfort=72
+ROLLBACK n=3
+REGISTER id=C53 mode=RAIL distance=7 minutes=85 fare=801 transfers=3 comfort=86
+REPORT
+REPORT
+UPDATE id=C03 minutes=55
+REGISTER id=C54 mode=RAIL distance=11 minutes=89 fare=25 transfers=3 comfort=13
+REMOVE id=C54
+ROLLBACK n=2
+ROLLBACK n=3
+REPORT
+REGISTER id=C55 mode=BUS distance=16 minutes=4 fare=180 transfers=0 comfort=48
+FILTER mode=BUS max_minutes=101 max_fare=231 max_transfers=1 sort=time
+ROLLBACK n=3
+UPDATE id=C48 minutes=64
+ROLLBACK n=1
+FILTER mode=BUS max_minutes=105 max_fare=235 max_transfers=1 sort=time
+ROLLBACK n=3
+FILTER mode=TRAM max_minutes=107 max_fare=237 max_transfers=3 sort=id
+ROLLBACK n=1
+FILTER mode=BUS max_minutes=109 max_fare=239 max_transfers=1 sort=time
+REPORT
+REGISTER id=C56 mode=RAIL distance=27 minutes=15 fare=521 transfers=3 comfort=24
+UPDATE id=C53 minutes=73
+REMOVE id=C56
+UPDATE id=C47 comfort=75
+REMOVE id=C51
+REGISTER id=C57 mode=BUS distance=32 minutes=20 fare=676 transfers=0 comfort=59
+REGISTER id=C58 mode=METRO distance=33 minutes=21 fare=707 transfers=1 comfort=66
+REMOVE id=C47
+FILTER mode=TRAM max_minutes=119 max_fare=249 max_transfers=3 sort=id
+FILTER mode=ALL max_minutes=20 max_fare=250 max_transfers=0 sort=score
+UPDATE id=C08 minutes=82
+FILTER mode=METRO max_minutes=22 max_fare=252 max_transfers=2 sort=fare
+ROLLBACK n=4
+REGISTER id=C59 mode=BUS distance=40 minutes=28 fare=24 transfers=0 comfort=14
+REGISTER id=C60 mode=METRO distance=41 minutes=29 fare=55 transfers=1 comfort=21
+UPDATE id=C24 comfort=87
+REMOVE id=C49
+ROLLBACK n=1
+UPDATE id=C37 comfort=90
+REPORT
+REPORT
+ROLLBACK n=1
+REMOVE id=C59
+UPDATE id=C24 fare=95
+UPDATE id=C25 comfort=96
+REGISTER id=C61 mode=BUS distance=52 minutes=40 fare=396 transfers=0 comfort=98
+UPDATE id=C26 fare=98
+REPORT
+REPORT
+REGISTER id=C62 mode=BUS distance=1 minutes=44 fare=520 transfers=0 comfort=25
+REMOVE id=C50
+REMOVE id=C46
+UPDATE id=C16 fare=104
+REMOVE id=C22
+FILTER mode=BUS max_minutes=45 max_fare=275 max_transfers=1 sort=time
+REMOVE id=C53
+UPDATE id=C29 comfort=108
+REPORT
+REGISTER id=C63 mode=METRO distance=10 minutes=53 fare=799 transfers=1 comfort=88
+REMOVE id=C10
+REGISTER id=C64 mode=RAIL distance=12 minutes=55 fare=861 transfers=3 comfort=1
+UPDATE id=C52 fare=113
+REMOVE id=C62
+RANK mode=ALL k=1
+UPDATE id=C45 fare=116
+ROLLBACK n=1
+UPDATE id=C43 minutes=118
+UPDATE id=C52 fare=119
+REPORT
+UPDATE id=C28 minutes=1
+UPDATE id=C04 fare=2
+UPDATE id=C17 comfort=3
+ROLLBACK n=4
+FILTER mode=ALL max_minutes=64 max_fare=294 max_transfers=0 sort=score
+ROLLBACK n=2
+UPDATE id=C52 minutes=7
+REMOVE id=C35
+REGISTER id=C65 mode=BUS distance=29 minutes=72 fare=488 transfers=0 comfort=19
+FILTER mode=BUS max_minutes=69 max_fare=299 max_transfers=1 sort=time
+REMOVE id=C45
+REMOVE id=C65
+FILTER mode=ALL max_minutes=72 max_fare=302 max_transfers=0 sort=score
+REGISTER id=C66 mode=METRO distance=34 minutes=77 fare=643 transfers=1 comfort=54
+REMOVE id=C38
+ROLLBACK n=4
+REMOVE id=C03
+ROLLBACK n=2
+REMOVE id=C57
+FILTER mode=TRAM max_minutes=79 max_fare=309 max_transfers=3 sort=id
+REPORT
+EXIT

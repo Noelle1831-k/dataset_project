@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p067_sport_event_organizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create an event, roster a team, assign a referee and inspect it."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full happy path through fixture, result, table, stats and leaderboard."
+    },
+    {
+      "id": "03_func_event_create",
+      "tag": "functional",
+      "in_file": "cases/03_func_event_create.in",
+      "out_file": "cases/03_func_event_create.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Several sports, capacities and fees with event reports."
+    },
+    {
+      "id": "04_func_team_roster",
+      "tag": "functional",
+      "in_file": "cases/04_func_team_roster.in",
+      "out_file": "cases/04_func_team_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Roster fills capacity, flips to FULL and rejects overflow."
+    },
+    {
+      "id": "05_func_ref_crew",
+      "tag": "functional",
+      "in_file": "cases/05_func_ref_crew.in",
+      "out_file": "cases/05_func_ref_crew.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Referee grades 1..5 and the four-official crew ceiling."
+    },
+    {
+      "id": "06_func_fixture_schedule",
+      "tag": "functional",
+      "in_file": "cases/06_func_fixture_schedule.in",
+      "out_file": "cases/06_func_fixture_schedule.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple fixtures, duplicate slot and duplicate id rejection."
+    },
+    {
+      "id": "07_func_play_results",
+      "tag": "functional",
+      "in_file": "cases/07_func_play_results.in",
+      "out_file": "cases/07_func_play_results.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Home win, draw and away win all reshape the standings."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained rollbacks unwind play, fixture and roster mutations."
+    },
+    {
+      "id": "09_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_rollup.in",
+      "out_file": "cases/09_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-event rollups exercise mean_bp and the lower median."
+    },
+    {
+      "id": "10_func_filter_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/10_func_filter_leaderboard.in",
+      "out_file": "cases/10_func_filter_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sport and status filters plus top-K cutoffs over live events."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input, empty aggregates and a missing event lookup."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact score, slot, seed, grade and k boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero fees, maximum capacity and out-of-range negatives."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-team table plus seed tie-breaks on equal records."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT terminates before trailing junk; guard clauses short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, malformed lines and unknown verbs are skipped without stopping."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, bad types, bad enums and bad keys, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, state and limit errors each followed by a valid command."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "511-command scale run across ten events and eighty fixtures."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/play/rollback/query churn over four events."
+    }
+  ]
+}

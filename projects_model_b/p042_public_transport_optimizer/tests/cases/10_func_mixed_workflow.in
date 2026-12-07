@@ -1,0 +1,12 @@
+REGISTER id=A10 mode=BUS distance=8 minutes=18 fare=160 transfers=0 comfort=35
+REGISTER id=B10 mode=METRO distance=12 minutes=21 fare=340 transfers=1 comfort=85
+REGISTER id=C10 mode=TRAM distance=5 minutes=14 fare=120 transfers=0 comfort=25
+UPDATE id=A10 comfort=90
+FILTER mode=ALL max_minutes=25 max_fare=400 max_transfers=1 sort=score
+RANK mode=ALL k=2
+REMOVE id=C10
+ROLLBACK n=1
+UPDATE id=B10 fare=250
+REPORT
+FILTER mode=ALL max_minutes=25 max_fare=400 max_transfers=1 sort=id
+EXIT

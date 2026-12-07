@@ -1,0 +1,15 @@
+REGISTER id=G1 mode=BUS distance=10 minutes=20 fare=200 transfers=0 comfort=50
+REGISTER id=G1 mode=BUS distance=10 minutes=20 fare=200 transfers=0 comfort=50
+UPDATE id=NOPE minutes=12
+REMOVE id=NOPE
+UPDATE id=G1 mode=CAR
+UPDATE id=G1 transfers=99
+ROLLBACK n=2
+ROLLBACK n=1
+REGISTER id=G2 mode=METRO distance=15 minutes=25 fare=350 transfers=1 comfort=60
+UPDATE id=G2 fare=300
+REMOVE id=G2
+ROLLBACK n=1
+FILTER mode=ALL max_minutes=30 max_fare=400 max_transfers=1 sort=score
+REPORT
+EXIT

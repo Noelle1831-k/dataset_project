@@ -1,0 +1,10 @@
+REGISTER id=T1 mode=BUS distance=1 minutes=1 fare=0 transfers=0 comfort=0
+REGISTER id=T2 mode=BUS distance=1000 minutes=1440 fare=100000 transfers=10 comfort=100
+FILTER mode=BUS max_minutes=1 max_fare=0 max_transfers=0 sort=score
+FILTER mode=BUS max_minutes=1439 max_fare=99999 max_transfers=9 sort=score
+FILTER mode=BUS max_minutes=1440 max_fare=100000 max_transfers=10 sort=score
+REGISTER id=T3 mode=TRAM distance=1001 minutes=1 fare=0 transfers=0 comfort=0
+REGISTER id=T4 mode=TRAM distance=1 minutes=1441 fare=0 transfers=0 comfort=0
+UPDATE id=T2 transfers=11
+REPORT
+EXIT

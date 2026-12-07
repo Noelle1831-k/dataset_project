@@ -1,0 +1,11 @@
+OK REGISTER A10 score=10560
+OK REGISTER B10 score=11252
+OK REGISTER C10 score=10399
+OK UPDATE A10 score=11660
+FILTER count=3 ids=A10,B10,C10
+RANK count=2 ids=A10:11660,B10:11252
+OK REMOVE C10
+OK ROLLBACK 1 routes=3
+OK UPDATE B10 score=11263
+REPORT routes=3 mean_fare=176 median_fare=160 p90_minutes=21 best=A10 best_score=11660 ops=5
+FILTER count=3 ids=A10,B10,C10

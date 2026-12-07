@@ -1,0 +1,13 @@
+INIT budget=900 target=20
+REGISTER id=ok role=2 pos=3 res=100 goal=2
+REGISTER id=ok role=2 pos=3 res=100 goal=2
+REGISTER id=bad! role=2 pos=3 res=100
+UPDATE id=missing pos=4
+REMOVE id=missing
+ROLLBACK steps=1
+UPDATE id=ok res=500
+EVAL id=ok
+ROLLBACK steps=1
+REGISTER id=ok2 role=4 pos=6 res=300 goal=5
+LEADERBOARD k=2
+EXIT

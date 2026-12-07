@@ -1,0 +1,15 @@
+OK REGISTER id=a risk=1620 grade=LOW
+OK REGISTER id=b risk=3785 grade=MEDIUM
+OK REGISTER id=c risk=4969 grade=MEDIUM
+OK UPDATE id=a risk=4660 grade=MEDIUM
+OK REMOVE id=b
+OK UPDATE id=c risk=5279 grade=MEDIUM
+OK ROLLBACK reverted=3 remaining=3
+FILTER count=3
+SNIPPET id=a lang=py loc=50 cyclo=4 depth=1 dup=0 risk=1620 grade=LOW
+SNIPPET id=b lang=js loc=70 cyclo=8 depth=3 dup=4 risk=3785 grade=MEDIUM
+SNIPPET id=c lang=c loc=110 cyclo=10 depth=4 dup=8 risk=4969 grade=MEDIUM
+OK REMOVE id=a
+ERR NOT_FOUND
+REPORT count=2 loc_total=180 cyclo_total=18 depth_total=7 dup_total=12 risk_avg=4377 risk_median=4377 risk_p90=4969 max_risk=4969 critical=0 high=0 medium=2 low=0
+TOP id=c risk=4969 grade=MEDIUM

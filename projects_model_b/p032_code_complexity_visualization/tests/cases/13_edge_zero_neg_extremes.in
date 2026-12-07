@@ -1,0 +1,9 @@
+REGISTER id=tiny lang=c loc=1 cyclo=1 depth=0 dup=0
+REGISTER id=huge lang=cpp loc=100000 cyclo=10000 depth=1000 dup=1000
+REGISTER id=neg lang=py loc=-1 cyclo=2 depth=0 dup=0
+REGISTER id=bad_depth lang=js loc=5 cyclo=2 depth=1001 dup=0
+REGISTER id=bad_dup lang=js loc=5 cyclo=2 depth=0 dup=6
+FILTER sort=risk order=desc
+UPDATE id=tiny loc=0
+UPDATE id=tiny loc=100000 cyclo=10000 depth=1000 dup=1000
+REPORT

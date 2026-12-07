@@ -1,0 +1,10 @@
+REGISTER id=A01 kind=IDENTITY criticality=3 exposure=5000 threat=0
+REGISTER id=A02 kind=IDENTITY criticality=4 exposure=1200 threat=45
+UPDATE id=A02 kind=DATA exposure=8800
+FILTER kind=IDENTITY
+FILTER min_risk=0 max_risk=5000
+LEADERBOARD k=2
+REPORT id=A02
+ROLLBACK n=1
+FILTER kind=IDENTITY
+REPORT

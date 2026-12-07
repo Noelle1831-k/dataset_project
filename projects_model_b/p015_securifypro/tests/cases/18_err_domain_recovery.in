@@ -1,0 +1,13 @@
+REGISTER id=D1 kind=DATA criticality=2 exposure=500 threat=1
+REGISTER id=D1 kind=HOST criticality=2 exposure=0 threat=0
+UPDATE id=NOPE exposure=100
+REMOVE id=NOPE
+REPORT id=NOPE
+FILTER status=BROKEN
+ROLLBACK n=0
+UPDATE id=D1 exposure=9000 threat=70
+FILTER status=ALERT
+ROLLBACK n=1
+REPORT id=D1
+UPDATE id=D1 kind=HOST exposure=0 threat=0
+FILTER kind=DATA

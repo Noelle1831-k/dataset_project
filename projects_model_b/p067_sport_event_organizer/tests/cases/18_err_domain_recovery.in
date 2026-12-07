@@ -1,0 +1,21 @@
+EVENT id=L1 sport=SOCCER capacity=2 fee=0
+EVENT id=L1 sport=HOOPS capacity=4 fee=1
+TEAM event=NOPE team=X seed=1
+TEAM event=L1 team=T1 seed=1
+TEAM event=L1 team=T1 seed=2
+TEAM event=L1 team=T2 seed=1
+REF event=L1 ref=R1 grade=2
+REF event=L1 ref=R1 grade=3
+TEAM event=L1 team=T2 seed=2
+FIXTURE event=L1 fixture=X1 home=T1 away=T2 ref=R1 slot=1
+FIXTURE event=L1 fixture=X1 home=T2 away=T1 ref=R1 slot=2
+REF event=L1 ref=R2 grade=4
+FIXTURE event=L1 fixture=X2 home=T1 away=T2 ref=R2 slot=1
+PLAY fixture=X1 home_score=0 away_score=2
+PLAY fixture=X1 home_score=1 away_score=1
+PLAY fixture=NOPE home_score=1 away_score=1
+REPORT kind=table event=L1
+ROLLBACK n=0
+ROLLBACK n=1
+REPORT kind=table event=L1
+EXIT

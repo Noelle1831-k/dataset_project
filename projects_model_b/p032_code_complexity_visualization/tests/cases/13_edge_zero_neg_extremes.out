@@ -1,0 +1,12 @@
+OK REGISTER id=tiny risk=100 grade=LOW
+OK REGISTER id=huge risk=8615 grade=CRITICAL
+ERR ARG
+ERR ARG
+ERR ARG
+FILTER count=2
+SNIPPET id=huge lang=cpp loc=100000 cyclo=10000 depth=1000 dup=1000 risk=8615 grade=CRITICAL
+SNIPPET id=tiny lang=c loc=1 cyclo=1 depth=0 dup=0 risk=100 grade=LOW
+ERR ARG
+OK UPDATE id=tiny risk=8615 grade=CRITICAL
+REPORT count=2 loc_total=200000 cyclo_total=20000 depth_total=2000 dup_total=2000 risk_avg=8615 risk_median=8615 risk_p90=8615 max_risk=8615 critical=2 high=0 medium=0 low=0
+TOP id=huge risk=8615 grade=CRITICAL

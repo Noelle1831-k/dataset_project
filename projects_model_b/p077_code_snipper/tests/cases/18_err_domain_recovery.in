@@ -1,0 +1,13 @@
+REGISTER id=131 lang=py title=valid tags=a,b lines=5 quality=50
+REGISTER id=131 lang=js title=dup tags=a lines=2 quality=30
+UPDATE id=131 lang=unknown
+UPDATE id=999 quality=90
+REMOVE id=999
+REGISTER id=132 lang=py title=dup_tags tags=a,a lines=1 quality=1
+REGISTER id=132 lang=py title=empty_tag tags=a,,b lines=1 quality=1
+UPDATE id=131 quality=77
+UPDATE id=131 tags=b,c
+FILTER tag=b
+ROLLBACK steps=1
+REPORT id=131
+REPORT
