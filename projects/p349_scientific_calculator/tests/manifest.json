@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p349_scientific_calculator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic algebra, reads, stats and ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, mutate, delete, rank, undo and query."
+    },
+    {
+      "id": "03_func_algebra",
+      "tag": "functional",
+      "in_file": "cases/03_func_algebra.in",
+      "out_file": "cases/03_func_algebra.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Precedence, associativity and signed division."
+    },
+    {
+      "id": "04_func_scientific",
+      "tag": "functional",
+      "in_file": "cases/04_func_scientific.in",
+      "out_file": "cases/04_func_scientific.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic scientific functions."
+    },
+    {
+      "id": "05_func_store_crud",
+      "tag": "functional",
+      "in_file": "cases/05_func_store_crud.in",
+      "out_file": "cases/05_func_store_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Variable CRUD, capacity checks and restore."
+    },
+    {
+      "id": "06_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_rollback.in",
+      "out_file": "cases/06_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo and inverse state replay."
+    },
+    {
+      "id": "07_func_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats.in",
+      "out_file": "cases/07_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, extrema and totals over negative values."
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic value-descending, name-ascending ranking."
+    },
+    {
+      "id": "09_func_error_recovery_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_error_recovery_state.in",
+      "out_file": "cases/09_func_error_recovery_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors do not corrupt state or undo history."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state and rollback interaction."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact numeric limits, overflow and empty ranking."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative operands and truncation signs."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single item, duplicate zeros and stable names."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream and guards reject trailing junk."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested expression loops and repeated reductions."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands, names, expressions and arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "120 tracked variables, 560 deterministic commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, delete, undo, get, eval and top."
+    }
+  ]
+}

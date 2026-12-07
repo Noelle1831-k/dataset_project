@@ -1,0 +1,24 @@
+OK ADD 10
+OK ADD 11
+OK ADD 12
+SCHED 10 0 40
+SCHED 11 40 60
+SCHED 12 60 85
+PLAN count=3 makespan=85 late=0
+OK UPD 11
+SCHED 10 0 40
+SCHED 11 40 70
+SCHED 12 70 95
+PLAN count=3 makespan=95 late=0
+TASK 10 40 7 300 -
+TASK 11 30 8 260 10
+QUERY count=2
+RANK 1 11 8 30 260
+RANK 2 10 7 40 300
+RANK count=2
+STATS count=3 total=95 mean=31 median=30 dur_max=40 dur_min=25 prio_max=8 deadline_min=260 deps=2
+OK UNDO
+TASK 10 40 7 300 -
+TASK 11 20 7 250 10
+TASK 12 25 2 400 11
+LIST count=3

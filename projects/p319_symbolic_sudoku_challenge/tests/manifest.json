@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p319_symbolic_sudoku_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a classic puzzle and exercise check, hint and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fill a sparse valid grid, undo two moves and inspect progress."
+    },
+    {
+      "id": "03_func_init_set_clear",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_set_clear.in",
+      "out_file": "cases/03_func_init_set_clear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic create, delete and inverse replay transitions."
+    },
+    {
+      "id": "04_func_check_complete",
+      "tag": "functional",
+      "in_file": "cases/04_func_check_complete.in",
+      "out_file": "cases/04_func_check_complete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fully solved board plus COMPLETE and GIVEN rejection paths."
+    },
+    {
+      "id": "05_func_hint",
+      "tag": "functional",
+      "in_file": "cases/05_func_hint.in",
+      "out_file": "cases/05_func_hint.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated ranked hints followed by multi-step rollback."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long undo chains drain history beyond the available depth."
+    },
+    {
+      "id": "07_func_conflict_recovery",
+      "tag": "functional",
+      "in_file": "cases/07_func_conflict_recovery.in",
+      "out_file": "cases/07_func_conflict_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Row and column conflicts are rejected without corrupting state."
+    },
+    {
+      "id": "08_func_clear_reinsert",
+      "tag": "functional",
+      "in_file": "cases/08_func_clear_reinsert.in",
+      "out_file": "cases/08_func_clear_reinsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Clear, reinsert and replace a user cell with undo coverage."
+    },
+    {
+      "id": "09_func_stats_progress",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_progress.in",
+      "out_file": "cases/09_func_stats_progress.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Metrics respond to accepted moves, invalid attempts and rollback."
+    },
+    {
+      "id": "10_func_sort_hint_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_sort_hint_ties.in",
+      "out_file": "cases/10_func_sort_hint_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "MRV ranking and row-major tie-breaks drive deterministic hints."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin reaches EOF without any output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact one/nine coordinates, zero/ten symbols and undo bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero/negative and overflow-shaped arguments recover cleanly."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-hole completion and two single-candidate cells in row-major order."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NO_INIT guard recovery and immediate QUIT short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating accepted/rejected operations and bounded history drains."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity and token types followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad lengths, duplicate givens, givens and empty clears recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hundreds of fill, clear, check and stats operations at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved writes, deletes, hints, undos and queries over 600 operations."
+    }
+  ]
+}

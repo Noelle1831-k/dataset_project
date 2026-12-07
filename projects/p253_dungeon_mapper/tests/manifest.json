@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p253_dungeon_mapper",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a map, add two connected tiles, and query score/statistics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Treasure/trap workflow with ranking, edit, undo, and stats."
+    },
+    {
+      "id": "03_func_add_edit_delete",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_edit_delete.in",
+      "out_file": "cases/03_func_add_edit_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise all tile CRUD branches and post-delete state."
+    },
+    {
+      "id": "04_func_link_topology",
+      "tag": "functional",
+      "in_file": "cases/04_func_link_topology.in",
+      "out_file": "cases/04_func_link_topology.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Build a four-node chain, then remove a hub and recheck connectivity."
+    },
+    {
+      "id": "05_func_top_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_top_ranking_ties.in",
+      "out_file": "cases/05_func_top_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verify point formulas, tie-breaking by ID, and kind-filtered ranking."
+    },
+    {
+      "id": "06_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats_aggregates.in",
+      "out_file": "cases/06_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check aggregate sums, floor mean, maxima, kind counts, and links."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated rollback restores each prior map snapshot in reverse order."
+    },
+    {
+      "id": "08_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_state.in",
+      "out_file": "cases/08_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mutate after undo and ensure later snapshots remain coherent."
+    },
+    {
+      "id": "09_func_kind_filters",
+      "tag": "functional",
+      "in_file": "cases/09_func_kind_filters.in",
+      "out_file": "cases/09_func_kind_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All kind filters preserve ID ordering when points are equal."
+    },
+    {
+      "id": "10_func_full_workflow",
+      "tag": "functional",
+      "in_file": "cases/10_func_full_workflow.in",
+      "out_file": "cases/10_func_full_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reinitialize mid-session and perform a complete map workflow."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input terminates cleanly at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep value, coordinate, duplicate-position, and TOP limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check zero/negative values, signed tokens, and extreme rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-cell map, self-link rejection, and one-tile undo."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early QUIT exits before trailing commands; malformed QUIT resumes."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Error recovery continues the loop across malformed and duplicate commands."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, unknown commands, and wrong types are followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures: ID, range, missing entities, duplicates, and rollback."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic map load with hundreds of ordered commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/edit/delete/link/undo/query churn with stale IDs."
+    }
+  ]
+}

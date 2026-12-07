@@ -1,0 +1,18 @@
+ADD good1 1111 TCP ALLOW 100
+ADD good1 1112 UDP ALLOW 50
+CONN good1 100 OK
+CONN ghost 100 OK
+UPD ghost score 10
+UPD good1 score abc
+UPD good1 action NOPE
+UPD good1 proto SCTP
+DEL ghost
+CONN good1 abc DENY
+CONN good1 200 BAD
+UPD good1 score 999999
+ADD t2 1111 TCP ALLOW 20
+LIST
+STATS
+TOP 2
+UNDO
+LIST

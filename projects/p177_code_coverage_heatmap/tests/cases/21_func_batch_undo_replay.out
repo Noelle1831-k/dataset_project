@@ -1,0 +1,30 @@
+OK ADD b0 0
+OK ADD b1 1200
+OK ADD b2 2400
+OK ADD b3 3600
+OK ADD b4 4800
+OK ADD b5 6000
+OK ADD b6 7200
+OK ADD b7 8400
+OK UPD b0 5000
+OK UPD b1 5200
+OK UPD b2 5400
+OK UPD b3 5600
+OK DEL b2
+OK DEL b3
+OK DEL b4
+OK DEL b5
+STATS files=4 total=200 covered=129 mean_bp=6450 median_bp=6200 min_bp=5000 max_bp=8400 low=0
+OK UNDO 4
+STATS files=8 total=400 covered=238 mean_bp=5950 median_bp=5500 min_bp=4800 max_bp=8400 low=1
+OK UNDO 8
+LIST 4
+b0 core 50 0 0
+b1 core 50 6 1200
+b2 core 50 12 2400
+b3 core 50 18 3600
+HEAT 4
+b0 X 0
+b1 L 1200
+b2 L 2400
+b3 M 3600
