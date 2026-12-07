@@ -1,0 +1,14 @@
+ADD id=dup kind=shape x=1 y=2 w=3 h=4 layer=0 style=flat label=first
+ADD id=dup kind=icon x=1 y=2 w=3 h=4 layer=0 style=flat
+ADD id=neg kind=shape x=-1 y=2 w=3 h=4 layer=0 style=flat
+ADD id=zero kind=shape x=1 y=2 w=0 h=4 layer=0 style=flat
+ADD id=wide kind=image x=9000 y=2 w=1001 h=4 layer=0 style=flat
+UPDATE id=missing x=7
+REMOVE id=missing
+ROLLBACK steps=9
+FILTER sort=id
+UPDATE id=dup label=recovered
+STATS
+ROLLBACK
+STATS
+EXIT

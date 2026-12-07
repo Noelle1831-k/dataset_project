@@ -1,0 +1,19 @@
+OK INIT depth=9 seq=0
+OK REGISTER id=1 name=hana class=MAGE hp=32 seq=1
+OK EXPLORE id=1 depth=2 rooms=2 gold=22 hp=23 ambush=1 seq=2
+OK REGISTER id=2 name=ivar class=WARRIOR hp=46 seq=3
+OK FIGHT id=2 result=WIN attack=34 monster=16 gold=5 hp=44 seq=4
+OK LOOT id=1 amount=30 gold=52 seq=5
+OK REPORT mode=state heroes=2 depth_max=9 seq=5
+HERO id=1 name=hana class=MAGE hp=23 gold=52 depth=2 score=35
+HERO id=2 name=ivar class=WARRIOR hp=44 gold=5 depth=0 score=20
+OK ROLLBACK to=2 seq=2
+OK REPORT mode=state heroes=1 depth_max=9 seq=2
+HERO id=1 name=hana class=MAGE hp=23 gold=22 depth=2 score=20
+OK ROLLBACK to=1 seq=1
+OK REPORT mode=count heroes=1 total_gold=0 depth_max=9 seq=1
+OK ROLLBACK to=0 seq=0
+OK REPORT mode=state heroes=0 depth_max=9 seq=0
+OK REGISTER id=1 name=juno class=ROGUE hp=38 seq=1
+OK REPORT mode=state heroes=1 depth_max=9 seq=1
+HERO id=1 name=juno class=ROGUE hp=38 gold=0 depth=0 score=0

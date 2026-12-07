@@ -1,0 +1,21 @@
+OK DEFINE r1 instrument=bass tempo=90 steps=4 hits=0
+OK DEFINE r2 instrument=synth tempo=150 steps=8 hits=0
+OK DEFINE r3 instrument=pad tempo=210 steps=4 hits=0
+OK PLACE r1 step=0 note=40 vel=100 hits=1
+OK PLACE r1 step=1 note=52 vel=60 hits=2
+OK PLACE r2 step=3 note=60 vel=1 hits=1
+REPORT r1 instrument=bass tempo=90 steps=4 hits=2 density_bp=5000 energy=160
+CELL 0 note=40 vel=100
+CELL 1 note=52 vel=60
+STATS mean_note=44 peak=100 span=12
+END r1
+REPORT r2 instrument=synth tempo=150 steps=8 hits=1 density_bp=1250 energy=1
+CELL 3 note=60 vel=1
+STATS mean_note=60 peak=1 span=0
+END r2
+REPORT loops=3 hits=3 avg_tempo=150 median_tempo=150 avg_density_bp=2083
+TOP_ENERGY r1 160
+LOOP r1 instrument=bass tempo=90 steps=4 hits=2 density_bp=5000 energy=160
+LOOP r2 instrument=synth tempo=150 steps=8 hits=1 density_bp=1250 energy=1
+LOOP r3 instrument=pad tempo=210 steps=4 hits=0 density_bp=0 energy=0
+TOTAL 3

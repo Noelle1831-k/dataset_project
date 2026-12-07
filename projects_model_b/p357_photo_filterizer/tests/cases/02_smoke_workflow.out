@@ -1,0 +1,13 @@
+OK LOAD id=sky pixels=120000 filter=none intensity=0
+OK LOAD id=sand pixels=80000 filter=none intensity=0
+OK APPLY id=sky filter=sepia intensity=35 revision=1
+OK APPLY id=sand filter=vintage intensity=70 revision=1
+OK UPDATE id=sky filter=sepia intensity=80 revision=2
+OK ROLLBACK id=sand filter=none intensity=0 revision=0
+RESULT count=1
+PHOTO id=sky filter=sepia intensity=80 pixels=120000 score=1766 revisions=2
+RANKED count=2
+RANK rank=1 id=sky score=1766 revisions=2
+RANK rank=2 id=sand score=800 revisions=0
+REPORT photos=2 edited=3 rollbacks=1 mean_intensity_bp=4000 median_intensity=0 p90_intensity=0 total_pixels=200000 top_filter=none history=2
+OK BYE

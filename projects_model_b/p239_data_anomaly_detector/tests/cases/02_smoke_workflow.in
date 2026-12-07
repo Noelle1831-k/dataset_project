@@ -1,0 +1,12 @@
+REGISTER id=cpu name=cpu_load baseline=50 threshold=8
+REGISTER id=mem name=memory_use baseline=400 threshold=40
+ADD id=cpu value=55
+ADD id=cpu value=63
+ADD id=mem value=300
+ADD id=mem value=450
+UPDATE id=cpu threshold=12
+LIST sort=score order=desc limit=2
+REMOVE id=mem
+ROLLBACK
+ANALYZE id=cpu
+EXIT

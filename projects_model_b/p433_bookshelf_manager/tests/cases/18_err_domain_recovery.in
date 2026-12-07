@@ -1,0 +1,12 @@
+REGISTER id=d1 title=Dup author=A year=2000 shelf=s rating=1 note=-
+REGISTER id=d1 title=Dup2 author=B year=2001 shelf=s rating=2 note=-
+UPDATE id=none rating=2
+REMOVE id=none
+UPDATE id=d1
+UPDATE id=d1 rating=9
+REGISTER id=bad title=Bad author=C year=999 shelf=s rating=3 note=-
+REGISTER id=bad2 title=Bad2 author=C year=2000 shelf=s rating=-1 note=-
+REGISTER id=d2 title=Good author=D year=2001 shelf=s rating=4 note=-
+FILTER
+ROLLBACK steps=1
+FILTER sort=id

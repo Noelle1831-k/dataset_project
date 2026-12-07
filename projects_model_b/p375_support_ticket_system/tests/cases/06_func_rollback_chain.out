@@ -1,0 +1,11 @@
+OK REGISTER id=D1 score=110 status=OPEN
+OK REGISTER id=D2 score=20 status=OPEN
+OK UPDATE id=D1 score=120 status=WORKING updates=1
+OK UPDATE id=D2 score=45 status=ESCALATED updates=1
+OK REMOVE id=D1
+OK ROLLBACK steps=3
+OK INSPECT id=D1 agent=dan priority=4 category=technical status=OPEN updates=0 score=110 threshold=4
+OK INSPECT id=D2 agent=dan priority=1 category=other status=OPEN updates=0 score=20 threshold=0
+OK FILTER count=2 avg=65 max=110 median=65
+TICKET id=D1 agent=dan priority=4 category=technical status=OPEN updates=0 score=110
+TICKET id=D2 agent=dan priority=1 category=other status=OPEN updates=0 score=20

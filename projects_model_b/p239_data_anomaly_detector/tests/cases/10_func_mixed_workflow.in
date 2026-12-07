@@ -1,0 +1,12 @@
+REGISTER id=p name=pressure baseline=100 threshold=15
+ADD id=p value=115
+ADD id=p value=116
+UPDATE id=p threshold=20
+REGISTER id=q name=flow baseline=-5 threshold=4
+ADD id=q value=-1
+LIST filter=flagged sort=score order=asc
+REMOVE id=p
+ANALYZE id=q
+ROLLBACK
+LIST sort=id order=desc
+EXIT

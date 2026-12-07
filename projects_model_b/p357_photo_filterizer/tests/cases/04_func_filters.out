@@ -1,0 +1,12 @@
+OK LOAD id=large pixels=10000 filter=none intensity=0
+OK APPLY id=large filter=artistic intensity=90 revision=1 alert=high
+OK LOAD id=tiny pixels=9999 filter=none intensity=0
+ERR POLICY
+OK APPLY id=tiny filter=bw intensity=100 revision=1 alert=high
+OK LOAD id=sepia pixels=50000 filter=none intensity=0
+OK APPLY id=sepia filter=sepia intensity=45 revision=1
+OK APPLY id=large filter=vintage intensity=89 revision=2
+RESULT count=0
+RESULT count=1
+PHOTO id=tiny filter=bw intensity=100 pixels=9999 score=802 revisions=1
+OK BYE

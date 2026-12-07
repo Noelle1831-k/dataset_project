@@ -1,0 +1,13 @@
+REGISTER name=recover visibility=shared
+REGISTER name=recover visibility=private
+ADD nb=2 title=NoBook tags=- words=10 pinned=0
+ADD nb=1 title=BadTag tags=BadTag words=10 pinned=0
+ADD nb=1 title=One tags=ok words=10 pinned=0
+UPDATE note=7 words=5
+REMOVE note=7
+ROLLBACK steps=500
+FILTER nb=2
+FILTER nb=1 tag=none
+UPDATE note=1 words=5
+REPORT
+EXIT

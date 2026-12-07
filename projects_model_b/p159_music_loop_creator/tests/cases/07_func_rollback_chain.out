@@ -1,0 +1,20 @@
+OK DEFINE r instrument=drum tempo=110 steps=8 hits=0
+OK PLACE r step=0 note=36 vel=70 hits=1
+OK PLACE r step=2 note=38 vel=80 hits=2
+OK PLACE r step=4 note=40 vel=90 hits=3
+LOOP r instrument=drum tempo=110 steps=8 hits=3 density_bp=3750 energy=240
+TOTAL 1
+OK ROLLBACK n=2 depth=2
+REPORT r instrument=drum tempo=110 steps=8 hits=2 density_bp=2500 energy=150
+CELL 0 note=36 vel=70
+CELL 2 note=38 vel=80
+STATS mean_note=37 peak=80 span=2
+END r
+OK ROLLBACK n=1 depth=1
+REPORT r instrument=drum tempo=110 steps=8 hits=1 density_bp=1250 energy=70
+CELL 0 note=36 vel=70
+STATS mean_note=36 peak=70 span=0
+END r
+OK ROLLBACK n=1 depth=0
+REPORT loops=1 hits=0 avg_tempo=110 median_tempo=110 avg_density_bp=0
+TOP_ENERGY r 0

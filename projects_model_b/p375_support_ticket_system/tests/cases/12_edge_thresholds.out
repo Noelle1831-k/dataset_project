@@ -1,0 +1,22 @@
+OK REGISTER id=E4 score=80 status=OPEN
+OK UPDATE id=E4 score=80 status=OPEN updates=1
+OK UPDATE id=E4 score=80 status=OPEN updates=2
+OK UPDATE id=E4 score=80 status=OPEN updates=3
+OK INSPECT id=E4 agent=c priority=4 category=other status=OPEN updates=3 score=80 threshold=4
+OK UPDATE id=E4 score=105 status=ESCALATED updates=4
+OK INSPECT id=E4 agent=d priority=4 category=other status=ESCALATED updates=4 score=105 threshold=4
+OK REGISTER id=E5 score=100 status=OPEN
+OK UPDATE id=E5 score=100 status=OPEN updates=1
+OK UPDATE id=E5 score=100 status=OPEN updates=2
+OK INSPECT id=E5 agent=b priority=5 category=other status=OPEN updates=2 score=100 threshold=3
+OK UPDATE id=E5 score=125 status=ESCALATED updates=3
+OK INSPECT id=E5 agent=c priority=5 category=other status=ESCALATED updates=3 score=125 threshold=3
+OK FILTER count=0 avg=0 max=0 median=0
+OK FILTER count=1 avg=125 max=125 median=125
+TICKET id=E5 agent=c priority=5 category=other status=ESCALATED updates=3 score=125
+OK REGISTER id=E1 score=20 status=OPEN
+OK INSPECT id=E1 agent=edge priority=1 category=other status=OPEN updates=0 score=20 threshold=0
+OK FILTER count=3 avg=83 max=125 median=105
+TICKET id=E1 agent=edge priority=1 category=other status=OPEN updates=0 score=20
+TICKET id=E4 agent=d priority=4 category=other status=ESCALATED updates=4 score=105
+TICKET id=E5 agent=c priority=5 category=other status=ESCALATED updates=3 score=125

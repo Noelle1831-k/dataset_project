@@ -1,0 +1,16 @@
+REGISTER id=zero cat=MISC qty=1 value=10 expires=0
+REGISTER id=now cat=MISC qty=1 value=20 expires=5
+REGISTER id=after cat=MISC qty=1 value=30 expires=6
+REGISTER id=far cat=MISC qty=1 value=40 expires=30
+TICK n=0
+FILTER status=ACTIVE
+TICK n=5
+FILTER status=EXPIRED
+FILTER status=ACTIVE
+REPORT
+TICK n=1
+FILTER status=EXPIRED max_value=100
+INSPECT id=now
+ROLLBACK n=2
+FILTER status=EXPIRED
+EXIT

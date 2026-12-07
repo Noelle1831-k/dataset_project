@@ -1,0 +1,15 @@
+REGISTER name=chain visibility=private
+ADD nb=1 title=A tags=a words=10 pinned=0
+ADD nb=1 title=B tags=b words=20 pinned=0
+ADD nb=1 title=C tags=c words=30 pinned=0
+UPDATE note=1 words=999
+REMOVE note=2
+REPORT
+ROLLBACK steps=1
+FILTER nb=1 sort=id
+ROLLBACK steps=2
+REPORT nb=1
+ROLLBACK steps=99
+ROLLBACK steps=2
+REPORT nb=1
+EXIT

@@ -1,0 +1,15 @@
+LOAD id=a pixels=22222
+LOAD id=b pixels=33333
+LOAD id=c pixels=44444
+APPLY id=a filter=bw intensity=10
+APPLY id=b filter=sepia intensity=40
+APPLY id=c filter=artistic intensity=80
+UPDATE id=a intensity=90
+UPDATE id=c intensity=0
+ROLLBACK id=b
+FILTER filter=sepia
+FILTER mode=leaderboard top=3
+REPORT
+INSPECT id=a
+INSPECT id=c
+EXIT

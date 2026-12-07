@@ -1,0 +1,13 @@
+LOAD id=alpha pixels=12000
+LOAD id=beta pixels=12000
+LOAD id=gamma pixels=12000
+LOAD id=delta pixels=8000
+APPLY id=alpha filter=bw intensity=30
+APPLY id=beta filter=bw intensity=60
+APPLY id=gamma filter=sepia intensity=75
+APPLY id=delta filter=vintage intensity=15
+FILTER filter=bw min=30 max=60 order=score
+FILTER filter=sepia order=intensity top=2
+FILTER filter=vintage min=0 max=0
+FILTER filter=bw order=id top=1
+EXIT

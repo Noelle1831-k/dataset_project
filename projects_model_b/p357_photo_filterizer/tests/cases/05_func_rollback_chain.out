@@ -1,0 +1,10 @@
+OK LOAD id=chain pixels=30000 filter=none intensity=0
+OK APPLY id=chain filter=bw intensity=40 revision=1
+OK UPDATE id=chain filter=bw intensity=70 revision=2
+OK UPDATE id=chain filter=bw intensity=20 revision=3
+OK ROLLBACK id=chain filter=bw intensity=70 revision=2
+OK ROLLBACK id=chain filter=bw intensity=40 revision=1
+OK ROLLBACK id=chain filter=none intensity=0 revision=0
+ERR NO_HISTORY
+INSPECT id=chain pixels=30000 filter=none intensity=0 revisions=0 score=300
+OK BYE

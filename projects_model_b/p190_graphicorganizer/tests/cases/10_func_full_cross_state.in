@@ -1,0 +1,13 @@
+GRID cols=7 rows=7 cell=50 gap=3
+ADD id=m1 kind=label x=3 y=4 w=25 h=9 layer=1 style=outline label=alpha
+ADD id=m2 kind=icon x=60 y=7 w=12 h=12 layer=1 style=accent
+ADD id=m3 kind=shape x=10 y=40 w=30 h=30 layer=6 style=shadow
+UPDATE id=m1 layer=8 w=40
+FILTER sort=area order=desc limit=2
+REMOVE id=m2
+UPDATE id=m3 style=flat
+ROLLBACK steps=1
+STATS
+ROLLBACK steps=2
+FILTER minx=3 maxx=60 sort=y order=desc
+EXIT

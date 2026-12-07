@@ -1,0 +1,13 @@
+LOAD id=photo pixels=8000
+LOAD id=photo pixels=9999
+INSPECT id=ghost
+APPLY id=ghost filter=bw intensity=10
+UPDATE id=photo intensity=30
+APPLY id=photo filter=artistic intensity=30
+ROLLBACK id=photo
+APPLY id=photo filter=sepia intensity=40
+UPDATE id=photo intensity=88
+ROLLBACK id=photo
+FILTER filter=sepia
+REPORT
+EXIT

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p141_dungeon_conqueror",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT, one recruit, state and count reports"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two heroes exploring, fighting, looting and ranking"
+    },
+    {
+      "id": "03_func_recruit_roster",
+      "tag": "functional",
+      "in_file": "cases/03_func_recruit_roster.in",
+      "out_file": "cases/03_func_recruit_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three classes registered, roster and class filters"
+    },
+    {
+      "id": "04_func_explore_depth_cap",
+      "tag": "functional",
+      "in_file": "cases/04_func_explore_depth_cap.in",
+      "out_file": "cases/04_func_explore_depth_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Room budget clamps at dungeon depth and then idles"
+    },
+    {
+      "id": "05_func_combat_win_path",
+      "tag": "functional",
+      "in_file": "cases/05_func_combat_win_path.in",
+      "out_file": "cases/05_func_combat_win_path.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "High power rolls win both fights and stack gold/score"
+    },
+    {
+      "id": "06_func_combat_loss_path",
+      "tag": "functional",
+      "in_file": "cases/06_func_combat_loss_path.in",
+      "out_file": "cases/06_func_combat_loss_path.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Low rolls lose, HP drains and loot still applies"
+    },
+    {
+      "id": "07_func_loot_cap",
+      "tag": "functional",
+      "in_file": "cases/07_func_loot_cap.in",
+      "out_file": "cases/07_func_loot_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chest amounts are capped by dungeon depth"
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollbacks restore snapshots then branch onward"
+    },
+    {
+      "id": "09_func_filter_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_sort_ties.in",
+      "out_file": "cases/09_func_filter_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter/sort variants including limit and tie-breaks"
+    },
+    {
+      "id": "10_func_report_modes",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_modes.in",
+      "out_file": "cases/10_func_report_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All five REPORT modes over a five-hero party"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty room: zero heroes in every report mode"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact attack==monster and amount==cap boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-range numeric probes"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single hero then identical-class tie group"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase quit short-circuits trailing commands"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-INIT guards, HP floor loop and rollback break"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad verbs, missing '=', duplicates, bad ints and enums"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, future rollbacks and bad filters recover cleanly"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 randomized deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six eras of recruit/explore/fight/loot/rollback churn"
+    }
+  ]
+}

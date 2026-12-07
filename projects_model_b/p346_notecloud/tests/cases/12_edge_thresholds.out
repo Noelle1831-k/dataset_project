@@ -1,0 +1,21 @@
+OK NB 1 limits private
+OK NOTE 1 nb=1 title=Zero tags=- words=0 pinned=0 rev=1
+OK NOTE 2 nb=1 title=Max tags=top words=100000 pinned=1 rev=1
+OK NOTE 3 nb=1 title=Near tags=top words=99999 pinned=0 rev=1
+OK FILTER 1
+N 2 Max top 100000 1
+OK FILTER 1
+N 1 Zero - 0 0
+OK FILTER 1
+N 2 Max top 100000 1
+OK FILTER 2
+N 3 Near top 99999 0
+N 1 Zero - 0 0
+OK FILTER 3
+N 2 Max top 100000 1
+N 3 Near top 99999 0
+N 1 Zero - 0 0
+ERR VALUE
+ERR VALUE
+ERR VALUE
+OK REPORT nb=ALL notes=3 words=199999 mean=66666 median=99999 pinned=1 top_tag=top ntags=1 rev=4

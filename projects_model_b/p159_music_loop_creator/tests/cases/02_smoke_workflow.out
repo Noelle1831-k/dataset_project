@@ -1,0 +1,14 @@
+OK DEFINE beat instrument=drum tempo=100 steps=8 hits=0
+OK DEFINE low instrument=bass tempo=90 steps=4 hits=0
+OK PLACE beat step=1 note=36 vel=100 hits=1
+OK PLACE low step=0 note=40 vel=120 hits=1
+OK UPDATE beat tempo=100 steps=16 hits=1
+OK CLEAR low step=0 hits=0
+LOOP beat instrument=drum tempo=100 steps=16 hits=1 density_bp=625 energy=100
+LOOP low instrument=bass tempo=90 steps=4 hits=0 density_bp=0 energy=0
+TOTAL 2
+REPORT loops=2 hits=1 avg_tempo=95 median_tempo=95 avg_density_bp=312
+TOP_ENERGY beat 100
+OK ROLLBACK n=1 depth=5
+REPORT loops=2 hits=1 avg_tempo=95 median_tempo=95 avg_density_bp=312
+TOP_ENERGY beat 100

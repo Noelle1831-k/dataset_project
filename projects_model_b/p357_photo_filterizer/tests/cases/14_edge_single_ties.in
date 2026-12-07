@@ -1,0 +1,12 @@
+LOAD id=solo pixels=5000
+APPLY id=solo filter=sepia intensity=50
+FILTER filter=sepia min=50 max=50
+LOAD id=tie_a pixels=20000
+LOAD id=tie_b pixels=20000
+LOAD id=tie_c pixels=20000
+APPLY id=tie_c filter=bw intensity=50
+APPLY id=tie_a filter=bw intensity=50
+APPLY id=tie_b filter=bw intensity=50
+FILTER mode=leaderboard top=4
+REPORT
+EXIT

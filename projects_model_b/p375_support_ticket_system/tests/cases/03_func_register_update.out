@@ -1,0 +1,12 @@
+OK REGISTER id=A1 score=30 status=OPEN
+OK REGISTER id=B2 score=95 status=OPEN
+OK REGISTER id=C3 score=100 status=OPEN
+OK UPDATE id=A1 score=50 status=OPEN updates=1
+ERR SYNTAX
+OK UPDATE id=C3 score=110 status=WORKING updates=1
+OK INSPECT id=A1 agent=ann2 priority=2 category=account status=OPEN updates=1 score=50 threshold=0
+OK INSPECT id=B2 agent=ben priority=4 category=feature status=OPEN updates=0 score=95 threshold=4
+OK FILTER count=3 avg=85 max=110 median=95
+TICKET id=A1 agent=ann2 priority=2 category=account status=OPEN updates=1 score=50
+TICKET id=B2 agent=ben priority=4 category=feature status=OPEN updates=0 score=95
+TICKET id=C3 agent=cid priority=5 category=other status=WORKING updates=1 score=110

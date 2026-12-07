@@ -1,0 +1,11 @@
+LOAD id=large pixels=10000
+APPLY id=large filter=artistic intensity=90
+LOAD id=tiny pixels=9999
+APPLY id=tiny filter=artistic intensity=10
+APPLY id=tiny filter=bw intensity=100
+LOAD id=sepia pixels=50000
+APPLY id=sepia filter=sepia intensity=45
+APPLY id=large filter=vintage intensity=89
+FILTER filter=artistic order=score
+FILTER filter=bw min=90 max=100
+EXIT

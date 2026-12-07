@@ -1,0 +1,17 @@
+OK LOAD id=solo pixels=5000 filter=none intensity=0
+OK APPLY id=solo filter=sepia intensity=50 revision=1
+RESULT count=1
+PHOTO id=solo filter=sepia intensity=50 pixels=5000 score=403 revisions=1
+OK LOAD id=tie_a pixels=20000 filter=none intensity=0
+OK LOAD id=tie_b pixels=20000 filter=none intensity=0
+OK LOAD id=tie_c pixels=20000 filter=none intensity=0
+OK APPLY id=tie_c filter=bw intensity=50 revision=1
+OK APPLY id=tie_a filter=bw intensity=50 revision=1
+OK APPLY id=tie_b filter=bw intensity=50 revision=1
+RANKED count=4
+RANK rank=1 id=tie_a score=553 revisions=1
+RANK rank=2 id=tie_b score=553 revisions=1
+RANK rank=3 id=tie_c score=553 revisions=1
+RANK rank=4 id=solo score=403 revisions=1
+REPORT photos=4 edited=4 rollbacks=0 mean_intensity_bp=5000 median_intensity=50 p90_intensity=50 total_pixels=65000 top_filter=bw history=4
+OK BYE

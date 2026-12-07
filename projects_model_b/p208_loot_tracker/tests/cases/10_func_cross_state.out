@@ -1,0 +1,22 @@
+OK REGISTER id=blade total=1
+OK TICK now=9
+OK REGISTER id=elixir total=2
+OK REGISTER id=helm total=3
+OK FILTER count=1
+ITEM id=helm cat=ARMOR qty=1 value=320 expires=9 status=EXPIRED
+OK UPDATE id=helm qty=1 value=320 expires=20
+OK FILTER count=0
+OK UPDATE id=blade qty=6 value=640 expires=0
+OK ROLLBACK n=1 total=3
+OK INSPECT id=blade cat=WEAPON qty=2 value=640 expires=0 status=ACTIVE total=1280
+OK LEADERBOARD k=3 shown=3
+RANK pos=1 id=blade score=1280
+RANK pos=2 id=helm score=320
+RANK pos=3 id=elixir score=150
+OK REMOVE id=elixir total=2
+OK TICK now=20
+OK FILTER count=1
+ITEM id=helm cat=ARMOR qty=1 value=320 expires=20 status=EXPIRED
+OK REPORT count=2 qty=3 value=960 mean=480 median=480 p90=320 expired=1 active=1
+OK ROLLBACK n=1 total=3
+OK REPORT count=3 qty=8 value=990 mean=330 median=320 p90=320 expired=2 active=1

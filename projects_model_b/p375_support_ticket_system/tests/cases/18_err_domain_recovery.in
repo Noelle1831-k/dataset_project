@@ -1,0 +1,18 @@
+UPDATE id=missing status=WORKING
+REMOVE id=missing
+ROLLBACK
+REGISTER id=U1 agent=uma priority=2 category=account
+REGISTER id=U1 agent=uma priority=2 category=account
+UPDATE id=U1 status=CLOSED
+UPDATE id=U1 status=WORKING
+UPDATE id=U1 status=WORKING
+UPDATE id=U1 status=RESOLVED
+UPDATE id=U1 status=CLOSED
+UPDATE id=U1 status=WORKING
+UPDATE id=U1 agent=uma2
+FILTER category=nope
+INSPECT id=U1
+ROLLBACK steps=3
+INSPECT id=U1
+REMOVE id=U1
+ROLLBACK

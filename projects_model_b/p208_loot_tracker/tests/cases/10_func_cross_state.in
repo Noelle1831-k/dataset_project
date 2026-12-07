@@ -1,0 +1,18 @@
+REGISTER id=blade cat=WEAPON qty=2 value=640
+TICK n=9
+REGISTER id=elixir cat=POTION qty=5 value=30 expires=12
+REGISTER id=helm cat=ARMOR qty=1 value=320 expires=9
+FILTER status=EXPIRED
+UPDATE id=helm expires=20
+FILTER status=EXPIRED
+UPDATE id=blade qty=6
+ROLLBACK n=1
+INSPECT id=blade
+LEADERBOARD k=3 by=total
+REMOVE id=elixir
+TICK n=11
+FILTER status=EXPIRED
+REPORT
+ROLLBACK n=1
+REPORT
+EXIT

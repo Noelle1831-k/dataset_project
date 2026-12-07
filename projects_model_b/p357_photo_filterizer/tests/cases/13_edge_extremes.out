@@ -1,0 +1,12 @@
+OK LOAD id=minimal pixels=1 filter=none intensity=0
+OK LOAD id=maximal pixels=1000000 filter=none intensity=0
+ERR RANGE
+ERR RANGE
+ERR ARG
+OK APPLY id=minimal filter=bw intensity=0 revision=1
+OK APPLY id=maximal filter=artistic intensity=100 revision=1 alert=high
+ERR RANGE
+OK UPDATE id=minimal filter=bw intensity=0 revision=2
+INSPECT id=maximal pixels=1000000 filter=artistic intensity=100 revisions=1 score=10703
+REPORT photos=2 edited=3 rollbacks=0 mean_intensity_bp=5000 median_intensity=0 p90_intensity=0 total_pixels=1000001 top_filter=artistic history=3
+OK BYE

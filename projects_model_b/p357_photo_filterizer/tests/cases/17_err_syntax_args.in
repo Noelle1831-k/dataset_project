@@ -1,0 +1,13 @@
+LOAD id=foo
+LOAD id=foo pixels=12 junk
+LOAD id=foo pixels=12 pixels=13
+LOAD id=foo pixels=0012
+LOAD id=bad! pixels=10
+APPLY id=foo
+APPLY id=foo filter=clown intensity=10
+FILTER mode=other top=1
+FILTER filter=bw min=9 max=4
+LOAD id=ok pixels=25
+APPLY id=ok filter=bw intensity=20
+INSPECT id=ok
+EXIT

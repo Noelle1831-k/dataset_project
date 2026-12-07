@@ -1,0 +1,10 @@
+LOAD id=sky pixels=120000
+LOAD id=sand pixels=80000
+APPLY id=sky filter=sepia intensity=35
+APPLY id=sand filter=vintage intensity=70
+UPDATE id=sky intensity=80
+ROLLBACK id=sand
+FILTER filter=sepia
+FILTER mode=leaderboard top=2
+REPORT
+EXIT

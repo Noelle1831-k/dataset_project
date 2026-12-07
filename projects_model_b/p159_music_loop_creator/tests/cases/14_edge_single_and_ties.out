@@ -1,0 +1,20 @@
+OK DEFINE aa instrument=pad tempo=80 steps=4 hits=0
+OK DEFINE bb instrument=bass tempo=100 steps=8 hits=0
+OK DEFINE cc instrument=drum tempo=120 steps=4 hits=0
+OK PLACE aa step=3 note=64 vel=50 hits=1
+OK PLACE cc step=0 note=36 vel=100 hits=1
+REPORT aa instrument=pad tempo=80 steps=4 hits=1 density_bp=2500 energy=50
+CELL 3 note=64 vel=50
+STATS mean_note=64 peak=50 span=0
+END aa
+REPORT bb instrument=bass tempo=100 steps=8 hits=0 density_bp=0 energy=0
+STATS mean_note=0 peak=0 span=0
+END bb
+REPORT loops=3 hits=2 avg_tempo=100 median_tempo=100 avg_density_bp=1666
+TOP_ENERGY cc 100
+LOOP cc instrument=drum tempo=120 steps=4 hits=1 density_bp=2500 energy=100
+LOOP aa instrument=pad tempo=80 steps=4 hits=1 density_bp=2500 energy=50
+LOOP bb instrument=bass tempo=100 steps=8 hits=0 density_bp=0 energy=0
+TOTAL 3
+LOOP aa instrument=pad tempo=80 steps=4 hits=1 density_bp=2500 energy=50
+TOTAL 1

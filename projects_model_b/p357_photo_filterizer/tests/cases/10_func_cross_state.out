@@ -1,0 +1,18 @@
+OK LOAD id=a pixels=22222 filter=none intensity=0
+OK LOAD id=b pixels=33333 filter=none intensity=0
+OK LOAD id=c pixels=44444 filter=none intensity=0
+OK APPLY id=a filter=bw intensity=10 revision=1
+OK APPLY id=b filter=sepia intensity=40 revision=1
+OK APPLY id=c filter=artistic intensity=80 revision=1
+OK UPDATE id=a filter=bw intensity=90 revision=2 alert=high
+OK UPDATE id=c filter=artistic intensity=0 revision=2
+OK ROLLBACK id=b filter=none intensity=0 revision=0
+RESULT count=0
+RANKED count=3
+RANK rank=1 id=a score=858 revisions=2
+RANK rank=2 id=c score=450 revisions=2
+RANK rank=3 id=b score=333 revisions=0
+REPORT photos=3 edited=5 rollbacks=1 mean_intensity_bp=3000 median_intensity=0 p90_intensity=0 total_pixels=99999 top_filter=artistic history=4
+INSPECT id=a pixels=22222 filter=bw intensity=90 revisions=2 score=858
+INSPECT id=c pixels=44444 filter=artistic intensity=0 revisions=2 score=450
+OK BYE

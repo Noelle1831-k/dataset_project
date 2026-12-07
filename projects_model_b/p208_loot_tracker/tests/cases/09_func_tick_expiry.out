@@ -1,0 +1,26 @@
+OK REGISTER id=zero total=1
+OK REGISTER id=now total=2
+OK REGISTER id=after total=3
+OK REGISTER id=far total=4
+OK TICK now=0
+OK FILTER count=4
+ITEM id=after cat=MISC qty=1 value=30 expires=6 status=ACTIVE
+ITEM id=far cat=MISC qty=1 value=40 expires=30 status=ACTIVE
+ITEM id=now cat=MISC qty=1 value=20 expires=5 status=ACTIVE
+ITEM id=zero cat=MISC qty=1 value=10 expires=0 status=ACTIVE
+OK TICK now=5
+OK FILTER count=1
+ITEM id=now cat=MISC qty=1 value=20 expires=5 status=EXPIRED
+OK FILTER count=3
+ITEM id=after cat=MISC qty=1 value=30 expires=6 status=ACTIVE
+ITEM id=far cat=MISC qty=1 value=40 expires=30 status=ACTIVE
+ITEM id=zero cat=MISC qty=1 value=10 expires=0 status=ACTIVE
+OK REPORT count=4 qty=4 value=100 mean=25 median=25 p90=30 expired=1 active=3
+OK TICK now=6
+OK FILTER count=2
+ITEM id=after cat=MISC qty=1 value=30 expires=6 status=EXPIRED
+ITEM id=now cat=MISC qty=1 value=20 expires=5 status=EXPIRED
+OK INSPECT id=now cat=MISC qty=1 value=20 expires=5 status=EXPIRED total=20
+OK ROLLBACK n=2 total=2
+OK FILTER count=1
+ITEM id=now cat=MISC qty=1 value=20 expires=5 status=EXPIRED

@@ -1,0 +1,12 @@
+DEFINE id=a instrument=drum tempo=120 steps=8
+DEFINE id=a instrument=bass tempo=90 steps=4
+PLACE id=missing step=0 note=60 vel=50
+PLACE id=a step=8 note=60 vel=50
+PLACE id=a step=0 note=128 vel=50
+PLACE id=a step=0 note=60 vel=0
+UPDATE id=a
+UPDATE id=a steps=6
+DEFINE id=bad instrument=flute tempo=120 steps=4
+ROLLBACK n=9
+FILTER sort=id top=5
+REPORT id=a

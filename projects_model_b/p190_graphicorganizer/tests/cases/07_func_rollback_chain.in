@@ -1,0 +1,12 @@
+ADD id=r1 kind=shape x=2 y=2 w=8 h=8 layer=1 style=flat
+ADD id=r2 kind=icon x=20 y=2 w=8 h=8 layer=2 style=flat
+UPDATE id=r1 w=9
+UPDATE id=r1 w=10
+REMOVE id=r2
+ROLLBACK steps=2
+FILTER sort=id
+ROLLBACK steps=2
+FILTER sort=id
+ROLLBACK steps=1
+STATS
+EXIT

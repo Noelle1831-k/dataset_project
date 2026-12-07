@@ -1,0 +1,11 @@
+OK LOAD id=one pixels=9000 filter=none intensity=0
+OK LOAD id=two pixels=15000 filter=none intensity=0
+OK APPLY id=one filter=sepia intensity=25 revision=1
+OK APPLY id=two filter=artistic intensity=95 revision=1 alert=high
+OK UPDATE id=two filter=artistic intensity=65 revision=2
+OK ROLLBACK id=two filter=artistic intensity=95 revision=1
+RESULT count=1
+PHOTO id=two filter=artistic intensity=95 pixels=15000 score=818 revisions=1
+REPORT photos=2 edited=3 rollbacks=1 mean_intensity_bp=6000 median_intensity=25 p90_intensity=25 total_pixels=24000 top_filter=artistic history=2
+INSPECT id=two pixels=15000 filter=artistic intensity=95 revisions=1 score=818
+OK BYE

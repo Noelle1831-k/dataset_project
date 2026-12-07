@@ -1,0 +1,10 @@
+LOAD id=one pixels=9000
+LOAD id=two pixels=15000
+APPLY id=one filter=sepia intensity=25
+APPLY id=two filter=artistic intensity=95
+UPDATE id=two intensity=65
+ROLLBACK id=two
+FILTER filter=artistic min=90
+REPORT
+INSPECT id=two
+EXIT
