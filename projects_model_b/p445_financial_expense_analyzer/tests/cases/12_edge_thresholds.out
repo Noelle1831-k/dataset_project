@@ -1,0 +1,22 @@
+OK BUDGET b899 1000
+OK BUDGET b900 1000
+OK BUDGET b1000 1000
+OK BUDGET b1001 1000
+OK BUDGET zero 0
+OK REGISTER a
+OK REGISTER b
+OK REGISTER c
+OK REGISTER d
+OK REGISTER z
+CATEGORY b1000 spent=1000 budget=1000 used_bps=10000 status=WATCH
+CATEGORY b1001 spent=1001 budget=1000 used_bps=10010 status=OVER
+CATEGORY b899 spent=899 budget=1000 used_bps=8990 status=OK
+CATEGORY b900 spent=900 budget=1000 used_bps=9000 status=WATCH
+CATEGORY zero spent=0 budget=0 used_bps=0 status=OK
+TOTAL spent=3800 budget=4000 remaining=200 entries=5 categories=5
+ALERT b1001 over=1
+TIP b1001 trim=1
+RANK 1 b1001 1001
+RANK 2 b1000 1000
+RANK 3 b900 900
+BYE

@@ -1,0 +1,24 @@
+OK REGISTER id=one limit=10000 spent=0
+OK REGISTER id=two limit=30000 spent=0
+OK REGISTER id=three limit=5000 spent=0
+OK SPEND id=one amount=9999 spent=9999 remaining=1 util=9999 status=NEAR
+OK SPEND id=one amount=1 spent=10000 remaining=0 util=10000 status=NEAR
+OK SPEND id=one amount=500 spent=10500 remaining=-500 util=10500 status=OVER
+ALERT over id=one over_by=500
+OK SPEND id=one amount=500 spent=11000 remaining=-1000 util=11000 status=OVER
+OK SPEND id=two amount=31000 spent=31000 remaining=-1000 util=10333 status=OVER
+ALERT over id=two over_by=1000
+OK SPEND id=three amount=5000 spent=5000 remaining=0 util=10000 status=NEAR
+OK SPEND id=three amount=1 spent=5001 remaining=-1 util=10002 status=OVER
+ALERT over id=three over_by=1
+SUMMARY envelopes=3 limit=45000 spent=47001 remaining=-2001 util=10444 over=3 near=0 alerts=3
+STATS mean=15667 median=11000 p90=31000 max=31000 min=5001
+TOP k=1 id=one util=11000 spent=11000
+TOP k=2 id=two util=10333 spent=31000
+TOP k=3 id=three util=10002 spent=5001
+OK ROLLBACK steps=3 envelopes=3 depth=7
+SUMMARY envelopes=3 limit=45000 spent=11000 remaining=34000 util=2444 over=1 near=0 alerts=1
+STATS mean=3666 median=0 p90=11000 max=11000 min=0
+TOP k=1 id=one util=11000 spent=11000
+TOP k=2 id=three util=0 spent=0
+TOP k=3 id=two util=0 spent=0

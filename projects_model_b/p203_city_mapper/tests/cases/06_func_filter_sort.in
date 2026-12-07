@@ -1,0 +1,14 @@
+REGISTER entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S2 zone=1 hub=0
+REGISTER entity=station id=S3 zone=1 hub=0
+REGISTER entity=station id=S4 zone=1 hub=0
+REGISTER entity=route id=R01 from=S1 to=S2 mode=bus minutes=20 distance=4000 fare=500 emission=800 traffic=0
+REGISTER entity=route id=R02 from=S1 to=S3 mode=rail minutes=20 distance=9000 fare=100 emission=400 traffic=0
+REGISTER entity=route id=R03 from=S2 to=S4 mode=bus minutes=35 distance=6000 fare=50 emission=900 traffic=0
+REGISTER entity=route id=R04 from=S3 to=S4 mode=walk minutes=20 distance=1000 fare=0 emission=0 traffic=0
+REGISTER entity=route id=R05 from=S1 to=S4 mode=cycle minutes=45 distance=8000 fare=30 emission=100 traffic=0
+FILTER sort=fare limit=3
+FILTER sort=minutes order=desc limit=4
+FILTER min_minutes=20 max_minutes=20 sort=id
+FILTER min_fare=50 max_fare=500 sort=distance order=desc
+EXIT

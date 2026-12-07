@@ -1,0 +1,18 @@
+OK INIT name=frontier round=1 count=0
+OK REGISTER id=s1 count=1
+OK REGISTER id=s2 count=2
+OK REGISTER id=s3 count=3
+FILTER count=3
+ROW id=s1 faction=S terrain=plain troops=1 supply=199 intel=0 score=602 status=strained
+ROW id=s2 faction=S terrain=plain troops=1 supply=200 intel=0 score=605 status=ready
+ROW id=s3 faction=S terrain=plain troops=1 supply=201 intel=0 score=608 status=ready
+ERR STATE
+OK ADVANCE id=s1 op=fortify amount=10 round=2 score=692 status=strained
+OK ADVANCE id=s2 op=recon amount=10 round=3 score=596 status=strained
+FILTER count=2
+ROW id=s1 faction=S terrain=plain troops=31 supply=179 intel=0 score=692 status=strained
+ROW id=s2 faction=S terrain=plain troops=1 supply=195 intel=3 score=596 status=strained
+RANK count=3
+RANK pos=1 id=s1 faction=S score=692
+RANK pos=2 id=s3 faction=S score=608
+RANK pos=3 id=s2 faction=S score=596

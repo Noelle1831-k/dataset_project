@@ -1,0 +1,17 @@
+OK REGISTERED type=station id=S1
+OK REGISTERED type=station id=S2
+OK REGISTERED type=station id=S3
+OK REGISTERED type=station id=S4
+OK REGISTERED type=route id=R1
+OK REGISTERED type=route id=R2
+OK REGISTERED type=route id=R3
+OK REMOVED id=S2 cascaded=2
+FILTER count=1
+ROUTE id=R3 from=S3 to=S4 mode=rail minutes=8 traffic=0 status=open fare=200 distance=1800 emission=250
+REPORT routes=1 stations=3 avg_min=8 median_min=8 p90_min=8 total_fare=200 total_distance=1800 emission=250
+OK ROLLBACK steps=1
+FILTER count=3
+ROUTE id=R1 from=S1 to=S2 mode=walk minutes=9 traffic=0 status=open fare=0 distance=900 emission=10
+ROUTE id=R2 from=S2 to=S3 mode=bus minutes=14 traffic=0 status=open fare=120 distance=2200 emission=300
+ROUTE id=R3 from=S3 to=S4 mode=rail minutes=8 traffic=0 status=open fare=200 distance=1800 emission=250
+REPORT routes=3 stations=4 avg_min=10 median_min=9 p90_min=14 total_fare=320 total_distance=4900 emission=560

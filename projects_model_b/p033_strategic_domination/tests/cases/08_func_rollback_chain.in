@@ -1,0 +1,11 @@
+INIT name=replay
+REGISTER id=a faction=A terrain=plain troops=100 supply=100
+UPDATE id=a troops=200
+ADVANCE id=a op=fortify amount=50
+REGISTER id=b faction=B terrain=hill troops=300 supply=300
+ROLLBACK steps=2
+REPORT scope=state
+REPORT scope=filter sort=id
+ROLLBACK steps=1
+ROLLBACK steps=1
+REPORT scope=inspect id=a

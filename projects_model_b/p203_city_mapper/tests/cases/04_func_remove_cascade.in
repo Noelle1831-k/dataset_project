@@ -1,0 +1,14 @@
+REGISTER entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S2 zone=1 hub=0
+REGISTER entity=station id=S3 zone=1 hub=0
+REGISTER entity=station id=S4 zone=1 hub=0
+REGISTER entity=route id=R1 from=S1 to=S2 mode=walk minutes=9 distance=900 fare=0 emission=10 traffic=0
+REGISTER entity=route id=R2 from=S2 to=S3 mode=bus minutes=14 distance=2200 fare=120 emission=300 traffic=0
+REGISTER entity=route id=R3 from=S3 to=S4 mode=rail minutes=8 distance=1800 fare=200 emission=250 traffic=0
+REMOVE id=S2
+FILTER
+REPORT scope=network
+ROLLBACK steps=1
+FILTER
+REPORT scope=network
+EXIT

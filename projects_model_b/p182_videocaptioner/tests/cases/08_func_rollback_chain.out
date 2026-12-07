@@ -1,0 +1,13 @@
+OK REGISTER track=chain lang=EN duration_ms=8000 order=1
+OK CAPTION track=chain start=0 end=500 conf=1000 cues=1
+OK CAPTION track=chain start=500 end=1200 conf=2000 cues=2
+OK UPDATE track=chain start=0 end=500 conf=9000 cues=2
+OK REMOVE track=chain start=500 cues=1
+OK CAPTION track=chain start=1200 end=2000 conf=3000 cues=2
+OK ROLLBACK steps=3 journal=3 tracks=1 cues=3
+OK FILTER matched=2 shown=2
+CUE track=chain start=500 end=1200 dur=700 conf=2000 size=20 color=YELLOW text=b
+CUE track=chain start=0 end=500 dur=500 conf=1000 size=10 color=WHITE text=a
+OK ROLLBACK steps=2 journal=1 tracks=1 cues=1
+OK REPORT track=chain lang=EN duration_ms=8000 cues=0 total_duration_ms=0 avg_conf=0 median_conf=0 min_conf=0 max_conf=0
+OK ROLLBACK steps=1 journal=0 tracks=0 cues=1

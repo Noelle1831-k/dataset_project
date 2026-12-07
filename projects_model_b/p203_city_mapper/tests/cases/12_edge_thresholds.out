@@ -1,0 +1,16 @@
+OK REGISTERED type=station id=T1
+OK REGISTERED type=station id=T2
+OK REGISTERED type=route id=TMIN
+OK REGISTERED type=route id=TMAX
+FILTER count=1
+ROUTE id=TMAX from=T2 to=T1 mode=rail minutes=1440 traffic=0 status=open fare=100000 distance=100000 emission=100000
+FILTER count=1
+ROUTE id=TMIN from=T1 to=T2 mode=walk minutes=1 traffic=5000 status=open fare=0 distance=1 emission=0
+FILTER count=1
+ROUTE id=TMIN from=T1 to=T2 mode=walk minutes=1 traffic=5000 status=open fare=0 distance=1 emission=0
+OK UPDATED id=TMIN
+FILTER count=1
+ROUTE id=TMIN from=T1 to=T2 mode=walk minutes=2 traffic=0 status=open fare=0 distance=1 emission=0
+OK PLAN mode=fast cost=2 minutes=2 fare=0 hops=1 path=T1|TMIN|T2
+ERR ARG
+ERR ARG

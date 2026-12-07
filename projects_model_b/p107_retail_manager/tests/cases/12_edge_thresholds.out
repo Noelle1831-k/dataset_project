@@ -1,0 +1,14 @@
+OK INIT cash=5000 capacity=50 staff=0 day=0
+OK STOCK sku=edge stock=50 cash=4950
+ERR CAPACITY
+FILTER count=1
+ITEM sku=edge price=50 stock=50 sold=0
+ERR RANGE
+OK TICK day=1 sold=0 revenue=0 profit=-1000 cash=3950
+OK TICK day=2 sold=50 revenue=2500 profit=-58550 cash=-54600
+ALERT low_cash
+ALERT low_stock
+OK ROLLBACK day=0 cash=5000 stock=0 cursor=0
+ERR EMPTY
+REPORT day=0 cash=5000 stock=0 revenue=0 profit=0 margin_bps=0 sold=0 median_price=0 top_sku=-
+BYE

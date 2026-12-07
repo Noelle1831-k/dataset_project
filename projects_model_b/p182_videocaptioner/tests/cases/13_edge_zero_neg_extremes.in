@@ -1,0 +1,13 @@
+REGISTER id=badzero lang=EN duration_ms=0
+REGISTER id=badneg lang=EN duration_ms=-1
+REGISTER id=badbig lang=EN duration_ms=100000001
+REGISTER id=ok lang=EN duration_ms=10
+CAPTION track=ok start=-1 end=3 text=neg size=10 color=WHITE confidence=5000
+CAPTION track=ok start=0 end=0 text=zero size=10 color=WHITE confidence=5000
+CAPTION track=ok start=0 end=11 text=long size=10 color=WHITE confidence=5000
+CAPTION track=ok start=0 end=1 text=fine size=10 color=WHITE confidence=10001
+UPDATE track=ok start=0 
+ROLLBACK steps=0
+ROLLBACK steps=99999999999
+FILTER limit=0
+EXIT

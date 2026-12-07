@@ -1,0 +1,34 @@
+OK REGISTER id=aa limit=10000 spent=0
+OK REGISTER id=bb limit=20000 spent=0
+OK REGISTER id=cc limit=30000 spent=0
+OK REGISTER id=dd limit=10000 spent=0
+OK SPEND id=aa amount=9000 spent=9000 remaining=1000 util=9000 status=NEAR
+OK SPEND id=bb amount=18000 spent=18000 remaining=2000 util=9000 status=NEAR
+OK SPEND id=cc amount=27000 spent=27000 remaining=3000 util=9000 status=NEAR
+OK SPEND id=dd amount=9500 spent=9500 remaining=500 util=9500 status=NEAR
+SUMMARY envelopes=4 limit=70000 spent=63500 remaining=6500 util=9071 over=0 near=4 alerts=0
+STATS mean=15875 median=13750 p90=27000 max=27000 min=9000
+TOP k=1 id=dd util=9500 spent=9500
+TOP k=2 id=aa util=9000 spent=9000
+TOP k=3 id=bb util=9000 spent=18000
+OK FILTER mode=NEAR min=0 max=100000 count=4
+ROW id=dd limit=10000 spent=9500 util=9500 status=NEAR
+ROW id=aa limit=10000 spent=9000 util=9000 status=NEAR
+ROW id=bb limit=20000 spent=18000 util=9000 status=NEAR
+ROW id=cc limit=30000 spent=27000 util=9000 status=NEAR
+OK REMOVE id=dd limit=10000 spent=9500
+SUMMARY envelopes=3 limit=60000 spent=54000 remaining=6000 util=9000 over=0 near=3 alerts=0
+STATS mean=18000 median=18000 p90=27000 max=27000 min=9000
+TOP k=1 id=aa util=9000 spent=9000
+TOP k=2 id=bb util=9000 spent=18000
+TOP k=3 id=cc util=9000 spent=27000
+OK FILTER mode=NEAR min=0 max=100000 count=3
+ROW id=aa limit=10000 spent=9000 util=9000 status=NEAR
+ROW id=bb limit=20000 spent=18000 util=9000 status=NEAR
+ROW id=cc limit=30000 spent=27000 util=9000 status=NEAR
+OK ROLLBACK steps=1 envelopes=4 depth=8
+SUMMARY envelopes=4 limit=70000 spent=63500 remaining=6500 util=9071 over=0 near=4 alerts=0
+STATS mean=15875 median=13750 p90=27000 max=27000 min=9000
+TOP k=1 id=dd util=9500 spent=9500
+TOP k=2 id=aa util=9000 spent=9000
+TOP k=3 id=bb util=9000 spent=18000

@@ -1,0 +1,12 @@
+REGISTER id=chain lang=EN duration_ms=8000
+CAPTION track=chain start=0 end=500 text=a size=10 color=WHITE confidence=1000
+CAPTION track=chain start=500 end=1200 text=b size=20 color=YELLOW confidence=2000
+UPDATE track=chain start=0 confidence=9000
+REMOVE track=chain start=500
+CAPTION track=chain start=1200 end=2000 text=c size=30 color=CYAN confidence=3000
+ROLLBACK steps=3
+FILTER track=chain sort=start
+ROLLBACK steps=2
+REPORT track=chain
+ROLLBACK steps=1
+EXIT

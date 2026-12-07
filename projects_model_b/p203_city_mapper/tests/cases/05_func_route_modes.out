@@ -1,0 +1,16 @@
+OK REGISTERED type=station id=S1
+OK REGISTERED type=station id=S2
+OK REGISTERED type=route id=RW
+OK REGISTERED type=route id=RC
+OK REGISTERED type=route id=RB
+OK REGISTERED type=route id=RR
+FILTER count=1
+ROUTE id=RW from=S1 to=S2 mode=walk minutes=40 traffic=0 status=open fare=0 distance=2500 emission=50
+FILTER count=1
+ROUTE id=RC from=S1 to=S2 mode=cycle minutes=20 traffic=0 status=open fare=0 distance=3000 emission=20
+FILTER count=1
+ROUTE id=RB from=S1 to=S2 mode=bus minutes=15 traffic=0 status=open fare=220 distance=4500 emission=500
+FILTER count=1
+ROUTE id=RR from=S1 to=S2 mode=rail minutes=8 traffic=0 status=open fare=400 distance=5200 emission=300
+REPORT routes=1 stations=2 avg_min=15 median_min=15 p90_min=15 total_fare=220 total_distance=4500 emission=500
+OK PLAN mode=cheap cost=0 minutes=20 fare=0 hops=1 path=S1|RC|S2

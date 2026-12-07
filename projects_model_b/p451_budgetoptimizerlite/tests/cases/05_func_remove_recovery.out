@@ -1,0 +1,17 @@
+OK REGISTER id=save limit=70000 spent=0
+OK SPEND id=save amount=35000 spent=35000 remaining=35000 util=5000 status=OK
+OK REMOVE id=save limit=70000 spent=35000
+ERR NO_ID save
+OK REGISTER id=save limit=90000 spent=0
+OK SPEND id=save amount=10000 spent=10000 remaining=80000 util=1111 status=OK
+OK FILTER mode=ALL min=0 max=100000 count=1
+ROW id=save limit=90000 spent=10000 util=1111 status=OK
+OK ROLLBACK steps=1 envelopes=1 depth=4
+OK FILTER mode=ALL min=0 max=100000 count=1
+ROW id=save limit=90000 spent=0 util=0 status=OK
+OK ROLLBACK steps=1 envelopes=0 depth=3
+OK FILTER mode=ALL min=0 max=100000 count=0
+OK ROLLBACK steps=1 envelopes=1 depth=2
+SUMMARY envelopes=1 limit=70000 spent=35000 remaining=35000 util=5000 over=0 near=0 alerts=0
+STATS mean=35000 median=35000 p90=35000 max=35000 min=35000
+TOP k=1 id=save util=5000 spent=35000

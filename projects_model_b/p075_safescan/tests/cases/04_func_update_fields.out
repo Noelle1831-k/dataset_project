@@ -1,0 +1,12 @@
+OK REGISTER U1 CLEAN
+OK UPDATE U1 size 4096 CLEAN
+OK UPDATE U1 risk 8200 INFECTED
+OK UPDATE U1 quarantine 1 QUARANTINED
+id=U1 path=/var/a.dat size=4096 risk=8200 status=QUARANTINED quarantine=1 digest=e217ac drift=1
+OK UPDATE U1 path /var/moved.dat QUARANTINED
+id=U1 path=/var/moved.dat size=4096 risk=8200 status=QUARANTINED quarantine=1 digest=e217ac drift=1
+ERR NOCHANGE
+OK UPDATE U1 risk 3000 QUARANTINED
+id=U1 path=/var/moved.dat size=4096 risk=3000 status=QUARANTINED quarantine=1 digest=e217ac drift=1
+OK UPDATE U1 quarantine 0 CLEAN
+U1 CLEAN 3000 4096 /var/moved.dat

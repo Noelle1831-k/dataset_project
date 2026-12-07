@@ -1,0 +1,20 @@
+OK REGISTER C1 CLEAN
+OK REGISTER C2 CLEAN
+OK UPDATE C1 risk 7700 INFECTED
+OK REMOVE C2
+OK UPDATE C1 quarantine 1 QUARANTINED
+C1 QUARANTINED 7700 11 /chain/a
+OK ROLLBACK 1 restored=1 depth=4
+id=C1 path=/chain/a size=11 risk=7700 status=INFECTED quarantine=0 digest=d371e3 drift=0
+OK ROLLBACK 2 restored=2 depth=2
+count=2
+clean=2 suspect=0 infected=0 quarantined=0
+meanrisk=1650
+medianrisk=1100
+p90risk=1100
+maxrisk=2200
+outliers=0
+drifted=0
+OK ROLLBACK 1 restored=1 depth=1
+C1 CLEAN 1100 11 /chain/a
+ERR JOURNAL

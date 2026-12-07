@@ -1,0 +1,10 @@
+REGISTER entity=station id=A zone=1 hub=0
+REGISTER entity=station id=B zone=2 hub=0
+REGISTER entity=route id=AB from=A to=B mode=rail minutes=12 distance=3000 fare=180 emission=400 traffic=0
+UPDATE id=AB minutes=15 status=closed
+FILTER status=closed
+UPDATE id=AB status=open traffic=1000
+PLAN from=A to=B preference=green
+ROLLBACK steps=1
+PLAN from=A to=B preference=green
+QUIT

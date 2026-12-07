@@ -1,0 +1,14 @@
+REGISTER id=aa lang=EN duration_ms=10000
+REGISTER id=bb lang=EN duration_ms=10000
+REGISTER id=cc lang=FR duration_ms=10000
+CAPTION track=aa start=0 end=500 text=aa0 size=10 color=WHITE confidence=3000
+CAPTION track=aa start=500 end=900 text=aa1 size=11 color=YELLOW confidence=3000
+CAPTION track=bb start=0 end=1200 text=bb0 size=12 color=CYAN confidence=7000
+CAPTION track=bb start=1200 end=1500 text=bb1 size=13 color=GREEN confidence=5000
+CAPTION track=cc start=0 end=1800 text=cc0 size=14 color=MAGENTA confidence=9000
+CAPTION track=cc start=1800 end=4000 text=cc1 size=15 color=WHITE confidence=1000
+FILTER lang=EN sort=track
+FILTER sort=end order=desc limit=4
+FILTER sort=conf order=asc min_conf=2001 max_conf=8999
+FILTER color=WHITE min_duration=500
+EXIT

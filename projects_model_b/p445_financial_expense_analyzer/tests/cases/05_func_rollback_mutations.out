@@ -1,0 +1,16 @@
+OK BUDGET misc 30000
+OK REGISTER a
+OK REGISTER b
+OK UPDATE a
+OK REMOVE b
+CATEGORY misc spent=3000 count=1 mean=3000 median=3000 p90=3000 max=3000
+EXPENSE a 3000 3 misc
+OK ROLLBACK 1 4
+CATEGORY misc spent=5000 count=2 mean=2500 median=2500 p90=3000 max=3000
+EXPENSE a 3000 3 misc
+EXPENSE b 2000 2 misc
+OK ROLLBACK 3 1
+CATEGORY misc spent=0 budget=30000 used_bps=0 status=OK
+TOTAL spent=0 budget=30000 remaining=30000 entries=0 categories=1
+RANK 1 misc 0
+BYE

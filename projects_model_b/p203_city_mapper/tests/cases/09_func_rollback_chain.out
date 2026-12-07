@@ -1,0 +1,16 @@
+OK REGISTERED type=station id=S1
+OK REGISTERED type=station id=S2
+OK REGISTERED type=station id=S3
+OK REGISTERED type=route id=R1
+OK REGISTERED type=route id=R2
+OK UPDATED id=R1
+OK REMOVED id=R1 cascaded=0
+OK ROLLBACK steps=1
+FILTER count=1
+ROUTE id=R1 from=S1 to=S2 mode=bus minutes=30 traffic=0 status=open fare=100 distance=1000 emission=100
+OK ROLLBACK steps=2
+FILTER count=1
+ROUTE id=R1 from=S1 to=S2 mode=bus minutes=10 traffic=0 status=open fare=100 distance=1000 emission=100
+ERR EMPTY
+REPORT routes=1 stations=3 avg_min=10 median_min=10 p90_min=10 total_fare=100 total_distance=1000 emission=100
+OK ROLLBACK steps=1

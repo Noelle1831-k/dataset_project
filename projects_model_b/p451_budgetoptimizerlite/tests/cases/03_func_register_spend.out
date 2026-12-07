@@ -1,0 +1,30 @@
+OK REGISTER id=rent limit=120000 spent=0
+OK REGISTER id=food limit=45000 spent=0
+OK REGISTER id=fun limit=15000 spent=0
+OK REGISTER id=transit limit=22000 spent=0
+OK REGISTER id=health limit=30000 spent=0
+OK REGISTER id=misc limit=8000 spent=0
+OK SPEND id=rent amount=60000 spent=60000 remaining=60000 util=5000 status=OK
+OK SPEND id=food amount=40500 spent=40500 remaining=4500 util=9000 status=NEAR
+OK SPEND id=fun amount=1500 spent=1500 remaining=13500 util=1000 status=OK
+OK SPEND id=transit amount=22000 spent=22000 remaining=0 util=10000 status=NEAR
+OK SPEND id=health amount=31000 spent=31000 remaining=-1000 util=10333 status=OVER
+ALERT over id=health over_by=1000
+OK SPEND id=misc amount=100 spent=100 remaining=7900 util=125 status=OK
+ERR DUP_ID rent
+OK SPEND id=food amount=1000 spent=41500 remaining=3500 util=9222 status=NEAR
+OK SPEND id=rent amount=60000 spent=120000 remaining=0 util=10000 status=NEAR
+OK SPEND id=health amount=500 spent=31500 remaining=-1500 util=10500 status=OVER
+ERR NO_ID ghost
+OK FILTER mode=ALL min=0 max=100000 count=6
+ROW id=health limit=30000 spent=31500 util=10500 status=OVER
+ROW id=rent limit=120000 spent=120000 util=10000 status=NEAR
+ROW id=transit limit=22000 spent=22000 util=10000 status=NEAR
+ROW id=food limit=45000 spent=41500 util=9222 status=NEAR
+ROW id=fun limit=15000 spent=1500 util=1000 status=OK
+ROW id=misc limit=8000 spent=100 util=125 status=OK
+SUMMARY envelopes=6 limit=240000 spent=216600 remaining=23400 util=9025 over=1 near=3 alerts=1
+STATS mean=36100 median=26750 p90=120000 max=120000 min=100
+TOP k=1 id=health util=10500 spent=31500
+TOP k=2 id=rent util=10000 spent=120000
+TOP k=3 id=transit util=10000 spent=22000

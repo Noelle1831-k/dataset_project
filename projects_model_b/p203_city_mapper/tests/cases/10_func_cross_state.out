@@ -1,0 +1,14 @@
+OK REGISTERED type=station id=S1
+OK REGISTERED type=station id=S2
+OK REGISTERED type=station id=S3
+OK REGISTERED type=route id=X1
+OK REGISTERED type=route id=X2
+OK UPDATED id=X1
+OK PLAN mode=fast cost=25 minutes=25 fare=530 hops=2 path=S1|X1|S2|X2|S3
+REPORT routes=2 stations=3 avg_min=11 median_min=9 p90_min=14 total_fare=530 total_distance=6000 emission=450
+OK UPDATED id=X2
+FILTER count=1
+ROUTE id=X1 from=S1 to=S2 mode=bus minutes=14 traffic=1200 status=open fare=180 distance=3100 emission=330
+OK ROLLBACK steps=2
+OK PLAN mode=cheap cost=560 minutes=23 fare=560 hops=2 path=S1|X1|S2|X2|S3
+REPORT routes=1 stations=3 avg_min=9 median_min=9 p90_min=9 total_fare=350 total_distance=2900 emission=120

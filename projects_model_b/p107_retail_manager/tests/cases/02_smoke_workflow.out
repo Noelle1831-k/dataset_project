@@ -1,0 +1,13 @@
+OK INIT cash=300000 capacity=2000 staff=4 day=0
+OK STOCK sku=milk stock=90 cash=294600
+OK STOCK sku=bread stock=160 cash=291800
+OK TICK day=1 sold=127 revenue=15680 profit=6460 cash=298260
+ALERT low_stock
+FILTER count=2
+ITEM sku=bread price=110 stock=0 sold=70
+ITEM sku=milk price=140 stock=33 sold=57
+OK ROLLBACK day=0 cash=291800 stock=160 cursor=2
+OK TICK day=1 sold=82 revenue=10100 profit=3800 cash=295600
+ALERT low_stock
+REPORT day=1 cash=295600 stock=78 revenue=10100 profit=3800 margin_bps=3762 sold=82 median_price=125 top_sku=bread
+BYE

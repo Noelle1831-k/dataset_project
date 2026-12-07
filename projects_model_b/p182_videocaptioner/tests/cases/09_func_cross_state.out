@@ -1,0 +1,14 @@
+OK REGISTER track=one lang=EN duration_ms=4000 order=1
+OK REGISTER track=two lang=EN duration_ms=4000 order=2
+OK CAPTION track=one start=0 end=500 conf=1000 cues=1
+OK CAPTION track=two start=0 end=500 conf=2000 cues=1
+OK UPDATE track=one start=0 end=500 conf=5000 cues=1
+OK UPDATE track=two start=0 end=500 conf=6000 cues=1
+OK REMOVE track=one start=0 cues=0
+OK FILTER matched=1 shown=1
+CUE track=two start=0 end=500 dur=500 conf=6000 size=16 color=CYAN text=t2
+OK ROLLBACK steps=4 journal=3 tracks=2 cues=3
+OK FILTER matched=1 shown=1
+CUE track=one start=0 end=500 dur=500 conf=1000 size=16 color=WHITE text=o
+OK REPORT track=one lang=EN duration_ms=4000 cues=1 total_duration_ms=500 avg_conf=1000 median_conf=1000 min_conf=1000 max_conf=1000
+CUE track=one start=0 end=500 dur=500 conf=1000 size=16 color=WHITE text=o

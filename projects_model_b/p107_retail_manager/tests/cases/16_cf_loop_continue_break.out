@@ -1,0 +1,12 @@
+OK INIT cash=100000 capacity=400 staff=1 day=0
+OK STOCK sku=ok stock=10 cash=99950
+ERR SYNTAX
+ERR ARG
+ERR ARG
+REPORT day=0 cash=99950 stock=10 revenue=0 profit=0 margin_bps=0 sold=0 median_price=20 top_sku=-
+OK TICK day=1 sold=10 revenue=200 profit=-1350 cash=98600
+ALERT low_stock
+OK ROLLBACK day=0 cash=99950 stock=10 cursor=1
+ERR RANGE
+REPORT day=0 cash=99950 stock=10 revenue=0 profit=0 margin_bps=0 sold=0 median_price=20 top_sku=-
+BYE

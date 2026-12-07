@@ -1,0 +1,10 @@
+REGISTER entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S2 zone=3 hub=1
+REGISTER entity=station id=S3 zone=5 hub=0
+REGISTER entity=route id=R1 from=S1 to=S2 mode=bus minutes=25 distance=5000 fare=250 emission=700 traffic=0
+UPDATE id=R1 minutes=12 traffic=250 status=closed fare=300 distance=4000 emission=200
+FILTER id=R1
+UPDATE id=R1 status=open
+FILTER id=R1 sort=fare
+UPDATE id=R1 emission=999
+EXIT

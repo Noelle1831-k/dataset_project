@@ -1,0 +1,338 @@
+REGISTER entity=station id=C01 zone=1 hub=0
+REGISTER entity=station id=C02 zone=1 hub=0
+REGISTER entity=station id=C03 zone=1 hub=0
+REGISTER entity=station id=C04 zone=1 hub=0
+REGISTER entity=station id=C05 zone=1 hub=0
+REGISTER entity=station id=C06 zone=1 hub=0
+REGISTER entity=station id=C07 zone=1 hub=0
+REGISTER entity=station id=C08 zone=1 hub=0
+REGISTER entity=station id=C09 zone=1 hub=0
+REGISTER entity=station id=C10 zone=1 hub=0
+REGISTER entity=station id=C11 zone=1 hub=0
+REGISTER entity=station id=C12 zone=1 hub=0
+REGISTER entity=route id=CR0001 from=C01 to=C03 mode=walk minutes=5 distance=1000 fare=0 emission=0 traffic=0
+REGISTER entity=route id=CR0002 from=C02 to=C08 mode=cycle minutes=6 distance=1013 fare=7 emission=11 traffic=0
+REGISTER entity=route id=CR0003 from=C03 to=C01 mode=bus minutes=7 distance=1026 fare=14 emission=22 traffic=0
+REGISTER entity=route id=CR0004 from=C04 to=C06 mode=rail minutes=8 distance=1039 fare=21 emission=33 traffic=0
+REGISTER entity=route id=CR0005 from=C05 to=C11 mode=walk minutes=9 distance=1052 fare=28 emission=44 traffic=0
+REGISTER entity=route id=CR0006 from=C06 to=C04 mode=cycle minutes=10 distance=1065 fare=35 emission=55 traffic=0
+REGISTER entity=route id=CR0007 from=C07 to=C09 mode=bus minutes=11 distance=1078 fare=42 emission=66 traffic=0
+REGISTER entity=route id=CR0008 from=C08 to=C02 mode=rail minutes=12 distance=1091 fare=49 emission=77 traffic=0
+REGISTER entity=route id=CR0009 from=C09 to=C07 mode=walk minutes=13 distance=1104 fare=56 emission=88 traffic=0
+REGISTER entity=route id=CR0010 from=C10 to=C12 mode=cycle minutes=14 distance=1117 fare=63 emission=99 traffic=0
+REGISTER entity=route id=CR0011 from=C11 to=C05 mode=bus minutes=15 distance=1130 fare=70 emission=110 traffic=0
+REGISTER entity=route id=CR0012 from=C12 to=C10 mode=rail minutes=16 distance=1143 fare=77 emission=121 traffic=0
+REGISTER entity=route id=CR0013 from=C01 to=C03 mode=walk minutes=17 distance=1156 fare=84 emission=132 traffic=0
+REGISTER entity=route id=CR0014 from=C02 to=C08 mode=cycle minutes=18 distance=1169 fare=91 emission=143 traffic=0
+REGISTER entity=route id=CR0015 from=C03 to=C01 mode=bus minutes=19 distance=1182 fare=98 emission=154 traffic=0
+REGISTER entity=route id=CR0016 from=C04 to=C06 mode=rail minutes=20 distance=1195 fare=105 emission=165 traffic=0
+REGISTER entity=route id=CR0017 from=C05 to=C11 mode=walk minutes=21 distance=1208 fare=112 emission=176 traffic=0
+REGISTER entity=route id=CR0018 from=C06 to=C04 mode=cycle minutes=22 distance=1221 fare=119 emission=187 traffic=0
+REGISTER entity=route id=CR0019 from=C07 to=C09 mode=bus minutes=23 distance=1234 fare=126 emission=198 traffic=0
+REGISTER entity=route id=CR0020 from=C08 to=C02 mode=rail minutes=24 distance=1247 fare=133 emission=209 traffic=0
+REGISTER entity=route id=CR0021 from=C09 to=C07 mode=walk minutes=25 distance=1260 fare=140 emission=220 traffic=0
+REGISTER entity=route id=CR0022 from=C10 to=C12 mode=cycle minutes=26 distance=1273 fare=147 emission=231 traffic=0
+REGISTER entity=route id=CR0023 from=C11 to=C05 mode=bus minutes=27 distance=1286 fare=154 emission=242 traffic=0
+REGISTER entity=route id=CR0024 from=C12 to=C10 mode=rail minutes=28 distance=1299 fare=161 emission=253 traffic=0
+REGISTER entity=route id=CR0025 from=C07 to=C03 mode=walk minutes=1 distance=4781 fare=317 emission=725 traffic=3171
+UPDATE id=CR0025 minutes=71 traffic=2838
+REMOVE id=CR0006
+ROLLBACK steps=4
+FILTER status=closed sort=id limit=3
+PLAN from=C11 to=C04 preference=fast
+REGISTER entity=route id=CR0026 from=C02 to=C05 mode=bus minutes=21 distance=8403 fare=391 emission=116 traffic=2666
+UPDATE id=CR0001 minutes=28 traffic=3822
+REMOVE id=CR0023
+ROLLBACK steps=3
+FILTER status=open sort=id limit=3
+PLAN from=C11 to=C08 preference=green
+REGISTER entity=route id=CR0027 from=C08 to=C11 mode=bus minutes=45 distance=614 fare=101 emission=617 traffic=3232
+UPDATE id=CR0005 minutes=8 traffic=3832
+REMOVE id=CR0012
+ROLLBACK steps=4
+FILTER status=open sort=fare limit=3
+PLAN from=C05 to=C11 preference=fast
+REGISTER entity=route id=CR0028 from=C02 to=C03 mode=cycle minutes=5 distance=6311 fare=368 emission=26 traffic=2774
+UPDATE id=CR0024 minutes=47 traffic=1473
+REMOVE id=CR0021
+ROLLBACK steps=3
+FILTER status=closed sort=minutes limit=3
+PLAN from=C05 to=C09 preference=cheap
+REGISTER entity=route id=CR0029 from=C02 to=C07 mode=rail minutes=30 distance=7279 fare=241 emission=397 traffic=1746
+UPDATE id=CR0027 minutes=84 traffic=2056
+REMOVE id=CR0021
+ROLLBACK steps=2
+FILTER status=open sort=id limit=3
+PLAN from=C03 to=C09 preference=fast
+REGISTER entity=route id=CR0030 from=C06 to=C11 mode=walk minutes=25 distance=4767 fare=373 emission=372 traffic=4738
+UPDATE id=CR0014 minutes=87 traffic=97
+REMOVE id=CR0027
+ROLLBACK steps=1
+FILTER status=open sort=minutes limit=3
+PLAN from=C09 to=C01 preference=green
+REGISTER entity=route id=CR0031 from=C09 to=C10 mode=cycle minutes=55 distance=5060 fare=153 emission=733 traffic=3629
+UPDATE id=CR0027 minutes=46 traffic=3413
+REMOVE id=CR0022
+ROLLBACK steps=3
+FILTER status=closed sort=id limit=3
+PLAN from=C12 to=C06 preference=green
+REGISTER entity=route id=CR0032 from=C11 to=C01 mode=cycle minutes=39 distance=3534 fare=92 emission=82 traffic=920
+UPDATE id=CR0016 minutes=48 traffic=4649
+REMOVE id=CR0005
+ROLLBACK steps=1
+FILTER status=open sort=id limit=3
+PLAN from=C02 to=C02 preference=cheap
+REGISTER entity=route id=CR0033 from=C12 to=C01 mode=cycle minutes=2 distance=2409 fare=265 emission=658 traffic=359
+UPDATE id=CR0016 minutes=65 traffic=3509
+REMOVE id=CR0015
+ROLLBACK steps=3
+FILTER status=closed sort=fare limit=3
+PLAN from=C06 to=C09 preference=green
+REGISTER entity=route id=CR0034 from=C04 to=C03 mode=cycle minutes=29 distance=7877 fare=352 emission=197 traffic=3908
+UPDATE id=CR0012 minutes=37 traffic=1379
+REMOVE id=CR0022
+ROLLBACK steps=1
+FILTER status=closed sort=fare limit=3
+PLAN from=C04 to=C09 preference=fast
+REGISTER entity=route id=CR0035 from=C01 to=C07 mode=walk minutes=12 distance=1385 fare=160 emission=47 traffic=3383
+UPDATE id=CR0019 minutes=73 traffic=3978
+REMOVE id=CR0015
+ROLLBACK steps=4
+FILTER status=open sort=minutes limit=3
+PLAN from=C11 to=C02 preference=fast
+REGISTER entity=route id=CR0036 from=C01 to=C07 mode=cycle minutes=22 distance=4613 fare=183 emission=781 traffic=3539
+UPDATE id=CR0035 minutes=8 traffic=1067
+REMOVE id=CR0021
+ROLLBACK steps=4
+FILTER status=closed sort=fare limit=3
+PLAN from=C08 to=C09 preference=green
+REGISTER entity=route id=CR0037 from=C10 to=C04 mode=cycle minutes=48 distance=3118 fare=57 emission=259 traffic=4030
+UPDATE id=CR0017 minutes=43 traffic=1955
+REMOVE id=CR0019
+ROLLBACK steps=3
+FILTER status=closed sort=id limit=3
+PLAN from=C04 to=C06 preference=fast
+REGISTER entity=route id=CR0038 from=C04 to=C12 mode=rail minutes=31 distance=1722 fare=337 emission=536 traffic=206
+UPDATE id=CR0020 minutes=90 traffic=1652
+REMOVE id=CR0019
+ROLLBACK steps=3
+FILTER status=open sort=fare limit=3
+PLAN from=C12 to=C01 preference=cheap
+REGISTER entity=route id=CR0039 from=C02 to=C09 mode=cycle minutes=2 distance=7440 fare=365 emission=603 traffic=504
+UPDATE id=CR0031 minutes=24 traffic=2352
+REMOVE id=CR0019
+ROLLBACK steps=2
+FILTER status=open sort=minutes limit=3
+PLAN from=C12 to=C07 preference=fast
+REGISTER entity=route id=CR0040 from=C06 to=C04 mode=walk minutes=11 distance=8806 fare=431 emission=544 traffic=470
+UPDATE id=CR0018 minutes=89 traffic=551
+REMOVE id=CR0016
+ROLLBACK steps=3
+FILTER status=open sort=minutes limit=3
+PLAN from=C01 to=C02 preference=cheap
+REGISTER entity=route id=CR0041 from=C10 to=C11 mode=walk minutes=31 distance=6069 fare=475 emission=518 traffic=2276
+UPDATE id=CR0021 minutes=81 traffic=974
+REMOVE id=CR0008
+ROLLBACK steps=1
+FILTER status=closed sort=minutes limit=3
+PLAN from=C11 to=C10 preference=green
+REGISTER entity=route id=CR0042 from=C02 to=C05 mode=rail minutes=34 distance=855 fare=411 emission=788 traffic=4981
+UPDATE id=CR0017 minutes=87 traffic=588
+REMOVE id=CR0001
+ROLLBACK steps=4
+FILTER status=open sort=id limit=3
+PLAN from=C05 to=C05 preference=green
+REGISTER entity=route id=CR0043 from=C05 to=C07 mode=cycle minutes=52 distance=3725 fare=352 emission=284 traffic=2294
+UPDATE id=CR0016 minutes=3 traffic=2790
+REMOVE id=CR0002
+ROLLBACK steps=1
+FILTER status=open sort=fare limit=3
+PLAN from=C12 to=C11 preference=cheap
+REGISTER entity=route id=CR0044 from=C09 to=C02 mode=rail minutes=46 distance=1214 fare=286 emission=83 traffic=3926
+UPDATE id=CR0014 minutes=82 traffic=1674
+REMOVE id=CR0044
+ROLLBACK steps=4
+FILTER status=open sort=fare limit=3
+PLAN from=C10 to=C07 preference=cheap
+REGISTER entity=route id=CR0045 from=C07 to=C01 mode=walk minutes=54 distance=8660 fare=188 emission=69 traffic=3008
+UPDATE id=CR0035 minutes=81 traffic=3198
+REMOVE id=CR0021
+ROLLBACK steps=4
+FILTER status=closed sort=id limit=3
+PLAN from=C09 to=C12 preference=cheap
+REGISTER entity=route id=CR0046 from=C02 to=C01 mode=rail minutes=54 distance=6901 fare=204 emission=551 traffic=3926
+UPDATE id=CR0032 minutes=71 traffic=350
+REMOVE id=CR0032
+ROLLBACK steps=3
+FILTER status=closed sort=fare limit=3
+PLAN from=C12 to=C07 preference=cheap
+REGISTER entity=route id=CR0047 from=C11 to=C03 mode=bus minutes=7 distance=7792 fare=397 emission=489 traffic=1674
+UPDATE id=CR0006 minutes=28 traffic=3318
+REMOVE id=CR0009
+ROLLBACK steps=4
+FILTER status=closed sort=minutes limit=3
+PLAN from=C01 to=C03 preference=cheap
+REGISTER entity=route id=CR0048 from=C07 to=C01 mode=bus minutes=48 distance=5404 fare=242 emission=293 traffic=350
+UPDATE id=CR0031 minutes=20 traffic=2004
+REMOVE id=CR0013
+ROLLBACK steps=1
+FILTER status=open sort=id limit=3
+PLAN from=C08 to=C07 preference=green
+REGISTER entity=route id=CR0049 from=C06 to=C01 mode=cycle minutes=40 distance=3362 fare=146 emission=483 traffic=4577
+UPDATE id=CR0029 minutes=5 traffic=4714
+REMOVE id=CR0001
+ROLLBACK steps=2
+FILTER status=closed sort=fare limit=3
+PLAN from=C11 to=C01 preference=fast
+REGISTER entity=route id=CR0050 from=C12 to=C08 mode=rail minutes=27 distance=5446 fare=161 emission=43 traffic=512
+UPDATE id=CR0035 minutes=85 traffic=228
+REMOVE id=CR0011
+ROLLBACK steps=2
+FILTER status=closed sort=fare limit=3
+PLAN from=C03 to=C06 preference=green
+REGISTER entity=route id=CR0051 from=C09 to=C12 mode=bus minutes=56 distance=5779 fare=355 emission=71 traffic=4263
+UPDATE id=CR0001 minutes=89 traffic=1889
+REMOVE id=CR0047
+ROLLBACK steps=3
+FILTER status=open sort=minutes limit=3
+PLAN from=C01 to=C01 preference=green
+REGISTER entity=route id=CR0052 from=C07 to=C03 mode=walk minutes=33 distance=1177 fare=11 emission=16 traffic=291
+UPDATE id=CR0022 minutes=6 traffic=1302
+REMOVE id=CR0026
+ROLLBACK steps=2
+FILTER status=closed sort=id limit=3
+PLAN from=C06 to=C12 preference=fast
+REGISTER entity=route id=CR0053 from=C11 to=C12 mode=walk minutes=39 distance=7716 fare=432 emission=737 traffic=3946
+UPDATE id=CR0051 minutes=38 traffic=78
+REMOVE id=CR0024
+ROLLBACK steps=3
+FILTER status=open sort=fare limit=3
+PLAN from=C01 to=C10 preference=green
+REGISTER entity=route id=CR0054 from=C06 to=C03 mode=bus minutes=17 distance=5547 fare=120 emission=734 traffic=2686
+UPDATE id=CR0002 minutes=57 traffic=4116
+REMOVE id=CR0051
+ROLLBACK steps=4
+FILTER status=closed sort=minutes limit=3
+PLAN from=C10 to=C02 preference=green
+REGISTER entity=route id=CR0055 from=C07 to=C09 mode=cycle minutes=41 distance=2184 fare=177 emission=35 traffic=696
+UPDATE id=CR0034 minutes=2 traffic=2731
+REMOVE id=CR0009
+ROLLBACK steps=2
+FILTER status=closed sort=id limit=3
+PLAN from=C06 to=C04 preference=green
+REGISTER entity=route id=CR0056 from=C01 to=C07 mode=rail minutes=33 distance=2499 fare=444 emission=401 traffic=2106
+UPDATE id=CR0047 minutes=3 traffic=1715
+REMOVE id=CR0009
+ROLLBACK steps=1
+FILTER status=open sort=id limit=3
+PLAN from=C08 to=C08 preference=cheap
+REGISTER entity=route id=CR0057 from=C08 to=C07 mode=rail minutes=43 distance=5961 fare=130 emission=349 traffic=691
+UPDATE id=CR0005 minutes=44 traffic=4513
+REMOVE id=CR0051
+ROLLBACK steps=3
+FILTER status=open sort=fare limit=3
+PLAN from=C11 to=C05 preference=fast
+REGISTER entity=route id=CR0058 from=C09 to=C11 mode=bus minutes=25 distance=5351 fare=172 emission=615 traffic=3241
+UPDATE id=CR0004 minutes=62 traffic=4601
+REMOVE id=CR0011
+ROLLBACK steps=2
+FILTER status=closed sort=id limit=3
+PLAN from=C06 to=C09 preference=fast
+REGISTER entity=route id=CR0059 from=C05 to=C07 mode=rail minutes=5 distance=8438 fare=53 emission=647 traffic=2236
+UPDATE id=CR0037 minutes=33 traffic=823
+REMOVE id=CR0004
+ROLLBACK steps=3
+FILTER status=closed sort=id limit=3
+PLAN from=C11 to=C03 preference=green
+REGISTER entity=route id=CR0060 from=C04 to=C01 mode=walk minutes=8 distance=3133 fare=91 emission=564 traffic=4852
+UPDATE id=CR0030 minutes=17 traffic=4342
+REMOVE id=CR0033
+ROLLBACK steps=4
+FILTER status=open sort=fare limit=3
+PLAN from=C12 to=C12 preference=cheap
+REGISTER entity=route id=CR0061 from=C07 to=C09 mode=cycle minutes=26 distance=6061 fare=278 emission=293 traffic=1929
+UPDATE id=CR0016 minutes=3 traffic=1958
+REMOVE id=CR0061
+ROLLBACK steps=2
+FILTER status=closed sort=minutes limit=3
+PLAN from=C06 to=C04 preference=cheap
+REGISTER entity=route id=CR0062 from=C05 to=C04 mode=cycle minutes=25 distance=6087 fare=476 emission=417 traffic=325
+UPDATE id=CR0055 minutes=77 traffic=4442
+REMOVE id=CR0001
+ROLLBACK steps=1
+FILTER status=open sort=id limit=3
+PLAN from=C02 to=C02 preference=green
+REGISTER entity=route id=CR0063 from=C06 to=C07 mode=rail minutes=44 distance=1251 fare=159 emission=537 traffic=4344
+UPDATE id=CR0047 minutes=52 traffic=4490
+REMOVE id=CR0048
+ROLLBACK steps=2
+FILTER status=open sort=fare limit=3
+PLAN from=C03 to=C09 preference=green
+REGISTER entity=route id=CR0064 from=C04 to=C01 mode=bus minutes=43 distance=1678 fare=53 emission=631 traffic=3644
+UPDATE id=CR0043 minutes=15 traffic=1804
+REMOVE id=CR0010
+ROLLBACK steps=3
+FILTER status=open sort=minutes limit=3
+PLAN from=C05 to=C02 preference=cheap
+REGISTER entity=route id=CR0065 from=C09 to=C03 mode=cycle minutes=41 distance=7670 fare=217 emission=275 traffic=2653
+UPDATE id=CR0004 minutes=62 traffic=1247
+REMOVE id=CR0059
+ROLLBACK steps=3
+FILTER status=closed sort=fare limit=3
+PLAN from=C12 to=C12 preference=cheap
+REGISTER entity=route id=CR0066 from=C10 to=C02 mode=cycle minutes=47 distance=8788 fare=469 emission=85 traffic=2842
+UPDATE id=CR0062 minutes=58 traffic=2157
+REMOVE id=CR0002
+ROLLBACK steps=2
+FILTER status=open sort=minutes limit=3
+PLAN from=C08 to=C11 preference=cheap
+REGISTER entity=route id=CR0067 from=C12 to=C04 mode=walk minutes=36 distance=7160 fare=177 emission=776 traffic=4967
+UPDATE id=CR0065 minutes=62 traffic=4878
+REMOVE id=CR0012
+ROLLBACK steps=3
+FILTER status=closed sort=fare limit=3
+PLAN from=C08 to=C04 preference=green
+REGISTER entity=route id=CR0068 from=C10 to=C08 mode=bus minutes=30 distance=5829 fare=243 emission=680 traffic=2766
+UPDATE id=CR0005 minutes=17 traffic=1854
+REMOVE id=CR0001
+ROLLBACK steps=2
+FILTER status=open sort=fare limit=3
+PLAN from=C02 to=C12 preference=fast
+REGISTER entity=route id=CR0069 from=C01 to=C05 mode=walk minutes=37 distance=1770 fare=311 emission=626 traffic=1916
+UPDATE id=CR0010 minutes=14 traffic=2819
+REMOVE id=CR0030
+ROLLBACK steps=3
+FILTER status=open sort=minutes limit=3
+PLAN from=C11 to=C12 preference=fast
+REGISTER entity=route id=CR0070 from=C04 to=C11 mode=rail minutes=47 distance=6482 fare=186 emission=111 traffic=4444
+UPDATE id=CR0038 minutes=7 traffic=904
+REMOVE id=CR0058
+ROLLBACK steps=4
+FILTER status=open sort=id limit=3
+PLAN from=C06 to=C11 preference=green
+REGISTER entity=route id=CR0071 from=C02 to=C06 mode=bus minutes=19 distance=208 fare=479 emission=38 traffic=4902
+UPDATE id=CR0032 minutes=32 traffic=1598
+REMOVE id=CR0014
+ROLLBACK steps=4
+FILTER status=closed sort=fare limit=3
+PLAN from=C06 to=C06 preference=cheap
+REGISTER entity=route id=CR0072 from=C05 to=C02 mode=walk minutes=17 distance=8946 fare=469 emission=245 traffic=4386
+UPDATE id=CR0058 minutes=62 traffic=4504
+REMOVE id=CR0008
+ROLLBACK steps=3
+FILTER status=open sort=fare limit=3
+PLAN from=C10 to=C08 preference=green
+REGISTER entity=route id=CR0073 from=C07 to=C04 mode=bus minutes=34 distance=1570 fare=30 emission=172 traffic=1527
+UPDATE id=CR0022 minutes=43 traffic=588
+REMOVE id=CR0023
+ROLLBACK steps=3
+FILTER status=open sort=minutes limit=3
+PLAN from=C06 to=C05 preference=green
+REGISTER entity=route id=CR0074 from=C03 to=C01 mode=rail minutes=33 distance=5923 fare=346 emission=35 traffic=3545
+UPDATE id=CR0005 minutes=61 traffic=2202
+REMOVE id=CR0049
+ROLLBACK steps=4
+FILTER status=open sort=id limit=3
+PLAN from=C09 to=C02 preference=green
+REPORT scope=network
+EXIT

@@ -1,0 +1,14 @@
+OK REGISTER track=demo lang=EN duration_ms=8000 order=1
+OK REGISTER track=notes lang=FR duration_ms=6000 order=2
+OK CAPTION track=demo start=0 end=900 conf=7500 cues=1
+OK CAPTION track=demo start=900 end=2400 conf=8100 cues=2
+OK CAPTION track=notes start=0 end=1200 conf=6700 cues=1
+OK UPDATE track=demo start=0 end=900 conf=9000 cues=2
+OK REMOVE track=notes start=0 cues=0
+OK REPORT track=demo lang=EN duration_ms=8000 cues=2 total_duration_ms=2400 avg_conf=8550 median_conf=8550 min_conf=8100 max_conf=9000
+CUE track=demo start=0 end=900 dur=900 conf=9000 size=30 color=MAGENTA text=intro
+CUE track=demo start=900 end=2400 dur=1500 conf=8100 size=24 color=WHITE text=body
+OK ROLLBACK steps=2 journal=5 tracks=2 cues=4
+OK REPORT tracks=2 cues=3 total_duration_ms=3600 avg_conf=7433 median_conf=7500 p95_conf=8100 outliers=0
+RANK pos=1 track=demo cues=2 avg_conf=7800 total_duration_ms=2400
+RANK pos=2 track=notes cues=1 avg_conf=6700 total_duration_ms=1200

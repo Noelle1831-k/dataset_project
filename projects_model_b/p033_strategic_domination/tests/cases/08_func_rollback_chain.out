@@ -1,0 +1,12 @@
+OK INIT name=replay round=1 count=0
+OK REGISTER id=a count=1
+OK UPDATE id=a score=1300 status=strained
+OK ADVANCE id=a op=fortify amount=50 round=2 score=1750 status=strained
+OK REGISTER id=b count=2
+OK ROLLBACK steps=2 round=1 count=1
+STATE name=replay round=1 count=1 history=3
+FILTER count=1
+ROW id=a faction=A terrain=plain troops=200 supply=100 intel=0 score=1300 status=strained
+OK ROLLBACK steps=1 round=1 count=1
+OK ROLLBACK steps=1 round=1 count=0
+ERR NOTFOUND

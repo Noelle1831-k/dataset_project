@@ -1,0 +1,14 @@
+REGISTER id=dup lang=EN duration_ms=2000
+REGISTER id=dup lang=EN duration_ms=2000
+CAPTION track=dup start=0 end=2001 text=x size=10 color=WHITE confidence=5000
+CAPTION track=missing start=0 end=10 text=x size=10 color=WHITE confidence=5000
+UPDATE track=dup start=0 confidence=1
+REMOVE track=dup start=0
+ROLLBACK steps=1
+REGISTER id=dup lang=EN duration_ms=2000
+CAPTION track=dup start=0 end=500 text=ok size=10 color=WHITE confidence=5000
+UPDATE track=dup start=0 confidence=9000
+ROLLBACK steps=99
+ROLLBACK steps=1
+REPORT track=dup
+EXIT

@@ -1,0 +1,23 @@
+OK BUDGET transport 12000
+OK BUDGET utilities 7000
+OK REGISTER t1
+OK REGISTER u1
+CATEGORY transport spent=4000 budget=12000 used_bps=3333 status=OK
+CATEGORY utilities spent=2500 budget=7000 used_bps=3571 status=OK
+TOTAL spent=6500 budget=19000 remaining=12500 entries=2 categories=2
+RANK 1 transport 4000
+RANK 2 utilities 2500
+CATEGORY transport spent=4000 count=1 mean=4000 median=4000 p90=4000 max=4000
+EXPENSE t1 4000 3 transport
+TOP 1 t1 4000 transport 3
+TOP 2 u1 2500 utilities 4
+TOPN total=6500 count=2
+OK UPDATE t1
+OK REMOVE u1
+OK ROLLBACK 2 4
+CATEGORY transport spent=4000 budget=12000 used_bps=3333 status=OK
+CATEGORY utilities spent=2500 budget=7000 used_bps=3571 status=OK
+TOTAL spent=6500 budget=19000 remaining=12500 entries=2 categories=2
+RANK 1 transport 4000
+RANK 2 utilities 2500
+BYE

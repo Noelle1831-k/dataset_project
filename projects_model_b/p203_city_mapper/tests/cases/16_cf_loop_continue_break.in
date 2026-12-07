@@ -1,0 +1,16 @@
+
+FILTER id=NONE
+FILTER mode=bus from=S9 to=S8 id=ABSENT
+FILTER min_minutes=1440 max_minutes=1
+REGISTER entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S2 zone=1 hub=0
+REGISTER entity=station id=S3 zone=1 hub=0
+REGISTER entity=route id=C1 from=S1 to=S2 mode=bus minutes=10 distance=1000 fare=100 emission=100 traffic=0
+REGISTER entity=route id=C2 from=S1 to=S3 mode=bus minutes=20 distance=2000 fare=50 emission=200 traffic=0
+REGISTER entity=route id=C3 from=S2 to=S3 mode=rail minutes=15 distance=1500 fare=150 emission=50 traffic=0
+FILTER mode=bus sort=minutes limit=1
+FILTER mode=rail min_fare=1 max_fare=200
+FILTER id=GHOST mode=rail from=S2 to=S3
+FILTER limit=0
+FILTER limit=2
+QUIT

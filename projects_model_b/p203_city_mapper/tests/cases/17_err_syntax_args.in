@@ -1,0 +1,13 @@
+register entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S1 zone=1 hub
+REGISTER entity=station id=S1 zone=1 hub=0 hub=1
+REGISTER entity=station id=S1 zone=1 hub=0 extra=9
+REGISTER entity=station id=S1 zone=2x hub=0
+REGISTER entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S2 zone=1 hub=0
+FILTER sort=warp
+FILTER min_minutes=0
+PLAN from=S1 to=S2 preference=teleport
+UPDATE id=R1
+FILTER limit=1
+EXIT

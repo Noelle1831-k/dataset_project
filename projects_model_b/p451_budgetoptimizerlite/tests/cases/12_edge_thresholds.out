@@ -1,0 +1,26 @@
+OK REGISTER id=t1 limit=10000 spent=0
+OK SPEND id=t1 amount=8999 spent=8999 remaining=1001 util=8999 status=OK
+OK FILTER mode=OK min=0 max=100000 count=1
+ROW id=t1 limit=10000 spent=8999 util=8999 status=OK
+OK FILTER mode=NEAR min=0 max=100000 count=0
+OK SPEND id=t1 amount=1 spent=9000 remaining=1000 util=9000 status=NEAR
+OK FILTER mode=OK min=0 max=100000 count=0
+OK FILTER mode=NEAR min=0 max=100000 count=1
+ROW id=t1 limit=10000 spent=9000 util=9000 status=NEAR
+OK SPEND id=t1 amount=1000 spent=10000 remaining=0 util=10000 status=NEAR
+OK FILTER mode=NEAR min=0 max=100000 count=1
+ROW id=t1 limit=10000 spent=10000 util=10000 status=NEAR
+OK SPEND id=t1 amount=1 spent=10001 remaining=-1 util=10001 status=OVER
+ALERT over id=t1 over_by=1
+OK FILTER mode=NEAR min=0 max=100000 count=0
+OK FILTER mode=OVER min=0 max=100000 count=1
+ROW id=t1 limit=10000 spent=10001 util=10001 status=OVER
+OK REGISTER id=tiny limit=1 spent=0
+OK SPEND id=tiny amount=1 spent=1 remaining=0 util=10000 status=NEAR
+OK FILTER mode=ALL min=0 max=100000 count=2
+ROW id=t1 limit=10000 spent=10001 util=10001 status=OVER
+ROW id=tiny limit=1 spent=1 util=10000 status=NEAR
+SUMMARY envelopes=2 limit=10001 spent=10002 remaining=-1 util=10000 over=1 near=1 alerts=1
+STATS mean=5001 median=5001 p90=10001 max=10001 min=1
+TOP k=1 id=t1 util=10001 spent=10001
+TOP k=2 id=tiny util=10000 spent=1

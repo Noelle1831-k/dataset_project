@@ -1,0 +1,22 @@
+OK REGISTER L1 CLEAN
+OK UPDATE L1 risk 3000 CLEAN
+ERR NOCHANGE
+OK REGISTER L2 SUSPECT
+EMPTY
+L2 SUSPECT 5000 25 /loop/b
+ERR QUARANTINE
+OK UPDATE L1 risk 9000 INFECTED
+OK UPDATE L1 quarantine 1 QUARANTINED
+OK REMOVE L1
+ERR NOTFOUND
+EMPTY
+count=1
+clean=0 suspect=1 infected=0 quarantined=0
+meanrisk=5000
+medianrisk=5000
+p90risk=5000
+maxrisk=5000
+outliers=0
+drifted=0
+OK ROLLBACK 2 restored=2 depth=4
+EMPTY

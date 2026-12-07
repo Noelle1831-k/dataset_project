@@ -1,0 +1,13 @@
+REGISTER entity=station id=S1 zone=10 hub=1
+REGISTER entity=station id=S2 zone=1 hub=0
+REGISTER entity=route id=RZ from=S1 to=S2 mode=cycle minutes=1 distance=1 fare=0 emission=0 traffic=0
+REGISTER entity=route id=RNA from=S2 to=S1 mode=walk minutes=2 distance=2 fare=10 emission=10 traffic=1
+REGISTER entity=route id=NEG from=S1 to=S2 mode=bus minutes=-5 distance=3 fare=0 emission=0
+REGISTER entity=route id=LOOP from=S1 to=S1 mode=bus minutes=5 distance=3 fare=0 emission=0
+UPDATE id=RZ traffic=-1
+UPDATE id=RZ fare=999999999999999
+REGISTER entity=station id=S3 zone=-2 hub=0
+REGISTER entity=station id=S4 zone=9 hub=7
+FILTER min_fare=0 max_fare=0 sort=id
+PLAN from=S1 to=S2 preference=green
+EXIT

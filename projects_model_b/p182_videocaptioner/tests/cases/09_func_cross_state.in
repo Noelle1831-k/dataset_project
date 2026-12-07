@@ -1,0 +1,12 @@
+REGISTER id=one lang=EN duration_ms=4000
+REGISTER id=two lang=EN duration_ms=4000
+CAPTION track=one start=0 end=500 text=o size=16 color=WHITE confidence=1000
+CAPTION track=two start=0 end=500 text=t size=16 color=CYAN confidence=2000
+UPDATE track=one start=0 text=o2 confidence=5000
+UPDATE track=two start=0 text=t2 confidence=6000
+REMOVE track=one start=0
+FILTER order=asc sort=track
+ROLLBACK steps=4
+FILTER order=asc sort=track
+REPORT track=one
+EXIT

@@ -1,0 +1,15 @@
+REGISTER G1 /etc/hosts 8 100
+REGISTER G2 /etc/shadow 12 6400
+REGISTER G3 /tmp/x/run.sh 40 9800
+REGISTER G4 /tmp/y/payload.bin 900 9900
+REGISTER G5 /usr/bin/safe 300 2500
+FILTER status CLEAN
+FILTER status SUSPECT
+FILTER status INFECTED
+FILTER minrisk 6400
+FILTER maxrisk 2500
+FILTER minsize 300
+FILTER path /tmp/
+FILTER path payload
+FILTER path nomatch
+EXIT

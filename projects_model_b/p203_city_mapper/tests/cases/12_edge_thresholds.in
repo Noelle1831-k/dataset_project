@@ -1,0 +1,13 @@
+REGISTER entity=station id=T1 zone=1 hub=0
+REGISTER entity=station id=T2 zone=10 hub=1
+REGISTER entity=route id=TMIN from=T1 to=T2 mode=walk minutes=1 distance=1 fare=0 emission=0 traffic=5000
+REGISTER entity=route id=TMAX from=T2 to=T1 mode=rail minutes=1440 distance=100000 fare=100000 emission=100000 traffic=0
+FILTER min_minutes=1440 max_minutes=1440
+FILTER min_fare=0 max_fare=0
+FILTER min_minutes=1 max_minutes=1
+UPDATE id=TMIN minutes=2 traffic=0
+FILTER min_minutes=2 max_minutes=2
+PLAN from=T1 to=T2 preference=fast
+REGISTER entity=route id=BAD0 from=T1 to=T2 mode=bus minutes=0 distance=2 fare=0 emission=0
+REGISTER entity=route id=BAD1 from=T1 to=T2 mode=bus minutes=1441 distance=2 fare=0 emission=0
+EXIT

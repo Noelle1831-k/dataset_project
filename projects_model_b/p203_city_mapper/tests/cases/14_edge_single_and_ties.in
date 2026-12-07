@@ -1,0 +1,12 @@
+REGISTER entity=station id=S1 zone=1 hub=0
+REGISTER entity=station id=S2 zone=1 hub=0
+REGISTER entity=station id=S3 zone=1 hub=0
+PLAN from=S1 to=S1 preference=cheap
+REGISTER entity=route id=R1 from=S1 to=S2 mode=bus minutes=12 distance=3000 fare=90 emission=100 traffic=0
+REGISTER entity=route id=R2 from=S1 to=S3 mode=rail minutes=12 distance=3000 fare=90 emission=100 traffic=0
+FILTER sort=minutes limit=1
+FILTER sort=minutes order=desc limit=2
+FILTER sort=id order=desc limit=1
+REPORT sort=minutes limit=1
+PLAN from=S1 to=S3 preference=cheap
+EXIT

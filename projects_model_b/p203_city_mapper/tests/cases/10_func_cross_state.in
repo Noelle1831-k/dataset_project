@@ -1,0 +1,14 @@
+REGISTER entity=station id=S1 zone=2 hub=0
+REGISTER entity=station id=S2 zone=4 hub=1
+REGISTER entity=station id=S3 zone=6 hub=0
+REGISTER entity=route id=X1 from=S1 to=S2 mode=bus minutes=14 distance=3100 fare=210 emission=330 traffic=0
+REGISTER entity=route id=X2 from=S2 to=S3 mode=rail minutes=9 distance=2900 fare=350 emission=120 traffic=0
+UPDATE id=X1 traffic=1200 fare=180
+PLAN from=S1 to=S3 preference=fast
+REPORT scope=network
+UPDATE id=X2 status=closed
+FILTER status=open sort=fare
+ROLLBACK steps=2
+PLAN from=S1 to=S3 preference=cheap
+REPORT mode=rail
+EXIT

@@ -1,0 +1,22 @@
+OK REGISTER id=alpha limit=50000 spent=0
+OK SPEND id=alpha amount=10000 spent=10000 remaining=40000 util=2000 status=OK
+OK ADJUST id=alpha limit=55000 delta=5000 util=1818 status=OK
+OK REGISTER id=beta limit=20000 spent=0
+OK SPEND id=beta amount=20000 spent=20000 remaining=0 util=10000 status=NEAR
+OK REMOVE id=beta limit=20000 spent=20000
+SUMMARY envelopes=1 limit=55000 spent=10000 remaining=45000 util=1818 over=0 near=0 alerts=0
+STATS mean=10000 median=10000 p90=10000 max=10000 min=10000
+TOP k=1 id=alpha util=1818 spent=10000
+OK ROLLBACK steps=4 envelopes=1 depth=2
+SUMMARY envelopes=1 limit=50000 spent=10000 remaining=40000 util=2000 over=0 near=0 alerts=0
+STATS mean=10000 median=10000 p90=10000 max=10000 min=10000
+TOP k=1 id=alpha util=2000 spent=10000
+OK ROLLBACK steps=2 envelopes=0 depth=0
+ERR ROLLBACK_RANGE 1
+SUMMARY envelopes=0 limit=0 spent=0 remaining=0 util=0 over=0 near=0 alerts=0
+STATS mean=0 median=0 p90=0 max=0 min=0
+TOP k=0
+ERR ROLLBACK_RANGE 1
+SUMMARY envelopes=0 limit=0 spent=0 remaining=0 util=0 over=0 near=0 alerts=0
+STATS mean=0 median=0 p90=0 max=0 min=0
+TOP k=0

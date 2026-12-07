@@ -1,0 +1,15 @@
+OK INIT cash=500000 capacity=2000 staff=2 day=0
+OK STOCK sku=p stock=100 cash=498000
+OK STOCK sku=q stock=200 cash=495000
+OK TICK day=1 sold=172 revenue=12480 profit=6120 cash=501120
+ALERT low_stock
+OK STOCK sku=r stock=88 cash=498720
+OK ROLLBACK day=0 cash=498000 stock=100 cursor=1
+REPORT day=0 cash=498000 stock=100 revenue=0 profit=0 margin_bps=0 sold=0 median_price=60 top_sku=-
+OK TICK day=1 sold=50 revenue=3000 profit=500 cash=498500
+ALERT low_stock
+OK ROLLBACK day=0 cash=498000 stock=100 cursor=1
+OK TICK day=1 sold=100 revenue=6000 profit=500 cash=498500
+ALERT low_stock
+REPORT day=1 cash=498500 stock=0 revenue=6000 profit=500 margin_bps=833 sold=100 median_price=60 top_sku=p
+BYE
