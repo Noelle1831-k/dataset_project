@@ -1,0 +1,19 @@
+OK DEV d1
+OK DEV d2
+OK DEV d3
+OK FILE f1 120
+OK FILE f2 60
+OK OPEN f1 d2 v1
+OK EDIT f1 1
+OK EDIT f1 2
+OK COMMIT f1 v2 121 d+1
+OK OPEN f2 d1 v1
+OK EDIT f2 1
+OK COMMIT f2 v2 63 d+3
+REVIEW f2 d1 d3
+TOP 2
+T 1 d2 1 12 8
+T 2 d1 1 5 9
+STATS devs=3 files=2 commits=2 lines=184 mean=92 median=92 churn=923 top=d1
+FILE f2 lib/util.c d2 63 v2 lock=- patches=0
+UNDO COMMIT f2

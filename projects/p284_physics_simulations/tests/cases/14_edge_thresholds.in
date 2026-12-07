@@ -1,0 +1,11 @@
+ENV CREATE lim 1 1 -1000 10000
+BODY ADD lim one 1 0 1 1 -1
+BODY ADD lim heavy 1000 1 0 0 0
+STEP lim 1000
+QUERY BODY lim one
+STATS lim
+ENV CREATE bad 0 1 0 0
+ENV CREATE bad2 1000001 1 0 0
+BODY ADD lim low 0 0 0 0 0
+BODY ADD lim fast 1 0 0 100001 0
+STEP lim 1001

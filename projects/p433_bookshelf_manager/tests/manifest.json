@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p433_bookshelf_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic shelf, add, search, report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-command happy path with undo"
+    },
+    {
+      "id": "03_func_add_update_remove",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update_remove.in",
+      "out_file": "cases/03_func_add_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD and repeated rollback of update/remove"
+    },
+    {
+      "id": "04_func_search_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/04_func_search_filter_sort.in",
+      "out_file": "cases/04_func_search_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter inclusivity and rating/title/id tie order"
+    },
+    {
+      "id": "05_func_report_global",
+      "tag": "functional",
+      "in_file": "cases/05_func_report_global.in",
+      "out_file": "cases/05_func_report_global.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "global and scoped aggregates, high threshold"
+    },
+    {
+      "id": "06_func_shelf_capacity",
+      "tag": "functional",
+      "in_file": "cases/06_func_shelf_capacity.in",
+      "out_file": "cases/06_func_shelf_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity rejection and successful cross-shelf move"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stack order across add, update, and remove snapshots"
+    },
+    {
+      "id": "08_func_cross_state_update",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_state_update.in",
+      "out_file": "cases/08_func_cross_state_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "moves, deletes, and capacity changes across commands"
+    },
+    {
+      "id": "09_func_rank_tie_break",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_tie_break.in",
+      "out_file": "cases/09_func_rank_tie_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "same-title and same-rating deterministic id ties"
+    },
+    {
+      "id": "10_func_report_even_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_even_median.in",
+      "out_file": "cases/10_func_report_even_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even-count floor median and high-count boundary"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact rating/page threshold sweeps"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero rating, minimum pages, negatives, maximum pages"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entity, inclusive equality, empty after removal"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses, early returns, and recovery"
+    },
+    {
+      "id": "16_cf_guard_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guard_continue_break.in",
+      "out_file": "cases/16_cf_guard_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter continues, capacity break, and undo recovery"
+    },
+    {
+      "id": "17_cf_loop_paths",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_paths.in",
+      "out_file": "cases/17_cf_loop_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "many loop branches across repeated scans and reports"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "wrong arity, malformed names, unknown command, and recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery commands"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic mixed commands"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved mutations, undo, scans, reports"
+    },
+    {
+      "id": "22_edge_capacity_exact",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity_exact.in",
+      "out_file": "cases/22_edge_capacity_exact.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity boundary with remove, add, and undo"
+    }
+  ]
+}

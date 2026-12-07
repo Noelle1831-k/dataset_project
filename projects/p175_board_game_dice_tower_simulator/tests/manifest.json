@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p175_board_game_dice_tower_simulator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, tiers, rolls, rank and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add/roll/step/query/undo/rank chain"
+    },
+    {
+      "id": "03_func_tiers",
+      "tag": "functional",
+      "in_file": "cases/03_func_tiers.in",
+      "out_file": "cases/03_func_tiers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tier append sweep and capacity"
+    },
+    {
+      "id": "04_func_roll_sequence",
+      "tag": "functional",
+      "in_file": "cases/04_func_roll_sequence.in",
+      "out_file": "cases/04_func_roll_sequence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-player LCG roll parity"
+    },
+    {
+      "id": "05_func_step_economy",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_economy.in",
+      "out_file": "cases/05_func_step_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "token accrual and STEP spend"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deep undo replay of snapshots"
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie-break by rolls then id"
+    },
+    {
+      "id": "08_func_rank_topk",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_topk.in",
+      "out_file": "cases/08_func_rank_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k windows and k beyond size"
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "totals, extremes, mean, median"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved state and reinit reset"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact range boundaries for seed/tier/step"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and extreme ids"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one player repeated undo"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guards before init, early QUIT"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank line skips, capped loops"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity/type errors followed by recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors then valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "560 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "520 interleaved churn commands"
+    },
+    {
+      "id": "21_func_rank_wide",
+      "tag": "functional",
+      "in_file": "cases/21_func_rank_wide.in",
+      "out_file": "cases/21_func_rank_wide.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "wide leaderboard ordering and top-7 window"
+    },
+    {
+      "id": "22_func_state_reinit",
+      "tag": "functional",
+      "in_file": "cases/22_func_state_reinit.in",
+      "out_file": "cases/22_func_state_reinit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "history reset across INIT boundary"
+    }
+  ]
+}

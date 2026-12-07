@@ -1,0 +1,17 @@
+OK DEV d1
+OK DEV d2
+OK FILE f1 10
+OK FILE f2 5
+OK OPEN f1 d2 v1
+ERR DUP
+ERR LOCK
+ERR RANGE
+OK EDIT f1 1
+ERR LOCK
+OK COMMIT f1 v2 9 d-1
+FILE f1 a.py d1 9 v2 lock=- patches=0
+UNDO COMMIT f1
+FILE f1 a.py d1 10 v1 lock=d2 patches=0
+REVIEW f2 d1 -
+ERR ARG
+STATS devs=2 files=2 commits=0 lines=15 mean=7 median=7 churn=0 top=d1

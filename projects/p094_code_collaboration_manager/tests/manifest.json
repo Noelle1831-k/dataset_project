@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p094_code_collaboration_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, lock, one patch commit, query and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two files, two commits, review ranking, top rank and undo"
+    },
+    {
+      "id": "03_func_registry",
+      "tag": "functional",
+      "in_file": "cases/03_func_registry.in",
+      "out_file": "cases/03_func_registry.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "registry validation: duplicates, bad skills, missing owners"
+    },
+    {
+      "id": "04_func_open_lock",
+      "tag": "functional",
+      "in_file": "cases/04_func_open_lock.in",
+      "out_file": "cases/04_func_open_lock.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exclusive locks, duplicate open, missing entities, empty commit"
+    },
+    {
+      "id": "05_func_edit_bounds",
+      "tag": "functional",
+      "in_file": "cases/05_func_edit_bounds.in",
+      "out_file": "cases/05_func_edit_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "patch span limits, reversed spans, zero-line replacements"
+    },
+    {
+      "id": "06_func_commit_merge",
+      "tag": "functional",
+      "in_file": "cases/06_func_commit_merge.in",
+      "out_file": "cases/06_func_commit_merge.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "adjacent and overlapping patch coalescing with delta math"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo of commit, file and developer registrations in stack order"
+    },
+    {
+      "id": "08_func_review_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_review_ranking.in",
+      "out_file": "cases/08_func_review_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "reviewer selection by skill, lock load and id tie-break"
+    },
+    {
+      "id": "09_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_top_ties.in",
+      "out_file": "cases/09_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard ordering by commits, lines changed and id"
+    },
+    {
+      "id": "10_func_query_find_cross",
+      "tag": "functional",
+      "in_file": "cases/10_func_query_find_cross.in",
+      "out_file": "cases/10_func_query_find_cross.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command state: substring scans and post-commit query"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only input produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive limits for skill, file size, top-K and single-line files"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero-line replacement, negative tokens and shrink-to-zero guard"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single developer and single file degenerate paths"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses on short commands plus QUIT mid-stream exit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating locks, repeated commits and drain loops"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "truncated arity and bad numeric tokens followed by recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "busy/lock/range domain errors then valid recovery commits"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 seeded mixed commands across 10 devs and 8 files"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "232 seeded churn commands interleaving add, edit, commit and undo"
+    },
+    {
+      "id": "21_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/21_func_stats_median.in",
+      "out_file": "cases/21_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean, even/odd median and churn basis points"
+    },
+    {
+      "id": "22_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity.in",
+      "out_file": "cases/22_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "registry capacity boundaries at 64 developers and 64 files"
+    }
+  ]
+}

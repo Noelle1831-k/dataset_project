@@ -1,0 +1,15 @@
+OK DEV d1
+OK FILE f1 1
+FILE f1 only.py d1 1 v1 lock=- patches=0
+ERR NOCAND
+TOP 1
+T 1 d1 0 0 1
+STATS devs=1 files=1 commits=0 lines=1 mean=1 median=1 churn=0 top=d1
+OK OPEN f1 d1 v1
+OK EDIT f1 1
+OK COMMIT f1 v2 1 d+0
+FILE f1 only.py d1 1 v2 lock=- patches=0
+ERR NOCAND
+STATS devs=1 files=1 commits=1 lines=1 mean=1 median=1 churn=10000 top=d1
+UNDO COMMIT f1
+STATS devs=1 files=1 commits=0 lines=1 mean=1 median=1 churn=0 top=d1

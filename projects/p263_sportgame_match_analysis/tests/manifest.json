@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p263_sportgame_match_analysis",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two basic adds followed by an aggregate report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A complete create-update-query-delete-undo workflow."
+    },
+    {
+      "id": "03_func_add_list_filter",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list_filter.in",
+      "out_file": "cases/03_func_add_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "List all, by sport, and with inclusive rating thresholds."
+    },
+    {
+      "id": "04_func_update_score",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_score.in",
+      "out_file": "cases/04_func_update_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "An update replaces all metrics and recomputes the score."
+    },
+    {
+      "id": "05_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_undo.in",
+      "out_file": "cases/05_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete removes a record and undo restores it."
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replays the stack across add, update, and delete."
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores break ties by ascending id; sport filters ranks."
+    },
+    {
+      "id": "08_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregate.in",
+      "out_file": "cases/08_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate totals and floor integer rating means per sport."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State flows across mutation, query, ranking, and statistics."
+    },
+    {
+      "id": "10_func_sport_filter_top",
+      "tag": "functional",
+      "in_file": "cases/10_func_sport_filter_top.in",
+      "out_file": "cases/10_func_sport_filter_top.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-k over each sport exercises empty and non-empty groups."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rating, minute, and filter thresholds exercise inclusive boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum, maximum, and out-of-domain extremes remain deterministic."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-k larger than the store and exact rating-score ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject bad commands and a later valid command recovers."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops skip non-matching records before ranking and stats."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed counts, tokens, and unknown commands recover immediately."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range, missing-id, duplicate-id, and empty-history errors recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic commands over a 240-record pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn with repeats."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+ENV CREATE chain 100 100 0 0
+BODY ADD chain a 1 1 1 1 0
+BODY ADD chain b 2 20 20 0 2
+BODY ADD chain c 3 30 30 -1 0
+STEP chain 2
+BODY DEL chain c
+BODY SET chain a 9 90 90 0 0
+UNDO chain 2
+QUERY LIST chain id 5
+UNDO chain 2
+QUERY LIST chain id 5
+UNDO chain 1
+STATS chain

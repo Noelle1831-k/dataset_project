@@ -1,0 +1,17 @@
+DEV d1 Ada 9
+DEV d2 Bob 8
+DEV d3 Cy 7
+FILE f1 lib/core.c d1 120
+FILE f2 lib/util.c d2 60
+OPEN f1 d2
+EDIT f1 d2 1 10 12
+EDIT f1 d2 40 40 0
+COMMIT f1 d2
+OPEN f2 d1
+EDIT f2 d1 59 60 5
+COMMIT f2 d1
+REVIEW f2
+TOP 2
+STATS
+QUERY f2
+UNDO

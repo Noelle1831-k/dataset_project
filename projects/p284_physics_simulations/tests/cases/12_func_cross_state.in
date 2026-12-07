@@ -1,0 +1,13 @@
+ENV CREATE left 40 40 1 100
+ENV CREATE right 80 80 -3 7000
+BODY ADD left x 2 5 5 10 0
+BODY ADD right y 3 60 20 -8 0
+STEP left 4
+STEP right 2
+UNDO left 1
+QUERY BODY left x
+QUERY BODY right y
+STEP left 2
+STATS right
+BODY DEL left x
+QUERY LIST right id 4

@@ -1,0 +1,23 @@
+OK DEV d1
+OK DEV d2
+OK FILE f1 30
+OK OPEN f1 d2 v1
+OK EDIT f1 1
+OK EDIT f1 2
+OK EDIT f1 3
+OK COMMIT f1 v2 37 d+7
+OK OPEN f1 d1 v2
+OK EDIT f1 1
+OK COMMIT f1 v3 39 d+2
+TOP 2
+T 1 d2 1 10 4
+T 2 d1 1 3 3
+FIND 1
+F f1 a.py 39 d1
+STATS devs=2 files=1 commits=2 lines=39 mean=39 median=39 churn=3333 top=d1
+UNDO COMMIT f1
+UNDO COMMIT f1
+FILE f1 a.py d1 30 v1 lock=d2 patches=0
+ERR NOCAND
+FIND 1
+F f1 a.py 30 d1

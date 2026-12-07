@@ -1,0 +1,14 @@
+OK ADD 601 5 1
+OK UNDO ADD 601
+STATS assets=0 findings=0 alerts=0 avgRisk=0 maxRisk=0 drift=0 tampered=0 clean=0
+OK ADD 602 25 2
+OK ADD 603 50 3
+OK DELETE 602
+OK UNDO DELETE 602
+TOP 2
+RANK 1 603 extra.dat 500 50 0
+RANK 2 602 keep.dat 250 25 0
+OK UNDO ADD 603
+STATS assets=1 findings=0 alerts=0 avgRisk=25 maxRisk=25 drift=0 tampered=0 clean=1
+OK UNDO ADD 602
+STATS assets=0 findings=0 alerts=0 avgRisk=0 maxRisk=0 drift=0 tampered=0 clean=0

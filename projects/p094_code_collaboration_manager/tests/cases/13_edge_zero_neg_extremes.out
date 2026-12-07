@@ -1,0 +1,16 @@
+OK DEV d1
+OK FILE f1 100
+OK OPEN f1 d1 v1
+OK EDIT f1 1
+OK COMMIT f1 v2 1 d-99
+ERR LOCK
+FILE f1 z.py d1 1 v2 lock=- patches=0
+STATS devs=1 files=1 commits=1 lines=1 mean=1 median=1 churn=10000 top=d1
+OK OPEN f1 d1 v2
+OK EDIT f1 1
+ERR RANGE
+FILE f1 z.py d1 1 v2 lock=d1 patches=1
+ERR ARG
+ERR ARG
+OK DEV -bad
+OK FILE f2 100000

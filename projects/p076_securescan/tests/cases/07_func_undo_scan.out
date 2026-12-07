@@ -1,0 +1,12 @@
+OK ADD 701 40 700
+OK SCAN 701 50 1
+STATS assets=1 findings=1 alerts=1 avgRisk=40 maxRisk=40 drift=0 tampered=0 clean=0
+OK UNDO SCAN 701
+STATS assets=1 findings=0 alerts=0 avgRisk=40 maxRisk=40 drift=0 tampered=0 clean=1
+OK SCAN 701 20 1
+OK UNDO SCAN 701
+OK SCAN 701 40 1
+ALERTS 1
+ALERT 1 THREAT 701 4 TROJAN
+TOP 1
+RANK 1 701 worker.app 460 40 1
