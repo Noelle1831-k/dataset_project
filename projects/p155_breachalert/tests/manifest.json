@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p155_breachalert",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two incidents, ranking and aggregate summary."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, alert feed, undo, delete workflow."
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, delete and rollback one delete."
+    },
+    {
+      "id": "04_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_query_filters.in",
+      "out_file": "cases/04_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every state filter and inclusive min-risk boundary."
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Risk, severity, id tie-breaking and clamped k."
+    },
+    {
+      "id": "06_func_stats_integer",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats_integer.in",
+      "out_file": "cases/06_func_stats_integer.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor mean, even/odd median and state counts."
+    },
+    {
+      "id": "07_func_scan_prefix",
+      "tag": "functional",
+      "in_file": "cases/07_func_scan_prefix.in",
+      "out_file": "cases/07_func_scan_prefix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Asset prefix scans with risk ordering and empty hits."
+    },
+    {
+      "id": "08_func_undo_single",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_single.in",
+      "out_file": "cases/08_func_undo_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo update, delete, add and the empty-history error."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep inverse replay across mixed mutation types."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state interactions after undo and delete."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact risk thresholds, id bound and lowercase state."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-range numeric boundaries."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-incident median and complete ranking ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, invalid arity and QUIT early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter continues, prefix mismatches and bounded loops."
+    },
+    {
+      "id": "21_cf_guard_alternation",
+      "tag": "control_flow",
+      "in_file": "cases/21_cf_guard_alternation.in",
+      "out_file": "cases/21_cf_guard_alternation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating compound guards on state and risk."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every wrong-arity and malformed-token path then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing id, bad domain values and recovery."
+    },
+    {
+      "id": "22_err_duplicates_notfound",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_duplicates_notfound.in",
+      "out_file": "cases/22_err_duplicates_notfound.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, repeated deletion and inverse replay."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "About 630 deterministic stateful commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "450 interleaved add, update, delete, undo and query commands."
+    }
+  ]
+}

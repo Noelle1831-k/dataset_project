@@ -1,0 +1,27 @@
+OK DEF z SCALE
+OK DEF max SCALE
+OK DEF lo CONTRAST
+OK DEF hi CONTRAST
+OK LOAD th 3 3 px=9
+OK APPLY th z bp=0 rev=1
+STATS th pixels=9 mean=104 median=93 min=38 max=182 clipped=0
+OK APPLY th max bp=10000 rev=2
+STATS th pixels=9 mean=160 median=169 min=70 max=238 clipped=9
+TOP th k=9
+PIX 1 5 70 68 36 255
+PIX 2 2 101 255 10 170
+PIX 3 1 124 255 32 255
+PIX 4 4 154 208 108 255
+PIX 5 3 169 188 144 255
+PIX 6 8 174 106 194 255
+PIX 7 6 199 68 255 255
+PIX 8 0 218 208 255 54
+PIX 9 7 238 200 255 255
+ERR RANGE
+OK APPLY th lo bp=10000 rev=3
+STATS th pixels=9 mean=128 median=128 min=128 max=128 clipped=0
+ERR ARG
+STATS th pixels=9 mean=128 median=128 min=128 max=128 clipped=0
+ERR ARG
+ERR ARG
+BYE

@@ -1,0 +1,17 @@
+OK DEF base TINT
+OK DEF tone GRAY
+OK DEF punch CONTRAST
+OK DEF warm CHAIN
+OK DEF combo CHAIN
+OK LOAD c 5 5 px=25
+OK APPLY c combo bp=10000 rev=1
+TOP c k=4
+PIX 1 1 2 2 2 2
+PIX 2 0 124 124 124 124
+PIX 3 2 144 144 144 144
+PIX 4 3 255 255 255 255
+STATS c pixels=25 mean=154 median=144 min=2 max=255 clipped=1
+OK DEF nested CHAIN
+OK APPLY c nested bp=6000 rev=2
+STATS c pixels=25 mean=159 median=150 min=3 max=252 clipped=2
+BYE

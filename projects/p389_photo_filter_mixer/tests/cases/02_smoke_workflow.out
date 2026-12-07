@@ -1,0 +1,18 @@
+OK DEF t1 TINT
+OK DEF s1 SCALE
+OK LOAD a 5 4 px=20
+OK APPLY a t1 bp=10000 rev=1
+OK APPLY a s1 bp=5000 rev=2
+STATS a pixels=20 mean=120 median=131 min=37 max=196 clipped=1
+TOP a k=3
+PIX 1 2 65 186 0 87
+PIX 2 1 94 214 6 237
+PIX 3 9 196 221 190 170
+OK UNDO a rev=3
+STATS a pixels=20 mean=119 median=130 min=37 max=195 clipped=2
+OK MIX a t1 s1 t=4000 rev=4
+LIST images=1 filters=2 pixels=20
+IMG a 5 4 rev=4 hist=2
+FIL t1 TINT
+FIL s1 SCALE
+BYE

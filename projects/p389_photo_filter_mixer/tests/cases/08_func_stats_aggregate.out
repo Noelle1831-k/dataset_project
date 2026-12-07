@@ -1,0 +1,19 @@
+OK DEF boost SCALE
+OK DEF crush SCALE
+OK DEF contrast CONTRAST
+OK LOAD s 8 8 px=64
+STATS s pixels=64 mean=129 median=124 min=11 max=239 clipped=2
+OK APPLY s boost bp=10000 rev=1
+STATS s pixels=64 mean=194 median=204 min=22 max=255 clipped=55
+OK APPLY s crush bp=10000 rev=2
+STATS s pixels=64 mean=0 median=0 min=0 max=0 clipped=64
+TOP s k=6
+PIX 1 5 0 0 0 0
+PIX 2 4 0 0 0 0
+PIX 3 3 0 0 0 0
+PIX 4 2 0 0 0 0
+PIX 5 1 0 0 0 0
+PIX 6 0 0 0 0 0
+OK APPLY s contrast bp=10000 rev=3
+STATS s pixels=64 mean=0 median=0 min=0 max=0 clipped=64
+BYE

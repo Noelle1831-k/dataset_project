@@ -1,0 +1,16 @@
+DEF f_tint TINT 15 -9 4
+DEF f_scale SCALE 12000 8000 6000
+DEF f_cont CONTRAST 15000
+DEF f_inv INVERT
+DEF f_gray GRAY
+DEF f_duo DUOTONE 20 230
+DEF f_chain CHAIN f_gray f_tint
+LIST
+LOAD im 6 5 999
+APPLY im f_tint 10000
+APPLY im f_scale 10000
+APPLY im f_duo 10000
+APPLY im f_chain 10000
+STATS im
+TOP im 5
+QUIT

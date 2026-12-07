@@ -1,0 +1,24 @@
+OK DEF d1 DUOTONE
+OK DEF d2 DUOTONE
+OK DEF g1 GRAY
+OK DEF c1 CHAIN
+OK LOAD x 6 6 px=36
+OK APPLY x d2 bp=10000 rev=1
+STATS x pixels=36 mean=125 median=120 min=41 max=200 clipped=0
+TOP x k=8
+PIX 1 4 83 83 83 83
+PIX 2 6 98 98 98 98
+PIX 3 3 113 113 113 113
+PIX 4 0 113 113 113 113
+PIX 5 7 124 124 124 124
+PIX 6 2 124 124 124 124
+PIX 7 5 132 132 132 132
+PIX 8 25 200 200 200 200
+OK APPLY x c1 bp=10000 rev=2
+STATS x pixels=36 mean=125 median=120 min=41 max=200 clipped=0
+OK APPLY x d2 bp=5000 rev=3
+STATS x pixels=36 mean=125 median=125 min=115 max=135 clipped=0
+OK UNDO x rev=4
+OK UNDO x rev=5
+STATS x pixels=36 mean=125 median=120 min=41 max=200 clipped=0
+BYE

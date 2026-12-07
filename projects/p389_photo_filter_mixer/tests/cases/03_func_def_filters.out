@@ -1,0 +1,28 @@
+OK DEF f_tint TINT
+OK DEF f_scale SCALE
+OK DEF f_cont CONTRAST
+OK DEF f_inv INVERT
+OK DEF f_gray GRAY
+OK DEF f_duo DUOTONE
+OK DEF f_chain CHAIN
+LIST images=0 filters=7 pixels=0
+FIL f_tint TINT
+FIL f_scale SCALE
+FIL f_cont CONTRAST
+FIL f_inv INVERT
+FIL f_gray GRAY
+FIL f_duo DUOTONE
+FIL f_chain CHAIN
+OK LOAD im 6 5 px=30
+OK APPLY im f_tint bp=10000 rev=1
+OK APPLY im f_scale bp=10000 rev=2
+OK APPLY im f_duo bp=10000 rev=3
+OK APPLY im f_chain bp=10000 rev=4
+STATS im pixels=30 mean=117 median=115 min=74 max=174 clipped=0
+TOP im k=5
+PIX 1 1 93 109 85 98
+PIX 2 4 94 110 86 99
+PIX 3 0 126 142 118 131
+PIX 4 3 144 160 136 149
+PIX 5 15 174 190 166 179
+BYE

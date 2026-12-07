@@ -1,0 +1,14 @@
+OK ADD 10
+OK ADD 11
+OK UPDATE 10
+BLOCK 10 src/core.py 25 3 def,f,y
+BLOCK 11 src/app.py 30 3 if,x,return
+END 2
+OK UNDO UPDATE 10
+BLOCK 10 src/app.py 20 3 def,f,x
+BLOCK 11 src/app.py 30 3 if,x,return
+END 2
+OK DELETE 11
+OK UNDO DELETE 11
+STATS blocks=2 files=1 tokens=6 avg_tokens=3 avg_line=25 max_tokens=3 exact_pairs=0 near_pairs=0
+END 1

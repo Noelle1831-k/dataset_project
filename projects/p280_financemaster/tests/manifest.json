@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p280_financemaster",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT, one tick, cash query and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "invest, price and step workflow ending in rank/eval"
+    },
+    {
+      "id": "03_func_init_step",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_step.in",
+      "out_file": "cases/03_func_init_step.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "batched ticks with zero and over-cap step guards"
+    },
+    {
+      "id": "04_func_invest_levels",
+      "tag": "functional",
+      "in_file": "cases/04_func_invest_levels.in",
+      "out_file": "cases/04_func_invest_levels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "department investments crossing level thresholds"
+    },
+    {
+      "id": "05_func_price_elasticity",
+      "tag": "functional",
+      "in_file": "cases/05_func_price_elasticity.in",
+      "out_file": "cases/05_func_price_elasticity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "price elasticity at extremes and baseline"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three-step undo chain then empty-stack undo"
+    },
+    {
+      "id": "07_func_query_matrix",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_matrix.in",
+      "out_file": "cases/07_func_query_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every read-only query variant"
+    },
+    {
+      "id": "08_func_stats_eval",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_eval.in",
+      "out_file": "cases/08_func_stats_eval.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative nets improving to profit with stats/eval"
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ranking tie-breaks by level then invested then name"
+    },
+    {
+      "id": "10_func_full_cycle",
+      "tag": "functional",
+      "in_file": "cases/10_func_full_cycle.in",
+      "out_file": "cases/10_func_full_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved state across invest/price/step/undo"
+    },
+    {
+      "id": "21_func_reinit_reset",
+      "tag": "functional",
+      "in_file": "cases/21_func_reinit_reset.in",
+      "out_file": "cases/21_func_reinit_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "re-INIT clears history and resets all counters"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact price, step and level-cap boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero state, negative args, out-of-range money"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-department increments and cash floor"
+    },
+    {
+      "id": "22_edge_median_even",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_median_even.in",
+      "out_file": "cases/22_edge_median_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even tick count uses lower-middle median"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops processing and arity guards exit early"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating prices, rejected steps, undo drain"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed arity, integers and unknown commands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NO_INIT/NO_FUNDS/INSOLVENT/NO_HISTORY recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "530-command scale run with rotating investment policy"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved invest/step/undo/query churn with junk"
+    }
+  ]
+}

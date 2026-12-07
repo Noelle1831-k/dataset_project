@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p389_photo_filter_mixer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "minimal define/load/apply/stats flow"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full workflow with undo and mix"
+    },
+    {
+      "id": "03_func_def_filters",
+      "tag": "functional",
+      "in_file": "cases/03_func_def_filters.in",
+      "out_file": "cases/03_func_def_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every filter operator is defined and exercised"
+    },
+    {
+      "id": "04_func_apply_intensity",
+      "tag": "functional",
+      "in_file": "cases/04_func_apply_intensity.in",
+      "out_file": "cases/04_func_apply_intensity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "intensity sweep 0/2500/10000 compounds on one buffer"
+    },
+    {
+      "id": "05_func_mix_blend",
+      "tag": "functional",
+      "in_file": "cases/05_func_mix_blend.in",
+      "out_file": "cases/05_func_mix_blend.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "MIX blend weight endpoints and midpoint"
+    },
+    {
+      "id": "06_func_chain_compose",
+      "tag": "functional",
+      "in_file": "cases/06_func_chain_compose.in",
+      "out_file": "cases/06_func_chain_compose.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested CHAIN composition applies filters in order"
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "revision counter and snapshot replay to the original buffer"
+    },
+    {
+      "id": "08_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregate.in",
+      "out_file": "cases/08_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "clipping, min/max and median after extreme scaling"
+    },
+    {
+      "id": "09_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/09_func_top_ranking.in",
+      "out_file": "cases/09_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k ordering and full-image ranking"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "independent image state and per-image undo stacks"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive/exclusive boundaries for bp and k"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative tint extremes, seed 0, maximum grid and seed"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single pixel plus all-equal luma tie-breaking by index"
+    },
+    {
+      "id": "21_edge_capacity_limits",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_capacity_limits.in",
+      "out_file": "cases/21_edge_capacity_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo stack capacity, filter registry capacity, image registry capacity"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "early returns on unknown ids and QUIT terminating the stream"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines skipped, errors interleaved with valid recovery"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, arity, type and range failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate/unknown domain errors followed by valid state changes"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic mixed operations across four images"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 churn operations interleaving apply/mix/undo/query with bad input"
+    },
+    {
+      "id": "22_func_duotone_gray",
+      "tag": "functional",
+      "in_file": "cases/22_func_duotone_gray.in",
+      "out_file": "cases/22_func_duotone_gray.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duotone inversion range and gray chain recomputation"
+    }
+  ]
+}

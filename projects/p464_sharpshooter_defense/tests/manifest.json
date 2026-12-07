@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p464_sharpshooter_defense",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal init/deploy/step/query round trip."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full workflow: deploy, upgrade, wave, undo, top."
+    },
+    {
+      "id": "03_func_init_deploy",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_deploy.in",
+      "out_file": "cases/03_func_init_deploy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init resets state; deploy variants and economy."
+    },
+    {
+      "id": "04_func_step_combat",
+      "tag": "functional",
+      "in_file": "cases/04_func_step_combat.in",
+      "out_file": "cases/04_func_step_combat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wave spawning, nearest-target fire, kills and leaks."
+    },
+    {
+      "id": "05_func_upgrade_economy",
+      "tag": "functional",
+      "in_file": "cases/05_func_upgrade_economy.in",
+      "out_file": "cases/05_func_upgrade_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upgrade levels, costs, power growth and retirement."
+    },
+    {
+      "id": "06_func_query_views",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_views.in",
+      "out_file": "cases/06_func_query_views.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "BASE, TICK, ENEMIES and ARSENAL inspection views."
+    },
+    {
+      "id": "07_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ranking.in",
+      "out_file": "cases/07_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K truncation, kill ordering and accuracy tie-breaks."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean and lower median across unit kills."
+    },
+    {
+      "id": "09_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_replay.in",
+      "out_file": "cases/09_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot depth, inverse replay and history exhaustion."
+    },
+    {
+      "id": "10_func_arsenal_mix",
+      "tag": "functional",
+      "in_file": "cases/10_func_arsenal_mix.in",
+      "out_file": "cases/10_func_arsenal_mix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rifle catalog driven deployments across all three rifles."
+    },
+    {
+      "id": "21_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_command.in",
+      "out_file": "cases/21_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained state across deploy, retire, upgrade and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace and blank-line only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact credit, level, count, base and step-limit boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero credits, base hp 0, negative args and 1x1 grids."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-tile grid plus complete ranking ties broken by id."
+    },
+    {
+      "id": "22_edge_capacity_limits",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity_limits.in",
+      "out_file": "cases/22_edge_capacity_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unit capacity, duplicate ids and occupied tiles."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses fire before deeper validation and state changes."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Step loop break on base loss and skipped out-of-range targets."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed token counts, numbers and identifiers recover cleanly."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "609-command sustained wave with periodic rollback."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved deploy/retire/upgrade/step/undo churn."
+    }
+  ]
+}

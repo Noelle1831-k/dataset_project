@@ -1,0 +1,24 @@
+OK DEF r1
+ERR EXISTS
+OK SET r1 angle 90
+OK DEF r2
+OK DEF r3
+OK DEL r2
+ERR NOID
+ERR EMPTY
+OK STOP r3 0 1
+SAMPLES 4
+0 000000
+33 000000
+66 000000
+100 000000
+ERR RANGE
+ERR HEX
+OK DEL r3
+ERR NOID
+OK UNDO 2
+ERR EMPTY
+TOP 2
+1 r1 0
+2 r3 0
+STATS count=2 linear=2 radial=0 stops=0 meanop=100 medianspan=0 maxstops=0 meanlum=0 dark=2 bright=0

@@ -1,0 +1,18 @@
+OK DEF neg TINT
+OK DEF pos TINT
+OK DEF zero SCALE
+OK LOAD one 1 1 px=1
+STATS one pixels=1 mean=129 median=129 min=129 max=129 clipped=1
+OK APPLY one neg bp=10000 rev=1
+STATS one pixels=1 mean=0 median=0 min=0 max=0 clipped=1
+TOP one k=1
+PIX 1 0 0 0 0 0
+OK APPLY one pos bp=10000 rev=2
+STATS one pixels=1 mean=255 median=255 min=255 max=255 clipped=1
+OK APPLY one zero bp=10000 rev=3
+STATS one pixels=1 mean=0 median=0 min=0 max=0 clipped=1
+OK LOAD big 32 32 px=1024
+STATS big pixels=1024 mean=125 median=125 min=11 max=252 clipped=20
+OK APPLY big pos bp=10000 rev=1
+STATS big pixels=1024 mean=255 median=255 min=255 max=255 clipped=1024
+BYE

@@ -1,0 +1,28 @@
+OK DEF warm TINT
+OK DEF cool TINT
+OK LOAD p1 3 3 px=9
+OK LOAD p2 4 2 px=8
+OK LOAD p3 2 5 px=10
+OK APPLY p1 warm bp=8000 rev=1
+OK APPLY p2 cool bp=3000 rev=1
+STATS p1 pixels=9 mean=135 median=161 min=56 max=182 clipped=0
+STATS p2 pixels=8 mean=128 median=132 min=71 max=191 clipped=0
+STATS p3 pixels=10 mean=150 median=157 min=48 max=211 clipped=0
+OK UNDO p2 rev=2
+STATS p2 pixels=8 mean=128 median=132 min=71 max=191 clipped=0
+OK APPLY p3 warm bp=10000 rev=1
+TOP p1 k=2
+PIX 1 1 161 196 144 158
+PIX 2 0 182 157 208 115
+TOP p3 k=4
+PIX 1 1 105 89 106 144
+PIX 2 3 161 160 178 79
+PIX 3 2 170 171 173 160
+PIX 4 6 216 234 241 42
+LIST images=3 filters=2 pixels=27
+IMG p1 3 3 rev=1 hist=1
+IMG p2 4 2 rev=2 hist=0
+IMG p3 2 5 rev=1 hist=1
+FIL warm TINT
+FIL cool TINT
+BYE

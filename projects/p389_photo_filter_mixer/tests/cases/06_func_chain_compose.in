@@ -1,0 +1,13 @@
+DEF base TINT 18 -6 9
+DEF tone GRAY
+DEF punch CONTRAST 14000
+DEF warm CHAIN base tone
+DEF combo CHAIN warm punch
+LOAD c 5 5 4242
+APPLY c combo 10000
+TOP c 4
+STATS c
+DEF nested CHAIN combo base
+APPLY c nested 6000
+STATS c
+QUIT

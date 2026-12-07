@@ -1,0 +1,12 @@
+OK DEF tint TINT
+OK DEF inv INVERT
+OK LOAD m 4 3 px=12
+OK MIX m tint inv t=0 rev=1
+STATS m pixels=12 mean=144 median=134 min=111 max=185 clipped=6
+OK MIX m tint inv t=10000 rev=2
+STATS m pixels=12 mean=109 median=104 min=69 max=143 clipped=6
+OK MIX m tint inv t=5000 rev=3
+STATS m pixels=12 mean=125 median=125 min=125 max=125 clipped=0
+OK UNDO m rev=4
+STATS m pixels=12 mean=109 median=104 min=69 max=143 clipped=6
+BYE
