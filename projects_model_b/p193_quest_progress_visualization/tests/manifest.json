@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p193_quest_progress_visualization",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, complete and report one three-step quest."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-quest workflow with filtered query and ranking."
+    },
+    {
+      "id": "03_func_register_advance",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_advance.in",
+      "out_file": "cases/03_func_register_advance.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration variants and capped partial progress."
+    },
+    {
+      "id": "04_func_multi_objective",
+      "tag": "functional",
+      "in_file": "cases/04_func_multi_objective.in",
+      "out_file": "cases/04_func_multi_objective.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four objectives reached in interleaved order with an alert."
+    },
+    {
+      "id": "05_func_complete",
+      "tag": "functional",
+      "in_file": "cases/05_func_complete.in",
+      "out_file": "cases/05_func_complete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reward accumulation, completion gating and repeated completion."
+    },
+    {
+      "id": "06_func_filter_sorting",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sorting.in",
+      "out_file": "cases/06_func_filter_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive reward windows, all sort keys and a tie break."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reward ties resolved by ascending id at the top of the board."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained rollback from completed state to an empty registry."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback removing a quest, re-registration and restored state."
+    },
+    {
+      "id": "10_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_metrics.in",
+      "out_file": "cases/10_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd-count median, completion basis points and reward outlier."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every query and rollback against a pristine empty engine."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact target, cap, terminal status and numeric maximums."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero reward, negative tokens and out-of-range numeric extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record limits, all-equal rewards and id tie breakers."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, bad exit guard and lowercase command."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors continue the loop; an invalid QUIT does not break it."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown command plus malformed arity, ids, types and filters."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, early-complete and terminal-state recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Thirty four-step quests and 560 capped advances with queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, advance, rollback, complete and query cycles."
+    },
+    {
+      "id": "21_cf_alternating_branches",
+      "tag": "control_flow",
+      "in_file": "cases/21_cf_alternating_branches.in",
+      "out_file": "cases/21_cf_alternating_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating ACTIVE, READY and COMPLETED branch coverage."
+    },
+    {
+      "id": "22_err_rollback_pressure",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_rollback_pressure.in",
+      "out_file": "cases/22_err_rollback_pressure.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback bounds, token errors, clamping and post-recovery mutation."
+    }
+  ]
+}

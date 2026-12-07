@@ -1,0 +1,18 @@
+INIT turn=0 era=bronze food=400 wood=300 stone=200 gold=100
+BUILD id=h1 type=housing level=1 turn=0 food=390 wood=280 stone=195 gold=100
+BUILD id=m1 type=marketplace level=1 turn=0 food=390 wood=250 stone=195 gold=85
+BUILD id=t1 type=temple level=1 turn=0 food=390 wood=235 stone=170 gold=75
+UPGRADE id=h1 level=2 turn=0 food=370 wood=195 stone=160 gold=75
+UPGRADE id=m1 level=2 turn=0 food=370 wood=135 stone=160 gold=45
+QUERY count=3 total=3
+ROW id=m1 type=marketplace level=2 output=13 value=36
+ROW id=h1 type=housing level=2 output=9 value=24
+ROW id=t1 type=temple level=1 output=3 value=20
+TICK turn=3 era=bronze food=373 wood=147 stone=160 gold=81 population=33 happiness=62 score=187
+REPORT turn=3 era=bronze structures=3 population=33 happiness=62 score=187 food=373 wood=147 stone=160 gold=81
+METRIC count=3 output_sum=25 output_mean=8 output_median=9 output_min=3 output_max=13 output_p95=13 level_sum=5 value_sum=80
+ROLLBACK restored=1 label=tick:3 turn=0 structures=3
+QUERY count=3 total=3
+ROW id=h1 type=housing level=2 output=9 value=24
+ROW id=m1 type=marketplace level=2 output=13 value=36
+ROW id=t1 type=temple level=1 output=3 value=20

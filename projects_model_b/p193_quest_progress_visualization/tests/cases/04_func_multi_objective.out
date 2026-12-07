@@ -1,0 +1,12 @@
+OK REGISTER id=M1 objectives=4 reward=250
+OK ADVANCE id=M1 obj=1 progress=39 target=40 percent=3900 status=ACTIVE
+OK ADVANCE id=M1 obj=2 progress=30 target=30 percent=6900 status=ACTIVE
+OK ADVANCE id=M1 obj=3 progress=20 target=20 percent=8900 status=ACTIVE
+OK ADVANCE id=M1 obj=4 progress=10 target=10 percent=9900 status=ACTIVE
+OK ADVANCE id=M1 obj=1 progress=40 target=40 percent=10000 status=READY
+ALERT READY id=M1
+FILTER matched=1 count=1
+Q id=M1 status=READY reward=250 progress=100 percent=10000
+REPORT quests=1 active=0 ready=1 completed=0 xp=0
+METRICS mean_reward=250 median_reward=250 completion_bps=0 avg_progress_bps=10000 outliers=0 total_reward=250
+TOP id=M1 reward=250 percent=10000

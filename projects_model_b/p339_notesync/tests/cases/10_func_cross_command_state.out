@@ -1,0 +1,11 @@
+OK CREATE id=c1 version=1 size=small
+OK CREATE id=c2 version=1 size=small
+OK SHARE id=c1 collaborators=1
+OK EDIT id=c2 version=2 words=10 delta=-6 size=small
+OK REMOVE id=c1 revisions=1
+FILTER count=1
+NOTE id=c2 owner=carol tag=work words=10 version=2 collaborators=- status=active
+ERR STATE
+ERR NOT_FOUND
+STATS active=1 deleted=1 owners=1 total_words=10 mean=10 median=10 p90=10
+RANK rank=1 owner=carol notes=1 words=10

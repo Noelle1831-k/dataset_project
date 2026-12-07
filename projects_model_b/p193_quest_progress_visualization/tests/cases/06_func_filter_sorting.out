@@ -1,0 +1,17 @@
+OK REGISTER id=F1 objectives=1 reward=200
+OK REGISTER id=F2 objectives=1 reward=100
+OK REGISTER id=F3 objectives=1 reward=300
+OK REGISTER id=F4 objectives=1 reward=200
+OK ADVANCE id=F1 obj=1 progress=4 target=10 percent=4000 status=ACTIVE
+OK ADVANCE id=F2 obj=1 progress=9 target=10 percent=9000 status=ACTIVE
+OK ADVANCE id=F3 obj=1 progress=1 target=10 percent=1000 status=ACTIVE
+FILTER matched=3 count=3
+Q id=F3 status=ACTIVE reward=300 progress=1 percent=1000
+Q id=F1 status=ACTIVE reward=200 progress=4 percent=4000
+Q id=F4 status=ACTIVE reward=200 progress=0 percent=0
+FILTER matched=4 count=2
+Q id=F4 status=ACTIVE reward=200 progress=0 percent=0
+Q id=F3 status=ACTIVE reward=300 progress=1 percent=1000
+FILTER matched=0 count=0
+FILTER matched=1 count=1
+Q id=F2 status=ACTIVE reward=100 progress=9 percent=9000

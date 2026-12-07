@@ -1,0 +1,719 @@
+REGISTERED id=k000 name=Flu acuity=67 weight=95 syms=3 risk=636 band=LOW
+REGISTERED id=k001 name=Sepsis acuity=71 weight=37 syms=1 risk=262 band=LOW
+REGISTERED id=k002 name=Migraine acuity=31 weight=368 syms=1 risk=1140 band=LOW
+UPDATED id=k000 acuity=59 weight=95 syms=3 risk=560 band=LOW
+UPDATED id=k001 acuity=71 weight=37 syms=2 risk=262 band=LOW
+SUMMARY candidates=0 best=NONE mean_score=0
+FILTER count=2 lo=44 hi=74 sym=* order=acuity_desc
+ROW k001 Sepsis acuity=71 weight=37 syms=2 risk=262
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+REMOVED id=k002 count=2
+ROLLBACK applied=2 count=2 seq=4
+REPORT count=3 mean_acuity=53 median_acuity=59 p90_acuity=71 outliers=0 symptoms=5 high_risk=0
+REGISTERED id=k010 name=Sepsis acuity=89 weight=134 syms=2 risk=1192 band=LOW
+ALERT id=k010 acuity=89 risk=1192
+REGISTERED id=k011 name=Migraine acuity=90 weight=717 syms=1 risk=6453 band=HIGH
+ALERT id=k011 acuity=90 risk=6453
+REGISTERED id=k012 name=Pneumonia acuity=7 weight=367 syms=1 risk=256 band=LOW
+UPDATED id=k010 acuity=53 weight=134 syms=2 risk=710 band=LOW
+UPDATED id=k011 acuity=90 weight=717 syms=2 risk=6453 band=HIGH
+DIAG k011 Migraine score=7000 matched=1 acuity=90 weight=717 band=HIGH
+DIAG k010 Sepsis score=7000 matched=1 acuity=53 weight=134 band=LOW
+SUMMARY candidates=2 best=k011 mean_score=7000
+FILTER count=4 lo=2 hi=66 sym=* order=acuity_asc
+ROW k012 Pneumonia acuity=7 weight=367 syms=1 risk=256
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+REMOVED id=k012 count=5
+ROLLBACK applied=1 count=1 seq=9
+REPORT count=6 mean_acuity=51 median_acuity=53 p90_acuity=90 outliers=2 symptoms=8 high_risk=1
+REGISTERED id=k020 name=Migraine acuity=65 weight=523 syms=1 risk=3399 band=MODERATE
+REGISTERED id=k021 name=Pneumonia acuity=8 weight=767 syms=1 risk=613 band=LOW
+REGISTERED id=k022 name=Gastritis acuity=53 weight=77 syms=1 risk=408 band=LOW
+UPDATED id=k020 acuity=42 weight=523 syms=1 risk=2196 band=MODERATE
+UPDATED id=k021 acuity=8 weight=767 syms=3 risk=613 band=LOW
+SUMMARY candidates=0 best=NONE mean_score=0
+FILTER count=7 lo=25 hi=98 sym=* order=acuity_desc
+ROW k011 Migraine acuity=90 weight=717 syms=2 risk=6453
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k020 Migraine acuity=42 weight=523 syms=1 risk=2196
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+REMOVED id=k022 count=8
+ROLLBACK applied=3 count=3 seq=12
+REPORT count=9 mean_acuity=48 median_acuity=53 p90_acuity=90 outliers=3 symptoms=9 high_risk=1
+REGISTERED id=k030 name=Pneumonia acuity=82 weight=80 syms=3 risk=656 band=LOW
+REGISTERED id=k031 name=Gastritis acuity=42 weight=723 syms=3 risk=3036 band=MODERATE
+REGISTERED id=k032 name=Allergy acuity=69 weight=494 syms=3 risk=3408 band=MODERATE
+UPDATED id=k030 acuity=45 weight=80 syms=3 risk=360 band=LOW
+UPDATED id=k031 acuity=42 weight=723 syms=3 risk=3036 band=MODERATE
+DIAG k001 Sepsis score=8000 matched=1 acuity=71 weight=37 band=LOW
+DIAG k021 Pneumonia score=8000 matched=1 acuity=8 weight=767 band=LOW
+SUMMARY candidates=2 best=k001 mean_score=8000
+FILTER count=7 lo=53 hi=94 sym=* order=weight_desc
+ROW k011 Migraine acuity=90 weight=717 syms=2 risk=6453
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+REMOVED id=k032 count=11
+ROLLBACK applied=3 count=3 seq=15
+REPORT count=12 mean_acuity=52 median_acuity=53 p90_acuity=82 outliers=4 symptoms=13 high_risk=1
+REGISTERED id=k040 name=Gastritis acuity=61 weight=714 syms=3 risk=4355 band=MODERATE
+REGISTERED id=k041 name=Allergy acuity=31 weight=813 syms=1 risk=2520 band=MODERATE
+REGISTERED id=k042 name=Anemia acuity=63 weight=691 syms=3 risk=4353 band=MODERATE
+UPDATED id=k040 acuity=53 weight=714 syms=3 risk=3784 band=MODERATE
+UPDATED id=k041 acuity=31 weight=813 syms=2 risk=2520 band=MODERATE
+DIAG k042 Anemia score=3999 matched=1 acuity=63 weight=691 band=MODERATE
+SUMMARY candidates=1 best=k042 mean_score=3999
+FILTER count=11 lo=8 hi=69 sym=* order=acuity_asc
+ROW k021 Pneumonia acuity=8 weight=767 syms=1 risk=613
+ROW k041 Allergy acuity=31 weight=813 syms=2 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k040 Gastritis acuity=53 weight=714 syms=3 risk=3784
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+REMOVED id=k042 count=14
+ROLLBACK applied=3 count=3 seq=18
+REPORT count=15 mean_acuity=52 median_acuity=59 p90_acuity=82 outliers=4 symptoms=15 high_risk=1
+REGISTERED id=k050 name=Allergy acuity=17 weight=337 syms=2 risk=572 band=LOW
+REGISTERED id=k051 name=Anemia acuity=80 weight=145 syms=2 risk=1160 band=LOW
+REGISTERED id=k052 name=Bronchitis acuity=35 weight=544 syms=3 risk=1904 band=LOW
+UPDATED id=k050 acuity=30 weight=337 syms=2 risk=1011 band=LOW
+UPDATED id=k051 acuity=80 weight=145 syms=2 risk=1160 band=LOW
+DIAG k012 Pneumonia score=8000 matched=1 acuity=7 weight=367 band=LOW
+DIAG k040 Gastritis score=3999 matched=1 acuity=61 weight=714 band=MODERATE
+DIAG k052 Bronchitis score=3999 matched=1 acuity=35 weight=544 band=LOW
+SUMMARY candidates=3 best=k012 mean_score=5332
+FILTER count=17 lo=3 hi=89 sym=* order=weight_desc
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k021 Pneumonia acuity=8 weight=767 syms=1 risk=613
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k012 Pneumonia acuity=7 weight=367 syms=1 risk=256
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+REMOVED id=k052 count=17
+ROLLBACK applied=2 count=2 seq=22
+REPORT count=18 mean_acuity=51 median_acuity=53 p90_acuity=82 outliers=5 symptoms=15 high_risk=1
+REGISTERED id=k060 name=Anemia acuity=80 weight=658 syms=2 risk=5264 band=HIGH
+REGISTERED id=k061 name=Bronchitis acuity=43 weight=555 syms=3 risk=2386 band=MODERATE
+REGISTERED id=k062 name=Colds acuity=78 weight=661 syms=1 risk=5155 band=HIGH
+UPDATED id=k060 acuity=83 weight=658 syms=2 risk=5461 band=HIGH
+UPDATED id=k061 acuity=43 weight=555 syms=2 risk=2386 band=MODERATE
+DIAG k001 Sepsis score=7333 matched=1 acuity=71 weight=37 band=LOW
+DIAG k002 Migraine score=7333 matched=1 acuity=31 weight=368 band=LOW
+DIAG k060 Anemia score=4333 matched=1 acuity=83 weight=658 band=HIGH
+DIAG k051 Anemia score=4333 matched=1 acuity=80 weight=145 band=LOW
+DIAG k061 Bronchitis score=4333 matched=1 acuity=43 weight=555 band=MODERATE
+SUMMARY candidates=9 best=k001 mean_score=4666
+FILTER count=21 lo=5 hi=92 sym=* order=acuity_asc
+ROW k012 Pneumonia acuity=7 weight=367 syms=1 risk=256
+ROW k021 Pneumonia acuity=8 weight=767 syms=1 risk=613
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k061 Bronchitis acuity=43 weight=555 syms=2 risk=2386
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+ROW k011 Migraine acuity=90 weight=717 syms=2 risk=6453
+REMOVED id=k062 count=20
+ROLLBACK applied=2 count=2 seq=26
+REPORT count=21 mean_acuity=54 median_acuity=59 p90_acuity=82 outliers=5 symptoms=15 high_risk=1
+REGISTERED id=k070 name=Bronchitis acuity=34 weight=408 syms=3 risk=1387 band=LOW
+REGISTERED id=k071 name=Colds acuity=88 weight=732 syms=1 risk=6441 band=HIGH
+ALERT id=k071 acuity=88 risk=6441
+REGISTERED id=k072 name=Rash acuity=40 weight=326 syms=1 risk=1304 band=LOW
+UPDATED id=k070 acuity=70 weight=408 syms=3 risk=2856 band=MODERATE
+UPDATED id=k071 acuity=88 weight=732 syms=2 risk=6441 band=HIGH
+DIAG k011 Migraine score=7000 matched=1 acuity=90 weight=717 band=HIGH
+DIAG k032 Allergy score=5999 matched=1 acuity=69 weight=494 band=MODERATE
+DIAG k042 Anemia score=5999 matched=1 acuity=63 weight=691 band=MODERATE
+DIAG k000 Flu score=5999 matched=1 acuity=59 weight=95 band=LOW
+SUMMARY candidates=4 best=k011 mean_score=6249
+FILTER count=10 lo=30 hi=60 sym=* order=weight_desc
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+REMOVED id=k072 count=23
+ROLLBACK applied=2 count=2 seq=30
+REPORT count=24 mean_acuity=55 median_acuity=59 p90_acuity=83 outliers=5 symptoms=15 high_risk=2
+REGISTERED id=k080 name=Colds acuity=31 weight=863 syms=3 risk=2675 band=MODERATE
+REGISTERED id=k081 name=Rash acuity=25 weight=22 syms=1 risk=55 band=LOW
+REGISTERED id=k082 name=Flu acuity=64 weight=573 syms=3 risk=3667 band=MODERATE
+UPDATED id=k080 acuity=45 weight=863 syms=3 risk=3883 band=MODERATE
+UPDATED id=k081 acuity=25 weight=22 syms=2 risk=55 band=LOW
+DIAG k030 Pneumonia score=3999 matched=1 acuity=82 weight=80 band=LOW
+DIAG k070 Bronchitis score=3999 matched=1 acuity=70 weight=408 band=MODERATE
+DIAG k080 Colds score=3999 matched=1 acuity=45 weight=863 band=MODERATE
+DIAG k052 Bronchitis score=3999 matched=1 acuity=35 weight=544 band=LOW
+SUMMARY candidates=4 best=k030 mean_score=3999
+FILTER count=22 lo=1 hi=78 sym=* order=id_asc
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k012 Pneumonia acuity=7 weight=367 syms=1 risk=256
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k021 Pneumonia acuity=8 weight=767 syms=1 risk=613
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k081 Rash acuity=25 weight=22 syms=2 risk=55
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+REMOVED id=k082 count=26
+ROLLBACK applied=1 count=1 seq=35
+REPORT count=27 mean_acuity=54 median_acuity=59 p90_acuity=83 outliers=7 symptoms=15 high_risk=2
+REGISTERED id=k090 name=Rash acuity=64 weight=203 syms=3 risk=1299 band=LOW
+REGISTERED id=k091 name=Flu acuity=13 weight=323 syms=1 risk=419 band=LOW
+REGISTERED id=k092 name=Sepsis acuity=79 weight=369 syms=1 risk=2915 band=MODERATE
+UPDATED id=k090 acuity=58 weight=203 syms=3 risk=1177 band=LOW
+UPDATED id=k091 acuity=13 weight=323 syms=1 risk=419 band=LOW
+DIAG k062 Colds score=7333 matched=1 acuity=78 weight=661 band=HIGH
+DIAG k012 Pneumonia score=7333 matched=1 acuity=7 weight=367 band=LOW
+DIAG k061 Bronchitis score=6666 matched=2 acuity=43 weight=555 band=MODERATE
+DIAG k050 Allergy score=4333 matched=1 acuity=30 weight=337 band=LOW
+DIAG k030 Pneumonia score=3333 matched=1 acuity=82 weight=80 band=LOW
+SUMMARY candidates=9 best=k062 mean_score=4703
+FILTER count=26 lo=27 hi=94 sym=* order=id_asc
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k011 Migraine acuity=90 weight=717 syms=2 risk=6453
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k071 Colds acuity=88 weight=732 syms=1 risk=6441
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=58 weight=203 syms=3 risk=1177
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+REMOVED id=k092 count=29
+ROLLBACK applied=3 count=3 seq=38
+REPORT count=30 mean_acuity=54 median_acuity=59 p90_acuity=83 outliers=8 symptoms=16 high_risk=2
+REGISTERED id=k100 name=Flu acuity=94 weight=736 syms=2 risk=6918 band=HIGH
+ALERT id=k100 acuity=94 risk=6918
+REGISTERED id=k101 name=Sepsis acuity=13 weight=209 syms=1 risk=271 band=LOW
+REGISTERED id=k102 name=Migraine acuity=73 weight=650 syms=2 risk=4745 band=HIGH
+UPDATED id=k100 acuity=47 weight=736 syms=2 risk=3459 band=MODERATE
+UPDATED id=k101 acuity=13 weight=209 syms=3 risk=271 band=LOW
+DIAG k021 Pneumonia score=8000 matched=1 acuity=8 weight=767 band=LOW
+DIAG k060 Anemia score=5000 matched=1 acuity=83 weight=658 band=HIGH
+DIAG k102 Migraine score=5000 matched=1 acuity=73 weight=650 band=HIGH
+DIAG k032 Allergy score=3999 matched=1 acuity=69 weight=494 band=MODERATE
+DIAG k082 Flu score=3999 matched=1 acuity=64 weight=573 band=MODERATE
+SUMMARY candidates=6 best=k021 mean_score=4999
+FILTER count=15 lo=52 hi=80 sym=* order=acuity_asc
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+REMOVED id=k102 count=32
+ROLLBACK applied=1 count=1 seq=43
+REPORT count=33 mean_acuity=53 median_acuity=59 p90_acuity=82 outliers=10 symptoms=16 high_risk=2
+REGISTERED id=k110 name=Sepsis acuity=48 weight=864 syms=3 risk=4147 band=MODERATE
+REGISTERED id=k111 name=Migraine acuity=18 weight=687 syms=1 risk=1236 band=LOW
+REGISTERED id=k112 name=Pneumonia acuity=79 weight=466 syms=1 risk=3681 band=MODERATE
+UPDATED id=k110 acuity=24 weight=864 syms=3 risk=2073 band=MODERATE
+UPDATED id=k111 acuity=18 weight=687 syms=1 risk=1236 band=LOW
+DIAG k012 Pneumonia score=10000 matched=1 acuity=7 weight=367 band=LOW
+DIAG k100 Flu score=7000 matched=1 acuity=47 weight=736 band=MODERATE
+SUMMARY candidates=2 best=k012 mean_score=8500
+FILTER count=27 lo=19 hi=81 sym=* order=weight_desc
+ROW k110 Sepsis acuity=24 weight=864 syms=3 risk=2073
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k112 Pneumonia acuity=79 weight=466 syms=1 risk=3681
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k081 Rash acuity=25 weight=22 syms=2 risk=55
+REMOVED id=k112 count=35
+ROLLBACK applied=3 count=3 seq=46
+REPORT count=36 mean_acuity=52 median_acuity=53 p90_acuity=82 outliers=13 symptoms=16 high_risk=2
+REGISTERED id=k120 name=Migraine acuity=84 weight=947 syms=2 risk=7954 band=CRITICAL
+REGISTERED id=k121 name=Pneumonia acuity=26 weight=534 syms=3 risk=1388 band=LOW
+REGISTERED id=k122 name=Gastritis acuity=5 weight=547 syms=2 risk=273 band=LOW
+UPDATED id=k120 acuity=2 weight=947 syms=2 risk=189 band=LOW
+UPDATED id=k121 acuity=26 weight=534 syms=2 risk=1388 band=LOW
+DIAG k060 Anemia score=5000 matched=1 acuity=83 weight=658 band=HIGH
+DIAG k051 Anemia score=5000 matched=1 acuity=80 weight=145 band=LOW
+DIAG k102 Migraine score=5000 matched=1 acuity=73 weight=650 band=HIGH
+DIAG k010 Sepsis score=5000 matched=1 acuity=53 weight=134 band=LOW
+DIAG k121 Pneumonia score=5000 matched=1 acuity=26 weight=534 band=LOW
+SUMMARY candidates=8 best=k060 mean_score=4749
+FILTER count=13 lo=48 hi=73 sym=* order=id_asc
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+REMOVED id=k122 count=38
+ROLLBACK applied=2 count=2 seq=50
+REPORT count=39 mean_acuity=49 median_acuity=53 p90_acuity=82 outliers=15 symptoms=16 high_risk=2
+REGISTERED id=k130 name=Pneumonia acuity=54 weight=621 syms=1 risk=3353 band=MODERATE
+REGISTERED id=k131 name=Gastritis acuity=86 weight=79 syms=2 risk=679 band=LOW
+ALERT id=k131 acuity=86 risk=679
+REGISTERED id=k132 name=Allergy acuity=53 weight=971 syms=1 risk=5146 band=HIGH
+UPDATED id=k130 acuity=73 weight=621 syms=1 risk=4533 band=HIGH
+UPDATED id=k131 acuity=86 weight=79 syms=2 risk=679 band=LOW
+DIAG k071 Colds score=7333 matched=1 acuity=88 weight=732 band=HIGH
+DIAG k112 Pneumonia score=7333 matched=1 acuity=79 weight=466 band=MODERATE
+DIAG k020 Migraine score=7333 matched=1 acuity=65 weight=523 band=MODERATE
+DIAG k041 Allergy score=7333 matched=1 acuity=31 weight=813 band=MODERATE
+DIAG k002 Migraine score=7333 matched=1 acuity=31 weight=368 band=LOW
+SUMMARY candidates=20 best=k071 mean_score=4899
+FILTER count=42 lo=0 hi=96 sym=* order=acuity_desc
+ROW k011 Migraine acuity=90 weight=717 syms=2 risk=6453
+ROW k071 Colds acuity=88 weight=732 syms=1 risk=6441
+ROW k131 Gastritis acuity=86 weight=79 syms=2 risk=679
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k112 Pneumonia acuity=79 weight=466 syms=1 risk=3681
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k130 Pneumonia acuity=73 weight=621 syms=1 risk=4533
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k121 Pneumonia acuity=26 weight=534 syms=3 risk=1388
+ROW k081 Rash acuity=25 weight=22 syms=2 risk=55
+ROW k111 Migraine acuity=18 weight=687 syms=1 risk=1236
+ROW k091 Flu acuity=13 weight=323 syms=1 risk=419
+ROW k101 Sepsis acuity=13 weight=209 syms=3 risk=271
+ROW k021 Pneumonia acuity=8 weight=767 syms=1 risk=613
+ROW k012 Pneumonia acuity=7 weight=367 syms=1 risk=256
+ROW k122 Gastritis acuity=5 weight=547 syms=2 risk=273
+ROW k120 Migraine acuity=2 weight=947 syms=2 risk=189
+REMOVED id=k132 count=41
+ROLLBACK applied=2 count=2 seq=54
+REPORT count=42 mean_acuity=51 median_acuity=53 p90_acuity=82 outliers=17 symptoms=16 high_risk=2
+REGISTERED id=k140 name=Gastritis acuity=14 weight=325 syms=3 risk=455 band=LOW
+REGISTERED id=k141 name=Allergy acuity=68 weight=466 syms=2 risk=3168 band=MODERATE
+REGISTERED id=k142 name=Anemia acuity=56 weight=494 syms=3 risk=2766 band=MODERATE
+UPDATED id=k140 acuity=51 weight=325 syms=3 risk=1657 band=LOW
+UPDATED id=k141 acuity=68 weight=466 syms=1 risk=3168 band=MODERATE
+DIAG k130 Pneumonia score=10000 matched=1 acuity=73 weight=621 band=HIGH
+DIAG k012 Pneumonia score=10000 matched=1 acuity=7 weight=367 band=LOW
+DIAG k100 Flu score=7000 matched=1 acuity=47 weight=736 band=MODERATE
+SUMMARY candidates=3 best=k130 mean_score=9000
+FILTER count=29 lo=39 hi=84 sym=* order=weight_desc
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k130 Pneumonia acuity=73 weight=621 syms=1 risk=4533
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k142 Anemia acuity=56 weight=494 syms=3 risk=2766
+ROW k112 Pneumonia acuity=79 weight=466 syms=1 risk=3681
+ROW k141 Allergy acuity=68 weight=466 syms=1 risk=3168
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k140 Gastritis acuity=51 weight=325 syms=3 risk=1657
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+REMOVED id=k142 count=44
+ROLLBACK applied=1 count=1 seq=59
+REPORT count=45 mean_acuity=51 median_acuity=53 p90_acuity=82 outliers=17 symptoms=16 high_risk=2
+REGISTERED id=k150 name=Allergy acuity=94 weight=828 syms=2 risk=7783 band=CRITICAL
+ALERT id=k150 acuity=94 risk=7783
+REGISTERED id=k151 name=Anemia acuity=86 weight=903 syms=1 risk=7765 band=CRITICAL
+ALERT id=k151 acuity=86 risk=7765
+REGISTERED id=k152 name=Bronchitis acuity=15 weight=270 syms=2 risk=405 band=LOW
+UPDATED id=k150 acuity=65 weight=828 syms=2 risk=5382 band=HIGH
+UPDATED id=k151 acuity=86 weight=903 syms=1 risk=7765 band=CRITICAL
+DIAG k111 Migraine score=10000 matched=1 acuity=18 weight=687 band=LOW
+DIAG k011 Migraine score=7000 matched=1 acuity=90 weight=717 band=HIGH
+DIAG k081 Rash score=7000 matched=1 acuity=25 weight=22 band=LOW
+DIAG k122 Gastritis score=7000 matched=1 acuity=5 weight=547 band=LOW
+DIAG k032 Allergy score=5999 matched=1 acuity=69 weight=494 band=MODERATE
+SUMMARY candidates=8 best=k111 mean_score=6874
+FILTER count=30 lo=45 hi=89 sym=* order=weight_desc
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k151 Anemia acuity=86 weight=903 syms=1 risk=7765
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k150 Allergy acuity=65 weight=828 syms=2 risk=5382
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k071 Colds acuity=88 weight=732 syms=1 risk=6441
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k130 Pneumonia acuity=73 weight=621 syms=1 risk=4533
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k142 Anemia acuity=56 weight=494 syms=3 risk=2766
+ROW k112 Pneumonia acuity=79 weight=466 syms=1 risk=3681
+ROW k141 Allergy acuity=68 weight=466 syms=1 risk=3168
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k140 Gastritis acuity=51 weight=325 syms=3 risk=1657
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k131 Gastritis acuity=86 weight=79 syms=2 risk=679
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+REMOVED id=k152 count=47
+ROLLBACK applied=1 count=1 seq=63
+REPORT count=48 mean_acuity=51 median_acuity=53 p90_acuity=83 outliers=19 symptoms=16 high_risk=3
+REGISTERED id=k160 name=Anemia acuity=25 weight=964 syms=3 risk=2410 band=MODERATE
+REGISTERED id=k161 name=Bronchitis acuity=99 weight=666 syms=3 risk=6593 band=HIGH
+ALERT id=k161 acuity=99 risk=6593
+REGISTERED id=k162 name=Colds acuity=25 weight=618 syms=2 risk=1545 band=LOW
+UPDATED id=k160 acuity=7 weight=964 syms=3 risk=674 band=LOW
+UPDATED id=k161 acuity=99 weight=666 syms=2 risk=6593 band=HIGH
+DIAG k001 Sepsis score=10000 matched=1 acuity=71 weight=37 band=LOW
+DIAG k050 Allergy score=7000 matched=1 acuity=30 weight=337 band=LOW
+DIAG k082 Flu score=5999 matched=1 acuity=64 weight=573 band=MODERATE
+DIAG k042 Anemia score=5999 matched=1 acuity=63 weight=691 band=MODERATE
+DIAG k040 Gastritis score=5999 matched=1 acuity=61 weight=714 band=MODERATE
+SUMMARY candidates=6 best=k001 mean_score=6832
+FILTER count=30 lo=18 hi=72 sym=* order=acuity_desc
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k141 Allergy acuity=68 weight=466 syms=1 risk=3168
+ROW k150 Allergy acuity=65 weight=828 syms=2 risk=5382
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k142 Anemia acuity=56 weight=494 syms=3 risk=2766
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k140 Gastritis acuity=51 weight=325 syms=3 risk=1657
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k121 Pneumonia acuity=26 weight=534 syms=3 risk=1388
+ROW k162 Colds acuity=25 weight=618 syms=2 risk=1545
+ROW k081 Rash acuity=25 weight=22 syms=2 risk=55
+ROW k111 Migraine acuity=18 weight=687 syms=1 risk=1236
+REMOVED id=k162 count=50
+ROLLBACK applied=1 count=1 seq=63
+REPORT count=51 mean_acuity=51 median_acuity=53 p90_acuity=83 outliers=22 symptoms=16 high_risk=4
+REGISTERED id=k170 name=Bronchitis acuity=29 weight=80 syms=3 risk=232 band=LOW
+REGISTERED id=k171 name=Colds acuity=89 weight=710 syms=2 risk=6319 band=HIGH
+ALERT id=k171 acuity=89 risk=6319
+REGISTERED id=k172 name=Rash acuity=81 weight=375 syms=3 risk=3037 band=MODERATE
+UPDATED id=k170 acuity=65 weight=80 syms=3 risk=520 band=LOW
+UPDATED id=k171 acuity=89 weight=710 syms=2 risk=6319 band=HIGH
+DIAG k062 Colds score=7333 matched=1 acuity=78 weight=661 band=HIGH
+DIAG k032 Allergy score=6666 matched=2 acuity=69 weight=494 band=MODERATE
+DIAG k160 Anemia score=6666 matched=2 acuity=7 weight=964 band=LOW
+DIAG k131 Gastritis score=4333 matched=1 acuity=86 weight=79 band=LOW
+DIAG k060 Anemia score=4333 matched=1 acuity=83 weight=658 band=HIGH
+SUMMARY candidates=16 best=k062 mean_score=4374
+FILTER count=36 lo=30 hi=84 sym=* order=acuity_asc
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k140 Gastritis acuity=51 weight=325 syms=3 risk=1657
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k142 Anemia acuity=56 weight=494 syms=3 risk=2766
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k150 Allergy acuity=65 weight=828 syms=2 risk=5382
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k170 Bronchitis acuity=65 weight=80 syms=3 risk=520
+ROW k141 Allergy acuity=68 weight=466 syms=1 risk=3168
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k130 Pneumonia acuity=73 weight=621 syms=1 risk=4533
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k112 Pneumonia acuity=79 weight=466 syms=1 risk=3681
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k172 Rash acuity=81 weight=375 syms=3 risk=3037
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+REMOVED id=k172 count=53
+ROLLBACK applied=3 count=3 seq=61
+REPORT count=54 mean_acuity=52 median_acuity=53 p90_acuity=86 outliers=23 symptoms=16 high_risk=5
+REGISTERED id=k180 name=Colds acuity=32 weight=667 syms=1 risk=2134 band=MODERATE
+REGISTERED id=k181 name=Rash acuity=15 weight=171 syms=3 risk=256 band=LOW
+REGISTERED id=k182 name=Flu acuity=64 weight=654 syms=3 risk=4185 band=MODERATE
+UPDATED id=k180 acuity=37 weight=667 syms=1 risk=2467 band=MODERATE
+UPDATED id=k181 acuity=15 weight=171 syms=3 risk=256 band=LOW
+DIAG k151 Anemia score=7333 matched=1 acuity=86 weight=903 band=CRITICAL
+DIAG k112 Pneumonia score=7333 matched=1 acuity=79 weight=466 band=MODERATE
+DIAG k002 Migraine score=7333 matched=1 acuity=31 weight=368 band=LOW
+DIAG k182 Flu score=6666 matched=2 acuity=64 weight=654 band=MODERATE
+DIAG k080 Colds score=6666 matched=2 acuity=45 weight=863 band=MODERATE
+SUMMARY candidates=19 best=k151 mean_score=4754
+FILTER count=55 lo=4 hi=97 sym=* order=acuity_asc
+ROW k122 Gastritis acuity=5 weight=547 syms=2 risk=273
+ROW k160 Anemia acuity=7 weight=964 syms=3 risk=674
+ROW k012 Pneumonia acuity=7 weight=367 syms=1 risk=256
+ROW k021 Pneumonia acuity=8 weight=767 syms=1 risk=613
+ROW k091 Flu acuity=13 weight=323 syms=1 risk=419
+ROW k101 Sepsis acuity=13 weight=209 syms=3 risk=271
+ROW k152 Bronchitis acuity=15 weight=270 syms=2 risk=405
+ROW k181 Rash acuity=15 weight=171 syms=3 risk=256
+ROW k111 Migraine acuity=18 weight=687 syms=1 risk=1236
+ROW k162 Colds acuity=25 weight=618 syms=2 risk=1545
+ROW k081 Rash acuity=25 weight=22 syms=2 risk=55
+ROW k121 Pneumonia acuity=26 weight=534 syms=3 risk=1388
+ROW k170 Bronchitis acuity=29 weight=80 syms=3 risk=232
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k180 Colds acuity=37 weight=667 syms=1 risk=2467
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k140 Gastritis acuity=51 weight=325 syms=3 risk=1657
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k142 Anemia acuity=56 weight=494 syms=3 risk=2766
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k182 Flu acuity=64 weight=654 syms=3 risk=4185
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k150 Allergy acuity=65 weight=828 syms=2 risk=5382
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k141 Allergy acuity=68 weight=466 syms=1 risk=3168
+ROW k032 Allergy acuity=69 weight=494 syms=3 risk=3408
+ROW k070 Bronchitis acuity=70 weight=408 syms=3 risk=2856
+ROW k001 Sepsis acuity=71 weight=37 syms=1 risk=262
+ROW k102 Migraine acuity=73 weight=650 syms=2 risk=4745
+ROW k130 Pneumonia acuity=73 weight=621 syms=1 risk=4533
+ROW k062 Colds acuity=78 weight=661 syms=1 risk=5155
+ROW k112 Pneumonia acuity=79 weight=466 syms=1 risk=3681
+ROW k092 Sepsis acuity=79 weight=369 syms=1 risk=2915
+ROW k051 Anemia acuity=80 weight=145 syms=2 risk=1160
+ROW k172 Rash acuity=81 weight=375 syms=3 risk=3037
+ROW k030 Pneumonia acuity=82 weight=80 syms=3 risk=656
+ROW k060 Anemia acuity=83 weight=658 syms=2 risk=5461
+ROW k151 Anemia acuity=86 weight=903 syms=1 risk=7765
+ROW k131 Gastritis acuity=86 weight=79 syms=2 risk=679
+ROW k071 Colds acuity=88 weight=732 syms=1 risk=6441
+ROW k171 Colds acuity=89 weight=710 syms=2 risk=6319
+ROW k011 Migraine acuity=90 weight=717 syms=2 risk=6453
+REMOVED id=k182 count=56
+ROLLBACK applied=3 count=3 seq=61
+REPORT count=57 mean_acuity=51 median_acuity=53 p90_acuity=86 outliers=25 symptoms=16 high_risk=5
+REGISTERED id=k190 name=Rash acuity=66 weight=23 syms=3 risk=151 band=LOW
+REGISTERED id=k191 name=Flu acuity=38 weight=734 syms=2 risk=2789 band=MODERATE
+REGISTERED id=k192 name=Sepsis acuity=84 weight=785 syms=3 risk=6594 band=HIGH
+UPDATED id=k190 acuity=94 weight=23 syms=3 risk=216 band=LOW
+ALERT id=k190 acuity=94 risk=216
+UPDATED id=k191 acuity=38 weight=734 syms=2 risk=2789 band=MODERATE
+DIAG k111 Migraine score=10000 matched=1 acuity=18 weight=687 band=LOW
+DIAG k161 Bronchitis score=7000 matched=1 acuity=99 weight=666 band=HIGH
+DIAG k011 Migraine score=7000 matched=1 acuity=90 weight=717 band=HIGH
+DIAG k081 Rash score=7000 matched=1 acuity=25 weight=22 band=LOW
+DIAG k122 Gastritis score=7000 matched=1 acuity=5 weight=547 band=LOW
+SUMMARY candidates=12 best=k111 mean_score=6666
+FILTER count=34 lo=11 hi=65 sym=* order=acuity_desc
+ROW k150 Allergy acuity=65 weight=828 syms=2 risk=5382
+ROW k020 Migraine acuity=65 weight=523 syms=1 risk=3399
+ROW k182 Flu acuity=64 weight=654 syms=3 risk=4185
+ROW k082 Flu acuity=64 weight=573 syms=3 risk=3667
+ROW k090 Rash acuity=64 weight=203 syms=3 risk=1299
+ROW k042 Anemia acuity=63 weight=691 syms=3 risk=4353
+ROW k040 Gastritis acuity=61 weight=714 syms=3 risk=4355
+ROW k000 Flu acuity=59 weight=95 syms=3 risk=560
+ROW k142 Anemia acuity=56 weight=494 syms=3 risk=2766
+ROW k132 Allergy acuity=53 weight=971 syms=1 risk=5146
+ROW k010 Sepsis acuity=53 weight=134 syms=2 risk=710
+ROW k022 Gastritis acuity=53 weight=77 syms=1 risk=408
+ROW k140 Gastritis acuity=51 weight=325 syms=3 risk=1657
+ROW k110 Sepsis acuity=48 weight=864 syms=3 risk=4147
+ROW k100 Flu acuity=47 weight=736 syms=2 risk=3459
+ROW k080 Colds acuity=45 weight=863 syms=3 risk=3883
+ROW k061 Bronchitis acuity=43 weight=555 syms=3 risk=2386
+ROW k031 Gastritis acuity=42 weight=723 syms=3 risk=3036
+ROW k072 Rash acuity=40 weight=326 syms=1 risk=1304
+ROW k191 Flu acuity=38 weight=734 syms=2 risk=2789
+ROW k052 Bronchitis acuity=35 weight=544 syms=3 risk=1904
+ROW k180 Colds acuity=32 weight=667 syms=1 risk=2134
+ROW k041 Allergy acuity=31 weight=813 syms=1 risk=2520
+ROW k002 Migraine acuity=31 weight=368 syms=1 risk=1140
+ROW k050 Allergy acuity=30 weight=337 syms=2 risk=1011
+ROW k170 Bronchitis acuity=29 weight=80 syms=3 risk=232
+ROW k121 Pneumonia acuity=26 weight=534 syms=3 risk=1388
+ROW k162 Colds acuity=25 weight=618 syms=2 risk=1545
+ROW k081 Rash acuity=25 weight=22 syms=2 risk=55
+ROW k111 Migraine acuity=18 weight=687 syms=1 risk=1236
+ROW k152 Bronchitis acuity=15 weight=270 syms=2 risk=405
+ROW k181 Rash acuity=15 weight=171 syms=3 risk=256
+ROW k091 Flu acuity=13 weight=323 syms=1 risk=419
+ROW k101 Sepsis acuity=13 weight=209 syms=3 risk=271
+REMOVED id=k192 count=59
+ROLLBACK applied=3 count=3 seq=61
+REPORT count=60 mean_acuity=51 median_acuity=53 p90_acuity=86 outliers=26 symptoms=16 high_risk=6

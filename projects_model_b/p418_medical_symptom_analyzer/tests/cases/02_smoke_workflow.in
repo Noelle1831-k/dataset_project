@@ -1,0 +1,8 @@
+REGISTER c10 Pneumonia 70 500 fever,cough,dyspnea
+UPDATE c10 weight=650
+FILTER 60 100 * acuity_desc
+UPDATE c10 symptoms=fever,dyspnea
+ANALYZE fever,dyspnea,cough
+REMOVE c10
+ROLLBACK 2
+REPORT

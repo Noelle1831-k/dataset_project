@@ -1,0 +1,13 @@
+REGISTERED id=m1 name=Migraine acuity=50 weight=300 syms=2 risk=1500 band=LOW
+UPDATED id=m1 acuity=70 weight=300 syms=2 risk=2100 band=MODERATE
+UPDATED id=m1 acuity=70 weight=450 syms=2 risk=3150 band=MODERATE
+UPDATED id=m1 acuity=70 weight=450 syms=3 risk=3150 band=MODERATE
+UPDATED id=m1 acuity=50 weight=350 syms=1 risk=1750 band=LOW
+UPDATED id=m1 acuity=86 weight=350 syms=1 risk=3010 band=MODERATE
+ALERT id=m1 acuity=86 risk=3010
+UPDATED id=m1 acuity=86 weight=350 syms=2 risk=3010 band=MODERATE
+FILTER count=1 lo=0 hi=100 sym=headache order=acuity_asc
+ROW m1 Migraine acuity=86 weight=350 syms=2 risk=3010
+DIAG m1 Migraine score=7000 matched=1 acuity=86 weight=350 band=MODERATE
+SUMMARY candidates=1 best=m1 mean_score=7000
+REPORT count=1 mean_acuity=86 median_acuity=86 p90_acuity=86 outliers=0 symptoms=2 high_risk=0

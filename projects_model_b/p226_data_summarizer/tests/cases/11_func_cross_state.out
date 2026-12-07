@@ -1,0 +1,29 @@
+OK ADD id=1 group=x value=10 tag=a revision=1
+OK ADD id=2 group=x value=20 tag=b revision=2
+OK ADD id=3 group=y value=30 tag=a revision=3
+OK UPDATE id=1 group=x value=12 tag=a revision=4
+OK REMOVE id=2 revision=5
+FILTER matched=2 shown=2
+ROW id=1 group=x value=12 tag=a
+ROW id=3 group=y value=30 tag=a
+END
+OK ROLLBACK restored=2 revision=3
+OK UPDATE id=3 group=y value=33 tag=c revision=4
+OK ADD id=4 group=z value=40 tag=a revision=5
+SUMMARY count=4 min=10 max=40 range=30 mean=25 median=26 mode=10
+GROUP name=x count=2 mean=15 median=15 mode=10
+GROUP name=y count=1 mean=33 median=33 mode=33
+GROUP name=z count=1 mean=40 median=40 mode=40
+TAG name=a count=2 share_bp=5000
+TAG name=b count=1 share_bp=2500
+TAG name=c count=1 share_bp=2500
+END groups=3 tags=3
+LEADERBOARD groups=3
+RANK pos=1 group=z count=1 mean=40 median=40
+RANK pos=2 group=y count=1 mean=33 median=33
+RANK pos=3 group=x count=2 mean=15 median=15
+END
+FILTER matched=2 shown=2
+ROW id=1 group=x value=10 tag=a
+ROW id=2 group=x value=20 tag=b
+END

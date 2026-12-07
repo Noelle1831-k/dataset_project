@@ -1,0 +1,20 @@
+OK ADD id=1 group=a value=5 tag=x revision=1
+OK ADD id=2 group=a value=15 tag=y revision=2
+OK ADD id=3 group=b value=25 tag=x revision=3
+FILTER matched=0 shown=0
+END
+ERR BAD_ARG
+FILTER matched=3 shown=0
+END
+SUMMARY count=0 min=0 max=0 range=0 mean=0 median=0 mode=0
+END groups=0 tags=0
+LEADERBOARD groups=0
+END
+FILTER matched=2 shown=1
+ROW id=1 group=a value=5 tag=x
+END
+SUMMARY count=2 min=5 max=25 range=20 mean=15 median=15 mode=5
+GROUP name=a count=1 mean=5 median=5 mode=5
+GROUP name=b count=1 mean=25 median=25 mode=25
+TAG name=x count=2 share_bp=10000
+END groups=2 tags=1

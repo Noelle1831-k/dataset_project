@@ -1,0 +1,42 @@
+REGISTERED id=o1 name=Alpha acuity=10 weight=900 syms=1 risk=900 band=LOW
+REGISTERED id=o2 name=Bravo acuity=90 weight=100 syms=1 risk=900 band=LOW
+ALERT id=o2 acuity=90 risk=900
+REGISTERED id=o3 name=Charlie acuity=40 weight=500 syms=1 risk=2000 band=MODERATE
+REGISTERED id=o4 name=Delta acuity=70 weight=300 syms=1 risk=2100 band=MODERATE
+REGISTERED id=o5 name=Echo acuity=40 weight=500 syms=1 risk=2000 band=MODERATE
+REGISTERED id=o6 name=Foxtrot acuity=55 weight=700 syms=1 risk=3850 band=MODERATE
+FILTER count=6 lo=0 hi=100 sym=* order=acuity_desc
+ROW o2 Bravo acuity=90 weight=100 syms=1 risk=900
+ROW o4 Delta acuity=70 weight=300 syms=1 risk=2100
+ROW o6 Foxtrot acuity=55 weight=700 syms=1 risk=3850
+ROW o3 Charlie acuity=40 weight=500 syms=1 risk=2000
+ROW o5 Echo acuity=40 weight=500 syms=1 risk=2000
+ROW o1 Alpha acuity=10 weight=900 syms=1 risk=900
+FILTER count=6 lo=0 hi=100 sym=* order=acuity_asc
+ROW o1 Alpha acuity=10 weight=900 syms=1 risk=900
+ROW o3 Charlie acuity=40 weight=500 syms=1 risk=2000
+ROW o5 Echo acuity=40 weight=500 syms=1 risk=2000
+ROW o6 Foxtrot acuity=55 weight=700 syms=1 risk=3850
+ROW o4 Delta acuity=70 weight=300 syms=1 risk=2100
+ROW o2 Bravo acuity=90 weight=100 syms=1 risk=900
+FILTER count=6 lo=0 hi=100 sym=* order=weight_desc
+ROW o1 Alpha acuity=10 weight=900 syms=1 risk=900
+ROW o6 Foxtrot acuity=55 weight=700 syms=1 risk=3850
+ROW o3 Charlie acuity=40 weight=500 syms=1 risk=2000
+ROW o5 Echo acuity=40 weight=500 syms=1 risk=2000
+ROW o4 Delta acuity=70 weight=300 syms=1 risk=2100
+ROW o2 Bravo acuity=90 weight=100 syms=1 risk=900
+FILTER count=6 lo=0 hi=100 sym=* order=id_asc
+ROW o1 Alpha acuity=10 weight=900 syms=1 risk=900
+ROW o2 Bravo acuity=90 weight=100 syms=1 risk=900
+ROW o3 Charlie acuity=40 weight=500 syms=1 risk=2000
+ROW o4 Delta acuity=70 weight=300 syms=1 risk=2100
+ROW o5 Echo acuity=40 weight=500 syms=1 risk=2000
+ROW o6 Foxtrot acuity=55 weight=700 syms=1 risk=3850
+FILTER count=4 lo=40 hi=70 sym=* order=weight_desc
+ROW o6 Foxtrot acuity=55 weight=700 syms=1 risk=3850
+ROW o3 Charlie acuity=40 weight=500 syms=1 risk=2000
+ROW o5 Echo acuity=40 weight=500 syms=1 risk=2000
+ROW o4 Delta acuity=70 weight=300 syms=1 risk=2100
+FILTER count=1 lo=41 hi=69 sym=* order=id_asc
+ROW o6 Foxtrot acuity=55 weight=700 syms=1 risk=3850

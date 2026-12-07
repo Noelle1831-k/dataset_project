@@ -1,0 +1,13 @@
+NOPE
+REGISTER id=bad
+REGISTER id=A region=WEST
+REGISTER id=A region=WEST segment=SMB product=CORE quota=x rep=r
+REGISTER id=A region=WEST segment=SMB product=CORE quota=1 rep=r extra=9
+REGISTER id=A region=WEST segment=SMB product=CORE quota=1 rep=r quota=2
+UPDATE id=MISSING quota=1
+REMOVE id=MISSING extra=1
+REGISTER id=GOOD region=WEST segment=SMB product=CORE quota=60000 rep=alice revenue=30000 customers=20 share=1500
+UPDATE GOOD noequals
+LEADERBOARD k=zero
+REPORT
+EXIT

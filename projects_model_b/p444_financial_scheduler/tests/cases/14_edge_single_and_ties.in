@@ -1,0 +1,11 @@
+REGISTER id=s1 kind=expense name=Solo amount=120000 day=6 cycle=monthly
+FILTER
+LEADERBOARD k=50
+REPORT month=7 horizon=6 budget=120000
+REPORT month=7 horizon=6 budget=119999
+REPORT month=7 horizon=5 budget=120000
+REGISTER id=s2 kind=expense name=Twin amount=120000 day=6 cycle=monthly
+REGISTER id=s3 kind=expense name=TwinToo amount=120000 day=6 cycle=monthly
+FILTER sort=amount order=desc
+LEADERBOARD k=50
+FILTER sort=id order=desc limit=1

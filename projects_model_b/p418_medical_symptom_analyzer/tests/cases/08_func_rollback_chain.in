@@ -1,0 +1,11 @@
+REGISTER j1 Alpha 30 200 fever
+REGISTER j2 Bravo 40 300 cough
+UPDATE j1 acuity=55
+UPDATE j2 weight=500
+ROLLBACK 1
+FILTER 0 100 * id_asc
+ROLLBACK 2
+FILTER 0 100 * id_asc
+REGISTER j3 Charlie 60 400 rash
+ROLLBACK 3
+REPORT

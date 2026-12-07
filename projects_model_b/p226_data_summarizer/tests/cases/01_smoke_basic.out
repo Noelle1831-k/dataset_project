@@ -1,0 +1,18 @@
+OK ADD id=1 group=alpha value=10 tag=red revision=1
+OK ADD id=2 group=beta value=20 tag=blue revision=2
+OK ADD id=3 group=alpha value=30 tag=red revision=3
+SUMMARY count=3 min=10 max=30 range=20 mean=20 median=20 mode=10
+GROUP name=alpha count=2 mean=20 median=20 mode=10
+GROUP name=beta count=1 mean=20 median=20 mode=20
+TAG name=blue count=1 share_bp=3333
+TAG name=red count=2 share_bp=6666
+END groups=2 tags=2
+FILTER matched=3 shown=3
+ROW id=1 group=alpha value=10 tag=red
+ROW id=2 group=beta value=20 tag=blue
+ROW id=3 group=alpha value=30 tag=red
+END
+LEADERBOARD groups=2
+RANK pos=1 group=alpha count=2 mean=20 median=20
+RANK pos=2 group=beta count=1 mean=20 median=20
+END

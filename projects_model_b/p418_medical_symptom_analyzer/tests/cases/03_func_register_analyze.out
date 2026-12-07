@@ -1,0 +1,16 @@
+REGISTERED id=r1 name=Flu acuity=35 weight=250 syms=3 risk=875 band=LOW
+REGISTERED id=r2 name=Sepsis acuity=95 weight=950 syms=3 risk=9025 band=CRITICAL
+ALERT id=r2 acuity=95 risk=9025
+REGISTERED id=r3 name=Cold acuity=20 weight=120 syms=2 risk=240 band=LOW
+REGISTERED id=r4 name=Pneumonia acuity=75 weight=600 syms=3 risk=4500 band=HIGH
+DIAG r2 Sepsis score=5999 matched=1 acuity=95 weight=950 band=CRITICAL
+DIAG r4 Pneumonia score=5999 matched=1 acuity=75 weight=600 band=HIGH
+DIAG r1 Flu score=5999 matched=1 acuity=35 weight=250 band=LOW
+SUMMARY candidates=3 best=r2 mean_score=5999
+DIAG r4 Pneumonia score=10000 matched=3 acuity=75 weight=600 band=HIGH
+DIAG r1 Flu score=6666 matched=2 acuity=35 weight=250 band=LOW
+DIAG r2 Sepsis score=3333 matched=1 acuity=95 weight=950 band=CRITICAL
+SUMMARY candidates=3 best=r4 mean_score=6666
+DIAG r3 Cold score=7000 matched=1 acuity=20 weight=120 band=LOW
+SUMMARY candidates=1 best=r3 mean_score=7000
+SUMMARY candidates=0 best=NONE mean_score=0

@@ -1,0 +1,14 @@
+OK CREATE id=one version=1 size=small
+NOTE id=one owner=alice tag=solo words=50 version=1 collaborators=- status=active
+HISTORY version=1 words=50 tag=solo owner=alice actor=alice action=create
+OK CREATE id=two version=1 size=small
+OK CREATE id=three version=1 size=small
+FILTER count=3
+NOTE id=two owner=bob tag=pair words=50 version=1 collaborators=- status=active
+NOTE id=three owner=carol tag=pair words=50 version=1 collaborators=- status=active
+NOTE id=one owner=alice tag=solo words=50 version=1 collaborators=- status=active
+FILTER count=1
+NOTE id=one owner=alice tag=solo words=50 version=1 collaborators=- status=active
+RANK rank=1 owner=alice notes=1 words=50
+RANK rank=2 owner=bob notes=1 words=50
+RANK rank=3 owner=carol notes=1 words=50

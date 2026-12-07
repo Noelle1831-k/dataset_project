@@ -1,0 +1,14 @@
+OK ADD id=1 group=g value=1 tag=a revision=1
+OK UPDATE id=1 group=g value=2 tag=b revision=2
+OK UPDATE id=1 group=g value=3 tag=c revision=3
+OK UPDATE id=1 group=g value=4 tag=d revision=4
+OK ROLLBACK restored=2 revision=2
+SUMMARY count=1 min=2 max=2 range=0 mean=2 median=2 mode=2
+GROUP name=g count=1 mean=2 median=2 mode=2
+TAG name=b count=1 share_bp=10000
+END groups=1 tags=1
+OK ROLLBACK restored=1 revision=1
+FILTER matched=1 shown=1
+ROW id=1 group=g value=1 tag=a
+END
+OK ROLLBACK restored=1 revision=0

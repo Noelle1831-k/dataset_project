@@ -1,0 +1,10 @@
+REGISTER p1 Flu 30 200 fever,cough
+REGISTER p2 Sepsis 95 900 fever,chills
+REGISTER p3 Rash 50 300 rash,fever
+REGISTER p4 Cold 12 100 congestion
+FILTER 30 95 fever acuity_desc
+FILTER 0 100 chills id_asc
+FILTER 0 100 unknown id_asc
+FILTER 0 30 * weight_desc
+ROLLBACK 1
+FILTER 0 100 fever id_asc

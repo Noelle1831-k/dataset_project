@@ -1,0 +1,13 @@
+REMOVE ghost
+UPDATE ghost acuity=10
+ROLLBACK 1
+REGISTER d1 Sepsis 90 800 fever,chills
+REGISTER d1 Sepsis 91 800 fever
+UPDATE d1 unknown=7
+UPDATE d1 acuity=101
+UPDATE d1 acuity=90 weight=850 symptoms=fever
+ANALYZE fever,chills
+FILTER 90 90 fever acuity_asc
+REPORT
+ROLLBACK 1
+REPORT

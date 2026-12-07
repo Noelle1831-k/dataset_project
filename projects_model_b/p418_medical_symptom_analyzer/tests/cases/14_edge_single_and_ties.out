@@ -1,0 +1,20 @@
+REGISTERED id=u1 name=Single acuity=50 weight=200 syms=1 risk=1000 band=LOW
+DIAG u1 Single score=10000 matched=1 acuity=50 weight=200 band=LOW
+SUMMARY candidates=1 best=u1 mean_score=10000
+DIAG u1 Single score=8000 matched=1 acuity=50 weight=200 band=LOW
+SUMMARY candidates=1 best=u1 mean_score=8000
+FILTER count=1 lo=0 hi=100 sym=* order=id_asc
+ROW u1 Single acuity=50 weight=200 syms=1 risk=1000
+REGISTERED id=u2 name=TwinA acuity=50 weight=200 syms=1 risk=1000 band=LOW
+REGISTERED id=u3 name=TwinB acuity=50 weight=200 syms=1 risk=1000 band=LOW
+REGISTERED id=u4 name=TwinC acuity=50 weight=200 syms=1 risk=1000 band=LOW
+FILTER count=4 lo=50 hi=50 sym=* order=acuity_desc
+ROW u1 Single acuity=50 weight=200 syms=1 risk=1000
+ROW u2 TwinA acuity=50 weight=200 syms=1 risk=1000
+ROW u3 TwinB acuity=50 weight=200 syms=1 risk=1000
+ROW u4 TwinC acuity=50 weight=200 syms=1 risk=1000
+DIAG u2 TwinA score=10000 matched=1 acuity=50 weight=200 band=LOW
+DIAG u3 TwinB score=10000 matched=1 acuity=50 weight=200 band=LOW
+DIAG u4 TwinC score=10000 matched=1 acuity=50 weight=200 band=LOW
+SUMMARY candidates=3 best=u2 mean_score=10000
+REPORT count=4 mean_acuity=50 median_acuity=50 p90_acuity=50 outliers=0 symptoms=2 high_risk=0

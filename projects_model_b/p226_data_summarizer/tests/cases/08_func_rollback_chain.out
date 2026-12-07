@@ -1,0 +1,16 @@
+OK ADD id=1 group=r value=3 tag=a revision=1
+OK ADD id=2 group=r value=6 tag=b revision=2
+OK ADD id=3 group=r value=9 tag=a revision=3
+OK UPDATE id=1 group=r value=30 tag=a revision=4
+OK UPDATE id=2 group=r value=60 tag=b revision=5
+OK REMOVE id=3 revision=6
+OK ROLLBACK restored=3 revision=3
+FILTER matched=3 shown=3
+ROW id=1 group=r value=3 tag=a
+ROW id=2 group=r value=6 tag=b
+ROW id=3 group=r value=9 tag=a
+END
+OK ROLLBACK restored=3 revision=0
+SUMMARY count=0 min=0 max=0 range=0 mean=0 median=0 mode=0
+END groups=0 tags=0
+ERR EMPTY_HISTORY

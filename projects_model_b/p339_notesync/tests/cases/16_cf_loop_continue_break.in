@@ -1,0 +1,12 @@
+
+CREATE k1 alice 5 work
+BOGUS ignored
+CREATE k1 bob 6 work
+CREATE k2 alice 7 home
+
+FILTER sort=words order=desc top=1
+FILTER sort=words order=asc top=0
+REMOVE k1
+FILTER
+FILTER owner=alice min_words=5 top=1
+QUIT

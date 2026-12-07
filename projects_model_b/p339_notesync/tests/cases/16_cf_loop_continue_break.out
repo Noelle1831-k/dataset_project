@@ -1,0 +1,12 @@
+OK CREATE id=k1 version=1 size=small
+ERR SYNTAX
+ERR EXISTS
+OK CREATE id=k2 version=1 size=small
+FILTER count=1
+NOTE id=k2 owner=alice tag=home words=7 version=1 collaborators=- status=active
+ERR RANGE
+OK REMOVE id=k1 revisions=1
+FILTER count=1
+NOTE id=k2 owner=alice tag=home words=7 version=1 collaborators=- status=active
+FILTER count=1
+NOTE id=k2 owner=alice tag=home words=7 version=1 collaborators=- status=active

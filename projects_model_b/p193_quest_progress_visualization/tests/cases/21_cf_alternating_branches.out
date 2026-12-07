@@ -1,0 +1,16 @@
+OK REGISTER id=A objectives=1 reward=10
+OK ADVANCE id=A obj=1 progress=1 target=2 percent=5000 status=ACTIVE
+FILTER matched=1 count=1
+Q id=A status=ACTIVE reward=10 progress=1 percent=5000
+OK ADVANCE id=A obj=1 progress=2 target=2 percent=10000 status=READY
+ALERT READY id=A
+FILTER matched=1 count=1
+Q id=A status=READY reward=10 progress=2 percent=10000
+OK COMPLETE id=A earned=10 total=10
+FILTER matched=1 count=1
+Q id=A status=COMPLETED reward=10 progress=2 percent=10000
+ERR STATE
+FILTER matched=0 count=0
+FILTER matched=0 count=0
+FILTER matched=1 count=1
+Q id=A status=COMPLETED reward=10 progress=2 percent=10000

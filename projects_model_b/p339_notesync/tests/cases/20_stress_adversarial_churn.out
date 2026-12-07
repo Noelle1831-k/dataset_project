@@ -1,0 +1,786 @@
+OK CREATE id=c00 version=1 size=small
+OK CREATE id=c01 version=1 size=medium
+OK CREATE id=c02 version=1 size=medium
+OK CREATE id=c03 version=1 size=medium
+OK CREATE id=c04 version=1 size=medium
+OK CREATE id=c05 version=1 size=medium
+OK CREATE id=c06 version=1 size=medium
+OK CREATE id=c07 version=1 size=medium
+OK CREATE id=c08 version=1 size=medium
+OK CREATE id=c09 version=1 size=medium
+OK CREATE id=c10 version=1 size=medium
+OK CREATE id=c11 version=1 size=medium
+OK EDIT id=c00 version=2 words=50 delta=45 size=small
+OK SHARE id=c00 collaborators=1
+OK REMOVE id=c00 revisions=2
+OK RESTORE id=c00 version=3 from=1 words=5
+FILTER count=2
+NOTE id=c00 owner=alice tag=work words=5 version=3 collaborators=- status=active
+NOTE id=c06 owner=alice tag=home words=114 version=1 collaborators=- status=active
+NOTE id=c00 owner=alice tag=work words=5 version=3 collaborators=- status=active
+HISTORY version=1 words=5 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=3 words=5 tag=work owner=alice actor=alice action=restore
+OK EDIT id=c01 version=2 words=411 delta=45 size=medium
+OK SHARE id=c01 collaborators=1
+FILTER count=2
+NOTE id=c04 owner=erin tag=archive words=537 version=1 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=768 version=1 collaborators=- status=active
+NOTE id=c01 owner=bob tag=home words=411 version=2 collaborators=guest1 status=active
+HISTORY version=1 words=366 tag=home owner=bob actor=bob action=create
+HISTORY version=2 words=411 tag=home owner=bob actor=actor1 action=edit
+OK EDIT id=c02 version=2 words=511 delta=-30 size=medium
+OK SHARE id=c02 collaborators=1
+FILTER count=2
+NOTE id=c00 owner=alice tag=work words=5 version=3 collaborators=- status=active
+NOTE id=c06 owner=alice tag=home words=114 version=1 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=511 version=2 collaborators=guest2 status=active
+HISTORY version=1 words=541 tag=ideas owner=carol actor=carol action=create
+HISTORY version=2 words=511 tag=ideas owner=carol actor=actor2 action=edit
+OK EDIT id=c03 version=2 words=407 delta=45 size=medium
+OK SHARE id=c03 collaborators=1
+OK REMOVE id=c03 revisions=2
+FILTER count=2
+NOTE id=c04 owner=erin tag=archive words=537 version=1 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=768 version=1 collaborators=- status=active
+NOTE id=c03 owner=dave tag=sync words=407 version=2 collaborators=guest3 status=deleted
+HISTORY version=1 words=362 tag=sync owner=dave actor=dave action=create
+HISTORY version=2 words=407 tag=sync owner=dave actor=actor3 action=edit
+OK EDIT id=c04 version=2 words=582 delta=45 size=medium
+OK SHARE id=c04 collaborators=1
+OK RESTORE id=c04 version=3 from=1 words=537
+FILTER count=2
+NOTE id=c04 owner=erin tag=archive words=537 version=3 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=768 version=1 collaborators=- status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=3 collaborators=- status=active
+HISTORY version=1 words=537 tag=archive owner=erin actor=erin action=create
+HISTORY version=2 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=3 words=537 tag=archive owner=erin actor=erin action=restore
+OK EDIT id=c05 version=2 words=518 delta=-7 size=medium
+OK SHARE id=c05 collaborators=1
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=518 version=2 collaborators=guest5 status=active
+NOTE id=c11 owner=frank tag=home words=754 version=1 collaborators=- status=active
+NOTE id=c05 owner=frank tag=work words=518 version=2 collaborators=guest5 status=active
+HISTORY version=1 words=525 tag=work owner=frank actor=frank action=create
+HISTORY version=2 words=518 tag=work owner=frank actor=actor1 action=edit
+OK EDIT id=c06 version=2 words=123 delta=9 size=medium
+OK SHARE id=c06 collaborators=1
+OK REMOVE id=c06 revisions=2
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=768 version=1 collaborators=- status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=3 collaborators=- status=active
+NOTE id=c06 owner=alice tag=home words=123 version=2 collaborators=guest6 status=deleted
+HISTORY version=1 words=114 tag=home owner=alice actor=alice action=create
+HISTORY version=2 words=123 tag=home owner=alice actor=actor2 action=edit
+OK EDIT id=c07 version=2 words=372 delta=1 size=medium
+OK SHARE id=c07 collaborators=1
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=411 version=2 collaborators=guest1 status=active
+NOTE id=c07 owner=bob tag=ideas words=372 version=2 collaborators=guest0 status=active
+NOTE id=c07 owner=bob tag=ideas words=372 version=2 collaborators=guest0 status=active
+HISTORY version=1 words=371 tag=ideas owner=bob actor=bob action=create
+HISTORY version=2 words=372 tag=ideas owner=bob actor=actor3 action=edit
+OK EDIT id=c08 version=2 words=402 delta=45 size=medium
+OK SHARE id=c08 collaborators=1
+OK RESTORE id=c08 version=3 from=1 words=357
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=411 version=2 collaborators=guest1 status=active
+NOTE id=c07 owner=bob tag=ideas words=372 version=2 collaborators=guest0 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=3 collaborators=- status=active
+HISTORY version=1 words=357 tag=sync owner=carol actor=carol action=create
+HISTORY version=2 words=402 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=3 words=357 tag=sync owner=carol actor=carol action=restore
+OK EDIT id=c09 version=2 words=835 delta=1 size=medium
+OK SHARE id=c09 collaborators=1
+OK REMOVE id=c09 revisions=2
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=411 version=2 collaborators=guest1 status=active
+NOTE id=c07 owner=bob tag=ideas words=372 version=2 collaborators=guest0 status=active
+NOTE id=c09 owner=dave tag=archive words=835 version=2 collaborators=guest2 status=deleted
+HISTORY version=1 words=834 tag=archive owner=dave actor=dave action=create
+HISTORY version=2 words=835 tag=archive owner=dave actor=actor1 action=edit
+OK EDIT id=c10 version=2 words=738 delta=-30 size=medium
+OK SHARE id=c10 collaborators=1
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=3 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=738 version=2 collaborators=guest3 status=active
+HISTORY version=1 words=768 tag=work owner=erin actor=erin action=create
+HISTORY version=2 words=738 tag=work owner=erin actor=actor2 action=edit
+OK EDIT id=c11 version=2 words=755 delta=1 size=medium
+OK SHARE id=c11 collaborators=1
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=518 version=2 collaborators=guest5 status=active
+NOTE id=c11 owner=frank tag=home words=755 version=2 collaborators=guest4 status=active
+NOTE id=c11 owner=frank tag=home words=755 version=2 collaborators=guest4 status=active
+HISTORY version=1 words=754 tag=home owner=frank actor=frank action=create
+HISTORY version=2 words=755 tag=home owner=frank actor=actor3 action=edit
+OK EDIT id=c00 version=4 words=6 delta=1 size=small
+OK SHARE id=c00 collaborators=1
+OK REMOVE id=c00 revisions=4
+OK RESTORE id=c00 version=5 from=1 words=5
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=5 collaborators=- status=active
+NOTE id=c00 owner=alice tag=work words=5 version=5 collaborators=- status=active
+HISTORY version=1 words=5 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=3 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=4 words=6 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=5 words=5 tag=work owner=alice actor=alice action=restore
+OK EDIT id=c01 version=3 words=412 delta=1 size=medium
+OK SHARE id=c01 collaborators=2
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=518 version=2 collaborators=guest5 status=active
+NOTE id=c11 owner=frank tag=home words=755 version=2 collaborators=guest4 status=active
+NOTE id=c01 owner=bob tag=home words=412 version=3 collaborators=guest1,guest6 status=active
+HISTORY version=1 words=366 tag=home owner=bob actor=bob action=create
+HISTORY version=2 words=411 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=3 words=412 tag=home owner=bob actor=actor1 action=edit
+OK EDIT id=c02 version=3 words=520 delta=9 size=medium
+OK SHARE id=c02 collaborators=2
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=412 version=3 collaborators=guest1,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=372 version=2 collaborators=guest0 status=active
+NOTE id=c02 owner=carol tag=ideas words=520 version=3 collaborators=guest0,guest2 status=active
+HISTORY version=1 words=541 tag=ideas owner=carol actor=carol action=create
+HISTORY version=2 words=511 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=3 words=520 tag=ideas owner=carol actor=actor2 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=738 version=2 collaborators=guest3 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=3 collaborators=- status=active
+NOTE id=c03 owner=dave tag=sync words=407 version=2 collaborators=guest3 status=deleted
+HISTORY version=1 words=362 tag=sync owner=dave actor=dave action=create
+HISTORY version=2 words=407 tag=sync owner=dave actor=actor3 action=edit
+OK EDIT id=c04 version=4 words=546 delta=9 size=medium
+OK SHARE id=c04 collaborators=1
+OK RESTORE id=c04 version=5 from=1 words=537
+FILTER count=0
+NOTE id=c04 owner=erin tag=archive words=537 version=5 collaborators=- status=active
+HISTORY version=1 words=537 tag=archive owner=erin actor=erin action=create
+HISTORY version=2 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=3 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=4 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=5 words=537 tag=archive owner=erin actor=erin action=restore
+OK EDIT id=c05 version=3 words=527 delta=9 size=medium
+OK SHARE id=c05 collaborators=2
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=412 version=3 collaborators=guest1,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=372 version=2 collaborators=guest0 status=active
+NOTE id=c05 owner=frank tag=work words=527 version=3 collaborators=guest3,guest5 status=active
+HISTORY version=1 words=525 tag=work owner=frank actor=frank action=create
+HISTORY version=2 words=518 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=3 words=527 tag=work owner=frank actor=actor1 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=5 collaborators=- status=active
+NOTE id=c06 owner=alice tag=home words=123 version=2 collaborators=guest6 status=deleted
+HISTORY version=1 words=114 tag=home owner=alice actor=alice action=create
+HISTORY version=2 words=123 tag=home owner=alice actor=actor2 action=edit
+OK EDIT id=c07 version=3 words=373 delta=1 size=medium
+OK SHARE id=c07 collaborators=2
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=412 version=3 collaborators=guest1,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=373 version=3 collaborators=guest0,guest5 status=active
+NOTE id=c07 owner=bob tag=ideas words=373 version=3 collaborators=guest0,guest5 status=active
+HISTORY version=1 words=371 tag=ideas owner=bob actor=bob action=create
+HISTORY version=2 words=372 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=3 words=373 tag=ideas owner=bob actor=actor3 action=edit
+OK EDIT id=c08 version=4 words=358 delta=1 size=medium
+OK SHARE id=c08 collaborators=1
+OK RESTORE id=c08 version=5 from=1 words=357
+FILTER count=2
+NOTE id=c11 owner=frank tag=home words=755 version=2 collaborators=guest4 status=active
+NOTE id=c05 owner=frank tag=work words=527 version=3 collaborators=guest3,guest5 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=5 collaborators=- status=active
+HISTORY version=1 words=357 tag=sync owner=carol actor=carol action=create
+HISTORY version=2 words=402 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=3 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=4 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=5 words=357 tag=sync owner=carol actor=carol action=restore
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=5 collaborators=- status=active
+NOTE id=c09 owner=dave tag=archive words=835 version=2 collaborators=guest2 status=deleted
+HISTORY version=1 words=834 tag=archive owner=dave actor=dave action=create
+HISTORY version=2 words=835 tag=archive owner=dave actor=actor1 action=edit
+OK EDIT id=c10 version=3 words=739 delta=1 size=medium
+OK SHARE id=c10 collaborators=2
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=412 version=3 collaborators=guest1,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=373 version=3 collaborators=guest0,guest5 status=active
+NOTE id=c10 owner=erin tag=work words=739 version=3 collaborators=guest1,guest3 status=active
+HISTORY version=1 words=768 tag=work owner=erin actor=erin action=create
+HISTORY version=2 words=738 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=3 words=739 tag=work owner=erin actor=actor2 action=edit
+OK EDIT id=c11 version=3 words=725 delta=-30 size=medium
+OK SHARE id=c11 collaborators=2
+FILTER count=0
+NOTE id=c11 owner=frank tag=home words=725 version=3 collaborators=guest2,guest4 status=active
+HISTORY version=1 words=754 tag=home owner=frank actor=frank action=create
+HISTORY version=2 words=755 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=3 words=725 tag=home owner=frank actor=actor3 action=edit
+ERR RANGE
+OK SHARE id=c00 collaborators=1
+OK REMOVE id=c00 revisions=5
+OK RESTORE id=c00 version=6 from=1 words=5
+FILTER count=0
+NOTE id=c00 owner=alice tag=work words=5 version=6 collaborators=- status=active
+HISTORY version=1 words=5 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=3 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=4 words=6 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=5 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=6 words=5 tag=work owner=alice actor=alice action=restore
+OK EDIT id=c01 version=4 words=405 delta=-7 size=medium
+OK SHARE id=c01 collaborators=3
+FILTER count=2
+NOTE id=c04 owner=erin tag=archive words=537 version=5 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=739 version=3 collaborators=guest1,guest3 status=active
+NOTE id=c01 owner=bob tag=home words=405 version=4 collaborators=guest1,guest4,guest6 status=active
+HISTORY version=1 words=366 tag=home owner=bob actor=bob action=create
+HISTORY version=2 words=411 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=3 words=412 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=4 words=405 tag=home owner=bob actor=actor1 action=edit
+OK EDIT id=c02 version=4 words=513 delta=-7 size=medium
+OK SHARE id=c02 collaborators=3
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=527 version=3 collaborators=guest3,guest5 status=active
+NOTE id=c11 owner=frank tag=home words=725 version=3 collaborators=guest2,guest4 status=active
+NOTE id=c02 owner=carol tag=ideas words=513 version=4 collaborators=guest0,guest2,guest5 status=active
+HISTORY version=1 words=541 tag=ideas owner=carol actor=carol action=create
+HISTORY version=2 words=511 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=3 words=520 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=4 words=513 tag=ideas owner=carol actor=actor2 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=6 collaborators=- status=active
+NOTE id=c03 owner=dave tag=sync words=407 version=2 collaborators=guest3 status=deleted
+HISTORY version=1 words=362 tag=sync owner=dave actor=dave action=create
+HISTORY version=2 words=407 tag=sync owner=dave actor=actor3 action=edit
+OK EDIT id=c04 version=6 words=546 delta=9 size=medium
+OK SHARE id=c04 collaborators=1
+OK RESTORE id=c04 version=7 from=1 words=537
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=527 version=3 collaborators=guest3,guest5 status=active
+NOTE id=c11 owner=frank tag=home words=725 version=3 collaborators=guest2,guest4 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=7 collaborators=- status=active
+HISTORY version=1 words=537 tag=archive owner=erin actor=erin action=create
+HISTORY version=2 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=3 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=4 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=5 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=6 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=7 words=537 tag=archive owner=erin actor=erin action=restore
+OK EDIT id=c05 version=4 words=528 delta=1 size=medium
+OK SHARE id=c05 collaborators=3
+FILTER count=2
+NOTE id=c07 owner=bob tag=ideas words=373 version=3 collaborators=guest0,guest5 status=active
+NOTE id=c01 owner=bob tag=home words=405 version=4 collaborators=guest1,guest4,guest6 status=active
+NOTE id=c05 owner=frank tag=work words=528 version=4 collaborators=guest1,guest3,guest5 status=active
+HISTORY version=1 words=525 tag=work owner=frank actor=frank action=create
+HISTORY version=2 words=518 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=3 words=527 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=4 words=528 tag=work owner=frank actor=actor1 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=6 collaborators=- status=active
+NOTE id=c06 owner=alice tag=home words=123 version=2 collaborators=guest6 status=deleted
+HISTORY version=1 words=114 tag=home owner=alice actor=alice action=create
+HISTORY version=2 words=123 tag=home owner=alice actor=actor2 action=edit
+OK EDIT id=c07 version=4 words=343 delta=-30 size=medium
+OK SHARE id=c07 collaborators=3
+FILTER count=2
+NOTE id=c02 owner=carol tag=ideas words=513 version=4 collaborators=guest0,guest2,guest5 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=5 collaborators=- status=active
+NOTE id=c07 owner=bob tag=ideas words=343 version=4 collaborators=guest0,guest3,guest5 status=active
+HISTORY version=1 words=371 tag=ideas owner=bob actor=bob action=create
+HISTORY version=2 words=372 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=3 words=373 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=4 words=343 tag=ideas owner=bob actor=actor3 action=edit
+OK EDIT id=c08 version=6 words=358 delta=1 size=medium
+OK SHARE id=c08 collaborators=1
+OK RESTORE id=c08 version=7 from=1 words=357
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=528 version=4 collaborators=guest1,guest3,guest5 status=active
+NOTE id=c11 owner=frank tag=home words=725 version=3 collaborators=guest2,guest4 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=7 collaborators=- status=active
+HISTORY version=1 words=357 tag=sync owner=carol actor=carol action=create
+HISTORY version=2 words=402 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=3 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=4 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=5 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=6 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=7 words=357 tag=sync owner=carol actor=carol action=restore
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=739 version=3 collaborators=guest1,guest3 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=7 collaborators=- status=active
+NOTE id=c09 owner=dave tag=archive words=835 version=2 collaborators=guest2 status=deleted
+HISTORY version=1 words=834 tag=archive owner=dave actor=dave action=create
+HISTORY version=2 words=835 tag=archive owner=dave actor=actor1 action=edit
+OK EDIT id=c10 version=4 words=784 delta=45 size=medium
+OK SHARE id=c10 collaborators=3
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=6 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=784 version=4 collaborators=guest1,guest3,guest6 status=active
+HISTORY version=1 words=768 tag=work owner=erin actor=erin action=create
+HISTORY version=2 words=738 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=3 words=739 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=4 words=784 tag=work owner=erin actor=actor2 action=edit
+OK EDIT id=c11 version=4 words=770 delta=45 size=medium
+OK SHARE id=c11 collaborators=3
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=6 collaborators=- status=active
+NOTE id=c11 owner=frank tag=home words=770 version=4 collaborators=guest0,guest2,guest4 status=active
+HISTORY version=1 words=754 tag=home owner=frank actor=frank action=create
+HISTORY version=2 words=755 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=3 words=725 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=4 words=770 tag=home owner=frank actor=actor3 action=edit
+OK EDIT id=c00 version=7 words=14 delta=9 size=small
+OK SHARE id=c00 collaborators=1
+OK REMOVE id=c00 revisions=7
+OK RESTORE id=c00 version=8 from=1 words=5
+FILTER count=2
+NOTE id=c02 owner=carol tag=ideas words=513 version=4 collaborators=guest0,guest2,guest5 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=7 collaborators=- status=active
+NOTE id=c00 owner=alice tag=work words=5 version=8 collaborators=- status=active
+HISTORY version=1 words=5 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=3 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=4 words=6 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=5 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=6 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=7 words=14 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=8 words=5 tag=work owner=alice actor=alice action=restore
+OK EDIT id=c01 version=5 words=406 delta=1 size=medium
+OK SHARE id=c01 collaborators=4
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=8 collaborators=- status=active
+NOTE id=c01 owner=bob tag=home words=406 version=5 collaborators=guest1,guest2,guest4,guest6 status=active
+HISTORY version=1 words=366 tag=home owner=bob actor=bob action=create
+HISTORY version=2 words=411 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=3 words=412 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=4 words=405 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=5 words=406 tag=home owner=bob actor=actor1 action=edit
+OK EDIT id=c02 version=5 words=514 delta=1 size=medium
+OK SHARE id=c02 collaborators=4
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=8 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=514 version=5 collaborators=guest0,guest2,guest3,guest5 status=active
+HISTORY version=1 words=541 tag=ideas owner=carol actor=carol action=create
+HISTORY version=2 words=511 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=3 words=520 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=4 words=513 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=5 words=514 tag=ideas owner=carol actor=actor2 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c07 owner=bob tag=ideas words=343 version=4 collaborators=guest0,guest3,guest5 status=active
+NOTE id=c01 owner=bob tag=home words=406 version=5 collaborators=guest1,guest2,guest4,guest6 status=active
+NOTE id=c03 owner=dave tag=sync words=407 version=2 collaborators=guest3 status=deleted
+HISTORY version=1 words=362 tag=sync owner=dave actor=dave action=create
+HISTORY version=2 words=407 tag=sync owner=dave actor=actor3 action=edit
+OK EDIT id=c04 version=8 words=582 delta=45 size=medium
+OK SHARE id=c04 collaborators=1
+OK RESTORE id=c04 version=9 from=1 words=537
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=8 collaborators=- status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=9 collaborators=- status=active
+HISTORY version=1 words=537 tag=archive owner=erin actor=erin action=create
+HISTORY version=2 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=3 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=4 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=5 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=6 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=7 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=8 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=9 words=537 tag=archive owner=erin actor=erin action=restore
+OK EDIT id=c05 version=5 words=529 delta=1 size=medium
+OK SHARE id=c05 collaborators=4
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=406 version=5 collaborators=guest1,guest2,guest4,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=343 version=4 collaborators=guest0,guest3,guest5 status=active
+NOTE id=c05 owner=frank tag=work words=529 version=5 collaborators=guest1,guest3,guest5,guest6 status=active
+HISTORY version=1 words=525 tag=work owner=frank actor=frank action=create
+HISTORY version=2 words=518 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=3 words=527 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=4 words=528 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=5 words=529 tag=work owner=frank actor=actor1 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=529 version=5 collaborators=guest1,guest3,guest5,guest6 status=active
+NOTE id=c11 owner=frank tag=home words=770 version=4 collaborators=guest0,guest2,guest4 status=active
+NOTE id=c06 owner=alice tag=home words=123 version=2 collaborators=guest6 status=deleted
+HISTORY version=1 words=114 tag=home owner=alice actor=alice action=create
+HISTORY version=2 words=123 tag=home owner=alice actor=actor2 action=edit
+OK EDIT id=c07 version=5 words=388 delta=45 size=medium
+OK SHARE id=c07 collaborators=4
+FILTER count=2
+NOTE id=c02 owner=carol tag=ideas words=514 version=5 collaborators=guest0,guest2,guest3,guest5 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=7 collaborators=- status=active
+NOTE id=c07 owner=bob tag=ideas words=388 version=5 collaborators=guest0,guest1,guest3,guest5 status=active
+HISTORY version=1 words=371 tag=ideas owner=bob actor=bob action=create
+HISTORY version=2 words=372 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=3 words=373 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=4 words=343 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=5 words=388 tag=ideas owner=bob actor=actor3 action=edit
+OK EDIT id=c08 version=8 words=350 delta=-7 size=medium
+OK SHARE id=c08 collaborators=1
+OK RESTORE id=c08 version=9 from=1 words=357
+FILTER count=2
+NOTE id=c11 owner=frank tag=home words=770 version=4 collaborators=guest0,guest2,guest4 status=active
+NOTE id=c05 owner=frank tag=work words=529 version=5 collaborators=guest1,guest3,guest5,guest6 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=9 collaborators=- status=active
+HISTORY version=1 words=357 tag=sync owner=carol actor=carol action=create
+HISTORY version=2 words=402 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=3 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=4 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=5 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=6 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=7 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=8 words=350 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=9 words=357 tag=sync owner=carol actor=carol action=restore
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c11 owner=frank tag=home words=770 version=4 collaborators=guest0,guest2,guest4 status=active
+NOTE id=c05 owner=frank tag=work words=529 version=5 collaborators=guest1,guest3,guest5,guest6 status=active
+NOTE id=c09 owner=dave tag=archive words=835 version=2 collaborators=guest2 status=deleted
+HISTORY version=1 words=834 tag=archive owner=dave actor=dave action=create
+HISTORY version=2 words=835 tag=archive owner=dave actor=actor1 action=edit
+OK EDIT id=c10 version=5 words=829 delta=45 size=medium
+OK SHARE id=c10 collaborators=4
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=829 version=5 collaborators=guest1,guest3,guest4,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=9 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=829 version=5 collaborators=guest1,guest3,guest4,guest6 status=active
+HISTORY version=1 words=768 tag=work owner=erin actor=erin action=create
+HISTORY version=2 words=738 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=3 words=739 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=4 words=784 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=5 words=829 tag=work owner=erin actor=actor2 action=edit
+OK EDIT id=c11 version=5 words=740 delta=-30 size=medium
+OK SHARE id=c11 collaborators=4
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=529 version=5 collaborators=guest1,guest3,guest5,guest6 status=active
+NOTE id=c11 owner=frank tag=home words=740 version=5 collaborators=guest0,guest2,guest4,guest5 status=active
+NOTE id=c11 owner=frank tag=home words=740 version=5 collaborators=guest0,guest2,guest4,guest5 status=active
+HISTORY version=1 words=754 tag=home owner=frank actor=frank action=create
+HISTORY version=2 words=755 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=3 words=725 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=4 words=770 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=5 words=740 tag=home owner=frank actor=actor3 action=edit
+ERR RANGE
+OK SHARE id=c00 collaborators=1
+OK REMOVE id=c00 revisions=8
+OK RESTORE id=c00 version=9 from=1 words=5
+FILTER count=0
+NOTE id=c00 owner=alice tag=work words=5 version=9 collaborators=- status=active
+HISTORY version=1 words=5 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=3 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=4 words=6 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=5 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=6 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=7 words=14 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=8 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=9 words=5 tag=work owner=alice actor=alice action=restore
+OK EDIT id=c01 version=6 words=376 delta=-30 size=medium
+OK SHARE id=c01 collaborators=5
+FILTER count=2
+NOTE id=c02 owner=carol tag=ideas words=514 version=5 collaborators=guest0,guest2,guest3,guest5 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=9 collaborators=- status=active
+NOTE id=c01 owner=bob tag=home words=376 version=6 collaborators=guest0,guest1,guest2,guest4,guest6 status=active
+HISTORY version=1 words=366 tag=home owner=bob actor=bob action=create
+HISTORY version=2 words=411 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=3 words=412 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=4 words=405 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=5 words=406 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=6 words=376 tag=home owner=bob actor=actor1 action=edit
+OK EDIT id=c02 version=6 words=523 delta=9 size=medium
+OK SHARE id=c02 collaborators=5
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=829 version=5 collaborators=guest1,guest3,guest4,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=9 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=523 version=6 collaborators=guest0,guest1,guest2,guest3,guest5 status=active
+HISTORY version=1 words=541 tag=ideas owner=carol actor=carol action=create
+HISTORY version=2 words=511 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=3 words=520 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=4 words=513 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=5 words=514 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=6 words=523 tag=ideas owner=carol actor=actor2 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=829 version=5 collaborators=guest1,guest3,guest4,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=9 collaborators=- status=active
+NOTE id=c03 owner=dave tag=sync words=407 version=2 collaborators=guest3 status=deleted
+HISTORY version=1 words=362 tag=sync owner=dave actor=dave action=create
+HISTORY version=2 words=407 tag=sync owner=dave actor=actor3 action=edit
+OK EDIT id=c04 version=10 words=507 delta=-30 size=medium
+OK SHARE id=c04 collaborators=1
+OK RESTORE id=c04 version=11 from=1 words=537
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=9 collaborators=- status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=11 collaborators=- status=active
+HISTORY version=1 words=537 tag=archive owner=erin actor=erin action=create
+HISTORY version=2 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=3 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=4 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=5 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=6 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=7 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=8 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=9 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=10 words=507 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=11 words=537 tag=archive owner=erin actor=erin action=restore
+OK EDIT id=c05 version=6 words=574 delta=45 size=medium
+OK SHARE id=c05 collaborators=5
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=829 version=5 collaborators=guest1,guest3,guest4,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=11 collaborators=- status=active
+NOTE id=c05 owner=frank tag=work words=574 version=6 collaborators=guest1,guest3,guest4,guest5,guest6 status=active
+HISTORY version=1 words=525 tag=work owner=frank actor=frank action=create
+HISTORY version=2 words=518 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=3 words=527 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=4 words=528 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=5 words=529 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=6 words=574 tag=work owner=frank actor=actor1 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=829 version=5 collaborators=guest1,guest3,guest4,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=11 collaborators=- status=active
+NOTE id=c06 owner=alice tag=home words=123 version=2 collaborators=guest6 status=deleted
+HISTORY version=1 words=114 tag=home owner=alice actor=alice action=create
+HISTORY version=2 words=123 tag=home owner=alice actor=actor2 action=edit
+OK EDIT id=c07 version=6 words=389 delta=1 size=medium
+OK SHARE id=c07 collaborators=5
+FILTER count=0
+NOTE id=c07 owner=bob tag=ideas words=389 version=6 collaborators=guest0,guest1,guest3,guest5,guest6 status=active
+HISTORY version=1 words=371 tag=ideas owner=bob actor=bob action=create
+HISTORY version=2 words=372 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=3 words=373 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=4 words=343 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=5 words=388 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=6 words=389 tag=ideas owner=bob actor=actor3 action=edit
+OK EDIT id=c08 version=10 words=366 delta=9 size=medium
+OK SHARE id=c08 collaborators=1
+OK RESTORE id=c08 version=11 from=1 words=357
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=9 collaborators=- status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=11 collaborators=- status=active
+HISTORY version=1 words=357 tag=sync owner=carol actor=carol action=create
+HISTORY version=2 words=402 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=3 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=4 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=5 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=6 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=7 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=8 words=350 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=9 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=10 words=366 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=11 words=357 tag=sync owner=carol actor=carol action=restore
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c01 owner=bob tag=home words=376 version=6 collaborators=guest0,guest1,guest2,guest4,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=389 version=6 collaborators=guest0,guest1,guest3,guest5,guest6 status=active
+NOTE id=c09 owner=dave tag=archive words=835 version=2 collaborators=guest2 status=deleted
+HISTORY version=1 words=834 tag=archive owner=dave actor=dave action=create
+HISTORY version=2 words=835 tag=archive owner=dave actor=actor1 action=edit
+OK EDIT id=c10 version=6 words=838 delta=9 size=medium
+OK SHARE id=c10 collaborators=5
+FILTER count=2
+NOTE id=c04 owner=erin tag=archive words=537 version=11 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=838 version=6 collaborators=guest1,guest2,guest3,guest4,guest6 status=active
+NOTE id=c10 owner=erin tag=work words=838 version=6 collaborators=guest1,guest2,guest3,guest4,guest6 status=active
+HISTORY version=1 words=768 tag=work owner=erin actor=erin action=create
+HISTORY version=2 words=738 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=3 words=739 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=4 words=784 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=5 words=829 tag=work owner=erin actor=actor2 action=edit
+HISTORY version=6 words=838 tag=work owner=erin actor=actor2 action=edit
+OK EDIT id=c11 version=6 words=710 delta=-30 size=medium
+OK SHARE id=c11 collaborators=5
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=9 collaborators=- status=active
+NOTE id=c11 owner=frank tag=home words=710 version=6 collaborators=guest0,guest2,guest3,guest4,guest5 status=active
+HISTORY version=1 words=754 tag=home owner=frank actor=frank action=create
+HISTORY version=2 words=755 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=3 words=725 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=4 words=770 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=5 words=740 tag=home owner=frank actor=actor3 action=edit
+HISTORY version=6 words=710 tag=home owner=frank actor=actor3 action=edit
+OK EDIT id=c00 version=10 words=50 delta=45 size=small
+OK SHARE id=c00 collaborators=1
+OK REMOVE id=c00 revisions=10
+OK RESTORE id=c00 version=11 from=1 words=5
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=574 version=6 collaborators=guest1,guest3,guest4,guest5,guest6 status=active
+NOTE id=c11 owner=frank tag=home words=710 version=6 collaborators=guest0,guest2,guest3,guest4,guest5 status=active
+NOTE id=c00 owner=alice tag=work words=5 version=11 collaborators=- status=active
+HISTORY version=1 words=5 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=3 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=4 words=6 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=5 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=6 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=7 words=14 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=8 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=9 words=5 tag=work owner=alice actor=alice action=restore
+HISTORY version=10 words=50 tag=work owner=alice actor=actor0 action=edit
+HISTORY version=11 words=5 tag=work owner=alice actor=alice action=restore
+OK EDIT id=c01 version=7 words=385 delta=9 size=medium
+OK SHARE id=c01 collaborators=6
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=574 version=6 collaborators=guest1,guest3,guest4,guest5,guest6 status=active
+NOTE id=c11 owner=frank tag=home words=710 version=6 collaborators=guest0,guest2,guest3,guest4,guest5 status=active
+NOTE id=c01 owner=bob tag=home words=385 version=7 collaborators=guest0,guest1,guest2,guest4,guest5,guest6 status=active
+HISTORY version=1 words=366 tag=home owner=bob actor=bob action=create
+HISTORY version=2 words=411 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=3 words=412 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=4 words=405 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=5 words=406 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=6 words=376 tag=home owner=bob actor=actor1 action=edit
+HISTORY version=7 words=385 tag=home owner=bob actor=actor1 action=edit
+OK EDIT id=c02 version=7 words=524 delta=1 size=medium
+OK SHARE id=c02 collaborators=6
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=11 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=524 version=7 collaborators=guest0,guest1,guest2,guest3,guest5,guest6 status=active
+HISTORY version=1 words=541 tag=ideas owner=carol actor=carol action=create
+HISTORY version=2 words=511 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=3 words=520 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=4 words=513 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=5 words=514 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=6 words=523 tag=ideas owner=carol actor=actor2 action=edit
+HISTORY version=7 words=524 tag=ideas owner=carol actor=actor2 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c05 owner=frank tag=work words=574 version=6 collaborators=guest1,guest3,guest4,guest5,guest6 status=active
+NOTE id=c11 owner=frank tag=home words=710 version=6 collaborators=guest0,guest2,guest3,guest4,guest5 status=active
+NOTE id=c03 owner=dave tag=sync words=407 version=2 collaborators=guest3 status=deleted
+HISTORY version=1 words=362 tag=sync owner=dave actor=dave action=create
+HISTORY version=2 words=407 tag=sync owner=dave actor=actor3 action=edit
+OK EDIT id=c04 version=12 words=530 delta=-7 size=medium
+OK SHARE id=c04 collaborators=1
+OK RESTORE id=c04 version=13 from=1 words=537
+FILTER count=2
+NOTE id=c08 owner=carol tag=sync words=357 version=11 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=524 version=7 collaborators=guest0,guest1,guest2,guest3,guest5,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=13 collaborators=- status=active
+HISTORY version=1 words=537 tag=archive owner=erin actor=erin action=create
+HISTORY version=2 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=3 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=4 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=5 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=6 words=546 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=7 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=8 words=582 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=9 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=10 words=507 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=11 words=537 tag=archive owner=erin actor=erin action=restore
+HISTORY version=12 words=530 tag=archive owner=erin actor=actor0 action=edit
+HISTORY version=13 words=537 tag=archive owner=erin actor=erin action=restore
+OK EDIT id=c05 version=7 words=544 delta=-30 size=medium
+OK SHARE id=c05 collaborators=6
+FILTER count=2
+NOTE id=c04 owner=erin tag=archive words=537 version=13 collaborators=- status=active
+NOTE id=c10 owner=erin tag=work words=838 version=6 collaborators=guest1,guest2,guest3,guest4,guest6 status=active
+NOTE id=c05 owner=frank tag=work words=544 version=7 collaborators=guest1,guest2,guest3,guest4,guest5,guest6 status=active
+HISTORY version=1 words=525 tag=work owner=frank actor=frank action=create
+HISTORY version=2 words=518 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=3 words=527 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=4 words=528 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=5 words=529 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=6 words=574 tag=work owner=frank actor=actor1 action=edit
+HISTORY version=7 words=544 tag=work owner=frank actor=actor1 action=edit
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c07 owner=bob tag=ideas words=389 version=6 collaborators=guest0,guest1,guest3,guest5,guest6 status=active
+NOTE id=c01 owner=bob tag=home words=385 version=7 collaborators=guest0,guest1,guest2,guest4,guest5,guest6 status=active
+NOTE id=c06 owner=alice tag=home words=123 version=2 collaborators=guest6 status=deleted
+HISTORY version=1 words=114 tag=home owner=alice actor=alice action=create
+HISTORY version=2 words=123 tag=home owner=alice actor=actor2 action=edit
+OK EDIT id=c07 version=7 words=390 delta=1 size=medium
+OK SHARE id=c07 collaborators=6
+FILTER count=1
+NOTE id=c00 owner=alice tag=work words=5 version=11 collaborators=- status=active
+NOTE id=c07 owner=bob tag=ideas words=390 version=7 collaborators=guest0,guest1,guest3,guest4,guest5,guest6 status=active
+HISTORY version=1 words=371 tag=ideas owner=bob actor=bob action=create
+HISTORY version=2 words=372 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=3 words=373 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=4 words=343 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=5 words=388 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=6 words=389 tag=ideas owner=bob actor=actor3 action=edit
+HISTORY version=7 words=390 tag=ideas owner=bob actor=actor3 action=edit
+OK EDIT id=c08 version=12 words=327 delta=-30 size=medium
+OK SHARE id=c08 collaborators=1
+OK RESTORE id=c08 version=13 from=1 words=357
+FILTER count=2
+NOTE id=c08 owner=carol tag=sync words=357 version=13 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=524 version=7 collaborators=guest0,guest1,guest2,guest3,guest5,guest6 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=13 collaborators=- status=active
+HISTORY version=1 words=357 tag=sync owner=carol actor=carol action=create
+HISTORY version=2 words=402 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=3 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=4 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=5 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=6 words=358 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=7 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=8 words=350 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=9 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=10 words=366 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=11 words=357 tag=sync owner=carol actor=carol action=restore
+HISTORY version=12 words=327 tag=sync owner=carol actor=actor0 action=edit
+HISTORY version=13 words=357 tag=sync owner=carol actor=carol action=restore
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER count=2
+NOTE id=c10 owner=erin tag=work words=838 version=6 collaborators=guest1,guest2,guest3,guest4,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=13 collaborators=- status=active
+NOTE id=c09 owner=dave tag=archive words=835 version=2 collaborators=guest2 status=deleted
+HISTORY version=1 words=834 tag=archive owner=dave actor=dave action=create
+HISTORY version=2 words=835 tag=archive owner=dave actor=actor1 action=edit
+STATS active=9 deleted=3 owners=5 total_words=4290 mean=476 median=524 p90=838
+RANK rank=1 owner=erin notes=2 words=1375
+RANK rank=2 owner=frank notes=2 words=1254
+RANK rank=3 owner=carol notes=2 words=881
+RANK rank=4 owner=bob notes=2 words=775
+RANK rank=5 owner=alice notes=1 words=5
+FILTER count=9
+NOTE id=c10 owner=erin tag=work words=838 version=6 collaborators=guest1,guest2,guest3,guest4,guest6 status=active
+NOTE id=c11 owner=frank tag=home words=710 version=6 collaborators=guest0,guest2,guest3,guest4,guest5 status=active
+NOTE id=c05 owner=frank tag=work words=544 version=7 collaborators=guest1,guest2,guest3,guest4,guest5,guest6 status=active
+NOTE id=c04 owner=erin tag=archive words=537 version=13 collaborators=- status=active
+NOTE id=c02 owner=carol tag=ideas words=524 version=7 collaborators=guest0,guest1,guest2,guest3,guest5,guest6 status=active
+NOTE id=c07 owner=bob tag=ideas words=390 version=7 collaborators=guest0,guest1,guest3,guest4,guest5,guest6 status=active
+NOTE id=c01 owner=bob tag=home words=385 version=7 collaborators=guest0,guest1,guest2,guest4,guest5,guest6 status=active
+NOTE id=c08 owner=carol tag=sync words=357 version=13 collaborators=- status=active
+NOTE id=c00 owner=alice tag=work words=5 version=11 collaborators=- status=active

@@ -1,0 +1,10 @@
+REGISTER id=one kind=box x=0 y=0 w=10 h=10 layer=0
+REGISTER id=two kind=text x=20 y=0 w=10 h=10 layer=1
+UPDATE id=one w=20
+REMOVE id=two
+ROLLBACK steps=1
+FILTER kind=all sort=id
+ROLLBACK steps=2
+FILTER kind=all sort=id
+ROLLBACK steps=1
+REPORT id=one

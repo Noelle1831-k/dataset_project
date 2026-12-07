@@ -1,0 +1,11 @@
+REGISTERED id=x1 name=Allergy acuity=30 weight=150 syms=2 risk=450 band=LOW
+REGISTERED id=x2 name=Anemia acuity=45 weight=300 syms=2 risk=1350 band=LOW
+REMOVED id=x1 count=1
+ERR NOT_FOUND
+REMOVED id=x2 count=0
+REGISTERED id=x2 name=Bronchitis acuity=65 weight=400 syms=2 risk=2600 band=MODERATE
+FILTER count=1 lo=0 hi=100 sym=* order=id_asc
+ROW x2 Bronchitis acuity=65 weight=400 syms=2 risk=2600
+DIAG x2 Bronchitis score=7000 matched=1 acuity=65 weight=400 band=MODERATE
+SUMMARY candidates=1 best=x2 mean_score=7000
+REPORT count=1 mean_acuity=65 median_acuity=65 p90_acuity=65 outliers=0 symptoms=2 high_risk=0

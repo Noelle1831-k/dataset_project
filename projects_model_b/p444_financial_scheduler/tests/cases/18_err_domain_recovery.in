@@ -1,0 +1,16 @@
+REGISTER id=d1 kind=expense name=Base amount=80000 day=4 cycle=monthly
+REGISTER id=d1 kind=expense name=Duplicate amount=200 day=8 cycle=monthly
+UPDATE id=d1 field=month value=3
+UPDATE id=missing field=amount value=100
+REMOVE id=missing
+ROLLBACK n=2
+ROLLBACK n=99
+REPORT month=11 horizon=2 budget=10
+LEADERBOARD k=51
+FILTER status=archived
+UPDATE id=d1 field=status value=bogus
+UPDATE id=d1 field=amount value=99999999
+FILTER
+REPORT month=1 horizon=31 budget=100000
+ROLLBACK n=2
+FILTER

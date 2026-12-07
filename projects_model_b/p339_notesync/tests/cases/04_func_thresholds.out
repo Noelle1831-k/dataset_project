@@ -1,0 +1,13 @@
+OK CREATE id=t1 version=1 size=small
+OK CREATE id=t2 version=1 size=small
+OK CREATE id=t3 version=1 size=medium
+OK CREATE id=t4 version=1 size=medium
+OK EDIT id=t1 version=2 words=101 delta=2 size=medium
+OK EDIT id=t4 version=2 words=1001 delta=1 size=large
+OK CREATE id=t5 version=1 size=large
+FILTER count=5
+NOTE id=t2 owner=bob tag=work words=100 version=1 collaborators=- status=active
+NOTE id=t1 owner=alice tag=work words=101 version=2 collaborators=- status=active
+NOTE id=t3 owner=carol tag=work words=101 version=1 collaborators=- status=active
+NOTE id=t4 owner=dave tag=work words=1001 version=2 collaborators=- status=active
+NOTE id=t5 owner=erin tag=work words=1001 version=1 collaborators=- status=active

@@ -1,0 +1,22 @@
+REGISTERED id=a1 name=Equal acuity=60 weight=300 syms=2 risk=1800 band=LOW
+REGISTERED id=a2 name=Equal acuity=60 weight=300 syms=2 risk=1800 band=LOW
+REGISTERED id=a3 name=Equal acuity=60 weight=300 syms=1 risk=1800 band=LOW
+REGISTERED id=a4 name=Heavy acuity=90 weight=900 syms=1 risk=8100 band=CRITICAL
+ALERT id=a4 acuity=90 risk=8100
+REGISTERED id=a5 name=Mild acuity=20 weight=100 syms=3 risk=200 band=LOW
+DIAG a4 Heavy score=10000 matched=1 acuity=90 weight=900 band=CRITICAL
+DIAG a1 Equal score=7000 matched=1 acuity=60 weight=300 band=LOW
+DIAG a2 Equal score=7000 matched=1 acuity=60 weight=300 band=LOW
+DIAG a5 Mild score=5999 matched=1 acuity=20 weight=100 band=LOW
+SUMMARY candidates=4 best=a4 mean_score=7499
+DIAG a1 Equal score=10000 matched=2 acuity=60 weight=300 band=LOW
+DIAG a2 Equal score=10000 matched=2 acuity=60 weight=300 band=LOW
+DIAG a4 Heavy score=8000 matched=1 acuity=90 weight=900 band=CRITICAL
+DIAG a3 Equal score=8000 matched=1 acuity=60 weight=300 band=LOW
+DIAG a5 Mild score=7999 matched=2 acuity=20 weight=100 band=LOW
+SUMMARY candidates=5 best=a1 mean_score=8799
+FILTER count=3 lo=60 hi=60 sym=* order=weight_desc
+ROW a1 Equal acuity=60 weight=300 syms=2 risk=1800
+ROW a2 Equal acuity=60 weight=300 syms=2 risk=1800
+ROW a3 Equal acuity=60 weight=300 syms=1 risk=1800
+REPORT count=5 mean_acuity=58 median_acuity=60 p90_acuity=90 outliers=2 symptoms=3 high_risk=1

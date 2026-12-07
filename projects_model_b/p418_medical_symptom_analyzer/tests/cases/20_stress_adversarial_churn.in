@@ -1,0 +1,200 @@
+REGISTER k000 Flu 67 95 chills,fatigue,headache
+REGISTER k001 Sepsis 71 37 pain
+REGISTER k002 Migraine 31 368 vomiting
+UPDATE k000 acuity=59
+UPDATE k001 symptoms=chills,malaise
+ANALYZE nausea,tachycardia
+FILTER 44 74 * acuity_desc
+REMOVE k002
+ROLLBACK 2
+REPORT
+REGISTER k010 Sepsis 89 134 fever,nausea
+REGISTER k011 Migraine 90 717 cough
+REGISTER k012 Pneumonia 7 367 dizziness
+UPDATE k010 acuity=53
+UPDATE k011 symptoms=fatigue,nausea
+ANALYZE nausea
+FILTER 2 66 * acuity_asc
+REMOVE k012
+ROLLBACK 1
+REPORT
+REGISTER k020 Migraine 65 523 headache
+REGISTER k021 Pneumonia 8 767 congestion
+REGISTER k022 Gastritis 53 77 chills
+UPDATE k020 acuity=42
+UPDATE k021 symptoms=cough,dyspnea,sorethroat
+ANALYZE tachycardia
+FILTER 25 98 * acuity_desc
+REMOVE k022
+ROLLBACK 3
+REPORT
+REGISTER k030 Pneumonia 82 80 dyspnea,malaise,nausea
+REGISTER k031 Gastritis 42 723 dyspnea,headache,nausea
+REGISTER k032 Allergy 69 494 fatigue,hypoxia,tachycardia
+UPDATE k030 acuity=45
+UPDATE k031 symptoms=fatigue,rash,sorethroat
+ANALYZE congestion,pain
+FILTER 53 94 * weight_desc
+REMOVE k032
+ROLLBACK 3
+REPORT
+REGISTER k040 Gastritis 61 714 nausea,pain,sorethroat
+REGISTER k041 Allergy 31 813 nausea
+REGISTER k042 Anemia 63 691 cough,fatigue,pain
+UPDATE k040 acuity=53
+UPDATE k041 symptoms=dizziness,headache
+ANALYZE cough,rash
+FILTER 8 69 * acuity_asc
+REMOVE k042
+ROLLBACK 3
+REPORT
+REGISTER k050 Allergy 17 337 dyspnea,pain
+REGISTER k051 Anemia 80 145 headache,tachycardia
+REGISTER k052 Bronchitis 35 544 cough,malaise,sorethroat
+UPDATE k050 acuity=30
+UPDATE k051 symptoms=dyspnea,tachycardia
+ANALYZE dizziness,sorethroat
+FILTER 3 89 * weight_desc
+REMOVE k052
+ROLLBACK 2
+REPORT
+REGISTER k060 Anemia 80 658 congestion,tachycardia
+REGISTER k061 Bronchitis 43 555 cough,dyspnea,vomiting
+REGISTER k062 Colds 78 661 dyspnea
+UPDATE k060 acuity=83
+UPDATE k061 symptoms=chills,pain
+ANALYZE pain,tachycardia,vomiting
+FILTER 5 92 * acuity_asc
+REMOVE k062
+ROLLBACK 2
+REPORT
+REGISTER k070 Bronchitis 34 408 cough,malaise,sorethroat
+REGISTER k071 Colds 88 732 headache
+REGISTER k072 Rash 40 326 chills
+UPDATE k070 acuity=70
+UPDATE k071 symptoms=headache,pain
+ANALYZE fatigue
+FILTER 30 60 * weight_desc
+REMOVE k072
+ROLLBACK 2
+REPORT
+REGISTER k080 Colds 31 863 fever,malaise,sorethroat
+REGISTER k081 Rash 25 22 chills
+REGISTER k082 Flu 64 573 congestion,headache,pain
+UPDATE k080 acuity=45
+UPDATE k081 symptoms=fatigue,fever
+ANALYZE malaise,rash
+FILTER 1 78 * id_asc
+REMOVE k082
+ROLLBACK 1
+REPORT
+REGISTER k090 Rash 64 203 headache,hypoxia,rash
+REGISTER k091 Flu 13 323 headache
+REGISTER k092 Sepsis 79 369 rash
+UPDATE k090 acuity=58
+UPDATE k091 symptoms=chills
+ANALYZE cough,dizziness,dyspnea
+FILTER 27 94 * id_asc
+REMOVE k092
+ROLLBACK 3
+REPORT
+REGISTER k100 Flu 94 736 dizziness,vomiting
+REGISTER k101 Sepsis 13 209 rash
+REGISTER k102 Migraine 73 650 congestion,tachycardia
+UPDATE k100 acuity=47
+UPDATE k101 symptoms=cough,malaise,vomiting
+ANALYZE congestion,hypoxia
+FILTER 52 80 * acuity_asc
+REMOVE k102
+ROLLBACK 1
+REPORT
+REGISTER k110 Sepsis 48 864 congestion,nausea,sorethroat
+REGISTER k111 Migraine 18 687 fatigue
+REGISTER k112 Pneumonia 79 466 vomiting
+UPDATE k110 acuity=24
+UPDATE k111 symptoms=malaise
+ANALYZE dizziness
+FILTER 19 81 * weight_desc
+REMOVE k112
+ROLLBACK 3
+REPORT
+REGISTER k120 Migraine 84 947 chills,congestion
+REGISTER k121 Pneumonia 26 534 dyspnea,sorethroat,vomiting
+REGISTER k122 Gastritis 5 547 chills,fatigue
+UPDATE k120 acuity=2
+UPDATE k121 symptoms=fever,pain
+ANALYZE fever,tachycardia
+FILTER 48 73 * id_asc
+REMOVE k122
+ROLLBACK 2
+REPORT
+REGISTER k130 Pneumonia 54 621 dizziness
+REGISTER k131 Gastritis 86 79 cough,dyspnea
+REGISTER k132 Allergy 53 971 sorethroat
+UPDATE k130 acuity=73
+UPDATE k131 symptoms=dyspnea,rash
+ANALYZE headache,nausea,vomiting
+FILTER 0 96 * acuity_desc
+REMOVE k132
+ROLLBACK 2
+REPORT
+REGISTER k140 Gastritis 14 325 headache,malaise,pain
+REGISTER k141 Allergy 68 466 nausea,sorethroat
+REGISTER k142 Anemia 56 494 fatigue,hypoxia,rash
+UPDATE k140 acuity=51
+UPDATE k141 symptoms=chills
+ANALYZE dizziness
+FILTER 39 84 * weight_desc
+REMOVE k142
+ROLLBACK 1
+REPORT
+REGISTER k150 Allergy 94 828 fever,hypoxia
+REGISTER k151 Anemia 86 903 cough
+REGISTER k152 Bronchitis 15 270 dizziness,vomiting
+UPDATE k150 acuity=65
+UPDATE k151 symptoms=vomiting
+ANALYZE fatigue
+FILTER 45 89 * weight_desc
+REMOVE k152
+ROLLBACK 1
+REPORT
+REGISTER k160 Anemia 25 964 dyspnea,hypoxia,sorethroat
+REGISTER k161 Bronchitis 99 666 fever,pain,sorethroat
+REGISTER k162 Colds 25 618 headache,sorethroat
+UPDATE k160 acuity=7
+UPDATE k161 symptoms=fatigue,sorethroat
+ANALYZE pain
+FILTER 18 72 * acuity_desc
+REMOVE k162
+ROLLBACK 1
+REPORT
+REGISTER k170 Bronchitis 29 80 congestion,fever,sorethroat
+REGISTER k171 Colds 89 710 chills,sorethroat
+REGISTER k172 Rash 81 375 headache,hypoxia,vomiting
+UPDATE k170 acuity=65
+UPDATE k171 symptoms=fatigue,rash
+ANALYZE dyspnea,hypoxia,tachycardia
+FILTER 30 84 * acuity_asc
+REMOVE k172
+ROLLBACK 3
+REPORT
+REGISTER k180 Colds 32 667 rash
+REGISTER k181 Rash 15 171 fatigue,nausea,vomiting
+REGISTER k182 Flu 64 654 fatigue,fever,vomiting
+UPDATE k180 acuity=37
+UPDATE k181 symptoms=dizziness,fatigue,sorethroat
+ANALYZE fever,malaise,vomiting
+FILTER 4 97 * acuity_asc
+REMOVE k182
+ROLLBACK 3
+REPORT
+REGISTER k190 Rash 66 23 headache,malaise,nausea
+REGISTER k191 Flu 38 734 fatigue,sorethroat
+REGISTER k192 Sepsis 84 785 chills,fatigue,vomiting
+UPDATE k190 acuity=94
+UPDATE k191 symptoms=cough,dizziness
+ANALYZE fatigue
+FILTER 11 65 * acuity_desc
+REMOVE k192
+ROLLBACK 3
+REPORT

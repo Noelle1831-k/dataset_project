@@ -1,0 +1,22 @@
+OK REGISTER id=A objectives=1 reward=100
+OK REGISTER id=B objectives=1 reward=100
+OK REGISTER id=C objectives=1 reward=100
+OK REGISTER id=D objectives=1 reward=100
+FILTER matched=4 count=1
+Q id=A status=ACTIVE reward=100 progress=0 percent=0
+FILTER matched=4 count=2
+Q id=A status=ACTIVE reward=100 progress=0 percent=0
+Q id=B status=ACTIVE reward=100 progress=0 percent=0
+LEADERBOARD count=4
+RANK 1 id=A reward=100 percent=0
+RANK 2 id=B reward=100 percent=0
+RANK 3 id=C reward=100 percent=0
+RANK 4 id=D reward=100 percent=0
+OK ADVANCE id=A obj=1 progress=1 target=3 percent=3333 status=ACTIVE
+OK ADVANCE id=B obj=1 progress=2 target=3 percent=6666 status=ACTIVE
+FILTER matched=4 count=2
+Q id=B status=ACTIVE reward=100 progress=2 percent=6666
+Q id=A status=ACTIVE reward=100 progress=1 percent=3333
+REPORT quests=4 active=4 ready=0 completed=0 xp=0
+METRICS mean_reward=100 median_reward=100 completion_bps=0 avg_progress_bps=2499 outliers=0 total_reward=400
+TOP id=A reward=100 percent=3333

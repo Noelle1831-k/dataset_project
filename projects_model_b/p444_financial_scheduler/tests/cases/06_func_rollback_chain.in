@@ -1,0 +1,13 @@
+REGISTER id=c1 kind=expense name=One amount=30000 day=2 cycle=monthly
+REGISTER id=c2 kind=expense name=Two amount=60000 day=5 cycle=monthly
+UPDATE id=c1 field=amount value=45000
+REMOVE id=c2
+REGISTER id=c3 kind=income name=Three amount=200000 day=9 cycle=monthly
+ROLLBACK n=1
+FILTER sort=id
+ROLLBACK n=2
+FILTER sort=id
+ROLLBACK n=2
+FILTER
+ROLLBACK n=1
+FILTER sort=id

@@ -1,0 +1,11 @@
+REGISTER id=R1 region=WEST segment=SMB product=CORE quota=100000 rep=alice revenue=50000 customers=20 share=1000
+REGISTER id=R2 region=EAST segment=MID product=EDGE quota=90000 rep=erin revenue=0 customers=0 share=0
+UPDATE id=R1 revenue=100000 customers=100 share=5000
+REMOVE id=R2
+ROLLBACK n=1
+LEADERBOARD k=4
+ROLLBACK n=2
+REPORT
+ROLLBACK n=1
+REPORT
+EXIT

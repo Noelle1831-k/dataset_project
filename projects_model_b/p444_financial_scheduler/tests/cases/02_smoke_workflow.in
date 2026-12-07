@@ -1,0 +1,10 @@
+REGISTER id=pay kind=income name=Salary amount=700000 day=2 cycle=monthly
+REGISTER id=bill kind=expense name=Electric amount=95000 day=9 cycle=monthly
+REGISTER id=sub kind=expense name=Streaming amount=15000 day=17 cycle=monthly
+UPDATE id=bill field=amount value=110000
+REMOVE id=sub
+FILTER kind=expense sort=amount order=desc
+LEADERBOARD k=2
+ROLLBACK n=1
+FILTER
+REPORT month=4 horizon=20 budget=500000

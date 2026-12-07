@@ -1,0 +1,13 @@
+OK CREATE id=daily version=1 size=medium
+OK CREATE id=sprint version=1 size=medium
+OK CREATE id=inbox version=1 size=small
+OK EDIT id=daily version=2 words=200 delta=80 size=medium
+OK SHARE id=sprint collaborators=1
+FILTER count=3
+NOTE id=sprint owner=alice tag=work words=800 version=1 collaborators=dave status=active
+NOTE id=daily owner=bob tag=home words=200 version=2 collaborators=- status=active
+NOTE id=inbox owner=carol tag=sync words=5 version=1 collaborators=- status=active
+STATS active=3 deleted=0 owners=3 total_words=1005 mean=335 median=200 p90=800
+RANK rank=1 owner=alice notes=1 words=800
+RANK rank=2 owner=bob notes=1 words=200
+RANK rank=3 owner=carol notes=1 words=5

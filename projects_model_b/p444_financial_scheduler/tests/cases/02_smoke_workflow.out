@@ -1,0 +1,23 @@
+OK REGISTER id=pay total=1
+OK REGISTER id=bill total=2
+OK REGISTER id=sub total=3
+OK UPDATE id=bill field=amount value=110000
+OK REMOVE id=sub total=2
+COUNT 1
+ROWS 1
+id=bill kind=expense name=Electric amount=110000 day=9 cycle=monthly month=0 status=active
+TOP 1
+RANK 1 id=bill amount=110000 day=9
+OK ROLLBACK steps=1 total=3
+COUNT 3
+ROWS 3
+id=bill kind=expense name=Electric amount=110000 day=9 cycle=monthly month=0 status=active
+id=pay kind=income name=Salary amount=700000 day=2 cycle=monthly month=0 status=active
+id=sub kind=expense name=Streaming amount=15000 day=17 cycle=monthly month=0 status=active
+INCOME 700000
+EXPENSE 125000
+NET 575000
+RATIO 1785
+COUNT 3
+SHORTFALL 0
+ALERT SAFE

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p027_ancient_civilization_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, build, tick and report on defaults."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bronze era build/upgrade/tick/rollback flow."
+    },
+    {
+      "id": "03_func_build_demolish",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_demolish.in",
+      "out_file": "cases/03_func_build_demolish.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Construction costs, refunds and listing."
+    },
+    {
+      "id": "04_func_upgrade_costs",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_costs.in",
+      "out_file": "cases/04_func_upgrade_costs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Escalating upgrade costs and level ordering."
+    },
+    {
+      "id": "05_func_tick_production",
+      "tag": "functional",
+      "in_file": "cases/05_func_tick_production.in",
+      "out_file": "cases/05_func_tick_production.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Iron-era scaled output and food consumption."
+    },
+    {
+      "id": "06_func_era_progression",
+      "tag": "functional",
+      "in_file": "cases/06_func_era_progression.in",
+      "out_file": "cases/06_func_era_progression.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two era gates crossed on consecutive turns."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback then replay of history."
+    },
+    {
+      "id": "08_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_filters.in",
+      "out_file": "cases/08_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate filters, min level and top-k paging."
+    },
+    {
+      "id": "09_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_sort_ties.in",
+      "out_file": "cases/09_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie-breaking across identical structure scores."
+    },
+    {
+      "id": "10_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_metrics.in",
+      "out_file": "cases/10_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median, percentile and empty-sample rollups."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Commands before INIT and empty world reports."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact affordability and max-level boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero treasuries, negatives, caps and long ticks."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entity metrics and duplicate sort keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid verb then EXIT stops the session early."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long tick loop, filtered skips and recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, identifier, type and range rejections."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failed mutations leave no checkpoint behind."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500 churn cycles with rollback replay."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+INIT turn=0 era=stone food=1000 wood=1000 stone=1000 gold=1000
+BUILD id=a type=temple level=1 turn=0 food=1000 wood=985 stone=975 gold=990
+BUILD id=b type=housing level=1 turn=0 food=990 wood=965 stone=970 gold=990
+QUERY count=1 total=2
+ROW id=a type=temple level=1 output=3 value=20
+QUERY count=0 total=2
+TICK turn=200 era=bronze food=1190 wood=965 stone=970 gold=1590 population=13 happiness=56 score=531
+EVENT turn=1 kind=era era=bronze
+QUERY count=2 total=2
+ROW id=a type=temple level=1 output=3 value=20
+ROW id=b type=housing level=1 output=4 value=12
+ROLLBACK restored=1 label=tick:200 turn=0 structures=2
+ERR ALREADY_EXISTS
+BUILD id=c type=marketplace level=1 turn=0 food=990 wood=935 stone=970 gold=975
+TICK turn=5 era=bronze food=985 wood=945 stone=970 gold=1010 population=18 happiness=59 score=470
+EVENT turn=1 kind=era era=bronze
+ROLLBACK restored=2 label=build:c turn=0 structures=2
+REPORT turn=0 era=stone structures=2 population=13 happiness=56 score=451 food=990 wood=965 stone=970 gold=990
+METRIC count=2 output_sum=7 output_mean=3 output_median=3 output_min=3 output_max=4 output_p95=4 level_sum=2 value_sum=32

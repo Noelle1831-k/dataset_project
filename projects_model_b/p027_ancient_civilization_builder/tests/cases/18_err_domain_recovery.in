@@ -1,0 +1,15 @@
+INIT era=1 food=5 wood=0 stone=0 gold=0
+BUILD id=t1 type=temple
+BUILD id=h1 type=housing
+ROLLBACK n=1
+TICK n=2
+BUILD id=h1 type=housing
+QUERY
+INIT era=1 food=100 wood=100 stone=100 gold=100
+BUILD id=h1 type=housing
+UPGRADE id=h1
+ROLLBACK n=1
+QUERY
+UPGRADE id=missing
+QUERY mode=report
+EXIT

@@ -1,0 +1,20 @@
+OK REGISTER id=c1 total=1
+OK REGISTER id=c2 total=2
+OK UPDATE id=c1 field=amount value=45000
+OK REMOVE id=c2 total=1
+OK REGISTER id=c3 total=2
+OK ROLLBACK steps=1 total=1
+COUNT 1
+ROWS 1
+id=c1 kind=expense name=One amount=45000 day=2 cycle=monthly month=0 status=active
+OK ROLLBACK steps=2 total=2
+COUNT 2
+ROWS 2
+id=c1 kind=expense name=One amount=30000 day=2 cycle=monthly month=0 status=active
+id=c2 kind=expense name=Two amount=60000 day=5 cycle=monthly month=0 status=active
+OK ROLLBACK steps=2 total=0
+COUNT 0
+ROWS 0
+ERR E_EMPTY
+COUNT 0
+ROWS 0

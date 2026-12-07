@@ -1,0 +1,16 @@
+OK ADD id=1 group=north value=10 tag=red revision=1
+OK ADD id=2 group=south value=20 tag=blue revision=2
+OK UPDATE id=2 group=south value=25 tag=green revision=3
+OK REMOVE id=1 revision=4
+FILTER matched=1 shown=1
+ROW id=2 group=south value=25 tag=green
+END
+SUMMARY count=1 min=25 max=25 range=0 mean=25 median=25 mode=25
+GROUP name=south count=1 mean=25 median=25 mode=25
+TAG name=green count=1 share_bp=10000
+END groups=1 tags=1
+OK ADD id=1 group=north value=11 tag=amber revision=5
+LEADERBOARD groups=2
+RANK pos=1 group=south count=1 mean=25 median=25
+RANK pos=2 group=north count=1 mean=11 median=11
+END

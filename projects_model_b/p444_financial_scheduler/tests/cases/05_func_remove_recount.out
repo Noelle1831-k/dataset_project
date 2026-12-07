@@ -1,0 +1,17 @@
+OK REGISTER id=r1 total=1
+OK REGISTER id=r2 total=2
+OK REGISTER id=r3 total=3
+OK REGISTER id=r4 total=4
+OK REMOVE id=r2 total=3
+COUNT 3
+ROWS 3
+id=r1 kind=income name=A amount=400000 day=1 cycle=monthly month=0 status=active
+id=r3 kind=expense name=C amount=70000 day=11 cycle=monthly month=0 status=active
+id=r4 kind=expense name=D amount=90000 day=16 cycle=monthly month=0 status=active
+OK REMOVE id=r4 total=2
+OK REMOVE id=r1 total=1
+COUNT 1
+ROWS 1
+id=r3 kind=expense name=C amount=70000 day=11 cycle=monthly month=0 status=active
+TOP 1
+RANK 1 id=r3 amount=70000 day=11

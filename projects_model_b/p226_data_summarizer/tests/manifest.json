@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p226_data_summarizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic add, summary, filter, leaderboard"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mutation workflow and two-step rollback"
+    },
+    {
+      "id": "03_func_add_update_remove",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update_remove.in",
+      "out_file": "cases/03_func_add_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all CRUD branches and reinsertion"
+    },
+    {
+      "id": "04_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/04_func_filter_ranges.in",
+      "out_file": "cases/04_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "combined predicates and inclusive ranges"
+    },
+    {
+      "id": "05_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_sort_ties.in",
+      "out_file": "cases/05_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ascending sorts with id tie-breaks"
+    },
+    {
+      "id": "06_func_summary_stats",
+      "tag": "functional",
+      "in_file": "cases/06_func_summary_stats.in",
+      "out_file": "cases/06_func_summary_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "overall and grouped integer statistics"
+    },
+    {
+      "id": "07_func_median_modes",
+      "tag": "functional",
+      "in_file": "cases/07_func_median_modes.in",
+      "out_file": "cases/07_func_median_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even medians, odd medians, and mode ties"
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step rollback and history exhaustion"
+    },
+    {
+      "id": "09_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard.in",
+      "out_file": "cases/09_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean ranking, minimum counts, and name ties"
+    },
+    {
+      "id": "10_func_tag_distribution",
+      "tag": "functional",
+      "in_file": "cases/10_func_tag_distribution.in",
+      "out_file": "cases/10_func_tag_distribution.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tag basis-point shares under filters"
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved mutations, queries, and rollback"
+    },
+    {
+      "id": "12_func_rollback_update",
+      "tag": "functional",
+      "in_file": "cases/12_func_rollback_update.in",
+      "out_file": "cases/12_func_rollback_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "repeated updates restored one at a time"
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty-state queries and failed mutations"
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive threshold and option-bound sweeps"
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, maximum, and rejected extremes"
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record, even-pair median, mode ties"
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop and later work is ignored"
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty scans, zero limits, and guarded branches"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad syntax and arguments followed by recovery"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid state queries"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "601-command mixed scale workload"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "586-command churn with rollback cycles"
+    }
+  ]
+}

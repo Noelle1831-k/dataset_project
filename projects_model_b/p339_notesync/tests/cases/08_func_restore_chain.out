@@ -1,0 +1,15 @@
+OK CREATE id=hist version=1 size=small
+OK EDIT id=hist version=2 words=100 delta=90 size=small
+OK EDIT id=hist version=3 words=150 delta=50 size=medium
+OK RESTORE id=hist version=4 from=1 words=10
+OK EDIT id=hist version=5 words=15 delta=5 size=small
+OK RESTORE id=hist version=6 from=2 words=100
+NOTE id=hist owner=alice tag=draft words=100 version=6 collaborators=- status=active
+HISTORY version=1 words=10 tag=draft owner=alice actor=alice action=create
+HISTORY version=2 words=100 tag=draft owner=alice actor=alice action=edit
+HISTORY version=3 words=150 tag=draft owner=alice actor=bob action=edit
+HISTORY version=4 words=10 tag=draft owner=alice actor=alice action=restore
+HISTORY version=5 words=15 tag=draft owner=alice actor=carol action=edit
+HISTORY version=6 words=100 tag=draft owner=alice actor=alice action=restore
+FILTER count=1
+NOTE id=hist owner=alice tag=draft words=100 version=6 collaborators=- status=active

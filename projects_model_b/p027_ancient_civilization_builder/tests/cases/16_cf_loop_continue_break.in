@@ -1,0 +1,14 @@
+INIT era=1 food=1000 wood=1000 stone=1000 gold=1000
+BUILD id=a type=temple
+BUILD id=b type=housing
+QUERY type=temple
+QUERY type=temple min_level=5
+TICK n=200
+QUERY min_level=1 sort=output
+ROLLBACK n=1
+BUILD id=a type=temple
+BUILD id=c type=marketplace
+TICK n=5
+ROLLBACK n=2
+QUERY mode=report
+QUIT

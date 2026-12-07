@@ -1,0 +1,18 @@
+BOGUS
+BOGUS key=value
+REGISTER id=a kind=income
+REGISTER id=a kind=income name=A amount=100 day=1 cycle=monthly extra=1
+REGISTER id=a kind=income name=A amount=100 day=1 cycle=monthly cycle=once
+REGISTER id=a kind=income name=A amount=1x0 day=1 cycle=monthly
+REGISTER id=a kind=income name=A amount=+100 day=1 cycle=monthly
+REGISTER id=a kind=income name=A amount=100 day=1 cycle=daily
+REGISTER id=-a kind=income name=A amount=100 day=1 cycle=monthly
+FILTER sort=bogus
+FILTER order=sideways
+FILTER limit=-1
+UPDATE id=a field=kind value=expense
+ROLLBACK
+REPORT month=2 horizon=9
+REMOVE
+REGISTER id=ok1 kind=expense name=Recover amount=100 day=2 cycle=monthly
+FILTER sort=id

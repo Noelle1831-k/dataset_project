@@ -1,0 +1,16 @@
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR EMPTY
+REGISTERED id=d1 name=Sepsis acuity=90 weight=800 syms=2 risk=7200 band=CRITICAL
+ALERT id=d1 acuity=90 risk=7200
+ERR DUPLICATE
+ERR BAD_FIELD
+ERR VALUE
+UPDATED id=d1 acuity=90 weight=850 syms=1 risk=7650 band=CRITICAL
+DIAG d1 Sepsis score=8000 matched=1 acuity=90 weight=850 band=CRITICAL
+SUMMARY candidates=1 best=d1 mean_score=8000
+FILTER count=1 lo=90 hi=90 sym=fever order=acuity_asc
+ROW d1 Sepsis acuity=90 weight=850 syms=1 risk=7650
+REPORT count=1 mean_acuity=90 median_acuity=90 p90_acuity=90 outliers=0 symptoms=1 high_risk=1
+ROLLBACK applied=1 count=1 seq=1
+REPORT count=1 mean_acuity=90 median_acuity=90 p90_acuity=90 outliers=0 symptoms=2 high_risk=1

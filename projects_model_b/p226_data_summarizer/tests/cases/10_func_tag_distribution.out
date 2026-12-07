@@ -1,0 +1,23 @@
+OK ADD id=1 group=g value=4 tag=red revision=1
+OK ADD id=2 group=g value=5 tag=red revision=2
+OK ADD id=3 group=g value=6 tag=blue revision=3
+OK ADD id=4 group=g value=7 tag=green revision=4
+OK ADD id=5 group=g value=8 tag=red revision=5
+OK ADD id=6 group=g value=9 tag=blue revision=6
+SUMMARY count=6 min=4 max=9 range=5 mean=6 median=6 mode=4
+GROUP name=g count=6 mean=6 median=6 mode=4
+TAG name=blue count=2 share_bp=3333
+TAG name=green count=1 share_bp=1666
+TAG name=red count=3 share_bp=5000
+END groups=1 tags=3
+SUMMARY count=3 min=4 max=8 range=4 mean=5 median=5 mode=4
+GROUP name=g count=3 mean=5 median=5 mode=4
+TAG name=red count=3 share_bp=10000
+END groups=1 tags=1
+FILTER matched=2 shown=2
+ROW id=3 group=g value=6 tag=blue
+ROW id=6 group=g value=9 tag=blue
+END
+LEADERBOARD groups=1
+RANK pos=1 group=g count=6 mean=6 median=6
+END

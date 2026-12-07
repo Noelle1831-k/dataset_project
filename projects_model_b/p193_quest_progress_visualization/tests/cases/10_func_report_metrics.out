@@ -1,0 +1,21 @@
+OK REGISTER id=P1 objectives=1 reward=0
+OK REGISTER id=P2 objectives=1 reward=100
+OK REGISTER id=P3 objectives=1 reward=200
+OK REGISTER id=P4 objectives=1 reward=300
+OK REGISTER id=P5 objectives=1 reward=900
+OK ADVANCE id=P1 obj=1 progress=4 target=4 percent=10000 status=READY
+ALERT READY id=P1
+OK ADVANCE id=P2 obj=1 progress=2 target=4 percent=5000 status=ACTIVE
+OK ADVANCE id=P3 obj=1 progress=4 target=4 percent=10000 status=READY
+ALERT READY id=P3
+OK ADVANCE id=P4 obj=1 progress=4 target=4 percent=10000 status=READY
+ALERT READY id=P4
+OK ADVANCE id=P5 obj=1 progress=4 target=4 percent=10000 status=READY
+ALERT READY id=P5
+OK COMPLETE id=P1 earned=0 total=0
+OK COMPLETE id=P3 earned=200 total=200
+OK COMPLETE id=P4 earned=300 total=500
+OK COMPLETE id=P5 earned=900 total=1400
+REPORT quests=5 active=1 ready=0 completed=4 xp=1400
+METRICS mean_reward=300 median_reward=200 completion_bps=8000 avg_progress_bps=9000 outliers=0 total_reward=1500
+TOP id=P5 reward=900 percent=10000

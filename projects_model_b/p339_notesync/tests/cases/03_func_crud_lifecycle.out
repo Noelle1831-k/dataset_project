@@ -1,0 +1,12 @@
+OK CREATE id=note1 version=1 size=small
+OK EDIT id=note1 version=2 words=42 delta=30 size=small
+OK SHARE id=note1 collaborators=1
+OK SHARE id=note1 collaborators=2
+NOTE id=note1 owner=alice tag=work words=42 version=2 collaborators=bob,carol status=active
+HISTORY version=1 words=12 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=42 tag=work owner=alice actor=alice action=edit
+OK REMOVE id=note1 revisions=2
+FILTER count=0
+NOTE id=note1 owner=alice tag=work words=42 version=2 collaborators=bob,carol status=deleted
+HISTORY version=1 words=12 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=42 tag=work owner=alice actor=alice action=edit

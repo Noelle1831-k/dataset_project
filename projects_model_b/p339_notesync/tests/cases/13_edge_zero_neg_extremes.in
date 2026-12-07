@@ -1,0 +1,9 @@
+CREATE max alice 1000000000 huge
+EDIT max -1000000000 alice
+CREATE tiny bob 0 tiny
+EDIT tiny -1 bob
+EDIT max 1000000001 alice
+CREATE over carol 1000000001 huge
+RESTORE tiny 1
+FILTER sort=words order=asc
+EXIT

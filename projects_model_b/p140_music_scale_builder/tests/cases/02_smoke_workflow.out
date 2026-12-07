@@ -1,0 +1,15 @@
+OK DEFINE id=s1 name=Major root=60 octaves=2
+OK DEFINE id=s2 name=Dorian root=62 octaves=1
+OK ADD id=s1 pitch=60 label=C count=1
+OK ADD id=s1 pitch=64 label=E count=2
+OK ADD id=s1 pitch=67 label=G count=3
+OK ADD id=s2 pitch=62 label=D count=1
+OK ADD id=s2 pitch=65 label=F count=2
+OK ADD id=s2 pitch=69 label=A count=3
+REPORT id=s1 count=3 distinct=3 min=60 max=67 span=7 mean=63 median_x2=128 p25=60 p75=64 outliers=0
+REPORT id=s2 count=3 distinct=3 min=62 max=69 span=7 mean=65 median_x2=130 p25=62 p75=65 outliers=0
+LEADERBOARD total=2 shown=2
+RANK 1 id=s1 count=3 span=7 root=60
+RANK 2 id=s2 count=3 span=7 root=62
+OK ROLLBACK id=s1 count=2
+INSPECT id=s1 name=Major root=60 octaves=2 count=2 pitches=60,64

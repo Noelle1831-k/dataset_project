@@ -1,0 +1,12 @@
+REGISTER id=th1 kind=income name=In amount=100000 day=3 cycle=monthly
+REGISTER id=th2 kind=expense name=Out amount=90000 day=4 cycle=monthly
+REGISTER id=th3 kind=expense name=Late amount=5000 day=20 cycle=monthly
+REPORT month=5 horizon=10 budget=100000
+REPORT month=5 horizon=10 budget=89999
+REPORT month=5 horizon=4 budget=50000
+REPORT month=5 horizon=5 budget=49999
+REPORT month=5 horizon=31 budget=0
+UPDATE id=th2 field=amount value=89990
+REPORT month=5 horizon=10 budget=100000
+UPDATE id=th2 field=amount value=90010
+REPORT month=5 horizon=10 budget=100000

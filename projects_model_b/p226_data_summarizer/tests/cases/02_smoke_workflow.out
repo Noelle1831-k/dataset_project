@@ -1,0 +1,22 @@
+OK ADD id=1 group=north value=10 tag=red revision=1
+OK ADD id=2 group=south value=40 tag=blue revision=2
+OK ADD id=3 group=north value=30 tag=green revision=3
+OK UPDATE id=2 group=south value=55 tag=amber revision=4
+OK REMOVE id=3 revision=5
+FILTER matched=1 shown=1
+ROW id=1 group=north value=10 tag=red
+END
+SUMMARY count=2 min=10 max=55 range=45 mean=32 median=32 mode=10
+GROUP name=north count=1 mean=10 median=10 mode=10
+GROUP name=south count=1 mean=55 median=55 mode=55
+TAG name=amber count=1 share_bp=5000
+TAG name=red count=1 share_bp=5000
+END groups=2 tags=2
+OK ROLLBACK restored=2 revision=3
+SUMMARY count=3 min=10 max=40 range=30 mean=26 median=30 mode=10
+GROUP name=north count=2 mean=20 median=20 mode=10
+GROUP name=south count=1 mean=40 median=40 mode=40
+TAG name=blue count=1 share_bp=3333
+TAG name=green count=1 share_bp=3333
+TAG name=red count=1 share_bp=3333
+END groups=2 tags=3

@@ -1,0 +1,14 @@
+REGISTER id=x1 kind=expense name=Minimum amount=1 day=31 cycle=once month=12
+REGISTER id=x2 kind=expense name=ZeroDay amount=5 day=1 cycle=monthly
+REGISTER id=x3 kind=income name=Over amount=9223372036854775808 day=2 cycle=monthly
+REGISTER id=x4 kind=income name=Giant amount=100000001 day=2 cycle=monthly
+REPORT month=12 horizon=31 budget=0
+REPORT month=12 horizon=1 budget=0
+REPORT month=0 horizon=1 budget=0
+REPORT month=13 horizon=1 budget=0
+REPORT month=1 horizon=1 budget=-1
+FILTER min=-9223372036854775808 max=1
+FILTER limit=257
+LEADERBOARD k=0
+ROLLBACK n=0
+FILTER sort=id

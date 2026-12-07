@@ -1,0 +1,20 @@
+OK ADD id=1 group=m value=1 tag=a revision=1
+OK ADD id=2 group=m value=2 tag=b revision=2
+OK ADD id=3 group=m value=9 tag=a revision=3
+OK ADD id=4 group=m value=10 tag=b revision=4
+OK ADD id=5 group=n value=5 tag=a revision=5
+OK ADD id=6 group=n value=5 tag=b revision=6
+OK ADD id=7 group=n value=1 tag=c revision=7
+SUMMARY count=7 min=1 max=10 range=9 mean=4 median=5 mode=1
+GROUP name=m count=4 mean=5 median=5 mode=1
+GROUP name=n count=3 mean=3 median=5 mode=5
+TAG name=a count=3 share_bp=4285
+TAG name=b count=3 share_bp=4285
+TAG name=c count=1 share_bp=1428
+END groups=2 tags=3
+OK REMOVE id=5 revision=8
+SUMMARY count=2 min=1 max=5 range=4 mean=3 median=3 mode=1
+GROUP name=n count=2 mean=3 median=3 mode=1
+TAG name=b count=1 share_bp=5000
+TAG name=c count=1 share_bp=5000
+END groups=1 tags=2

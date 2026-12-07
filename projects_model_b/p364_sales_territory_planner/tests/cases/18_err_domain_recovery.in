@@ -1,0 +1,14 @@
+REGISTER id=Q1 region=WEST segment=SMB product=CORE quota=75000 rep=alice revenue=50000 customers=25 share=2500
+REGISTER id=Q1 region=EAST segment=ENT product=EDGE quota=2 rep=z
+UPDATE id=Q9 quota=1
+REMOVE id=Q9
+ROLLBACK n=2
+LEADERBOARD k=2 region=NORTH
+LEASE id=Q1
+UPDATE id=Q1 quota=150000
+REMOVE id=Q1
+ROLLBACK n=1
+ROLLBACK n=1
+REPORT
+LEADERBOARD k=5
+EXIT

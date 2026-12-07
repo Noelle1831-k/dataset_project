@@ -1,0 +1,20 @@
+REGISTERED id=p1 name=Flu acuity=30 weight=200 syms=2 risk=600 band=LOW
+REGISTERED id=p2 name=Sepsis acuity=95 weight=900 syms=2 risk=8550 band=CRITICAL
+ALERT id=p2 acuity=95 risk=8550
+REGISTERED id=p3 name=Rash acuity=50 weight=300 syms=2 risk=1500 band=LOW
+REGISTERED id=p4 name=Cold acuity=12 weight=100 syms=1 risk=120 band=LOW
+FILTER count=3 lo=30 hi=95 sym=fever order=acuity_desc
+ROW p2 Sepsis acuity=95 weight=900 syms=2 risk=8550
+ROW p3 Rash acuity=50 weight=300 syms=2 risk=1500
+ROW p1 Flu acuity=30 weight=200 syms=2 risk=600
+FILTER count=1 lo=0 hi=100 sym=chills order=id_asc
+ROW p2 Sepsis acuity=95 weight=900 syms=2 risk=8550
+FILTER count=0 lo=0 hi=100 sym=unknown order=id_asc
+FILTER count=2 lo=0 hi=30 sym=* order=weight_desc
+ROW p1 Flu acuity=30 weight=200 syms=2 risk=600
+ROW p4 Cold acuity=12 weight=100 syms=1 risk=120
+ROLLBACK applied=1 count=1 seq=3
+FILTER count=3 lo=0 hi=100 sym=fever order=id_asc
+ROW p1 Flu acuity=30 weight=200 syms=2 risk=600
+ROW p2 Sepsis acuity=95 weight=900 syms=2 risk=8550
+ROW p3 Rash acuity=50 weight=300 syms=2 risk=1500

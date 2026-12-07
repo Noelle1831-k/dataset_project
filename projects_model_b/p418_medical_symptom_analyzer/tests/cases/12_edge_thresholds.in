@@ -1,0 +1,14 @@
+REGISTER t0 Zero 0 1 fever
+REGISTER t1 Max 100 1000 fever,chills
+REGISTER t2 Edge 70 100 fever
+REGISTER t3 High 70 99 fever
+REGISTER t4 Mod 20 100 fever
+REGISTER t5 Low 19 100 fever
+REGISTER t6 Alert 84 100 fever,cough
+UPDATE t6 acuity=85
+FILTER 85 85 * id_asc
+FILTER 0 0 * acuity_desc
+FILTER 100 100 * weight_desc
+UPDATE t0 acuity=100 weight=1
+ROLLBACK 100
+REPORT

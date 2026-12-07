@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p444_financial_scheduler",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two registrations followed by a sorted listing and a report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full lifecycle: create, update, remove, filter, rank, rollback."
+    },
+    {
+      "id": "03_func_register_variants",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_variants.in",
+      "out_file": "cases/03_func_register_variants.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration defaults, both cycles, duplicate and domain rejects."
+    },
+    {
+      "id": "04_func_update_atomic",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_atomic.in",
+      "out_file": "cases/04_func_update_atomic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field-by-field updates with rejected atomic edits leaving values intact."
+    },
+    {
+      "id": "05_func_remove_recount",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_recount.in",
+      "out_file": "cases/05_func_remove_recount.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removals shrink aggregates and re-index the repository."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot rollback of 1, 2 and deeper chains restores exact states."
+    },
+    {
+      "id": "07_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_predicates.in",
+      "out_file": "cases/07_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every filter predicate, inclusive amount bounds and limits."
+    },
+    {
+      "id": "08_func_filter_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_sort_ties.in",
+      "out_file": "cases/08_func_filter_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ordering: day then id ties under both sort directions."
+    },
+    {
+      "id": "09_func_leaderboard_rank",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_rank.in",
+      "out_file": "cases/09_func_leaderboard_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranked top-K with amount, day and id tie-breaking; suspended excluded."
+    },
+    {
+      "id": "10_func_report_projection",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_projection.in",
+      "out_file": "cases/10_func_report_projection.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Monthly/once scoping, horizon cutoffs, budget shortfall and ratio."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state behavior for list, rank, report and rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 9000 basis-point and non-negative balance boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer extremes, zero budget, overflow and range sweeps."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entity boundaries and three-way exact ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the loop immediately; trailing garbage is ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop guard branches across horizons, limits and QUIT termination."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad command, key, type, enum and arity errors each followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain-rule failures are non-mutating and later commands recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic mutations and queries at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn cycles."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+REGISTERED id=c1 name=Flu acuity=40 weight=300 syms=2 risk=1200 band=LOW
+REGISTERED id=c2 name=Sepsis acuity=92 weight=900 syms=3 risk=8280 band=CRITICAL
+ALERT id=c2 acuity=92 risk=8280
+REGISTERED id=c3 name=Migraine acuity=55 weight=250 syms=2 risk=1375 band=LOW
+DIAG c2 Sepsis score=7999 matched=2 acuity=92 weight=900 band=CRITICAL
+DIAG c1 Flu score=5000 matched=1 acuity=40 weight=300 band=LOW
+SUMMARY candidates=2 best=c2 mean_score=6499
+REPORT count=3 mean_acuity=62 median_acuity=55 p90_acuity=92 outliers=0 symptoms=6 high_risk=1

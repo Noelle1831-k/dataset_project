@@ -1,0 +1,16 @@
+OK REGISTER id=R1 objectives=1 reward=100
+OK ADVANCE id=R1 obj=1 progress=2 target=4 percent=5000 status=ACTIVE
+OK ADVANCE id=R1 obj=1 progress=4 target=4 percent=10000 status=READY
+ALERT READY id=R1
+OK COMPLETE id=R1 earned=100 total=100
+REPORT quests=1 active=0 ready=0 completed=1 xp=100
+METRICS mean_reward=100 median_reward=100 completion_bps=10000 avg_progress_bps=10000 outliers=0 total_reward=100
+TOP id=R1 reward=100 percent=10000
+OK ROLLBACK rev=3 undone=1
+REPORT quests=1 active=0 ready=1 completed=0 xp=0
+METRICS mean_reward=100 median_reward=100 completion_bps=0 avg_progress_bps=10000 outliers=0 total_reward=100
+TOP id=R1 reward=100 percent=10000
+OK ROLLBACK rev=1 undone=2
+ERR SYNTAX
+OK ROLLBACK rev=0 undone=1
+ERR EMPTY

@@ -1,0 +1,20 @@
+REGISTERED id=t0 name=Zero acuity=0 weight=1 syms=1 risk=0 band=LOW
+REGISTERED id=t1 name=Max acuity=100 weight=1000 syms=2 risk=10000 band=CRITICAL
+ALERT id=t1 acuity=100 risk=10000
+REGISTERED id=t2 name=Edge acuity=70 weight=100 syms=1 risk=700 band=LOW
+REGISTERED id=t3 name=High acuity=70 weight=99 syms=1 risk=693 band=LOW
+REGISTERED id=t4 name=Mod acuity=20 weight=100 syms=1 risk=200 band=LOW
+REGISTERED id=t5 name=Low acuity=19 weight=100 syms=1 risk=190 band=LOW
+REGISTERED id=t6 name=Alert acuity=84 weight=100 syms=2 risk=840 band=LOW
+UPDATED id=t6 acuity=85 weight=100 syms=2 risk=850 band=LOW
+ALERT id=t6 acuity=85 risk=850
+FILTER count=1 lo=85 hi=85 sym=* order=id_asc
+ROW t6 Alert acuity=85 weight=100 syms=2 risk=850
+FILTER count=1 lo=0 hi=0 sym=* order=acuity_desc
+ROW t0 Zero acuity=0 weight=1 syms=1 risk=0
+FILTER count=1 lo=100 hi=100 sym=* order=weight_desc
+ROW t1 Max acuity=100 weight=1000 syms=2 risk=10000
+UPDATED id=t0 acuity=100 weight=1 syms=1 risk=10 band=LOW
+ALERT id=t0 acuity=100 risk=10
+ROLLBACK applied=9 count=100 seq=0
+REPORT count=0 mean_acuity=0 median_acuity=0 p90_acuity=0 outliers=0 symptoms=0 high_risk=0

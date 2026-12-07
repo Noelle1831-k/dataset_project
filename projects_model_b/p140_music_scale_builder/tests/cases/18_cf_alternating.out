@@ -1,0 +1,15 @@
+OK DEFINE id=s1 name=Alt root=60 octaves=2
+ERR DUPLICATE id=s1
+OK ADD id=s1 pitch=60 label=C count=1
+ERR DUPLICATE id=s1 pitch=60
+REPORT id=s1 count=1 distinct=1 min=60 max=60 span=0 mean=60 median_x2=120 p25=60 p75=60 outliers=0
+ERR NOT_FOUND id=s1 pitch=61
+OK REMOVE id=s1 pitch=60 count=0
+OK ROLLBACK id=s1 count=1
+INSPECT id=s1 name=Alt root=60 octaves=2 count=1 pitches=60
+OK ROLLBACK id=s1 count=0
+ERR BAD_VALUE
+FILTER id=s1 count=0 pitches=
+ERR EMPTY id=s1
+OK ADD id=s1 pitch=62 label=D count=1
+REPORT id=s1 count=1 distinct=1 min=62 max=62 span=0 mean=62 median_x2=124 p25=62 p75=62 outliers=0

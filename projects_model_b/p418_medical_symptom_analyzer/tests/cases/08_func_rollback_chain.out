@@ -1,0 +1,14 @@
+REGISTERED id=j1 name=Alpha acuity=30 weight=200 syms=1 risk=600 band=LOW
+REGISTERED id=j2 name=Bravo acuity=40 weight=300 syms=1 risk=1200 band=LOW
+UPDATED id=j1 acuity=55 weight=200 syms=1 risk=1100 band=LOW
+UPDATED id=j2 acuity=40 weight=500 syms=1 risk=2000 band=MODERATE
+ROLLBACK applied=1 count=1 seq=3
+FILTER count=2 lo=0 hi=100 sym=* order=id_asc
+ROW j1 Alpha acuity=55 weight=200 syms=1 risk=1100
+ROW j2 Bravo acuity=40 weight=300 syms=1 risk=1200
+ROLLBACK applied=2 count=2 seq=1
+FILTER count=1 lo=0 hi=100 sym=* order=id_asc
+ROW j1 Alpha acuity=30 weight=200 syms=1 risk=600
+REGISTERED id=j3 name=Charlie acuity=60 weight=400 syms=1 risk=2400 band=MODERATE
+ROLLBACK applied=2 count=3 seq=0
+REPORT count=0 mean_acuity=0 median_acuity=0 p90_acuity=0 outliers=0 symptoms=0 high_risk=0

@@ -1,0 +1,24 @@
+OK ADD id=1 group=g1 value=5 tag=t1 revision=1
+OK ADD id=2 group=g1 value=10 tag=t2 revision=2
+OK ADD id=3 group=g2 value=15 tag=t1 revision=3
+OK ADD id=4 group=g2 value=20 tag=t2 revision=4
+OK ADD id=5 group=g1 value=25 tag=t1 revision=5
+FILTER matched=3 shown=3
+ROW id=2 group=g1 value=10 tag=t2
+ROW id=3 group=g2 value=15 tag=t1
+ROW id=4 group=g2 value=20 tag=t2
+END
+FILTER matched=1 shown=1
+ROW id=5 group=g1 value=25 tag=t1
+END
+FILTER matched=2 shown=2
+ROW id=2 group=g1 value=10 tag=t2
+ROW id=4 group=g2 value=20 tag=t2
+END
+FILTER matched=0 shown=0
+END
+SUMMARY count=3 min=5 max=25 range=20 mean=13 median=10 mode=5
+GROUP name=g1 count=3 mean=13 median=10 mode=5
+TAG name=t1 count=2 share_bp=6666
+TAG name=t2 count=1 share_bp=3333
+END groups=1 tags=2

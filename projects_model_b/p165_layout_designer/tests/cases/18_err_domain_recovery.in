@@ -1,0 +1,11 @@
+REGISTER id=dup kind=box x=0 y=0 w=10 h=10 layer=1
+REGISTER id=dup kind=text x=1 y=1 w=5 h=5 layer=2
+UPDATE id=ghost x=1
+REMOVE id=ghost
+REPORT id=ghost
+ROLLBACK steps=2
+ROLLBACK steps=1
+UPDATE id=dup w=40
+FILTER sort=id
+REGISTER id=dup2 kind=text x=20 y=20 w=10 h=10 layer=2
+REPORT scope=all

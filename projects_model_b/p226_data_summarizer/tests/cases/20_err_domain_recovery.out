@@ -1,0 +1,30 @@
+OK ADD id=1 group=g value=10 tag=a revision=1
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ADD id=2 group=g value=20 tag=b revision=2
+OK UPDATE id=2 group=g value=30 tag=c revision=3
+FILTER matched=1 shown=1
+ROW id=1 group=g value=10 tag=a
+END
+FILTER matched=0 shown=0
+END
+SUMMARY count=2 min=10 max=30 range=20 mean=20 median=20 mode=10
+GROUP name=g count=2 mean=20 median=20 mode=10
+TAG name=a count=1 share_bp=5000
+TAG name=c count=1 share_bp=5000
+END groups=1 tags=2
+ERR BAD_ARG
+ERR BAD_ARG
+OK ROLLBACK restored=1 revision=2
+SUMMARY count=2 min=10 max=20 range=10 mean=15 median=15 mode=10
+GROUP name=g count=2 mean=15 median=15 mode=10
+TAG name=a count=1 share_bp=5000
+TAG name=b count=1 share_bp=5000
+END groups=1 tags=2
+OK ADD id=7 group=ok value=77 tag=pass revision=3
+FILTER matched=3 shown=3
+ROW id=1 group=g value=10 tag=a
+ROW id=2 group=g value=20 tag=b
+ROW id=7 group=ok value=77 tag=pass
+END

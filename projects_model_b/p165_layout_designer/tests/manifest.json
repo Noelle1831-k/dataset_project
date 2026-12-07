@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p165_layout_designer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, filter, inspect, and summarize a tiny layout."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mutate, align, remove, and roll back a layout."
+    },
+    {
+      "id": "03_func_registry",
+      "tag": "functional",
+      "in_file": "cases/03_func_registry.in",
+      "out_file": "cases/03_func_registry.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise REGISTER, UPDATE, REMOVE, and lookup errors."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sparse updates preserve untouched fields."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove survivors and keep aggregate counters coherent."
+    },
+    {
+      "id": "06_func_align",
+      "tag": "functional",
+      "in_file": "cases/06_func_align.in",
+      "out_file": "cases/06_func_align.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Align every axis and each reduction mode."
+    },
+    {
+      "id": "07_func_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter.in",
+      "out_file": "cases/07_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter by kind, width, and area with inclusive bounds."
+    },
+    {
+      "id": "08_func_sort_topk",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort_topk.in",
+      "out_file": "cases/08_func_sort_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic tie-breaking across all sort keys."
+    },
+    {
+      "id": "09_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback.in",
+      "out_file": "cases/09_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback chains restore exact historical states."
+    },
+    {
+      "id": "10_func_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_report.in",
+      "out_file": "cases/10_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd/even medians, percentile, bbox, overlaps, and occupancy."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries, empty align, and impossible rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact layer, width, area, and depth boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero origin, tiny units, and invalid negative sizes."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element statistics and all-equal sort ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop; trailing lines are ignored."
+    },
+    {
+      "id": "16_cf_guard_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guard_recovery.in",
+      "out_file": "cases/16_cf_guard_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guards, continue paths, and alternating outcomes."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad tokens, duplicate keys, types, and selectors recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids and missing entities followed by valid recovery."
+    },
+    {
+      "id": "19_err_missing_scope",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_missing_scope.in",
+      "out_file": "cases/19_err_missing_scope.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing report scope and incomplete register recover cleanly."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred mixed commands over a shifting element population."
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated create/update/remove/filter/report/rollback cycles."
+    }
+  ]
+}

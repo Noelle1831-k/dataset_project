@@ -1,0 +1,12 @@
+OK REGISTER id=one
+OK REGISTER id=two
+OK UPDATE id=one
+OK REMOVE id=two
+OK ROLLBACK steps=1 count=1
+ROW id=one kind=box x=0 y=0 w=10 h=10 layer=0 area=100
+ROW id=two kind=text x=20 y=0 w=10 h=10 layer=1 area=100
+COUNT n=2
+OK ROLLBACK steps=2 count=2
+COUNT n=0
+OK ROLLBACK steps=1 count=1
+ERR NOT_FOUND

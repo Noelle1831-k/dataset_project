@@ -1,0 +1,14 @@
+OK REGISTER id=X1 objectives=1 reward=50
+OK ADVANCE id=X1 obj=1 progress=1 target=3 percent=3333 status=ACTIVE
+FILTER matched=1 count=1
+Q id=X1 status=ACTIVE reward=50 progress=1 percent=3333
+OK ROLLBACK rev=1 undone=1
+ERR DUPLICATE
+OK ADVANCE id=X1 obj=1 progress=3 target=3 percent=10000 status=READY
+ALERT READY id=X1
+OK COMPLETE id=X1 earned=50 total=50
+OK ROLLBACK rev=1 undone=2
+OK ADVANCE id=X1 obj=1 progress=2 target=3 percent=6666 status=ACTIVE
+REPORT quests=1 active=1 ready=0 completed=0 xp=0
+METRICS mean_reward=50 median_reward=50 completion_bps=0 avg_progress_bps=6666 outliers=0 total_reward=50
+TOP id=X1 reward=50 percent=6666

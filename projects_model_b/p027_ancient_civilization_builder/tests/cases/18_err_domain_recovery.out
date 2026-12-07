@@ -1,0 +1,16 @@
+INIT turn=0 era=stone food=5 wood=0 stone=0 gold=0
+ERR INSUFFICIENT
+ERR INSUFFICIENT
+ERR EMPTY
+TICK turn=2 era=stone food=5 wood=0 stone=0 gold=0 population=0 happiness=50 score=25
+ERR INSUFFICIENT
+QUERY count=0 total=0
+INIT turn=0 era=stone food=100 wood=100 stone=100 gold=100
+BUILD id=h1 type=housing level=1 turn=0 food=90 wood=80 stone=95 gold=100
+UPGRADE id=h1 level=2 turn=0 food=70 wood=40 stone=85 gold=100
+ROLLBACK restored=1 label=upgrade:h1 turn=0 structures=1
+QUERY count=1 total=1
+ROW id=h1 type=housing level=1 output=4 value=12
+ERR NOT_FOUND
+REPORT turn=0 era=stone structures=1 population=10 happiness=50 score=73 food=90 wood=80 stone=95 gold=100
+METRIC count=1 output_sum=4 output_mean=4 output_median=4 output_min=4 output_max=4 output_p95=4 level_sum=1 value_sum=12

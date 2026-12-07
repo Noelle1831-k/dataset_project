@@ -1,0 +1,14 @@
+
+# alternating report branches and bounded scans
+REGISTER id=b1 kind=income name=InA amount=200000 day=2 cycle=monthly
+REGISTER id=b2 kind=expense name=OutA amount=50000 day=3 cycle=monthly
+REGISTER id=b3 kind=expense name=OutB amount=150000 day=28 cycle=once month=2
+REGISTER id=b4 kind=income name=InB amount=100000 day=15 cycle=monthly
+REPORT month=2 horizon=1 budget=200000
+REPORT month=2 horizon=3 budget=200000
+REPORT month=2 horizon=28 budget=50000
+REPORT month=2 horizon=31 budget=0
+FILTER limit=1
+FILTER min=200000
+LEADERBOARD k=1
+QUIT

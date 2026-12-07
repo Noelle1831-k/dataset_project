@@ -1,0 +1,15 @@
+OK DEFINE id=lows name=Low root=0 octaves=1
+OK DEFINE id=highs name=High root=127 octaves=8
+OK ADD id=lows pitch=0 label=C count=1
+OK ADD id=lows pitch=127 label=G count=2
+OK ADD id=highs pitch=127 label=B count=1
+FILTER id=lows count=2 pitches=0,127
+ERR BAD_VALUE
+ERR BAD_VALUE
+ERR BAD_VALUE
+ERR BAD_VALUE
+ERR BAD_VALUE
+REPORT id=lows count=2 distinct=2 min=0 max=127 span=127 mean=63 median_x2=127 p25=0 p75=0 outliers=2
+LEADERBOARD total=2 shown=2
+RANK 1 id=lows count=2 span=127 root=0
+RANK 2 id=highs count=1 span=0 root=127

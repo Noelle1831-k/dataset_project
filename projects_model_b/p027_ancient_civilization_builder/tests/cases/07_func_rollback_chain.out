@@ -1,0 +1,12 @@
+INIT turn=0 era=stone food=500 wood=500 stone=500 gold=300
+BUILD id=a type=housing level=1 turn=0 food=490 wood=480 stone=495 gold=300
+BUILD id=b type=temple level=1 turn=0 food=490 wood=465 stone=470 gold=290
+UPGRADE id=a level=2 turn=0 food=470 wood=425 stone=460 gold=290
+TICK turn=2 era=stone food=474 wood=425 stone=460 gold=296 population=23 happiness=56 score=237
+ROLLBACK restored=3 label=build:b turn=0 structures=1
+QUERY count=1 total=1
+ROW id=a type=housing level=1 output=4 value=12
+BUILD id=c type=marketplace level=1 turn=0 food=490 wood=450 stone=495 gold=285
+ROLLBACK restored=2 label=build:a turn=0 structures=0
+QUERY count=0 total=0
+ERR EMPTY

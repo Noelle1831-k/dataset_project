@@ -1,0 +1,15 @@
+OK REGISTER id=T1 objectives=1 reward=100000
+OK REGISTER id=T2 objectives=1 reward=0
+OK ADVANCE id=T1 obj=1 progress=1 target=1 percent=10000 status=READY
+ALERT READY id=T1
+OK COMPLETE id=T1 earned=100000 total=100000
+ERR STATE
+OK ADVANCE id=T2 obj=1 progress=999 target=1000 percent=9990 status=ACTIVE
+OK ADVANCE id=T2 obj=1 progress=1000 target=1000 percent=10000 status=READY
+ALERT READY id=T2
+ERR STATE
+FILTER matched=1 count=1
+Q id=T2 status=READY reward=0 progress=1000 percent=10000
+REPORT quests=2 active=0 ready=1 completed=1 xp=100000
+METRICS mean_reward=50000 median_reward=50000 completion_bps=5000 avg_progress_bps=10000 outliers=1 total_reward=100000
+TOP id=T1 reward=100000 percent=10000

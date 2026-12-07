@@ -1,0 +1,12 @@
+OK CREATE id=r1 version=1 size=medium
+OK CREATE id=r2 version=1 size=small
+OK EDIT id=r1 version=2 words=500 delta=200 size=medium
+OK SHARE id=r1 collaborators=1
+OK REMOVE id=r2 revisions=1
+ERR STATE
+NOTE id=r1 owner=alice tag=work words=500 version=2 collaborators=zed status=active
+HISTORY version=1 words=300 tag=work owner=alice actor=alice action=create
+HISTORY version=2 words=500 tag=work owner=alice actor=alice action=edit
+NOTE id=r2 owner=bob tag=empty words=0 version=1 collaborators=- status=deleted
+HISTORY version=1 words=0 tag=empty owner=bob actor=bob action=create
+RANK rank=1 owner=alice notes=1 words=500

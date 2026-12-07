@@ -1,0 +1,20 @@
+OK CREATE id=s100 version=1 size=small
+OK CREATE id=s101 version=1 size=medium
+OK CREATE id=m1000 version=1 size=medium
+OK CREATE id=m1001 version=1 size=large
+FILTER count=2
+NOTE id=s100 owner=alice tag=small words=100 version=1 collaborators=- status=active
+NOTE id=s101 owner=bob tag=small words=101 version=1 collaborators=- status=active
+FILTER count=2
+NOTE id=s101 owner=bob tag=small words=101 version=1 collaborators=- status=active
+NOTE id=s100 owner=alice tag=small words=100 version=1 collaborators=- status=active
+FILTER count=2
+NOTE id=m1001 owner=dave tag=medium words=1001 version=1 collaborators=- status=active
+NOTE id=m1000 owner=carol tag=medium words=1000 version=1 collaborators=- status=active
+FILTER count=1
+NOTE id=m1001 owner=dave tag=medium words=1001 version=1 collaborators=- status=active
+STATS active=4 deleted=0 owners=4 total_words=2202 mean=550 median=101 p90=1001
+RANK rank=1 owner=dave notes=1 words=1001
+RANK rank=2 owner=carol notes=1 words=1000
+RANK rank=3 owner=bob notes=1 words=101
+RANK rank=4 owner=alice notes=1 words=100
