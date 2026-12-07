@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p380_data_frequency_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one dataset, add values, read frequency, ranking and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two datasets with mutation, undo and cross-command state."
+    },
+    {
+      "id": "03_func_create_dup",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_dup.in",
+      "out_file": "cases/03_func_create_dup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate names rejected and undo restores removed dataset state."
+    },
+    {
+      "id": "04_func_add_capacity",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_capacity.in",
+      "out_file": "cases/04_func_add_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity boundary, rejected append and undo replay."
+    },
+    {
+      "id": "05_func_del_set",
+      "tag": "functional",
+      "in_file": "cases/05_func_del_set.in",
+      "out_file": "cases/05_func_del_set.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "First-occurrence delete and index replacement."
+    },
+    {
+      "id": "06_func_freq_ranges",
+      "tag": "functional",
+      "in_file": "cases/06_func_freq_ranges.in",
+      "out_file": "cases/06_func_freq_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range scans including empty and extreme windows."
+    },
+    {
+      "id": "07_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ties.in",
+      "out_file": "cases/07_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking by count then value, k truncation and total ties."
+    },
+    {
+      "id": "08_func_stats_values",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_values.in",
+      "out_file": "cases/08_func_stats_values.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative sums, two-decimal mean and median, deterministic mode."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO undo across add, set and delete transitions."
+    },
+    {
+      "id": "10_func_undo_new",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_new.in",
+      "out_file": "cases/10_func_undo_new.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo of dataset creation then legitimate recreation."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact capacity 1 and extreme accepted values."
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, signed extremes and negative aggregate truncation."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element dataset and identical top counts."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and early command rejection paths."
+    },
+    {
+      "id": "16_cf_loop_branches",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_branches.in",
+      "out_file": "cases/16_cf_loop_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Binary-search windows and continue/break style filters."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity for every command followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid values, indices, names and undo followed by valid work."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "720 deterministic mixed commands over two datasets."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "720 interleaved add/set/del/undo queries."
+    }
+  ]
+}

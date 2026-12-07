@@ -1,0 +1,41 @@
+OK RULE any
+OK RULE deny10
+OK EVENT e01
+OK EVENT e02
+OK EVENT e03
+OK EVENT e04
+OK EVENT e05
+OK SCAN 7
+OK EVENTS 1
+E e02 10.1.0.2 d 1 200 allow
+OK RANK 2
+R 1 10.1.0.3 165 2 2 201
+R 2 10.1.0.2 145 2 2 200
+OK ALERTS 7
+A A1 e01 deny10 4 199 pending
+A A2 e02 any 1 200 pending
+A A3 e02 deny10 4 200 pending
+A A4 e03 any 1 201 pending
+A A5 e03 deny10 4 201 pending
+A A6 e04 any 1 700 pending
+A A7 e05 any 1 800 pending
+OK SCAN 0
+OK ACK A2
+OK ACK A4
+OK ALERTS 5
+A A1 e01 deny10 4 199 pending
+A A3 e02 deny10 4 200 pending
+A A5 e03 deny10 4 201 pending
+A A6 e04 any 1 700 pending
+A A7 e05 any 1 800 pending
+OK UNDO ack
+OK UNDO ack
+OK ALERTS 7
+A A1 e01 deny10 4 199 pending
+A A2 e02 any 1 200 pending
+A A3 e02 deny10 4 200 pending
+A A4 e03 any 1 201 pending
+A A5 e03 deny10 4 201 pending
+A A6 e04 any 1 700 pending
+A A7 e05 any 1 800 pending
+OK STATS events=5 rules=2 alerts=7 pending=7 bytes=2100 avg=420 median=201 deny=2

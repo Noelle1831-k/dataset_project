@@ -1,0 +1,11 @@
+EVENT a 10.4.0.1 10.5.0.1 443 99 allow
+EVENT b 10.4.0.2 10.5.0.2 443 100 allow
+EVENT c 10.6.0.3 10.5.0.3 22 501 deny
+RULE exact 10.4 3 100
+RULE wild * 2 500
+RULE rare 10.6.0.3 5 501
+SCAN
+LIST alerts all
+RANK 4
+UNDO
+LIST alerts all

@@ -1,0 +1,19 @@
+EVENT e1 10.0.0.1 10.0.0.2 70000 100 allow
+EVENT e2 10.0.0.1 10.0.0.2 443 abc allow
+EVENT e3 10.0.0.1 10.0.0.2 443 -5 allow
+EVENT e4 10.0.0.1 10.0.0.2 443 100 block
+RULE r1 * 6 100
+RULE r1 * 0 100
+RULE r1 * 3 0
+RULE ok * 2 100
+RULE ok * 2 100
+LIST events 10 5 *
+LIST events 0 10 maybe
+LIST alerts nope
+ACK A99
+EVENT val 10.0.0.9 10.0.0.8 443 100 deny
+SCAN
+ACK A1
+ACK A1
+RANK 3
+STATS

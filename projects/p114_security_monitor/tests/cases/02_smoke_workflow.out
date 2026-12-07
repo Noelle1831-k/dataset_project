@@ -1,0 +1,15 @@
+OK RULE web
+OK EVENT e1
+OK EVENT e2
+OK RULE ssh
+OK SCAN 2
+OK ALERTS 2
+A A1 e1 web 3 900 pending
+A A2 e2 ssh 5 400 pending
+OK ACK A1
+OK ALERTS 1
+A A2 e2 ssh 5 400 pending
+OK RANK 2
+R 1 10.0.0.7 155 1 1 400
+R 2 10.0.0.5 75 1 0 900
+OK STATS events=2 rules=2 alerts=2 pending=1 bytes=1300 avg=650 median=400 deny=1

@@ -1,0 +1,16 @@
+OK INIT RUN BULK target=300
+OK ADD S1
+OK ADD C1
+OK LOG S1 sessions=1 reps=32 score=2300
+OK LOG S1 sessions=2 reps=72 score=2400
+OK LOG C1 sessions=1 reps=50 score=1015
+OK LOG C1 sessions=2 reps=110 score=1115
+LIST 2
+ITEM C1 CARDIO sets=2 reps=25 load=0 dur=30 sessions=2 score=1115
+ITEM S1 STRENGTH sets=4 reps=10 load=30 dur=40 sessions=2 score=2400
+STATS total=2 planned=70 done=2 sessions=4 reps=182 avg=1757 target=300 progress=2333 top=S1
+RANK 2
+R 1 S1 2400
+R 2 C1 1115
+OK UNDO LOG C1
+STATS total=2 planned=70 done=2 sessions=3 reps=122 avg=1707 target=300 progress=2333 top=S1

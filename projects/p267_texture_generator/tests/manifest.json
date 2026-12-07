@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p267_texture_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single layer set, stats, histogram and rank"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two layer blend, tile and ranking workflow"
+    },
+    {
+      "id": "03_func_layer_set",
+      "tag": "functional",
+      "in_file": "cases/03_func_layer_set.in",
+      "out_file": "cases/03_func_layer_set.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pixel writes, overwrite and independent layers"
+    },
+    {
+      "id": "04_func_fill_clip",
+      "tag": "functional",
+      "in_file": "cases/04_func_fill_clip.in",
+      "out_file": "cases/04_func_fill_clip.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rectangle fill with right and bottom clipping"
+    },
+    {
+      "id": "05_func_noise",
+      "tag": "functional",
+      "in_file": "cases/05_func_noise.in",
+      "out_file": "cases/05_func_noise.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hash noise determinism and zero intensity identity"
+    },
+    {
+      "id": "06_func_blend_modes",
+      "tag": "functional",
+      "in_file": "cases/06_func_blend_modes.in",
+      "out_file": "cases/06_func_blend_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all four blend modes, full/zero alpha and clamping"
+    },
+    {
+      "id": "07_func_tile",
+      "tag": "functional",
+      "in_file": "cases/07_func_tile.in",
+      "out_file": "cases/07_func_tile.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "five point wrap cross-fade, repeated tiling, 1x1 grid"
+    },
+    {
+      "id": "08_func_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo.in",
+      "out_file": "cases/08_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "snapshot replay across fill, noise, set and layer creation"
+    },
+    {
+      "id": "09_func_rank",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank.in",
+      "out_file": "cases/09_func_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "sum tie-break, max secondary key and k larger than layer count"
+    },
+    {
+      "id": "10_func_hist",
+      "tag": "functional",
+      "in_file": "cases/10_func_hist.in",
+      "out_file": "cases/10_func_hist.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "histogram bucket boundaries 31/32 and 255 saturation"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace only input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact dimension, value, alpha and undo bounds"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and above-maximum arguments then recovery"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal sums ranking by id, single pixel statistics"
+    },
+    {
+      "id": "15_edge_dims",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_dims.in",
+      "out_file": "cases/15_edge_dims.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mismatched dimensions and out of bounds fill starts"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guarded early returns keep state intact, lowercase quit"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank line skips and QUIT breaking the stdin loop"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed arity, identifiers and numeric tokens then recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing ids, duplicates, bad mode, dimension and stack errors"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "660 deterministic mixed commands"
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "interleaved create/edit/undo/query churn"
+    }
+  ]
+}

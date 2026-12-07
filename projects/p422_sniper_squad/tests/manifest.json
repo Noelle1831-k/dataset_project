@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p422_sniper_squad",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, spawn two targets, inspect one, fire once and report stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full workflow: spawn, shots, ranking, range scan, stats, undo replay."
+    },
+    {
+      "id": "03_func_init_spawn",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_spawn.in",
+      "out_file": "cases/03_func_init_spawn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT guard and duplicate/capacity enforcement on SPAWN."
+    },
+    {
+      "id": "04_func_shot_resolution",
+      "tag": "functional",
+      "in_file": "cases/04_func_shot_resolution.in",
+      "out_file": "cases/04_func_shot_resolution.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wind, distance penalty, priority bonus and rifle accuracy across all four rifles."
+    },
+    {
+      "id": "05_func_kill_and_dead",
+      "tag": "functional",
+      "in_file": "cases/05_func_kill_and_dead.in",
+      "out_file": "cases/05_func_kill_and_dead.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kill bonus, hp clamping, DEAD_TARGET guard and undo of lethal shots."
+    },
+    {
+      "id": "06_func_query_ranges",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_ranges.in",
+      "out_file": "cases/06_func_query_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range scan inclusivity, empty results and distance/id ordering ties."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ranking with identifier tie-break and top-K truncation."
+    },
+    {
+      "id": "08_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_stack.in",
+      "out_file": "cases/08_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO undo of spawn and shot records, empty-stack guard, replay consistency."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, lower/average median, hit-rate basis points across 1-4 shots."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations and queries keep store, history and analytics coherent."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input produces no output and exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact hit threshold 55 vs 53, wind bounds and extreme distance penalties."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identifier extremes, hp 1 vs 500, negative wind and out-of-range distances."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity one, single-target ranking and total unwinding of the history stack."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses short-circuit before init, duplicate ids, full capacity and dead targets."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase verbs, blank lines, empty query windows and alternating hit/miss branches."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, leading-zero, sign, name, rifle and integer syntax errors followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain range failures, duplicate id, capacity overflow and post-error recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "160 spawns and 320 shots with periodic queries, rankings, undos and stats."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved spawn, shot, undo, query, rank and stats churn for 430 rounds."
+    }
+  ]
+}

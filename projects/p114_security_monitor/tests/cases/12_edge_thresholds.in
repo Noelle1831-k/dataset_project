@@ -1,0 +1,11 @@
+EVENT a 10.9.0.1 10.9.1.1 0 999 allow
+EVENT b 10.9.0.2 10.9.1.1 65535 1000 allow
+EVENT c 10.9.0.3 10.9.1.1 1 1001 deny
+RULE low * 1 1000
+RULE high 10.9 5 1001
+SCAN
+LIST events 1000 1000 *
+LIST events 999 1001 deny
+LIST events 0 0 *
+RANK 5
+STATS

@@ -1,0 +1,16 @@
+OK EVENT a
+OK EVENT b
+OK EVENT c
+OK RULE low
+OK RULE high
+OK SCAN 3
+OK EVENTS 1
+E b 10.9.0.2 10.9.1.1 65535 1000 allow
+OK EVENTS 1
+E c 10.9.0.3 10.9.1.1 1 1001 deny
+OK EVENTS 0
+OK RANK 3
+R 1 10.9.0.3 191 2 2 1001
+R 2 10.9.0.2 36 1 1 1000
+R 3 10.9.0.1 0 0 0 999
+OK STATS events=3 rules=2 alerts=3 pending=3 bytes=3000 avg=1000 median=1000 deny=1

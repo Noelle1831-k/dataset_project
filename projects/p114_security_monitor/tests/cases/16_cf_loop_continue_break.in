@@ -1,0 +1,19 @@
+RULE any * 1 200
+RULE deny10 10.1 4 100
+EVENT e01 10.1.0.1 d 1 199 allow
+EVENT e02 10.1.0.2 d 1 200 allow
+EVENT e03 10.1.0.3 d 1 201 deny
+EVENT e04 10.2.0.4 d 1 700 deny
+EVENT e05 10.2.0.5 d 1 800 allow
+SCAN
+LIST events 200 700 allow
+RANK 2
+LIST alerts pending
+SCAN
+ACK A2
+ACK A4
+LIST alerts pending
+UNDO
+UNDO
+LIST alerts all
+STATS

@@ -1,0 +1,12 @@
+EVENT z 0.0.0.0 1.1.1.1 0 1 allow
+EVENT y 0.0.0.0 1.1.1.1 65535 2 deny
+RULE r * 1 1
+SCAN
+LIST events 0 0 allow
+RANK 2
+STATS
+LIST events -1 10 *
+EVENT bad 1.1.1.1 2.2.2.2 -1 10 allow
+RANK 0
+RULE zero * 0 10
+STATS

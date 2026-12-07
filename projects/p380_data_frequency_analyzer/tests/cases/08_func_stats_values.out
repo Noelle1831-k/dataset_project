@@ -1,0 +1,18 @@
+OK NEW g 10
+OK ADD g 1
+OK ADD g 2
+OK ADD g 3
+OK ADD g 4
+STATS g n=4 distinct=3 min=-4 max=8 sum=-1 mean=-0.25 median=-2.50 mode=-4 mode_count=2
+OK ADD g 5
+STATS g n=5 distinct=4 min=-4 max=8 sum=-1 mean=-0.20 median=-1.00 mode=-4 mode_count=2
+FREQ g 3 4
+v -4 c 2
+v -1 c 1
+v 0 c 1
+TOP g 3
+r 1 v -4 c 2
+r 2 v -1 c 1
+r 3 v 0 c 1
+OK UNDO 1 5
+STATS g n=4 distinct=3 min=-4 max=8 sum=-1 mean=-0.25 median=-2.50 mode=-4 mode_count=2

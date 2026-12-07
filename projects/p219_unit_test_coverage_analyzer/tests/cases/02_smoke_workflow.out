@@ -1,0 +1,13 @@
+OK FILE core 100
+OK FILE util 40
+OK TEST t1 core 50 100
+OK TEST t2 util 31 40
+COVERAGE core 50/100 5000
+OK DROP t1 0 100
+COVERAGE core 0/100 0
+OK UNDO DROP t1
+COVERAGE core 50/100 5000
+RANK 2
+R 1 core 5000 50/100
+R 2 util 7750 31/40
+STATS files=2 covered=81/140 bps=5785 mean=6375 median=6375 full=0 empty=0

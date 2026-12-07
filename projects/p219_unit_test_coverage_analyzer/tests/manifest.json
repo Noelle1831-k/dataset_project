@@ -1,0 +1,215 @@
+{
+ "schema_version": "2.0",
+ "task_id": "p219_unit_test_coverage_analyzer",
+ "default_timeout_ms": 2000,
+ "float_tol": null,
+ "cases": [
+  {
+   "id": "01_smoke_basic",
+   "tag": "smoke",
+   "in_file": "cases/01_smoke_basic.in",
+   "out_file": "cases/01_smoke_basic.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Register one file, one test, then report coverage, gaps and rank"
+  },
+  {
+   "id": "02_smoke_workflow",
+   "tag": "smoke",
+   "in_file": "cases/02_smoke_workflow.in",
+   "out_file": "cases/02_smoke_workflow.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Two-file workflow with drop, undo and final rank report"
+  },
+  {
+   "id": "03_func_file_registry",
+   "tag": "functional",
+   "in_file": "cases/03_func_file_registry.in",
+   "out_file": "cases/03_func_file_registry.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "File registry validation: duplicate id, zero lines, oversized file, missing id"
+  },
+  {
+   "id": "04_func_test_union",
+   "tag": "functional",
+   "in_file": "cases/04_func_test_union.in",
+   "out_file": "cases/04_func_test_union.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Overlapping and adjacent test ranges must merge before counting lines"
+  },
+  {
+   "id": "05_func_drop_rebuild",
+   "tag": "functional",
+   "in_file": "cases/05_func_drop_rebuild.in",
+   "out_file": "cases/05_func_drop_rebuild.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Dropping an overlapping test forces a rebuild of the whole union"
+  },
+  {
+   "id": "06_func_gaps_scan",
+   "tag": "functional",
+   "in_file": "cases/06_func_gaps_scan.in",
+   "out_file": "cases/06_func_gaps_scan.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Gap complement at head, middle, tail, full coverage and empty file"
+  },
+  {
+   "id": "07_func_rank_ties",
+   "tag": "functional",
+   "in_file": "cases/07_func_rank_ties.in",
+   "out_file": "cases/07_func_rank_ties.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Ranking breaks coverage ties by ascending lexicographic file id"
+  },
+  {
+   "id": "08_func_undo_chain",
+   "tag": "functional",
+   "in_file": "cases/08_func_undo_chain.in",
+   "out_file": "cases/08_func_undo_chain.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Undo chain across TEST, FILE and DROP plus BUSY refusal"
+  },
+  {
+   "id": "09_func_cross_command",
+   "tag": "functional",
+   "in_file": "cases/09_func_cross_command.in",
+   "out_file": "cases/09_func_cross_command.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Cross-command consistency of coverage, gaps and rank after churn"
+  },
+  {
+   "id": "10_func_aggregate_stats",
+   "tag": "functional",
+   "in_file": "cases/10_func_aggregate_stats.in",
+   "out_file": "cases/10_func_aggregate_stats.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Aggregate statistics: overall bps, integer mean, median, full and empty"
+  },
+  {
+   "id": "11_func_nested_merge",
+   "tag": "functional",
+   "in_file": "cases/11_func_nested_merge.in",
+   "out_file": "cases/11_func_nested_merge.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Nested and disjoint ranges exercise repeated union recomputation"
+  },
+  {
+   "id": "12_edge_empty",
+   "tag": "boundary",
+   "in_file": "cases/12_edge_empty.in",
+   "out_file": "cases/12_edge_empty.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Whitespace-only and empty stdin produce no output"
+  },
+  {
+   "id": "13_edge_thresholds",
+   "tag": "boundary",
+   "in_file": "cases/13_edge_thresholds.in",
+   "out_file": "cases/13_edge_thresholds.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Exact boundaries: first line, last line, single-line range, inverted range"
+  },
+  {
+   "id": "14_edge_zero_neg_extremes",
+   "tag": "boundary",
+   "in_file": "cases/14_edge_zero_neg_extremes.in",
+   "out_file": "cases/14_edge_zero_neg_extremes.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Zero, negative, maximum-size and oversized line counts"
+  },
+  {
+   "id": "15_edge_single_and_ties",
+   "tag": "boundary",
+   "in_file": "cases/15_edge_single_and_ties.in",
+   "out_file": "cases/15_edge_single_and_ties.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Single entity, k larger than file count, and id-prefix tie ordering"
+  },
+  {
+   "id": "16_cf_early_exits",
+   "tag": "control_flow",
+   "in_file": "cases/16_cf_early_exits.in",
+   "out_file": "cases/16_cf_early_exits.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "QUIT terminates the stream early and guard clauses reject bad rows"
+  },
+  {
+   "id": "17_cf_loop_continue_break",
+   "tag": "control_flow",
+   "in_file": "cases/17_cf_loop_continue_break.in",
+   "out_file": "cases/17_cf_loop_continue_break.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Alternating invalid rows are skipped while the valid loop keeps state"
+  },
+  {
+   "id": "18_cf_alternating",
+   "tag": "control_flow",
+   "in_file": "cases/18_cf_alternating.in",
+   "out_file": "cases/18_cf_alternating.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Alternating add/drop/undo branches keep the union consistent"
+  },
+  {
+   "id": "19_err_syntax_args",
+   "tag": "error_handling",
+   "in_file": "cases/19_err_syntax_args.in",
+   "out_file": "cases/19_err_syntax_args.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Malformed verbs, argument counts, ids and numeric tokens with recovery"
+  },
+  {
+   "id": "20_err_domain_recovery",
+   "tag": "error_handling",
+   "in_file": "cases/20_err_domain_recovery.in",
+   "out_file": "cases/20_err_domain_recovery.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Unknown ids, bad ranges and duplicates each followed by valid recovery"
+  },
+  {
+   "id": "21_err_busy_and_reuse",
+   "tag": "error_handling",
+   "in_file": "cases/21_err_busy_and_reuse.in",
+   "out_file": "cases/21_err_busy_and_reuse.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Undo refusals for in-use files and reused test ids, then clean recovery"
+  },
+  {
+   "id": "22_stress_scale",
+   "tag": "stress",
+   "in_file": "cases/22_stress_scale.in",
+   "out_file": "cases/22_stress_scale.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "600+ deterministic commands over eight files"
+  },
+  {
+   "id": "23_stress_adversarial_churn",
+   "tag": "stress",
+   "in_file": "cases/23_stress_adversarial_churn.in",
+   "out_file": "cases/23_stress_adversarial_churn.out",
+   "expected_exit_code": 0,
+   "timeout_ms": 2000,
+   "description": "Interleaved churn, junk rows and undo storms"
+  }
+ ]
+}

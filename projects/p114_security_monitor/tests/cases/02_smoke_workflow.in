@@ -1,0 +1,10 @@
+RULE web * 3 500
+EVENT e1 10.0.0.5 192.168.1.9 443 900 allow
+EVENT e2 10.0.0.7 192.168.1.9 22 400 deny
+RULE ssh 10.0.0.7 5 300
+SCAN
+LIST alerts all
+ACK A1
+LIST alerts pending
+RANK 3
+STATS

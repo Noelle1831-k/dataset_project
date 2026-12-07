@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p277_random_password_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seed, add a profile, generate twice and inspect stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, list, rank and undo one transition."
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three profiles and every basic list filter."
+    },
+    {
+      "id": "04_func_generation",
+      "tag": "functional",
+      "in_file": "cases/04_func_generation.in",
+      "out_file": "cases/04_func_generation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reset seed reproduces the same generated stream."
+    },
+    {
+      "id": "05_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_delete.in",
+      "out_file": "cases/05_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, regenerate, delete and observe missing generation."
+    },
+    {
+      "id": "06_func_check",
+      "tag": "functional",
+      "in_file": "cases/06_func_check.in",
+      "out_file": "cases/06_func_check.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Strength analyzer across class, ambiguity and repetition cases."
+    },
+    {
+      "id": "07_func_rank",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank.in",
+      "out_file": "cases/07_func_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking orders capacity descending and names ascending on ties."
+    },
+    {
+      "id": "08_func_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats.in",
+      "out_file": "cases/08_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Generated lengths drive mean, lower median, min and max scores."
+    },
+    {
+      "id": "09_func_undo",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo.in",
+      "out_file": "cases/09_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores delete, update and create in reverse order."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command profile changes affect later generation and ranking."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches EOF without a response."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Length, count, flag and rank boundaries on both sides."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative numeric domains recover without crashing."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single profile and three equal capacities exercise tie order."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early validation guards, duplicate checks and missing lookups."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated generation and filters exercise loop exits and shuffles."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity and malformed tokens produce specific errors."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid names and values are followed by successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Over 600 deterministic commands across all routers."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/generate/delete/undo/query churn."
+    }
+  ]
+}

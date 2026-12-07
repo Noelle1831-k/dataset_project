@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p114_security_monitor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One event, one rule, scan, list and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end ingest, detection, ack, rank and stats."
+    },
+    {
+      "id": "03_func_event_upsert",
+      "tag": "functional",
+      "in_file": "cases/03_func_event_upsert.in",
+      "out_file": "cases/03_func_event_upsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Event upsert replaces fields without changing position."
+    },
+    {
+      "id": "04_func_rule_matching",
+      "tag": "functional",
+      "in_file": "cases/04_func_rule_matching.in",
+      "out_file": "cases/04_func_rule_matching.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Substring rules, wildcard rules and threshold equality."
+    },
+    {
+      "id": "05_func_acknowledge",
+      "tag": "functional",
+      "in_file": "cases/05_func_acknowledge.in",
+      "out_file": "cases/05_func_acknowledge.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alert acknowledgement and pending filtering."
+    },
+    {
+      "id": "06_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_ranges.in",
+      "out_file": "cases/06_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range and action filters over insertion order."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Risk calculation and deterministic ranking ties."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer average and lower-median statistics."
+    },
+    {
+      "id": "09_func_undo_entities",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_entities.in",
+      "out_file": "cases/09_func_undo_entities.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo event update, rule insertion and event insertion."
+    },
+    {
+      "id": "10_func_undo_scan_ack",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_scan_ack.in",
+      "out_file": "cases/10_func_undo_scan_ack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo acknowledgement then the whole scan batch."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input is ignored."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Boundary ports, byte thresholds and inclusive ranges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero-valued fields, extreme values and invalid negatives."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single source with multiple alerts and equal-source ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, malformed QUIT and a final early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop filtering, scan deduplication and undo across many commands."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed command arity followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are reported and execution recovers."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic workload with scans, queries and updates."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved upserts, scans, acks, listings and undo."
+    }
+  ]
+}

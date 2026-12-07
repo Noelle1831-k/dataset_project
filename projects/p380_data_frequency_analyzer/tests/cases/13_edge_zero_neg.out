@@ -1,0 +1,16 @@
+OK NEW z 6
+OK ADD z 1
+OK ADD z 2
+OK ADD z 3
+OK ADD z 4
+OK ADD z 5
+STATS z n=5 distinct=4 min=-1000000 max=1000000 sum=-1 mean=-0.20 median=0.00 mode=0 mode_count=2
+FREQ z 2 2
+v -1000000 c 1
+v -1 c 1
+TOP z 2
+r 1 v 0 c 2
+r 2 v -1000000 c 1
+OK SET z 4 -1000000
+STATS z n=5 distinct=4 min=-1000000 max=1000000 sum=-1000001 mean=-200000.20 median=-1.00 mode=-1000000 mode_count=2
+OK UNDO 1 6

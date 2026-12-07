@@ -1,0 +1,16 @@
+OK RULE r1
+OK EVENT e1
+OK EVENT e2
+OK SCAN 2
+OK ALERTS 2
+A A1 e1 r1 4 400 pending
+A A2 e2 r1 4 500 pending
+OK ACK A1
+ERR ALREADY_ACKED
+ERR NOT_FOUND
+OK ALERTS 1
+A A2 e2 r1 4 500 pending
+OK RANK 2
+R 1 10.8.0.2 130 1 1 500
+R 2 10.8.0.1 100 1 0 400
+OK STATS events=2 rules=1 alerts=2 pending=1 bytes=900 avg=450 median=400 deny=1

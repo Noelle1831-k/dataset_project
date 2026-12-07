@@ -1,0 +1,20 @@
+ERR UNKNOWN
+OK INIT RUN BULK target=180
+OK ADD A1
+OK ADD B1
+OK UPDATE A1
+OK LOG B1 sessions=1 reps=30 score=440
+OK LOG A1 sessions=1 reps=20 score=1550
+OK UNDO LOG A1
+OK UNDO LOG B1
+LIST 2
+ITEM A1 STRENGTH sets=4 reps=8 load=25 dur=22 sessions=0 score=1450
+ITEM B1 CARDIO sets=2 reps=15 load=0 dur=15 sessions=0 score=340
+ERR UNKNOWN
+OK LOG B1 sessions=1 reps=25 score=440
+STATS total=2 planned=37 done=1 sessions=1 reps=25 avg=945 target=180 progress=2055 top=A1
+OK UNDO LOG B1
+STATS total=2 planned=37 done=0 sessions=0 reps=0 avg=895 target=180 progress=2055 top=A1
+RANK 2
+R 1 A1 1450
+R 2 B1 340

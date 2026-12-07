@@ -1,0 +1,17 @@
+OK EVENT e1
+OK EVENT e2
+OK RULE r1
+OK EVENT e1
+OK RULE r2
+OK SCAN 3
+OK EVENTS 2
+E e1 10.0.0.1 10.0.0.9 8443 2600 deny
+E e2 10.0.0.3 10.0.0.4 80 700 deny
+OK ALERTS 3
+A A1 e1 r1 4 2600 pending
+A A2 e1 r2 2 2600 pending
+A A3 e2 r2 2 700 pending
+OK RANK 2
+R 1 10.0.0.1 192 2 2 2600
+R 2 10.0.0.3 80 1 1 700
+OK STATS events=2 rules=2 alerts=3 pending=3 bytes=3300 avg=1650 median=700 deny=2
