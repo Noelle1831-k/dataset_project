@@ -1,0 +1,21 @@
+OK ADD x1
+OK ADD x2
+OK ADD x3
+OK ADD x4
+OK UPDATE x2
+OK DELETE x3
+MATCH x1 2
+M 1 x2 77 1 1 13
+M 2 x4 23 0 1 17
+END
+SEARCH 2
+S 1 x1 2 28 city
+S 2 x2 1 41 city
+END
+OK UNDO DELETE x3
+MATCH x1 3
+M 1 x2 77 1 1 13
+M 2 x3 69 1 0 1
+M 3 x4 23 0 1 17
+END
+STATS users=4 avg_age=35 avg_interests=1 cities=2 top_interest=art top_count=2

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p187_sportgame_progress_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two adds, a leaderboard and an aggregate line."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Log, update, rank, delete and undo one session."
+    },
+    {
+      "id": "03_func_add_valid",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_valid.in",
+      "out_file": "cases/03_func_add_valid.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace noise, explicit plus signs and mixed games."
+    },
+    {
+      "id": "04_func_update_recompute",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_recompute.in",
+      "out_file": "cases/04_func_update_recompute.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates that shift the pace term, including zero minutes."
+    },
+    {
+      "id": "05_func_delete_lookup",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_lookup.in",
+      "out_file": "cases/05_func_delete_lookup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, miss, then re-add the same id."
+    },
+    {
+      "id": "06_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_tiebreak.in",
+      "out_file": "cases/06_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal composites resolved by minutes then sid."
+    },
+    {
+      "id": "07_func_rank_game_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_game_filter.in",
+      "out_file": "cases/07_func_rank_game_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-game filtering, oversized k and absent game."
+    },
+    {
+      "id": "08_func_stats_integer_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_integer_median.in",
+      "out_file": "cases/08_func_stats_integer_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even and odd medians with floor division."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four nested undos drain the history."
+    },
+    {
+      "id": "10_func_init_undo_restore",
+      "tag": "functional",
+      "in_file": "cases/10_func_init_undo_restore.in",
+      "out_file": "cases/10_func_init_undo_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT snapshots the store and one UNDO restores it."
+    },
+    {
+      "id": "21_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_command_state.in",
+      "out_file": "cases/21_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, undo, re-add and re-update across commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin terminates cleanly at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Elite boundary at 800 and extreme k values."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zeros, signed tokens, id and metric extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entry, exact ties and an empty sport."
+    },
+    {
+      "id": "22_boundary_capacity_rank_limits",
+      "tag": "boundary",
+      "in_file": "cases/22_boundary_capacity_rank_limits.in",
+      "out_file": "cases/22_boundary_capacity_rank_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Id bounds, k bounds and post-INIT emptiness."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop before later commands run."
+    },
+    {
+      "id": "16_cf_guard_alternation",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guard_alternation.in",
+      "out_file": "cases/16_cf_guard_alternation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating accepted and rejected guards, then undo drain."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every arity, type and case-sensitivity violation."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad sport/game tokens followed by valid recovery lines."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "600 mixed CRUD/undo/rank commands over three sports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "480 churn commands plus a full leaderboard drain."
+    }
+  ]
+}

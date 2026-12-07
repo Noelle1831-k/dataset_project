@@ -1,0 +1,13 @@
+OK ADD 30
+OK ADD 31
+OK READ 30
+ERR DUP_READ
+OK READ 31
+STATS books=2 reading=2 total_score=810 mean_score=405 median_score=400 top_author=Writer
+OK DROP 30
+ERR NOT_READ
+OK UNDO 2
+STATS books=2 reading=1 total_score=810 mean_score=405 median_score=400 top_author=Writer
+ERR NOT_READ
+OK UNDO 1
+STATS books=2 reading=0 total_score=810 mean_score=405 median_score=400 top_author=Writer

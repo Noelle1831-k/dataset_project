@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p448_sports_injury_prevention_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create athlete, exercise, injury, progress and reports."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two athletes with stacked undo operations."
+    },
+    {
+      "id": "03_func_knapsack_budget",
+      "tag": "functional",
+      "in_file": "cases/03_func_knapsack_budget.in",
+      "out_file": "cases/03_func_knapsack_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact knapsack across six exercises and five budgets."
+    },
+    {
+      "id": "04_func_progress_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_progress_undo.in",
+      "out_file": "cases/04_func_progress_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recovery clamps at 0 and 100 with undo replay."
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores break ties by ascending athlete id."
+    },
+    {
+      "id": "06_func_filter_list",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_list.in",
+      "out_file": "cases/06_func_filter_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIST filters by sport and minimum level."
+    },
+    {
+      "id": "07_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_aggregate.in",
+      "out_file": "cases/07_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Global integer aggregates over four injuries."
+    },
+    {
+      "id": "08_func_routine_refresh",
+      "tag": "functional",
+      "in_file": "cases/08_func_routine_refresh.in",
+      "out_file": "cases/08_func_routine_refresh.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Re-planning stores plan state and undo restores it."
+    },
+    {
+      "id": "09_func_history_rollback",
+      "tag": "functional",
+      "in_file": "cases/09_func_history_rollback.in",
+      "out_file": "cases/09_func_history_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo each creation in reverse cross-command order."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "New injuries reorder the ranked list and later recovery."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds accepted, one past rejected."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero days, negative deltas, clamped score and empty stats."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical exercises tie by id; identical athletes tie by id."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive commands and QUIT short circuit."
+    },
+    {
+      "id": "16_cf_loop_filters",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_filters.in",
+      "out_file": "cases/16_cf_loop_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter predicates skip records while scans continue."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, bad integers, bad tokens, unknown commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, missing entities, range errors, then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred forty deterministic mixed operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creation, undo, progress, planning and queries."
+    },
+    {
+      "id": "21_edge_capacity_limit",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_capacity_limit.in",
+      "out_file": "cases/21_edge_capacity_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise table accepts 128 rows then rejects one more."
+    }
+  ]
+}

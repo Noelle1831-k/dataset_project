@@ -1,0 +1,20 @@
+OK ADD E1
+ERR EXISTS
+ERR NOTFOUND
+ERR NOTFOUND
+ERR ARGS
+ERR FULL
+ERR NOTFOUND
+ERR NOTFOUND
+ERR ARGS
+OK ADD E2
+OK BOOK B1 E2 1 300
+STATS n=2 seats=4 booked=1 revenue=300 mean_cost=200 median_cost=100 util_bp=2500 avg_rating=6000 top=nature
+OK CANCEL B1
+OK UNDO cancel
+STATS n=2 seats=4 booked=1 revenue=300 mean_cost=200 median_cost=100 util_bp=2500 avg_rating=6000 top=nature
+ERR STATE
+OK UNDO book
+COUNT 2
+EXP E2 Second nature Y 20 300 7000 3
+EXP E1 First culture X 10 100 5000 2

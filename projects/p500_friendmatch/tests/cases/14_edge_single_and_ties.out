@@ -1,0 +1,12 @@
+OK ADD solo
+MATCH solo 0
+END
+STATS users=1 avg_age=30 avg_interests=1 cities=1 top_interest=art top_count=1
+OK DELETE solo
+STATS users=0 avg_age=0 avg_interests=0 cities=0 top_interest=- top_count=0
+OK UNDO DELETE solo
+SEARCH 1
+S 1 solo 1 30 city
+END
+MATCH solo 0
+END

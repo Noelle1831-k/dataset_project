@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "description": "Core add, match and statistics flow.",
+      "expected_exit_code": 0,
+      "id": "01_smoke_basic",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "tag": "smoke",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Update, delete, undo workflow.",
+      "expected_exit_code": 0,
+      "id": "02_smoke_workflow",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "tag": "smoke",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Every update field and post-update matching.",
+      "expected_exit_code": 0,
+      "id": "03_func_add_update",
+      "in_file": "cases/03_func_add_update.in",
+      "out_file": "cases/03_func_add_update.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Delete, restore, and reverse add ordering.",
+      "expected_exit_code": 0,
+      "id": "04_func_delete_undo",
+      "in_file": "cases/04_func_delete_undo.in",
+      "out_file": "cases/04_func_delete_undo.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Score ordering across city, age and interest keys.",
+      "expected_exit_code": 0,
+      "id": "05_func_match_ranking",
+      "in_file": "cases/05_func_match_ranking.in",
+      "out_file": "cases/05_func_match_ranking.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Identical numeric keys resolved by id.",
+      "expected_exit_code": 0,
+      "id": "06_func_match_ties",
+      "in_file": "cases/06_func_match_ties.in",
+      "out_file": "cases/06_func_match_ties.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Inclusive age filters and multi-tag search.",
+      "expected_exit_code": 0,
+      "id": "07_func_search_filter",
+      "in_file": "cases/07_func_search_filter.in",
+      "out_file": "cases/07_func_search_filter.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Coverage-first search with age/id tie-breaking.",
+      "expected_exit_code": 0,
+      "id": "08_func_search_coverage",
+      "in_file": "cases/08_func_search_coverage.in",
+      "out_file": "cases/08_func_search_coverage.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Command state carried across match/search/undo.",
+      "expected_exit_code": 0,
+      "id": "09_func_cross_state",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Deep undo chain followed by empty-history error.",
+      "expected_exit_code": 0,
+      "id": "10_func_undo_chain",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Whitespace-only input with explicit quit.",
+      "expected_exit_code": 0,
+      "id": "11_edge_empty",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Age-gap 19/20 and inclusive search boundaries.",
+      "expected_exit_code": 0,
+      "id": "12_edge_thresholds",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Zero, negative, minimum and maximum domain sweeps.",
+      "expected_exit_code": 0,
+      "id": "13_edge_zero_neg_extremes",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Single-profile stores, empty stats and self exclusion.",
+      "expected_exit_code": 0,
+      "id": "14_edge_single_and_ties",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Guard exits, no-user branch and early QUIT.",
+      "expected_exit_code": 0,
+      "id": "15_cf_early_exits",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "tag": "control_flow",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Continue-style skips, empty search and undo exhaustion.",
+      "expected_exit_code": 0,
+      "id": "16_cf_loop_continue_break",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "tag": "control_flow",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Arity, numeric type and unknown-command diagnostics.",
+      "expected_exit_code": 0,
+      "id": "17_err_syntax_args",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "tag": "error_handling",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Domain errors followed by valid recovery commands.",
+      "expected_exit_code": 0,
+      "id": "18_err_domain_recovery",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "tag": "error_handling",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "530 deterministic mixed operations over 200 profiles.",
+      "expected_exit_code": 0,
+      "id": "19_stress_scale",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "tag": "stress",
+      "timeout_ms": 3000
+    },
+    {
+      "description": "640 interleaved add/update/delete/undo/query operations.",
+      "expected_exit_code": 0,
+      "id": "20_stress_adversarial_churn",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "tag": "stress",
+      "timeout_ms": 3000
+    }
+  ],
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "schema_version": "2.0",
+  "task_id": "p500_friendmatch"
+}

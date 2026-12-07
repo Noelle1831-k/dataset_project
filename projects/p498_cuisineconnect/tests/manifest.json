@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p498_cuisineconnect",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register a restaurant, add dishes, order and schedule"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pickup order, customization and one-step rollback"
+    },
+    {
+      "id": "03_func_crud_menu",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_menu.in",
+      "out_file": "cases/03_func_crud_menu.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Menu CRUD, duplicate rejection and unknown restaurant"
+    },
+    {
+      "id": "04_func_customize_pricing",
+      "tag": "functional",
+      "in_file": "cases/04_func_customize_pricing.in",
+      "out_file": "cases/04_func_customize_pricing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Customization surcharges, fee math and subtotal clamp"
+    },
+    {
+      "id": "05_func_schedule_capacity",
+      "tag": "functional",
+      "in_file": "cases/05_func_schedule_capacity.in",
+      "out_file": "cases/05_func_schedule_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Slot capacity ceiling, cancellation and reschedule"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain restores every intermediate state"
+    },
+    {
+      "id": "07_func_orders_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_orders_filters.in",
+      "out_file": "cases/07_func_orders_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status filters and slot-major listing order"
+    },
+    {
+      "id": "08_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_tiebreak.in",
+      "out_file": "cases/08_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties broken by units then dish id"
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, even median and peak slot aggregation"
+    },
+    {
+      "id": "10_func_multi_restaurant",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_restaurant.in",
+      "out_file": "cases/10_func_multi_restaurant.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two restaurants stay isolated across every query"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive bounds for ids, prices, capacity and slot grid"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unscheduled -1, negative spam and clamped subtotal"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, tied peak slots and tied revenue"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, unknown verbs and trailing QUIT junk"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dense slot loops, canceled rows skipped and dup customs"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, arity and enum violations"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-range values and unknown ids followed by recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Eight hundred deterministic mixed workload commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, customize, cancel, undo and query churn"
+    }
+  ]
+}
