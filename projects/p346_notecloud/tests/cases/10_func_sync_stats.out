@@ -1,0 +1,12 @@
+OK NB s 5
+OK NOTE p1 s 1
+OK NOTE p2 s 2
+SYNC rev=4 dirty=2 bytes=30 notes=2
+SYNC rev=5 dirty=0 bytes=30 notes=2
+OK EDIT p1 11 11 2
+OK DEL p2 1
+SYNC rev=8 dirty=1 bytes=11 notes=1
+STATS nb=1 notes=1 bytes=11 mean=11 median=11 tags=2 top=api topn=1 rev=8
+OK UNDO 2 10
+STATS nb=1 notes=2 bytes=30 mean=15 median=10 tags=1 top=api topn=1 rev=10
+SYNC rev=11 dirty=0 bytes=30 notes=2

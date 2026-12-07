@@ -1,0 +1,206 @@
+{
+  "cases": [
+    {
+      "description": "Create two tracks, inspect stats and listing.",
+      "expected_exit_code": 0,
+      "id": "01_smoke_basic",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "tag": "smoke",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Add, update, deactivate, filter and undo one step.",
+      "expected_exit_code": 0,
+      "id": "02_smoke_workflow",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "tag": "smoke",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Tempo boundary values, tempo undo and duration math.",
+      "expected_exit_code": 0,
+      "id": "03_func_tempo",
+      "in_file": "cases/03_func_tempo.in",
+      "out_file": "cases/03_func_tempo.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Every instrument and several pattern lengths.",
+      "expected_exit_code": 0,
+      "id": "04_func_add",
+      "in_file": "cases/04_func_add.in",
+      "out_file": "cases/04_func_add.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Update gain, active, instrument and pattern fields.",
+      "expected_exit_code": 0,
+      "id": "05_func_set",
+      "in_file": "cases/05_func_set.in",
+      "out_file": "cases/05_func_set.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Delete, re-create the same id, delete a missing id.",
+      "expected_exit_code": 0,
+      "id": "06_func_delete",
+      "in_file": "cases/06_func_delete.in",
+      "out_file": "cases/06_func_delete.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Long undo chain across add, set, delete and tempo.",
+      "expected_exit_code": 0,
+      "id": "07_func_undo_chain",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Instrument and minimum-bar filters with empty results.",
+      "expected_exit_code": 0,
+      "id": "08_func_list_filter",
+      "in_file": "cases/08_func_list_filter.in",
+      "out_file": "cases/08_func_list_filter.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Sort orders and tie-breaking on identical lengths.",
+      "expected_exit_code": 0,
+      "id": "09_func_list_order",
+      "in_file": "cases/09_func_list_order.in",
+      "out_file": "cases/09_func_list_order.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Even and odd medians plus duration milliseconds.",
+      "expected_exit_code": 0,
+      "id": "10_func_stats",
+      "in_file": "cases/10_func_stats.in",
+      "out_file": "cases/10_func_stats.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Empty and whitespace-only input produces no output.",
+      "expected_exit_code": 0,
+      "id": "11_edge_empty",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Exact comparison sweeps around documented limits.",
+      "expected_exit_code": 0,
+      "id": "12_edge_thresholds",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Zero pitch, gain, bars and signed negative tokens.",
+      "expected_exit_code": 0,
+      "id": "13_edge_zero_neg_extremes",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Single track and lexicographic id tie-breaks.",
+      "expected_exit_code": 0,
+      "id": "14_edge_single_and_ties",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "QUIT stops the loop before later commands.",
+      "expected_exit_code": 0,
+      "id": "15_cf_early_exits",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "tag": "control_flow",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Blank and invalid lines are skipped, undo drains the stack.",
+      "expected_exit_code": 0,
+      "id": "16_cf_loop_continue_break",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "tag": "control_flow",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Arity, integer, command and range errors before recovery.",
+      "expected_exit_code": 0,
+      "id": "17_err_syntax_args",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "tag": "error_handling",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Domain errors followed by successful recovery commands.",
+      "expected_exit_code": 0,
+      "id": "18_err_domain_recovery",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "tag": "error_handling",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Six hundred deterministic commands across every operation.",
+      "expected_exit_code": 0,
+      "id": "19_stress_scale",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "tag": "stress",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Interleaved add, set, delete, undo, list and stats churn.",
+      "expected_exit_code": 0,
+      "id": "20_stress_adversarial_churn",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "tag": "stress",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Undo restores deleted tracks and previous patterns.",
+      "expected_exit_code": 0,
+      "id": "21_func_cross_state",
+      "in_file": "cases/21_func_cross_state.in",
+      "out_file": "cases/21_func_cross_state.out",
+      "tag": "functional",
+      "timeout_ms": 2000
+    },
+    {
+      "description": "Minimum one-character id, pitch, beats and gain.",
+      "expected_exit_code": 0,
+      "id": "22_edge_min_values",
+      "in_file": "cases/22_edge_min_values.in",
+      "out_file": "cases/22_edge_min_values.out",
+      "tag": "boundary",
+      "timeout_ms": 2000
+    }
+  ],
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "schema_version": "2.0",
+  "task_id": "p159_music_loop_creator"
+}

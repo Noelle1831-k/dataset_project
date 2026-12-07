@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p445_financial_expense_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "minimal add/list/stats/report walk"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "end-to-end add, budget, rank, update, undo"
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "adds across categories, per-category listings"
+    },
+    {
+      "id": "04_func_update_del",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_del.in",
+      "out_file": "cases/04_func_update_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update and delete transitions plus query follow-ups"
+    },
+    {
+      "id": "05_func_budget_report",
+      "tag": "functional",
+      "in_file": "cases/05_func_budget_report.in",
+      "out_file": "cases/05_func_budget_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budget report states over/under/ok/none"
+    },
+    {
+      "id": "06_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_top_ties.in",
+      "out_file": "cases/06_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k ranking with amount and id tie-breaks"
+    },
+    {
+      "id": "07_func_stats_integers",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_integers.in",
+      "out_file": "cases/07_func_stats_integers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean/median/max/min aggregates"
+    },
+    {
+      "id": "08_func_undo_depth",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_depth.in",
+      "out_file": "cases/08_func_undo_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo stack replay across all mutation kinds"
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budget and expense state interacting over undo"
+    },
+    {
+      "id": "10_func_category_scan",
+      "tag": "functional",
+      "in_file": "cases/10_func_category_scan.in",
+      "out_file": "cases/10_func_category_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full category scan across six categories"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact equality boundary of budget states"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero amounts, zero budgets and negative remainders"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record plus duplicate amounts"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity guards and QUIT short-circuit exit"
+    },
+    {
+      "id": "16_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break.in",
+      "out_file": "cases/16_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rank loop sizes, repeated delete and undo branches"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, range and category rejections without state change"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing ids followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "520 interleaved add/update/del/undo/query commands"
+    },
+    {
+      "id": "21_func_mixed_categories",
+      "tag": "functional",
+      "in_file": "cases/21_func_mixed_categories.in",
+      "out_file": "cases/21_func_mixed_categories.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budgeted and unbudgeted categories in one report"
+    },
+    {
+      "id": "22_boundary_dup_ids",
+      "tag": "boundary",
+      "in_file": "cases/22_boundary_dup_ids.in",
+      "out_file": "cases/22_boundary_dup_ids.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate ids and id reuse after delete"
+    }
+  ]
+}

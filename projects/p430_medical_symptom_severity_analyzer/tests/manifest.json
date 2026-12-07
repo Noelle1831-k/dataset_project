@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p430_medical_symptom_severity_analyzer",
+  "default_timeout_ms": 3000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Two logs, a range listing, aggregate stats, and rank."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Create, update, delete, undo, then inspect."
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Full mutation lifecycle with repeated rollback."
+    },
+    {
+      "id": "04_func_range_filter",
+      "tag": "functional",
+      "in_file": "cases/04_func_range_filter.in",
+      "out_file": "cases/04_func_range_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Symptom-specific and wildcard day windows."
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Severity, duration, day, and id tie-breaking."
+    },
+    {
+      "id": "06_func_stats_bands",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats_bands.in",
+      "out_file": "cases/06_func_stats_bands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Even median and all severity bands."
+    },
+    {
+      "id": "07_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_stack.in",
+      "out_file": "cases/07_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Nested undo pops actions in reverse order."
+    },
+    {
+      "id": "08_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_state.in",
+      "out_file": "cases/08_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Queries after delete and restore transitions."
+    },
+    {
+      "id": "09_func_duplicate_restore",
+      "tag": "functional",
+      "in_file": "cases/09_func_duplicate_restore.in",
+      "out_file": "cases/09_func_duplicate_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Duplicate rejection and rollback of creates."
+    },
+    {
+      "id": "10_func_mixed_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_mixed_report.in",
+      "out_file": "cases/10_func_mixed_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Every command interleaved in one report."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Empty and whitespace-only input."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Exact day, severity, and duration limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Zero, negative, and inverted extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Single record, oversized k, and no-op update."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Malformed QUIT guard then clean early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Sparse days exercise lower-bound scans and breaks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Syntax and arity errors followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Domain errors, duplicate, and recovery mutations."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Six hundred deterministic mixed commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Seven hundred interleaved mutation and query commands."
+    }
+  ]
+}

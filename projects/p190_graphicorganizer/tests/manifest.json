@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p190_graphicorganizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two elements, list, rank, and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD followed by rollback and a pairwise scan."
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layer/id ordering across all elements and wildcard filtering."
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated updates alter geometry, layer, and derived metrics."
+    },
+    {
+      "id": "05_func_delete",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete.in",
+      "out_file": "cases/05_func_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion from the middle and emptying the workspace."
+    },
+    {
+      "id": "06_func_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo.in",
+      "out_file": "cases/06_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO replay of delete, add, and update inverse actions."
+    },
+    {
+      "id": "07_func_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter.in",
+      "out_file": "cases/07_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtering by occupied and empty layers, including wildcard."
+    },
+    {
+      "id": "08_func_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking.in",
+      "out_file": "cases/08_func_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Area ranking with position and id tie-breakers and clamping."
+    },
+    {
+      "id": "09_func_overlap",
+      "tag": "functional",
+      "in_file": "cases/09_func_overlap.in",
+      "out_file": "cases/09_func_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Edge-touching, nesting, chains, and an isolated element."
+    },
+    {
+      "id": "10_func_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats.in",
+      "out_file": "cases/10_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bounding box, floor mean, and layer counts after mutations."
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved state changes observed through several query commands."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits with no output."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact coordinate, layer, and TOP count boundaries."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero origins, negative positions, and extreme translated rectangles."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element behavior and equal-area ranking ties."
+    },
+    {
+      "id": "16_edge_layer_filter",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_layer_filter.in",
+      "out_file": "cases/16_edge_layer_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowest, highest, interior, and absent layer filters."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and short guards followed by successful recovery paths."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many layer scans and tie loops with interleaved exits."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, integer ranges, identifiers, and extra arguments."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and missing-id errors followed by exact rollback recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred fifty commands over a large evolving workspace."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn with ghost targets."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p346_notecloud",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create a notebook, two notes, list, rank and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-notebook create, edit, delete, undo and sync workflow."
+    },
+    {
+      "id": "03_func_nb_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_nb_lifecycle.in",
+      "out_file": "cases/03_func_nb_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Notebook creation, duplicate rejection and per-notebook capacity."
+    },
+    {
+      "id": "04_func_notes_crud",
+      "tag": "functional",
+      "in_file": "cases/04_func_notes_crud.in",
+      "out_file": "cases/04_func_notes_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Note CRUD plus reserved-id behaviour after deletion."
+    },
+    {
+      "id": "05_func_edit_tags",
+      "tag": "functional",
+      "in_file": "cases/05_func_edit_tags.in",
+      "out_file": "cases/05_func_edit_tags.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag list replacement, removal, growth and invalid tag shapes."
+    },
+    {
+      "id": "06_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_undo.in",
+      "out_file": "cases/06_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion restores notebook slots and undo replays inverse states."
+    },
+    {
+      "id": "07_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filter.in",
+      "out_file": "cases/07_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score threshold sweeps across the LIST filter boundary."
+    },
+    {
+      "id": "08_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ties.in",
+      "out_file": "cases/08_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic tie breaking by title then identifier."
+    },
+    {
+      "id": "09_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_stack.in",
+      "out_file": "cases/09_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo levels, exact depth checks and post-undo mutation."
+    },
+    {
+      "id": "10_func_sync_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_sync_stats.in",
+      "out_file": "cases/10_func_sync_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dirty tracking across sync, edit, delete and undo restoration."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input terminates silently at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity one, max score, zero byte note and exact undo depth."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and maximum integer fields plus signed out-of-range rejects."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single note notebook, empty results and undo on empty history."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses keep the session alive while QUIT stops the stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bulk loop creation then filtered scans and repeated undo draining."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands, arities, identifiers and numeric ranges."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful recovery operations."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "603 command scale run with ranked scans and integer aggregates."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, edit, delete, undo and query churn."
+    },
+    {
+      "id": "21_func_multi_notebook_rank",
+      "tag": "functional",
+      "in_file": "cases/21_func_multi_notebook_rank.in",
+      "out_file": "cases/21_func_multi_notebook_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Global ranking across notebooks with cross-notebook tie breaks."
+    },
+    {
+      "id": "22_func_long_session",
+      "tag": "functional",
+      "in_file": "cases/22_func_long_session.in",
+      "out_file": "cases/22_func_long_session.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long mixed session with repeated ranking, sync and rollback."
+    }
+  ]
+}

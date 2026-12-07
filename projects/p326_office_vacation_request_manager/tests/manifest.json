@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p326_office_vacation_request_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single add, get, approve and balance"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "limit, approve, reject, status, undo"
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, update, approve, delete and refund"
+    },
+    {
+      "id": "04_func_update_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_filters.in",
+      "out_file": "cases/04_func_update_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update pending rows and filtered listing"
+    },
+    {
+      "id": "05_func_approval_balance",
+      "tag": "functional",
+      "in_file": "cases/05_func_approval_balance.in",
+      "out_file": "cases/05_func_approval_balance.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "allowance ceiling then limit raise"
+    },
+    {
+      "id": "06_func_overlap_rules",
+      "tag": "functional",
+      "in_file": "cases/06_func_overlap_rules.in",
+      "out_file": "cases/06_func_overlap_rules.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interval overlap rejection and delete refund"
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi key ranking with name tie-break"
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested undo of add, update, approve and limit"
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "lower median, integer mean and dominant kind"
+    },
+    {
+      "id": "10_func_window_sweep",
+      "tag": "functional",
+      "in_file": "cases/10_func_window_sweep.in",
+      "out_file": "cases/10_func_window_sweep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "calendar window overlap and peak headcount"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive bounds for days, start, limit and priority"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative, signed and oversized integers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "identical keys ranked by name, single row store"
+    },
+    {
+      "id": "15_edge_calendar_bounds",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_calendar_bounds.in",
+      "out_file": "cases/15_edge_calendar_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "day 1, day 365 and touching intervals"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, unknown commands and QUIT short circuit"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses, repeated undo and filtered scans"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity, unknown verbs, malformed tokens then recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "state conflicts and domain errors then valid recovery"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "700 deterministic mixed commands at scale"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "560 interleaved mutations, undo and ledger queries"
+    }
+  ]
+}
