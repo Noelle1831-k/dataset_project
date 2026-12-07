@@ -1,0 +1,14 @@
+BOGUS x=1
+ADD id=v1 dest=Venice year=2025 days=3 cost=300 rating=3000 activity=culture
+UPDATE id=v1 rating=9000
+ADD id=v1 dest=Venice year=2025 days=3 cost=300 rating=3000 activity=culture
+FILTER status=past
+ROLLBACK steps=1
+FILTER status=past
+ADD id=v2 dest=Vienna year=2027 days=4 cost=400 rating=4000 activity=city
+REPORT scope=future
+REMOVE id=v2
+ROLLBACK
+LEADERBOARD key=rating top=2
+QUIT
+FILTER

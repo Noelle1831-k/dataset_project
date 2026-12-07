@@ -1,0 +1,14 @@
+REGISTER id=R410 merchant=Stable category=FOOD amount=250 date=20240101
+REGISTER id=R410 merchant=Again category=TRAVEL amount=300 date=20240102
+UPDATE id=R499 amount=1
+REMOVE id=R499
+UPDATE id=R410 category=FOODS
+REGISTER id=R411 merchant=BadDate category=FOOD amount=1 date=20230229
+ROLLBACK steps=9
+INSPECT id=R410
+REMOVE id=R410
+UPDATE id=R410 amount=9
+ROLLBACK steps=1
+INSPECT id=R410
+FILTER sort=id
+EXIT

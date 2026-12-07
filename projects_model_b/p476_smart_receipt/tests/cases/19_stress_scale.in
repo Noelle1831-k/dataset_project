@@ -1,0 +1,602 @@
+REGISTER id=S000 merchant=Acme category=FOOD amount=0 date=20240105
+REGISTER id=S001 merchant=Corner category=TRAVEL amount=37 date=20240229
+REGISTER id=S002 merchant=Metro category=OFFICE amount=74 date=20231231
+REGISTER id=S003 merchant=Cafe category=UTILITY amount=111 date=20240615
+REGISTER id=S004 merchant=Depot category=OTHER amount=148 date=20250101
+REGISTER id=S005 merchant=Books category=FOOD amount=185 date=20230115
+REGISTER id=S006 merchant=Acme category=TRAVEL amount=222 date=20240105
+REGISTER id=S007 merchant=Corner category=OFFICE amount=259 date=20240229
+REGISTER id=S008 merchant=Metro category=UTILITY amount=296 date=20231231
+REGISTER id=S009 merchant=Cafe category=OTHER amount=333 date=20240615
+REGISTER id=S010 merchant=Depot category=FOOD amount=370 date=20250101
+REGISTER id=S011 merchant=Books category=TRAVEL amount=407 date=20230115
+REGISTER id=S012 merchant=Acme category=OFFICE amount=444 date=20240105
+REGISTER id=S013 merchant=Corner category=UTILITY amount=481 date=20240229
+REGISTER id=S014 merchant=Metro category=OTHER amount=518 date=20231231
+REGISTER id=S015 merchant=Cafe category=FOOD amount=555 date=20240615
+REGISTER id=S016 merchant=Depot category=TRAVEL amount=592 date=20250101
+REGISTER id=S017 merchant=Books category=OFFICE amount=629 date=20230115
+REGISTER id=S018 merchant=Acme category=UTILITY amount=666 date=20240105
+REGISTER id=S019 merchant=Corner category=OTHER amount=703 date=20240229
+REGISTER id=S020 merchant=Metro category=FOOD amount=740 date=20231231
+REGISTER id=S021 merchant=Cafe category=TRAVEL amount=777 date=20240615
+REGISTER id=S022 merchant=Depot category=OFFICE amount=814 date=20250101
+REGISTER id=S023 merchant=Books category=UTILITY amount=851 date=20230115
+REGISTER id=S024 merchant=Acme category=OTHER amount=888 date=20240105
+REGISTER id=S025 merchant=Corner category=FOOD amount=925 date=20240229
+REGISTER id=S026 merchant=Metro category=TRAVEL amount=962 date=20231231
+REGISTER id=S027 merchant=Cafe category=OFFICE amount=999 date=20240615
+REGISTER id=S028 merchant=Depot category=UTILITY amount=1036 date=20250101
+REGISTER id=S029 merchant=Books category=OTHER amount=1073 date=20230115
+REGISTER id=S030 merchant=Acme category=FOOD amount=1110 date=20240105
+REGISTER id=S031 merchant=Corner category=TRAVEL amount=1147 date=20240229
+REGISTER id=S032 merchant=Metro category=OFFICE amount=1184 date=20231231
+REGISTER id=S033 merchant=Cafe category=UTILITY amount=1221 date=20240615
+REGISTER id=S034 merchant=Depot category=OTHER amount=1258 date=20250101
+REGISTER id=S035 merchant=Books category=FOOD amount=1295 date=20230115
+REGISTER id=S036 merchant=Acme category=TRAVEL amount=1332 date=20240105
+REGISTER id=S037 merchant=Corner category=OFFICE amount=1369 date=20240229
+REGISTER id=S038 merchant=Metro category=UTILITY amount=1406 date=20231231
+REGISTER id=S039 merchant=Cafe category=OTHER amount=1443 date=20240615
+UPDATE id=S008 amount=0
+FILTER category=TRAVEL min=17 sort=amount order=desc top=2
+REPORT
+INSPECT id=S033
+REMOVE id=S020
+ROLLBACK steps=3
+REGISTER id=S040 merchant=Acme category=TRAVEL amount=246 date=20240105
+FILTER min=7 max=9007 sort=date order=asc top=12
+UPDATE id=S030 amount=424
+FILTER category=OTHER min=153 sort=amount order=desc top=1
+REPORT
+INSPECT id=S025
+REMOVE id=S004
+ROLLBACK steps=2
+REGISTER id=S041 merchant=Metro category=OTHER amount=574 date=20231231
+FILTER min=15 max=9015 sort=date order=asc top=12
+UPDATE id=S028 amount=848
+FILTER category=OFFICE min=289 sort=amount order=desc top=9
+REPORT
+INSPECT id=S028
+REMOVE id=S036
+ROLLBACK steps=1
+REGISTER id=S042 merchant=Depot category=OFFICE amount=902 date=20250101
+FILTER min=23 max=9023 sort=date order=asc top=12
+UPDATE id=S038 amount=1272
+FILTER category=FOOD min=425 sort=amount order=desc top=8
+REPORT
+INSPECT id=S002
+REMOVE id=S034
+ROLLBACK steps=3
+REGISTER id=S043 merchant=Acme category=FOOD amount=1230 date=20240105
+FILTER min=31 max=9031 sort=date order=asc top=12
+UPDATE id=S038 amount=1696
+FILTER category=UTILITY min=561 sort=amount order=desc top=7
+REPORT
+INSPECT id=S031
+REMOVE id=S030
+ROLLBACK steps=2
+REGISTER id=S044 merchant=Metro category=UTILITY amount=1558 date=20231231
+FILTER min=39 max=9039 sort=date order=asc top=12
+UPDATE id=S013 amount=2120
+FILTER category=TRAVEL min=697 sort=amount order=desc top=6
+REPORT
+INSPECT id=S018
+REMOVE id=S035
+ROLLBACK steps=1
+REGISTER id=S045 merchant=Depot category=TRAVEL amount=1886 date=20250101
+FILTER min=47 max=9047 sort=date order=asc top=12
+UPDATE id=S006 amount=2544
+FILTER category=OTHER min=833 sort=amount order=desc top=5
+REPORT
+INSPECT id=S031
+REMOVE id=S039
+ROLLBACK steps=3
+REGISTER id=S046 merchant=Acme category=OTHER amount=2214 date=20240105
+FILTER min=55 max=9055 sort=date order=asc top=12
+UPDATE id=S012 amount=2968
+FILTER category=OFFICE min=969 sort=amount order=desc top=4
+REPORT
+INSPECT id=S017
+REMOVE id=S021
+ROLLBACK steps=2
+REGISTER id=S047 merchant=Metro category=OFFICE amount=2542 date=20231231
+FILTER min=63 max=9063 sort=date order=asc top=12
+UPDATE id=S027 amount=3392
+FILTER category=FOOD min=1105 sort=amount order=desc top=3
+REPORT
+INSPECT id=S017
+REMOVE id=S000
+ROLLBACK steps=1
+REGISTER id=S048 merchant=Depot category=FOOD amount=2870 date=20250101
+FILTER min=71 max=9071 sort=date order=asc top=12
+UPDATE id=S014 amount=3816
+FILTER category=UTILITY min=1241 sort=amount order=desc top=2
+REPORT
+INSPECT id=S002
+REMOVE id=S016
+ROLLBACK steps=3
+REGISTER id=S049 merchant=Acme category=UTILITY amount=3198 date=20240105
+FILTER min=79 max=9079 sort=date order=asc top=12
+UPDATE id=S032 amount=4240
+FILTER category=TRAVEL min=1377 sort=amount order=desc top=1
+REPORT
+INSPECT id=S040
+REMOVE id=S031
+ROLLBACK steps=2
+REGISTER id=S050 merchant=Metro category=TRAVEL amount=3526 date=20231231
+FILTER min=87 max=9087 sort=date order=asc top=12
+UPDATE id=S032 amount=4664
+FILTER category=OTHER min=1513 sort=amount order=desc top=9
+REPORT
+INSPECT id=S017
+REMOVE id=S008
+ROLLBACK steps=1
+REGISTER id=S051 merchant=Depot category=OTHER amount=3854 date=20250101
+FILTER min=95 max=9095 sort=date order=asc top=12
+UPDATE id=S005 amount=5088
+FILTER category=OFFICE min=1649 sort=amount order=desc top=8
+REPORT
+INSPECT id=S027
+REMOVE id=S042
+ROLLBACK steps=3
+REGISTER id=S052 merchant=Acme category=OFFICE amount=4182 date=20240105
+FILTER min=103 max=9103 sort=date order=asc top=12
+UPDATE id=S049 amount=5512
+FILTER category=FOOD min=1785 sort=amount order=desc top=7
+REPORT
+INSPECT id=S015
+REMOVE id=S032
+ROLLBACK steps=2
+REGISTER id=S053 merchant=Metro category=FOOD amount=4510 date=20231231
+FILTER min=111 max=9111 sort=date order=asc top=12
+UPDATE id=S043 amount=5936
+FILTER category=UTILITY min=1921 sort=amount order=desc top=6
+REPORT
+INSPECT id=S048
+REMOVE id=S010
+ROLLBACK steps=1
+REGISTER id=S054 merchant=Depot category=UTILITY amount=4838 date=20250101
+FILTER min=119 max=9119 sort=date order=asc top=12
+UPDATE id=S027 amount=6360
+FILTER category=TRAVEL min=2057 sort=amount order=desc top=5
+REPORT
+INSPECT id=S002
+REMOVE id=S051
+ROLLBACK steps=3
+REGISTER id=S055 merchant=Acme category=TRAVEL amount=5166 date=20240105
+FILTER min=127 max=9127 sort=date order=asc top=12
+UPDATE id=S005 amount=6784
+FILTER category=OTHER min=2193 sort=amount order=desc top=4
+REPORT
+INSPECT id=S043
+REMOVE id=S043
+ROLLBACK steps=2
+REGISTER id=S056 merchant=Metro category=OTHER amount=5494 date=20231231
+FILTER min=135 max=9135 sort=date order=asc top=12
+UPDATE id=S006 amount=7208
+FILTER category=OFFICE min=2329 sort=amount order=desc top=3
+REPORT
+INSPECT id=S017
+REMOVE id=S024
+ROLLBACK steps=1
+REGISTER id=S057 merchant=Depot category=OFFICE amount=5822 date=20250101
+FILTER min=143 max=9143 sort=date order=asc top=12
+UPDATE id=S041 amount=7632
+FILTER category=FOOD min=2465 sort=amount order=desc top=2
+REPORT
+INSPECT id=S028
+REMOVE id=S002
+ROLLBACK steps=3
+REGISTER id=S058 merchant=Acme category=FOOD amount=6150 date=20240105
+FILTER min=151 max=9151 sort=date order=asc top=12
+UPDATE id=S057 amount=8056
+FILTER category=UTILITY min=2601 sort=amount order=desc top=1
+REPORT
+INSPECT id=S058
+REMOVE id=S033
+ROLLBACK steps=2
+REGISTER id=S059 merchant=Metro category=UTILITY amount=6478 date=20231231
+FILTER min=159 max=9159 sort=date order=asc top=12
+UPDATE id=S022 amount=8480
+FILTER category=TRAVEL min=2737 sort=amount order=desc top=9
+REPORT
+INSPECT id=S006
+REMOVE id=S040
+ROLLBACK steps=1
+REGISTER id=S060 merchant=Depot category=TRAVEL amount=6806 date=20250101
+FILTER min=167 max=9167 sort=date order=asc top=12
+UPDATE id=S017 amount=8904
+FILTER category=OTHER min=2873 sort=amount order=desc top=8
+REPORT
+INSPECT id=S003
+REMOVE id=S048
+ROLLBACK steps=3
+REGISTER id=S061 merchant=Acme category=OTHER amount=7134 date=20240105
+FILTER min=175 max=9175 sort=date order=asc top=12
+UPDATE id=S045 amount=9328
+FILTER category=OFFICE min=3009 sort=amount order=desc top=7
+REPORT
+INSPECT id=S015
+REMOVE id=S006
+ROLLBACK steps=2
+REGISTER id=S062 merchant=Metro category=OFFICE amount=7462 date=20231231
+FILTER min=183 max=9183 sort=date order=asc top=12
+UPDATE id=S014 amount=9752
+FILTER category=FOOD min=3145 sort=amount order=desc top=6
+REPORT
+INSPECT id=S059
+REMOVE id=S019
+ROLLBACK steps=1
+REGISTER id=S063 merchant=Depot category=FOOD amount=7790 date=20250101
+FILTER min=191 max=9191 sort=date order=asc top=12
+UPDATE id=S022 amount=10176
+FILTER category=UTILITY min=3281 sort=amount order=desc top=5
+REPORT
+INSPECT id=S052
+REMOVE id=S029
+ROLLBACK steps=3
+REGISTER id=S064 merchant=Acme category=UTILITY amount=8118 date=20240105
+FILTER min=199 max=9199 sort=date order=asc top=12
+UPDATE id=S026 amount=10600
+FILTER category=TRAVEL min=3417 sort=amount order=desc top=4
+REPORT
+INSPECT id=S059
+REMOVE id=S058
+ROLLBACK steps=2
+REGISTER id=S065 merchant=Metro category=TRAVEL amount=8446 date=20231231
+FILTER min=207 max=9207 sort=date order=asc top=12
+UPDATE id=S014 amount=11024
+FILTER category=OTHER min=3553 sort=amount order=desc top=3
+REPORT
+INSPECT id=S037
+REMOVE id=S047
+ROLLBACK steps=1
+REGISTER id=S066 merchant=Depot category=OTHER amount=8774 date=20250101
+FILTER min=215 max=9215 sort=date order=asc top=12
+UPDATE id=S014 amount=11448
+FILTER category=OFFICE min=3689 sort=amount order=desc top=2
+REPORT
+INSPECT id=S001
+REMOVE id=S009
+ROLLBACK steps=3
+REGISTER id=S067 merchant=Acme category=OFFICE amount=9102 date=20240105
+FILTER min=223 max=9223 sort=date order=asc top=12
+UPDATE id=S003 amount=11872
+FILTER category=FOOD min=3825 sort=amount order=desc top=1
+REPORT
+INSPECT id=S038
+REMOVE id=S026
+ROLLBACK steps=2
+REGISTER id=S068 merchant=Metro category=FOOD amount=9430 date=20231231
+FILTER min=231 max=9231 sort=date order=asc top=12
+UPDATE id=S011 amount=296
+FILTER category=UTILITY min=3961 sort=amount order=desc top=9
+REPORT
+INSPECT id=S046
+REMOVE id=S017
+ROLLBACK steps=1
+REGISTER id=S069 merchant=Depot category=UTILITY amount=9758 date=20250101
+FILTER min=239 max=9239 sort=date order=asc top=12
+UPDATE id=S041 amount=720
+FILTER category=TRAVEL min=4097 sort=amount order=desc top=8
+REPORT
+INSPECT id=S027
+REMOVE id=S012
+ROLLBACK steps=3
+REGISTER id=S070 merchant=Acme category=TRAVEL amount=10086 date=20240105
+FILTER min=247 max=9247 sort=date order=asc top=12
+UPDATE id=S068 amount=1144
+FILTER category=OTHER min=4233 sort=amount order=desc top=7
+REPORT
+INSPECT id=S046
+REMOVE id=S062
+ROLLBACK steps=2
+REGISTER id=S071 merchant=Metro category=OTHER amount=10414 date=20231231
+FILTER min=255 max=9255 sort=date order=asc top=12
+UPDATE id=S015 amount=1568
+FILTER category=OFFICE min=4369 sort=amount order=desc top=6
+REPORT
+INSPECT id=S061
+REMOVE id=S050
+ROLLBACK steps=1
+REGISTER id=S072 merchant=Depot category=OFFICE amount=10742 date=20250101
+FILTER min=263 max=9263 sort=date order=asc top=12
+UPDATE id=S027 amount=1992
+FILTER category=FOOD min=4505 sort=amount order=desc top=5
+REPORT
+INSPECT id=S070
+REMOVE id=S071
+ROLLBACK steps=3
+REGISTER id=S073 merchant=Acme category=FOOD amount=11070 date=20240105
+FILTER min=271 max=9271 sort=date order=asc top=12
+UPDATE id=S073 amount=2416
+FILTER category=UTILITY min=4641 sort=amount order=desc top=4
+REPORT
+INSPECT id=S073
+REMOVE id=S023
+ROLLBACK steps=2
+REGISTER id=S074 merchant=Metro category=UTILITY amount=11398 date=20231231
+FILTER min=279 max=9279 sort=date order=asc top=12
+UPDATE id=S001 amount=2840
+FILTER category=TRAVEL min=4777 sort=amount order=desc top=3
+REPORT
+INSPECT id=S060
+REMOVE id=S045
+ROLLBACK steps=1
+REGISTER id=S075 merchant=Depot category=TRAVEL amount=11726 date=20250101
+FILTER min=287 max=9287 sort=date order=asc top=12
+UPDATE id=S007 amount=3264
+FILTER category=OTHER min=4913 sort=amount order=desc top=2
+REPORT
+INSPECT id=S025
+REMOVE id=S069
+ROLLBACK steps=3
+REGISTER id=S076 merchant=Acme category=OTHER amount=12054 date=20240105
+FILTER min=295 max=9295 sort=date order=asc top=12
+UPDATE id=S022 amount=3688
+FILTER category=OFFICE min=49 sort=amount order=desc top=1
+REPORT
+INSPECT id=S022
+REMOVE id=S041
+ROLLBACK steps=2
+REGISTER id=S077 merchant=Metro category=OFFICE amount=12382 date=20231231
+FILTER min=303 max=9303 sort=date order=asc top=12
+UPDATE id=S007 amount=4112
+FILTER category=FOOD min=185 sort=amount order=desc top=9
+REPORT
+INSPECT id=S068
+REMOVE id=S074
+ROLLBACK steps=1
+REGISTER id=S078 merchant=Depot category=FOOD amount=12710 date=20250101
+FILTER min=311 max=9311 sort=date order=asc top=12
+UPDATE id=S015 amount=4536
+FILTER category=UTILITY min=321 sort=amount order=desc top=8
+REPORT
+INSPECT id=S005
+REMOVE id=S014
+ROLLBACK steps=3
+REGISTER id=S079 merchant=Acme category=UTILITY amount=13038 date=20240105
+FILTER min=319 max=9319 sort=date order=asc top=12
+UPDATE id=S001 amount=4960
+FILTER category=TRAVEL min=457 sort=amount order=desc top=7
+REPORT
+INSPECT id=S056
+REMOVE id=S078
+ROLLBACK steps=2
+REGISTER id=S080 merchant=Metro category=TRAVEL amount=13366 date=20231231
+FILTER min=327 max=9327 sort=date order=asc top=12
+UPDATE id=S066 amount=5384
+FILTER category=OTHER min=593 sort=amount order=desc top=6
+REPORT
+INSPECT id=S028
+REMOVE id=S061
+ROLLBACK steps=1
+REGISTER id=S081 merchant=Depot category=OTHER amount=13694 date=20250101
+FILTER min=335 max=9335 sort=date order=asc top=12
+UPDATE id=S013 amount=5808
+FILTER category=OFFICE min=729 sort=amount order=desc top=5
+REPORT
+INSPECT id=S027
+REMOVE id=S046
+ROLLBACK steps=3
+REGISTER id=S082 merchant=Acme category=OFFICE amount=14022 date=20240105
+FILTER min=343 max=9343 sort=date order=asc top=12
+UPDATE id=S007 amount=6232
+FILTER category=FOOD min=865 sort=amount order=desc top=4
+REPORT
+INSPECT id=S022
+REMOVE id=S079
+ROLLBACK steps=2
+REGISTER id=S083 merchant=Metro category=FOOD amount=14350 date=20231231
+FILTER min=351 max=9351 sort=date order=asc top=12
+UPDATE id=S063 amount=6656
+FILTER category=UTILITY min=1001 sort=amount order=desc top=3
+REPORT
+INSPECT id=S073
+REMOVE id=S022
+ROLLBACK steps=1
+REGISTER id=S084 merchant=Depot category=UTILITY amount=14678 date=20250101
+FILTER min=359 max=9359 sort=date order=asc top=12
+UPDATE id=S059 amount=7080
+FILTER category=TRAVEL min=1137 sort=amount order=desc top=2
+REPORT
+INSPECT id=S081
+REMOVE id=S084
+ROLLBACK steps=3
+REGISTER id=S085 merchant=Acme category=TRAVEL amount=6 date=20240105
+FILTER min=367 max=9367 sort=date order=asc top=12
+UPDATE id=S028 amount=7504
+FILTER category=OTHER min=1273 sort=amount order=desc top=1
+REPORT
+INSPECT id=S037
+REMOVE id=S072
+ROLLBACK steps=2
+REGISTER id=S086 merchant=Metro category=OTHER amount=334 date=20231231
+FILTER min=375 max=9375 sort=date order=asc top=12
+UPDATE id=S067 amount=7928
+FILTER category=OFFICE min=1409 sort=amount order=desc top=9
+REPORT
+INSPECT id=S073
+REMOVE id=S028
+ROLLBACK steps=1
+REGISTER id=S087 merchant=Depot category=OFFICE amount=662 date=20250101
+FILTER min=383 max=9383 sort=date order=asc top=12
+UPDATE id=S059 amount=8352
+FILTER category=FOOD min=1545 sort=amount order=desc top=8
+REPORT
+INSPECT id=S049
+REMOVE id=S060
+ROLLBACK steps=3
+REGISTER id=S088 merchant=Acme category=FOOD amount=990 date=20240105
+FILTER min=391 max=9391 sort=date order=asc top=12
+UPDATE id=S038 amount=8776
+FILTER category=UTILITY min=1681 sort=amount order=desc top=7
+REPORT
+INSPECT id=S049
+REMOVE id=S054
+ROLLBACK steps=2
+REGISTER id=S089 merchant=Metro category=UTILITY amount=1318 date=20231231
+FILTER min=399 max=9399 sort=date order=asc top=12
+UPDATE id=S082 amount=9200
+FILTER category=TRAVEL min=1817 sort=amount order=desc top=6
+REPORT
+INSPECT id=S068
+REMOVE id=S056
+ROLLBACK steps=1
+REGISTER id=S090 merchant=Depot category=TRAVEL amount=1646 date=20250101
+FILTER min=407 max=9407 sort=date order=asc top=12
+UPDATE id=S070 amount=9624
+FILTER category=OTHER min=1953 sort=amount order=desc top=5
+REPORT
+INSPECT id=S076
+REMOVE id=S007
+ROLLBACK steps=3
+REGISTER id=S091 merchant=Acme category=OTHER amount=1974 date=20240105
+FILTER min=415 max=9415 sort=date order=asc top=12
+UPDATE id=S052 amount=10048
+FILTER category=OFFICE min=2089 sort=amount order=desc top=4
+REPORT
+INSPECT id=S037
+REMOVE id=S027
+ROLLBACK steps=2
+REGISTER id=S092 merchant=Metro category=OFFICE amount=2302 date=20231231
+FILTER min=423 max=9423 sort=date order=asc top=12
+UPDATE id=S088 amount=10472
+FILTER category=FOOD min=2225 sort=amount order=desc top=3
+REPORT
+INSPECT id=S075
+REMOVE id=S076
+ROLLBACK steps=1
+REGISTER id=S093 merchant=Depot category=FOOD amount=2630 date=20250101
+FILTER min=431 max=9431 sort=date order=asc top=12
+UPDATE id=S065 amount=10896
+FILTER category=UTILITY min=2361 sort=amount order=desc top=2
+REPORT
+INSPECT id=S057
+REMOVE id=S081
+ROLLBACK steps=3
+REGISTER id=S094 merchant=Acme category=UTILITY amount=2958 date=20240105
+FILTER min=439 max=9439 sort=date order=asc top=12
+UPDATE id=S049 amount=11320
+FILTER category=TRAVEL min=2497 sort=amount order=desc top=1
+REPORT
+INSPECT id=S068
+REMOVE id=S092
+ROLLBACK steps=2
+REGISTER id=S095 merchant=Metro category=TRAVEL amount=3286 date=20231231
+FILTER min=447 max=9447 sort=date order=asc top=12
+UPDATE id=S077 amount=11744
+FILTER category=OTHER min=2633 sort=amount order=desc top=9
+REPORT
+INSPECT id=S057
+REMOVE id=S080
+ROLLBACK steps=1
+REGISTER id=S096 merchant=Depot category=OTHER amount=3614 date=20250101
+FILTER min=455 max=9455 sort=date order=asc top=12
+UPDATE id=S085 amount=168
+FILTER category=OFFICE min=2769 sort=amount order=desc top=8
+REPORT
+INSPECT id=S049
+REMOVE id=S005
+ROLLBACK steps=3
+REGISTER id=S097 merchant=Acme category=OFFICE amount=3942 date=20240105
+FILTER min=463 max=9463 sort=date order=asc top=12
+UPDATE id=S075 amount=592
+FILTER category=FOOD min=2905 sort=amount order=desc top=7
+REPORT
+INSPECT id=S011
+REMOVE id=S011
+ROLLBACK steps=2
+REGISTER id=S098 merchant=Metro category=FOOD amount=4270 date=20231231
+FILTER min=471 max=9471 sort=date order=asc top=12
+UPDATE id=S044 amount=1016
+FILTER category=UTILITY min=3041 sort=amount order=desc top=6
+REPORT
+INSPECT id=S063
+REMOVE id=S037
+ROLLBACK steps=1
+REGISTER id=S099 merchant=Depot category=UTILITY amount=4598 date=20250101
+FILTER min=479 max=9479 sort=date order=asc top=12
+UPDATE id=S001 amount=1440
+FILTER category=TRAVEL min=3177 sort=amount order=desc top=5
+REPORT
+INSPECT id=S086
+REMOVE id=S001
+ROLLBACK steps=3
+REGISTER id=S100 merchant=Acme category=TRAVEL amount=4926 date=20240105
+FILTER min=487 max=9487 sort=date order=asc top=12
+UPDATE id=S052 amount=1864
+FILTER category=OTHER min=3313 sort=amount order=desc top=4
+REPORT
+INSPECT id=S013
+REMOVE id=S038
+ROLLBACK steps=2
+REGISTER id=S101 merchant=Metro category=OTHER amount=5254 date=20231231
+FILTER min=495 max=9495 sort=date order=asc top=12
+UPDATE id=S075 amount=2288
+FILTER category=OFFICE min=3449 sort=amount order=desc top=3
+REPORT
+INSPECT id=S096
+REMOVE id=S093
+ROLLBACK steps=1
+REGISTER id=S102 merchant=Depot category=OFFICE amount=5582 date=20250101
+FILTER min=503 max=9503 sort=date order=asc top=12
+UPDATE id=S094 amount=2712
+FILTER category=FOOD min=3585 sort=amount order=desc top=2
+REPORT
+INSPECT id=S049
+REMOVE id=S100
+ROLLBACK steps=3
+REGISTER id=S103 merchant=Acme category=FOOD amount=5910 date=20240105
+FILTER min=511 max=9511 sort=date order=asc top=12
+UPDATE id=S091 amount=3136
+FILTER category=UTILITY min=3721 sort=amount order=desc top=1
+REPORT
+INSPECT id=S066
+REMOVE id=S089
+ROLLBACK steps=2
+REGISTER id=S104 merchant=Metro category=UTILITY amount=6238 date=20231231
+FILTER min=519 max=9519 sort=date order=asc top=12
+UPDATE id=S091 amount=3560
+FILTER category=TRAVEL min=3857 sort=amount order=desc top=9
+REPORT
+INSPECT id=S103
+REMOVE id=S088
+ROLLBACK steps=1
+REGISTER id=S105 merchant=Depot category=TRAVEL amount=6566 date=20250101
+FILTER min=527 max=9527 sort=date order=asc top=12
+UPDATE id=S098 amount=3984
+FILTER category=OTHER min=3993 sort=amount order=desc top=8
+REPORT
+INSPECT id=S094
+REMOVE id=S104
+ROLLBACK steps=3
+REGISTER id=S106 merchant=Acme category=OTHER amount=6894 date=20240105
+FILTER min=535 max=9535 sort=date order=asc top=12
+UPDATE id=S025 amount=4408
+FILTER category=OFFICE min=4129 sort=amount order=desc top=7
+REPORT
+INSPECT id=S066
+REMOVE id=S098
+ROLLBACK steps=2
+REGISTER id=S107 merchant=Metro category=OFFICE amount=7222 date=20231231
+FILTER min=543 max=9543 sort=date order=asc top=12
+UPDATE id=S073 amount=4832
+FILTER category=FOOD min=4265 sort=amount order=desc top=6
+REPORT
+INSPECT id=S102
+REMOVE id=S053
+ROLLBACK steps=1
+REGISTER id=S108 merchant=Depot category=FOOD amount=7550 date=20250101
+FILTER min=551 max=9551 sort=date order=asc top=12
+UPDATE id=S091 amount=5256
+FILTER category=UTILITY min=4401 sort=amount order=desc top=5
+REPORT
+INSPECT id=S083
+REMOVE id=S097
+ROLLBACK steps=3
+REGISTER id=S109 merchant=Acme category=UTILITY amount=7878 date=20240105
+FILTER min=559 max=9559 sort=date order=asc top=12
+REPORT
+EXIT

@@ -1,0 +1,20 @@
+REGISTER id=early
+INIT size=100
+REGISTER id=dup hp=100 x=0 y=0
+REGISTER id=dup hp=100 x=1 y=0
+REGISTER id=low hp=0
+REGISTER id=badteam team=gamma
+ACT id=missing action=move dx=1 dy=1
+ACT id=dup action=move dx=0 dy=0
+ACT id=dup action=move dx=200 dy=0
+ACT id=dup action=heal kits=0
+QUERY mode=id id=missing
+ROLLBACK steps=0
+REGISTER id=friend_a team=alpha x=0 y=0 weapon=rifle
+REGISTER id=friend_b team=alpha x=2 y=0 weapon=smg
+ACT id=friend_a action=attack target=friend_b
+ACT id=friend_a action=move dx=1 dy=1
+QUERY mode=filter status=all sort=id
+ROLLBACK steps=1
+QUERY mode=stats
+EXIT

@@ -1,0 +1,17 @@
+INIT size=100
+BOGUS x=1
+INIT badtoken
+INIT size=abc
+INIT size=100 size=200
+REGISTER id=x1 unknown=7
+REGISTER id=UPPER
+REGISTER id=x1 hp=2.5
+ZONE radius=-1
+QUERY mode=unknown
+QUERY mode=filter sort=bogus
+REGISTER id=rec1 hp=50 x=0 y=0
+QUERY mode=id id=rec1
+EXIT trailing=1
+REGISTER id=rec2 hp=50 x=1 y=0
+QUERY mode=filter status=all sort=id
+EXIT

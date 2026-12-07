@@ -1,0 +1,13 @@
+INIT size=100
+REGISTER id=r1 hp=100 x=0 y=0
+REGISTER id=r2 hp=100 x=10 y=0
+ACT id=r1 action=move dx=2 dy=3
+ACT id=r1 action=attack target=r2
+ZONE radius=50 damage=5
+ROLLBACK steps=1
+QUERY mode=id id=r2
+ROLLBACK steps=2
+QUERY mode=filter status=all sort=id limit=5
+ROLLBACK steps=99
+ROLLBACK
+EXIT

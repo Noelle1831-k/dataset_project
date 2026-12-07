@@ -1,0 +1,135 @@
+OK REGISTER cam=churn_00 zone=c_a fps=25 conf=5000
+OK REGISTER cam=churn_01 zone=c_b fps=25 conf=5000
+OK REGISTER cam=churn_02 zone=c_c fps=25 conf=5000
+OK REGISTER cam=churn_03 zone=c_a fps=25 conf=5000
+OK REGISTER cam=churn_04 zone=c_b fps=25 conf=5000
+OK REGISTER cam=churn_05 zone=c_c fps=25 conf=5000
+OK REGISTER cam=churn_06 zone=c_a fps=25 conf=5000
+OK REGISTER cam=churn_07 zone=c_b fps=25 conf=5000
+OK INGEST cam=churn_00 cls=person status=rejected rejected=1
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=person status=rejected rejected=1
+FILTER matched=3
+FEED cam=churn_00 zone=c_a fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_03 zone=c_a fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_a fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+LEADERBOARD metric=dwell ranked=0
+OK ROLLBACK n=2 feeds=8 records=9
+REPORT metric=count samples=8 total=0 mean=0 median=0 min=0 max=0 p90=0 outliers=0
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_c fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=1 count=2
+OK INGEST cam=churn_00 cls=bag status=accepted windows=1 count=1
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=bag status=rejected rejected=1
+FILTER matched=3
+FEED cam=churn_02 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_05 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_c fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+LEADERBOARD metric=dwell ranked=1
+RANK pos=1 cam=churn_00 value=109677
+OK ROLLBACK n=1 feeds=8 records=14
+REPORT metric=count samples=8 total=2 mean=0 median=0 min=0 max=2 p90=0 outliers=0
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_b fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=2 count=4
+OK INGEST cam=churn_00 cls=car status=accepted windows=2 count=8
+ALERT cam=churn_00 code=COUNT_SPIKE value=8
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=car status=rejected rejected=1
+FILTER matched=4
+FEED cam=churn_01 zone=c_b fps=21 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_04 zone=c_b fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_b fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_07 zone=c_b fps=25 conf=5000 windows=2 count=4 dwell=50000 motion=6 alerts=0
+LEADERBOARD metric=dwell ranked=0
+OK ROLLBACK n=3 feeds=8 records=17
+REPORT metric=count samples=8 total=0 mean=0 median=0 min=0 max=0 p90=0 outliers=0
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_a fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=3 count=6
+OK INGEST cam=churn_00 cls=person status=accepted windows=2 count=7
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=person status=rejected rejected=1
+FILTER matched=3
+FEED cam=churn_00 zone=c_a fps=25 conf=5000 windows=2 count=8 dwell=226313 motion=78 alerts=0
+FEED cam=churn_03 zone=c_a fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_a fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+LEADERBOARD metric=dwell ranked=1
+RANK pos=1 cam=churn_07 value=75000
+OK ROLLBACK n=2 feeds=8 records=21
+REPORT metric=count samples=8 total=1 mean=0 median=0 min=0 max=1 p90=0 outliers=0
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_c fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=4 count=8
+OK INGEST cam=churn_00 cls=bag status=rejected rejected=2
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=bag status=rejected rejected=1
+FILTER matched=3
+FEED cam=churn_02 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_05 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_c fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+LEADERBOARD metric=dwell ranked=1
+RANK pos=1 cam=churn_00 value=226313
+OK ROLLBACK n=1 feeds=8 records=26
+REPORT metric=count samples=8 total=8 mean=1 median=0 min=0 max=8 p90=0 outliers=1
+OUTLIER cam=churn_07 value=8
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_b fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=5 count=10
+OK INGEST cam=churn_00 cls=car status=accepted windows=3 count=8
+ALERT cam=churn_00 code=COUNT_SPIKE value=8
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=car status=rejected rejected=1
+FILTER matched=4
+FEED cam=churn_01 zone=c_b fps=21 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_04 zone=c_b fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_b fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_07 zone=c_b fps=25 conf=5000 windows=5 count=10 dwell=125000 motion=15 alerts=0
+LEADERBOARD metric=dwell ranked=0
+OK ROLLBACK n=3 feeds=8 records=29
+REPORT metric=count samples=8 total=7 mean=0 median=0 min=0 max=7 p90=0 outliers=0
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_a fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=6 count=12
+OK INGEST cam=churn_00 cls=person status=rejected rejected=3
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=person status=rejected rejected=1
+FILTER matched=3
+FEED cam=churn_00 zone=c_a fps=25 conf=5000 windows=2 count=8 dwell=226313 motion=78 alerts=0
+FEED cam=churn_03 zone=c_a fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_a fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+LEADERBOARD metric=dwell ranked=1
+RANK pos=1 cam=churn_07 value=150000
+OK ROLLBACK n=2 feeds=8 records=33
+REPORT metric=count samples=8 total=1 mean=0 median=0 min=0 max=1 p90=0 outliers=0
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_c fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=7 count=14
+OK INGEST cam=churn_00 cls=bag status=rejected rejected=4
+OK UPDATE cam=churn_01 key=fps value=21
+OK INGEST cam=churn_02 cls=bag status=rejected rejected=1
+FILTER matched=3
+FEED cam=churn_02 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_05 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_c fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+LEADERBOARD metric=dwell ranked=1
+RANK pos=1 cam=churn_00 value=226313
+OK ROLLBACK n=1 feeds=8 records=38
+REPORT metric=count samples=8 total=14 mean=1 median=0 min=0 max=14 p90=0 outliers=1
+OUTLIER cam=churn_07 value=14
+OK REMOVE cam=churn_06 windows=0 count=0
+OK REGISTER cam=churn_06 zone=c_b fps=25 conf=6000
+OK INGEST cam=churn_07 cls=car status=accepted windows=8 count=16
+FILTER matched=8
+FEED cam=churn_00 zone=c_a fps=25 conf=5000 windows=2 count=8 dwell=226313 motion=78 alerts=0
+FEED cam=churn_01 zone=c_b fps=21 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_02 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_03 zone=c_a fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_04 zone=c_b fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_05 zone=c_c fps=25 conf=5000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_06 zone=c_b fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=churn_07 zone=c_b fps=25 conf=5000 windows=8 count=16 dwell=200000 motion=24 alerts=0
+OK ROLLBACK n=2 feeds=7 records=39
+REPORT metric=motion samples=7 total=99 mean=14 median=0 min=0 max=78 p90=21 outliers=1
+OUTLIER cam=churn_00 value=78

@@ -1,0 +1,9 @@
+REGISTER cam=cam_a zone=lobby fps=30 conf=6000
+REGISTER cam=cam_b zone=lobby fps=25 conf=7500
+REGISTER cam=cam_c zone=street fps=24 conf=5000
+INGEST cam=cam_a cls=person conf=8000 count=3 dwell=45000 motion=12
+INGEST cam=cam_b cls=car conf=9000 count=2 dwell=30000 motion=40
+FILTER zone=lobby
+LEADERBOARD metric=count k=3
+REPORT metric=dwell
+EXIT

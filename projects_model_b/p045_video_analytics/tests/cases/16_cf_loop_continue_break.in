@@ -1,0 +1,26 @@
+REGISTER cam=loop_1 zone=loop fps=30 conf=6000
+INGEST cam=loop_1 cls=person conf=5999 count=9 dwell=140000 motion=9
+INGEST cam=loop_1 cls=person conf=6000 count=1 dwell=3000 motion=1
+
+INGEST cam=loop_1 cls=person conf=5999 count=9 dwell=140000 motion=9
+INGEST cam=loop_1 cls=person conf=6000 count=1 dwell=3000 motion=1
+
+FILTER zone=loop
+INGEST cam=loop_1 cls=person conf=5999 count=9 dwell=140000 motion=9
+INGEST cam=loop_1 cls=person conf=6000 count=1 dwell=3000 motion=1
+
+INGEST cam=loop_1 cls=person conf=5999 count=9 dwell=140000 motion=9
+INGEST cam=loop_1 cls=person conf=6000 count=1 dwell=3000 motion=1
+
+FILTER zone=loop
+INGEST cam=loop_1 cls=person conf=5999 count=9 dwell=140000 motion=9
+INGEST cam=loop_1 cls=person conf=6000 count=1 dwell=3000 motion=1
+
+INGEST cam=loop_1 cls=person conf=5999 count=9 dwell=140000 motion=9
+INGEST cam=loop_1 cls=person conf=6000 count=1 dwell=3000 motion=1
+
+FILTER zone=loop
+INGEST cam=loop_1 cls=car conf=6000
+LEADERBOARD metric=dwell k=2
+QUIT
+REPORT metric=count

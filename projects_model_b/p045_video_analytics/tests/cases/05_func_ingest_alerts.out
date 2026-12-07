@@ -1,0 +1,13 @@
+OK REGISTER cam=alert_1 zone=hall fps=25 conf=4000
+OK INGEST cam=alert_1 cls=person status=accepted windows=1 count=7
+OK INGEST cam=alert_1 cls=person status=accepted windows=2 count=15
+ALERT cam=alert_1 code=COUNT_SPIKE value=8
+ALERT cam=alert_1 code=DWELL_LONG value=120000
+OK INGEST cam=alert_1 cls=car status=accepted windows=3 count=1
+ALERT cam=alert_1 code=DWELL_LONG value=120000
+OK INGEST cam=alert_1 cls=person status=accepted windows=4 count=24
+ALERT cam=alert_1 code=COUNT_SPIKE value=9
+FILTER matched=1
+FEED cam=alert_1 zone=hall fps=25 conf=4000 windows=4 count=25 dwell=419999 motion=18 alerts=4
+LEADERBOARD metric=count ranked=1
+RANK pos=1 cam=alert_1 value=25

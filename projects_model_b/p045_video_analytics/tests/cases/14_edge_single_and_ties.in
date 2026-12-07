@@ -1,0 +1,16 @@
+REGISTER cam=solo_1 zone=solo fps=30 conf=6000
+INGEST cam=solo_1 cls=person conf=8000 count=4 dwell=24000 motion=6
+LEADERBOARD metric=count k=3
+LEADERBOARD metric=motion k=3
+REPORT metric=count
+REGISTER cam=tie_a zone=tie fps=30 conf=5000
+REGISTER cam=tie_b zone=tie fps=30 conf=5000
+REGISTER cam=tie_c zone=tie fps=30 conf=5000
+REGISTER cam=tie_d zone=tie fps=30 conf=5000
+INGEST cam=tie_a cls=person conf=6000 count=3 dwell=12000 motion=2
+INGEST cam=tie_b cls=person conf=6000 count=3 dwell=12000 motion=2
+INGEST cam=tie_c cls=person conf=6000 count=3 dwell=12000 motion=2
+INGEST cam=tie_d cls=person conf=6000 count=3 dwell=12000 motion=2
+LEADERBOARD metric=count k=4
+REPORT metric=count
+EXIT

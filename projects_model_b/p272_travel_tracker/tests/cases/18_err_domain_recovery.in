@@ -1,0 +1,12 @@
+ADD id=g1 dest=Geneva year=2024 days=4 cost=4000 rating=4000 activity=city photos=4
+ADD id=g1 dest=Bern year=2024 days=4 cost=4000 rating=4000 activity=city
+UPDATE id=none days=2
+REMOVE id=none
+ROLLBACK steps=2
+UPDATE id=g1 bogus=1
+UPDATE id=g1 days=366
+ADD id=g2 dest=Gyor year=2026 days=2 cost=2000 rating=8000 activity=food
+FILTER sort=id
+ROLLBACK steps=2
+FILTER
+REPORT

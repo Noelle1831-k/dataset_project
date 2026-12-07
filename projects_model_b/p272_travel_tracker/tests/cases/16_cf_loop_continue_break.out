@@ -1,0 +1,17 @@
+ERR BAD_CMD
+OK ADD id=v1
+OK UPDATE id=v1 changed=1
+ERR EXISTS
+FILTER count=1
+ROW id=v1 dest=Venice year=2025 status=past days=3 cost=300 rating=9000 activity=culture photos=0
+OK ROLLBACK steps=1
+FILTER count=1
+ROW id=v1 dest=Venice year=2025 status=past days=3 cost=300 rating=3000 activity=culture photos=0
+OK ADD id=v2
+REPORT scope=future count=1 total_days=4 total_cost=400 avg_rating=4000 median_rating=4000 p90_rating=4000 outliers=0
+OK REMOVE id=v2
+OK ROLLBACK steps=1
+LEADERBOARD key=rating count=2
+RANK rank=1 id=v2 rating=4000
+RANK rank=2 id=v1 rating=3000
+BYE

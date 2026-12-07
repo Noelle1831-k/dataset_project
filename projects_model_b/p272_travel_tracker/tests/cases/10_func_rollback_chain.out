@@ -1,0 +1,16 @@
+OK ADD id=c1
+OK ADD id=c2
+OK ADD id=c3
+OK UPDATE id=c1 changed=1
+OK REMOVE id=c2
+OK UPDATE id=c3 changed=1
+OK ROLLBACK steps=3
+FILTER count=3
+ROW id=c1 dest=Cairo year=2021 status=past days=1 cost=1000 rating=1000 activity=culture photos=1
+ROW id=c2 dest=Calgary year=2022 status=past days=2 cost=2000 rating=2000 activity=nature photos=2
+ROW id=c3 dest=Cusco year=2023 status=past days=3 cost=3000 rating=3000 activity=nature photos=3
+ERR EMPTY
+OK ROLLBACK steps=2
+FILTER count=1
+ROW id=c1 dest=Cairo year=2021 status=past days=1 cost=1000 rating=1000 activity=culture photos=1
+REPORT scope=all count=1 total_days=1 total_cost=1000 avg_rating=1000 median_rating=1000 p90_rating=1000 outliers=0

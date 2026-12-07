@@ -1,0 +1,12 @@
+OK REGISTER cam=r1 zone=roll fps=30 conf=6000
+OK REGISTER cam=r2 zone=roll fps=30 conf=6000
+OK REGISTER cam=r3 zone=roll fps=30 conf=6000
+OK REGISTER cam=r4 zone=roll fps=30 conf=6000
+OK INGEST cam=r1 cls=person status=accepted windows=1 count=1
+OK INGEST cam=r2 cls=person status=accepted windows=1 count=1
+OK INGEST cam=r3 cls=person status=accepted windows=1 count=1
+OK INGEST cam=r4 cls=person status=accepted windows=1 count=1
+REPORT metric=dwell samples=4 total=150000 mean=37500 median=20000 min=10000 max=90000 p90=30000 outliers=1
+OUTLIER cam=r4 value=90000
+REPORT metric=count samples=4 total=4 mean=1 median=1 min=1 max=1 p90=1 outliers=0
+REPORT metric=motion samples=4 total=0 mean=0 median=0 min=0 max=0 p90=0 outliers=0

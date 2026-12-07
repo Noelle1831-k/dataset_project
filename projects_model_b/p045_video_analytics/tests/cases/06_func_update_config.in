@@ -1,0 +1,12 @@
+REGISTER cam=cfg_1 zone=old_zone fps=20 conf=5000
+UPDATE cam=cfg_1 key=zone value=new_zone
+UPDATE cam=cfg_1 key=fps value=60
+UPDATE cam=cfg_1 key=conf value=9000
+UPDATE cam=cfg_1 key=speed value=10
+UPDATE cam=cfg_1 key=fps value=121
+FILTER zone=new_zone
+FILTER zone=old_zone
+INGEST cam=cfg_1 cls=person conf=8500 count=2 dwell=15000 motion=3
+INGEST cam=cfg_1 cls=person conf=9000 count=2 dwell=15000 motion=3
+REPORT metric=motion
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=x name=Xray
+REGISTER id=y name=Yankee
+RECORD team=x goals=1 assists=0 shots=2 possession=45
+RECORD team=y goals=2 assists=2 shots=5 possession=60
+UPDATE team=x game=1 field=shots value=6
+UPDATE team=x game=1 field=goals value=3
+RANK metric=score top=5
+ROLLBACK steps=2
+RANK metric=score top=5
+REMOVE team=y game=1
+REPORT
+ROLLBACK steps=3
+REPORT
+EXIT

@@ -1,0 +1,17 @@
+OK ADD id=zz
+OK ADD id=aa
+OK ADD id=mm
+LEADERBOARD key=rating count=1
+RANK rank=1 id=aa rating=9000
+LEADERBOARD key=cost count=3
+RANK rank=1 id=aa cost=5000
+RANK rank=2 id=mm cost=5000
+RANK rank=3 id=zz cost=5000
+FILTER count=2
+ROW id=aa dest=Aarhus year=2026 status=future days=5 cost=5000 rating=9000 activity=city photos=1
+ROW id=mm dest=Malmo year=2026 status=future days=5 cost=5000 rating=9000 activity=city photos=1
+FILTER count=3
+ROW id=zz dest=Zurich year=2026 status=future days=5 cost=5000 rating=9000 activity=city photos=1
+ROW id=mm dest=Malmo year=2026 status=future days=5 cost=5000 rating=9000 activity=city photos=1
+ROW id=aa dest=Aarhus year=2026 status=future days=5 cost=5000 rating=9000 activity=city photos=1
+REPORT scope=all count=3 total_days=15 total_cost=15000 avg_rating=9000 median_rating=9000 p90_rating=9000 outliers=3

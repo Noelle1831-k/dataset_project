@@ -1,0 +1,12 @@
+OK REGISTER cam=cfg_1 zone=old_zone fps=20 conf=5000
+OK UPDATE cam=cfg_1 key=zone value=new_zone
+OK UPDATE cam=cfg_1 key=fps value=60
+OK UPDATE cam=cfg_1 key=conf value=9000
+ERR BAD_ARG field=key
+ERR BAD_ARG field=fps
+FILTER matched=1
+FEED cam=cfg_1 zone=new_zone fps=60 conf=9000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FILTER matched=0
+OK INGEST cam=cfg_1 cls=person status=rejected rejected=1
+OK INGEST cam=cfg_1 cls=person status=accepted windows=1 count=2
+REPORT metric=motion samples=1 total=3 mean=3 median=3 min=3 max=3 p90=3 outliers=0

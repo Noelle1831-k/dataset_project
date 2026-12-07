@@ -1,0 +1,516 @@
+INIT size=120 zone=100
+REGISTER id=c000 team=alpha weapon=pistol hp=43 armor=78 x=-22 y=39 kits=0
+REGISTER id=c001 team=beta weapon=smg hp=92 armor=47 x=54 y=-13 kits=0
+REGISTER id=c002 team=solo weapon=rifle hp=89 armor=12 x=37 y=48 kits=0
+REGISTER id=c003 team=alpha weapon=sniper hp=55 armor=6 x=-32 y=42 kits=4
+REGISTER id=c004 team=beta weapon=pistol hp=116 armor=61 x=23 y=55 kits=3
+REGISTER id=c005 team=solo weapon=smg hp=94 armor=44 x=24 y=36 kits=0
+REGISTER id=c006 team=alpha weapon=rifle hp=147 armor=44 x=55 y=59 kits=0
+REGISTER id=c007 team=beta weapon=sniper hp=57 armor=26 x=45 y=8 kits=1
+REGISTER id=c008 team=solo weapon=pistol hp=95 armor=36 x=-38 y=32 kits=0
+REGISTER id=c009 team=alpha weapon=smg hp=76 armor=13 x=-10 y=53 kits=4
+REGISTER id=c010 team=beta weapon=rifle hp=66 armor=19 x=38 y=10 kits=2
+REGISTER id=c011 team=solo weapon=sniper hp=122 armor=62 x=-44 y=-47 kits=2
+REGISTER id=n012 team=beta weapon=sniper hp=121 armor=28 x=-16 y=11 kits=1
+ACT id=c001 action=retire
+ACT id=c011 action=move dx=-9 dy=13
+ACT id=c010 action=heal
+ACT id=c004 action=move dx=-20 dy=1
+ACT id=c009 action=move dx=7 dy=-13
+ACT id=c004 action=move dx=-1 dy=-10
+QUERY mode=top top=4 sort=score status=all
+ACT id=c008 action=attack target=c009
+REGISTER id=n013 team=beta weapon=rifle hp=131 armor=63 x=62 y=-27 kits=5
+ACT id=n012 action=attack target=c009
+QUERY mode=stats
+ACT id=c005 action=move dx=-20 dy=1
+ROLLBACK steps=3
+ACT id=c005 action=move dx=8 dy=-7
+ACT id=c003 action=attack target=c009
+QUERY mode=filter status=dead sort=id limit=7
+QUERY mode=top top=1 sort=score status=all
+REGISTER id=n014 team=alpha weapon=sniper hp=124 armor=27 x=41 y=-51 kits=2
+ACT id=n013 action=attack target=c005
+ACT id=n014 action=move dx=13 dy=-12
+ACT id=n012 action=move dx=2 dy=-5
+QUERY mode=stats
+ACT id=c006 action=move dx=20 dy=17
+ACT id=n014 action=move dx=-9 dy=-9
+ACT id=n014 action=retire
+QUERY mode=top top=8 sort=kills status=all
+REGISTER id=n015 team=alpha weapon=smg hp=118 armor=70 x=55 y=-57 kits=4
+ACT id=c003 action=move dx=-2 dy=15
+ACT id=c004 action=move dx=-3 dy=-5
+ACT id=c000 action=attack target=n012
+ACT id=n015 action=attack target=c008
+ACT id=c002 action=attack target=n015
+QUERY mode=stats
+ACT id=c010 action=attack target=c003
+QUERY mode=filter status=all sort=id limit=2
+REGISTER id=n016 team=solo weapon=smg hp=97 armor=2 x=3 y=-18 kits=5
+QUERY mode=filter status=alive sort=id limit=6
+ACT id=c005 action=move dx=6 dy=0
+ACT id=c006 action=move dx=-5 dy=-9
+ACT id=c002 action=move dx=-7 dy=-9
+ACT id=c009 action=retire
+ACT id=n015 action=move dx=12 dy=-11
+ACT id=n013 action=move dx=-9 dy=4
+ACT id=c002 action=heal
+REGISTER id=n017 team=alpha weapon=rifle hp=76 armor=8 x=-45 y=38 kits=3
+QUERY mode=top top=1 sort=hp status=all
+QUERY mode=top top=2 sort=hp status=all
+ACT id=n016 action=move dx=1 dy=1
+QUERY mode=filter status=all sort=id limit=6
+ACT id=c010 action=heal
+ACT id=c010 action=heal
+QUERY mode=top top=8 sort=kills status=all
+ACT id=c006 action=attack target=n013
+REGISTER id=n018 team=beta weapon=smg hp=129 armor=42 x=22 y=49 kits=4
+ACT id=n018 action=attack target=n013
+ACT id=n013 action=retire
+ACT id=n016 action=move dx=-15 dy=15
+ACT id=c008 action=move dx=19 dy=12
+ACT id=c007 action=attack target=c002
+ACT id=n018 action=heal
+QUERY mode=stats
+ACT id=c003 action=attack target=c011
+REGISTER id=n019 team=solo weapon=pistol hp=49 armor=17 x=-42 y=-30 kits=5
+ACT id=n012 action=move dx=-3 dy=-4
+ACT id=c005 action=heal
+ACT id=c005 action=heal
+ACT id=n017 action=attack target=c003
+QUERY mode=filter status=alive sort=score limit=8
+ACT id=n017 action=heal
+QUERY mode=filter status=all sort=hp limit=6
+ROLLBACK steps=1
+REGISTER id=n020 team=solo weapon=rifle hp=127 armor=61 x=32 y=6 kits=4
+ACT id=c002 action=retire
+QUERY mode=top top=8 sort=hp status=all
+QUERY mode=top top=4 sort=score status=all
+QUERY mode=top top=7 sort=score status=all
+ACT id=n015 action=retire
+ACT id=c011 action=retire
+ACT id=n012 action=move dx=16 dy=-12
+ACT id=c006 action=attack target=c008
+REGISTER id=n021 team=beta weapon=pistol hp=40 armor=68 x=-43 y=1 kits=2
+ACT id=n017 action=move dx=-15 dy=15
+ACT id=c006 action=attack target=c000
+ACT id=n020 action=move dx=18 dy=16
+ACT id=c010 action=move dx=-20 dy=3
+ACT id=n021 action=heal
+ACT id=n020 action=move dx=17 dy=-20
+QUERY mode=stats
+ACT id=c000 action=move dx=-16 dy=19
+REGISTER id=n022 team=alpha weapon=smg hp=111 armor=32 x=-25 y=-65 kits=3
+ACT id=c000 action=move dx=-2 dy=10
+ACT id=c008 action=move dx=11 dy=-3
+ACT id=c005 action=move dx=0 dy=-6
+QUERY mode=filter status=all sort=hp limit=3
+QUERY mode=top top=6 sort=score status=all
+QUERY mode=top top=2 sort=kills status=all
+ACT id=c004 action=move dx=14 dy=-5
+ACT id=n020 action=move dx=14 dy=16
+REGISTER id=n023 team=solo weapon=sniper hp=128 armor=42 x=71 y=-53 kits=1
+ACT id=c005 action=move dx=16 dy=20
+ACT id=n021 action=attack target=n018
+QUERY mode=top top=6 sort=score status=all
+ACT id=n022 action=attack target=n017
+ACT id=c007 action=move dx=4 dy=2
+QUERY mode=stats
+ACT id=c006 action=attack target=c010
+QUERY mode=top top=4 sort=hp status=all
+REGISTER id=n024 team=alpha weapon=rifle hp=69 armor=14 x=25 y=-42 kits=2
+ACT id=n017 action=attack target=c000
+QUERY mode=top top=6 sort=kills status=all
+ACT id=c008 action=move dx=13 dy=14
+ACT id=n021 action=attack target=c003
+ACT id=n020 action=retire
+ACT id=n019 action=move dx=-19 dy=-2
+ACT id=c003 action=attack target=n012
+ACT id=c008 action=move dx=6 dy=9
+REGISTER id=n025 team=solo weapon=smg hp=94 armor=9 x=18 y=-18 kits=0
+ACT id=c006 action=heal
+QUERY mode=top top=6 sort=hp status=all
+ACT id=n024 action=retire
+ACT id=c008 action=move dx=16 dy=-10
+QUERY mode=top top=5 sort=score status=all
+ROLLBACK steps=1
+ACT id=c005 action=retire
+ACT id=n022 action=attack target=n017
+REGISTER id=n026 team=beta weapon=sniper hp=115 armor=44 x=33 y=43 kits=4
+ACT id=c010 action=move dx=4 dy=5
+ACT id=c004 action=move dx=-20 dy=-2
+QUERY mode=top top=7 sort=hp status=all
+ACT id=c008 action=attack target=n021
+QUERY mode=filter status=dead sort=id limit=4
+ACT id=c006 action=move dx=-4 dy=-2
+ACT id=n026 action=attack target=c006
+ACT id=c000 action=attack target=c010
+REGISTER id=n027 team=beta weapon=rifle hp=34 armor=25 x=44 y=44 kits=5
+QUERY mode=top top=5 sort=hp status=all
+ACT id=c010 action=move dx=18 dy=5
+ACT id=c003 action=move dx=9 dy=3
+ACT id=c000 action=attack target=n016
+ACT id=c010 action=attack target=c006
+ACT id=n012 action=move dx=-16 dy=18
+ACT id=c000 action=attack target=n018
+QUERY mode=filter status=dead sort=id limit=6
+REGISTER id=n028 team=solo weapon=rifle hp=95 armor=65 x=6 y=-49 kits=3
+ROLLBACK steps=5
+ACT id=n023 action=heal
+ACT id=n025 action=heal
+ACT id=c010 action=attack target=n016
+QUERY mode=top top=3 sort=score status=all
+ACT id=c008 action=move dx=15 dy=-7
+ACT id=n026 action=attack target=n028
+ACT id=n021 action=move dx=20 dy=-2
+REGISTER id=n029 team=beta weapon=sniper hp=23 armor=9 x=71 y=57 kits=1
+QUERY mode=stats
+ROLLBACK steps=5
+ACT id=n026 action=move dx=15 dy=-9
+ACT id=n017 action=attack target=n023
+ACT id=n022 action=attack target=n018
+ACT id=c008 action=attack target=n018
+ROLLBACK steps=1
+ROLLBACK steps=2
+REGISTER id=n030 team=alpha weapon=smg hp=40 armor=14 x=68 y=-19 kits=2
+ROLLBACK steps=1
+ACT id=c007 action=move dx=-16 dy=-13
+ACT id=n019 action=move dx=-20 dy=-11
+ACT id=c007 action=move dx=13 dy=-18
+ACT id=n026 action=move dx=7 dy=-6
+QUERY mode=stats
+ACT id=n017 action=attack target=n016
+ACT id=n026 action=attack target=n029
+REGISTER id=n031 team=alpha weapon=smg hp=133 armor=61 x=-31 y=42 kits=5
+ACT id=n017 action=move dx=-10 dy=18
+ACT id=n029 action=attack target=c006
+QUERY mode=stats
+ACT id=n017 action=attack target=n012
+ACT id=c006 action=retire
+ACT id=n022 action=move dx=-15 dy=-9
+QUERY mode=top top=2 sort=kills status=all
+ACT id=n023 action=move dx=-2 dy=16
+REGISTER id=n032 team=alpha weapon=sniper hp=148 armor=1 x=72 y=-61 kits=0
+ACT id=n023 action=move dx=12 dy=-7
+ACT id=n018 action=attack target=n021
+QUERY mode=stats
+ACT id=n028 action=heal
+ACT id=c008 action=move dx=0 dy=5
+ACT id=n019 action=attack target=n025
+ACT id=n030 action=retire
+ACT id=n029 action=move dx=-6 dy=-8
+REGISTER id=n033 team=beta weapon=sniper hp=87 armor=42 x=-19 y=-6 kits=2
+QUERY mode=top top=6 sort=score status=all
+ACT id=n019 action=move dx=-20 dy=-7
+QUERY mode=filter status=all sort=score limit=8
+QUERY mode=stats
+ACT id=n033 action=move dx=13 dy=-19
+QUERY mode=top top=5 sort=hp status=all
+QUERY mode=filter status=alive sort=score limit=6
+ACT id=n018 action=move dx=-17 dy=10
+REGISTER id=n034 team=solo weapon=smg hp=24 armor=58 x=70 y=-65 kits=3
+QUERY mode=stats
+ACT id=n018 action=move dx=-2 dy=16
+ACT id=n033 action=move dx=-5 dy=5
+ACT id=n021 action=move dx=-7 dy=19
+ACT id=c010 action=move dx=14 dy=14
+ACT id=n033 action=move dx=-3 dy=-16
+ACT id=n019 action=move dx=-19 dy=-20
+ACT id=n021 action=move dx=19 dy=16
+REGISTER id=n035 team=beta weapon=rifle hp=149 armor=35 x=1 y=80 kits=0
+QUERY mode=filter status=all sort=id limit=2
+ACT id=n035 action=attack target=n032
+QUERY mode=top top=2 sort=kills status=all
+QUERY mode=top top=7 sort=hp status=all
+QUERY mode=top top=1 sort=hp status=all
+ACT id=n033 action=attack target=c004
+ACT id=n025 action=move dx=-17 dy=-9
+ACT id=n018 action=attack target=n034
+REGISTER id=n036 team=beta weapon=smg hp=78 armor=35 x=-9 y=-19 kits=0
+QUERY mode=stats
+ACT id=c000 action=attack target=c004
+ACT id=n023 action=move dx=11 dy=15
+ACT id=n023 action=move dx=-16 dy=15
+ACT id=n026 action=move dx=-7 dy=20
+QUERY mode=top top=4 sort=hp status=all
+ACT id=n027 action=heal
+ACT id=n018 action=move dx=18 dy=5
+REGISTER id=n037 team=beta weapon=sniper hp=20 armor=2 x=55 y=14 kits=0
+ACT id=n028 action=attack target=n032
+QUERY mode=stats
+QUERY mode=stats
+ACT id=n019 action=attack target=n022
+ACT id=c010 action=attack target=n028
+QUERY mode=filter status=dead sort=id limit=1
+ACT id=n023 action=heal
+ACT id=n028 action=attack target=n026
+REGISTER id=n038 team=solo weapon=pistol hp=145 armor=38 x=23 y=5 kits=5
+ACT id=n018 action=attack target=n032
+ACT id=n038 action=move dx=-4 dy=-14
+ACT id=n036 action=heal
+ACT id=n012 action=heal
+ACT id=n012 action=move dx=5 dy=-12
+QUERY mode=filter status=dead sort=score limit=1
+ACT id=n017 action=move dx=5 dy=-19
+ACT id=n035 action=attack target=n036
+REGISTER id=n039 team=beta weapon=rifle hp=30 armor=60 x=-42 y=-18 kits=1
+ACT id=n031 action=move dx=-15 dy=-17
+ACT id=n036 action=retire
+ACT id=n027 action=heal
+ACT id=c003 action=attack target=n034
+ACT id=n031 action=move dx=16 dy=-7
+ACT id=n026 action=attack target=n033
+ROLLBACK steps=4
+ACT id=n033 action=move dx=20 dy=16
+REGISTER id=n040 team=solo weapon=smg hp=105 armor=59 x=-75 y=-43 kits=5
+ACT id=n023 action=heal
+ACT id=n019 action=heal
+ACT id=c003 action=attack target=c004
+ROLLBACK steps=1
+ACT id=n037 action=move dx=20 dy=-11
+ACT id=n022 action=attack target=c008
+ACT id=n038 action=attack target=n033
+QUERY mode=stats
+REGISTER id=n041 team=solo weapon=rifle hp=110 armor=8 x=53 y=-78 kits=5
+ACT id=n035 action=move dx=2 dy=18
+ACT id=n033 action=move dx=-18 dy=-17
+QUERY mode=top top=7 sort=score status=all
+QUERY mode=top top=1 sort=hp status=all
+ACT id=c000 action=move dx=-19 dy=-18
+ACT id=n034 action=attack target=c000
+QUERY mode=stats
+ACT id=c010 action=move dx=5 dy=-9
+REGISTER id=n042 team=beta weapon=pistol hp=115 armor=4 x=49 y=-53 kits=4
+QUERY mode=filter status=dead sort=hp limit=8
+ACT id=n033 action=attack target=c000
+ACT id=n021 action=attack target=n032
+ACT id=n025 action=move dx=-19 dy=17
+ROLLBACK steps=3
+ACT id=n018 action=move dx=-4 dy=1
+ACT id=n034 action=move dx=0 dy=-19
+QUERY mode=stats
+REGISTER id=n043 team=solo weapon=sniper hp=125 armor=9 x=57 y=18 kits=4
+QUERY mode=filter status=all sort=id limit=3
+ACT id=n043 action=attack target=c003
+ACT id=n041 action=move dx=13 dy=-20
+QUERY mode=filter status=dead sort=id limit=4
+QUERY mode=stats
+QUERY mode=top top=7 sort=score status=all
+ACT id=n012 action=attack target=n035
+ACT id=n022 action=move dx=9 dy=12
+REGISTER id=n044 team=alpha weapon=sniper hp=85 armor=2 x=-27 y=-45 kits=4
+QUERY mode=stats
+QUERY mode=filter status=alive sort=hp limit=4
+ACT id=n042 action=move dx=9 dy=7
+ACT id=n037 action=heal
+QUERY mode=top top=7 sort=hp status=all
+ACT id=n027 action=attack target=n033
+ACT id=c008 action=move dx=1 dy=15
+ACT id=c007 action=attack target=n032
+REGISTER id=n045 team=beta weapon=smg hp=101 armor=49 x=3 y=6 kits=4
+QUERY mode=stats
+ACT id=c007 action=attack target=n043
+ROLLBACK steps=2
+ACT id=n038 action=move dx=-16 dy=2
+ACT id=n026 action=retire
+ACT id=n039 action=attack target=c000
+ACT id=n012 action=move dx=20 dy=-3
+ROLLBACK steps=3
+REGISTER id=n046 team=alpha weapon=pistol hp=101 armor=51 x=-58 y=-36 kits=5
+ACT id=c007 action=move dx=-17 dy=-13
+ACT id=n021 action=move dx=15 dy=17
+ACT id=n017 action=heal
+ACT id=n046 action=retire
+ACT id=n022 action=attack target=n040
+QUERY mode=stats
+QUERY mode=filter status=dead sort=score limit=4
+ACT id=n037 action=attack target=n031
+REGISTER id=n047 team=alpha weapon=smg hp=24 armor=30 x=78 y=-42 kits=3
+ACT id=n037 action=retire
+ACT id=n045 action=move dx=-1 dy=-6
+QUERY mode=filter status=alive sort=score limit=6
+ACT id=c004 action=attack target=c000
+QUERY mode=stats
+QUERY mode=top top=1 sort=score status=all
+ACT id=c010 action=move dx=-16 dy=14
+ACT id=n039 action=attack target=n041
+REGISTER id=n048 team=alpha weapon=rifle hp=123 armor=70 x=-25 y=-43 kits=3
+ACT id=n022 action=move dx=-20 dy=-4
+QUERY mode=top top=2 sort=score status=all
+QUERY mode=top top=8 sort=kills status=all
+ACT id=n025 action=move dx=-16 dy=1
+QUERY mode=filter status=alive sort=hp limit=5
+ACT id=n039 action=move dx=15 dy=-9
+ACT id=n044 action=move dx=7 dy=-3
+ACT id=c003 action=attack target=n045
+REGISTER id=n049 team=solo weapon=sniper hp=107 armor=40 x=29 y=11 kits=4
+ACT id=n019 action=move dx=14 dy=-15
+ACT id=n049 action=attack target=n045
+ACT id=n028 action=heal
+ACT id=n027 action=move dx=-15 dy=12
+ACT id=n043 action=retire
+QUERY mode=filter status=alive sort=id limit=7
+ACT id=n049 action=attack target=n047
+QUERY mode=top top=2 sort=kills status=all
+REGISTER id=n050 team=solo weapon=rifle hp=97 armor=59 x=-21 y=67 kits=3
+QUERY mode=stats
+ACT id=n045 action=attack target=n035
+ACT id=n034 action=heal
+ACT id=n017 action=move dx=-6 dy=20
+ACT id=n023 action=move dx=-17 dy=9
+QUERY mode=stats
+ACT id=n019 action=move dx=-20 dy=-1
+ACT id=n012 action=move dx=18 dy=19
+REGISTER id=n051 team=alpha weapon=pistol hp=47 armor=44 x=66 y=-22 kits=2
+ACT id=n027 action=move dx=-7 dy=20
+ROLLBACK steps=4
+QUERY mode=filter status=all sort=score limit=6
+ACT id=n051 action=move dx=18 dy=-2
+ACT id=n016 action=move dx=8 dy=11
+ACT id=n016 action=move dx=3 dy=14
+ACT id=n034 action=move dx=-1 dy=-2
+QUERY mode=top top=1 sort=score status=all
+REGISTER id=n052 team=alpha weapon=smg hp=69 armor=13 x=49 y=32 kits=3
+ACT id=n035 action=attack target=c000
+ACT id=n032 action=attack target=c010
+ACT id=n028 action=move dx=14 dy=-5
+ACT id=n044 action=retire
+ACT id=c007 action=heal
+ACT id=n016 action=attack target=n035
+QUERY mode=stats
+ROLLBACK steps=4
+REGISTER id=n053 team=beta weapon=smg hp=99 armor=66 x=-56 y=-65 kits=1
+ACT id=n019 action=move dx=1 dy=-16
+ACT id=n053 action=move dx=2 dy=-6
+ROLLBACK steps=3
+ACT id=n018 action=attack target=c003
+ACT id=n050 action=attack target=n038
+QUERY mode=top top=1 sort=kills status=all
+ACT id=n048 action=move dx=-3 dy=4
+ACT id=c004 action=heal
+REGISTER id=n054 team=solo weapon=pistol hp=102 armor=16 x=9 y=8 kits=5
+ACT id=n028 action=attack target=n022
+ACT id=n033 action=retire
+ACT id=n023 action=move dx=-5 dy=16
+ACT id=n035 action=retire
+ACT id=c010 action=move dx=-6 dy=19
+ACT id=n038 action=move dx=4 dy=-15
+ACT id=n053 action=attack target=n042
+ACT id=n018 action=move dx=-18 dy=17
+REGISTER id=n055 team=alpha weapon=sniper hp=78 armor=48 x=-1 y=18 kits=0
+ACT id=n038 action=heal
+ACT id=n045 action=attack target=c000
+ACT id=n053 action=move dx=11 dy=-1
+ACT id=c000 action=move dx=-7 dy=-11
+ACT id=n055 action=heal
+ACT id=n019 action=retire
+QUERY mode=filter status=dead sort=hp limit=2
+ACT id=n042 action=attack target=c010
+REGISTER id=n056 team=solo weapon=rifle hp=120 armor=39 x=-5 y=21 kits=2
+QUERY mode=top top=1 sort=kills status=all
+ACT id=c000 action=attack target=n048
+QUERY mode=top top=4 sort=hp status=all
+ACT id=n042 action=move dx=2 dy=-2
+QUERY mode=top top=3 sort=score status=all
+ACT id=n021 action=attack target=c007
+ACT id=n056 action=retire
+ACT id=c010 action=move dx=4 dy=-7
+REGISTER id=n057 team=alpha weapon=rifle hp=125 armor=64 x=-60 y=-24 kits=4
+ACT id=n016 action=move dx=4 dy=4
+ACT id=n034 action=move dx=20 dy=-2
+ACT id=n017 action=move dx=10 dy=-20
+QUERY mode=top top=2 sort=kills status=all
+ACT id=n032 action=attack target=c000
+ACT id=n025 action=move dx=4 dy=16
+QUERY mode=stats
+QUERY mode=stats
+REGISTER id=n058 team=solo weapon=smg hp=100 armor=18 x=-44 y=-61 kits=4
+ACT id=n049 action=retire
+QUERY mode=top top=8 sort=score status=all
+ROLLBACK steps=1
+ACT id=n050 action=attack target=n053
+ACT id=n039 action=retire
+QUERY mode=filter status=dead sort=id limit=8
+ACT id=n055 action=retire
+ACT id=n057 action=move dx=13 dy=-11
+REGISTER id=n059 team=beta weapon=smg hp=117 armor=58 x=-57 y=61 kits=3
+ACT id=n047 action=move dx=10 dy=-15
+ACT id=n040 action=attack target=n057
+ROLLBACK steps=3
+ACT id=n034 action=move dx=-20 dy=-18
+ACT id=n028 action=attack target=n041
+ACT id=n027 action=move dx=6 dy=3
+ACT id=n021 action=attack target=c004
+QUERY mode=top top=7 sort=score status=all
+REGISTER id=n060 team=alpha weapon=smg hp=86 armor=18 x=-28 y=-44 kits=0
+ACT id=n022 action=move dx=-6 dy=16
+ACT id=c007 action=heal
+ACT id=c008 action=move dx=-1 dy=-4
+QUERY mode=filter status=alive sort=score limit=5
+ACT id=n052 action=retire
+QUERY mode=stats
+ACT id=n029 action=attack target=n041
+QUERY mode=filter status=alive sort=score limit=8
+REGISTER id=n061 team=alpha weapon=smg hp=62 armor=34 x=-45 y=45 kits=5
+ACT id=n051 action=move dx=-14 dy=-13
+ROLLBACK steps=2
+ACT id=n031 action=heal
+QUERY mode=top top=8 sort=score status=all
+ACT id=n012 action=attack target=n047
+QUERY mode=filter status=all sort=hp limit=8
+ACT id=c004 action=move dx=-7 dy=15
+ACT id=n034 action=move dx=14 dy=1
+REGISTER id=n062 team=alpha weapon=rifle hp=78 armor=9 x=-66 y=-50 kits=0
+QUERY mode=stats
+ACT id=c000 action=move dx=0 dy=3
+ACT id=n016 action=move dx=-12 dy=-18
+QUERY mode=top top=8 sort=hp status=all
+ACT id=n038 action=retire
+QUERY mode=top top=6 sort=kills status=all
+ACT id=n057 action=attack target=n048
+QUERY mode=filter status=alive sort=score limit=7
+REGISTER id=n063 team=beta weapon=smg hp=78 armor=50 x=-3 y=-7 kits=1
+ACT id=c008 action=attack target=n048
+ACT id=n012 action=move dx=4 dy=-6
+ACT id=n051 action=attack target=c000
+QUERY mode=top top=6 sort=kills status=all
+QUERY mode=top top=5 sort=hp status=all
+ACT id=n012 action=move dx=6 dy=1
+ACT id=c008 action=attack target=n050
+ACT id=c004 action=move dx=-18 dy=-8
+REGISTER id=n064 team=alpha weapon=pistol hp=32 armor=36 x=-79 y=-65 kits=0
+QUERY mode=top top=5 sort=score status=all
+ACT id=n054 action=move dx=6 dy=-11
+ACT id=n029 action=retire
+QUERY mode=top top=8 sort=kills status=all
+ACT id=c008 action=move dx=8 dy=8
+QUERY mode=top top=7 sort=hp status=all
+ACT id=n063 action=heal
+ACT id=n012 action=attack target=n050
+REGISTER id=n065 team=alpha weapon=rifle hp=140 armor=45 x=52 y=6 kits=4
+QUERY mode=stats
+QUERY mode=filter status=all sort=hp limit=7
+ACT id=n062 action=move dx=-11 dy=9
+ACT id=n057 action=move dx=-14 dy=-20
+ACT id=n017 action=attack target=c004
+ACT id=n023 action=move dx=-15 dy=-20
+ROLLBACK steps=2
+ACT id=n040 action=heal
+REGISTER id=n066 team=beta weapon=rifle hp=133 armor=49 x=-2 y=28 kits=0
+ACT id=n016 action=move dx=-7 dy=1
+QUERY mode=filter status=alive sort=id limit=6
+ACT id=n051 action=attack target=n042
+ACT id=n057 action=move dx=-3 dy=-8
+ACT id=n016 action=move dx=-5 dy=9
+ROLLBACK steps=2
+QUERY mode=stats
+ACT id=n023 action=move dx=-7 dy=0
+REGISTER id=n067 team=beta weapon=smg hp=59 armor=45 x=54 y=-48 kits=0
+ACT id=n032 action=attack target=n027
+ACT id=c004 action=move dx=-19 dy=2
+ACT id=n028 action=heal
+ACT id=n040 action=heal
+QUERY mode=stats
+QUERY mode=top top=5 status=all
+EXIT

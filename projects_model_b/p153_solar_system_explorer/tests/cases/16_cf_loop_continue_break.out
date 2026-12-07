@@ -1,0 +1,21 @@
+OK REGISTER id=sun
+OK REGISTER id=mercury
+OK REGISTER id=venus
+OK REGISTER id=earth
+OK REGISTER id=mars
+ERR CONSTRAINT
+OK UPDATE id=earth field=kind value=planet
+COUNT 2
+BODY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365
+BODY id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225
+COUNT 2
+RANK 1 id=sun name=Sun radius=696340
+RANK 2 id=earth name=Earth radius=6371
+STATS metric=radius count=5 total=714590 mean=142918 median=6051 p90=696340 min=2439 max=696340
+OK REMOVE id=mercury
+OK ROLLBACK steps=1 restored=1
+COUNT 4
+BODY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365
+BODY id=mars name=Mars kind=planet parent=sun orbit_km=227900000 radius_km=3389 period_days=687
+BODY id=mercury name=Mercury kind=planet parent=sun orbit_km=57900000 radius_km=2439 period_days=88
+BODY id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225

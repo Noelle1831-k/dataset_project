@@ -1,0 +1,14 @@
+REGISTER id=sun name=Sun kind=star parent=- orbit_km=0 radius_km=696340 period_days=0
+REGISTER id=mercury name=Mercury kind=planet parent=sun orbit_km=57900000 radius_km=2439 period_days=88
+REGISTER id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225
+REGISTER id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365
+REGISTER id=mars name=Mars kind=planet parent=sun orbit_km=227900000 radius_km=3389 period_days=687
+UPDATE id=earth field=radius_km value=6372
+INSPECT id=earth
+LEADERBOARD metric=orbit top=3
+ROLLBACK steps=1
+INSPECT id=earth
+REMOVE id=mars
+ROLLBACK steps=1
+FILTER kind=planet sort=name order=asc
+EXIT

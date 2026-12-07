@@ -1,0 +1,14 @@
+REGISTER id=B1 title=TB1 author=AB1 pages=200 topic=ref
+REGISTER id=B2 title=TB2 author=AB2 pages=350 topic=ref
+NOTE id=N1 book=B1 chapter=4 text=alpha kind=note weight=2
+NOTE id=N2 book=B1 chapter=9 text=beta kind=highlight weight=4
+NOTE id=N3 book=B2 chapter=12 text=gamma kind=note weight=5
+UPDATE id=N1 weight=5
+UPDATE id=B2 pages=400
+SEARCH sort=chars order=desc limit=2
+REPORT mode=leaderboard limit=2
+REMOVE id=N3
+REMOVE id=B2
+ROLLBACK steps=2
+REPORT
+EXIT

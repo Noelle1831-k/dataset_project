@@ -1,0 +1,22 @@
+OK REGISTER cam=loop_1 zone=loop fps=30 conf=6000
+OK INGEST cam=loop_1 cls=person status=rejected rejected=1
+OK INGEST cam=loop_1 cls=person status=accepted windows=1 count=1
+OK INGEST cam=loop_1 cls=person status=rejected rejected=2
+OK INGEST cam=loop_1 cls=person status=accepted windows=2 count=2
+FILTER matched=1
+FEED cam=loop_1 zone=loop fps=30 conf=6000 windows=2 count=2 dwell=6000 motion=2 alerts=0
+OK INGEST cam=loop_1 cls=person status=rejected rejected=3
+OK INGEST cam=loop_1 cls=person status=accepted windows=3 count=3
+OK INGEST cam=loop_1 cls=person status=rejected rejected=4
+OK INGEST cam=loop_1 cls=person status=accepted windows=4 count=4
+FILTER matched=1
+FEED cam=loop_1 zone=loop fps=30 conf=6000 windows=4 count=4 dwell=12000 motion=4 alerts=0
+OK INGEST cam=loop_1 cls=person status=rejected rejected=5
+OK INGEST cam=loop_1 cls=person status=accepted windows=5 count=5
+OK INGEST cam=loop_1 cls=person status=rejected rejected=6
+OK INGEST cam=loop_1 cls=person status=accepted windows=6 count=6
+FILTER matched=1
+FEED cam=loop_1 zone=loop fps=30 conf=6000 windows=6 count=6 dwell=18000 motion=6 alerts=0
+ERR SYNTAX
+LEADERBOARD metric=dwell ranked=1
+RANK pos=1 cam=loop_1 value=18000

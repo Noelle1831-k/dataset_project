@@ -1,0 +1,18 @@
+OK REGISTER id=sun
+OK REGISTER id=mercury
+OK REGISTER id=venus
+OK REGISTER id=earth
+OK REGISTER id=mars
+OK UPDATE id=earth field=radius_km value=6400
+OK UPDATE id=earth field=name value=Gaia
+OK UPDATE id=mars field=orbit_km value=1
+ENTITY id=earth name=Gaia kind=planet parent=sun orbit_km=149600000 radius_km=6400 period_days=365 children=0
+OK ROLLBACK steps=2 restored=2
+ENTITY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6400 period_days=365 children=0
+COUNT 4
+BODY id=mars name=Mars kind=planet parent=sun orbit_km=227900000 radius_km=3389 period_days=687
+BODY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6400 period_days=365
+BODY id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225
+BODY id=mercury name=Mercury kind=planet parent=sun orbit_km=57900000 radius_km=2439 period_days=88
+OK ROLLBACK steps=1 restored=1
+ENTITY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365 children=0

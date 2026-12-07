@@ -1,0 +1,12 @@
+OK REGISTER cam=cam_a zone=lobby fps=30 conf=6000
+OK REGISTER cam=cam_b zone=lobby fps=25 conf=7500
+OK REGISTER cam=cam_c zone=street fps=24 conf=5000
+OK INGEST cam=cam_a cls=person status=accepted windows=1 count=3
+OK INGEST cam=cam_b cls=car status=accepted windows=1 count=2
+FILTER matched=2
+FEED cam=cam_a zone=lobby fps=30 conf=6000 windows=1 count=3 dwell=45000 motion=12 alerts=0
+FEED cam=cam_b zone=lobby fps=25 conf=7500 windows=1 count=2 dwell=30000 motion=40 alerts=0
+LEADERBOARD metric=count ranked=2
+RANK pos=1 cam=cam_a value=3
+RANK pos=2 cam=cam_b value=2
+REPORT metric=dwell samples=3 total=75000 mean=25000 median=30000 min=0 max=45000 p90=30000 outliers=0

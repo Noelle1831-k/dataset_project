@@ -1,0 +1,13 @@
+INIT size=250 zone=250
+REGISTER id=gun_p team=alpha weapon=pistol hp=100 x=0 y=0
+REGISTER id=gun_s team=alpha weapon=smg hp=100 x=30 y=0
+REGISTER id=gun_r team=beta weapon=rifle hp=80 armor=40 x=0 y=0
+REGISTER id=gun_n team=beta weapon=sniper hp=100 armor=100 x=100 y=0
+ACT id=gun_p action=attack target=gun_r
+ACT id=gun_s action=attack target=gun_n
+ACT id=gun_r action=attack target=gun_p
+ACT id=gun_n action=attack target=gun_s
+ACT id=gun_p action=attack target=gun_r
+ACT id=gun_r action=attack target=gun_n
+QUERY mode=filter status=all sort=hp limit=10
+EXIT

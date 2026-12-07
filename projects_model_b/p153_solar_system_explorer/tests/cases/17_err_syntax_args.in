@@ -1,0 +1,14 @@
+REGISTER id=sol name=Sol kind=star parent=- orbit_km=0 radius_km=10 period_days=0
+REGISTER
+REGISTER id=sun name=Sun kind=star parent=- orbit_km=0 radius_km=1 period_days=0 extra=1
+REGISTER id=sun name=Sun kind=star parent=- orbit_km=0 orbit_km=1 radius_km=1 period_days=0
+REGISTER id=naked name=N
+UPDATE id=sol
+UPDATE id=sol field=id value=sun
+FILTER sort=bogus
+LEADERBOARD metric=radius top=0
+ROLLBACK steps=0
+ROLLBACK steps=1
+NOPE
+EXIT now=1
+EXIT

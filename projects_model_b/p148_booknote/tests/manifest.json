@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p148_booknote",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one book, add two notes, and render report/search."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command workflow with update, remove, and two-step rollback."
+    },
+    {
+      "id": "03_func_register_notes",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_notes.in",
+      "out_file": "cases/03_func_register_notes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Book registration and note placement across several books."
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Atomic book and note updates with recomputed metrics."
+    },
+    {
+      "id": "05_func_remove_policy",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_policy.in",
+      "out_file": "cases/05_func_remove_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise HAS_NOTES policy and successful note/book removal."
+    },
+    {
+      "id": "06_func_search_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_search_filters.in",
+      "out_file": "cases/06_func_search_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conjunctive filters including case-insensitive substring search."
+    },
+    {
+      "id": "07_func_search_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_search_sort.in",
+      "out_file": "cases/07_func_search_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Primary-field ordering with ascending id tie-breaks."
+    },
+    {
+      "id": "08_func_report_global",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_global.in",
+      "out_file": "cases/08_func_report_global.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-book and global integer metric rollups."
+    },
+    {
+      "id": "09_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard.in",
+      "out_file": "cases/09_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard score ordering with a deterministic id tie-break."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reverse replay of add/update/remove history and invalid shortcut."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries and empty journal boundary behavior."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact page/chapter/weight/length and search-limit thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative numbers are rejected without corrupting state."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-field ties, equal book scores, and a full rollback."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early EXIT terminates the loop and suppresses later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank/comment continue paths, recoverable errors, and EOF break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad syntax, missing keys, duplicates, types, fields, and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, policy rejection, over-deep rollback, then clean recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred generated commands over twenty books and 150 notes."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred interleaved add/update/remove/rollback/query commands."
+    }
+  ]
+}

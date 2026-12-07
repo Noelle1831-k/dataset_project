@@ -1,0 +1,11 @@
+REGISTER cam=keep_1 zone=keep fps=30 conf=6000
+REGISTER cam=temp_1 zone=temp fps=30 conf=6000
+INGEST cam=temp_1 cls=person conf=8000 count=4 dwell=22000 motion=6
+REMOVE cam=temp_1
+INGEST cam=temp_1 cls=person conf=8000 count=4 dwell=22000 motion=6
+ROLLBACK n=1
+FILTER
+INGEST cam=temp_1 cls=person conf=8000 count=4 dwell=22000 motion=6
+ROLLBACK n=2
+FILTER
+EXIT

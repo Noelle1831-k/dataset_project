@@ -1,0 +1,12 @@
+REGISTER cam=rank_c zone=rank fps=30 conf=6000
+REGISTER cam=rank_a zone=rank fps=30 conf=6000
+REGISTER cam=rank_b zone=rank fps=30 conf=6000
+INGEST cam=rank_c cls=person conf=8000 count=5 dwell=10000 motion=4
+INGEST cam=rank_a cls=person conf=8000 count=5 dwell=10000 motion=4
+INGEST cam=rank_b cls=person conf=8000 count=5 dwell=10000 motion=4
+INGEST cam=rank_a cls=person conf=8000 count=2 dwell=40000 motion=9
+LEADERBOARD metric=count k=3
+LEADERBOARD metric=dwell k=2
+LEADERBOARD metric=motion k=1
+LEADERBOARD metric=count k=5 cls=bag
+EXIT

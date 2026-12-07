@@ -1,0 +1,14 @@
+OK REGISTER cam=neg_1 zone=neg fps=25 conf=6000
+OK REGISTER cam=odd_1 zone=neg fps=25 conf=6000
+ERR BAD_ARG field=fps
+ERR BAD_ARG field=conf
+ERR BAD_ARG field=conf
+ERR BAD_ARG field=count
+ERR BAD_ARG field=dwell
+OK INGEST cam=neg_1 cls=person status=accepted windows=1 count=0
+ERR BAD_ARG field=n
+OK ROLLBACK n=1 feeds=2 records=2
+FILTER matched=2
+FEED cam=neg_1 zone=neg fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=odd_1 zone=neg fps=25 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+REPORT metric=dwell samples=2 total=0 mean=0 median=0 min=0 max=0 p90=0 outliers=0

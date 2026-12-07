@@ -1,0 +1,14 @@
+OK REGISTER cam=north_1 zone=north fps=30 conf=6500
+OK REGISTER cam=north_2 zone=north fps=30 conf=6500
+ERR DUP_ID cam=north_1
+OK REGISTER cam=south_1 zone=south fps=15 conf=8000
+FILTER matched=2
+FEED cam=north_1 zone=north fps=30 conf=6500 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=north_2 zone=north fps=30 conf=6500 windows=0 count=0 dwell=0 motion=0 alerts=0
+OK REMOVE cam=north_2 windows=0 count=0
+OK REGISTER cam=north_2 zone=north fps=20 conf=7200
+ERR DUP_ID cam=north_2
+FILTER matched=3
+FEED cam=north_1 zone=north fps=30 conf=6500 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=north_2 zone=north fps=20 conf=7200 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=south_1 zone=south fps=15 conf=8000 windows=0 count=0 dwell=0 motion=0 alerts=0

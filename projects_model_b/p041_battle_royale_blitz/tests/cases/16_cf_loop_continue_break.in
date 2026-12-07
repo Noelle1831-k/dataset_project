@@ -1,0 +1,15 @@
+INIT size=100 zone=40
+REGISTER id=loop_a team=alpha weapon=smg hp=100 x=0 y=0
+REGISTER id=loop_b team=alpha weapon=rifle hp=100 x=10 y=0
+REGISTER id=loop_c team=beta weapon=pistol hp=80 x=40 y=0
+ACT id=loop_a action=attack target=loop_b
+ACT id=loop_a action=attack target=loop_c
+ACT id=loop_c action=attack target=loop_a
+QUERY mode=filter team=alpha status=alive sort=hp limit=10
+QUERY mode=filter team=beta status=dead sort=id
+ACT id=loop_a action=heal
+ACT id=loop_b action=attack target=loop_c
+ZONE radius=10 damage=20
+QUERY mode=top top=10 status=all
+QUERY mode=stats
+EXIT

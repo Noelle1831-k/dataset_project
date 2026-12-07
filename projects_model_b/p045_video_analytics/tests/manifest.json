@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p045_video_analytics",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three feeds, filter, ranking and rollup"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, ingest, update, remove workflow"
+    },
+    {
+      "id": "03_func_register_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_lifecycle.in",
+      "out_file": "cases/03_func_register_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate ids and re-registration"
+    },
+    {
+      "id": "04_func_ingest_policy",
+      "tag": "functional",
+      "in_file": "cases/04_func_ingest_policy.in",
+      "out_file": "cases/04_func_ingest_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "threshold acceptance and class aggregation"
+    },
+    {
+      "id": "05_func_ingest_alerts",
+      "tag": "functional",
+      "in_file": "cases/05_func_ingest_alerts.in",
+      "out_file": "cases/05_func_ingest_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "count-spike and dwell alert triggers"
+    },
+    {
+      "id": "06_func_update_config",
+      "tag": "functional",
+      "in_file": "cases/06_func_update_config.in",
+      "out_file": "cases/06_func_update_config.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "configuration updates and validation"
+    },
+    {
+      "id": "07_func_remove_cleanup",
+      "tag": "functional",
+      "in_file": "cases/07_func_remove_cleanup.in",
+      "out_file": "cases/07_func_remove_cleanup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "removal, missing feed and rollback restore"
+    },
+    {
+      "id": "08_func_filter_scan",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_scan.in",
+      "out_file": "cases/08_func_filter_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "combined predicate scans and empty results"
+    },
+    {
+      "id": "09_func_leaderboard_rank",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_rank.in",
+      "out_file": "cases/09_func_leaderboard_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie ordering, k truncation and metric scoping"
+    },
+    {
+      "id": "10_func_report_rollup",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_rollup.in",
+      "out_file": "cases/10_func_report_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean, median, p90 and outlier detection"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty registry and blank-line handling"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive boundary sweeps for every bound"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero values, negatives and rollback zero"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single feed and multi-way id ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command then EXIT short-circuit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating branches, blanks and globals"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax and argument errors with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors, ranges and recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "seeded 500-ingest volume run"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "interleaved create/update/remove/rollback churn"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+OK REGISTER cam=z1_a zone=zone_a fps=30 conf=5000
+OK REGISTER cam=z1_b zone=zone_a fps=30 conf=9000
+OK REGISTER cam=z2_a zone=zone_b fps=25 conf=4000
+OK REGISTER cam=z2_b zone=zone_b fps=25 conf=8000
+OK INGEST cam=z1_a cls=person status=accepted windows=1 count=2
+OK INGEST cam=z1_b cls=car status=accepted windows=1 count=1
+OK INGEST cam=z2_a cls=person status=accepted windows=1 count=3
+OK INGEST cam=z2_b cls=bag status=accepted windows=1 count=2
+FILTER matched=2
+FEED cam=z1_a zone=zone_a fps=30 conf=5000 windows=1 count=2 dwell=90000 motion=5 alerts=0
+FEED cam=z1_b zone=zone_a fps=30 conf=9000 windows=1 count=1 dwell=30000 motion=20 alerts=0
+FILTER matched=1
+FEED cam=z1_a zone=zone_a fps=30 conf=5000 windows=1 count=2 dwell=90000 motion=5 alerts=0
+FILTER matched=2
+FEED cam=z1_a zone=zone_a fps=30 conf=5000 windows=1 count=2 dwell=90000 motion=5 alerts=0
+FEED cam=z2_a zone=zone_b fps=25 conf=4000 windows=1 count=3 dwell=50000 motion=7 alerts=0
+FILTER matched=0

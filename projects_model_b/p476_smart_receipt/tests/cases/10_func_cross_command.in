@@ -1,0 +1,11 @@
+REGISTER id=R170 merchant=Cafe category=FOOD amount=550 date=20240101
+REGISTER id=R171 merchant=Rail category=TRAVEL amount=1500 date=20240102
+REGISTER id=R172 merchant=Ink category=OFFICE amount=250 date=20240103
+FILTER category=FOOD sort=id
+UPDATE id=R171 amount=250
+REMOVE id=R172
+FILTER min=250 max=1500 sort=amount order=desc
+ROLLBACK steps=2
+REPORT
+INSPECT id=R171
+EXIT

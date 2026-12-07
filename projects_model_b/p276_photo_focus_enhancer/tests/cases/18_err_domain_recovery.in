@@ -1,0 +1,13 @@
+METRICS id=absent
+REGISTER id=dup w=1 h=1 base=1
+REGISTER id=dup w=1 h=1 base=1
+REGISTER id=rng w=0 h=4097 base=1001 intensity=101
+REGISTER id=rec w=100 h=100 base=50 intensity=10
+FEED id=rec v=1000,-1000,1000,-1000
+ENHANCE id=rec strength=101
+ROLLBACK id=rec
+ENHANCE id=rec strength=40
+METRICS id=rec
+ROLLBACK id=rec steps=2
+ROLLBACK id=rec
+EXIT

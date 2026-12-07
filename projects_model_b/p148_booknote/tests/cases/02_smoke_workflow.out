@@ -1,0 +1,17 @@
+OK REGISTER id=B1 pages=200
+OK REGISTER id=B2 pages=350
+OK NOTE id=N1 book=B1 chapter=4 chars=5 weight=2
+OK NOTE id=N2 book=B1 chapter=9 chars=4 weight=4
+OK NOTE id=N3 book=B2 chapter=12 chars=5 weight=5
+OK UPDATE id=N1 kind=note
+OK UPDATE id=B2 kind=book
+SEARCH count=3 shown=2
+SNOTE id=N1 book=B1 chapter=4 kind=note chars=5 weight=5
+SNOTE id=N3 book=B2 chapter=12 kind=note chars=5 weight=5
+LEADERBOARD count=2
+RANK rank=1 id=B1 score=2050 notes=2 chars=9
+RANK rank=2 id=B2 score=625 notes=1 chars=5
+OK REMOVE id=N3 kind=note
+OK REMOVE id=B2 kind=book
+OK ROLLBACK steps=2 depth=7 books=2 notes=3
+REPORT books=2 notes=3 chars=14 highlights=1 avg_chars=4 weighted_chars=66 top_book=B1 top_score=2050

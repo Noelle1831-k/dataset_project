@@ -1,0 +1,13 @@
+INIT size=50
+REGISTER id=neg weapon=sniper team=alpha x=-50 y=-50 armor=0 hp=100
+REGISTER id=zero weapon=pistol team=beta x=0 y=0 hp=100 armor=100
+REGISTER id=near weapon=smg team=beta x=-20 y=0 hp=100
+REGISTER id=far weapon=rifle team=alpha x=50 y=50 hp=100
+ACT id=neg action=attack target=zero
+ACT id=zero action=attack target=near
+ACT id=near action=attack target=far
+ACT id=far action=attack target=neg
+ACT id=zero action=move dx=-1 dy=0
+ACT id=zero action=move dx=1 dy=0
+QUERY mode=filter status=all sort=id
+EXIT

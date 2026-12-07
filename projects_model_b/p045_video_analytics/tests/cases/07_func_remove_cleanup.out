@@ -1,0 +1,14 @@
+OK REGISTER cam=keep_1 zone=keep fps=30 conf=6000
+OK REGISTER cam=temp_1 zone=temp fps=30 conf=6000
+OK INGEST cam=temp_1 cls=person status=accepted windows=1 count=4
+OK REMOVE cam=temp_1 windows=1 count=4
+ERR NO_ID cam=temp_1
+OK ROLLBACK n=1 feeds=2 records=3
+FILTER matched=2
+FEED cam=keep_1 zone=keep fps=30 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=temp_1 zone=temp fps=30 conf=6000 windows=1 count=4 dwell=22000 motion=6 alerts=0
+OK INGEST cam=temp_1 cls=person status=accepted windows=2 count=8
+OK ROLLBACK n=2 feeds=2 records=2
+FILTER matched=2
+FEED cam=keep_1 zone=keep fps=30 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0
+FEED cam=temp_1 zone=temp fps=30 conf=6000 windows=0 count=0 dwell=0 motion=0 alerts=0

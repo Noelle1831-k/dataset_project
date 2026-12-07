@@ -1,0 +1,18 @@
+OK REGISTER id=sun
+OK REGISTER id=mercury
+OK REGISTER id=venus
+OK REGISTER id=earth
+OK REGISTER id=mars
+ERR EXISTS
+ERR NOT_FOUND
+OK REGISTER id=child
+ERR CONSTRAINT
+ERR CONSTRAINT
+ERR CONSTRAINT
+OK UPDATE id=earth field=name value=Earth2
+OK REMOVE id=child
+OK REMOVE id=earth
+OK ROLLBACK steps=2 restored=2
+ENTITY id=earth name=Earth2 kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365 children=1
+COUNT 1
+BODY id=child name=Child kind=moon parent=earth orbit_km=1 radius_km=1 period_days=1

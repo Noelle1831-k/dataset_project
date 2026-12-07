@@ -1,0 +1,16 @@
+REGISTER id=B1 title=TB1 author=AB1 pages=20 topic=ref
+NOTE id=N1 book=B1 chapter=2 text=keep kind=note weight=3
+REMOVE id=B1
+REMOVE id=N9
+UPDATE id=N9 text=x
+REPORT book=B9
+SEARCH book=B9
+ROLLBACK steps=9
+ROLLBACK steps=99
+ROLLBACK steps=2
+REMOVE id=B1
+ROLLBACK
+REGISTER id=B2 title=Recovered author=Author pages=30
+NOTE id=N2 book=B2 chapter=30 text=ok kind=highlight weight=5
+REPORT book=B2
+EXIT

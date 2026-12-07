@@ -1,0 +1,15 @@
+REGISTER id=sun name=Sun kind=star parent=- orbit_km=0 radius_km=696340 period_days=0
+REGISTER id=mercury name=Mercury kind=planet parent=sun orbit_km=57900000 radius_km=2439 period_days=88
+REGISTER id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225
+REGISTER id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365
+REGISTER id=mars name=Mars kind=planet parent=sun orbit_km=227900000 radius_km=3389 period_days=687
+REGISTER id=moon name=Moon kind=moon parent=earth orbit_km=384400 radius_km=1737 period_days=27
+REGISTER id=phobos name=Phobos kind=moon parent=mars orbit_km=9376 radius_km=11 period_days=1
+REGISTER id=deimos name=Deimos kind=moon parent=mars orbit_km=23463 radius_km=6 period_days=2
+REGISTER id=ceres name=Ceres kind=dwarf parent=sun orbit_km=413700000 radius_km=473 period_days=1682
+FILTER
+FILTER kind=moon sort=radius order=asc
+FILTER parent=mars sort=name order=desc
+FILTER kind=planet parent=sun sort=period order=desc limit=2
+FILTER kind=none
+EXIT

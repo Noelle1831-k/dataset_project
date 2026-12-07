@@ -1,0 +1,92 @@
+REGISTER cam=churn_00 zone=c_a fps=25 conf=5000
+REGISTER cam=churn_01 zone=c_b fps=25 conf=5000
+REGISTER cam=churn_02 zone=c_c fps=25 conf=5000
+REGISTER cam=churn_03 zone=c_a fps=25 conf=5000
+REGISTER cam=churn_04 zone=c_b fps=25 conf=5000
+REGISTER cam=churn_05 zone=c_c fps=25 conf=5000
+REGISTER cam=churn_06 zone=c_a fps=25 conf=5000
+REGISTER cam=churn_07 zone=c_b fps=25 conf=5000
+INGEST cam=churn_00 cls=person conf=2279 count=8 dwell=85139 motion=59
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=person conf=4000 count=9 dwell=101000 motion=6
+FILTER zone=c_a
+LEADERBOARD metric=dwell k=6 zone=c_b
+ROLLBACK n=2
+REPORT metric=count cls=bag
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_c fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=bag conf=6396 count=1 dwell=109677 motion=53
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=bag conf=4000 count=8 dwell=105000 motion=6
+FILTER zone=c_c
+LEADERBOARD metric=dwell k=6 zone=c_a
+ROLLBACK n=1
+REPORT metric=count cls=car
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_b fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=car conf=8877 count=8 dwell=8278 motion=64
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=car conf=4000 count=7 dwell=109000 motion=6
+FILTER zone=c_b
+LEADERBOARD metric=dwell k=6 zone=c_c
+ROLLBACK n=3
+REPORT metric=count cls=person
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_a fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=person conf=8869 count=7 dwell=116636 motion=25
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=person conf=4000 count=9 dwell=113000 motion=6
+FILTER zone=c_a
+LEADERBOARD metric=dwell k=6 zone=c_b
+ROLLBACK n=2
+REPORT metric=count cls=bag
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_c fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=bag conf=4448 count=12 dwell=130136 motion=11
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=bag conf=4000 count=8 dwell=117000 motion=6
+FILTER zone=c_c
+LEADERBOARD metric=dwell k=6 zone=c_a
+ROLLBACK n=1
+REPORT metric=count cls=car
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_b fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=car conf=7355 count=8 dwell=45110 motion=32
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=car conf=4000 count=7 dwell=121000 motion=6
+FILTER zone=c_b
+LEADERBOARD metric=dwell k=6 zone=c_c
+ROLLBACK n=3
+REPORT metric=count cls=person
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_a fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=person conf=4971 count=6 dwell=66899 motion=1
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=person conf=4000 count=9 dwell=125000 motion=6
+FILTER zone=c_a
+LEADERBOARD metric=dwell k=6 zone=c_b
+ROLLBACK n=2
+REPORT metric=count cls=bag
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_c fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+INGEST cam=churn_00 cls=bag conf=3138 count=0 dwell=59182 motion=52
+UPDATE cam=churn_01 key=fps value=21
+INGEST cam=churn_02 cls=bag conf=4000 count=8 dwell=129000 motion=6
+FILTER zone=c_c
+LEADERBOARD metric=dwell k=6 zone=c_a
+ROLLBACK n=1
+REPORT metric=count cls=car
+REMOVE cam=churn_06
+REGISTER cam=churn_06 zone=c_b fps=25 conf=6000
+INGEST cam=churn_07 cls=car conf=5000 count=2 dwell=25000 motion=3
+FILTER
+ROLLBACK n=2
+REPORT metric=motion
+EXIT

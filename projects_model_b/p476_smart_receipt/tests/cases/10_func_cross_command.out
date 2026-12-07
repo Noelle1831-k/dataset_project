@@ -1,0 +1,14 @@
+OK REGISTER R170
+OK REGISTER R171
+OK REGISTER R172
+REC id=R170 merchant=Cafe category=FOOD amount=5.50 date=20240101
+OK UPDATE R171
+OK REMOVE R172
+REC id=R170 merchant=Cafe category=FOOD amount=5.50 date=20240101
+REC id=R171 merchant=Rail category=TRAVEL amount=2.50 date=20240102
+OK ROLLBACK 2
+SUMMARY count=3 total=23.00 mean=7.66 median=5.50 p90=15.00
+CATEGORY FOOD count=1 total=5.50 bps=2391
+CATEGORY TRAVEL count=1 total=15.00 bps=6521
+CATEGORY OFFICE count=1 total=2.50 bps=1086
+REC id=R171 merchant=Rail category=TRAVEL amount=15.00 date=20240102

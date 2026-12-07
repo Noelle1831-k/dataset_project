@@ -1,0 +1,15 @@
+REGISTER cam=dup_1 zone=dup fps=25 conf=6000
+REGISTER cam=dup_1 zone=dup fps=25 conf=6000
+UPDATE cam=ghost_1 key=fps value=30
+REMOVE cam=ghost_1
+ROLLBACK n=1
+ROLLBACK n=1000
+LEADERBOARD metric=width k=3
+LEADERBOARD metric=count k=0
+REPORT metric=speed
+INGEST cam=dup_1 cls=person conf=6500 count=2 dwell=8000 motion=3
+ROLLBACK n=2
+FILTER
+REGISTER cam=dup_1 zone=dup fps=25 conf=6000
+REPORT metric=count
+EXIT

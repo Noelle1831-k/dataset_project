@@ -1,0 +1,10 @@
+REGISTER id=closeup w=800 h=800 base=300
+REGISTER id=landscape w=1920 h=1080 base=150 intensity=40
+FEED id=closeup v=5,-10,60,-20,15
+FEED id=landscape v=-80,0,0,0,80,0,0
+ENHANCE id=closeup strength=80
+METRICS id=landscape
+FILTER key=score min=0 order=desc
+ROLLBACK id=closeup
+FILTER key=score min=0 order=asc limit=1
+EXIT

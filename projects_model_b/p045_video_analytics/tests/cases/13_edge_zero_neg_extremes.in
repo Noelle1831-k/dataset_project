@@ -1,0 +1,13 @@
+REGISTER cam=neg_1 zone=neg fps=25 conf=6000
+REGISTER cam=odd_1 zone=neg fps=25 conf=6000
+UPDATE cam=neg_1 key=fps value=-1
+UPDATE cam=neg_1 key=conf value=-5
+INGEST cam=neg_1 cls=person conf=-3 count=4 dwell=10000 motion=2
+INGEST cam=neg_1 cls=person conf=8000 count=-2 dwell=10000 motion=2
+INGEST cam=neg_1 cls=person conf=8000 count=4 dwell=-60000 motion=2
+INGEST cam=neg_1 cls=person conf=8000 count=0 dwell=0 motion=0
+ROLLBACK n=0
+ROLLBACK n=1
+FILTER zone=neg
+REPORT metric=dwell
+EXIT

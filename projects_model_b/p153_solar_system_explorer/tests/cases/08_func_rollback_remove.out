@@ -1,0 +1,18 @@
+OK REGISTER id=sun
+OK REGISTER id=mercury
+OK REGISTER id=venus
+OK REGISTER id=earth
+OK REGISTER id=mars
+OK REGISTER id=moon
+OK REMOVE id=moon
+OK REMOVE id=mars
+COUNT 3
+BODY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365
+BODY id=mercury name=Mercury kind=planet parent=sun orbit_km=57900000 radius_km=2439 period_days=88
+BODY id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225
+OK ROLLBACK steps=1 restored=1
+ENTITY id=mars name=Mars kind=planet parent=sun orbit_km=227900000 radius_km=3389 period_days=687 children=0
+OK ROLLBACK steps=1 restored=1
+ENTITY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365 children=1
+OK ROLLBACK steps=1 restored=1
+ENTITY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365 children=0

@@ -1,0 +1,14 @@
+REGISTER id=safe name=Safe
+REGISTER id=safe name=Again
+RECORD team=safe goals=2 assists=0 shots=2 possession=55
+RECORD team=safe goals=3 assists=0 shots=1 possession=55
+UPDATE team=safe game=1 field=shots value=1
+REMOVE team=safe game=9
+ROLLBACK steps=99
+RECORD team=safe goals=1 assists=2 shots=4 possession=51
+UPDATE team=safe game=2 field=assists value=4
+REPORT team=safe
+RANK metric=goals top=3
+ROLLBACK steps=2
+REPORT team=safe
+EXIT

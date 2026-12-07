@@ -1,0 +1,21 @@
+OK REGISTER id=sun
+OK REGISTER id=mercury
+OK REGISTER id=venus
+OK REGISTER id=earth
+OK REGISTER id=mars
+OK UPDATE id=earth field=radius_km value=6372
+ENTITY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6372 period_days=365 children=0
+COUNT 3
+RANK 1 id=mars name=Mars orbit=227900000
+RANK 2 id=earth name=Earth orbit=149600000
+RANK 3 id=venus name=Venus orbit=108200000
+STATS metric=orbit count=5 total=543600000 mean=108720000 median=108200000 p90=227900000 min=0 max=227900000
+OK ROLLBACK steps=1 restored=1
+ENTITY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365 children=0
+OK REMOVE id=mars
+OK ROLLBACK steps=1 restored=1
+COUNT 4
+BODY id=earth name=Earth kind=planet parent=sun orbit_km=149600000 radius_km=6371 period_days=365
+BODY id=mars name=Mars kind=planet parent=sun orbit_km=227900000 radius_km=3389 period_days=687
+BODY id=mercury name=Mercury kind=planet parent=sun orbit_km=57900000 radius_km=2439 period_days=88
+BODY id=venus name=Venus kind=planet parent=sun orbit_km=108200000 radius_km=6051 period_days=225

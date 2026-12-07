@@ -1,0 +1,21 @@
+OK REGISTER cam=solo_1 zone=solo fps=30 conf=6000
+OK INGEST cam=solo_1 cls=person status=accepted windows=1 count=4
+LEADERBOARD metric=count ranked=1
+RANK pos=1 cam=solo_1 value=4
+LEADERBOARD metric=motion ranked=1
+RANK pos=1 cam=solo_1 value=6
+REPORT metric=count samples=1 total=4 mean=4 median=4 min=4 max=4 p90=4 outliers=0
+OK REGISTER cam=tie_a zone=tie fps=30 conf=5000
+OK REGISTER cam=tie_b zone=tie fps=30 conf=5000
+OK REGISTER cam=tie_c zone=tie fps=30 conf=5000
+OK REGISTER cam=tie_d zone=tie fps=30 conf=5000
+OK INGEST cam=tie_a cls=person status=accepted windows=1 count=3
+OK INGEST cam=tie_b cls=person status=accepted windows=1 count=3
+OK INGEST cam=tie_c cls=person status=accepted windows=1 count=3
+OK INGEST cam=tie_d cls=person status=accepted windows=1 count=3
+LEADERBOARD metric=count ranked=4
+RANK pos=1 cam=solo_1 value=4
+RANK pos=2 cam=tie_a value=3
+RANK pos=3 cam=tie_b value=3
+RANK pos=4 cam=tie_c value=3
+REPORT metric=count samples=5 total=16 mean=3 median=3 min=3 max=4 p90=3 outliers=0

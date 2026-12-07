@@ -1,0 +1,458 @@
+OK ADD id=churn01
+OK UPDATE id=churn01 changed=2
+FILTER count=1
+ROW id=churn01 dest=Churn01 year=2021 status=past days=2 cost=1234 rating=999 activity=city photos=1
+OK ADD id=churn02
+OK UPDATE id=churn02 changed=2
+FILTER count=2
+ROW id=churn02 dest=Churn02 year=2022 status=past days=3 cost=2468 rating=1998 activity=nature photos=2
+ROW id=churn01 dest=Churn01 year=2021 status=past days=2 cost=1234 rating=999 activity=city photos=1
+OK REMOVE id=churn02
+OK ADD id=churn03
+OK UPDATE id=churn03 changed=2
+FILTER count=2
+ROW id=churn03 dest=Churn03 year=2023 status=past days=4 cost=3702 rating=2997 activity=food photos=3
+ROW id=churn01 dest=Churn01 year=2021 status=past days=2 cost=1234 rating=999 activity=city photos=1
+OK ROLLBACK steps=1
+OK ADD id=churn04
+OK UPDATE id=churn04 changed=2
+FILTER count=3
+ROW id=churn04 dest=Churn04 year=2024 status=past days=5 cost=4936 rating=3996 activity=culture photos=4
+ROW id=churn01 dest=Churn01 year=2021 status=past days=2 cost=1234 rating=999 activity=city photos=1
+ROW id=churn03 dest=Churn03 year=2023 status=past days=4 cost=3702 rating=531 activity=food photos=3
+OK REMOVE id=churn04
+LEADERBOARD key=cost count=2
+RANK rank=1 id=churn03 cost=3702
+RANK rank=2 id=churn01 cost=1234
+OK ADD id=churn05
+OK UPDATE id=churn05 changed=2
+FILTER count=3
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+ROW id=churn01 dest=Churn01 year=2021 status=past days=2 cost=1234 rating=999 activity=city photos=1
+ROW id=churn03 dest=Churn03 year=2023 status=past days=4 cost=3702 rating=531 activity=food photos=3
+REPORT scope=all count=3 total_days=12 total_cost=11106 avg_rating=2175 median_rating=999 p90_rating=4995 outliers=0
+OK ADD id=churn06
+OK UPDATE id=churn06 changed=2
+FILTER count=3
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+ROW id=churn01 dest=Churn01 year=2021 status=past days=2 cost=1234 rating=999 activity=city photos=1
+OK REMOVE id=churn06
+OK ROLLBACK steps=1
+OK ADD id=churn07
+OK UPDATE id=churn07 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+OK ADD id=churn08
+OK UPDATE id=churn08 changed=2
+FILTER count=3
+ROW id=churn08 dest=Churn08 year=2028 status=future days=9 cost=9872 rating=7992 activity=food photos=8
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+OK REMOVE id=churn08
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn07 cost=8638
+RANK rank=2 id=churn06 cost=7404
+RANK rank=3 id=churn05 cost=6170
+RANK rank=4 id=churn03 cost=3702
+RANK rank=5 id=churn01 cost=1234
+OK ADD id=churn09
+OK UPDATE id=churn09 changed=2
+FILTER count=3
+ROW id=churn09 dest=Churn00 year=2029 status=future days=10 cost=11106 rating=8991 activity=culture photos=9
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+OK ROLLBACK steps=1
+OK ADD id=churn10
+OK UPDATE id=churn10 changed=2
+FILTER count=3
+ROW id=churn10 dest=Churn01 year=2030 status=future days=11 cost=12340 rating=9990 activity=beach photos=10
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+OK REMOVE id=churn10
+REPORT scope=all count=6 total_days=37 total_cost=38254 avg_rating=3517 median_rating=1593 p90_rating=6993 outliers=0
+OK ADD id=churn11
+OK UPDATE id=churn11 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+OK ADD id=churn12
+OK UPDATE id=churn12 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+OK REMOVE id=churn12
+OK ROLLBACK steps=1
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn12 cost=14808
+RANK rank=2 id=churn11 cost=13574
+RANK rank=3 id=churn09 cost=11106
+RANK rank=4 id=churn07 cost=8638
+RANK rank=5 id=churn06 cost=7404
+OK ADD id=churn13
+OK UPDATE id=churn13 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+OK ADD id=churn14
+OK UPDATE id=churn14 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+OK REMOVE id=churn14
+OK ADD id=churn15
+OK UPDATE id=churn15 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn05 dest=Churn05 year=2025 status=past days=6 cost=6170 rating=4995 activity=beach photos=5
+OK ROLLBACK steps=1
+REPORT scope=all count=10 total_days=92 total_cost=101188 avg_rating=2972 median_rating=1987 p90_rating=5994 outliers=0
+OK ADD id=churn16
+OK UPDATE id=churn16 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+ROW id=churn16 dest=Churn07 year=2025 status=past days=17 cost=19744 rating=5983 activity=city photos=16
+OK REMOVE id=churn16
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn15 cost=18510
+RANK rank=2 id=churn13 cost=16042
+RANK rank=3 id=churn12 cost=14808
+RANK rank=4 id=churn11 cost=13574
+RANK rank=5 id=churn09 cost=11106
+OK ADD id=churn17
+OK UPDATE id=churn17 changed=2
+FILTER count=3
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn17 dest=Churn08 year=2026 status=future days=18 cost=20978 rating=6982 activity=nature photos=17
+ROW id=churn06 dest=Churn06 year=2026 status=future days=7 cost=7404 rating=5994 activity=city photos=6
+OK ADD id=churn18
+OK UPDATE id=churn18 changed=2
+FILTER count=3
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+ROW id=churn17 dest=Churn08 year=2026 status=future days=18 cost=20978 rating=6982 activity=nature photos=17
+OK REMOVE id=churn18
+OK ROLLBACK steps=1
+OK ADD id=churn19
+OK UPDATE id=churn19 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK ADD id=churn20
+OK UPDATE id=churn20 changed=2
+FILTER count=3
+ROW id=churn20 dest=Churn02 year=2029 status=future days=1 cost=24680 rating=9979 activity=beach photos=20
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+OK REMOVE id=churn20
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn19 cost=23446
+RANK rank=2 id=churn18 cost=22212
+RANK rank=3 id=churn17 cost=20978
+RANK rank=4 id=churn15 cost=18510
+RANK rank=5 id=churn13 cost=16042
+REPORT scope=all count=13 total_days=149 total_cost=167824 avg_rating=4128 median_rating=2986 p90_rating=7981 outliers=0
+OK ADD id=churn21
+OK UPDATE id=churn21 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK ROLLBACK steps=1
+OK ADD id=churn22
+OK UPDATE id=churn22 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK REMOVE id=churn22
+OK ADD id=churn23
+OK UPDATE id=churn23 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK ADD id=churn24
+OK UPDATE id=churn24 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK REMOVE id=churn24
+OK ROLLBACK steps=1
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn24 cost=29616
+RANK rank=2 id=churn23 cost=28382
+RANK rank=3 id=churn21 cost=25914
+RANK rank=4 id=churn19 cost=23446
+RANK rank=5 id=churn18 cost=22212
+OK ADD id=churn25
+OK UPDATE id=churn25 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+REPORT scope=all count=17 total_days=166 total_cost=282586 avg_rating=4076 median_rating=3717 p90_rating=7981 outliers=0
+OK ADD id=churn26
+OK UPDATE id=churn26 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK REMOVE id=churn26
+OK ADD id=churn27
+OK UPDATE id=churn27 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn07 dest=Churn07 year=2027 status=future days=8 cost=8638 rating=6993 activity=nature photos=7
+OK ROLLBACK steps=1
+OK ADD id=churn28
+OK UPDATE id=churn28 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+ROW id=churn28 dest=Churn01 year=2026 status=future days=9 cost=34552 rating=7970 activity=food photos=28
+OK REMOVE id=churn28
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn27 cost=33318
+RANK rank=2 id=churn25 cost=30850
+RANK rank=3 id=churn24 cost=29616
+RANK rank=4 id=churn23 cost=28382
+RANK rank=5 id=churn21 cost=25914
+OK ADD id=churn29
+OK UPDATE id=churn29 changed=2
+FILTER count=3
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+ROW id=churn18 dest=Churn00 year=2027 status=future days=19 cost=22212 rating=7981 activity=food photos=18
+OK ADD id=churn30
+OK UPDATE id=churn30 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn30
+OK ROLLBACK steps=1
+REPORT scope=all count=20 total_days=195 total_cost=388710 avg_rating=4650 median_rating=3974 p90_rating=8969 outliers=1
+OK ADD id=churn31
+OK UPDATE id=churn31 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ADD id=churn32
+OK UPDATE id=churn32 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn32
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn31 cost=38254
+RANK rank=2 id=churn30 cost=37020
+RANK rank=3 id=churn29 cost=35786
+RANK rank=4 id=churn27 cost=33318
+RANK rank=5 id=churn25 cost=30850
+OK ADD id=churn33
+OK UPDATE id=churn33 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ROLLBACK steps=1
+OK ADD id=churn34
+OK UPDATE id=churn34 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn34
+OK ADD id=churn35
+OK UPDATE id=churn35 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+REPORT scope=all count=23 total_days=237 total_cost=510876 avg_rating=4556 median_rating=4779 p90_rating=8969 outliers=1
+OK ADD id=churn36
+OK UPDATE id=churn36 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn36
+OK ROLLBACK steps=1
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn36 cost=44424
+RANK rank=2 id=churn35 cost=43190
+RANK rank=3 id=churn33 cost=40722
+RANK rank=4 id=churn31 cost=38254
+RANK rank=5 id=churn30 cost=37020
+OK ADD id=churn37
+OK UPDATE id=churn37 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ADD id=churn38
+OK UPDATE id=churn38 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn38
+OK ADD id=churn39
+OK UPDATE id=churn39 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ROLLBACK steps=1
+OK ADD id=churn40
+OK UPDATE id=churn40 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn40 dest=Churn04 year=2027 status=future days=1 cost=49360 rating=9957 activity=beach photos=40
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+OK REMOVE id=churn40
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn39 cost=48126
+RANK rank=2 id=churn37 cost=45658
+RANK rank=3 id=churn36 cost=44424
+RANK rank=4 id=churn35 cost=43190
+RANK rank=5 id=churn33 cost=40722
+REPORT scope=all count=26 total_days=292 total_cost=649084 avg_rating=4792 median_rating=4962 p90_rating=8969 outliers=1
+OK ADD id=churn41
+OK UPDATE id=churn41 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ADD id=churn42
+OK UPDATE id=churn42 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn42
+OK ROLLBACK steps=1
+OK ADD id=churn43
+OK UPDATE id=churn43 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ADD id=churn44
+OK UPDATE id=churn44 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn44
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn43 cost=53062
+RANK rank=2 id=churn42 cost=51828
+RANK rank=3 id=churn41 cost=50594
+RANK rank=4 id=churn39 cost=48126
+RANK rank=5 id=churn37 cost=45658
+OK ADD id=churn45
+OK UPDATE id=churn45 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ROLLBACK steps=1
+REPORT scope=all count=30 total_days=307 total_cost=860098 avg_rating=4614 median_rating=4779 p90_rating=7981 outliers=1
+OK ADD id=churn46
+OK UPDATE id=churn46 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn46
+OK ADD id=churn47
+OK UPDATE id=churn47 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ADD id=churn48
+OK UPDATE id=churn48 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK REMOVE id=churn48
+OK ROLLBACK steps=1
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn48 cost=59232
+RANK rank=2 id=churn47 cost=57998
+RANK rank=3 id=churn45 cost=55530
+RANK rank=4 id=churn43 cost=53062
+RANK rank=5 id=churn42 cost=51828
+OK ADD id=churn49
+OK UPDATE id=churn49 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ADD id=churn50
+OK UPDATE id=churn50 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn50 dest=Churn05 year=2026 status=future days=11 cost=61700 rating=9946 activity=beach photos=50
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+OK REMOVE id=churn50
+REPORT scope=all count=33 total_days=334 total_cost=1037794 avg_rating=4917 median_rating=4973 p90_rating=8947 outliers=1
+OK ADD id=churn51
+OK UPDATE id=churn51 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+ROW id=churn29 dest=Churn02 year=2027 status=future days=10 cost=35786 rating=8969 activity=culture photos=29
+OK ROLLBACK steps=1
+OK ADD id=churn52
+OK UPDATE id=churn52 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn51 dest=Churn06 year=2027 status=future days=12 cost=62934 rating=9027 activity=city photos=51
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+OK REMOVE id=churn52
+LEADERBOARD key=cost count=5
+RANK rank=1 id=churn51 cost=62934
+RANK rank=2 id=churn49 cost=60466
+RANK rank=3 id=churn48 cost=59232
+RANK rank=4 id=churn47 cost=57998
+RANK rank=5 id=churn45 cost=55530
+OK ADD id=churn53
+OK UPDATE id=churn53 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn51 dest=Churn06 year=2027 status=future days=12 cost=62934 rating=9027 activity=city photos=51
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+OK ADD id=churn54
+OK UPDATE id=churn54 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn51 dest=Churn06 year=2027 status=future days=12 cost=62934 rating=9027 activity=city photos=51
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+OK REMOVE id=churn54
+OK ROLLBACK steps=1
+OK ADD id=churn55
+OK UPDATE id=churn55 changed=2
+FILTER count=3
+ROW id=churn30 dest=Churn03 year=2028 status=future days=11 cost=37020 rating=9968 activity=beach photos=30
+ROW id=churn51 dest=Churn06 year=2027 status=future days=12 cost=62934 rating=9027 activity=city photos=51
+ROW id=churn19 dest=Churn01 year=2028 status=future days=20 cost=23446 rating=8980 activity=culture photos=19
+REPORT scope=all count=37 total_days=391 total_cost=1300636 avg_rating=4949 median_rating=4962 p90_rating=8969 outliers=2
+BYE

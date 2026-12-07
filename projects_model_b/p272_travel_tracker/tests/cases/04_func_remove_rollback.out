@@ -1,0 +1,17 @@
+OK ADD id=x1
+OK ADD id=x2
+OK ADD id=x3
+OK REMOVE id=x2
+OK ROLLBACK steps=1
+FILTER count=3
+ROW id=x1 dest=Quito year=2020 status=past days=7 cost=45000 rating=7600 activity=nature photos=4
+ROW id=x2 dest=Delhi year=2023 status=past days=5 cost=55000 rating=8100 activity=food photos=8
+ROW id=x3 dest=Lima year=2027 status=future days=9 cost=95000 rating=8700 activity=city photos=11
+OK REMOVE id=x1
+OK REMOVE id=x3
+OK ROLLBACK steps=2
+FILTER count=3
+ROW id=x1 dest=Quito year=2020 status=past days=7 cost=45000 rating=7600 activity=nature photos=4
+ROW id=x2 dest=Delhi year=2023 status=past days=5 cost=55000 rating=8100 activity=food photos=8
+ROW id=x3 dest=Lima year=2027 status=future days=9 cost=95000 rating=8700 activity=city photos=11
+REPORT scope=all count=3 total_days=21 total_cost=195000 avg_rating=8133 median_rating=8100 p90_rating=8700 outliers=0

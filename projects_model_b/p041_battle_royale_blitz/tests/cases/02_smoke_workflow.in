@@ -1,0 +1,15 @@
+INIT size=200 zone=150
+REGISTER id=apex team=alpha weapon=sniper hp=140 armor=35 x=-20 y=5 kits=2
+REGISTER id=bolt team=alpha weapon=smg hp=100 armor=15 x=5 y=5
+REGISTER id=cteam team=beta weapon=rifle hp=110 armor=25 x=40 y=-10
+REGISTER id=drift team=beta weapon=pistol hp=70 armor=0 x=200 y=200
+ACT id=apex action=attack target=cteam
+ACT id=cteam action=attack target=apex
+ZONE radius=100 damage=12
+ACT id=drift action=heal
+ACT id=bolt action=retire
+QUERY mode=top top=4
+ROLLBACK steps=2
+QUERY mode=stats
+QUERY mode=filter status=all sort=score limit=5
+EXIT

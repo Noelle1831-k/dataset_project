@@ -1,0 +1,21 @@
+OK REGISTER id=x
+OK REGISTER id=y
+OK RECORD team=x game=1
+OK RECORD team=y game=1
+OK UPDATE team=x game=1 field=shots
+OK UPDATE team=x game=1 field=goals
+RANK metric=score count=2
+RANK rank=1 team=y value=6000 score=6000 games=1 grade=STRONG
+RANK rank=2 team=x value=5495 score=5495 games=1 grade=STRONG
+OK ROLLBACK steps=2 teams=2
+RANK metric=score count=2
+RANK rank=1 team=y value=6000 score=6000 games=1 grade=STRONG
+RANK rank=2 team=x value=4815 score=4815 games=1 grade=SOLID
+OK REMOVE team=y game=1
+REPORT teams=2
+TEAM id=x name=Xray games=1 score=4815 grade=SOLID
+TEAM id=y name=Yankee games=0 score=0 grade=WEAK
+OK ROLLBACK steps=3 teams=2
+REPORT teams=2
+TEAM id=x name=Xray games=0 score=0 grade=WEAK
+TEAM id=y name=Yankee games=0 score=0 grade=WEAK

@@ -1,0 +1,11 @@
+ADD id=x1 dest=Quito year=2020 days=7 cost=45000 rating=7600 activity=nature photos=4
+ADD id=x2 dest=Delhi year=2023 days=5 cost=55000 rating=8100 activity=food photos=8
+ADD id=x3 dest=Lima year=2027 days=9 cost=95000 rating=8700 activity=city photos=11
+REMOVE id=x2
+ROLLBACK
+FILTER sort=id
+REMOVE id=x1
+REMOVE id=x3
+ROLLBACK steps=2
+FILTER
+REPORT

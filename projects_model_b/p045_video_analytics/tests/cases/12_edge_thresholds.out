@@ -1,0 +1,19 @@
+OK REGISTER cam=t_low zone=edge fps=1 conf=0
+OK REGISTER cam=t_high zone=edge fps=120 conf=10000
+OK INGEST cam=t_low cls=person status=accepted windows=1 count=0
+ERR BAD_ARG field=conf
+OK INGEST cam=t_high cls=person status=accepted windows=1 count=8
+ALERT cam=t_high code=COUNT_SPIKE value=8
+ALERT cam=t_high code=DWELL_LONG value=120000
+ERR BAD_ARG field=conf
+ERR BAD_ARG field=count
+OK INGEST cam=t_high cls=person status=rejected rejected=1
+LEADERBOARD metric=count ranked=1
+RANK pos=1 cam=t_high value=8
+LEADERBOARD metric=count ranked=1
+RANK pos=1 cam=t_high value=8
+ERR BAD_ARG field=k
+OK ROLLBACK n=1 feeds=2 records=4
+FILTER matched=2
+FEED cam=t_high zone=edge fps=120 conf=10000 windows=1 count=8 dwell=120000 motion=10 alerts=2
+FEED cam=t_low zone=edge fps=1 conf=0 windows=1 count=0 dwell=0 motion=0 alerts=0

@@ -1,0 +1,11 @@
+ADD id=t1 dest=Oslo year=2022 days=4 cost=70000 rating=8200 activity=nature photos=3
+ADD id=t2 dest=Rome year=2026 days=7 cost=110000 rating=9100 activity=food photos=12
+ADD id=t3 dest=Bali year=2025 days=10 cost=90000 rating=8900 activity=beach photos=18
+FILTER activity=nature sort=rating order=desc
+UPDATE id=t2 days=9 photos=15
+ROLLBACK steps=1
+FILTER sort=id
+REPORT scope=all
+REMOVE id=t1
+LEADERBOARD key=cost top=2
+EXIT

@@ -1,0 +1,13 @@
+REGISTER cam=bad1 zone=lobby fps=30
+REGISTER cam=bad2 zone=lobby fps=30 conf=6000 extra=1
+REGISTER cam=bad3 zone=lobby fps=30 conf=6000 cam=dup
+REGISTER cam=bad4 zone=lobby fps=thirty conf=6000
+REGISTER cam=bad5 zone=lobby fps=+30 conf=6000
+REGISTER CAM=bad6 zone=lobby fps=30 conf=6000
+UPDATE cam=ghost key=fps value=30
+FILTER zone
+REPORT metric=conf
+REGISTER cam=good1 zone=lobby fps=30 conf=6000
+INGEST cam=good1 cls=person conf=7000 count=3 dwell=15000 motion=4
+FILTER zone=lobby
+EXIT

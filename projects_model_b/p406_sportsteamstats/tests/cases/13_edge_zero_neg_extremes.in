@@ -1,0 +1,13 @@
+REGISTER id=zero name=Zero
+RECORD team=zero goals=-1 assists=0 shots=0 possession=0
+RECORD team=zero goals=100 assists=0 shots=100 possession=100
+RECORD team=zero goals=99 assists=99 shots=99 possession=100
+RECORD team=zero goals=0 assists=-5 shots=1 possession=101
+UPDATE team=zero game=1 field=possession value=-1
+UPDATE team=zero game=1 field=shots value=1000
+ROLLBACK steps=0
+ROLLBACK steps=-2
+RECORD team=zero goals=0 assists=0 shots=0 possession=100
+REPORT team=zero
+RANK metric=shots top=1
+EXIT

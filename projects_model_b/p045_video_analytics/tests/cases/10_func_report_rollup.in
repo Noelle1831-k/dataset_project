@@ -1,0 +1,12 @@
+REGISTER cam=r1 zone=roll fps=30 conf=6000
+REGISTER cam=r2 zone=roll fps=30 conf=6000
+REGISTER cam=r3 zone=roll fps=30 conf=6000
+REGISTER cam=r4 zone=roll fps=30 conf=6000
+INGEST cam=r1 cls=person conf=8000 count=1 dwell=10000 motion=1
+INGEST cam=r2 cls=person conf=8000 count=1 dwell=20000 motion=1
+INGEST cam=r3 cls=person conf=8000 count=1 dwell=30000 motion=1
+INGEST cam=r4 cls=person conf=8000 count=1 dwell=90000 motion=1
+REPORT metric=dwell
+REPORT metric=count
+REPORT metric=motion cls=car
+EXIT

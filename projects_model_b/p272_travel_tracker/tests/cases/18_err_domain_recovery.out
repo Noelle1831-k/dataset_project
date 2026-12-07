@@ -1,0 +1,14 @@
+OK ADD id=g1
+ERR EXISTS
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR EMPTY
+ERR BAD_ARG
+ERR RANGE
+OK ADD id=g2
+FILTER count=2
+ROW id=g1 dest=Geneva year=2024 status=past days=4 cost=4000 rating=4000 activity=city photos=4
+ROW id=g2 dest=Gyor year=2026 status=future days=2 cost=2000 rating=8000 activity=food photos=0
+OK ROLLBACK steps=2
+FILTER count=0
+REPORT scope=all count=0 total_days=0 total_cost=0 avg_rating=0 median_rating=0 p90_rating=0 outliers=0

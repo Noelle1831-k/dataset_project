@@ -1,0 +1,10 @@
+OK REGISTER cam=lobby_1 zone=lobby fps=30 conf=7000
+OK INGEST cam=lobby_1 cls=person status=accepted windows=1 count=2
+OK INGEST cam=lobby_1 cls=person status=rejected rejected=1
+OK UPDATE cam=lobby_1 key=conf value=5000
+OK INGEST cam=lobby_1 cls=person status=accepted windows=2 count=11
+ALERT cam=lobby_1 code=COUNT_SPIKE value=9
+ALERT cam=lobby_1 code=DWELL_LONG value=130000
+OK REMOVE cam=lobby_1 windows=2 count=11
+FILTER matched=0
+REPORT metric=count samples=0

@@ -1,0 +1,14 @@
+REGISTER cam=t_low zone=edge fps=1 conf=0
+REGISTER cam=t_high zone=edge fps=120 conf=10000
+INGEST cam=t_low cls=person conf=0 count=0 dwell=0 motion=0
+INGEST cam=t_low cls=person conf=-1 count=5 dwell=5000 motion=5
+INGEST cam=t_high cls=person conf=10000 count=8 dwell=120000 motion=10
+INGEST cam=t_high cls=person conf=10001 count=3 dwell=10000 motion=3
+INGEST cam=t_high cls=person conf=9000 count=1001 dwell=600001 motion=1001
+INGEST cam=t_high cls=person conf=9000 count=7 dwell=119999 motion=3
+LEADERBOARD metric=count k=1
+LEADERBOARD metric=count k=10
+LEADERBOARD metric=count k=11
+ROLLBACK n=1
+FILTER zone=edge
+EXIT

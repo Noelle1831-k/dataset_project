@@ -1,0 +1,17 @@
+OK REGISTER cam=rank_c zone=rank fps=30 conf=6000
+OK REGISTER cam=rank_a zone=rank fps=30 conf=6000
+OK REGISTER cam=rank_b zone=rank fps=30 conf=6000
+OK INGEST cam=rank_c cls=person status=accepted windows=1 count=5
+OK INGEST cam=rank_a cls=person status=accepted windows=1 count=5
+OK INGEST cam=rank_b cls=person status=accepted windows=1 count=5
+OK INGEST cam=rank_a cls=person status=accepted windows=2 count=7
+LEADERBOARD metric=count ranked=3
+RANK pos=1 cam=rank_a value=7
+RANK pos=2 cam=rank_b value=5
+RANK pos=3 cam=rank_c value=5
+LEADERBOARD metric=dwell ranked=2
+RANK pos=1 cam=rank_a value=50000
+RANK pos=2 cam=rank_b value=10000
+LEADERBOARD metric=motion ranked=1
+RANK pos=1 cam=rank_a value=13
+LEADERBOARD metric=count ranked=0

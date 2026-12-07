@@ -1,0 +1,12 @@
+INIT size=150
+REGISTER id=tie_a team=solo weapon=rifle hp=100 armor=20 x=0 y=0
+REGISTER id=tie_b team=solo weapon=rifle hp=100 armor=20 x=1 y=0
+REGISTER id=tie_c team=solo weapon=rifle hp=100 armor=20 x=2 y=0
+REGISTER id=zero hp=1 armor=100 kits=10 x=3 y=0
+QUERY mode=top top=4 sort=score
+QUERY mode=top top=3 sort=hp
+QUERY mode=top top=2 sort=kills status=all
+REGISTER id=killer weapon=sniper hp=150 x=0 y=0
+ACT id=killer action=attack target=zero
+QUERY mode=top top=2 sort=kills
+EXIT

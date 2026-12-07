@@ -1,0 +1,9 @@
+OK REGISTER cam=gate_1 zone=gate fps=30 conf=7000
+OK INGEST cam=gate_1 cls=person status=rejected rejected=1
+OK INGEST cam=gate_1 cls=person status=accepted windows=1 count=4
+OK INGEST cam=gate_1 cls=person status=accepted windows=2 count=9
+OK INGEST cam=gate_1 cls=person status=rejected rejected=2
+OK INGEST cam=gate_1 cls=bag status=accepted windows=3 count=1
+FILTER matched=1
+FEED cam=gate_1 zone=gate fps=30 conf=7000 windows=3 count=9 dwell=22000 motion=7 alerts=0
+REPORT metric=count samples=1 total=10 mean=10 median=10 min=10 max=10 p90=10 outliers=0

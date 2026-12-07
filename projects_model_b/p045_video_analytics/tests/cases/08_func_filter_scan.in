@@ -1,0 +1,13 @@
+REGISTER cam=z1_a zone=zone_a fps=30 conf=5000
+REGISTER cam=z1_b zone=zone_a fps=30 conf=9000
+REGISTER cam=z2_a zone=zone_b fps=25 conf=4000
+REGISTER cam=z2_b zone=zone_b fps=25 conf=8000
+INGEST cam=z1_a cls=person conf=6000 count=2 dwell=90000 motion=5
+INGEST cam=z1_b cls=car conf=9000 count=1 dwell=30000 motion=20
+INGEST cam=z2_a cls=person conf=5000 count=3 dwell=50000 motion=7
+INGEST cam=z2_b cls=bag conf=9000 count=2 dwell=10000 motion=1
+FILTER zone=zone_a min_dwell=30000
+FILTER cls=person min_dwell=60000
+FILTER max_conf=5000
+FILTER zone=zone_c
+EXIT

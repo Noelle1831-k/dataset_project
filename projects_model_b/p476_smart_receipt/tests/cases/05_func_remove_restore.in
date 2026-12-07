@@ -1,0 +1,12 @@
+REGISTER id=R120 merchant=Alpha category=FOOD amount=1000 date=20240101
+REGISTER id=R121 merchant=Beta category=TRAVEL amount=2000 date=20240102
+REGISTER id=R122 merchant=Gamma category=OFFICE amount=3000 date=20240103
+REMOVE id=R121
+INSPECT id=R121
+ROLLBACK steps=1
+INSPECT id=R121
+REMOVE id=R122
+REMOVE id=R120
+ROLLBACK steps=2
+FILTER sort=id
+EXIT
