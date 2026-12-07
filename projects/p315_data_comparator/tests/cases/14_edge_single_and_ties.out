@@ -1,0 +1,25 @@
+OK CREATE s cols=2
+OK ADD s row=2
+OK ADD s row=5
+OK ADD s row=7
+OK ADD s row=9
+OK CREATE r cols=2
+OK ADD r row=2
+OK ADD r row=5
+OK ADD r row=7
+OK ADD r row=9
+DIFFS s r col=1 n=3 delta=9
+D row=2 d=4 a=0 b=4
+D row=5 d=4 a=0 b=-4
+D row=9 d=1 a=0 b=1
+END
+RANK col=1 k=4 n=4
+R row=2 d=4 a=0 b=4
+R row=5 d=4 a=0 b=-4
+R row=9 d=1 a=0 b=1
+R row=7 d=0 a=0 b=0
+END
+CMP s r common=4 miss_a=0 miss_b=0 cols=2 diffs=4 delta=12
+COL 1 diffs=3 delta=9 max=4
+COL 2 diffs=1 delta=3 max=3
+END

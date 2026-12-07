@@ -1,0 +1,13 @@
+OK ADD d1
+OK ADD d2
+OK SET d2 DOING
+OK LOG d2 90
+OK DEL d1 1
+ROW d2 delta 4 400 90 DOING max 1
+END 1
+STATS delta n=1 done=0 open=1 est=400 act=90 avgpri=4 medest=400 over=0 effbp=2250
+OK UNDO 1 4
+ROW d1 delta 3 300 0 TODO max 0
+ROW d2 delta 4 400 90 DOING max 1
+END 2
+STATS delta n=2 done=0 open=2 est=700 act=90 avgpri=3 medest=350 over=0 effbp=1285

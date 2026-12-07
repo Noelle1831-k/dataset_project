@@ -1,0 +1,14 @@
+OK CREATE base cols=2
+OK ADD base row=1
+OK ADD base row=2
+OK CREATE test cols=2
+OK ADD test row=1
+OK ADD test row=2
+CMP base test common=2 miss_a=0 miss_b=0 cols=2 diffs=2 delta=60
+COL 1 diffs=1 delta=10 max=10
+COL 2 diffs=1 delta=50 max=50
+END
+RANK col=1 k=5 n=2
+R row=2 d=10 a=300 b=290
+R row=1 d=0 a=100 b=100
+END

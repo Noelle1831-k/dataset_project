@@ -1,0 +1,19 @@
+OK CREATE p cols=3
+OK ADD p row=6
+OK ADD p row=2
+OK ADD p row=9
+OK ADD p row=4
+OK CREATE q cols=3
+OK ADD q row=6
+OK ADD q row=2
+OK ADD q row=9
+OK ADD q row=4
+DIFFS p q col=1 n=1 delta=2
+D row=4 d=2 a=0 b=2
+END
+DIFFS p q col=2 n=2 delta=11
+D row=2 d=4 a=5 b=9
+D row=9 d=7 a=8 b=1
+END
+DIFFS p q col=3 n=0 delta=0
+END

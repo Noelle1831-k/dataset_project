@@ -1,0 +1,26 @@
+OK CREATE scan cols=3
+OK ADD scan row=1
+OK ADD scan row=2
+OK ADD scan row=3
+OK ADD scan row=4
+OK ADD scan row=5
+OK CREATE mirror cols=3
+OK ADD mirror row=1
+OK ADD mirror row=2
+OK ADD mirror row=3
+OK ADD mirror row=4
+OK ADD mirror row=5
+DIFFS scan mirror col=1 n=2 delta=15
+D row=2 d=5 a=5 b=0
+D row=4 d=10 a=-5 b=5
+END
+DIFFS scan mirror col=2 n=0 delta=0
+END
+DIFFS scan mirror col=3 n=2 delta=18
+D row=4 d=9 a=9 b=0
+D row=5 d=9 a=9 b=0
+END
+RANK col=3 k=2 n=2
+R row=4 d=9 a=9 b=0
+R row=5 d=9 a=9 b=0
+END

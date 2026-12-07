@@ -1,0 +1,12 @@
+OK CREATE z cols=3
+OK ADD z row=1
+OK ADD z row=2
+STATS z rows=2 cols=3 cells=6 sum=-15 mean=-2 min=-1000000 max=1000000 distinct=4
+CMP z z common=2 miss_a=0 miss_b=0 cols=3 diffs=0 delta=0
+END
+OK SET z row=2 col=2 val=-1000000
+STATS z rows=2 cols=3 cells=6 sum=-1000010 mean=-166668 min=-1000000 max=1000000 distinct=4
+RANK col=2 k=2 n=2
+R row=1 d=0 a=0 b=0
+R row=2 d=0 a=-1000000 b=-1000000
+END

@@ -1,0 +1,14 @@
+OK ADD p1
+OK SET p1 DOING
+OK LOG p1 999999
+OK LOG p1 1000000
+ERR RANGE
+OK UNDO 2 2
+ROW p1 peak 5 1000000 0 DOING aa 1
+END 1
+OK ADD p2
+OK SET p2 DOING
+OK LOG p2 500000
+STATS peak n=2 done=0 open=2 est=1000000 act=500000 avgpri=5 medest=500000 over=1 effbp=5000
+OK DEL p1 1
+STATS peak n=1 done=0 open=1 est=0 act=500000 avgpri=5 medest=0 over=1 effbp=0

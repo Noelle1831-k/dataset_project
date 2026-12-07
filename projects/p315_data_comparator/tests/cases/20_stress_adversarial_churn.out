@@ -1,0 +1,858 @@
+OK CREATE c1 cols=4
+OK CREATE c2 cols=4
+OK ADD c1 row=1
+OK ADD c2 row=1
+OK ADD c1 row=2
+OK ADD c2 row=2
+OK ADD c1 row=3
+OK ADD c2 row=3
+OK ADD c1 row=4
+OK ADD c2 row=4
+OK ADD c1 row=5
+OK ADD c2 row=5
+OK ADD c1 row=6
+OK ADD c2 row=6
+OK ADD c1 row=7
+OK ADD c2 row=7
+OK ADD c1 row=8
+OK ADD c2 row=8
+OK ADD c1 row=9
+OK ADD c2 row=9
+OK ADD c1 row=10
+OK ADD c2 row=10
+OK ADD c1 row=11
+OK ADD c2 row=11
+OK ADD c1 row=12
+OK ADD c2 row=12
+OK ADD c1 row=13
+OK ADD c2 row=13
+OK ADD c1 row=14
+OK ADD c2 row=14
+OK ADD c1 row=15
+OK ADD c2 row=15
+ERR DUPROW
+ERR NOROW
+ERR NOROW
+DIFFS c1 c2 col=2 n=15 delta=9739
+D row=1 d=267 a=-576 b=-309
+D row=2 d=283 a=37 b=320
+D row=3 d=383 a=-232 b=-615
+D row=4 d=208 a=-716 b=-924
+D row=5 d=786 a=165 b=-621
+D row=6 d=3 a=-750 b=-753
+D row=7 d=1612 a=925 b=-687
+D row=8 d=1118 a=617 b=-501
+D row=9 d=473 a=-320 b=153
+D row=10 d=120 a=870 b=990
+D row=11 d=1094 a=-336 b=758
+D row=12 d=1337 a=-759 b=578
+D row=13 d=555 a=-159 b=-714
+D row=14 d=117 a=-461 b=-344
+D row=15 d=1383 a=-625 b=758
+END
+DIFFS c2 c1 col=3 n=15 delta=11151
+D row=1 d=1228 a=572 b=-656
+D row=2 d=1262 a=-721 b=541
+D row=3 d=1202 a=-583 b=619
+D row=4 d=878 a=977 b=99
+D row=5 d=20 a=-418 b=-398
+D row=6 d=175 a=620 b=795
+D row=7 d=755 a=-788 b=-33
+D row=8 d=708 a=833 b=125
+D row=9 d=628 a=550 b=-78
+D row=10 d=514 a=252 b=766
+D row=11 d=299 a=-305 b=-604
+D row=12 d=1627 a=-832 b=795
+D row=13 d=86 a=129 b=43
+D row=14 d=1759 a=830 b=-929
+D row=15 d=10 a=-774 b=-784
+END
+RANK col=1 k=4 n=4
+R row=1 d=0 a=-910 b=-910
+R row=2 d=0 a=988 b=988
+R row=3 d=0 a=-800 b=-800
+R row=4 d=0 a=185 b=185
+END
+OK ADD c1 row=16
+CMP c1 c1 common=16 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+OK ADD c2 row=17
+OK SET c2 row=3 col=1 val=1430
+CMP c2 c2 common=16 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+OK ADD c1 row=21
+ERR DUPROW
+OK SET c1 row=5 col=3 val=375
+OK UNDO n=1 depth=36
+OK SET c1 row=11 col=4 val=-1403
+STATS c1 rows=17 cols=4 cells=68 sum=-2624 mean=-38 min=-1403 max=988 distinct=66
+ERR DUPROW
+ERR DUPROW
+ERR DUPROW
+DIFFS c2 c1 col=3 n=15 delta=11151
+D row=1 d=1228 a=572 b=-656
+D row=2 d=1262 a=-721 b=541
+D row=3 d=1202 a=-583 b=619
+D row=4 d=878 a=977 b=99
+D row=5 d=20 a=-418 b=-398
+D row=6 d=175 a=620 b=795
+D row=7 d=755 a=-788 b=-33
+D row=8 d=708 a=833 b=125
+D row=9 d=628 a=550 b=-78
+D row=10 d=514 a=252 b=766
+D row=11 d=299 a=-305 b=-604
+D row=12 d=1627 a=-832 b=795
+D row=13 d=86 a=129 b=43
+D row=14 d=1759 a=830 b=-929
+D row=15 d=10 a=-774 b=-784
+END
+DIFFS c2 c2 col=1 n=0 delta=0
+END
+ERR NOROW
+ERR DUPROW
+STATS c1 rows=17 cols=4 cells=68 sum=-2624 mean=-38 min=-1403 max=988 distinct=66
+DIFFS c2 c1 col=1 n=15 delta=11490
+D row=1 d=1791 a=881 b=-910
+D row=2 d=1488 a=-500 b=988
+D row=3 d=2230 a=1430 b=-800
+D row=4 d=963 a=-778 b=185
+D row=5 d=901 a=248 b=-653
+D row=6 d=178 a=-495 b=-673
+D row=7 d=317 a=-34 b=-351
+D row=8 d=254 a=677 b=931
+D row=9 d=68 a=543 b=611
+D row=10 d=962 a=-751 b=211
+D row=11 d=210 a=225 b=435
+D row=12 d=85 a=-792 b=-707
+D row=13 d=1189 a=419 b=-770
+D row=14 d=776 a=445 b=-331
+D row=15 d=78 a=-134 b=-56
+END
+OK UNDO n=1 depth=36
+OK SET c2 row=13 col=4 val=1149
+ERR DUPROW
+ERR NOROW
+STATS c2 rows=16 cols=4 cells=64 sum=-148 mean=-2 min=-972 max=1430 distinct=63
+ERR DUPROW
+ERR DUPROW
+OK SET c2 row=12 col=1 val=453
+ERR DUPROW
+OK SET c1 row=5 col=4 val=-594
+ERR DUPROW
+OK SET c1 row=4 col=3 val=1014
+ERR NOROW
+STATS c1 rows=17 cols=4 cells=68 sum=-2321 mean=-34 min=-929 max=1014 distinct=66
+DIFFS c2 c1 col=3 n=15 delta=10310
+D row=1 d=1228 a=572 b=-656
+D row=2 d=1262 a=-721 b=541
+D row=3 d=1202 a=-583 b=619
+D row=4 d=37 a=977 b=1014
+D row=5 d=20 a=-418 b=-398
+D row=6 d=175 a=620 b=795
+D row=7 d=755 a=-788 b=-33
+D row=8 d=708 a=833 b=125
+D row=9 d=628 a=550 b=-78
+D row=10 d=514 a=252 b=766
+D row=11 d=299 a=-305 b=-604
+D row=12 d=1627 a=-832 b=795
+D row=13 d=86 a=129 b=43
+D row=14 d=1759 a=830 b=-929
+D row=15 d=10 a=-774 b=-784
+END
+OK ADD c1 row=18
+OK DEL c2 row=8
+OK DEL c1 row=12
+ERR NOROW
+OK DEL c2 row=4
+OK SET c1 row=4 col=4 val=1242
+RANK col=4 k=3 n=3
+R row=15 d=1640 a=789 b=-851
+R row=7 d=1466 a=494 b=-972
+R row=13 d=1153 a=-4 b=1149
+END
+ERR DUPROW
+OK UNDO n=1 depth=44
+RANK col=2 k=4 n=4
+R row=1 d=0 a=-309 b=-309
+R row=2 d=0 a=320 b=320
+R row=3 d=0 a=-615 b=-615
+R row=5 d=0 a=-621 b=-621
+END
+OK SET c1 row=16 col=4 val=129
+OK DEL c1 row=5
+OK UNDO n=1 depth=45
+OK ADD c1 row=19
+ERR DUPROW
+STATS c2 rows=14 cols=4 cells=56 sum=1253 mean=22 min=-972 max=1430 distinct=55
+OK ADD c2 row=21
+ERR NOROW
+OK UNDO n=1 depth=46
+ERR NOROW
+DIFFS c1 c2 col=3 n=12 delta=7938
+D row=1 d=1228 a=-656 b=572
+D row=2 d=1262 a=541 b=-721
+D row=3 d=1202 a=619 b=-583
+D row=5 d=20 a=-398 b=-418
+D row=6 d=175 a=795 b=620
+D row=7 d=755 a=-33 b=-788
+D row=9 d=628 a=-78 b=550
+D row=10 d=514 a=766 b=252
+D row=11 d=299 a=-604 b=-305
+D row=13 d=86 a=43 b=129
+D row=14 d=1759 a=-929 b=830
+D row=15 d=10 a=-784 b=-774
+END
+CMP c1 c1 common=18 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+OK DEL c1 row=2
+RANK col=1 k=4 n=4
+R row=3 d=2230 a=1430 b=-800
+R row=1 d=1791 a=881 b=-910
+R row=13 d=1189 a=419 b=-770
+R row=10 d=962 a=-751 b=211
+END
+CMP c1 c1 common=17 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+OK UNDO n=1 depth=46
+OK DEL c1 row=9
+ERR NOROW
+OK SET c2 row=11 col=3 val=1160
+RANK col=3 k=3 n=3
+R row=11 d=1764 a=1160 b=-604
+R row=14 d=1759 a=830 b=-929
+R row=2 d=1262 a=-721 b=541
+END
+OK SET c2 row=9 col=2 val=-1457
+OK SET c2 row=14 col=2 val=-644
+OK UNDO n=1 depth=49
+DIFFS c2 c1 col=1 n=11 delta=10120
+D row=1 d=1791 a=881 b=-910
+D row=2 d=1488 a=-500 b=988
+D row=3 d=2230 a=1430 b=-800
+D row=5 d=901 a=248 b=-653
+D row=6 d=178 a=-495 b=-673
+D row=7 d=317 a=-34 b=-351
+D row=10 d=962 a=-751 b=211
+D row=11 d=210 a=225 b=435
+D row=13 d=1189 a=419 b=-770
+D row=14 d=776 a=445 b=-331
+D row=15 d=78 a=-134 b=-56
+END
+ERR NOROW
+ERR NOROW
+DIFFS c2 c1 col=4 n=11 delta=7400
+D row=1 d=299 a=318 b=617
+D row=2 d=133 a=-28 b=105
+D row=3 d=225 a=751 b=526
+D row=5 d=210 a=-384 b=-594
+D row=6 d=100 a=-531 b=-431
+D row=7 d=1466 a=-972 b=494
+D row=10 d=922 a=736 b=-186
+D row=11 d=632 a=-260 b=-892
+D row=13 d=1153 a=1149 b=-4
+D row=14 d=620 a=-162 b=-782
+D row=15 d=1640 a=-851 b=789
+END
+OK SET c1 row=8 col=3 val=318
+OK DEL c2 row=5
+OK DEL c1 row=5
+ERR DUPROW
+ERR DUPROW
+OK SET c1 row=15 col=3 val=1138
+OK ADD c2 row=20
+ERR DUPROW
+OK SET c2 row=10 col=3 val=1820
+RANK col=1 k=4 n=4
+R row=3 d=2230 a=1430 b=-800
+R row=1 d=1791 a=881 b=-910
+R row=2 d=1488 a=-500 b=988
+R row=13 d=1189 a=419 b=-770
+END
+ERR NOROW
+OK UNDO n=1 depth=54
+DIFFS c1 c2 col=2 n=10 delta=5817
+D row=1 d=267 a=-576 b=-309
+D row=2 d=283 a=37 b=320
+D row=3 d=383 a=-232 b=-615
+D row=6 d=3 a=-750 b=-753
+D row=7 d=1612 a=925 b=-687
+D row=10 d=120 a=870 b=990
+D row=11 d=1094 a=-336 b=758
+D row=13 d=555 a=-159 b=-714
+D row=14 d=117 a=-461 b=-344
+D row=15 d=1383 a=-625 b=758
+END
+ERR DUPROW
+ERR DUPROW
+ERR NOROW
+OK ADD c2 row=22
+OK UNDO n=1 depth=54
+ERR DUPROW
+OK UNDO n=1 depth=53
+OK DEL c2 row=6
+ERR NOROW
+DIFFS c2 c2 col=4 n=0 delta=0
+END
+OK UNDO n=1 depth=53
+DIFFS c1 c1 col=4 n=0 delta=0
+END
+OK SET c1 row=19 col=3 val=-1623
+OK ADD c1 row=9
+CMP c2 c2 common=13 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+ERR NOROW
+OK SET c2 row=7 col=2 val=-109
+OK UNDO n=1 depth=55
+ERR DUPROW
+RANK col=1 k=1 n=1
+R row=3 d=2230 a=1430 b=-800
+END
+ERR NOROW
+DIFFS c1 c2 col=4 n=11 delta=7825
+D row=1 d=299 a=617 b=318
+D row=2 d=133 a=105 b=-28
+D row=3 d=225 a=526 b=751
+D row=6 d=100 a=-431 b=-531
+D row=7 d=1466 a=494 b=-972
+D row=9 d=635 a=813 b=178
+D row=10 d=922 a=-186 b=736
+D row=11 d=632 a=-892 b=-260
+D row=13 d=1153 a=-4 b=1149
+D row=14 d=620 a=-782 b=-162
+D row=15 d=1640 a=789 b=-851
+END
+OK SET c1 row=7 col=2 val=1400
+OK UNDO n=1 depth=55
+OK UNDO n=1 depth=54
+RANK col=2 k=4 n=4
+R row=1 d=0 a=-576 b=-576
+R row=2 d=0 a=37 b=37
+R row=3 d=0 a=-232 b=-232
+R row=4 d=0 a=-716 b=-716
+END
+ERR DUPROW
+OK SET c1 row=21 col=4 val=-80
+OK ADD c1 row=9
+OK DEL c2 row=11
+ERR NOROW
+OK ADD c2 row=20
+ERR DUPROW
+ERR DUPROW
+RANK col=4 k=4 n=4
+R row=15 d=1640 a=-851 b=789
+R row=7 d=1466 a=-972 b=494
+R row=13 d=1153 a=1149 b=-4
+R row=9 d=1103 a=178 b=-925
+END
+CMP c1 c1 common=17 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+CMP c2 c1 common=10 miss_a=3 miss_b=7 cols=4 diffs=40 delta=34071
+COL 1 diffs=10 delta=10285 max=2230
+COL 2 diffs=10 delta=6662 max=1939
+COL 3 diffs=10 delta=9463 max=1912
+COL 4 diffs=10 delta=7661 max=1640
+END
+OK SET c2 row=7 col=1 val=-834
+ERR DUPROW
+ERR NOROW
+OK SET c1 row=3 col=2 val=-155
+STATS c2 rows=13 cols=4 cells=52 sum=347 mean=6 min=-1457 max=1430 distinct=52
+ERR DUPROW
+RANK col=3 k=1 n=1
+R row=1 d=0 a=572 b=572
+END
+OK ADD c1 row=12
+OK UNDO n=1 depth=60
+ERR NOROW
+OK SET c1 row=11 col=3 val=111
+STATS c2 rows=13 cols=4 cells=52 sum=347 mean=6 min=-1457 max=1430 distinct=52
+OK UNDO n=1 depth=60
+ERR DUPROW
+ERR NOROW
+OK SET c1 row=10 col=2 val=-674
+OK SET c1 row=1 col=1 val=1981
+STATS c2 rows=13 cols=4 cells=52 sum=347 mean=6 min=-1457 max=1430 distinct=52
+CMP c2 c1 common=10 miss_a=3 miss_b=7 cols=4 diffs=40 delta=35167
+COL 1 diffs=10 delta=9760 max=2230
+COL 2 diffs=10 delta=8283 max=1939
+COL 3 diffs=10 delta=9463 max=1912
+COL 4 diffs=10 delta=7661 max=1640
+END
+STATS c1 rows=17 cols=4 cells=68 sum=332 mean=4 min=-1623 max=1981 distinct=67
+OK SET c2 row=7 col=2 val=1934
+STATS c1 rows=17 cols=4 cells=68 sum=332 mean=4 min=-1623 max=1981 distinct=67
+DIFFS c1 c1 col=4 n=0 delta=0
+END
+OK SET c2 row=3 col=2 val=-1267
+OK UNDO n=1 depth=63
+OK UNDO n=1 depth=62
+RANK col=4 k=3 n=3
+R row=1 d=0 a=617 b=617
+R row=2 d=0 a=105 b=105
+R row=3 d=0 a=526 b=526
+END
+OK ADD c1 row=25
+DIFFS c2 c2 col=3 n=0 delta=0
+END
+OK UNDO n=1 depth=62
+OK SET c1 row=18 col=2 val=462
+CMP c1 c2 common=10 miss_a=7 miss_b=3 cols=4 diffs=40 delta=35167
+COL 1 diffs=10 delta=9760 max=2230
+COL 2 diffs=10 delta=8283 max=1939
+COL 3 diffs=10 delta=9463 max=1912
+COL 4 diffs=10 delta=7661 max=1640
+END
+OK DEL c2 row=3
+STATS c1 rows=17 cols=4 cells=68 sum=1739 mean=25 min=-1623 max=1981 distinct=67
+OK UNDO n=1 depth=63
+OK SET c2 row=13 col=1 val=-789
+OK UNDO n=1 depth=63
+CMP c2 c1 common=10 miss_a=3 miss_b=7 cols=4 diffs=40 delta=35167
+COL 1 diffs=10 delta=9760 max=2230
+COL 2 diffs=10 delta=8283 max=1939
+COL 3 diffs=10 delta=9463 max=1912
+COL 4 diffs=10 delta=7661 max=1640
+END
+ERR DUPROW
+OK ADD c2 row=23
+OK ADD c2 row=25
+ERR DUPROW
+ERR DUPROW
+OK SET c2 row=20 col=3 val=1087
+ERR NOROW
+ERR NOROW
+CMP c2 c2 common=15 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+ERR DUPROW
+OK UNDO n=1 depth=65
+ERR DUPROW
+OK ADD c2 row=5
+ERR NOROW
+OK UNDO n=1 depth=65
+RANK col=4 k=4 n=4
+R row=1 d=0 a=617 b=617
+R row=2 d=0 a=105 b=105
+R row=3 d=0 a=526 b=526
+R row=4 d=0 a=-328 b=-328
+END
+RANK col=1 k=4 n=4
+R row=1 d=0 a=881 b=881
+R row=2 d=0 a=-500 b=-500
+R row=3 d=0 a=1430 b=1430
+R row=6 d=0 a=-495 b=-495
+END
+OK DEL c1 row=10
+ERR DUPROW
+ERR NOROW
+OK ADD c2 row=16
+RANK col=2 k=3 n=3
+R row=1 d=0 a=-309 b=-309
+R row=2 d=0 a=320 b=320
+R row=3 d=0 a=-615 b=-615
+END
+OK SET c1 row=6 col=2 val=335
+ERR NOROW
+OK DEL c2 row=14
+OK SET c2 row=7 col=2 val=369
+OK SET c1 row=8 col=1 val=-929
+CMP c2 c1 common=9 miss_a=6 miss_b=7 cols=4 diffs=36 delta=29883
+COL 1 diffs=9 delta=8334 max=2230
+COL 2 diffs=9 delta=7821 max=1939
+COL 3 diffs=9 delta=7374 max=1912
+COL 4 diffs=9 delta=6354 max=1640
+END
+OK UNDO n=1 depth=70
+RANK col=1 k=1 n=1
+R row=1 d=0 a=1981 b=1981
+END
+ERR DUPROW
+DIFFS c1 c2 col=1 n=9 delta=8334
+D row=1 d=1100 a=1981 b=881
+D row=2 d=1488 a=988 b=-500
+D row=3 d=2230 a=-800 b=1430
+D row=6 d=178 a=-673 b=-495
+D row=7 d=483 a=-351 b=-834
+D row=9 d=1276 a=-733 b=543
+D row=13 d=1189 a=-770 b=419
+D row=15 d=78 a=-56 b=-134
+D row=16 d=312 a=117 b=-195
+END
+DIFFS c2 c2 col=3 n=0 delta=0
+END
+ERR DUPROW
+RANK col=3 k=2 n=2
+R row=15 d=1912 a=-774 b=1138
+R row=2 d=1262 a=-721 b=541
+END
+OK DEL c2 row=17
+OK UNDO n=1 depth=70
+RANK col=4 k=1 n=1
+R row=1 d=0 a=318 b=318
+END
+DIFFS c1 c2 col=3 n=9 delta=7374
+D row=1 d=1228 a=-656 b=572
+D row=2 d=1262 a=541 b=-721
+D row=3 d=1202 a=619 b=-583
+D row=6 d=175 a=795 b=620
+D row=7 d=755 a=-33 b=-788
+D row=9 d=570 a=-20 b=550
+D row=13 d=86 a=43 b=129
+D row=15 d=1912 a=1138 b=-774
+D row=16 d=184 a=204 b=388
+END
+OK DEL c1 row=4
+OK ADD c1 row=25
+OK DEL c2 row=1
+OK UNDO n=1 depth=72
+ERR NOROW
+CMP c1 c2 common=10 miss_a=6 miss_b=5 cols=4 diffs=40 delta=31421
+COL 1 diffs=10 delta=8679 max=2230
+COL 2 diffs=10 delta=8050 max=1939
+COL 3 diffs=10 delta=7761 max=1912
+COL 4 diffs=10 delta=6931 max=1640
+END
+RANK col=2 k=2 n=2
+R row=9 d=1939 a=-1457 b=482
+R row=15 d=1383 a=758 b=-625
+END
+OK SET c1 row=8 col=1 val=279
+STATS c2 rows=15 cols=4 cells=60 sum=732 mean=12 min=-1457 max=1430 distinct=59
+RANK col=1 k=3 n=3
+R row=3 d=2230 a=1430 b=-800
+R row=2 d=1488 a=-500 b=988
+R row=9 d=1276 a=543 b=-733
+END
+DIFFS c1 c1 col=1 n=0 delta=0
+END
+STATS c2 rows=15 cols=4 cells=60 sum=732 mean=12 min=-1457 max=1430 distinct=59
+OK UNDO n=1 depth=72
+OK UNDO n=1 depth=71
+OK DEL c2 row=20
+OK SET c1 row=9 col=3 val=-483
+RANK col=4 k=2 n=2
+R row=15 d=1640 a=-851 b=789
+R row=7 d=1466 a=-972 b=494
+END
+ERR NOROW
+ERR NOROW
+OK SET c1 row=18 col=2 val=234
+OK DEL c1 row=7
+OK SET c1 row=9 col=4 val=-734
+OK ADD c2 row=19
+STATS c2 rows=15 cols=4 cells=60 sum=2694 mean=44 min=-1457 max=1430 distinct=59
+CMP c1 c2 common=9 miss_a=5 miss_b=6 cols=4 diffs=36 delta=30162
+COL 1 diffs=9 delta=8845 max=2230
+COL 2 diffs=9 delta=7406 max=1939
+COL 3 diffs=9 delta=8801 max=1912
+COL 4 diffs=9 delta=5110 max=1640
+END
+OK ADD c1 row=5
+OK ADD c1 row=20
+ERR DUPROW
+OK SET c1 row=1 col=2 val=-84
+OK UNDO n=1 depth=79
+CMP c1 c2 common=9 miss_a=7 miss_b=6 cols=4 diffs=36 delta=30162
+COL 1 diffs=9 delta=8845 max=2230
+COL 2 diffs=9 delta=7406 max=1939
+COL 3 diffs=9 delta=8801 max=1912
+COL 4 diffs=9 delta=5110 max=1640
+END
+OK ADD c1 row=22
+OK UNDO n=1 depth=79
+STATS c1 rows=16 cols=4 cells=64 sum=3402 mean=53 min=-1623 max=1981 distinct=62
+OK ADD c2 row=22
+OK UNDO n=1 depth=79
+ERR NOROW
+STATS c1 rows=16 cols=4 cells=64 sum=3402 mean=53 min=-1623 max=1981 distinct=62
+OK SET c2 row=7 col=1 val=-1949
+ERR NOROW
+OK ADD c2 row=8
+DIFFS c1 c2 col=2 n=10 delta=8891
+D row=1 d=267 a=-576 b=-309
+D row=2 d=283 a=37 b=320
+D row=3 d=460 a=-155 b=-615
+D row=6 d=1088 a=335 b=-753
+D row=8 d=1485 a=617 b=-868
+D row=9 d=1939 a=482 b=-1457
+D row=13 d=555 a=-159 b=-714
+D row=15 d=1383 a=-625 b=758
+D row=16 d=1290 a=-464 b=826
+D row=19 d=141 a=775 b=916
+END
+ERR DUPROW
+STATS c2 rows=16 cols=4 cells=64 sum=803 mean=12 min=-1949 max=1430 distinct=63
+ERR NOROW
+OK UNDO n=1 depth=80
+OK UNDO n=1 depth=79
+DIFFS c1 c1 col=3 n=0 delta=0
+END
+OK UNDO n=1 depth=78
+RANK col=2 k=3 n=3
+R row=9 d=1939 a=-1457 b=482
+R row=15 d=1383 a=758 b=-625
+R row=16 d=1290 a=826 b=-464
+END
+OK ADD c2 row=14
+OK UNDO n=1 depth=78
+OK SET c1 row=8 col=4 val=-1159
+OK UNDO n=1 depth=78
+ERR DUPROW
+DIFFS c2 c2 col=4 n=0 delta=0
+END
+ERR NOROW
+ERR NOROW
+RANK col=4 k=1 n=1
+R row=15 d=1640 a=-851 b=789
+END
+OK SET c1 row=14 col=3 val=881
+RANK col=3 k=3 n=3
+R row=1 d=0 a=-656 b=-656
+R row=2 d=0 a=541 b=541
+R row=3 d=0 a=619 b=619
+END
+OK ADD c2 row=5
+ERR NOROW
+OK UNDO n=1 depth=79
+DIFFS c1 c2 col=2 n=9 delta=7406
+D row=1 d=267 a=-576 b=-309
+D row=2 d=283 a=37 b=320
+D row=3 d=460 a=-155 b=-615
+D row=6 d=1088 a=335 b=-753
+D row=9 d=1939 a=482 b=-1457
+D row=13 d=555 a=-159 b=-714
+D row=15 d=1383 a=-625 b=758
+D row=16 d=1290 a=-464 b=826
+D row=19 d=141 a=775 b=916
+END
+OK UNDO n=1 depth=78
+RANK col=1 k=2 n=2
+R row=1 d=0 a=881 b=881
+R row=2 d=0 a=-500 b=-500
+END
+ERR NOROW
+DIFFS c1 c2 col=1 n=9 delta=8845
+D row=1 d=1100 a=1981 b=881
+D row=2 d=1488 a=988 b=-500
+D row=3 d=2230 a=-800 b=1430
+D row=6 d=178 a=-673 b=-495
+D row=9 d=1276 a=-733 b=543
+D row=13 d=1189 a=-770 b=419
+D row=15 d=78 a=-56 b=-134
+D row=16 d=312 a=117 b=-195
+D row=19 d=994 a=-149 b=845
+END
+OK DEL c2 row=13
+ERR DUPROW
+STATS c2 rows=14 cols=4 cells=56 sum=1711 mean=30 min=-1457 max=1430 distinct=55
+OK DEL c1 row=3
+CMP c2 c2 common=14 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+ERR DUPROW
+CMP c1 c1 common=14 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+DIFFS c2 c2 col=2 n=0 delta=0
+END
+OK DEL c1 row=16
+ERR DUPROW
+STATS c2 rows=14 cols=4 cells=56 sum=1711 mean=30 min=-1457 max=1430 distinct=55
+OK SET c1 row=5 col=3 val=-641
+STATS c1 rows=13 cols=4 cells=52 sum=288 mean=5 min=-1623 max=1981 distinct=51
+OK ADD c1 row=16
+OK UNDO n=1 depth=82
+OK DEL c2 row=15
+STATS c1 rows=13 cols=4 cells=52 sum=288 mean=5 min=-1623 max=1981 distinct=51
+DIFFS c2 c2 col=4 n=0 delta=0
+END
+OK ADD c1 row=17
+OK ADD c1 row=12
+CMP c1 c1 common=15 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+OK ADD c2 row=13
+STATS c2 rows=14 cols=4 cells=56 sum=2049 mean=36 min=-1457 max=1430 distinct=55
+DIFFS c1 c1 col=3 n=0 delta=0
+END
+ERR NOROW
+DIFFS c1 c1 col=1 n=0 delta=0
+END
+STATS c1 rows=15 cols=4 cells=60 sum=2140 mean=35 min=-1623 max=1981 distinct=59
+CMP c1 c1 common=15 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+ERR NOROW
+ERR DUPROW
+OK UNDO n=1 depth=85
+DIFFS c2 c1 col=1 n=7 delta=6465
+D row=1 d=1100 a=881 b=1981
+D row=2 d=1488 a=-500 b=988
+D row=6 d=178 a=-495 b=-673
+D row=9 d=1276 a=543 b=-733
+D row=12 d=155 a=453 b=608
+D row=17 d=1274 a=-954 b=320
+D row=19 d=994 a=845 b=-149
+END
+ERR NOROW
+OK SET c1 row=11 col=3 val=-1677
+ERR DUPROW
+ERR NOROW
+OK UNDO n=1 depth=85
+OK UNDO n=1 depth=84
+CMP c2 c1 common=6 miss_a=7 miss_b=8 cols=4 diffs=24 delta=18772
+COL 1 diffs=6 delta=6310 max=1488
+COL 2 diffs=6 delta=4783 max=1939
+COL 3 diffs=6 delta=5779 max=1719
+COL 4 diffs=6 delta=1900 max=912
+END
+OK ADD c2 row=5
+ERR NOROW
+ERR DUPROW
+OK DEL c2 row=12
+ERR NOROW
+OK UNDO n=1 depth=85
+OK UNDO n=1 depth=84
+ERR NOROW
+OK ADD c1 row=10
+OK DEL c1 row=14
+RANK col=4 k=3 n=3
+R row=9 d=912 a=-734 b=178
+R row=10 d=799 a=-63 b=736
+R row=19 d=413 a=439 b=852
+END
+OK ADD c2 row=15
+OK ADD c2 row=24
+OK UNDO n=1 depth=87
+OK UNDO n=1 depth=86
+ERR DUPROW
+OK UNDO n=1 depth=85
+ERR DUPROW
+OK UNDO n=1 depth=84
+OK UNDO n=1 depth=83
+ERR NOROW
+CMP c1 c1 common=13 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+DIFFS c2 c1 col=2 n=5 delta=3718
+D row=1 d=267 a=-309 b=-576
+D row=2 d=283 a=320 b=37
+D row=6 d=1088 a=-753 b=335
+D row=9 d=1939 a=-1457 b=482
+D row=19 d=141 a=916 b=775
+END
+STATS c2 rows=13 cols=4 cells=52 sum=2712 mean=52 min=-1457 max=1430 distinct=51
+RANK col=3 k=3 n=3
+R row=19 d=1719 a=-1623 b=96
+R row=2 d=1262 a=541 b=-721
+R row=1 d=1228 a=-656 b=572
+END
+OK DEL c1 row=1
+OK UNDO n=1 depth=83
+ERR DUPROW
+OK DEL c1 row=18
+OK ADD c1 row=10
+OK DEL c1 row=8
+STATS c2 rows=13 cols=4 cells=52 sum=2712 mean=52 min=-1457 max=1430 distinct=51
+OK SET c1 row=13 col=3 val=1854
+ERR DUPROW
+OK ADD c2 row=14
+DIFFS c2 c1 col=1 n=7 delta=5349
+D row=1 d=1100 a=881 b=1981
+D row=2 d=1488 a=-500 b=988
+D row=6 d=178 a=-495 b=-673
+D row=9 d=1276 a=543 b=-733
+D row=10 d=27 a=-751 b=-724
+D row=14 d=286 a=-45 b=-331
+D row=19 d=994 a=845 b=-149
+END
+OK UNDO n=1 depth=87
+OK ADD c1 row=16
+ERR NOROW
+ERR DUPROW
+ERR NOROW
+OK UNDO n=1 depth=87
+ERR DUPROW
+ERR DUPROW
+OK SET c2 row=9 col=4 val=-1561
+STATS c1 rows=12 cols=4 cells=48 sum=-3112 mean=-64 min=-1623 max=1981 distinct=48
+OK ADD c1 row=24
+ERR DUPROW
+OK ADD c1 row=23
+DIFFS c1 c1 col=1 n=0 delta=0
+END
+RANK col=4 k=3 n=3
+R row=1 d=0 a=318 b=318
+R row=2 d=0 a=-28 b=-28
+R row=3 d=0 a=751 b=751
+END
+ERR NOROW
+OK SET c2 row=6 col=3 val=-1800
+ERR DUPROW
+STATS c2 rows=13 cols=4 cells=52 sum=-1447 mean=-27 min=-1800 max=1430 distinct=51
+OK DEL c1 row=2
+OK DEL c1 row=13
+OK SET c2 row=17 col=4 val=543
+OK ADD c1 row=20
+OK DEL c2 row=17
+OK DEL c1 row=24
+ERR NOROW
+OK ADD c1 row=3
+OK SET c1 row=1 col=4 val=-1500
+ERR DUPROW
+OK DEL c2 row=7
+CMP c2 c1 common=7 miss_a=4 miss_b=6 cols=4 diffs=28 delta=25379
+COL 1 diffs=7 delta=4764 max=1276
+COL 2 diffs=7 delta=7490 max=1939
+COL 3 diffs=7 delta=8269 max=2595
+COL 4 diffs=7 delta=4856 max=1818
+END
+ERR DUPROW
+CMP c1 c1 common=13 miss_a=0 miss_b=0 cols=4 diffs=0 delta=0
+END
+DIFFS c1 c2 col=1 n=7 delta=4764
+D row=1 d=1100 a=1981 b=881
+D row=3 d=467 a=963 b=1430
+D row=6 d=178 a=-673 b=-495
+D row=9 d=1276 a=-733 b=543
+D row=10 d=27 a=-724 b=-751
+D row=19 d=994 a=-149 b=845
+D row=23 d=722 a=737 b=15
+END
+DIFFS c2 c2 col=2 n=0 delta=0
+END
+STATS c2 rows=11 cols=4 cells=44 sum=839 mean=19 min=-1800 max=1430 distinct=43
+ERR NOROW
+ERR NOROW
+ERR NOROW
+STATS c1 rows=13 cols=4 cells=52 sum=-7917 mean=-152 min=-1623 max=1981 distinct=51
+STATS c1 rows=13 cols=4 cells=52 sum=-7917 mean=-152 min=-1623 max=1981 distinct=51
+RANK col=1 k=1 n=1
+R row=1 d=0 a=881 b=881
+END
+OK DEL c2 row=2
+ERR NOROW
+ERR DUPROW
+ERR NOROW
+OK DEL c2 row=10
+STATS c2 rows=9 cols=4 cells=36 sum=541 mean=15 min=-1800 max=1430 distinct=35
+ERR NOROW
+STATS c1 rows=13 cols=4 cells=52 sum=-7917 mean=-152 min=-1623 max=1981 distinct=51
+ERR NOROW
+CMP c1 c2 common=6 miss_a=7 miss_b=3 cols=4 diffs=24 delta=22313
+COL 1 diffs=6 delta=4737 max=1276
+COL 2 diffs=6 delta=5755 max=1939
+COL 3 diffs=6 delta=7216 max=2595
+COL 4 diffs=6 delta=4605 max=1818
+END
+DUMP c1 rows=13
+ROW 1 1981 -576 -656 -1500
+ROW 3 963 972 -929 -630
+ROW 5 252 -655 -641 491
+ROW 6 -673 335 795 -431
+ROW 9 -733 482 -483 -734
+ROW 10 -724 -745 -801 987
+ROW 11 435 -336 -604 -892
+ROW 14 -331 -461 -929 -782
+ROW 15 -56 -625 1138 789
+ROW 19 -149 775 -1623 439
+ROW 20 -708 981 -338 -116
+ROW 21 -397 -182 79 -80
+ROW 23 737 129 -583 -574
+END
+OK UNDO n=4 depth=98
+STATS c2 rows=12 cols=4 cells=48 sum=-1386 mean=-28 min=-1800 max=1430 distinct=47

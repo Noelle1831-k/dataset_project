@@ -1,0 +1,22 @@
+OK CREATE one cols=2
+OK ADD one row=1
+OK ADD one row=2
+OK CREATE two cols=2
+OK ADD two row=1
+OK ADD two row=2
+CMP one two common=2 miss_a=0 miss_b=0 cols=2 diffs=1 delta=4
+COL 2 diffs=1 delta=4 max=4
+END
+OK SET one row=2 col=2 val=9
+CMP one two common=2 miss_a=0 miss_b=0 cols=2 diffs=2 delta=11
+COL 2 diffs=2 delta=11 max=7
+END
+OK UNDO n=1 depth=6
+CMP one two common=2 miss_a=0 miss_b=0 cols=2 diffs=1 delta=4
+COL 2 diffs=1 delta=4 max=4
+END
+OK ADD two row=3
+CMP one two common=2 miss_a=0 miss_b=1 cols=2 diffs=1 delta=4
+COL 2 diffs=1 delta=4 max=4
+END
+STATS two rows=3 cols=2 cells=6 sum=4 mean=0 min=-3 max=5 distinct=4

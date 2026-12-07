@@ -1,0 +1,15 @@
+OK CREATE wide cols=12
+OK ADD wide row=1
+OK ADD wide row=2
+OK ADD wide row=1000000
+RANK col=12 k=50 n=3
+R row=1 d=0 a=5 b=5
+R row=2 d=0 a=-5 b=-5
+R row=1000000 d=0 a=0 b=0
+END
+STATS wide rows=3 cols=12 cells=36 sum=0 mean=0 min=-1000000 max=1000000 distinct=13
+OK SET wide row=1 col=12 val=-1000000
+ERR DUPROW
+DIFFS wide wide col=12 n=0 delta=0
+END
+ERR RANGE

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p023_ultimate_drag_race",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, two tuned cars, one short head-to-head race"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full workflow: tune, race, nitro, rank, stats"
+    },
+    {
+      "id": "03_func_init_reset",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_reset.in",
+      "out_file": "cases/03_func_init_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "re-init clears the registry and stats"
+    },
+    {
+      "id": "04_func_car_tuning",
+      "tag": "functional",
+      "in_file": "cases/04_func_car_tuning.in",
+      "out_file": "cases/04_func_car_tuning.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "car validation branches, duplicates and domain limits"
+    },
+    {
+      "id": "05_func_race_setup",
+      "tag": "functional",
+      "in_file": "cases/05_func_race_setup.in",
+      "out_file": "cases/05_func_race_setup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "race guards: active race, self race, unknown cars"
+    },
+    {
+      "id": "06_func_step_physics",
+      "tag": "functional",
+      "in_file": "cases/06_func_step_physics.in",
+      "out_file": "cases/06_func_step_physics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "incremental stepping reveals speed ramp and finish tick"
+    },
+    {
+      "id": "07_func_nitro_boost",
+      "tag": "functional",
+      "in_file": "cases/07_func_nitro_boost.in",
+      "out_file": "cases/07_func_nitro_boost.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nitro doubles acceleration and flips a close race"
+    },
+    {
+      "id": "08_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_rollback.in",
+      "out_file": "cases/08_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo replays inverse transitions across four commands"
+    },
+    {
+      "id": "09_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_tiebreak.in",
+      "out_file": "cases/09_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal best times ordered lexicographically by id"
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate totals, integer mean, spread and win leader"
+    },
+    {
+      "id": "22_func_multi_race_best",
+      "tag": "functional",
+      "in_file": "cases/22_func_multi_race_best.in",
+      "out_file": "cases/22_func_multi_race_best.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "best time keeps the minimum across repeated races"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact minimum and maximum accepted values"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero and negative operands stay in error domain"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single car, duplicate id and exact position tie"
+    },
+    {
+      "id": "21_edge_history_depth",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_history_depth.in",
+      "out_file": "cases/21_edge_history_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo stack caps at 64 snapshots and discards the oldest"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream before any trailing command"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero-tick and post-finish steps break the tick loop early"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, unknown command and non-numeric argument recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain violations followed by a valid recovery race"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 deterministic chained commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn with errors and undos"
+    }
+  ]
+}

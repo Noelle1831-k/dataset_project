@@ -1,0 +1,27 @@
+OK CREATE ra cols=2
+OK ADD ra row=1
+OK ADD ra row=2
+OK ADD ra row=3
+OK ADD ra row=4
+OK CREATE rb cols=2
+OK ADD rb row=1
+OK ADD rb row=2
+OK ADD rb row=3
+OK ADD rb row=4
+RANK col=1 k=3 n=3
+R row=1 d=7 a=0 b=7
+R row=2 d=7 a=0 b=-7
+R row=4 d=7 a=0 b=7
+END
+RANK col=1 k=10 n=4
+R row=1 d=7 a=0 b=7
+R row=2 d=7 a=0 b=-7
+R row=4 d=7 a=0 b=7
+R row=3 d=3 a=0 b=3
+END
+DIFFS ra rb col=1 n=4 delta=24
+D row=1 d=7 a=0 b=7
+D row=2 d=7 a=0 b=-7
+D row=3 d=3 a=0 b=3
+D row=4 d=7 a=0 b=7
+END

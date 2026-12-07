@@ -1,0 +1,16 @@
+OK INIT 0 0
+ERR CAPACITY
+ERR NOENT
+STATS skus=0 onhand=0 cash=0 revenue=0 cogs=0 holding=0 sold=0 stockout_bps=0 turnover_bps=0 median_cost=0 score=0
+OK INIT 100 1
+OK BUY T 1 100
+SKU T onhand=1 avg_cost=0 sold=0 revenue=0 stockouts=0 demand=0
+OK SELL T 1 0 100
+STATS skus=1 onhand=0 cash=100 revenue=0 cogs=0 holding=1 sold=1 stockout_bps=0 turnover_bps=10000 median_cost=0 score=-10000
+OK INIT 5 5
+OK BUY T 1 0
+OK BUY T 5 0
+ERR CAPACITY
+RANK 1
+1 T 0 0
+STATS skus=1 onhand=5 cash=0 revenue=0 cogs=0 holding=6 sold=0 stockout_bps=0 turnover_bps=0 median_cost=1 score=-60000

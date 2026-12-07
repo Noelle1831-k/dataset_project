@@ -1,0 +1,16 @@
+OK ADD a1
+OK ADD b1
+OK ADD a2
+OK ASSIGN b1 dave
+OK SET a1 DOING
+OK LOG a1 200
+OK SET a1 DONE
+R1 a1 5000200
+R2 a2 4000000
+END 2
+ROW a1 apollo 5 400 200 DONE alice 2
+ROW a2 apollo 4 900 0 TODO carol 0
+END 2
+ROW b1 borealis 3 250 0 TODO dave 1
+END 1
+STATS borealis n=1 done=0 open=1 est=250 act=0 avgpri=3 medest=250 over=0 effbp=0

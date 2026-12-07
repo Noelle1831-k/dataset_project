@@ -1,0 +1,13 @@
+OK CREATE hist cols=2
+OK ADD hist row=1
+OK ADD hist row=2
+OK SET hist row=1 col=1 val=999
+OK DEL hist row=2
+OK UNDO n=2 depth=3
+DUMP hist rows=2
+ROW 1 10 20
+ROW 2 30 40
+END
+OK UNDO n=3 depth=0
+ERR NOENT
+ERR NOENT
