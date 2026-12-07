@@ -1,0 +1,14 @@
+OK REGISTER id=a score=0 status=COLD
+OK REGISTER id=b score=0 status=COLD
+OK UPDATE id=a field=ENROLLED value=22 score=66 status=COLD
+OK UPDATE id=a field=RATING value=8100 score=309 status=HOT
+ALERT id=a status=HOT
+OK FILTER count=2
+CLASS id=a style=HIPHOP level=3 fee=4500 enrolled=22 rating=8100 score=309 status=HOT
+CLASS id=b style=BALLET level=2 fee=2500 enrolled=0 rating=0 score=0 status=COLD
+OK LEADERBOARD count=2
+RANK pos=1 id=a score=309
+RANK pos=2 id=b score=0
+OK REPORT n=2 enrolled=22 mean_fee=3500 median_fee=2500 p95_fee=4500 outliers=0 score_total=309 hot=1
+OK ROLLBACK steps=1 remaining=2
+OK REPORT n=2 enrolled=22 mean_fee=3500 median_fee=2500 p95_fee=4500 outliers=0 score_total=66 hot=0

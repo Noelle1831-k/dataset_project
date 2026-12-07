@@ -1,0 +1,10 @@
+REGISTER skill=slash attr=20 complexity=3 progression=70
+REGISTER skill=guard attr=55 complexity=5 progression=45
+QUERY mode=all sort=score order=asc
+UPDATE skill=slash attr=75
+REMOVE skill=guard
+ROLLBACK steps=1
+QUERY mode=all sort=id order=desc
+REPORT
+LEADERBOARD top=1
+EXIT

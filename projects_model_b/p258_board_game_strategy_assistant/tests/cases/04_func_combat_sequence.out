@@ -1,0 +1,20 @@
+OK INIT name=clash target=300 units=0
+OK DEPLOY id=a1 faction=A x=0 y=0 power=400 supply=100
+OK DEPLOY id=a2 faction=A x=50 y=50 power=300 supply=80
+OK DEPLOY id=b1 faction=B x=10 y=0 power=500 supply=60
+OK DEPLOY id=b2 faction=B x=90 y=90 power=200 supply=40
+OK ENGAGE attacker=a1 defender=b1 damage=367 defender_power=133 defender_status=ACTIVE attacker_supply=70
+OK ENGAGE attacker=a1 defender=b1 damage=365 defender_power=0 defender_status=ROUTED attacker_supply=40
+ALERT type=ROUTED id=b1
+OK ENGAGE attacker=a2 defender=b2 damage=169 defender_power=31 defender_status=ACTIVE attacker_supply=55
+RESULT count=1 shown=1
+UNIT id=b2 faction=B x=90 y=90 power=31 supply=40 status=ACTIVE
+RESULT count=1 shown=1
+UNIT id=b1 faction=B x=10 y=0 power=0 supply=60 status=ROUTED
+REPORT faction=B units=2 active=1 routed=1 total_power=31 mean_power=15 median_power=15 p90_power=31 control=1
+RANK n=1 id=b2 power=31
+RANK n=2 id=b1 power=0
+OK ROLLBACK steps=1 units=4
+REPORT faction=B units=2 active=1 routed=1 total_power=200 mean_power=100 median_power=100 p90_power=200 control=1
+RANK n=1 id=b2 power=200
+RANK n=2 id=b1 power=0

@@ -1,0 +1,14 @@
+OK REGISTER id=min
+OK REGISTER id=max
+ROUTE id=min mode=WALK distance=1 traffic=0 cost=0 minutes=0 score=0
+ROUTE id=max mode=CAR distance=10000000 traffic=100 cost=1000000000 minutes=20000 score=40000000
+ERR BAD_ARGS
+ERR BAD_ARGS
+ERR BAD_ARGS
+ROUTE id=min mode=WALK distance=1 traffic=0 cost=0 minutes=0 score=0
+PLAN eligible=2 shown=1 budget=1000000000
+ROUTE rank=1 id=min mode=WALK distance=1 traffic=0 cost=0 minutes=0 score=0
+REPORT count=2 minutes_total=20000 minutes_mean=10000 minutes_median=0 minutes_p95=0 cost_total=1000000000 score_min=0 score_max=40000000
+MODE WALK count=1 minutes=0 cost=0
+MODE CAR count=1 minutes=20000 cost=1000000000
+BYE

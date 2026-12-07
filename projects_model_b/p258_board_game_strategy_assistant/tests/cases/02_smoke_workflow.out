@@ -1,0 +1,22 @@
+OK INIT name=orchard target=180 units=0
+OK DEPLOY id=a1 faction=A x=5 y=5 power=260 supply=90
+OK DEPLOY id=a2 faction=A x=90 y=10 power=180 supply=60
+OK DEPLOY id=b1 faction=B x=20 y=20 power=240 supply=70
+OK DEPLOY id=b2 faction=B x=95 y=95 power=120 supply=50
+OK MOVE id=a1 x=20 y=15 supply=80
+RESULT count=2 shown=2
+UNIT id=a1 faction=A x=20 y=15 power=260 supply=80 status=ACTIVE
+UNIT id=a2 faction=A x=90 y=10 power=180 supply=60 status=ACTIVE
+OK ENGAGE attacker=a1 defender=b1 damage=250 defender_power=0 defender_status=ROUTED attacker_supply=57
+ALERT type=ROUTED id=b1
+RESULT count=1 shown=1
+UNIT id=b1 faction=B x=20 y=20 power=0 supply=70 status=ROUTED
+REPORT faction=A units=2 active=2 routed=0 total_power=440 mean_power=220 median_power=220 p90_power=260 control=1
+RANK n=1 id=a1 power=260
+RANK n=2 id=a2 power=180
+ADVICE unit=a2 action=ENGAGE target=b2 distance=90
+OK ROLLBACK steps=1 units=4
+REPORT faction=A units=2 active=2 routed=0 total_power=440 mean_power=220 median_power=220 p90_power=260 control=1
+RANK n=1 id=a1 power=260
+RANK n=2 id=a2 power=180
+ADVICE unit=a2 action=ENGAGE target=b1 distance=80

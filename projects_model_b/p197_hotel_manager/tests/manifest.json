@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p197_hotel_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, book, advance one day, report, exit at EOF."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Core booking-modify-step-report workflow."
+    },
+    {
+      "id": "03_func_initialize",
+      "tag": "functional",
+      "in_file": "cases/03_func_initialize.in",
+      "out_file": "cases/03_func_initialize.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Uninitialized guard and full hotel reinitialization boundary."
+    },
+    {
+      "id": "04_func_room_types",
+      "tag": "functional",
+      "in_file": "cases/04_func_room_types.in",
+      "out_file": "cases/04_func_room_types.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three room types and per-type guest capacity rejection."
+    },
+    {
+      "id": "05_func_modify",
+      "tag": "functional",
+      "in_file": "cases/05_func_modify.in",
+      "out_file": "cases/05_func_modify.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Modify consumes elapsed nights and rejects a zero remaining stay."
+    },
+    {
+      "id": "06_func_cancel",
+      "tag": "functional",
+      "in_file": "cases/06_func_cancel.in",
+      "out_file": "cases/06_func_cancel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cancellation fee, completed-stay cancellation rejection, and counters."
+    },
+    {
+      "id": "07_func_step_math",
+      "tag": "functional",
+      "in_file": "cases/07_func_step_math.in",
+      "out_file": "cases/07_func_step_math.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Staff overload penalty, nightly revenue, and completion transitions."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four-step replay then one-step replay to the initial hotel state."
+    },
+    {
+      "id": "09_func_metrics",
+      "tag": "functional",
+      "in_file": "cases/09_func_metrics.in",
+      "out_file": "cases/09_func_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, occupancy basis points, and lexical top-booking tie."
+    },
+    {
+      "id": "10_func_inventory",
+      "tag": "functional",
+      "in_file": "cases/10_func_inventory.in",
+      "out_file": "cases/10_func_inventory.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Derived inventory buckets and FULL responses after room exhaustion."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are ignored and QUIT stops before trailing input."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact night, rate, room, day, and journal-count threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and zero extremes followed by state-preserving queries."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-sample statistics and an unchanged-rate tie case."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop before trailing commands execute."
+    },
+    {
+      "id": "16_cf_loop_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_recovery.in",
+      "out_file": "cases/16_cf_loop_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, invalid-command guard, recovery, and QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown fields, missing fields, duplicate tokens, and malformed REPORT."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery and terminal-state guards."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "527 deterministic commands exercising repeated books, steps, reports, cancels, and rollbacks."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "664 deterministic commands alternating updates, cancellations, and immediate rollback."
+    }
+  ]
+}

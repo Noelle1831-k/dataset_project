@@ -1,0 +1,12 @@
+OK REGISTER id=z1 hp=1 atk=1 def=999 spd=0 style=blade
+OK REGISTER id=z2 hp=9999 atk=999 def=0 spd=999 style=shuriken
+OK DUEL a=z1 b=z2 tick=0
+HIT id=z1 target=z2 dmg=1 hp=9998 tick=1
+HIT id=z2 target=z1 dmg=186 hp=0 tick=2
+ALERT heavy_hit id=z2 target=z1 dmg=186
+WINNER id=z2 loser=z1 rounds=2
+FILTER count=2 shown=2
+MATCH id=z2 hp=9998 atk=999 def=0 spd=999 style=shuriken status=ready wins=1 score=6044
+MATCH id=z1 hp=0 atk=1 def=999 spd=0 style=blade status=defeated wins=0 score=2001
+OK ROLLBACK n=2 seq=3
+REPORT count=2 mean_hp=5000 median_hp=5000 p90_hp=9999 max_hp=9999 min_hp=1 total_wins=0

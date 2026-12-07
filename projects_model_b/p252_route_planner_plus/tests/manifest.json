@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p252_route_planner_plus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty report, one route, inspection, plan and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three modes, update, remove, rollback and reads."
+    },
+    {
+      "id": "03_func_modes",
+      "tag": "functional",
+      "in_file": "cases/03_func_modes.in",
+      "out_file": "cases/03_func_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration and inspection across every mode."
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Partial updates preserve omitted fields."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal, missing-id recovery and plan shrinkage."
+    },
+    {
+      "id": "06_func_plan_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_plan_filters.in",
+      "out_file": "cases/06_func_plan_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget, mode, distance and traffic predicates together."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long rollback chain reverses mixed mutations."
+    },
+    {
+      "id": "08_func_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_report.in",
+      "out_file": "cases/08_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Statistical rollups with all modes present."
+    },
+    {
+      "id": "09_func_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_ties.in",
+      "out_file": "cases/09_func_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores resolve by ascending route id."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations and reads retain consistent state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty registry and zero rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive predicate boundaries at 0, 1, 99 and 100."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum legal values with negative rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-route plans and exact score ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT halts immediately; later lines are ignored."
+    },
+    {
+      "id": "16_cf_loop_quit",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_quit.in",
+      "out_file": "cases/16_cf_loop_quit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank/error lines continue the loop; QUIT terminates it."
+    },
+    {
+      "id": "17_cf_state_switches",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_state_switches.in",
+      "out_file": "cases/17_cf_state_switches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guard paths recover after each bad command."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, assignments, fields and commands."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid reads and recovery."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands over 300 registered routes."
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adversarial create/update/remove/rollback/query churn."
+    }
+  ]
+}

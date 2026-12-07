@@ -1,0 +1,22 @@
+OK INIT name=limits target=1 units=0
+OK DEPLOY id=low faction=A x=0 y=0 power=1 supply=0
+OK DEPLOY id=high faction=A x=100 y=100 power=1000 supply=1000
+OK DEPLOY id=mid faction=B x=50 y=50 power=999 supply=999
+RESULT count=2 shown=2
+UNIT id=high faction=A x=100 y=100 power=1000 supply=1000 status=ACTIVE
+UNIT id=low faction=A x=0 y=0 power=1 supply=0 status=ACTIVE
+RESULT count=1 shown=1
+UNIT id=high faction=A x=100 y=100 power=1000 supply=1000 status=ACTIVE
+RESULT count=1 shown=1
+UNIT id=high faction=A x=100 y=100 power=1000 supply=1000 status=ACTIVE
+RESULT count=1 shown=1
+UNIT id=high faction=A x=100 y=100 power=1000 supply=1000 status=ACTIVE
+RESULT count=1 shown=1
+UNIT id=mid faction=B x=50 y=50 power=999 supply=999 status=ACTIVE
+REPORT faction=A units=2 active=2 routed=0 total_power=1001 mean_power=500 median_power=500 p90_power=1000 control=1
+RANK n=1 id=high power=1000
+RANK n=2 id=low power=1
+OK INIT name=limits2 target=10000 units=0
+OK DEPLOY id=cap faction=A x=100 y=0 power=1000 supply=0
+REPORT faction=A units=1 active=1 routed=0 total_power=1000 mean_power=1000 median_power=1000 p90_power=1000 control=1
+RANK n=1 id=cap power=1000

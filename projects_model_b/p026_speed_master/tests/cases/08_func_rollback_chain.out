@@ -1,0 +1,20 @@
+OK REGISTER car=one class=gt
+OK REGISTER car=two class=rally
+OK TRACK track=t1 par=84000
+OK TRACK track=t2 par=48000
+OK LAP car=one track=t1 time=83000
+OK LAP car=one track=t1 time=82000
+PB car=one track=t1 best=82000
+OK LAP car=two track=t2 time=47000
+ROLLBACK steps=1 cars=2 tracks=2 laps=2
+ERR EMPTY
+REPORT cars=2 tracks=2 laps=2 clean=2 avg=82500 median=82000 p90=83000 best=82000
+ROLLBACK steps=2 cars=2 tracks=2 laps=0
+ERR EMPTY
+ROLLBACK steps=4 cars=0 tracks=0 laps=0
+ERR EMPTY
+ERR RANGE
+OK REGISTER car=recover class=gt
+ERR BAD_ARG
+OK TRACK track=recover par=1000
+FORM car=recover score=1202 tier=C laps=0

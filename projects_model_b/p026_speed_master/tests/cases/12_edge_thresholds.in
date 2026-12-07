@@ -1,0 +1,17 @@
+REGISTER car=min class=gt power=1 grip=0
+REGISTER car=max class=gt power=2000 grip=10000
+REGISTER car=over class=gt power=2001 grip=10000
+REGISTER car=under class=gt power=0 grip=0
+TRACK track=tmin length=100 corners=1 par=1000
+TRACK track=tmax length=100000 corners=200 par=600000
+TRACK track=tbad length=100001 corners=1 par=1000
+LAP car=min track=tmin time=1000 boost=0 clean=0
+LAP car=min track=tmin time=900000 boost=10 clean=1
+LAP car=min track=tmin time=999 boost=0 clean=0
+LAP car=min track=tmin time=1000 boost=11 clean=0
+LAP car=min track=tmin time=1000 boost=0 clean=2
+RANK track=tmin k=50
+FORM car=max
+ROLLBACK steps=100
+ROLLBACK steps=0
+EXIT

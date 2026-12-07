@@ -1,0 +1,23 @@
+OK INIT name=loopcase target=140 units=0
+OK DEPLOY id=a1 faction=A x=0 y=0 power=80 supply=10
+OK DEPLOY id=b1 faction=B x=10 y=0 power=90 supply=10
+OK MOVE id=a1 x=1 y=1 supply=9
+ALERT type=LOW_SUPPLY id=a1 supply=9
+ERR BAD_ARG
+RESULT count=1 shown=1
+UNIT id=a1 faction=A x=1 y=1 power=80 supply=9 status=ACTIVE
+REPORT faction=A units=1 active=1 routed=0 total_power=80 mean_power=80 median_power=80 p90_power=80 control=0
+RANK n=1 id=a1 power=80
+ADVICE unit=a1 action=RESUPPLY need=20
+OK ENGAGE attacker=a1 defender=b1 damage=72 defender_power=18 defender_status=ACTIVE attacker_supply=0
+REPORT faction=B units=1 active=1 routed=0 total_power=18 mean_power=18 median_power=18 p90_power=18 control=0
+RANK n=1 id=b1 power=18
+ADVICE unit=b1 action=RESUPPLY need=20
+RESULT count=1 shown=1
+UNIT id=b1 faction=B x=10 y=0 power=18 supply=10 status=ACTIVE
+ERR INSUFFICIENT_SUPPLY
+ERR INSUFFICIENT_SUPPLY
+OK ROLLBACK steps=1 units=2
+REPORT faction=ANY units=2 active=2 routed=0 total_power=170 mean_power=85 median_power=85 p90_power=90 control=0
+RANK n=1 id=b1 power=90
+RANK n=2 id=a1 power=80

@@ -1,0 +1,16 @@
+OK REGISTER id=t1 score=0 status=COLD
+OK REGISTER id=t2 score=0 status=COLD
+OK REGISTER id=t3 score=0 status=COLD
+OK UPDATE id=t1 field=ENROLLED value=10 score=20 status=COLD
+OK UPDATE id=t2 field=ENROLLED value=0 score=0 status=COLD
+OK UPDATE id=t2 field=RATING value=1000 score=20 status=COLD
+OK UPDATE id=t3 field=ENROLLED value=10 score=20 status=COLD
+OK UPDATE id=t3 field=RATING value=1 score=20 status=COLD
+OK FILTER count=3
+CLASS id=t1 style=JAZZ level=2 fee=1000 enrolled=10 rating=0 score=20 status=COLD
+CLASS id=t3 style=JAZZ level=2 fee=1000 enrolled=10 rating=1 score=20 status=COLD
+CLASS id=t2 style=JAZZ level=2 fee=1000 enrolled=0 rating=1000 score=20 status=COLD
+OK LEADERBOARD count=3
+RANK pos=1 id=t1 score=20
+RANK pos=2 id=t3 score=20
+RANK pos=3 id=t2 score=20

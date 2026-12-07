@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p309_block_puzzle_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, render, place one block, and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short placement workflow with a rollback."
+    },
+    {
+      "id": "03_func_layout_clear",
+      "tag": "functional",
+      "in_file": "cases/03_func_layout_clear.in",
+      "out_file": "cases/03_func_layout_clear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layout placements, inspect board, and undo two commits."
+    },
+    {
+      "id": "04_func_score_rollback",
+      "tag": "functional",
+      "in_file": "cases/04_func_score_rollback.in",
+      "out_file": "cases/04_func_score_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scoring run, rollback, continuation, and filtered report."
+    },
+    {
+      "id": "05_func_queries",
+      "tag": "functional",
+      "in_file": "cases/05_func_queries.in",
+      "out_file": "cases/05_func_queries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three indexed runs and several filter/order combinations."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step undo chain restores board and hand state."
+    },
+    {
+      "id": "07_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/07_func_cross_state.in",
+      "out_file": "cases/07_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-run explicit state lookup and level filtering."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Completed, abandoned, and active runs feed statistics."
+    },
+    {
+      "id": "09_func_tie_break",
+      "tag": "functional",
+      "in_file": "cases/09_func_tie_break.in",
+      "out_file": "cases/09_func_tie_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores exercise deterministic id tie-breaking."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long cross-command state transitions after undo."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every state command on an empty session."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Target and score threshold equality/just-over sweeps."
+    },
+    {
+      "id": "13_edge_zero_negative",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_negative.in",
+      "out_file": "cases/13_edge_zero_negative.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Extreme bounds, zeros, negative values, and empty undo."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-move runs, zero-move run, ties, and top-one limit."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the remaining command stream."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and alternating filter guards exercise loops."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens and arguments followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bounds, occupancy, undo exhaustion, and game-over recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six-hundred-plus adaptive placements with periodic reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creation, undo, invalid input, and report churn."
+    }
+  ]
+}

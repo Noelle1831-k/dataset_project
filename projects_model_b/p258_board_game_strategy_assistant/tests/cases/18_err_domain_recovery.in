@@ -1,0 +1,21 @@
+DEPLOY id=early faction=A x=1 y=1 power=10 supply=5
+INIT name=recover target=90
+DEPLOY id=x1 faction=C x=1 y=1 power=10 supply=5
+DEPLOY id=x2 faction=A x=-1 y=1 power=10 supply=5
+DEPLOY id=x3 faction=A x=1 y=1 power=0 supply=5
+DEPLOY id=a1 faction=A x=1 y=1 power=10 supply=5
+DEPLOY id=a1 faction=A x=2 y=2 power=20 supply=20
+MOVE id=none dx=1 dy=1 cost=0
+MOVE id=a1 dx=50 dy=50 cost=0
+MOVE id=a1 dx=1 dy=1 cost=99
+ROLLBACK steps=0
+ROLLBACK steps=9
+ENGAGE attacker=a1 defender=a1
+DEPLOY id=b1 faction=B x=2 y=1 power=5 supply=0
+ENGAGE attacker=a1 defender=b1
+ENGAGE attacker=a1 defender=b1
+DEPLOY id=a2 faction=A x=5 y=5 power=50 supply=50
+MOVE id=a2 dx=1 dy=1 cost=5
+FILTER faction=A status=ANY sort=power
+REPORT faction=ANY focus=a2
+EXIT

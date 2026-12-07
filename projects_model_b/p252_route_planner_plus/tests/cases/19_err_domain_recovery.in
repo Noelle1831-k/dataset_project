@@ -1,0 +1,14 @@
+REGISTER g1 mode=BUS distance=1000 traffic=10 cost=100
+REGISTER g1 mode=CAR distance=1 traffic=0 cost=0
+UPDATE absent cost=3
+REMOVE absent
+UPDATE g1 traffic=101
+UPDATE g1 mode=BOAT
+UPDATE g1 distance=0
+INSPECT g1
+REGISTER g2 mode=WALK distance=100 traffic=0 cost=0
+PLAN budget=100
+ROLLBACK 9
+ROLLBACK 0
+REPORT
+EXIT

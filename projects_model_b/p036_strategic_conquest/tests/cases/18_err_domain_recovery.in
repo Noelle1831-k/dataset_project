@@ -1,0 +1,14 @@
+INIT provinces=5
+REGISTER army=A1 owner=red strength=18
+REGISTER army=A1 owner=blue strength=20
+ACT army=Z9 target=P1
+ACT army=A1 target=P9
+REGISTER army=A2 owner=none strength=5
+REGISTER army=A2 owner=blue strength=0
+FILTER owner=none
+REPORT
+ROLLBACK steps=4
+ACT army=A1 target=P1
+ROLLBACK steps=1
+REPORT
+EXIT

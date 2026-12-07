@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p258_board_game_strategy_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal initialize, deploy, query, report, and exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end deployment, movement, combat, query, undo, quit."
+    },
+    {
+      "id": "03_func_deploy_move_filter",
+      "tag": "functional",
+      "in_file": "cases/03_func_deploy_move_filter.in",
+      "out_file": "cases/03_func_deploy_move_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise exact board-edge moves and every filter ordering."
+    },
+    {
+      "id": "04_func_combat_sequence",
+      "tag": "functional",
+      "in_file": "cases/04_func_combat_sequence.in",
+      "out_file": "cases/04_func_combat_sequence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cover damage arithmetic, routing, alerts, and one-step replay."
+    },
+    {
+      "id": "05_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_rollback_chain.in",
+      "out_file": "cases/05_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Replay several nested undo suffixes and verify restored counts."
+    },
+    {
+      "id": "06_func_report_advice",
+      "tag": "functional",
+      "in_file": "cases/06_func_report_advice.in",
+      "out_file": "cases/06_func_report_advice.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise resupply, engage, recover, hold advice, and reset."
+    },
+    {
+      "id": "07_func_filter_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_ties.in",
+      "out_file": "cases/07_func_filter_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verify deterministic tie-breaks for every supported sort key."
+    },
+    {
+      "id": "08_func_move_alerts",
+      "tag": "functional",
+      "in_file": "cases/08_func_move_alerts.in",
+      "out_file": "cases/08_func_move_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check low-supply alert at exactly ten and board limits."
+    },
+    {
+      "id": "09_func_scope_reports",
+      "tag": "functional",
+      "in_file": "cases/09_func_scope_reports.in",
+      "out_file": "cases/09_func_scope_reports.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compare faction-scoped and global rollups plus focus advice."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combine rollback with redeployment and cross-command state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-board queries and zero-safe report rollups."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep inclusive bounds, min-power equality, and filter limits."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Drive zero supply, minimum power, edge coordinates, and max cost."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-unit hold advice, even medians, and exact tie ranking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verify EXIT stops the stream and trailing lines are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, guarded errors, repeats, and QUIT termination."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax/type/option errors followed by valid recovery queries."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain and capacity errors interrupted by successful commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fresh deterministic 600-command campaign with mixed queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty reset/deploy/fight/undo/report churn cycles."
+    }
+  ]
+}

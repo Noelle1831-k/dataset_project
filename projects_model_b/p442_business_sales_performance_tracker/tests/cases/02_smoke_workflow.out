@@ -1,0 +1,10 @@
+OK REGISTER id=W1 status=OPEN amount=1200
+OK REGISTER id=W2 status=OPEN amount=700
+OK REGISTER id=W3 status=OPEN amount=800
+OK CLOSE id=W1 amount=1200
+OK GOAL rep=ALICE target=1800
+OK CLOSE id=W3 amount=800
+REPORT rep=ALICE deals=2 open=0 closed=2 revenue=2000 avg=1000 median=1000 goal=1800 bps=11111 status=ON_TRACK
+BOARD rank=1 rep=ALICE revenue=2000 deals=2 goal=1800 bps=11111
+OK ROLLBACK n=1 remaining=5
+REPORT rep=ALICE deals=2 open=1 closed=1 revenue=1200 avg=1200 median=1200 goal=1800 bps=6666 status=BEHIND

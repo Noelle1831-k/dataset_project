@@ -1,0 +1,14 @@
+INIT name=clash target=300
+DEPLOY id=a1 faction=A x=0 y=0 power=400 supply=100
+DEPLOY id=a2 faction=A x=50 y=50 power=300 supply=80
+DEPLOY id=b1 faction=B x=10 y=0 power=500 supply=60
+DEPLOY id=b2 faction=B x=90 y=90 power=200 supply=40
+ENGAGE attacker=a1 defender=b1
+ENGAGE attacker=a1 defender=b1
+ENGAGE attacker=a2 defender=b2
+FILTER faction=B status=ACTIVE sort=power
+FILTER faction=B status=ROUTED sort=power
+REPORT faction=B
+ROLLBACK steps=1
+REPORT faction=B
+EXIT

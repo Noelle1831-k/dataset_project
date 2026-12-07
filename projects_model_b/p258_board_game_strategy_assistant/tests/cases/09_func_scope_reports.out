@@ -1,0 +1,27 @@
+OK INIT name=scopes target=600 units=0
+OK DEPLOY id=a1 faction=A x=10 y=20 power=120 supply=60
+OK DEPLOY id=a2 faction=A x=70 y=80 power=240 supply=30
+OK DEPLOY id=b1 faction=B x=50 y=50 power=360 supply=90
+REPORT faction=A units=2 active=2 routed=0 total_power=360 mean_power=180 median_power=180 p90_power=240 control=1
+RANK n=1 id=a2 power=240
+RANK n=2 id=a1 power=120
+REPORT faction=B units=1 active=1 routed=0 total_power=360 mean_power=360 median_power=360 p90_power=360 control=1
+RANK n=1 id=b1 power=360
+REPORT faction=ANY units=3 active=3 routed=0 total_power=720 mean_power=240 median_power=240 p90_power=360 control=2
+RANK n=1 id=b1 power=360
+RANK n=2 id=a2 power=240
+RANK n=3 id=a1 power=120
+REPORT faction=ANY units=3 active=3 routed=0 total_power=720 mean_power=240 median_power=240 p90_power=360 control=2
+RANK n=1 id=b1 power=360
+RANK n=2 id=a2 power=240
+RANK n=3 id=a1 power=120
+ADVICE unit=a1 action=ENGAGE target=b1 distance=70
+REPORT faction=ANY units=3 active=3 routed=0 total_power=720 mean_power=240 median_power=240 p90_power=360 control=2
+RANK n=1 id=b1 power=360
+RANK n=2 id=a2 power=240
+RANK n=3 id=a1 power=120
+ADVICE unit=b1 action=ENGAGE target=a2 distance=50
+OK ROLLBACK steps=1 units=2
+REPORT faction=ANY units=2 active=2 routed=0 total_power=360 mean_power=180 median_power=180 p90_power=240 control=1
+RANK n=1 id=a2 power=240
+RANK n=2 id=a1 power=120

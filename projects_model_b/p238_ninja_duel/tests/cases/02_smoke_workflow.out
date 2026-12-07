@@ -1,0 +1,19 @@
+OK REGISTER id=kai hp=100 atk=40 def=10 spd=25 style=blade
+OK REGISTER id=rin hp=100 atk=45 def=12 spd=20 style=chain
+OK DUEL a=kai b=rin tick=0
+HIT id=kai target=rin dmg=43 hp=57 tick=1
+HIT id=rin target=kai dmg=40 hp=60 tick=2
+HIT id=kai target=rin dmg=43 hp=14 tick=3
+ALERT low_hp id=rin hp=14 pct=14
+HIT id=rin target=kai dmg=40 hp=20 tick=4
+ALERT low_hp id=kai hp=20 pct=20
+HIT id=kai target=rin dmg=43 hp=0 tick=5
+WINNER id=kai loser=rin rounds=5
+FILTER count=2 shown=2
+MATCH id=kai hp=20 atk=40 def=10 spd=25 style=blade status=ready wins=1 score=242
+MATCH id=rin hp=0 atk=45 def=12 spd=20 style=chain status=defeated wins=0 score=199
+OK ROLLBACK n=2 seq=6
+REPORT count=2 mean_hp=37 median_hp=37 p90_hp=60 max_hp=60 min_hp=14 total_wins=0
+BOARD metric=score count=2
+RANK pos=1 id=rin value=200
+RANK pos=2 id=kai value=196

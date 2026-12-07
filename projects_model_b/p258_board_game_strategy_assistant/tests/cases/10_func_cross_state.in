@@ -1,0 +1,13 @@
+INIT name=replace target=350
+DEPLOY id=a1 faction=A x=10 y=10 power=150 supply=50
+DEPLOY id=b1 faction=B x=20 y=20 power=200 supply=50
+ROLLBACK steps=1
+DEPLOY id=b1 faction=B x=80 y=80 power=500 supply=100
+MOVE id=b1 dx=-10 dy=-10 cost=20
+FILTER faction=B sort=power
+ENGAGE attacker=b1 defender=a1
+ROLLBACK steps=1
+REPORT faction=ANY
+DEPLOY id=c1 faction=A x=30 y=30 power=90 supply=10
+REPORT faction=A focus=c1
+EXIT

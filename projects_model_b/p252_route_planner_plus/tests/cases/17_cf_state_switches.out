@@ -1,0 +1,15 @@
+OK REGISTER id=s1
+ERR BAD_ARGS
+ROUTE id=s1 mode=WALK distance=100 traffic=0 cost=0 minutes=1 score=1000
+OK REMOVE id=s1
+ERR NOT_FOUND
+OK ROLLBACK steps=1 remaining=1
+ROUTE id=s1 mode=WALK distance=100 traffic=0 cost=0 minutes=1 score=1000
+ERR BAD_ARGS
+OK UPDATE id=s1
+REPORT count=1 minutes_total=0 minutes_mean=0 minutes_median=0 minutes_p95=0 cost_total=0 score_min=0 score_max=0
+MODE WALK count=1 minutes=0 cost=0
+OK REMOVE id=s1
+OK ROLLBACK steps=0 remaining=3
+ERR NOT_FOUND
+BYE

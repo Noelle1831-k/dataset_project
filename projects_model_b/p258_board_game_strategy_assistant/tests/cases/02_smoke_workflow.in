@@ -1,0 +1,14 @@
+INIT name=orchard target=180
+DEPLOY id=a1 faction=A x=5 y=5 power=260 supply=90
+DEPLOY id=a2 faction=A x=90 y=10 power=180 supply=60
+DEPLOY id=b1 faction=B x=20 y=20 power=240 supply=70
+DEPLOY id=b2 faction=B x=95 y=95 power=120 supply=50
+MOVE id=a1 dx=15 dy=10 cost=10
+FILTER faction=A sort=x limit=2
+ENGAGE attacker=a1 defender=b1
+FILTER faction=B status=ROUTED sort=power
+REPORT faction=A focus=a2
+ROLLBACK steps=1
+REPORT faction=A focus=a2
+QUIT
+INIT name=ignored target=1

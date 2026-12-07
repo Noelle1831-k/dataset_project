@@ -1,0 +1,13 @@
+OK REGISTER id=a score=0 status=COLD
+OK REGISTER id=b score=0 status=COLD
+OK UPDATE id=a field=ENROLLED value=5 score=10 status=COLD
+OK ROLLBACK steps=1 remaining=2
+OK FILTER count=2
+CLASS id=a style=JAZZ level=2 fee=1000 enrolled=0 rating=0 score=0 status=COLD
+CLASS id=b style=JAZZ level=2 fee=1000 enrolled=0 rating=0 score=0 status=COLD
+OK ROLLBACK steps=2 remaining=0
+OK REPORT n=0 enrolled=0 mean_fee=0 median_fee=0 p95_fee=0 outliers=0 score_total=0 hot=0
+ERR NO_HISTORY
+OK REGISTER id=c score=0 status=COLD
+ERR ARG_RANGE
+OK REPORT n=1 enrolled=0 mean_fee=0 median_fee=0 p95_fee=0 outliers=0 score_total=0 hot=0

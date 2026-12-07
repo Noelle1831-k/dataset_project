@@ -1,0 +1,12 @@
+OK REGISTER id=X1 status=OPEN amount=400
+OK REGISTER id=X2 status=OPEN amount=600
+OK CLOSE id=X2 amount=600
+OK GOAL rep=BOB target=500
+REPORT rep=BOB deals=1 open=0 closed=1 revenue=600 avg=600 median=600 goal=500 bps=12000 status=ON_TRACK
+REC id=X2 rep=BOB region=EAST status=CLOSED amount=600
+OK REMOVE id=X2
+NONE count=0
+OK ROLLBACK n=3 remaining=2
+REPORT rep=BOB deals=1 open=1 closed=0 revenue=0 avg=0 median=0 goal=- bps=- status=NO_GOAL
+NONE count=0
+NONE count=0

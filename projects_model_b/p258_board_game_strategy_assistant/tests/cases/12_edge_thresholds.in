@@ -1,0 +1,14 @@
+INIT name=limits target=1
+DEPLOY id=low faction=A x=0 y=0 power=1 supply=0
+DEPLOY id=high faction=A x=100 y=100 power=1000 supply=1000
+DEPLOY id=mid faction=B x=50 y=50 power=999 supply=999
+FILTER faction=A min_power=1 sort=power
+FILTER faction=A min_power=2 sort=power
+FILTER faction=A min_power=1000 sort=power
+FILTER faction=A min_power=999 sort=power limit=1
+FILTER faction=B status=ANY min_power=999 limit=50
+REPORT faction=A
+INIT name=limits2 target=10000
+DEPLOY id=cap faction=A x=100 y=0 power=1000 supply=0
+REPORT faction=A
+EXIT

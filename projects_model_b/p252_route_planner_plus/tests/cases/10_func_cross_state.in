@@ -1,0 +1,13 @@
+REGISTER z1 mode=CAR distance=1000 traffic=10 cost=400
+PLAN budget=450
+UPDATE z1 distance=8000
+ROLLBACK 1
+REMOVE z1
+REPORT
+ROLLBACK 1
+INSPECT z1
+REGISTER z1 mode=WALK distance=100 traffic=0 cost=5
+INSPECT z1
+PLAN budget=5
+REPORT
+EXIT

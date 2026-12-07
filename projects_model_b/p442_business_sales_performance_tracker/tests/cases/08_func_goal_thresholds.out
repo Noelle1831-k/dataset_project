@@ -1,0 +1,13 @@
+OK GOAL rep=ALICE target=10000
+OK REGISTER id=G1 status=OPEN amount=9999
+OK REGISTER id=G2 status=OPEN amount=10000
+OK REGISTER id=G3 status=OPEN amount=10001
+OK CLOSE id=G1 amount=9999
+OK CLOSE id=G2 amount=10000
+OK CLOSE id=G3 amount=10001
+REPORT rep=ALICE deals=1 open=0 closed=1 revenue=9999 avg=9999 median=9999 goal=10000 bps=9999 status=BEHIND
+REPORT rep=BOB deals=1 open=0 closed=1 revenue=10000 avg=10000 median=10000 goal=- bps=- status=NO_GOAL
+REPORT rep=CAROL deals=1 open=0 closed=1 revenue=10001 avg=10001 median=10001 goal=- bps=- status=NO_GOAL
+BOARD rank=1 rep=CAROL revenue=10001 deals=1 goal=- bps=-
+BOARD rank=2 rep=BOB revenue=10000 deals=1 goal=- bps=-
+BOARD rank=3 rep=ALICE revenue=9999 deals=1 goal=10000 bps=9999

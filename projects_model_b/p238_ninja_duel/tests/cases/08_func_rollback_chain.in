@@ -1,0 +1,13 @@
+REGISTER id=r1 hp=100 atk=30 def=5 spd=10 style=blade
+REGISTER id=r2 hp=100 atk=30 def=5 spd=10 style=chain
+REGISTER id=r3 hp=100 atk=30 def=5 spd=10 style=shuriken
+DUEL a=r1 b=r2
+ACT id=r1 move=strike
+ACT id=r2 move=strike
+ACT id=r1 move=strike
+ROLLBACK n=2
+REPORT
+ROLLBACK n=1
+FILTER status=dueling
+ROLLBACK n=99
+EXIT

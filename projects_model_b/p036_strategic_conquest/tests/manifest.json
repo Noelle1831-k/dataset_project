@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p036_strategic_conquest",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a small map, inspect it, and report empty owner scores."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, capture two provinces, filter, and rank."
+    },
+    {
+      "id": "03_func_init_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_register.in",
+      "out_file": "cases/03_func_init_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise initialization, multi-army registration, neutral filtering, and reporting."
+    },
+    {
+      "id": "04_func_combat_terrain",
+      "tag": "functional",
+      "in_file": "cases/04_func_combat_terrain.in",
+      "out_file": "cases/04_func_combat_terrain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fight across plains, forest, and fortress terrain with a strong army."
+    },
+    {
+      "id": "05_func_reinforce_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_reinforce_remove.in",
+      "out_file": "cases/05_func_reinforce_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capture a province, consume a reinforcement army, then rewind two mutations."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Replay nested rollback snapshots after a three-turn campaign."
+    },
+    {
+      "id": "07_func_filter_matrix",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_matrix.in",
+      "out_file": "cases/07_func_filter_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Run all filter predicates across captured and neutral provinces."
+    },
+    {
+      "id": "08_func_report_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_ranking.in",
+      "out_file": "cases/08_func_report_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compare ranking statistics, top truncation, and post-rollback scores."
+    },
+    {
+      "id": "09_func_register_combat",
+      "tag": "functional",
+      "in_file": "cases/09_func_register_combat.in",
+      "out_file": "cases/09_func_register_combat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mix weak and strong attacks against varied neutral garrisons."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Re-create an army id after rollback and chain state across commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-only stream exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep exact attack-defense ties, one-point losses, and maximum strength."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Probe zero, negative, missing, and upper bounds without state corruption."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank equal-score owners by name and inspect single-map ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT must stop the loop before trailing valid and invalid commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and invalid lines continue, while QUIT breaks the stream."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed fields, bad bounds, and exhausted history followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, unknown entities, reserved owners, and range errors recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic 570-command campaign with mixed queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved recruitment, combat, rollback, filter, and ranking churn cycles."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+REGISTER car=one class=gt power=600 grip=7200
+REGISTER car=two class=rally power=450 grip=5800
+TRACK track=t1 length=2800 corners=7 par=84000
+TRACK track=t2 length=1500 corners=4 par=48000
+LAP car=one track=t1 time=83000 boost=1 clean=1
+LAP car=one track=t1 time=82000 boost=1 clean=1
+LAP car=two track=t2 time=47000 boost=0 clean=1
+ROLLBACK steps=1
+RANK track=t2 k=1
+REPORT
+ROLLBACK steps=2
+RANK track=t1 k=1
+ROLLBACK steps=4
+REPORT
+ROLLBACK steps=3
+REGISTER car=recover class=gt power=100 grip=100
+TRACK track=recover length=200 length=200 corners=1 par=1000
+TRACK track=recover length=200 corners=1 par=1000
+FORM car=recover
+EXIT

@@ -1,0 +1,16 @@
+OK REGISTER id=bus1
+OK REGISTER id=car1
+OK REGISTER id=walk1
+OK UPDATE id=bus1
+OK REMOVE id=walk1
+PLAN eligible=2 shown=2 budget=1000
+ROUTE rank=1 id=bus1 mode=BUS distance=4200 traffic=0 cost=175 minutes=8 score=8003
+ROUTE rank=2 id=car1 mode=CAR distance=9000 traffic=60 cost=900 minutes=15 score=15018
+OK ROLLBACK steps=2 remaining=3
+REPORT count=3 minutes_total=34 minutes_mean=11 minutes_median=10 minutes_p95=10 cost_total=1175 score_min=9005 score_max=15018
+MODE WALK count=1 minutes=10 cost=0
+MODE BUS count=1 minutes=9 cost=275
+MODE CAR count=1 minutes=15 cost=900
+ROUTE id=walk1 mode=WALK distance=800 traffic=0 cost=0 minutes=10 score=10000
+ROUTE id=bus1 mode=BUS distance=4200 traffic=30 cost=275 minutes=9 score=9005
+BYE

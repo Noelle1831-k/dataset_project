@@ -1,0 +1,25 @@
+OK INIT name=relay target=400 units=0
+OK DEPLOY id=a1 faction=A x=10 y=10 power=200 supply=100
+OK DEPLOY id=b1 faction=B x=20 y=20 power=300 supply=100
+OK DEPLOY id=c1 faction=A x=70 y=70 power=150 supply=50
+OK MOVE id=a1 x=15 y=15 supply=80
+OK ENGAGE attacker=a1 defender=b1 damage=184 defender_power=116 defender_status=ACTIVE attacker_supply=60
+REPORT faction=ANY units=3 active=3 routed=0 total_power=466 mean_power=155 median_power=150 p90_power=200 control=1
+RANK n=1 id=a1 power=200
+RANK n=2 id=c1 power=150
+RANK n=3 id=b1 power=116
+OK ROLLBACK steps=2 units=3
+REPORT faction=ANY units=3 active=3 routed=0 total_power=650 mean_power=216 median_power=200 p90_power=300 control=1
+RANK n=1 id=b1 power=300
+RANK n=2 id=a1 power=200
+RANK n=3 id=c1 power=150
+OK MOVE id=b1 x=15 y=15 supply=95
+OK ENGAGE attacker=b1 defender=a1 damage=275 defender_power=0 defender_status=ROUTED attacker_supply=70
+ALERT type=ROUTED id=a1
+OK ROLLBACK steps=1 units=3
+RESULT count=2 shown=2
+UNIT id=a1 faction=A x=10 y=10 power=200 supply=100 status=ACTIVE
+UNIT id=c1 faction=A x=70 y=70 power=150 supply=50 status=ACTIVE
+OK ROLLBACK steps=3 units=1
+REPORT faction=ANY units=1 active=1 routed=0 total_power=200 mean_power=200 median_power=200 p90_power=200 control=0
+RANK n=1 id=a1 power=200

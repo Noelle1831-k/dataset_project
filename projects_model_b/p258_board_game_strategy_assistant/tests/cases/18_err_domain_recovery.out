@@ -1,0 +1,28 @@
+ERR NOT_INITIALIZED
+OK INIT name=recover target=90 units=0
+ERR BAD_ARG
+ERR BOUNDS
+ERR BOUNDS
+OK DEPLOY id=a1 faction=A x=1 y=1 power=10 supply=5
+ERR DUPLICATE_ID
+ERR NOT_FOUND
+OK MOVE id=a1 x=51 y=51 supply=5
+ALERT type=LOW_SUPPLY id=a1 supply=5
+ERR INSUFFICIENT_SUPPLY
+ERR BOUNDS
+ERR NOT_ENOUGH_HISTORY
+ERR BAD_ARG
+OK DEPLOY id=b1 faction=B x=2 y=1 power=5 supply=0
+OK ENGAGE attacker=a1 defender=b1 damage=5 defender_power=0 defender_status=ROUTED attacker_supply=0
+ALERT type=ROUTED id=b1
+ERR UNIT_ROUTED
+OK DEPLOY id=a2 faction=A x=5 y=5 power=50 supply=50
+OK MOVE id=a2 x=6 y=6 supply=45
+RESULT count=2 shown=2
+UNIT id=a2 faction=A x=6 y=6 power=50 supply=45 status=ACTIVE
+UNIT id=a1 faction=A x=51 y=51 power=10 supply=0 status=ACTIVE
+REPORT faction=ANY units=3 active=2 routed=1 total_power=60 mean_power=20 median_power=10 p90_power=50 control=1
+RANK n=1 id=a2 power=50
+RANK n=2 id=a1 power=10
+RANK n=3 id=b1 power=0
+ADVICE unit=a2 action=ADVANCE dx=1 dy=1

@@ -1,0 +1,13 @@
+OK REGISTER id=a score=0 status=COLD
+OK UPDATE id=a field=RATING value=5999 score=119 status=COLD
+OK UPDATE id=a field=ENROLLED value=20 score=159 status=COLD
+OK UPDATE id=a field=RATING value=6000 score=160 status=STEADY
+OK UPDATE id=a field=RATING value=7999 score=199 status=STEADY
+OK UPDATE id=a field=RATING value=8000 score=200 status=HOT
+ALERT id=a status=HOT
+OK UPDATE id=a field=ENROLLED value=19 score=198 status=STEADY
+OK UPDATE id=a field=ENROLLED value=20 score=200 status=HOT
+ALERT id=a status=HOT
+OK UPDATE id=a field=RATING value=6000 score=160 status=STEADY
+OK FILTER count=1
+CLASS id=a style=JAZZ level=2 fee=1000 enrolled=20 rating=6000 score=160 status=STEADY

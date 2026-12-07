@@ -1,0 +1,18 @@
+OK INIT name=zeros target=75 units=0
+OK DEPLOY id=a1 faction=A x=100 y=100 power=1 supply=0
+OK MOVE id=a1 x=50 y=50 supply=0
+ALERT type=LOW_SUPPLY id=a1 supply=0
+OK DEPLOY id=b1 faction=B x=0 y=0 power=1 supply=1
+OK MOVE id=b1 x=50 y=50 supply=0
+ALERT type=LOW_SUPPLY id=b1 supply=0
+OK ENGAGE attacker=a1 defender=b1 damage=1 defender_power=0 defender_status=ROUTED attacker_supply=0
+ALERT type=ROUTED id=b1
+REPORT faction=ANY units=2 active=1 routed=1 total_power=1 mean_power=0 median_power=0 p90_power=1 control=1
+RANK n=1 id=a1 power=1
+RANK n=2 id=b1 power=0
+OK DEPLOY id=c1 faction=A x=100 y=0 power=1000 supply=1000
+OK MOVE id=c1 x=50 y=50 supply=0
+ALERT type=LOW_SUPPLY id=c1 supply=0
+REPORT faction=A units=2 active=2 routed=0 total_power=1001 mean_power=500 median_power=500 p90_power=1000 control=2
+RANK n=1 id=c1 power=1000
+RANK n=2 id=a1 power=1

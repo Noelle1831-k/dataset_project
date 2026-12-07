@@ -1,0 +1,11 @@
+OK REGISTER id=R1 status=OPEN amount=10
+OK REGISTER id=R2 status=OPEN amount=20
+OK REGISTER id=R3 status=OPEN amount=30
+OK CLOSE id=R1 amount=10
+OK CLOSE id=R2 amount=20
+OK ROLLBACK n=1 remaining=4
+REPORT rep=ALICE deals=2 open=1 closed=1 revenue=10 avg=10 median=10 goal=- bps=- status=NO_GOAL
+OK ROLLBACK n=1 remaining=3
+REPORT rep=ALICE deals=2 open=2 closed=0 revenue=0 avg=0 median=0 goal=- bps=- status=NO_GOAL
+OK ROLLBACK n=2 remaining=1
+REC id=R1 rep=ALICE region=WEST status=OPEN amount=10

@@ -1,0 +1,14 @@
+OK REGISTER id=r1 hp=100 atk=30 def=5 spd=10 style=blade
+OK REGISTER id=r2 hp=100 atk=30 def=5 spd=10 style=chain
+OK REGISTER id=r3 hp=100 atk=30 def=5 spd=10 style=shuriken
+OK DUEL a=r1 b=r2 tick=0
+HIT id=r1 target=r2 dmg=35 hp=65 tick=1
+HIT id=r2 target=r1 dmg=28 hp=72 tick=2
+HIT id=r1 target=r2 dmg=35 hp=30 tick=3
+OK ROLLBACK n=2 seq=5
+REPORT count=3 mean_hp=88 median_hp=100 p90_hp=100 max_hp=100 min_hp=65 total_wins=0
+OK ROLLBACK n=1 seq=4
+FILTER count=2 shown=2
+MATCH id=r1 hp=100 atk=30 def=5 spd=10 style=blade status=dueling wins=0 score=130
+MATCH id=r2 hp=100 atk=30 def=5 spd=10 style=chain status=dueling wins=0 score=130
+ERR LIMIT

@@ -1,0 +1,19 @@
+INIT provinces=2
+INIT provinces=3
+INIT provinces=99
+REGISTER army=A1 owner=red strength=abc
+REGISTER army=A1 owner=red
+REGISTER army=A1 owner=red strength=20 extra=1
+ACT army=A1 target=P1 now=1
+ACT army=A1 target=P1 extra=oops
+FILTER terrain=swamp
+FILTER min_garrison=-2
+REPORT top=99
+ROLLBACK steps=0
+REGISTER army=A1 owner=red strength=20
+ACT army=A1 target=P1
+ROLLBACK steps=1
+ROLLBACK steps=1
+ROLLBACK steps=1
+REPORT
+EXIT

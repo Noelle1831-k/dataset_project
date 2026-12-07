@@ -1,0 +1,27 @@
+OK INIT name=council target=500 units=0
+OK DEPLOY id=f1 faction=A x=30 y=30 power=250 supply=5
+OK DEPLOY id=f2 faction=A x=20 y=20 power=300 supply=100
+OK DEPLOY id=e1 faction=B x=15 y=15 power=900 supply=100
+OK DEPLOY id=w1 faction=A x=100 y=100 power=1 supply=30
+REPORT faction=A units=3 active=3 routed=0 total_power=551 mean_power=183 median_power=250 p90_power=300 control=1
+RANK n=1 id=f2 power=300
+RANK n=2 id=f1 power=250
+RANK n=3 id=w1 power=1
+ADVICE unit=f1 action=RESUPPLY need=20
+REPORT faction=A units=3 active=3 routed=0 total_power=551 mean_power=183 median_power=250 p90_power=300 control=1
+RANK n=1 id=f2 power=300
+RANK n=2 id=f1 power=250
+RANK n=3 id=w1 power=1
+ADVICE unit=f2 action=ENGAGE target=e1 distance=10
+OK ENGAGE attacker=e1 defender=w1 damage=337 defender_power=0 defender_status=ROUTED attacker_supply=45
+ALERT type=ROUTED id=w1
+REPORT faction=A units=3 active=2 routed=1 total_power=550 mean_power=183 median_power=250 p90_power=300 control=0
+RANK n=1 id=f2 power=300
+RANK n=2 id=f1 power=250
+RANK n=3 id=w1 power=0
+ADVICE unit=w1 action=RECOVER need=25
+OK INIT name=solo target=50 units=0
+OK DEPLOY id=s1 faction=A x=50 y=50 power=100 supply=20
+REPORT faction=A units=1 active=1 routed=0 total_power=100 mean_power=100 median_power=100 p90_power=100 control=1
+RANK n=1 id=s1 power=100
+ADVICE unit=s1 action=HOLD

@@ -1,0 +1,19 @@
+OK INIT name=replace target=350 units=0
+OK DEPLOY id=a1 faction=A x=10 y=10 power=150 supply=50
+OK DEPLOY id=b1 faction=B x=20 y=20 power=200 supply=50
+OK ROLLBACK steps=1 units=1
+OK DEPLOY id=b1 faction=B x=80 y=80 power=500 supply=100
+OK MOVE id=b1 x=70 y=70 supply=80
+RESULT count=1 shown=1
+UNIT id=b1 faction=B x=70 y=70 power=500 supply=80 status=ACTIVE
+OK ENGAGE attacker=b1 defender=a1 damage=230 defender_power=0 defender_status=ROUTED attacker_supply=45
+ALERT type=ROUTED id=a1
+OK ROLLBACK steps=1 units=2
+REPORT faction=ANY units=2 active=2 routed=0 total_power=650 mean_power=325 median_power=325 p90_power=500 control=1
+RANK n=1 id=b1 power=500
+RANK n=2 id=a1 power=150
+OK DEPLOY id=c1 faction=A x=30 y=30 power=90 supply=10
+REPORT faction=A units=2 active=2 routed=0 total_power=240 mean_power=120 median_power=120 p90_power=150 control=0
+RANK n=1 id=a1 power=150
+RANK n=2 id=c1 power=90
+ADVICE unit=c1 action=RESUPPLY need=20

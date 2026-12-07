@@ -1,0 +1,11 @@
+REGISTER bus1 mode=BUS distance=4200 traffic=30 cost=275
+REGISTER car1 mode=CAR distance=9000 traffic=60 cost=900
+REGISTER walk1 mode=WALK distance=800 traffic=0 cost=0
+UPDATE bus1 traffic=0 cost=175
+REMOVE walk1
+PLAN budget=1000 limit=5
+ROLLBACK 2
+REPORT
+INSPECT walk1
+INSPECT bus1
+EXIT

@@ -1,0 +1,16 @@
+INIT name=relay target=400
+DEPLOY id=a1 faction=A x=10 y=10 power=200 supply=100
+DEPLOY id=b1 faction=B x=20 y=20 power=300 supply=100
+DEPLOY id=c1 faction=A x=70 y=70 power=150 supply=50
+MOVE id=a1 dx=5 dy=5 cost=20
+ENGAGE attacker=a1 defender=b1
+REPORT faction=ANY
+ROLLBACK steps=2
+REPORT faction=ANY
+MOVE id=b1 dx=-5 dy=-5 cost=5
+ENGAGE attacker=b1 defender=a1
+ROLLBACK steps=1
+FILTER faction=A status=ANY sort=id
+ROLLBACK steps=3
+REPORT faction=ANY
+EXIT

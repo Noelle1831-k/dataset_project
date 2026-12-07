@@ -1,0 +1,30 @@
+OK REGISTER id=champ hp=200 atk=300 def=10 spd=40 style=blade
+OK REGISTER id=v1 hp=1 atk=10 def=0 spd=5 style=chain
+OK REGISTER id=v2 hp=1 atk=10 def=0 spd=5 style=shuriken
+OK REGISTER id=v3 hp=1 atk=10 def=0 spd=5 style=blade
+OK DUEL a=champ b=v1 tick=0
+HIT id=champ target=v1 dmg=375 hp=0 tick=1
+ALERT heavy_hit id=champ target=v1 dmg=375
+WINNER id=champ loser=v1 rounds=1
+OK DUEL a=champ b=v2 tick=0
+HIT id=champ target=v2 dmg=300 hp=0 tick=1
+ALERT heavy_hit id=champ target=v2 dmg=300
+WINNER id=champ loser=v2 rounds=1
+OK DUEL a=champ b=v3 tick=0
+HIT id=champ target=v3 dmg=300 hp=0 tick=1
+ALERT heavy_hit id=champ target=v3 dmg=300
+WINNER id=champ loser=v3 rounds=1
+BOARD metric=wins count=4
+RANK pos=1 id=champ value=3
+RANK pos=2 id=v1 value=0
+RANK pos=3 id=v2 value=0
+RANK pos=4 id=v3 value=0
+BOARD metric=score count=3
+RANK pos=1 id=champ value=1170
+RANK pos=2 id=v1 value=40
+RANK pos=3 id=v2 value=40
+BOARD metric=hp count=2
+RANK pos=1 id=champ value=200
+RANK pos=2 id=v1 value=0
+REPORT count=4 mean_hp=50 median_hp=0 p90_hp=200 max_hp=200 min_hp=0 total_wins=3
+REPORT count=1 mean_hp=0 median_hp=0 p90_hp=0 max_hp=0 min_hp=0 total_wins=0

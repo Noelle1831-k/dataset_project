@@ -1,0 +1,13 @@
+REGISTER j1 mode=WALK distance=700 traffic=0 cost=10
+REGISTER j2 mode=BUS distance=800 traffic=20 cost=100
+UPDATE j1 mode=CAR distance=900
+REMOVE j2
+UPDATE j1 cost=50
+ROLLBACK 1
+INSPECT j1
+ROLLBACK 2
+INSPECT j1
+INSPECT j2
+ROLLBACK 1
+REPORT
+EXIT

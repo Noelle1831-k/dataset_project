@@ -1,0 +1,14 @@
+OK REGISTER id=j1
+OK REGISTER id=j2
+OK UPDATE id=j1
+OK REMOVE id=j2
+OK UPDATE id=j1
+OK ROLLBACK steps=1 remaining=4
+ROUTE id=j1 mode=CAR distance=900 traffic=0 cost=10 minutes=1 score=1000
+OK ROLLBACK steps=2 remaining=2
+ROUTE id=j1 mode=WALK distance=700 traffic=0 cost=10 minutes=8 score=8000
+ROUTE id=j2 mode=BUS distance=800 traffic=20 cost=100 minutes=1 score=1002
+OK ROLLBACK steps=1 remaining=1
+REPORT count=1 minutes_total=8 minutes_mean=8 minutes_median=8 minutes_p95=8 cost_total=10 score_min=8000 score_max=8000
+MODE WALK count=1 minutes=8 cost=10
+BYE

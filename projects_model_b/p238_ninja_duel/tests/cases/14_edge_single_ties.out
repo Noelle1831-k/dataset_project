@@ -1,0 +1,19 @@
+OK REGISTER id=solo hp=77 atk=11 def=3 spd=9 style=chain
+REPORT count=1 mean_hp=77 median_hp=77 p90_hp=77 max_hp=77 min_hp=77 total_wins=0
+BOARD metric=score count=1
+RANK pos=1 id=solo value=64
+OK REGISTER id=t1 hp=100 atk=30 def=10 spd=10 style=blade
+OK REGISTER id=t2 hp=100 atk=30 def=10 spd=10 style=chain
+OK REGISTER id=t3 hp=100 atk=30 def=10 spd=10 style=shuriken
+FILTER count=4 shown=4
+MATCH id=t1 hp=100 atk=30 def=10 spd=10 style=blade status=ready wins=0 score=140
+MATCH id=t2 hp=100 atk=30 def=10 spd=10 style=chain status=ready wins=0 score=140
+MATCH id=t3 hp=100 atk=30 def=10 spd=10 style=shuriken status=ready wins=0 score=140
+MATCH id=solo hp=77 atk=11 def=3 spd=9 style=chain status=ready wins=0 score=64
+BOARD metric=score count=4
+RANK pos=1 id=t1 value=140
+RANK pos=2 id=t2 value=140
+RANK pos=3 id=t3 value=140
+RANK pos=4 id=solo value=64
+OK ROLLBACK n=2 seq=2
+REPORT count=2 mean_hp=88 median_hp=88 p90_hp=100 max_hp=100 min_hp=77 total_wins=0

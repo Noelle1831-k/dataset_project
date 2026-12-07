@@ -1,0 +1,15 @@
+REGISTER id=d1 hp=80 atk=25 def=6 spd=12 style=blade
+REGISTER id=d1 hp=80 atk=25 def=6 spd=12 style=shuriken
+DUEL a=d1 b=missing
+ACT id=d1 move=strike
+DUEL a=d1 b=d1
+REGISTER id=d2 hp=80 atk=25 def=6 spd=12 style=shuriken
+DUEL a=d1 b=d2
+ACT id=d1 move=shuriken
+ACT id=d2 move=strike
+DUEL a=d1 b=d2
+ROLLBACK n=50
+ACT id=d1 move=guard
+FILTER status=dueling
+REPORT
+EXIT

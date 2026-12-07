@@ -1,0 +1,12 @@
+REGISTER skill=dup attr=10 complexity=2 progression=80
+REGISTER skill=dup attr=20 complexity=2 progression=80
+UPDATE skill=ghost attr=1
+REMOVE skill=ghost
+ROLLBACK steps=1
+UPDATE skill=dup complexity=0
+UPDATE skill=dup progression=101
+UPDATE skill=dup attr=99 progression=10
+ROLLBACK steps=1
+ROLLBACK steps=1
+QUERY sort=id order=asc
+EXIT
