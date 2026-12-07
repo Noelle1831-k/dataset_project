@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p410_office_event_rsvp_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create event, invite, one RSVP each and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-event workflow with ranking and a single undo"
+    },
+    {
+      "id": "03_func_event_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_event_lifecycle.in",
+      "out_file": "cases/03_func_event_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EVENT validation, duplicates and CAL ordering"
+    },
+    {
+      "id": "04_func_invite_roster",
+      "tag": "functional",
+      "in_file": "cases/04_func_invite_roster.in",
+      "out_file": "cases/04_func_invite_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tier validation, duplicate roster entries, pending filter"
+    },
+    {
+      "id": "05_func_rsvp_transitions",
+      "tag": "functional",
+      "in_file": "cases/05_func_rsvp_transitions.in",
+      "out_file": "cases/05_func_rsvp_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status overwrite chain, NO forces party zero, error guards"
+    },
+    {
+      "id": "06_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_replay.in",
+      "out_file": "cases/06_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Journal rollback across RSVP, INVITE and EVENT actions"
+    },
+    {
+      "id": "07_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filters.in",
+      "out_file": "cases/07_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ASCII roster ordering and per-status filtering"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking with party, tier and id tie breaks"
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor basis-point math, empty stats and exact capacity"
+    },
+    {
+      "id": "10_func_calendar_window",
+      "tag": "functional",
+      "in_file": "cases/10_func_calendar_window.in",
+      "out_file": "cases/10_func_calendar_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive calendar windows, ties and empty results"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input before QUIT"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive and just-outside numeric thresholds"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero, negative and leading-zero integer forms"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single guest event plus fully tied ranking"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses then QUIT short circuit of trailing lines"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guards, empty filters and mixed rollback"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, unknown command and case-sensitive keyword errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Thirty events, 300 invites, 240 RSVPs and reports"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved RSVP, rollback, recreate and reporting churn"
+    }
+  ]
+}

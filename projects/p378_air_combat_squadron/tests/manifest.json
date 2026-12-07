@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p378_air_combat_squadron",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add one jet, rank, stats and state."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create-upgrade-fight-undo workflow."
+    },
+    {
+      "id": "03_func_add_roster",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_roster.in",
+      "out_file": "cases/03_func_add_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every aircraft class, duplicate ids and credit exhaustion on ADD."
+    },
+    {
+      "id": "04_func_upgrade_caps",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_caps.in",
+      "out_file": "cases/04_func_upgrade_caps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field upgrades, per-field caps and upgrade pricing."
+    },
+    {
+      "id": "05_func_mission_win",
+      "tag": "functional",
+      "in_file": "cases/05_func_mission_win.in",
+      "out_file": "cases/05_func_mission_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Strong jet destroys a light enemy inside the round limit."
+    },
+    {
+      "id": "06_func_mission_lose",
+      "tag": "functional",
+      "in_file": "cases/06_func_mission_lose.in",
+      "out_file": "cases/06_func_mission_lose.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interceptors with weak hulls lose and still record damage."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking tie-breaks by power, then speed, then id."
+    },
+    {
+      "id": "08_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_filters.in",
+      "out_file": "cases/08_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All comparison operators over stat and derived fields."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores credits, roster and turn across a mutation chain."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mission rewards fund later purchases while fuel drains."
+    },
+    {
+      "id": "11_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/11_func_stats_aggregate.in",
+      "out_file": "cases/11_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, extremes and outlier detection."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin exits cleanly with no output."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality boundaries for caps, credits, fuel and ranges."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero stats, negative query bounds and 24-round attrition caps."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-plane roster with identical-power ties and RANK bounds."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject bad input and the router keeps accepting commands."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loops stop on enemy death, 24-round cap, filters and rank truncation."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, arity errors and unknown commands."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful recovery commands."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands over a 40-jet roster."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/upgrade/mission/undo/query churn with repeated ids."
+    }
+  ]
+}

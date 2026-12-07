@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p316_data_correlation_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one variable, add two samples and self-correlate."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two correlated variables, ranking, stats, matrix and undo."
+    },
+    {
+      "id": "03_func_var_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_var_crud.in",
+      "out_file": "cases/03_func_var_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Variable creation, duplicate rejection, name validation, undo."
+    },
+    {
+      "id": "04_func_sample_crud",
+      "tag": "functional",
+      "in_file": "cases/04_func_sample_crud.in",
+      "out_file": "cases/04_func_sample_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sparse sample insertion, replacement, deletion and range scans."
+    },
+    {
+      "id": "05_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_list_filter.in",
+      "out_file": "cases/05_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Listing all variables and filtering by group name."
+    },
+    {
+      "id": "06_func_range_scan",
+      "tag": "functional",
+      "in_file": "cases/06_func_range_scan.in",
+      "out_file": "cases/06_func_range_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range bounds, empty windows, inverted bounds and extremes."
+    },
+    {
+      "id": "07_func_corr_positive",
+      "tag": "functional",
+      "in_file": "cases/07_func_corr_positive.in",
+      "out_file": "cases/07_func_corr_positive.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Positive correlation symmetry, stats and matrix output."
+    },
+    {
+      "id": "08_func_corr_negative",
+      "tag": "functional",
+      "in_file": "cases/08_func_corr_negative.in",
+      "out_file": "cases/08_func_corr_negative.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative correlation and constant-series zero variance."
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Variance ranking with deterministic name tie-breaking and top-k."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo/redo of var, add and delete transitions."
+    },
+    {
+      "id": "21_func_matrix_snapshot",
+      "tag": "functional",
+      "in_file": "cases/21_func_matrix_snapshot.in",
+      "out_file": "cases/21_func_matrix_snapshot.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Correlation matrix, stats and ranking over three variables."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin yields no output and exit code zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact pair-count and rank-limit threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Extreme +-500 values, zero variance and sign flips."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-sample variables, insufficient pairs and tie handling."
+    },
+    {
+      "id": "22_edge_bounds",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_bounds.in",
+      "out_file": "cases/22_edge_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Index and value boundary acceptance/rejection at 0, 999 and 500."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early-return guards on duplicates, missing IDs and empty undo."
+    },
+    {
+      "id": "16_cf_loop_break_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break_continue.in",
+      "out_file": "cases/16_cf_loop_break_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scan loops with filtered windows plus post-QUIT termination."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity and unknown commands followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NaN-like tokens, out-of-range indices/values then full recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twenty-four variables and 700+ deterministic commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/del/undo/query churn with mixed validity."
+    }
+  ]
+}

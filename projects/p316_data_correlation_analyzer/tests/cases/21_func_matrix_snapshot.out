@@ -1,0 +1,25 @@
+OK VAR m1 a
+OK ADD m1 0 1 n=1
+OK ADD m1 1 4 n=2
+OK ADD m1 2 2 n=3
+OK ADD m1 3 8 n=4
+OK VAR m2 a
+OK ADD m2 0 2 n=1
+OK ADD m2 1 8 n=2
+OK ADD m2 2 4 n=3
+OK ADD m2 3 16 n=4
+OK VAR m3 b
+OK ADD m3 0 9 n=1
+OK ADD m3 1 1 n=2
+OK ADD m3 2 7 n=3
+OK ADD m3 3 3 n=4
+MATRIX 3
+MAT m1 10000 10000 -8000
+MAT m2 10000 10000 -7619
+MAT m3 -8000 -7619 10000
+STATS vars=3 samples=12 pairs=12 best=m1:m2:10000
+RANK 3 3
+R 1 m2 7500 460
+R 2 m3 5000 160
+R 3 m1 3750 115
+CORR m1 m3 -8000 4 neg moderate

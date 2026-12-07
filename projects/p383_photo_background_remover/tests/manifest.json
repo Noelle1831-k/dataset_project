@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p383_photo_background_remover",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create canvas, detect background, refine selection, crop and query."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-canvas workflow with ranking, undo of BG and transparent export."
+    },
+    {
+      "id": "03_func_def_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_def_query.in",
+      "out_file": "cases/03_func_def_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Canvas synthesis formula, empty-mask metrics and multi-canvas stats."
+    },
+    {
+      "id": "04_func_bg_detection",
+      "tag": "functional",
+      "in_file": "cases/04_func_bg_detection.in",
+      "out_file": "cases/04_func_bg_detection.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Background detection sweep across exact, mid and wide tolerances."
+    },
+    {
+      "id": "05_func_select_refine",
+      "tag": "functional",
+      "in_file": "cases/05_func_select_refine.in",
+      "out_file": "cases/05_func_select_refine.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Selection refinement with clipping and an out-of-range rectangle."
+    },
+    {
+      "id": "06_func_crop_export",
+      "tag": "functional",
+      "in_file": "cases/06_func_crop_export.in",
+      "out_file": "cases/06_func_crop_export.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Crop to subject bbox, replacement colour persistence and repeat crop."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain including removal of a canvas created by DEF."
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties resolved by ascending identifier and K truncation."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Workspace totals, global floor mean and per-canvas metrics."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved detection, refinement, crop, ranking and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin yields no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tolerance equality boundaries from 0 through 255 and full-coverage BG."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed coordinate guards plus extreme colours, seeds and sizes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-pixel canvases with identical ratios and identifier tie-breaks."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates the loop early so following commands never execute."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating command families plus undo drain past the recording floor."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity and range violations followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, empty subject crop, duplicate ids and recovery flow."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred mixed commands over eighteen canvases with periodic undo."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, refine, crop, undo and query churn with id reuse."
+    },
+    {
+      "id": "21_func_undo_crop",
+      "tag": "functional",
+      "in_file": "cases/21_func_undo_crop.in",
+      "out_file": "cases/21_func_undo_crop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Crop and selection undo replay of width, height and mask."
+    },
+    {
+      "id": "22_err_mixed_protocol",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_mixed_protocol.in",
+      "out_file": "cases/22_err_mixed_protocol.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed case commands, non-numeric args, domain limits and recovery."
+    }
+  ]
+}

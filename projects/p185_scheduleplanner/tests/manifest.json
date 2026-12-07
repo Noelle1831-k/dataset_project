@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p185_scheduleplanner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three inserts followed by an id-sorted listing."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full mini workflow: create, plan two slots, complete, list, stats, rank."
+    },
+    {
+      "id": "03_func_create_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_query.in",
+      "out_file": "cases/03_func_create_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create tasks, reject a duplicate id, then list and rank the survivors."
+    },
+    {
+      "id": "04_func_update_reset",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_reset.in",
+      "out_file": "cases/04_func_update_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updating a planned task resets it to pending with no interval."
+    },
+    {
+      "id": "05_func_delete_lookup",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_lookup.in",
+      "out_file": "cases/05_func_delete_lookup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete removes the row, a second delete reports NO_ID, undo restores it."
+    },
+    {
+      "id": "06_func_plan_conflict",
+      "tag": "functional",
+      "in_file": "cases/06_func_plan_conflict.in",
+      "out_file": "cases/06_func_plan_conflict.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Half-open intervals: touching slots are legal, every overlap is refused."
+    },
+    {
+      "id": "07_func_complete_state",
+      "tag": "functional",
+      "in_file": "cases/07_func_complete_state.in",
+      "out_file": "cases/07_func_complete_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "DONE requires a planned status; progress only advances on legal completion."
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores fall back to prio, deadline and finally the identifier."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three inserts undone in LIFO order, then an empty stack reports NO_UNDO."
+    },
+    {
+      "id": "10_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_report.in",
+      "out_file": "cases/10_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregates across pending, planned and done rows with a known utilisation."
+    },
+    {
+      "id": "11_func_replan_chain",
+      "tag": "functional",
+      "in_file": "cases/11_func_replan_chain.in",
+      "out_file": "cases/11_func_replan_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Re-planning frees the old interval, and undo replays the earlier slot."
+    },
+    {
+      "id": "12_func_mixed_session",
+      "tag": "functional",
+      "in_file": "cases/12_func_mixed_session.in",
+      "out_file": "cases/12_func_mixed_session.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long mixed session combining every command at least twice."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input and an empty store: zero rows, zero statistics."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every documented limit accepted exactly at the edge and rejected one past it."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative zero and deeply negative integers across every field."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A one-row store plus many exact score ties resolved by identifier order."
+    },
+    {
+      "id": "17_edge_horizon_bounds",
+      "tag": "boundary",
+      "in_file": "cases/17_edge_horizon_bounds.in",
+      "out_file": "cases/17_edge_horizon_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Planning at the horizon, zero-length adjacency after a maximum slot."
+    },
+    {
+      "id": "18_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_early_exits.in",
+      "out_file": "cases/18_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed QUIT keeps the loop alive, unknown words exit each branch, EOF ends."
+    },
+    {
+      "id": "19_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_loop_continue_break.in",
+      "out_file": "cases/19_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, tabs and repeated add/delete cycles exercise skip and stop paths."
+    },
+    {
+      "id": "20_cf_alternating_guards",
+      "tag": "control_flow",
+      "in_file": "cases/20_cf_alternating_guards.in",
+      "out_file": "cases/20_cf_alternating_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating legal and illegal plans walk every guard branch in PLAN and DONE."
+    },
+    {
+      "id": "21_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_syntax_args.in",
+      "out_file": "cases/21_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, type and range mistakes for every arity-bearing command word."
+    },
+    {
+      "id": "22_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_domain_recovery.in",
+      "out_file": "cases/22_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures (DUP_ID, NO_ID, STATE, CONFLICT) each followed by recovery."
+    },
+    {
+      "id": "23_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/23_stress_scale.in",
+      "out_file": "cases/23_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "521 commands: 100 inserts plus 420 interleaved plan/done/rank/stats/update/undo."
+    },
+    {
+      "id": "24_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/24_stress_adversarial_churn.in",
+      "out_file": "cases/24_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "261 commands of adversarial churn mixing deletes, undos, re-plans and updates."
+    }
+  ]
+}

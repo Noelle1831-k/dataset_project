@@ -1,0 +1,29 @@
+OK VAR neg g
+OK VAR pos g
+OK VAR zero g
+ERR EXISTS
+OK ADD neg 0 -500 n=1
+OK ADD neg 1 -500 n=2
+OK ADD neg 2 -500 n=3
+OK ADD neg 3 -500 n=4
+ERR EXISTS
+OK ADD pos 0 500 n=1
+OK ADD pos 1 500 n=2
+OK ADD pos 2 500 n=3
+OK ADD pos 3 500 n=4
+ERR EXISTS
+OK ADD zero 0 0 n=1
+OK ADD zero 1 0 n=2
+OK ADD zero 2 0 n=3
+OK ADD zero 3 0 n=4
+CORR neg pos 0 4 zero none
+CORR zero pos 0 4 zero none
+CORR neg zero 0 4 zero none
+OK ADD neg 1 -499 n=4
+OK ADD pos 1 499 n=4
+CORR neg pos -10000 4 neg strong
+RANK 5 3
+R 1 neg -499750 3
+R 2 pos 499750 3
+R 3 zero 0 0
+STATS vars=3 samples=12 pairs=12 best=neg:pos:-10000

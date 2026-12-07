@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p086_securityanalyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two assets and two findings, list and audit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank, patch, audit and roll the patch back."
+    },
+    {
+      "id": "03_func_asset_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_asset_crud.in",
+      "out_file": "cases/03_func_asset_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Asset duplicates, range rejection and undo removal."
+    },
+    {
+      "id": "04_func_findings_crud",
+      "tag": "functional",
+      "in_file": "cases/04_func_findings_crud.in",
+      "out_file": "cases/04_func_findings_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finding validation, duplicate ids, patching and audit counts."
+    },
+    {
+      "id": "05_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_list_filter.in",
+      "out_file": "cases/05_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every min-severity filter level over a mixed finding set."
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties break by ascending asset id, k is clamped."
+    },
+    {
+      "id": "07_func_risk_formula",
+      "tag": "functional",
+      "in_file": "cases/07_func_risk_formula.in",
+      "out_file": "cases/07_func_risk_formula.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Patched findings leave the risk sum; floor division truncates."
+    },
+    {
+      "id": "08_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_stack.in",
+      "out_file": "cases/08_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep LIFO unwind across findings, patches and assets."
+    },
+    {
+      "id": "09_func_patch_cycle",
+      "tag": "functional",
+      "in_file": "cases/09_func_patch_cycle.in",
+      "out_file": "cases/09_func_patch_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Patch several findings, unwind and re-patch selectively."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved CRUD, filters, ranking and aggregate queries."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact acceptance edges for tier, severity and basis points."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero scores, negative numbers and out-of-domain ids."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-asset reports and an all-zero score tie cluster."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity guards short-circuit before any state mutation."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Patched rows are skipped while scans continue to later ids."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, bad arity, bad numbers, then clean recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid mutations of the same entities."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic asset/finding workload with mixed queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adversarial interleaving of adds, errors, patches and undos."
+    },
+    {
+      "id": "21_err_undo_empty",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_undo_empty.in",
+      "out_file": "cases/21_err_undo_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty undo stack errors, then stack rebuild and full unwind."
+    },
+    {
+      "id": "22_boundary_max_scores",
+      "tag": "boundary",
+      "in_file": "cases/22_boundary_max_scores.in",
+      "out_file": "cases/22_boundary_max_scores.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum tier, severity and basis points with floor truncation."
+    }
+  ]
+}
