@@ -1,0 +1,25 @@
+OK ADD R1
+OK ADD R2
+OK OCC R1 12
+STATS rooms=2 cap=20 occ=12 area=56 util=6000 mean_occ=60000 median_occ=0 hot=1 idle=8
+OK ADD R3
+OK OCC R3 6
+UTIL A 12 20 6000
+UTIL B 6 6 10000
+RANK 3
+1 R1 A 10000
+2 R3 B 10000
+3 R2 A 0
+OK OCC R1 3
+UTIL A 3 20 1500
+STATS rooms=3 cap=26 occ=9 area=71 util=3461 mean_occ=30000 median_occ=3 hot=1 idle=17
+OVER 1
+R3 10000
+OK UNDO R1
+OVER 2
+R1 10000
+R3 10000
+OK DEL R2
+ZONE A 1
+R1 12 12
+STATS rooms=2 cap=18 occ=18 area=51 util=10000 mean_occ=90000 median_occ=6 hot=2 idle=0

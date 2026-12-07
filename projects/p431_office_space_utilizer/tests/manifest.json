@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p431_office_space_utilizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add two rooms, occupy them, aggregate util and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full lifecycle: add, occupy, rank, delete, undo, stats."
+    },
+    {
+      "id": "03_func_add_occ",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_occ.in",
+      "out_file": "cases/03_func_add_occ.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create rooms across zones and record zero/full occupancy."
+    },
+    {
+      "id": "04_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_delete_undo.in",
+      "out_file": "cases/04_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two deletions, two undos and a third undo restoring occupancy."
+    },
+    {
+      "id": "05_func_util_zones",
+      "tag": "functional",
+      "in_file": "cases/05_func_util_zones.in",
+      "out_file": "cases/05_func_util_zones.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Per-zone and all-zone utilization aggregation with unknown zone."
+    },
+    {
+      "id": "06_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_tiebreak.in",
+      "out_file": "cases/06_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal bps values resolve by ascending id and top-K truncation."
+    },
+    {
+      "id": "07_func_over_threshold",
+      "tag": "functional",
+      "in_file": "cases/07_func_over_threshold.in",
+      "out_file": "cases/07_func_over_threshold.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threshold scan exactly on and beside room bps values."
+    },
+    {
+      "id": "08_func_zone_listing",
+      "tag": "functional",
+      "in_file": "cases/08_func_zone_listing.in",
+      "out_file": "cases/08_func_zone_listing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zone listing sorted by id plus an empty-zone lookup."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median occupancy across even, odd and empty populations."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries interleaved with mutations, undo and delete."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin yields no output and exit 0."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threshold and rank sweeps just below, on and above exact bps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero occupancy, max capacity and rejected negative or zero args."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-room edge cases at 0 and 100 percent plus a tie."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates the loop and later commands are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line skipping across mutations and undo drain."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands and malformed arities recover into a valid add."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, overflow, missing-id errors then undo drain and recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "760 deterministic add/occ/del/query commands with final stats."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn."
+    },
+    {
+      "id": "21_edge_repeat_undo",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_repeat_undo.in",
+      "out_file": "cases/21_edge_repeat_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo until the journal empties, then re-use the store."
+    },
+    {
+      "id": "22_cf_guard_clauses",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_guard_clauses.in",
+      "out_file": "cases/22_cf_guard_clauses.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses with duplicate, cap and missing-id alternation."
+    }
+  ]
+}

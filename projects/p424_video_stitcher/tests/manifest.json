@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p424_video_stitcher",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal add/list/stats/rank happy path"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Import, move, query, rank, undo round trip"
+    },
+    {
+      "id": "03_func_add_set",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_set.in",
+      "out_file": "cases/03_func_add_set.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add plus in-place SET updates across fields"
+    },
+    {
+      "id": "04_func_import",
+      "tag": "functional",
+      "in_file": "cases/04_func_import.in",
+      "out_file": "cases/04_func_import.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Batch import, per-filter queries and tier ranking"
+    },
+    {
+      "id": "05_func_query",
+      "tag": "functional",
+      "in_file": "cases/05_func_query.in",
+      "out_file": "cases/05_func_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every QUERY filter incl. empty and invalid arg"
+    },
+    {
+      "id": "06_func_rank",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank.in",
+      "out_file": "cases/06_func_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All RANK keys, top-k truncation and id tie-breaks"
+    },
+    {
+      "id": "07_func_move",
+      "tag": "functional",
+      "in_file": "cases/07_func_move.in",
+      "out_file": "cases/07_func_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated MOVE shifting positions and domain errors"
+    },
+    {
+      "id": "08_func_del",
+      "tag": "functional",
+      "in_file": "cases/08_func_del.in",
+      "out_file": "cases/08_func_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete chain, stats after shrink and undo restore"
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain against stacked mutations"
+    },
+    {
+      "id": "10_func_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats.in",
+      "out_file": "cases/10_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stats pipeline with overlap recomputation"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank/whitespace-only input then QUIT"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min/max duration, tier, trans and index bounds"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, signed and empty-domain extremes"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single clip plus equal-key tie determinism"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early return guards then QUIT short-circuit"
+    },
+    {
+      "id": "16_cf_loop",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop.in",
+      "out_file": "cases/16_cf_loop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating branch cadence with continue/break paths"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, token and ident syntax errors with recovery"
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate/domain errors then valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "120 clips plus 200 mixed operations at scale"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/set/move/del/undo/query churn"
+    }
+  ]
+}

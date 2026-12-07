@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p303_arena_clash",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, add, strike, tick, rank and state"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capture-the-flag workflow with undo"
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "roster building and duplicate rejection"
+    },
+    {
+      "id": "04_func_strike_damage",
+      "tag": "functional",
+      "in_file": "cases/04_func_strike_damage.in",
+      "out_file": "cases/04_func_strike_damage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "armor mitigation, speed bonus and elims"
+    },
+    {
+      "id": "05_func_guard_halving",
+      "tag": "functional",
+      "in_file": "cases/05_func_guard_halving.in",
+      "out_file": "cases/05_func_guard_halving.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard halves damage, expires on tick"
+    },
+    {
+      "id": "06_func_move_capture",
+      "tag": "functional",
+      "in_file": "cases/06_func_move_capture.in",
+      "out_file": "cases/06_func_move_capture.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zone moves and CTF capture scoring"
+    },
+    {
+      "id": "07_func_regen_budget",
+      "tag": "functional",
+      "in_file": "cases/07_func_regen_budget.in",
+      "out_file": "cases/07_func_regen_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "third-tick regeneration and budget guard"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key ties broken by elims then id"
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained undo and failed-command immunity"
+    },
+    {
+      "id": "10_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/10_func_query_filters.in",
+      "out_file": "cases/10_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "team and zone predicate filtering"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin survives"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "min damage clamp, hp 1 kill, budget edge"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed tokens, zero bounds and upper limits"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one fighter plus duplicate id pressure"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses on dead and missing ids"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "long tick drains and guard reset loops"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "argument counts, unknown commands, bad tokens"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors then successful recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 mixed commands over a 40-fighter roster"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/strike/undo/tick churn"
+    },
+    {
+      "id": "21_boundary_capacity",
+      "tag": "boundary",
+      "in_file": "cases/21_boundary_capacity.in",
+      "out_file": "cases/21_boundary_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "64 fighter capacity then undo re-entry"
+    },
+    {
+      "id": "22_func_stats_winner",
+      "tag": "functional",
+      "in_file": "cases/22_func_stats_winner.in",
+      "out_file": "cases/22_func_stats_winner.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "winner flips from DRAW to RED"
+    }
+  ]
+}

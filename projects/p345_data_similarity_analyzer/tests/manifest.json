@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p345_data_similarity_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic create, inspect and score two small datasets"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "merge, rank, double undo and delete in one workflow"
+    },
+    {
+      "id": "03_func_add_get",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_get.in",
+      "out_file": "cases/03_func_add_get.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "append semantics and top-token reporting"
+    },
+    {
+      "id": "04_func_list_order",
+      "tag": "functional",
+      "in_file": "cases/04_func_list_order.in",
+      "out_file": "cases/04_func_list_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ASCII id ordering across upper, underscore and lower case"
+    },
+    {
+      "id": "05_func_merge_growth",
+      "tag": "functional",
+      "in_file": "cases/05_func_merge_growth.in",
+      "out_file": "cases/05_func_merge_growth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bidirectional merges, score shifts and rollback"
+    },
+    {
+      "id": "06_func_jaccard",
+      "tag": "functional",
+      "in_file": "cases/06_func_jaccard.in",
+      "out_file": "cases/06_func_jaccard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "subset, disjoint, identical and superset Jaccard scores"
+    },
+    {
+      "id": "07_func_cosine",
+      "tag": "functional",
+      "in_file": "cases/07_func_cosine.in",
+      "out_file": "cases/07_func_cosine.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "term-frequency cosine with duplicate weight vectors"
+    },
+    {
+      "id": "08_func_dice",
+      "tag": "functional",
+      "in_file": "cases/08_func_dice.in",
+      "out_file": "cases/08_func_dice.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dice coefficient on overlapping and singleton sets"
+    },
+    {
+      "id": "09_func_near_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_near_ties.in",
+      "out_file": "cases/09_func_near_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ranking truncation with deterministic score ties"
+    },
+    {
+      "id": "10_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_replay.in",
+      "out_file": "cases/10_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo stack replays add, merge and delete snapshots"
+    },
+    {
+      "id": "11_func_stats_cross",
+      "tag": "functional",
+      "in_file": "cases/11_func_stats_cross.in",
+      "out_file": "cases/11_func_stats_cross.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate statistics after empty dataset and undo"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin produces no output"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact 64-token, 16-dataset, 20-token-arg and k limits"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty store, empty datasets, zero k and malformed args"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-dataset ranking and lexicographic frequency ties"
+    },
+    {
+      "id": "16_edge_duplicates",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_duplicates.in",
+      "out_file": "cases/16_edge_duplicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multiset duplicates split set metrics from cosine"
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "validation guards then QUIT aborts the remaining stream"
+    },
+    {
+      "id": "18_cf_loop_skip",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_skip.in",
+      "out_file": "cases/18_cf_loop_skip.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "failed commands are skipped while the loop keeps draining"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and domain errors followed by an intact dataset"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity and same-id rejection leave state recoverable"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "16 datasets, 300 scores, 90 rankings and guarded growth"
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "540 interleaved mutations, scores, rankings and undos"
+    }
+  ]
+}

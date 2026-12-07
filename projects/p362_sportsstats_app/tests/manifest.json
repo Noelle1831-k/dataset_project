@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p362_sportsstats_app",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic add, record, show and aggregate over two players."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-command workflow including delete followed by undo restore."
+    },
+    {
+      "id": "03_func_add_duplicate",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_duplicate.in",
+      "out_file": "cases/03_func_add_duplicate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids rejected while a second distinct id is accepted."
+    },
+    {
+      "id": "04_func_record_replace",
+      "tag": "functional",
+      "in_file": "cases/04_func_record_replace.in",
+      "out_file": "cases/04_func_record_replace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Same player and match replaces the prior stat line."
+    },
+    {
+      "id": "05_func_delete_cascade",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_cascade.in",
+      "out_file": "cases/05_func_delete_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deleting a player removes their records and undo restores both."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five chained undos walk the state back to empty."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal metrics fall back to ascending player id ordering."
+    },
+    {
+      "id": "08_func_team_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_team_filters.in",
+      "out_file": "cases/08_func_team_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Team filters across list, stats and an empty unseen team."
+    },
+    {
+      "id": "09_func_multi_match_agg",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_match_agg.in",
+      "out_file": "cases/09_func_multi_match_agg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregation over several match lines per player."
+    },
+    {
+      "id": "10_func_query_isolation",
+      "tag": "functional",
+      "in_file": "cases/10_func_query_isolation.in",
+      "out_file": "cases/10_func_query_isolation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Read-only queries must not disturb the undo stack."
+    },
+    {
+      "id": "21_func_full_report",
+      "tag": "functional",
+      "in_file": "cases/21_func_full_report.in",
+      "out_file": "cases/21_func_full_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full report sweep mixing rankings, filters, show and undo."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines are ignored before QUIT."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for ids and metric values, just past them."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero metrics and negative inputs that must be rejected."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single player with one record, k larger than the roster."
+    },
+    {
+      "id": "22_edge_capacity_limits",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity_limits.in",
+      "out_file": "cases/22_edge_capacity_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hundred-player cap, rejection of the overflow, then reclaim a slot."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity and type guards exit early, then valid commands recover."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid and invalid batches exercise continue-style recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, identifier and range errors followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, empty undo stack and duplicate add, then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty players with eight matches each plus deletes and undos."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred interleaved add/record/del/undo/show/rank operations."
+    }
+  ]
+}
