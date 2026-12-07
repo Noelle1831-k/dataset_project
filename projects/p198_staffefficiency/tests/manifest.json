@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p198_staffefficiency",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic initialization, hire, list and tick."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full workflow with feedback, training, ranking and undo."
+    },
+    {
+      "id": "03_func_hire_assign_tick",
+      "tag": "functional",
+      "in_file": "cases/03_func_hire_assign_tick.in",
+      "out_file": "cases/03_func_hire_assign_tick.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Task progress over several ticks with completion rewards."
+    },
+    {
+      "id": "04_func_feedback_clamp",
+      "tag": "functional",
+      "in_file": "cases/04_func_feedback_clamp.in",
+      "out_file": "cases/04_func_feedback_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Feedback repeatedly clamps performance and undo restores it."
+    },
+    {
+      "id": "05_func_train_budget",
+      "tag": "functional",
+      "in_file": "cases/05_func_train_budget.in",
+      "out_file": "cases/05_func_train_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Training costs hit exact budget boundaries and clamp skills."
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking uses descending efficiency with ascending id ties."
+    },
+    {
+      "id": "07_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_filters.in",
+      "out_file": "cases/07_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Role queries filter exactly and preserve ascending id order."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven undo steps replay inverse state transitions."
+    },
+    {
+      "id": "09_func_fire_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_fire_stats.in",
+      "out_file": "cases/09_func_fire_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Firing removes active work and later rehiring reuses the id."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ticks, training, assignment failure and undo interact."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Effort <= progress, exact payroll and post-zero budget."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero budget, zero skill, negative delta and negative arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-employee capacity, empty ranking and repeated undo."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guards reject bad arity and state, then valid work resumes."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Thirty-one ticks with interleaved assignments and guards."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, malformed numbers, range errors and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, capacity, missing, busy, budget failures then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred twenty mixed deterministic operations over twelve staff."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved hire, feedback, assign, tick, undo, fire and query churn."
+    },
+    {
+      "id": "21_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_capacity.in",
+      "out_file": "cases/21_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity and duplicate guards followed by fire, hire and multi-undo."
+    }
+  ]
+}

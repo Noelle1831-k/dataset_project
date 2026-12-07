@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p117_code_syntax_formatter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "define/load/append/format/check/list/stats happy path"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two styles and languages through the full pipeline"
+    },
+    {
+      "id": "03_func_define_load",
+      "tag": "functional",
+      "in_file": "cases/03_func_define_load.in",
+      "out_file": "cases/03_func_define_load.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "style and buffer registration, duplicates and bad domains"
+    },
+    {
+      "id": "04_func_format_knr",
+      "tag": "functional",
+      "in_file": "cases/04_func_format_knr.in",
+      "out_file": "cases/04_func_format_knr.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "knr lone brace merging and idempotent reformat"
+    },
+    {
+      "id": "05_func_format_allman",
+      "tag": "functional",
+      "in_file": "cases/05_func_format_allman.in",
+      "out_file": "cases/05_func_format_allman.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "allman brace splitting including else continuation"
+    },
+    {
+      "id": "06_func_check_issues",
+      "tag": "functional",
+      "in_file": "cases/06_func_check_issues.in",
+      "out_file": "cases/06_func_check_issues.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tabs, bad indent, long line, knr lone brace lint codes"
+    },
+    {
+      "id": "07_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filters.in",
+      "out_file": "cases/07_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "language filter validation and metric selection"
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "descending metrics with ascending id tie-break and top-k"
+    },
+    {
+      "id": "09_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_rollback.in",
+      "out_file": "cases/09_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo depth accounting, exact restore and range errors"
+    },
+    {
+      "id": "10_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_median.in",
+      "out_file": "cases/10_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer floor mean, lower-pair median and max"
+    },
+    {
+      "id": "21_func_wrap_and_indent",
+      "tag": "functional",
+      "in_file": "cases/21_func_wrap_and_indent.in",
+      "out_file": "cases/21_func_wrap_and_indent.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "greedy wrap with continuation indent and long signature"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "indent and max width boundary inclusive ranges"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero/negative k and n, empty append text, id and int forms"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-character ids, identical rows and ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line skipping, error recovery and QUIT short circuit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "loop guards, continue/break lines and multi-closer dedent"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, integer and key validation with a valid recovery tail"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors interleaved with valid recovery commands"
+    },
+    {
+      "id": "19_err_numeric_edges",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_numeric_edges.in",
+      "out_file": "cases/19_err_numeric_edges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "huge, negative and overflow-guarded numeric arguments"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 mixed commands over 18 buffers and 6 styles"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "300 interleaved append/format/undo/query churn commands"
+    }
+  ]
+}

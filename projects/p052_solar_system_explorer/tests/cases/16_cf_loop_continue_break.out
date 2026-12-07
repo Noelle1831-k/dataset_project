@@ -1,0 +1,31 @@
+INIT frail pos=SOL fuel=500 hull=1
+VISIT frail MER cost=2 fuel=498 hull=0 status=lost
+ERR LOST
+ERR LOST
+CATALOG frail all count=11
+BODY SOL kind=star dist=0 sci=0 parent=- visited=1 scanned=0 cost=2
+BODY MER kind=planet dist=58 sci=4 parent=- visited=1 scanned=0 cost=0
+BODY VEN kind=planet dist=108 sci=6 parent=- visited=0 scanned=0 cost=2
+BODY EAR kind=planet dist=150 sci=9 parent=- visited=0 scanned=0 cost=3
+BODY LUN kind=moon dist=150 sci=7 parent=EAR visited=0 scanned=0 cost=3
+BODY MAR kind=planet dist=228 sci=8 parent=- visited=0 scanned=0 cost=6
+BODY EUR kind=moon dist=778 sci=12 parent=JUP visited=0 scanned=0 cost=22
+BODY JUP kind=planet dist=778 sci=14 parent=- visited=0 scanned=0 cost=22
+BODY SAT kind=planet dist=1427 sci=13 parent=- visited=0 scanned=0 cost=42
+BODY TIT kind=moon dist=1427 sci=15 parent=SAT visited=0 scanned=0 cost=42
+BODY NEP kind=planet dist=4495 sci=11 parent=- visited=0 scanned=0 cost=134
+REPORT frail pos=MER fuel=498 hull=0 science=0 scans=0 status=lost
+SCORE frail 996
+INIT tough pos=SOL fuel=500 hull=3
+VISIT tough MER cost=2 fuel=498 hull=1 status=ok
+VISIT tough VEN cost=2 fuel=496 hull=0 status=lost
+ERR LOST
+UNDO 1 depth=4
+REPAIR tough units=5 hull=6 fuel=483
+REPORT tough pos=MER fuel=483 hull=6 science=0 scans=0 status=ok
+SCORE tough 984
+STATS ships=2 scans=0 science=0 mean=0 median=0 best=frail lost=1 visited=4
+INIT h pos=SOL fuel=1000 hull=1
+VISIT h NEP cost=135 fuel=865 hull=0 status=lost
+REPORT h pos=NEP fuel=865 hull=0 science=0 scans=0 status=lost
+SCORE h 1730

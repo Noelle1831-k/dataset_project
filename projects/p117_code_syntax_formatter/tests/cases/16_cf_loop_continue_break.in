@@ -1,0 +1,19 @@
+DEFINE s 2 26 knr
+LOAD d s py
+APPEND d for (i = 0; i < 5; i++) {
+APPEND d if (i == 2) { continue; }
+APPEND d total += i;
+APPEND d }
+APPEND d while (total > 0) {
+APPEND d total -= 1;
+APPEND d if (total == 2) { break; }
+APPEND d }
+APPEND d if (nested) {
+APPEND d if (deep) {
+APPEND d if (deeper) {
+APPEND d flag = 1;
+APPEND d } } }
+FORMAT d
+CHECK d
+LIST * lines 2
+STATS

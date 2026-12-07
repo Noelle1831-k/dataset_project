@@ -1,0 +1,21 @@
+DEFINE st 3 30 allman
+LOAD b st py
+APPEND b if (x) {
+CHECK b
+APPEND b }
+FORMAT b
+CHECK b
+APPEND b 	bad indent
+CHECK b
+FORMAT b
+CHECK b
+UNDO b
+CHECK b
+LOAD c st ruby
+LOAD c nosuch py
+UNDO ghost 1
+FORMAT ghost
+CHECK ghost
+LIST ghost id 2
+LIST * id 5
+STATS

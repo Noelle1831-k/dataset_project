@@ -1,0 +1,20 @@
+OK MEMBER m1
+OK TASK t1
+OK TASK t2
+OK LOG t2
+OK DEL t2
+LIST t1 m1 TODO 4 5 0
+END 1
+STATS tasks=1 members=1 open=1 done=0 est=50 logged=0 avg_progress=0 overdue=0
+OK UNDO 4
+STATS tasks=2 members=1 open=2 done=0 est=110 logged=30 avg_progress=25 overdue=0
+LIST t1 m1 TODO 4 5 0
+LIST t2 m1 TODO 3 6 50
+END 2
+OK UNDO 3
+LIST t1 m1 TODO 4 5 0
+LIST t2 m1 TODO 3 6 0
+END 2
+OK UNDO 2
+LIST t1 m1 TODO 4 5 0
+END 1
