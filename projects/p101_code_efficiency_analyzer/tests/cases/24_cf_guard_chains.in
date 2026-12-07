@@ -1,0 +1,15 @@
+UPDATE no_such_field n 12
+UPDATE absent ops 12
+DEL absent
+QUERY n 900 100
+RANK 0
+RANK -3
+RANK 4 bogus
+ADD k1 guard 500 500 1000
+UPDATE k1 ops 2000
+UPDATE k1 ops 2000
+UNDO
+RANK 1
+DEL k1
+UNDO
+STATS

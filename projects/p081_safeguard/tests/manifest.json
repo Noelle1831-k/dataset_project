@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p081_safeguard",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic create, scan, patch, list, top, stats and undo path."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-device security workflow across all update commands."
+    },
+    {
+      "id": "03_func_device_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_device_crud.in",
+      "out_file": "cases/03_func_device_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, duplicate rejection, zero/edge trust and undo of create."
+    },
+    {
+      "id": "04_func_scan_math",
+      "tag": "functional",
+      "in_file": "cases/04_func_scan_math.in",
+      "out_file": "cases/04_func_scan_math.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer scan gain, trust loss, clamping and repeated scans."
+    },
+    {
+      "id": "05_func_patch_status",
+      "tag": "functional",
+      "in_file": "cases/05_func_patch_status.in",
+      "out_file": "cases/05_func_patch_status.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Patch clamping, quarantine threshold crossing and undo recovery."
+    },
+    {
+      "id": "06_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filter.in",
+      "out_file": "cases/06_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtered listings at several risk thresholds with deterministic order."
+    },
+    {
+      "id": "07_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ties.in",
+      "out_file": "cases/07_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Risk/trust/id tie-breaking in top-K selection."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated rollback restores exact pre-mutation snapshots."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate totals, integer averages and lower median on five risks."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved multi-device state changes, ranking and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input and QUIT with unreachable trailing command."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact risk 700 and trust 150 boundaries plus filter cuts."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero/1000 trust clamping, -500/+500 deltas and severity extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single device and equal-key ties with oversized top request."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early error exits, duplicate guard and QUIT terminating the loop."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed filters, limits, status changes and bounded scans."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every syntax/argument/range error followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing IDs, duplicate create, empty undo and domain recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fifty devices, hundreds of scans/patches and periodic reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/undo/query churn over a crowded history."
+    }
+  ]
+}

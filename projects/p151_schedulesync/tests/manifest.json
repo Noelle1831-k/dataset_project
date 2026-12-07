@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p151_schedulesync",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add three tasks and inspect query, rank and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD workflow with update, delete and undo"
+    },
+    {
+      "id": "03_func_add_and_tags",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_and_tags.in",
+      "out_file": "cases/03_func_add_and_tags.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default tag and explicit tags across add variants"
+    },
+    {
+      "id": "04_func_update_transition",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_transition.in",
+      "out_file": "cases/04_func_update_transition.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update priority, start and duration while preserving identity"
+    },
+    {
+      "id": "05_func_delete_reuse",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_reuse.in",
+      "out_file": "cases/05_func_delete_reuse.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, reuse a freed identifier, then reject stale undo assumptions"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo ADD, UPDATE, DELETE and ADD in strict stack order"
+    },
+    {
+      "id": "07_func_query_priority",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_priority.in",
+      "out_file": "cases/07_func_query_priority.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Half-open overlap filtering with optional minimum priority"
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority, start, duration and id tie-break ordering"
+    },
+    {
+      "id": "09_func_report_union",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_union.in",
+      "out_file": "cases/09_func_report_union.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Union coverage, conflict pairs and integer median/mean"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutation and queries with rollback restoring earlier state"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact numeric bounds and touching intervals"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and malformed numeric arguments with recovery"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity and full-key equal-value ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream; malformed prefixes exit branches early"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continuation, early guards and alternating recovery"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity, unknown verbs and missing task subcommands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Valid syntax with bad domain values followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred commands over a large task population"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed add/update/delete/undo/query churn over a live working set"
+    }
+  ]
+}

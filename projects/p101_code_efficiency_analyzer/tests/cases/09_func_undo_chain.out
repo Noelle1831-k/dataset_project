@@ -1,0 +1,13 @@
+OK ADD c1 8600 CONST
+OK ADD c2 0 NLOGN
+OK UPDATE c2 ops 500 4500
+OK UPDATE c1 space 900 7600
+OK DEL c1 1
+STATS count=1 ops_total=500 ops_mean=500 ops_median=500 space_total=8000 score_mean=4500 score_median=4500 score_min=4500 score_max=4500 grade_a=0 grade_b=0 grade_c=0 grade_d=1 grade_e=0
+OK UNDO del c1 2
+OK UNDO update c1 2
+OK UNDO update c2 2
+OK UNDO add c2 1
+STATS count=1 ops_total=200 ops_mean=200 ops_median=200 space_total=400 score_mean=8600 score_median=8600 score_min=8600 score_max=8600 grade_a=1 grade_b=0 grade_c=0 grade_d=0 grade_e=0
+COUNT 1
+ROW c1 one 200 200 400 8600 A CONST

@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p101_code_efficiency_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add three snippets, rank them and print stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, query, delete and undo one record."
+    },
+    {
+      "id": "03_func_scoring_matrix",
+      "tag": "functional",
+      "in_file": "cases/03_func_scoring_matrix.in",
+      "out_file": "cases/03_func_scoring_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scoring matrix across five orders of magnitude of n, ops and space."
+    },
+    {
+      "id": "04_func_update_transitions",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_transitions.in",
+      "out_file": "cases/04_func_update_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every updatable field moves the score and growth band."
+    },
+    {
+      "id": "05_func_delete_and_restore",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_and_restore.in",
+      "out_file": "cases/05_func_delete_and_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletes collapse the live set and undo restores identical rows."
+    },
+    {
+      "id": "06_func_query_ranges",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_ranges.in",
+      "out_file": "cases/06_func_query_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range queries by score, n, ops and space including empty windows."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores resolve by lower ops then ascending identifier."
+    },
+    {
+      "id": "08_func_rank_metrics",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_metrics.in",
+      "out_file": "cases/08_func_rank_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank command over each metric with k larger than the population."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four consecutive undos replay inverse add, update and delete transitions."
+    },
+    {
+      "id": "10_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregates.in",
+      "out_file": "cases/10_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even populations exercise floor means and lower medians."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty, whitespace-only and QUIT-only streams."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact grade cutoffs 8500/7000/5000/2500 and band cutoffs n+8, 4n+16, 64n+64, n*n."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero metrics, maximum metrics, n=1 and negative query bounds."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record plus a fully tied population."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed-case commands, blank lines and an early QUIT stop further work."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long alternating loops drive scan, sort and drain paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, identifier, field and numeric syntax errors then a clean recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations and missing identifiers followed by valid recovery commands."
+    },
+    {
+      "id": "21_func_growth_bands",
+      "tag": "functional",
+      "in_file": "cases/21_func_growth_bands.in",
+      "out_file": "cases/21_func_growth_bands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Growth band sweep across doubling input sizes with fixed operation counts."
+    },
+    {
+      "id": "22_func_recompute_after_undo",
+      "tag": "functional",
+      "in_file": "cases/22_func_recompute_after_undo.in",
+      "out_file": "cases/22_func_recompute_after_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scores, bands and aggregates recompute after each inverse transition."
+    },
+    {
+      "id": "23_edge_id_names",
+      "tag": "boundary",
+      "in_file": "cases/23_edge_id_names.in",
+      "out_file": "cases/23_edge_id_names.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identifier and name length limits, separators and duplicate ids."
+    },
+    {
+      "id": "24_cf_guard_chains",
+      "tag": "control_flow",
+      "in_file": "cases/24_cf_guard_chains.in",
+      "out_file": "cases/24_cf_guard_chains.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained validation guards short-circuit before state lookup."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 mixed commands over 90 records with updates, deletes, undos, queries and ranks."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "480 interleaved add/update/delete/undo/query operations with adversarial churn."
+    }
+  ]
+}

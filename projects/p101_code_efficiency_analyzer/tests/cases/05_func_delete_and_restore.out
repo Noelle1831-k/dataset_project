@@ -1,0 +1,21 @@
+OK ADD d1 8600 CONST
+OK ADD d2 0 QUADRATIC
+OK ADD d3 4400 LINEAR
+RANK 3
+R 1 d1 8600 8600 A
+R 2 d3 4400 4400 D
+R 3 d2 0 0 E
+OK DEL d2 2
+COUNT 2
+ROW d1 alpha 300 300 600 8600 A CONST
+ROW d3 gamma 300 1200 2400 4400 D LINEAR
+OK UNDO del d2 3
+COUNT 3
+ROW d1 alpha 300 300 600 8600 A CONST
+ROW d2 beta 300 90000 90000 0 E QUADRATIC
+ROW d3 gamma 300 1200 2400 4400 D LINEAR
+OK DEL d1 2
+OK DEL d3 1
+STATS count=1 ops_total=90000 ops_mean=90000 ops_median=90000 space_total=90000 score_mean=0 score_median=0 score_min=0 score_max=0 grade_a=0 grade_b=0 grade_c=0 grade_d=0 grade_e=1
+OK UNDO del d3 2
+STATS count=2 ops_total=91200 ops_mean=45600 ops_median=1200 space_total=92400 score_mean=2200 score_median=0 score_min=0 score_max=4400 grade_a=0 grade_b=0 grade_c=0 grade_d=1 grade_e=1

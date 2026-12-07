@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p271_sportmatch_predictor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two teams, one fixture, predict and dump stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create-predict-evaluate-rank-history workflow."
+    },
+    {
+      "id": "03_func_team_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_team_crud.in",
+      "out_file": "cases/03_func_team_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create four teams, upsert two, verify ranking and counters."
+    },
+    {
+      "id": "04_func_fixture_contract",
+      "tag": "functional",
+      "in_file": "cases/04_func_fixture_contract.in",
+      "out_file": "cases/04_func_fixture_contract.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fixture guards: unknown team, same team, sport clash, duplicate id."
+    },
+    {
+      "id": "05_func_predict_model",
+      "tag": "functional",
+      "in_file": "cases/05_func_predict_model.in",
+      "out_file": "cases/05_func_predict_model.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predictions across five fixtures with different strength profiles."
+    },
+    {
+      "id": "06_func_eval_skill",
+      "tag": "functional",
+      "in_file": "cases/06_func_eval_skill.in",
+      "out_file": "cases/06_func_eval_skill.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Evaluate home win, draw and away win; duplicate evaluation guard."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo chain across team update, fixture, prediction and evaluation."
+    },
+    {
+      "id": "08_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_filters.in",
+      "out_file": "cases/08_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Query status filters and ordering by fixture sequence."
+    },
+    {
+      "id": "09_func_rank_order",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_order.in",
+      "out_file": "cases/09_func_rank_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking tie-breaks by points then goal difference then team id."
+    },
+    {
+      "id": "10_func_stats_history",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_history.in",
+      "out_file": "cases/10_func_stats_history.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate statistics and bounded action history windows."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank, whitespace and tab-only lines must produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact zero stats, zero scores, huge ratings and history/rank limits."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and oversized integers rejected, positive sign and padded zeros accepted."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical teams, single fixture and the resulting home edge prediction."
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates the stream, trailing commands must not run."
+    },
+    {
+      "id": "16_cf_loop_control",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_control.in",
+      "out_file": "cases/16_cf_loop_control.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-order fixtures, duplicate guards and mid-stack rollback."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong argument counts, unknown commands and malformed tokens."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands keep state moving."
+    },
+    {
+      "id": "21_func_form_momentum",
+      "tag": "functional",
+      "in_file": "cases/21_func_form_momentum.in",
+      "out_file": "cases/21_func_form_momentum.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Evaluated results feed recent form and shift later predictions."
+    },
+    {
+      "id": "22_func_multisport",
+      "tag": "functional",
+      "in_file": "cases/22_func_multisport.in",
+      "out_file": "cases/22_func_multisport.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple sports keep separate fixture views over a shared ranking table."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic commands: 60 teams, 150 fixtures, predictions and evaluations."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved upserts, fixture creation, undo churn, prediction and status queries."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+OK ADD v1 8600 CONST
+OK UPDATE v1 ops 3200 6800
+RANK 1
+R 1 v1 6800 6800 C
+OK UPDATE v1 space 20000 3600
+STATS count=1 ops_total=3200 ops_mean=3200 ops_median=3200 space_total=20000 score_mean=3600 score_median=3600 score_min=3600 score_max=3600 grade_a=0 grade_b=0 grade_c=0 grade_d=1 grade_e=0
+OK UNDO update v1 1
+STATS count=1 ops_total=3200 ops_mean=3200 ops_median=3200 space_total=1600 score_mean=6800 score_median=6800 score_min=6800 score_max=6800 grade_a=0 grade_b=0 grade_c=1 grade_d=0 grade_e=0
+OK UPDATE v1 n 100 0
+RANK 1
+R 1 v1 0 0 E
+OK UNDO update v1 1
+OK UNDO update v1 1
+OK UNDO add v1 0
+STATS count=0 ops_total=0 ops_mean=0 ops_median=0 space_total=0 score_mean=0 score_median=0 score_min=0 score_max=0 grade_a=0 grade_b=0 grade_c=0 grade_d=0 grade_e=0

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p260_jigsaw_mania",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "2x2 init, two correct placements, state and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Init, place, rotate, hint and undo round trip."
+    },
+    {
+      "id": "03_func_place_rotate",
+      "tag": "functional",
+      "in_file": "cases/03_func_place_rotate.in",
+      "out_file": "cases/03_func_place_rotate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every piece placed; rotations cycle back to zero."
+    },
+    {
+      "id": "04_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/04_func_undo_replay.in",
+      "out_file": "cases/04_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layered undo replay over place, rotate and hint records."
+    },
+    {
+      "id": "05_func_query_kinds",
+      "tag": "functional",
+      "in_file": "cases/05_func_query_kinds.in",
+      "out_file": "cases/05_func_query_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Slot, piece, row, column, neighbour and misrotation queries."
+    },
+    {
+      "id": "06_func_ranking_order",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_order.in",
+      "out_file": "cases/06_func_ranking_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Composite ordering and top-K rotation ranking with ties."
+    },
+    {
+      "id": "07_func_stats_eff",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_eff.in",
+      "out_file": "cases/07_func_stats_eff.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Efficiency permille with mixed correct and misrotated pieces."
+    },
+    {
+      "id": "08_func_occupied_move",
+      "tag": "functional",
+      "in_file": "cases/08_func_occupied_move.in",
+      "out_file": "cases/08_func_occupied_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Occupied-slot rejection followed by piece relocation."
+    },
+    {
+      "id": "09_func_hint_history",
+      "tag": "functional",
+      "in_file": "cases/09_func_hint_history.in",
+      "out_file": "cases/09_func_hint_history.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hints interleaved with rotations and undo budget."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Re-init resets state and history across commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input terminates cleanly with no output lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary comparisons on a 1x1 board."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and extreme numeric argument handling."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full single row with rotation ties and unknown command."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, pre-init failures and QUIT early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved scans, skips and a bulk undo burst."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, types and values before a clean recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands on an 8x8 board."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "420 interleaved place/rotate/hint/undo/query churn commands."
+    },
+    {
+      "id": "21_func_misrot_scan",
+      "tag": "functional",
+      "in_file": "cases/21_func_misrot_scan.in",
+      "out_file": "cases/21_func_misrot_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Misrotation scan over home and away placements."
+    },
+    {
+      "id": "22_func_top_rotation",
+      "tag": "functional",
+      "in_file": "cases/22_func_top_rotation.in",
+      "out_file": "cases/22_func_top_rotation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K rotation ordering with duplicated rotation values."
+    }
+  ]
+}
