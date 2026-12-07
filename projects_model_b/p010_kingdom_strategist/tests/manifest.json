@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p010_kingdom_strategist",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create two kingdoms, inspect state and default leaderboard."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Smoke economy, recruitment and a not-found battle recovery."
+    },
+    {
+      "id": "03_func_found_status",
+      "tag": "functional",
+      "in_file": "cases/03_func_found_status.in",
+      "out_file": "cases/03_func_found_status.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four terrains, canonical status output and id ordering."
+    },
+    {
+      "id": "04_func_develop",
+      "tag": "functional",
+      "in_file": "cases/04_func_develop.in",
+      "out_file": "cases/04_func_develop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every development sector and compound score increase."
+    },
+    {
+      "id": "05_func_recruit",
+      "tag": "functional",
+      "in_file": "cases/05_func_recruit.in",
+      "out_file": "cases/05_func_recruit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recruitment bounds and repeated troop accumulation."
+    },
+    {
+      "id": "06_func_march_win",
+      "tag": "functional",
+      "in_file": "cases/06_func_march_win.in",
+      "out_file": "cases/06_func_march_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic winning battle, loot transfer and morale change."
+    },
+    {
+      "id": "07_func_march_loss",
+      "tag": "functional",
+      "in_file": "cases/07_func_march_loss.in",
+      "out_file": "cases/07_func_march_loss.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Defender-favoured battle with survival losses and no loot."
+    },
+    {
+      "id": "08_func_report_troops",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_troops.in",
+      "out_file": "cases/08_func_report_troops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard sorting by troops with an id tie-break."
+    },
+    {
+      "id": "09_func_report_id",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_id.in",
+      "out_file": "cases/09_func_report_id.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ascending id report and limit truncation."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback chain restores exact prior resources and levels."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries against an empty registry return valid zero/range results."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact cost boundary success/failure and amount upper bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero resources, negative numerics and zero-troop rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores and troops resolve deterministically by id."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the input loop before trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines continue, an unknown command recovers and QUIT breaks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens and invalid numerics are followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors do not mutate or journal, then valid commands recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Forty kingdoms and 480 mixed operations exercise scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Creation, mutation, rollback and queries churn in cycles."
+    }
+  ]
+}

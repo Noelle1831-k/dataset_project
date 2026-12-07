@@ -1,0 +1,14 @@
+REGISTER z0 Zero west 0
+REGISTER neg Negative north -1
+ASSIGN zero z0 west 0 1
+ASSIGN maxed z0 east 100000000 100000000
+UPDATE maxed actual=100000000
+UPDATE zero actual=0 potential=100000000
+FILTER status=all sort=score order=desc
+LEADERBOARD 2
+REGISTER big Big north 100000001
+ASSIGN huge z0 west 100000001 1
+UPDATE huge target=0
+ROLLBACK -1
+FILTER min_potential=999999999
+EXIT

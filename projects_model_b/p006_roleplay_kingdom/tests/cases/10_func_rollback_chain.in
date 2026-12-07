@@ -1,0 +1,12 @@
+REGISTER id=hist name=Hist gold=500 food=400 troops=30 pop=100
+BUILD id=hist type=farm
+ACT id=hist action=harvest amount=100
+STEP ticks=2
+QUERY mode=state
+ROLLBACK steps=3
+QUERY mode=state
+QUERY mode=report id=hist
+ACT id=hist action=harvest amount=10
+ROLLBACK steps=1
+QUERY mode=report id=hist
+EXIT

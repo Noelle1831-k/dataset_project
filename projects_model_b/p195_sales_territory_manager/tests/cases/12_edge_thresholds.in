@@ -1,0 +1,18 @@
+REGISTER r1 Alpha NORTH 1
+ASSIGN t0 r1 north 0 10000
+ASSIGN t5 r1 north 100 10000
+ASSIGN t6 r1 north 200 10000
+ASSIGN t9 r1 north 300 10000
+ASSIGN tm r1 north 400 1
+UPDATE t5 actual=5000
+UPDATE t6 actual=5001
+UPDATE t9 actual=9999
+UPDATE tm actual=10000000
+FILTER min_score=5000
+FILTER max_score=5000
+FILTER min_score=5001 max_score=9999
+FILTER min_score=9999 max_score=10000
+FILTER min_potential=100 max_potential=200
+FILTER min_potential=0 max_potential=0
+FILTER min_score=10001
+LEADERBOARD 5

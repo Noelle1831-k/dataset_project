@@ -1,0 +1,14 @@
+REGISTER bad/id Alpha NORTH 1
+REGISTER r1 Alpha NORTH 1
+ASSIGN t1 r1 north 1 1
+UPDATE t1 rep=ghost
+UPDATE t1 region=123456789
+UPDATE t1 status=paused
+FILTER rep=bad/id
+FILTER status=paused
+LEADERBOARD 1 metric=quota
+LEADERBOARD 1 extra=1
+ASSIGN t2 r1 north 2 2
+UPDATE t1 actual=1
+FILTER status=all sort=id
+LEADERBOARD 2

@@ -1,0 +1,11 @@
+OK REGISTER id=s1 n=4
+OK REGISTER id=s2 n=4
+OK UPDATE id=s1 n=5
+OK REMOVE id=s2
+OK ROLLBACK steps=2 restored=2
+FILTER id=s1 name=alpha n=4 max_score=10000 rate=7500 anomalies=3 status=ANOMALOUS
+FILTER id=s2 name=beta n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER count=2
+RANK position=1 id=s1 name=alpha by=rate value=7500
+RANK position=2 id=s2 name=beta by=rate value=2500
+RANK count=2

@@ -1,0 +1,13 @@
+OK REGISTER id=r1 n=4
+OK REGISTER id=r2 n=5
+OK REMOVE id=r1
+ERR NOT_FOUND
+OK ROLLBACK steps=1 restored=1
+REPORT id=r1 n=4 mean=5 median=5 mad=2 threshold=1000 anomalies=4 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=2 score=10000 status=ANOMALOUS
+POINT index=1 value=4 score=3333 status=ANOMALOUS
+POINT index=2 value=6 score=3333 status=ANOMALOUS
+POINT index=3 value=8 score=10000 status=ANOMALOUS
+FILTER id=r1 name=one n=4 max_score=10000 rate=10000 anomalies=4 status=ANOMALOUS
+FILTER id=r2 name=two n=5 max_score=10000 rate=2000 anomalies=1 status=ANOMALOUS
+FILTER count=2

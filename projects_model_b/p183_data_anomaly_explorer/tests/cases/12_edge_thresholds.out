@@ -1,0 +1,26 @@
+OK REGISTER id=e1 n=5
+OK REGISTER id=e2 n=5
+OK REGISTER id=e3 n=5
+REPORT id=e1 n=5 mean=1 median=2 mad=1 threshold=10000 anomalies=1 rate=2000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=10000 status=ANOMALOUS
+POINT index=1 value=1 score=5000 status=NORMAL
+POINT index=2 value=2 score=0 status=NORMAL
+POINT index=3 value=2 score=0 status=NORMAL
+POINT index=4 value=3 score=5000 status=NORMAL
+REPORT id=e2 n=5 mean=1 median=2 mad=1 threshold=5000 anomalies=3 rate=6000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=10000 status=ANOMALOUS
+POINT index=1 value=1 score=5000 status=ANOMALOUS
+POINT index=2 value=2 score=0 status=NORMAL
+POINT index=3 value=2 score=0 status=NORMAL
+POINT index=4 value=3 score=5000 status=ANOMALOUS
+REPORT id=e3 n=5 mean=1 median=2 mad=1 threshold=3333 anomalies=3 rate=6000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=10000 status=ANOMALOUS
+POINT index=1 value=1 score=5000 status=ANOMALOUS
+POINT index=2 value=2 score=0 status=NORMAL
+POINT index=3 value=2 score=0 status=NORMAL
+POINT index=4 value=3 score=5000 status=ANOMALOUS
+FILTER id=e1 name=cut1 n=5 max_score=10000 rate=2000 anomalies=1 status=ANOMALOUS
+FILTER id=e2 name=cut2 n=5 max_score=10000 rate=6000 anomalies=3 status=ANOMALOUS
+FILTER id=e3 name=cut3 n=5 max_score=10000 rate=6000 anomalies=3 status=ANOMALOUS
+FILTER count=3
+FILTER count=0

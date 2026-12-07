@@ -1,0 +1,11 @@
+REGISTER id=x name=xray values=7,8,9,10 sensitivity=100
+UPDATE id=x add=100
+FILTER min_score=0 max_score=10000 limit=3
+REGISTER id=y name=yankee values=0,0,0,0,50 sensitivity=1
+UPDATE id=y add=0
+RANK k=3 by=max
+REMOVE id=y
+ROLLBACK steps=2
+REPORT id=y
+FILTER min_score=100 limit=6
+EXIT

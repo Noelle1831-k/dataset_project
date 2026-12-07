@@ -1,0 +1,14 @@
+REGISTER r1 Alpha NORTH 1
+REGISTER r2 Beta SOUTH 1
+ASSIGN a r1 north 10 1000
+ASSIGN b r2 south 20 1000
+ASSIGN c r1 north 30 1000
+ASSIGN d r2 south 40 1000
+UPDATE a actual=100
+UPDATE b actual=200
+UPDATE c actual=300
+UPDATE d actual=400
+FILTER sort=potential limit=3
+FILTER sort=score order=desc limit=2
+FILTER min_potential=20 max_potential=30
+FILTER status=all

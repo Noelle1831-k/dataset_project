@@ -1,0 +1,9 @@
+REGISTER id=cost name=Cost gold=50 food=20 troops=0 pop=1
+BUILD id=cost type=farm
+QUERY mode=report id=cost
+ACT id=cost action=harvest amount=500
+ACT id=cost action=harvest amount=501
+ACT id=cost action=patrol amount=1
+QUERY mode=filter limit=50 min_gold=0 max_gold=2000000
+QUERY mode=leaderboard metric=stability limit=50
+EXIT

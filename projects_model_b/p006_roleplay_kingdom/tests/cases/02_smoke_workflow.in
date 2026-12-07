@@ -1,0 +1,11 @@
+REGISTER id=red name=RedKeep gold=400 food=200 troops=50 pop=300
+REGISTER id=blue name=BlueVale gold=300 food=250 troops=80 pop=250
+BUILD id=red type=farm
+ACT id=red action=harvest amount=40
+ACT id=blue action=train amount=20
+STEP ticks=3
+DIPLOMACY a=red b=blue stance=war
+QUERY mode=filter sort=troops order=desc
+ROLLBACK steps=1
+QUERY mode=state
+EXIT

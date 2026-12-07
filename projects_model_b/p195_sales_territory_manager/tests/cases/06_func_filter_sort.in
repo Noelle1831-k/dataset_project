@@ -1,0 +1,17 @@
+REGISTER r1 Alpha NORTH 100000
+REGISTER r2 Beta SOUTH 200000
+REGISTER r3 Gamma EAST 300000
+ASSIGN t1 r1 north 300000 1000000
+ASSIGN t2 r2 south 100000 500000
+ASSIGN t3 r3 east 200000 400000
+UPDATE t1 actual=200000
+UPDATE t2 actual=250000
+UPDATE t3 actual=100000
+FILTER sort=id order=desc
+FILTER sort=potential order=asc
+FILTER sort=target order=desc limit=2
+FILTER sort=actual order=asc limit=2
+FILTER sort=score order=desc
+FILTER region=NORTH rep=r1 min_potential=100000 max_potential=300000
+FILTER min_score=2500 max_score=8333 status=all
+FILTER min_potential=8 max_potential=2

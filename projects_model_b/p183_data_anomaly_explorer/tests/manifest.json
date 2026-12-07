@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p183_data_anomaly_explorer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and report a compact series."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, update, remove and rollback across two series."
+    },
+    {
+      "id": "03_func_register_report",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_report.in",
+      "out_file": "cases/03_func_register_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-length median, MAD and point flags."
+    },
+    {
+      "id": "04_func_update_state",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_state.in",
+      "out_file": "cases/04_func_update_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated appends preserve prior observations."
+    },
+    {
+      "id": "05_func_remove_restore",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_restore.in",
+      "out_file": "cases/05_func_remove_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal followed by exact rollback restoration."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-step undo chain mixed with queries."
+    },
+    {
+      "id": "07_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_ranges.in",
+      "out_file": "cases/07_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive filter cuts and deterministic ordering."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie breaking is id ascending for every ranking mode."
+    },
+    {
+      "id": "09_func_sensitivity_boundary",
+      "tag": "functional",
+      "in_file": "cases/09_func_sensitivity_boundary.in",
+      "out_file": "cases/09_func_sensitivity_boundary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sensitivity thresholds sweep across exact score boundaries."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long cross-command state journey with update, filter and undo."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries and undo against a completely empty registry."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality at 3333, 5000 and 10000 score cuts."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero vectors, extreme values and rejected negative fields."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single observation and equal score pairs."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, a bad report, an argument-bearing EXIT and ignored tail."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guarded invalid lines interleave with continued valid work."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed fields, missing fields and unknown commands recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, capacity, bounds and not-found failures followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "More than 500 commands over forty evolving series."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, append, remove, undo and query cycles."
+    }
+  ]
+}

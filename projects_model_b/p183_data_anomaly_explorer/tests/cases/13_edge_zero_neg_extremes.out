@@ -1,0 +1,22 @@
+OK REGISTER id=zero n=4
+OK REGISTER id=peak n=3
+OK UPDATE id=zero n=5
+REPORT id=zero n=5 mean=0 median=0 mad=0 threshold=10000 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+REPORT id=peak n=3 mean=333333 median=0 mad=0 threshold=100 anomalies=1 rate=3333 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=1000000 score=10000 status=ANOMALOUS
+FILTER id=peak name=peaks n=3 max_score=10000 rate=3333 anomalies=1 status=ANOMALOUS
+FILTER count=1
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+RANK position=1 id=peak name=peaks by=max value=10000
+RANK position=2 id=zero name=zeros by=max value=0
+RANK count=2
+ERR EMPTY

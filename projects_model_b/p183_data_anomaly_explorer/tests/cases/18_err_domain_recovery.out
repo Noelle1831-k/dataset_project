@@ -1,0 +1,15 @@
+OK REGISTER id=good n=3
+ERR DUPLICATE
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR BAD_ARG
+ERR BAD_ARG
+OK UPDATE id=good n=4
+FILTER id=good name=good n=4 max_score=10000 rate=7500 anomalies=3 status=ANOMALOUS
+FILTER count=1
+OK ROLLBACK steps=1 restored=1
+REPORT id=good n=3 mean=2 median=2 mad=1 threshold=200 anomalies=2 rate=6666 max_score=5000 status=ANOMALOUS
+POINT index=0 value=1 score=5000 status=ANOMALOUS
+POINT index=1 value=2 score=0 status=NORMAL
+POINT index=2 value=3 score=5000 status=ANOMALOUS

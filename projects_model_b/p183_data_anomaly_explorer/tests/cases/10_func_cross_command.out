@@ -1,0 +1,20 @@
+OK REGISTER id=x n=4
+OK UPDATE id=x n=5
+FILTER id=x name=xray n=5 max_score=10000 rate=8000 anomalies=4 status=ANOMALOUS
+FILTER count=1
+OK REGISTER id=y n=5
+OK UPDATE id=y n=6
+RANK position=1 id=x name=xray by=max value=10000
+RANK position=2 id=y name=yankee by=max value=10000
+RANK count=2
+OK REMOVE id=y
+OK ROLLBACK steps=2 restored=2
+REPORT id=y n=5 mean=10 median=0 mad=0 threshold=10000 anomalies=1 rate=2000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=50 score=10000 status=ANOMALOUS
+FILTER id=x name=xray n=5 max_score=10000 rate=8000 anomalies=4 status=ANOMALOUS
+FILTER id=y name=yankee n=5 max_score=10000 rate=2000 anomalies=1 status=ANOMALOUS
+FILTER count=2

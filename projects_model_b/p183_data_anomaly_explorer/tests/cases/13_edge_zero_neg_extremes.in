@@ -1,0 +1,12 @@
+REGISTER id=zero name=zeros values=0,0,0,0 sensitivity=1
+REGISTER id=peak name=peaks values=0,0,1000000 sensitivity=100
+UPDATE id=zero add=0
+REPORT id=zero
+REPORT id=peak
+FILTER min_score=10000 max_score=10000
+FILTER min_score=-1
+FILTER min_score=10000 max_score=9999
+UPDATE id=zero add=-5
+RANK k=64 by=max
+ROLLBACK steps=64
+EXIT

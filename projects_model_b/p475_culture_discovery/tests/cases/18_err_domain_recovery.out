@@ -1,0 +1,15 @@
+OK REGISTER id=E001 version=1 tier=emerging
+ERR CONFLICT
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR RANGE
+ERR BAD_ARG
+ERR BAD_ARG
+OK REGISTER id=E002 version=2 tier=landmark
+OK UPDATE id=E002 version=3 tier=emerging
+OK REMOVE id=E001 version=4
+OK ROLLBACK from=4 target=1 version=5
+SEARCH matched=1 shown=1
+ITEM id=E001 region=north medium=food title=bread score=6500 year=2000 tags=grain
+REPORT group=region groups=1 alerts=0
+GROUP key=north count=1 mean=6500 median=6500 p90=6500 top=E001

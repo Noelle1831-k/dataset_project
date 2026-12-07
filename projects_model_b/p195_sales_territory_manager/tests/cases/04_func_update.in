@@ -1,0 +1,13 @@
+REGISTER r1 Alpha NORTH 100000
+REGISTER r2 Beta SOUTH 200000
+ASSIGN t1 r1 north 100000 1000000
+UPDATE t1 potential=250000 target=2000000 actual=400000
+UPDATE t1 region=south rep=r2
+UPDATE t1 status=inactive
+FILTER status=inactive sort=id
+UPDATE t1 status=active target=1 actual=100000
+FILTER sort=potential order=desc
+UPDATE t1 unknown=7
+UPDATE t1 potential=5 potential=6
+UPDATE t1 target=0
+EXIT

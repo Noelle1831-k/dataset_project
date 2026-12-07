@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p047_league_ruler",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two clubs and a league-wide report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, sign, play and rank in one session."
+    },
+    {
+      "id": "03_func_register_contract",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_contract.in",
+      "out_file": "cases/03_func_register_contract.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Contract accounting, roster lookup and duplicate protection."
+    },
+    {
+      "id": "04_func_match_standings",
+      "tag": "functional",
+      "in_file": "cases/04_func_match_standings.in",
+      "out_file": "cases/04_func_match_standings.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Win, draw, loss standings and deterministic tie ordering."
+    },
+    {
+      "id": "05_func_filter_window",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_window.in",
+      "out_file": "cases/05_func_filter_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate filtering across points and post-match budgets."
+    },
+    {
+      "id": "06_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_leaderboard_ties.in",
+      "out_file": "cases/06_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Points, goal-difference and identifier tie-breaks."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained snapshot restores and truncated replay history."
+    },
+    {
+      "id": "08_func_report_summary",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_summary.in",
+      "out_file": "cases/08_func_report_summary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate mean rating, median points and league leader."
+    },
+    {
+      "id": "09_func_report_detail",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_detail.in",
+      "out_file": "cases/09_func_report_detail.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Detailed club report, position, payroll and missing-id recovery."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Contracts, match income, filtering and reports share live state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty league queries and rollback on an empty journal."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for budget, rating, goals and steps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, zero and oversized arguments stay recoverable."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-club state followed by an exact points tie."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guarded EXIT rejects arguments and keeps the loop alive."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Continue-on-error guards, empty result paths and break on EXIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax, duplicate keys, bad identifiers and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors do not mutate state and valid recovery follows."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twenty-four clubs, one hundred forty-four contracts and 420 matches."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved match, rollback and query churn with tracked depth."
+    }
+  ]
+}

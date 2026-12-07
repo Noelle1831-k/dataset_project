@@ -1,0 +1,11 @@
+REGISTER id=one name=One gold=100 food=100 troops=20 pop=100
+REGISTER id=two name=Two gold=200 food=150 troops=40 pop=180
+REGISTER id=three name=Three gold=150 food=120 troops=30 pop=140
+BUILD id=one type=market
+DIPLOMACY a=one b=two stance=ally
+DIPLOMACY a=two b=three stance=war
+STEP ticks=2
+QUERY mode=state
+QUERY mode=report id=two
+QUERY mode=metrics
+EXIT

@@ -1,0 +1,12 @@
+REGISTER r1 Alpha NORTH 100000
+REGISTER r2 Beta SOUTH 200000
+ASSIGN t1 r1 north 400000 800000
+ASSIGN t2 r2 south 300000 600000
+UPDATE t1 actual=200000
+UPDATE t2 actual=450000 status=inactive
+FILTER status=all sort=score order=desc
+LEADERBOARD 4 metric=actual
+REMOVE t1
+ROLLBACK 1
+LEADERBOARD 4
+QUIT

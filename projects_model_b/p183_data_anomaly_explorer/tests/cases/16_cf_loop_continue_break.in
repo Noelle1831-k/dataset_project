@@ -1,0 +1,11 @@
+REGISTER id=c1 name=continue values=1,1,1,1 sensitivity=100
+REGISTER id=c1 name=dup values=2,2 sensitivity=100
+WIBBLE
+UPDATE id=c1 add=3
+UPDATE id=c1 add=nope
+FILTER min_score=0 limit=1
+FILTER min_score=0 limit=0
+RANK k=0
+REGISTER id=c2 name=second values=9,9,9,40 sensitivity=10
+QUIT
+REPORT id=c1

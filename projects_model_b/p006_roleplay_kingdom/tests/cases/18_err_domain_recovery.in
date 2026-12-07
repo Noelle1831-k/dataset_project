@@ -1,0 +1,14 @@
+REGISTER id=ok name=Ok gold=100 food=50 troops=10 pop=100
+REGISTER id=ok name=Again gold=20 food=10 troops=5 pop=40
+BUILD id=ghost type=farm
+ACT id=ok action=nap amount=1
+ACT id=ok action=train amount=50
+ACT id=ok action=train amount=1
+DIPLOMACY a=ok b=ok stance=ally
+DIPLOMACY a=ok b=ghost stance=war
+QUERY mode=report id=ghost
+ROLLBACK steps=0
+ROLLBACK steps=99
+ACT id=ok action=harvest amount=5
+QUERY mode=state
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=1 name=A element=fire hp=1 atk=0 def=0 reward=0 extra=x
+REGISTER id=1 name=A id=2 element=fire hp=1 atk=0 def=0 reward=0
+REGISTER id=1 name=A element=fire hp=1 atk=0 reward=0
+UPDATE id=1 field=hp
+FILTER field=element
+FILTER sort=bogus
+FILTER topk=-1
+REPORT extra=1
+ROLLBACK n=x
+INSPECT
+REGISTER id=2 name=Good element=water hp=10 atk=2 def=1 reward=3
+INSPECT id=2
+REPORT
+EXIT

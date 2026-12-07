@@ -1,0 +1,21 @@
+OK REGISTER id=p1 n=5
+OK REGISTER id=p2 n=5
+OK REGISTER id=p3 n=5
+OK REGISTER id=p4 n=5
+REPORT id=p1 n=5 mean=201 median=2 mad=1 threshold=10000 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=10000 status=ANOMALOUS
+POINT index=1 value=1 score=5000 status=NORMAL
+POINT index=2 value=2 score=0 status=NORMAL
+POINT index=3 value=3 score=5000 status=NORMAL
+POINT index=4 value=1000 score=10000 status=ANOMALOUS
+REPORT id=p4 n=5 mean=201 median=2 mad=1 threshold=100 anomalies=4 rate=8000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=10000 status=ANOMALOUS
+POINT index=1 value=1 score=5000 status=ANOMALOUS
+POINT index=2 value=2 score=0 status=NORMAL
+POINT index=3 value=3 score=5000 status=ANOMALOUS
+POINT index=4 value=1000 score=10000 status=ANOMALOUS
+RANK position=1 id=p2 name=two by=rate value=8000
+RANK position=2 id=p3 name=three by=rate value=8000
+RANK position=3 id=p4 name=four by=rate value=8000
+RANK position=4 id=p1 name=one by=rate value=4000
+RANK count=4

@@ -1,0 +1,13 @@
+OK REGISTER id=solo n=1
+OK REGISTER id=t1 n=2
+OK REGISTER id=t2 n=2
+REPORT id=solo n=1 mean=42 median=42 mad=0 threshold=100 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=42 score=0 status=NORMAL
+REPORT id=t1 n=2 mean=5 median=5 mad=5 threshold=200 anomalies=2 rate=10000 max_score=8333 status=ANOMALOUS
+POINT index=0 value=0 score=8333 status=ANOMALOUS
+POINT index=1 value=10 score=8333 status=ANOMALOUS
+RANK position=1 id=t1 name=tie by=max value=8333
+RANK position=2 id=t2 name=tie by=max value=8333
+RANK position=3 id=solo name=single by=max value=0
+RANK count=3
+FILTER count=0

@@ -1,0 +1,1217 @@
+OK REGISTER id=ch00L n=4
+OK REGISTER id=ch00R n=5
+OK UPDATE id=ch00L n=5
+OK UPDATE id=ch00R n=6
+FILTER id=ch00L name=left n=5 max_score=10000 rate=2000 anomalies=1 status=ANOMALOUS
+FILTER id=ch00R name=right n=6 max_score=0 rate=0 anomalies=0 status=NORMAL
+FILTER count=2
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch00R name=right by=max value=0
+RANK count=2
+OK REMOVE id=ch00L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch00R n=6 mean=0 median=0 mad=0 threshold=10000 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+POINT index=5 value=0 score=0 status=NORMAL
+OK ROLLBACK steps=2 restored=2
+OK REMOVE id=ch00R
+OK ROLLBACK steps=1 restored=1
+OK REGISTER id=ch01L n=4
+OK REGISTER id=ch01R n=5
+OK UPDATE id=ch01L n=5
+OK UPDATE id=ch01R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=6 max_score=10000 rate=5000 anomalies=3 status=ANOMALOUS
+FILTER count=3
+RANK position=1 id=ch01R name=right by=rate value=5000
+RANK position=2 id=ch01L name=left by=rate value=4000
+RANK position=3 id=ch00L name=left by=rate value=2500
+RANK position=4 id=ch00R name=right by=rate value=0
+RANK count=4
+OK REMOVE id=ch01L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch01R n=5 mean=0 median=0 mad=0 threshold=2500 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch02L n=4
+OK REGISTER id=ch02R n=5
+OK UPDATE id=ch02L n=5
+OK UPDATE id=ch02R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02R name=right n=6 max_score=10000 rate=10000 anomalies=6 status=ANOMALOUS
+FILTER count=5
+RANK position=1 id=ch02R name=right by=anomalies value=6
+RANK position=2 id=ch01L name=left by=anomalies value=2
+RANK position=3 id=ch01R name=right by=anomalies value=2
+RANK position=4 id=ch02L name=left by=anomalies value=2
+RANK count=6
+OK REMOVE id=ch02L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch02R n=5 mean=0 median=0 mad=0 threshold=1428 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=2 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=2 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch03L n=4
+OK REGISTER id=ch03R n=5
+OK UPDATE id=ch03L n=5
+OK UPDATE id=ch03R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=7
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=8
+OK REMOVE id=ch03L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch03R n=6 mean=10 median=1 mad=1 threshold=1000 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=57 score=10000 status=ANOMALOUS
+OK REGISTER id=ch04L n=4
+OK REGISTER id=ch04R n=5
+OK UPDATE id=ch04L n=5
+OK UPDATE id=ch04R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=9
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch04R name=right by=rate value=10000
+RANK position=3 id=ch01L name=left by=rate value=4000
+RANK position=4 id=ch01R name=right by=rate value=4000
+RANK count=10
+OK REMOVE id=ch04L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch04R n=5 mean=1 median=0 mad=0 threshold=769 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=4 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=4 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch05L n=4
+OK REGISTER id=ch05R n=5
+OK UPDATE id=ch05L n=5
+OK UPDATE id=ch05R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=11
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch01L name=left by=anomalies value=2
+RANK position=3 id=ch01R name=right by=anomalies value=2
+RANK position=4 id=ch02R name=right by=anomalies value=2
+RANK count=12
+OK REMOVE id=ch05L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch05R n=5 mean=0 median=0 mad=0 threshold=625 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch06L n=4
+OK REGISTER id=ch06R n=5
+OK UPDATE id=ch06L n=5
+OK UPDATE id=ch06R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=12
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=14
+OK REMOVE id=ch06L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch06R n=6 mean=19 median=0 mad=0 threshold=526 anomalies=3 rate=5000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+POINT index=5 value=114 score=10000 status=ANOMALOUS
+OK REGISTER id=ch07L n=4
+OK REGISTER id=ch07R n=5
+OK UPDATE id=ch07L n=5
+OK UPDATE id=ch07R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=14
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch07R name=right by=rate value=10000
+RANK position=3 id=ch06R name=right by=rate value=5000
+RANK position=4 id=ch01L name=left by=rate value=4000
+RANK count=16
+OK REMOVE id=ch07L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch07R n=5 mean=0 median=0 mad=0 threshold=454 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=2 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=2 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK ROLLBACK steps=2 restored=2
+OK REGISTER id=ch08L n=4
+OK REGISTER id=ch08R n=5
+OK UPDATE id=ch08L n=5
+OK UPDATE id=ch08R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=15
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch08R name=right by=anomalies value=6
+RANK position=3 id=ch06R name=right by=anomalies value=3
+RANK position=4 id=ch01L name=left by=anomalies value=2
+RANK count=17
+OK REMOVE id=ch08L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch08R n=5 mean=1 median=0 mad=0 threshold=400 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch09L n=4
+OK REGISTER id=ch09R n=5
+OK UPDATE id=ch09L n=5
+OK UPDATE id=ch09R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=17
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=19
+OK REMOVE id=ch09L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch09R n=6 mean=29 median=2 mad=2 threshold=357 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=6666 status=ANOMALOUS
+POINT index=1 value=4 score=6666 status=ANOMALOUS
+POINT index=2 value=0 score=6666 status=ANOMALOUS
+POINT index=3 value=4 score=6666 status=ANOMALOUS
+POINT index=4 value=0 score=6666 status=ANOMALOUS
+POINT index=5 value=171 score=10000 status=ANOMALOUS
+OK REGISTER id=ch10L n=4
+OK REGISTER id=ch10R n=5
+OK UPDATE id=ch10L n=5
+OK UPDATE id=ch10R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=19
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch06R name=right by=rate value=5000
+RANK position=4 id=ch01L name=left by=rate value=4000
+RANK count=21
+OK REMOVE id=ch10L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch10R n=5 mean=0 median=0 mad=0 threshold=322 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch11L n=4
+OK REGISTER id=ch11R n=5
+OK UPDATE id=ch11L n=5
+OK UPDATE id=ch11R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=20
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch06R name=right by=anomalies value=3
+RANK position=4 id=ch11R name=right by=anomalies value=3
+RANK count=23
+OK REMOVE id=ch11L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch11R n=5 mean=0 median=0 mad=0 threshold=294 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REMOVE id=ch11R
+OK ROLLBACK steps=1 restored=1
+OK REGISTER id=ch12L n=4
+OK REGISTER id=ch12R n=5
+OK UPDATE id=ch12L n=5
+OK UPDATE id=ch12R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=22
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=25
+OK REMOVE id=ch12L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch12R n=6 mean=38 median=1 mad=1 threshold=270 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=2 score=5000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=2 score=5000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=228 score=10000 status=ANOMALOUS
+OK REGISTER id=ch13L n=4
+OK REGISTER id=ch13R n=5
+OK UPDATE id=ch13L n=5
+OK UPDATE id=ch13R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=24
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch13R name=right by=rate value=10000
+RANK count=27
+OK REMOVE id=ch13L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch13R n=5 mean=1 median=0 mad=0 threshold=250 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch14L n=4
+OK REGISTER id=ch14R n=5
+OK UPDATE id=ch14L n=5
+OK UPDATE id=ch14R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=26
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch14R name=right by=anomalies value=6
+RANK count=29
+OK REMOVE id=ch14L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch14R n=5 mean=1 median=0 mad=0 threshold=232 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=4 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=4 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK ROLLBACK steps=2 restored=2
+OK REGISTER id=ch15L n=4
+OK REGISTER id=ch15R n=5
+OK UPDATE id=ch15L n=5
+OK UPDATE id=ch15R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=26
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=29
+OK REMOVE id=ch15L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch15R n=6 mean=47 median=0 mad=0 threshold=217 anomalies=1 rate=1666 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+POINT index=5 value=285 score=10000 status=ANOMALOUS
+OK REGISTER id=ch16L n=4
+OK REGISTER id=ch16R n=5
+OK UPDATE id=ch16L n=5
+OK UPDATE id=ch16R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=28
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch06R name=right by=rate value=5000
+RANK count=31
+OK REMOVE id=ch16L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch16R n=5 mean=0 median=0 mad=0 threshold=204 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch17L n=4
+OK REGISTER id=ch17R n=5
+OK UPDATE id=ch17L n=5
+OK UPDATE id=ch17R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=30
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch17R name=right by=anomalies value=6
+RANK count=33
+OK REMOVE id=ch17L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch17R n=5 mean=0 median=0 mad=0 threshold=192 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=2 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=2 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch18L n=4
+OK REGISTER id=ch18R n=5
+OK UPDATE id=ch18L n=5
+OK UPDATE id=ch18R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=32
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=35
+OK REMOVE id=ch18L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch18R n=6 mean=58 median=1 mad=1 threshold=181 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=342 score=10000 status=ANOMALOUS
+OK REGISTER id=ch19L n=4
+OK REGISTER id=ch19R n=5
+OK UPDATE id=ch19L n=5
+OK UPDATE id=ch19R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=34
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=37
+OK REMOVE id=ch19L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch19R n=5 mean=1 median=0 mad=0 threshold=172 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=4 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=4 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch20L n=4
+OK REGISTER id=ch20R n=5
+OK UPDATE id=ch20L n=5
+OK UPDATE id=ch20R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=36
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=39
+OK REMOVE id=ch20L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch20R n=5 mean=0 median=0 mad=0 threshold=163 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch21L n=4
+OK REGISTER id=ch21R n=5
+OK UPDATE id=ch21L n=5
+OK UPDATE id=ch21R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=37
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=41
+OK REMOVE id=ch21L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch21R n=6 mean=66 median=0 mad=0 threshold=156 anomalies=3 rate=5000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+POINT index=5 value=399 score=10000 status=ANOMALOUS
+OK ROLLBACK steps=2 restored=2
+OK REGISTER id=ch22L n=4
+OK REGISTER id=ch22R n=5
+OK UPDATE id=ch22L n=5
+OK UPDATE id=ch22R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=39
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=43
+OK REMOVE id=ch22L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch22R n=5 mean=0 median=0 mad=0 threshold=149 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=2 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=2 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REMOVE id=ch22R
+OK ROLLBACK steps=1 restored=1
+OK REGISTER id=ch23L n=4
+OK REGISTER id=ch23R n=5
+OK UPDATE id=ch23L n=5
+OK UPDATE id=ch23R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=41
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=45
+OK REMOVE id=ch23L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch23R n=5 mean=1 median=0 mad=0 threshold=142 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch24L n=4
+OK REGISTER id=ch24R n=5
+OK UPDATE id=ch24L n=5
+OK UPDATE id=ch24R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=43
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=47
+OK REMOVE id=ch24L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch24R n=6 mean=77 median=2 mad=2 threshold=136 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=6666 status=ANOMALOUS
+POINT index=1 value=4 score=6666 status=ANOMALOUS
+POINT index=2 value=0 score=6666 status=ANOMALOUS
+POINT index=3 value=4 score=6666 status=ANOMALOUS
+POINT index=4 value=0 score=6666 status=ANOMALOUS
+POINT index=5 value=456 score=10000 status=ANOMALOUS
+OK REGISTER id=ch25L n=4
+OK REGISTER id=ch25R n=5
+OK UPDATE id=ch25L n=5
+OK UPDATE id=ch25R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=45
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=49
+OK REMOVE id=ch25L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch25R n=5 mean=0 median=0 mad=0 threshold=131 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch26L n=4
+OK REGISTER id=ch26R n=5
+OK UPDATE id=ch26L n=5
+OK UPDATE id=ch26R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=46
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=51
+OK REMOVE id=ch26L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch26R n=5 mean=0 median=0 mad=0 threshold=126 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch27L n=4
+OK REGISTER id=ch27R n=5
+OK UPDATE id=ch27L n=5
+OK UPDATE id=ch27R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=48
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=53
+OK REMOVE id=ch27L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch27R n=6 mean=86 median=1 mad=1 threshold=121 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=2 score=5000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=2 score=5000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=513 score=10000 status=ANOMALOUS
+OK REGISTER id=ch28L n=4
+OK REGISTER id=ch28R n=5
+OK UPDATE id=ch28L n=5
+OK UPDATE id=ch28R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=50
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=55
+OK REMOVE id=ch28L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch28R n=5 mean=1 median=0 mad=0 threshold=117 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK ROLLBACK steps=2 restored=2
+OK REGISTER id=ch29L n=4
+OK REGISTER id=ch29R n=5
+OK UPDATE id=ch29L n=5
+OK UPDATE id=ch29R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=51
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=56
+OK REMOVE id=ch29L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch29R n=5 mean=1 median=0 mad=0 threshold=113 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=4 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=4 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch30L n=4
+OK REGISTER id=ch30R n=5
+OK UPDATE id=ch30L n=5
+OK UPDATE id=ch30R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=53
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=58
+OK REMOVE id=ch30L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch30R n=6 mean=95 median=0 mad=0 threshold=109 anomalies=1 rate=1666 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+POINT index=5 value=570 score=10000 status=ANOMALOUS
+OK REGISTER id=ch31L n=4
+OK REGISTER id=ch31R n=5
+OK UPDATE id=ch31L n=5
+OK UPDATE id=ch31R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=55
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=60
+OK REMOVE id=ch31L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch31R n=5 mean=0 median=0 mad=0 threshold=106 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch32L n=4
+OK REGISTER id=ch32R n=5
+OK UPDATE id=ch32L n=5
+OK UPDATE id=ch32R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=57
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=62
+OK REMOVE id=ch32L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch32R n=5 mean=0 median=0 mad=0 threshold=103 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=2 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=2 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REGISTER id=ch33L n=4
+OK REGISTER id=ch33R n=5
+OK UPDATE id=ch33L n=5
+OK UPDATE id=ch33R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=64
+OK REMOVE id=ch33L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch33R n=6 mean=105 median=1 mad=1 threshold=100 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=627 score=10000 status=ANOMALOUS
+OK REMOVE id=ch33R
+OK ROLLBACK steps=1 restored=1
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+ERR NOT_FOUND
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=3 restored=3
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+OK REGISTER id=ch36L n=4
+OK REGISTER id=ch36R n=5
+OK UPDATE id=ch36L n=5
+OK UPDATE id=ch36R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=57
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=62
+OK REMOVE id=ch36L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch36R n=6 mean=114 median=0 mad=0 threshold=1111 anomalies=3 rate=5000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=1 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=1 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+POINT index=5 value=684 score=10000 status=ANOMALOUS
+OK REGISTER id=ch37L n=4
+OK REGISTER id=ch37R n=5
+OK UPDATE id=ch37L n=5
+OK UPDATE id=ch37R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=64
+OK REMOVE id=ch37L
+OK ROLLBACK steps=2 restored=2
+REPORT id=ch37R n=5 mean=0 median=0 mad=0 threshold=833 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=2 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=2 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=3 restored=3
+ERR NOT_FOUND
+OK REGISTER id=ch39L n=4
+OK REGISTER id=ch39R n=5
+OK UPDATE id=ch39L n=5
+OK UPDATE id=ch39R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=64
+OK REMOVE id=ch39L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch39R n=6 mean=124 median=2 mad=2 threshold=555 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=6666 status=ANOMALOUS
+POINT index=1 value=4 score=6666 status=ANOMALOUS
+POINT index=2 value=0 score=6666 status=ANOMALOUS
+POINT index=3 value=4 score=6666 status=ANOMALOUS
+POINT index=4 value=0 score=6666 status=ANOMALOUS
+POINT index=5 value=741 score=10000 status=ANOMALOUS
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+ERR NOT_FOUND
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=3 restored=3
+ERR NOT_FOUND
+OK REGISTER id=ch42L n=4
+OK REGISTER id=ch42R n=5
+OK UPDATE id=ch42L n=5
+OK UPDATE id=ch42R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=64
+OK REMOVE id=ch42L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch42R n=6 mean=133 median=1 mad=1 threshold=370 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=2 score=5000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=2 score=5000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=798 score=10000 status=ANOMALOUS
+OK ROLLBACK steps=2 restored=2
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+ERR NOT_FOUND
+OK REGISTER id=ch44L n=4
+OK REGISTER id=ch44R n=5
+OK UPDATE id=ch44L n=5
+OK UPDATE id=ch44R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=64
+OK REMOVE id=ch44L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch44R n=5 mean=1 median=0 mad=0 threshold=303 anomalies=2 rate=4000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=4 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=4 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=0 status=NORMAL
+OK REMOVE id=ch44R
+OK ROLLBACK steps=1 restored=1
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=1 restored=1
+ERR NOT_FOUND
+OK REGISTER id=ch46L n=4
+ERR BAD_ARG
+OK UPDATE id=ch46L n=5
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=64
+OK REMOVE id=ch46L
+OK ROLLBACK steps=2 restored=2
+ERR NOT_FOUND
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=3 restored=3
+ERR NOT_FOUND
+OK REGISTER id=ch48L n=4
+OK REGISTER id=ch48R n=5
+OK UPDATE id=ch48L n=5
+OK UPDATE id=ch48R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=64
+OK REMOVE id=ch48L
+OK ROLLBACK steps=1 restored=1
+REPORT id=ch48R n=6 mean=153 median=1 mad=1 threshold=222 anomalies=6 rate=10000 max_score=10000 status=ANOMALOUS
+POINT index=0 value=0 score=5000 status=ANOMALOUS
+POINT index=1 value=3 score=10000 status=ANOMALOUS
+POINT index=2 value=0 score=5000 status=ANOMALOUS
+POINT index=3 value=3 score=10000 status=ANOMALOUS
+POINT index=4 value=0 score=5000 status=ANOMALOUS
+POINT index=5 value=912 score=10000 status=ANOMALOUS
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=rate value=10000
+RANK position=2 id=ch09R name=right by=rate value=10000
+RANK position=3 id=ch12R name=right by=rate value=10000
+RANK position=4 id=ch18R name=right by=rate value=10000
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2
+OK REGISTER id=ch50L n=4
+OK REGISTER id=ch50R n=5
+OK UPDATE id=ch50L n=5
+OK UPDATE id=ch50R n=6
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=59
+RANK position=1 id=ch03R name=right by=anomalies value=6
+RANK position=2 id=ch09R name=right by=anomalies value=6
+RANK position=3 id=ch12R name=right by=anomalies value=6
+RANK position=4 id=ch18R name=right by=anomalies value=6
+RANK count=64
+OK REMOVE id=ch50L
+OK ROLLBACK steps=3 restored=3
+REPORT id=ch50R n=5 mean=0 median=0 mad=0 threshold=196 anomalies=0 rate=0 max_score=0 status=NORMAL
+POINT index=0 value=0 score=0 status=NORMAL
+POINT index=1 value=0 score=0 status=NORMAL
+POINT index=2 value=0 score=0 status=NORMAL
+POINT index=3 value=0 score=0 status=NORMAL
+POINT index=4 value=0 score=0 status=NORMAL
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+FILTER id=ch00L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch01L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch01R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch02L name=left n=4 max_score=10000 rate=2500 anomalies=1 status=ANOMALOUS
+FILTER id=ch02R name=right n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER id=ch03L name=left n=5 max_score=10000 rate=4000 anomalies=2 status=ANOMALOUS
+FILTER count=58
+RANK position=1 id=ch00L name=left by=max value=10000
+RANK position=2 id=ch01L name=left by=max value=10000
+RANK position=3 id=ch01R name=right by=max value=10000
+RANK position=4 id=ch02L name=left by=max value=10000
+RANK count=64
+ERR NOT_FOUND
+OK ROLLBACK steps=1 restored=1
+ERR NOT_FOUND

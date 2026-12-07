@@ -1,0 +1,14 @@
+REGISTER id=E001 region=north medium=food title=bread score=6500 year=2000 tags=grain
+REGISTER id=E001 region=north medium=food title=bread2 score=6000 year=2001 tags=-
+UPDATE id=MISSING score=9000
+REMOVE id=MISSING
+ROLLBACK version=99
+UPDATE id=E001
+SEARCH sort=nope
+REGISTER id=E002 region=south medium=music title=song score=9200 year=1985 tags=voice
+UPDATE id=E002 score=5400 tags=voice,choir
+REMOVE id=E001
+ROLLBACK version=1
+SEARCH
+REPORT group=region
+EXIT

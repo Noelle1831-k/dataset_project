@@ -1,0 +1,17 @@
+FILTER
+
+FILTER limit=1 limit=2
+FILTER min_score=20 max_score=10
+FILTER region=
+FILTER sort=score order=desc
+REGISTER r1 Alpha NORTH 10
+ASSIGN t1 r1 north 50 100
+UPDATE t1 actual=75
+FILTER status=ACTIVE min_score=7500
+FILTER status=all sort=id limit=0
+FILTER sort=score order=asc limit=1
+BOGUS
+FILTER sort=score order=desc limit=1
+LEADERBOARD 1 region=north
+EXIT
+FILTER
