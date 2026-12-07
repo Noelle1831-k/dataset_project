@@ -1,0 +1,13 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=10
+OK REQUEST req=R1 emp=E100 start=20260301 days=4 reason=PTO status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M1 note=- balance=6 used=4
+OK REQUEST req=R2 emp=E100 start=20260310 days=6 reason=PTO status=PENDING
+OK DECIDE req=R2 status=APPROVED manager=M1 note=- balance=0 used=10
+OK REQUEST req=R3 emp=E100 start=20260401 days=1 reason=PTO status=PENDING
+ERR BALANCE
+OK DECIDE req=R3 status=REJECTED manager=M1 note=no_balance balance=0 used=10
+OK REPORT employees=1 requests=3 pending=0 approved=2 rejected=1 cancelled=0 approved_days=10 used_total=10 utilization_bp=10000
+DEPT dept=ENG employees=1 used=10 capacity=10 utilization_bp=10000
+OK FILTER count=2
+ROW req=R2 emp=E100 start=20260310 days=6 status=APPROVED reason=PTO
+ROW req=R1 emp=E100 start=20260301 days=4 status=APPROVED reason=PTO

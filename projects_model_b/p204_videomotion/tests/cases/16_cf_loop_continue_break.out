@@ -1,0 +1,14 @@
+OK ADD loop frames=40
+OK MARK loop frame=0 bps=1000
+ERR ARG clip
+OK MARK loop frame=1 bps=2000
+ERR SYNTAX
+OK MARK loop frame=2 bps=3000
+OK TRACK loop start=0 end=2 count=3 mean=2000 peak=2 peak_bps=3000 span=2
+OK FILTER loop count=2
+FRAME 1 2000
+FRAME 2 3000
+OK LEADERBOARD loop count=2
+RANK 1 frame=2 bps=3000
+RANK 2 frame=1 bps=2000
+OK REPORT loop marks=3 sum=6000 mean=2000 median=2000 p90=2000 peak=2 peak_bps=3000 coverage=750

@@ -1,0 +1,109 @@
+# churn fixture
+REGISTER match=c01 sport=hockey home=t1 away=u2
+REGISTER match=c02 sport=basketball home=t2 away=u3
+REGISTER match=c03 sport=football home=t3 away=u4
+REGISTER match=c04 sport=hockey home=t4 away=u5
+REGISTER match=c05 sport=basketball home=t5 away=u6
+REGISTER match=c06 sport=football home=t6 away=u7
+REGISTER match=c07 sport=hockey home=t7 away=u8
+REGISTER match=c08 sport=basketball home=t8 away=u9
+REGISTER match=c09 sport=football home=t9 away=u10
+REGISTER match=c10 sport=hockey home=t10 away=u11
+REGISTER match=c11 sport=basketball home=t11 away=u12
+REGISTER match=c12 sport=football home=t12 away=u13
+REGISTER match=c13 sport=hockey home=t13 away=u14
+REGISTER match=c14 sport=basketball home=t14 away=u15
+REGISTER match=c15 sport=football home=t15 away=u16
+REGISTER match=c16 sport=hockey home=t16 away=u17
+REGISTER match=c17 sport=basketball home=t17 away=u18
+REGISTER match=c18 sport=football home=t18 away=u19
+REGISTER match=c19 sport=hockey home=t19 away=u20
+REGISTER match=c20 sport=basketball home=t20 away=u21
+REGISTER match=c21 sport=football home=t21 away=u22
+REGISTER match=c22 sport=hockey home=t22 away=u23
+REGISTER match=c23 sport=basketball home=t23 away=u24
+REGISTER match=c24 sport=football home=t24 away=u25
+REGISTER match=c25 sport=hockey home=t25 away=u26
+REGISTER match=c26 sport=basketball home=t26 away=u27
+REGISTER match=c27 sport=football home=t27 away=u28
+REGISTER match=c28 sport=hockey home=t28 away=u29
+REGISTER match=c29 sport=basketball home=t29 away=u30
+REGISTER match=c30 sport=football home=t30 away=u31
+REGISTER match=c31 sport=hockey home=t31 away=u32
+REGISTER match=c32 sport=basketball home=t32 away=u33
+REGISTER match=c33 sport=football home=t33 away=u34
+REGISTER match=c34 sport=hockey home=t34 away=u35
+REGISTER match=c35 sport=basketball home=t35 away=u36
+REGISTER match=c36 sport=football home=t36 away=u37
+REGISTER match=c37 sport=hockey home=t37 away=u38
+REGISTER match=c38 sport=basketball home=t38 away=u39
+REGISTER match=c39 sport=football home=t39 away=u40
+REGISTER match=c40 sport=hockey home=t40 away=u41
+FILTER status=recorded sort=score limit=3
+REGISTER match=d00 sport=football home=w0 away=x1
+ROLLBACK n=1
+ROLLBACK n=3
+RECORD match=c36 goals=4 assists=4 minutes=69
+UPDATE match=c29 field=assists value=2 mode=delta
+ROLLBACK n=3
+REGISTER match=d05 sport=basketball home=w5 away=x6
+REMOVE match=c12
+ROLLBACK n=3
+RECORD match=c17 goals=1 assists=0 minutes=38
+ROLLBACK n=3
+ROLLBACK n=1
+REGISTER match=d10 sport=hockey home=w10 away=x11
+RECORD match=c07 goals=2 assists=3 minutes=83
+ROLLBACK n=3
+FILTER status=recorded sort=score limit=1
+REPORT scope=match match=c21
+FILTER status=recorded sort=score limit=1
+REGISTER match=d15 sport=football home=w15 away=x16
+REPORT scope=match match=c29
+RECORD match=c29 goals=6 assists=1 minutes=45
+REMOVE match=c27
+FILTER status=recorded sort=score limit=3
+RECORD match=c15 goals=2 assists=1 minutes=13
+REGISTER match=d20 sport=basketball home=w20 away=x21
+REPORT scope=match match=c29
+UPDATE match=c26 field=goals value=1 mode=delta
+FILTER status=recorded sort=score limit=2
+ROLLBACK n=2
+FILTER status=recorded sort=score limit=2
+ROLLBACK n=1
+RECORD match=c01 goals=6 assists=0 minutes=46
+RECORD match=c15 goals=2 assists=1 minutes=44
+RECORD match=c14 goals=4 assists=2 minutes=95
+RECORD match=c32 goals=5 assists=3 minutes=52
+UPDATE match=d15 field=minutes value=3 mode=delta
+FILTER status=recorded sort=score limit=2
+ROLLBACK n=2
+UPDATE match=c04 field=minutes value=1 mode=delta
+UPDATE match=c10 field=minutes value=1 mode=delta
+FILTER status=recorded sort=score limit=1
+RECORD match=c03 goals=5 assists=0 minutes=53
+REPORT scope=match match=c39
+REPORT scope=match match=c30
+REPORT scope=match match=c12
+RECORD match=c26 goals=1 assists=1 minutes=17
+FILTER status=recorded sort=score limit=4
+REPORT scope=match match=d20
+REPORT scope=match match=c33
+REMOVE match=c09
+FILTER status=recorded sort=score limit=2
+ROLLBACK n=2
+UPDATE match=c31 field=assists value=1 mode=delta
+REPORT scope=match match=c22
+REPORT scope=match match=c12
+REMOVE match=c14
+ROLLBACK n=2
+ROLLBACK n=1
+UPDATE match=c14 field=goals value=3 mode=delta
+REPORT scope=match match=c26
+REMOVE match=c27
+REPORT scope=match match=c16
+UPDATE match=c29 field=assists value=3 mode=delta
+UPDATE match=c27 field=assists value=2 mode=delta
+FILTER sort=id order=asc limit=5
+REPORT scope=all
+EXIT

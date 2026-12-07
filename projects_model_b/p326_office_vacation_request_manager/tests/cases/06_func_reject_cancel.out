@@ -1,0 +1,14 @@
+OK REGISTER emp=E300 name=Cara dept=SLS balance=12
+OK REGISTER emp=E400 name=Dan dept=SLS balance=6
+OK REQUEST req=R1 emp=E300 start=20260302 days=5 reason=PTO status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M3 note=- balance=7 used=5
+OK CANCEL req=R1 status=CANCELLED refunded=5 balance=12 used=0
+ERR STATE
+OK REQUEST req=R2 emp=E300 start=20260401 days=4 reason=PTO status=PENDING
+OK DECIDE req=R2 status=REJECTED manager=M3 note=scheduling balance=12 used=0
+ERR STATE
+OK REQUEST req=R3 emp=E300 start=20260501 days=2 reason=PTO status=PENDING
+ERR STATE
+OK CANCEL req=R3 status=CANCELLED refunded=0 balance=12 used=0
+OK REPORT employees=2 requests=3 pending=0 approved=0 rejected=1 cancelled=2 approved_days=0 used_total=0 utilization_bp=0
+DEPT dept=SLS employees=2 used=0 capacity=18 utilization_bp=0

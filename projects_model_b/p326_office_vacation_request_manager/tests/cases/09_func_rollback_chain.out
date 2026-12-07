@@ -1,0 +1,15 @@
+OK REGISTER emp=E500 name=Eve dept=HR balance=14
+OK REQUEST req=R1 emp=E500 start=20260601 days=4 reason=PTO status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M5 note=- balance=10 used=4
+OK REQUEST req=R2 emp=E500 start=20260608 days=3 reason=PTO status=PENDING
+OK DECIDE req=R2 status=REJECTED manager=M5 note=- balance=10 used=4
+OK REPORT employees=1 requests=2 pending=0 approved=1 rejected=1 cancelled=0 approved_days=4 used_total=4 utilization_bp=2857
+DEPT dept=HR employees=1 used=4 capacity=14 utilization_bp=2857
+OK ROLLBACK steps=2 journal=3
+OK FILTER count=1
+ROW req=R1 emp=E500 start=20260601 days=4 status=APPROVED reason=PTO
+OK ROLLBACK steps=2 journal=1
+OK REPORT employees=1 requests=0 pending=0 approved=0 rejected=0 cancelled=0 approved_days=0 used_total=0 utilization_bp=0
+DEPT dept=HR employees=1 used=0 capacity=14 utilization_bp=0
+OK REQUEST req=R3 emp=E500 start=20260701 days=2 reason=PTO status=PENDING
+OK DECIDE req=R3 status=APPROVED manager=M5 note=- balance=12 used=2

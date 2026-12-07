@@ -1,0 +1,15 @@
+REGISTER emp=E100 name=Alice dept=ENG balance=18
+REGISTER emp=E200 name=Bob dept=OPS balance=15
+REGISTER emp=E300 name=Cara dept=SLS balance=10
+REQUEST req=R1 emp=E100 start=20260401 days=4 reason=family
+REQUEST req=R2 emp=E200 start=20260406 days=3 reason=travel
+REQUEST req=R3 emp=E300 start=20260413 days=2 reason=personal
+DECIDE req=R1 decision=approve manager=M100 note=covered
+DECIDE req=R2 decision=reject manager=M200 note=coverage
+CANCEL req=R3 actor=E300
+FILTER
+REPORT mode=leaderboard top=3
+ROLLBACK steps=2
+FILTER status=approved
+REPORT
+QUIT

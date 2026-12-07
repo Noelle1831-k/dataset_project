@@ -1,0 +1,11 @@
+OK CREATE id=x1 limit=8000 usage_bp=0 status=UNDER
+OK CREATE id=x2 limit=12000 usage_bp=0 status=UNDER
+OK SPEND id=x1 spent=7600 usage_bp=9500 status=NEAR
+OK SPEND id=x2 spent=11000 usage_bp=9166 status=NEAR
+OK UPDATE id=x1 limit=19000 spent=7600 usage_bp=4000 status=UNDER
+OK REMOVE id=x2 removed=1
+OK FILTER count=1 shown=1
+ROW id=x1 cat=home limit=19000 spent=7600 usage_bp=4000 status=UNDER
+OK ROLLBACK undone=1 journal=5
+OK FILTER count=1 shown=1
+ROW id=x2 cat=home limit=12000 spent=11000 usage_bp=9166 status=NEAR

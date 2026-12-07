@@ -1,0 +1,14 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=20
+OK REGISTER emp=E200 name=Bob dept=OPS balance=10
+OK REQUEST req=R1 emp=E100 start=20260301 days=3 reason=family status=PENDING
+OK REQUEST req=R2 emp=E100 start=20260304 days=2 reason=travel status=PENDING
+ERR OVERLAP
+OK REQUEST req=R4 emp=E200 start=20260303 days=2 reason=team status=PENDING
+ERR DUP
+ERR NOTFOUND
+OK FILTER count=2
+ROW req=R1 emp=E100 start=20260301 days=3 status=PENDING reason=family
+ROW req=R2 emp=E100 start=20260304 days=2 status=PENDING reason=travel
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E100 dept=ENG used=0 balance=20 capacity=20 utilization_bp=0
+RANK rank=2 emp=E200 dept=OPS used=0 balance=10 capacity=10 utilization_bp=0

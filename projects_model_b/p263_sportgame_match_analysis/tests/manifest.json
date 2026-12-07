@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p263_sportgame_match_analysis",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, record and report one match"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three matches, filter, stats and quit"
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "id/sport normalisation, duplicates, invalid shapes"
+    },
+    {
+      "id": "04_func_record",
+      "tag": "functional",
+      "in_file": "cases/04_func_record.in",
+      "out_file": "cases/04_func_record.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "record guards, state conflict and pending report"
+    },
+    {
+      "id": "05_func_update_set_delta",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_set_delta.in",
+      "out_file": "cases/05_func_update_set_delta.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "set/delta modes, bounds and bad fields"
+    },
+    {
+      "id": "06_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_predicates.in",
+      "out_file": "cases/06_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "sport, status and metric range predicates"
+    },
+    {
+      "id": "07_func_filter_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_sort_ties.in",
+      "out_file": "cases/07_func_filter_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key sort and tie-breaking"
+    },
+    {
+      "id": "08_func_report_match",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_match.in",
+      "out_file": "cases/08_func_report_match.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "match dossiers with ties and pending rows"
+    },
+    {
+      "id": "09_func_report_all_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_all_stats.in",
+      "out_file": "cases/09_func_report_all_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "median, p90, mean and outlier rollup"
+    },
+    {
+      "id": "10_func_remove",
+      "tag": "functional",
+      "in_file": "cases/10_func_remove.in",
+      "out_file": "cases/10_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "removal of pending and recorded rows"
+    },
+    {
+      "id": "11_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/11_func_rollback_chain.in",
+      "out_file": "cases/11_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained undo across create/update/remove"
+    },
+    {
+      "id": "12_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/12_func_cross_state.in",
+      "out_file": "cases/12_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved writes and reads share one state"
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "comments and blank lines only, then exit"
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scores exactly around verdict thresholds"
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and maximum metric values"
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single match percentile and equal-score ranks"
+    },
+    {
+      "id": "17_edge_limits",
+      "tag": "boundary",
+      "in_file": "cases/17_edge_limits.in",
+      "out_file": "cases/17_edge_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "limit and range boundaries on FILTER"
+    },
+    {
+      "id": "18_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_early_exits.in",
+      "out_file": "cases/18_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the loop and ignores trailing tokens"
+    },
+    {
+      "id": "19_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_loop_continue_break.in",
+      "out_file": "cases/19_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guards keep the loop alive across noise"
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax defects of every lexical shape"
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "540-command scale sweep over 180 matches"
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create/update/remove/rollback cycles with queries"
+    }
+  ]
+}

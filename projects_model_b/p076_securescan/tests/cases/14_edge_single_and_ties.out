@@ -1,0 +1,15 @@
+OK REGISTER s1 risk=600 threat=720 severity=HIGH
+REPORT s1 target=s1.bin risk=600 threat=720 severity=HIGH status=OPEN size=77 pct=0 autoq=0
+STATS count=1 open=1 quarantined=0 critical=0 mean=600 median=600 p90=600 top=integrity
+LEADERBOARD n=1
+RANK 1 s1 720 HIGH
+LEADERBOARD n=1
+RANK 1 s1 720 HIGH
+OK UPDATE s1 risk=600 status=OPEN threat=720
+ROLLBACK n=1 restored=1 remaining=1
+REPORT s1 target=s1.bin risk=600 threat=720 severity=HIGH status=OPEN size=77 pct=0 autoq=0
+OK REMOVE s1 total=0
+STATS count=0 open=0 quarantined=0 critical=0 mean=0 median=0 p90=0 top=NONE
+LEADERBOARD n=0
+ROLLBACK n=1 restored=1 remaining=1
+STATS count=1 open=1 quarantined=0 critical=0 mean=600 median=600 p90=600 top=integrity

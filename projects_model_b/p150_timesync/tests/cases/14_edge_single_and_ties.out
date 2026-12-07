@@ -1,0 +1,17 @@
+OK REGISTER S1
+FILTER total=1
+ROW S1 Solo 3 60 0 60 OPEN 0 0
+LEADERBOARD n=1
+RANK 1 S1 0
+OK UPDATE S1
+REPORT count=1 open=1 done=0 total_duration=60 mean_score=300 median_score=300 p90_score=300 completion_bp=0
+OK REGISTER S2
+OK UPDATE S2
+LEADERBOARD n=2
+RANK 1 S1 300
+RANK 2 S2 300
+FILTER total=2
+ROW S1 Solo 3 60 0 60 OPEN 100 300
+ROW S2 Pair 3 60 0 60 OPEN 100 300
+REPORT count=2 open=2 done=0 total_duration=120 mean_score=300 median_score=300 p90_score=300 completion_bp=0
+BYE

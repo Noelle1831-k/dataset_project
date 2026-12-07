@@ -1,0 +1,25 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=12
+OK REGISTER emp=E200 name=Bob dept=OPS balance=9
+OK REGISTER emp=E300 name=Cara dept=ENG balance=7
+OK REQUEST req=R1 emp=E100 start=20260401 days=2 reason=PTO status=PENDING
+OK REQUEST req=R2 emp=E100 start=20260406 days=3 reason=PTO status=PENDING
+OK DECIDE req=R2 status=APPROVED manager=M1 note=- balance=9 used=3
+OK REQUEST req=R3 emp=E200 start=20260401 days=2 reason=PTO status=PENDING
+OK DECIDE req=R3 status=APPROVED manager=M2 note=- balance=7 used=2
+OK REQUEST req=R4 emp=E300 start=20260410 days=1 reason=PTO status=PENDING
+OK REQUEST req=R5 emp=E200 start=20260415 days=2 reason=PTO status=PENDING
+OK DECIDE req=R5 status=REJECTED manager=M2 note=- balance=7 used=2
+OK FILTER count=3
+ROW req=R1 emp=E100 start=20260401 days=2 status=PENDING reason=PTO
+ROW req=R2 emp=E100 start=20260406 days=3 status=APPROVED reason=PTO
+ROW req=R4 emp=E300 start=20260410 days=1 status=PENDING reason=PTO
+OK FILTER count=2
+ROW req=R3 emp=E200 start=20260401 days=2 status=APPROVED reason=PTO
+ROW req=R2 emp=E100 start=20260406 days=3 status=APPROVED reason=PTO
+OK FILTER count=2
+ROW req=R3 emp=E200 start=20260401 days=2 status=APPROVED reason=PTO
+ROW req=R5 emp=E200 start=20260415 days=2 status=REJECTED reason=PTO
+OK FILTER count=1
+ROW req=R4 emp=E300 start=20260410 days=1 status=PENDING reason=PTO
+OK FILTER count=1
+ROW req=R3 emp=E200 start=20260401 days=2 status=APPROVED reason=PTO

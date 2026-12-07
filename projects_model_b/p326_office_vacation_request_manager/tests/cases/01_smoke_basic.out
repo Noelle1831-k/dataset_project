@@ -1,0 +1,9 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=20
+OK REGISTER emp=E200 name=Bob dept=OPS balance=12
+OK REQUEST req=R1 emp=E100 start=20260301 days=3 reason=family status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M100 note=- balance=17 used=3
+OK FILTER count=1
+ROW req=R1 emp=E100 start=20260301 days=3 status=APPROVED reason=family
+OK REPORT employees=2 requests=1 pending=0 approved=1 rejected=0 cancelled=0 approved_days=3 used_total=3 utilization_bp=937
+DEPT dept=ENG employees=1 used=3 capacity=20 utilization_bp=1500
+DEPT dept=OPS employees=1 used=0 capacity=12 utilization_bp=0

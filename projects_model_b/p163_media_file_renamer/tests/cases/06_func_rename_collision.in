@@ -1,0 +1,8 @@
+REGISTER id=c1 name=one.jpg kind=image size=1 folder=move
+REGISTER id=c2 name=xone.jpg kind=image size=2 folder=keep
+REGISTER id=c3 name=base.jpg kind=image size=3 folder=move
+REGISTER id=c4 name=xone_2.jpg kind=image size=4 folder=keep
+RENAME mode=prefix value=x folder=move
+FILTER sort=name
+RENAME mode=template value={kind}_{idx} folder=keep
+FILTER folder=keep sort=id

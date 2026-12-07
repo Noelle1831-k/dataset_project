@@ -1,0 +1,31 @@
+OK REGISTERED C1 sport=football home=a away=b
+OK RECORDED C1 goals=4 assists=1 minutes=70 score=2200
+OK REGISTERED C2 sport=football home=c away=d
+OK FILTER count=1
+MATCH C1 sport=football status=recorded goals=4 assists=1 minutes=70 score=2200
+OK UPDATED C1 assists=6 score=3450
+OK RECORDED C2 goals=1 assists=1 minutes=10 score=700
+OK REPORT C2
+SPORT football
+TEAMS c vs d
+STATUS recorded
+METRICS goals=1 assists=1 minutes=10
+SCORE 700
+RANK 2/2
+PERCENTILE 0
+VERDICT DEVELOPING
+OK REMOVED C1
+OK ROLLED_BACK n=2 journal=4
+OK UPDATED C1 goals=5 score=3850
+OK FILTER count=2
+MATCH C1 sport=football status=recorded goals=5 assists=6 minutes=70 score=3850
+MATCH C2 sport=football status=pending goals=- assists=- minutes=- score=-
+OK REPORT C1
+SPORT football
+TEAMS a vs b
+STATUS recorded
+METRICS goals=5 assists=6 minutes=70
+SCORE 3850
+RANK 1/1
+PERCENTILE 10000
+VERDICT DEVELOPING

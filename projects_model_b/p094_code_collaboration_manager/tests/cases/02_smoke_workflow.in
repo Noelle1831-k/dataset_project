@@ -1,0 +1,10 @@
+CREATE id=svc owner=dev1 lines=200 priority=3
+REVIEW id=svc lines=100
+REVIEW id=svc lines=100
+CONFLICT id=svc delta=2
+MERGE id=svc
+CONFLICT id=svc delta=-2
+MERGE id=svc
+REPORT id=svc
+FILTER min_score=60 status=MERGED
+EXIT

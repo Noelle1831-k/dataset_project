@@ -1,0 +1,12 @@
+CREATE id=d1 owner=ann lines=25 priority=3
+CREATE id=d1 owner=dup lines=5 priority=2
+REVIEW id=nope lines=5
+MERGE id=d1
+ROLLBACK steps=0
+CONFLICT id=d1 delta=-1
+REVIEW id=d1 lines=30
+MERGE id=d1
+MERGE id=d1
+ROLLBACK steps=99
+REPORT id=d1
+FILTER min_score=0

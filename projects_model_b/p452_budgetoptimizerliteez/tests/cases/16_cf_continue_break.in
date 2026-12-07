@@ -1,0 +1,11 @@
+
+CREATE id=f1 cat=x limit=10000
+BOGUS
+SPEND id=missing amount=1
+
+SPEND id=f1 amount=8500
+FILTER status=NEAR top=1
+FILTER status=OVER
+ROLLBACK n=1
+REPORT
+EXIT

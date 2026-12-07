@@ -1,0 +1,21 @@
+OK REGISTER m01 risk=100 threat=160 severity=LOW
+OK REGISTER m02 risk=200 threat=320 severity=LOW
+OK REGISTER m03 risk=300 threat=480 severity=LOW
+OK REGISTER m04 risk=400 threat=640 severity=MEDIUM
+OK REGISTER m05 risk=500 threat=800 severity=MEDIUM
+OK REGISTER m06 risk=600 threat=720 severity=HIGH
+OK REGISTER m07 risk=700 threat=840 severity=HIGH
+OK REGISTER m08 risk=800 threat=960 severity=CRITICAL
+OK REGISTER m09 risk=900 threat=1080 severity=CRITICAL
+OK REGISTER m10 risk=1000 threat=1200 severity=CRITICAL
+STATS count=10 open=10 quarantined=0 critical=3 mean=550 median=550 p90=900 top=integrity
+LEADERBOARD n=4
+RANK 1 m10 1200 CRITICAL
+RANK 2 m09 1080 CRITICAL
+RANK 3 m08 960 CRITICAL
+RANK 4 m07 840 HIGH
+OK UPDATE m10 risk=999 status=OPEN threat=1198
+STATS count=10 open=10 quarantined=0 critical=3 mean=549 median=550 p90=900 top=integrity
+OK REMOVE m01 total=9
+OK REMOVE m02 total=8
+STATS count=8 open=8 quarantined=0 critical=3 mean=649 median=650 p90=999 top=integrity

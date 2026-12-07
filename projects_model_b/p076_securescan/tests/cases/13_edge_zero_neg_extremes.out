@@ -1,0 +1,21 @@
+OK REGISTER z0 risk=0 threat=0 severity=CLEAN
+OK REGISTER z1 risk=1000 threat=2000 severity=CRITICAL
+OK REGISTER z2 risk=1 threat=1 severity=CLEAN
+ERR BAD_RISK
+ERR BAD_RISK
+ERR BAD_RISK
+ERR BAD_SIZE
+ERR BAD_SIZE
+ERR BAD_ID
+ERR BAD_K
+ERR BAD_K
+LEADERBOARD n=3
+RANK 1 z1 2000 CRITICAL
+RANK 2 z2 1 CLEAN
+RANK 3 z0 0 CLEAN
+REPORT z1 target=z1.bin risk=1000 threat=2000 severity=CRITICAL status=OPEN size=1048576 pct=666 autoq=1
+REPORT z0 target=z0.bin risk=0 threat=0 severity=CLEAN status=OPEN size=0 pct=0 autoq=0
+REC z1 z1.bin 1000 OPEN 2000 CRITICAL
+REC z2 z2.bin 1 OPEN 1 CLEAN
+REC z0 z0.bin 0 OPEN 0 CLEAN
+TOTAL 3

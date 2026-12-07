@@ -1,0 +1,14 @@
+OK REGISTER emp=E1 name=Zero dept=OPS balance=0
+ERR ARG
+ERR ARG
+OK REGISTER emp=E4 name=Max dept=HR balance=365
+ERR ARG
+ERR ARG
+ERR ARG
+OK REQUEST req=R4 emp=E4 start=20240229 days=1 reason=PTO status=PENDING
+ERR ARG
+OK FILTER count=1
+ROW req=R4 emp=E4 start=20240229 days=1 status=PENDING reason=PTO
+OK REPORT employees=2 requests=1 pending=1 approved=0 rejected=0 cancelled=0 approved_days=0 used_total=0 utilization_bp=0
+DEPT dept=HR employees=1 used=0 capacity=365 utilization_bp=0
+DEPT dept=OPS employees=1 used=0 capacity=0 utilization_bp=0

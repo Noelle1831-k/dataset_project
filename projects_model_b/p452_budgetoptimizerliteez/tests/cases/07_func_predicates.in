@@ -1,0 +1,12 @@
+CREATE id=p1 cat=food limit=10000
+CREATE id=p2 cat=food limit=10000
+CREATE id=p3 cat=fun limit=10000
+CREATE id=p4 cat=fun limit=10000
+SPEND id=p1 amount=2000
+SPEND id=p2 amount=9000
+SPEND id=p3 amount=9000
+SPEND id=p4 amount=18000
+FILTER cat=food min_usage=8000 max_usage=10000
+FILTER cat=fun status=OVER
+FILTER status=NEAR sort=limit order=desc top=2
+EXIT

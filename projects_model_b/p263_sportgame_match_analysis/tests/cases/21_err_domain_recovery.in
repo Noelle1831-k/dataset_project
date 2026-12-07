@@ -1,0 +1,15 @@
+RECORD match=ghost goals=1 assists=1 minutes=1
+REMOVE match=ghost
+UPDATE match=ghost field=goals value=1
+REPORT scope=match match=ghost
+ROLLBACK
+REGISTER match=ok1 sport=football home=a away=b
+REGISTER match=ok1 sport=football home=a away=b
+RECORD match=ok1 goals=2 assists=1 minutes=60
+RECORD match=ok1 goals=3 assists=1 minutes=60
+UPDATE match=ok1 field=minutes value=10 mode=delta
+ROLLBACK n=2
+UPDATE match=ok1 field=minutes value=99 mode=delta
+ROLLBACK n=99
+REPORT scope=match match=ok1
+FILTER sort=id

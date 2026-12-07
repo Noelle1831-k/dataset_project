@@ -1,0 +1,16 @@
+
+REGISTER emp=E1 name=Alice dept=ENG balance=8
+BOGUS
+FILTER emp=E1 dept=ENG status=pending
+REGISTER emp=E2 name=Bob dept=OPS balance=5
+REQUEST req=R1 emp=E2 start=20260401 days=2
+FILTER status=pending dept=OPS
+FILTER sort=bogus
+FILTER sort=start
+ROLLBACK steps=1
+FILTER
+DECIDE req=R1 decision=approve manager=M2
+REQUEST req=R1 emp=E2 start=20260401 days=2
+DECIDE req=R1 decision=approve manager=M2
+QUIT
+REPORT

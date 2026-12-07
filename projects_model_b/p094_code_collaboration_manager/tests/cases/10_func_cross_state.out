@@ -1,0 +1,16 @@
+OK CREATE id=x1 rev=1 status=OPEN score=12
+OK CREATE id=x2 rev=1 status=OPEN score=12
+OK CREATE id=x3 rev=1 status=OPEN score=4
+OK REVIEW id=x1 reviewed=32 coverage_bp=5000 score=47
+OK REVIEW id=x2 reviewed=32 coverage_bp=10000 score=82
+OK CONFLICT id=x3 conflicts=2 score=0
+DETAIL id=x1 owner=ann lines=64 reviewed=32 coverage_bp=5000 conflicts=0 priority=3 status=REVIEW rev=2 score=47
+DETAIL id=x2 owner=bob lines=32 reviewed=32 coverage_bp=10000 conflicts=0 priority=3 status=REVIEW rev=2 score=82
+DETAIL id=x3 owner=cyd lines=16 reviewed=0 coverage_bp=0 conflicts=2 priority=1 status=OPEN rev=2 score=0
+OK REVIEW id=x1 reviewed=64 coverage_bp=10000 score=82
+OK MERGE id=x1 rev=4 status=MERGED score=92
+RESULT count=3 mean=58 max=92 p90=82 median_lines=32
+ROW rank=1 id=x1 score=92 lines=64 status=MERGED
+ROW rank=2 id=x2 score=82 lines=32 status=REVIEW
+ROW rank=3 id=x3 score=0 lines=16 status=OPEN
+DETAIL id=x1 owner=ann lines=64 reviewed=64 coverage_bp=10000 conflicts=0 priority=3 status=MERGED rev=4 score=92

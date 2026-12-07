@@ -1,0 +1,10 @@
+CREATE id=x1 cat=home limit=8000
+CREATE id=x2 cat=home limit=12000
+SPEND id=x1 amount=7600
+SPEND id=x2 amount=11000
+UPDATE id=x1 limit=19000
+REMOVE id=x2
+FILTER cat=home
+ROLLBACK n=1
+FILTER status=NEAR sort=spent order=desc
+EXIT

@@ -1,0 +1,24 @@
+OK CREATE id=m1 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=m2 limit=20000 usage_bp=0 status=UNDER
+OK CREATE id=m3 limit=40000 usage_bp=0 status=UNDER
+OK SPEND id=m1 spent=2500 usage_bp=2500 status=UNDER
+OK SPEND id=m2 spent=15000 usage_bp=7500 status=UNDER
+OK SPEND id=m3 spent=60000 usage_bp=15000 status=OVER
+OK REPORT
+TOTAL limit=70000 spent=77500 usage_bp=11071
+MEAN usage_bp=8333
+MEDIAN usage_bp=7500
+P90 usage_bp=15000
+OUTLIERS count=1
+STATUS under=2 near=0 over=1
+TOP id=m3 usage_bp=15000 limit=40000
+OK UPDATE id=m3 limit=100000 spent=60000 usage_bp=6000 status=UNDER
+OK SPEND id=m3 spent=110000 usage_bp=11000 status=OVER
+OK REPORT
+TOTAL limit=130000 spent=127500 usage_bp=9807
+MEAN usage_bp=7000
+MEDIAN usage_bp=7500
+P90 usage_bp=11000
+OUTLIERS count=0
+STATUS under=2 near=0 over=1
+TOP id=m3 usage_bp=11000 limit=100000

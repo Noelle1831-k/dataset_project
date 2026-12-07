@@ -1,0 +1,19 @@
+OK REGISTER d1 risk=700 threat=1120 severity=HIGH
+OK REGISTER d2 risk=200 threat=160 severity=LOW
+OK REGISTER d3 risk=950 threat=1900 severity=CRITICAL
+OK REGISTER d4 risk=350 threat=420 severity=LOW
+OK REMOVE d2 total=3
+OK REMOVE d4 total=2
+ERR NO_ID
+REC d3 d3.bin 950 OPEN 1900 CRITICAL
+REC d1 d1.bin 700 OPEN 1120 HIGH
+TOTAL 2
+ERR NO_ID
+LEADERBOARD n=2
+RANK 1 d3 1900 CRITICAL
+RANK 2 d1 1120 HIGH
+STATS count=2 open=2 quarantined=0 critical=1 mean=825 median=825 p90=950 top=malware
+ROLLBACK n=1 restored=1 remaining=5
+REPORT d4 target=d4.bin risk=350 threat=420 severity=LOW status=OPEN size=40 pct=0 autoq=0
+ROLLBACK n=2 restored=2 remaining=3
+STATS count=3 open=3 quarantined=0 critical=1 mean=616 median=700 p90=950 top=malware

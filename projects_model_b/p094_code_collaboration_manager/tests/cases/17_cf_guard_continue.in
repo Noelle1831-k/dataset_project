@@ -1,0 +1,10 @@
+CREATE id=g1 owner=ann lines=50 priority=2
+CREATE id=g1 owner=dup lines=10 priority=1
+FILTER min_score=0 min_score=50
+BOGUS
+MERGE id=ghost
+REVIEW id=g1 lines=25
+REVIEW id=g1 lines=0
+CONFLICT id=g1 delta=0
+REPORT id=g1
+FILTER min_score=0

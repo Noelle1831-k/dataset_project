@@ -1,0 +1,28 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=20
+OK REGISTER emp=E200 name=Bob dept=ENG balance=15
+OK REGISTER emp=E300 name=Cara dept=OPS balance=10
+OK REGISTER emp=E400 name=Dan dept=SLS balance=8
+OK REQUEST req=R1 emp=E100 start=20260401 days=5 reason=PTO status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M1 note=- balance=15 used=5
+OK REQUEST req=R2 emp=E100 start=20260410 days=3 reason=PTO status=PENDING
+OK DECIDE req=R2 status=REJECTED manager=M1 note=- balance=15 used=5
+OK REQUEST req=R3 emp=E200 start=20260401 days=4 reason=PTO status=PENDING
+OK DECIDE req=R3 status=APPROVED manager=M1 note=- balance=11 used=4
+OK REQUEST req=R4 emp=E300 start=20260401 days=2 reason=PTO status=PENDING
+OK DECIDE req=R4 status=APPROVED manager=M3 note=- balance=8 used=2
+OK CANCEL req=R4 status=CANCELLED refunded=2 balance=10 used=0
+OK REQUEST req=R5 emp=E400 start=20260401 days=1 reason=PTO status=PENDING
+OK DECIDE req=R5 status=APPROVED manager=M4 note=- balance=7 used=1
+OK REPORT mode=leaderboard count=4 top=4
+RANK rank=1 emp=E100 dept=ENG used=5 balance=15 capacity=20 utilization_bp=2500
+RANK rank=2 emp=E200 dept=ENG used=4 balance=11 capacity=15 utilization_bp=2666
+RANK rank=3 emp=E400 dept=SLS used=1 balance=7 capacity=8 utilization_bp=1250
+RANK rank=4 emp=E300 dept=OPS used=0 balance=10 capacity=10 utilization_bp=0
+OK REPORT employees=4 requests=5 pending=0 approved=3 rejected=1 cancelled=1 approved_days=10 used_total=10 utilization_bp=1886
+DEPT dept=ENG employees=2 used=9 capacity=35 utilization_bp=2571
+DEPT dept=OPS employees=1 used=0 capacity=10 utilization_bp=0
+DEPT dept=SLS employees=1 used=1 capacity=8 utilization_bp=1250
+OK CANCEL req=R1 status=CANCELLED refunded=5 balance=20 used=0
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E200 dept=ENG used=4 balance=11 capacity=15 utilization_bp=2666
+RANK rank=2 emp=E400 dept=SLS used=1 balance=7 capacity=8 utilization_bp=1250

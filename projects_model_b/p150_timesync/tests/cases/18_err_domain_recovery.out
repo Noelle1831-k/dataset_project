@@ -1,0 +1,22 @@
+OK REGISTER D1
+ERR EXISTS
+OK REGISTER D2
+OK UPDATE D2
+ERR NOT_FOUND
+ERR ARG
+ERR NOT_FOUND
+ERR RANGE
+FILTER total=2
+ROW D1 Alpha 2 60 0 60 OPEN 0 0
+ROW D2 Beta 1 90 240 330 DONE 100 550
+OK ROLLBACK n=1
+FILTER total=2
+ROW D1 Alpha 2 60 0 60 OPEN 0 0
+ROW D2 Beta 1 90 240 330 OPEN 0 0
+OK UPDATE D2
+OK REMOVE D1
+REPORT count=1 open=1 done=0 total_duration=90 mean_score=125 median_score=125 p90_score=125 completion_bp=0
+OK REGISTER D1
+OK UPDATE D1
+REPORT count=2 open=1 done=1 total_duration=110 mean_score=237 median_score=237 p90_score=350 completion_bp=5000
+BYE

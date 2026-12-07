@@ -1,0 +1,16 @@
+REGISTER emp=E100 name=Alice dept=ENG balance=12
+REGISTER emp=E200 name=Bob dept=OPS balance=9
+REGISTER emp=E300 name=Cara dept=ENG balance=7
+REQUEST req=R1 emp=E100 start=20260401 days=2
+REQUEST req=R2 emp=E100 start=20260406 days=3
+DECIDE req=R2 decision=approve manager=M1
+REQUEST req=R3 emp=E200 start=20260401 days=2
+DECIDE req=R3 decision=approve manager=M2
+REQUEST req=R4 emp=E300 start=20260410 days=1
+REQUEST req=R5 emp=E200 start=20260415 days=2
+DECIDE req=R5 decision=reject manager=M2
+FILTER dept=ENG
+FILTER status=approved
+FILTER emp=E200
+FILTER req=R4
+FILTER dept=OPS status=approved

@@ -1,0 +1,18 @@
+OK REGISTER id=c1 total=1
+OK REGISTER id=c2 total=2
+OK REGISTER id=c3 total=3
+OK REGISTER id=c4 total=4
+RENAME id=c1 old=one.jpg new=xone_3.jpg
+RENAME id=c3 old=base.jpg new=xbase.jpg
+OK RENAME dry=0 changed=2
+RESULT count=4 total=4
+FILE id=c3 name=xbase.jpg kind=image size=3 folder=move
+FILE id=c2 name=xone.jpg kind=image size=2 folder=keep
+FILE id=c4 name=xone_2.jpg kind=image size=4 folder=keep
+FILE id=c1 name=xone_3.jpg kind=image size=1 folder=move
+RENAME id=c2 old=xone.jpg new=image_1.jpg
+RENAME id=c4 old=xone_2.jpg new=image_2.jpg
+OK RENAME dry=0 changed=2
+RESULT count=2 total=2
+FILE id=c2 name=image_1.jpg kind=image size=2 folder=keep
+FILE id=c4 name=image_2.jpg kind=image size=4 folder=keep

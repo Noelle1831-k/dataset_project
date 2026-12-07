@@ -1,0 +1,12 @@
+CREATE id=j1 owner=ann lines=40 priority=2
+CREATE id=j2 owner=bob lines=80 priority=4
+REVIEW id=j1 lines=10
+CONFLICT id=j1 delta=1
+ROLLBACK steps=1
+REPORT id=j1
+ROLLBACK steps=2
+FILTER min_score=0
+ROLLBACK steps=5
+CREATE id=j3 owner=cid lines=20 priority=3
+ROLLBACK steps=1
+FILTER min_score=0

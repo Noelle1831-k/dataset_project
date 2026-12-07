@@ -1,0 +1,15 @@
+OK REGISTER c1 risk=300 threat=240 severity=LOW
+OK REGISTER c2 risk=720 threat=1152 severity=HIGH
+OK REGISTER c3 risk=880 threat=1760 severity=CRITICAL
+OK UPDATE c1 risk=610 status=QUARANTINED threat=488
+OK REMOVE c2 total=2
+ROLLBACK n=1 restored=1 remaining=4
+REPORT c2 target=c2.bin risk=720 threat=1152 severity=HIGH status=OPEN size=6 pct=333 autoq=1
+ROLLBACK n=2 restored=2 remaining=2
+STATS count=2 open=2 quarantined=0 critical=0 mean=510 median=510 p90=720 top=malware
+ROLLBACK n=2 restored=2 remaining=0
+ERR NO_ID
+ERR RANGE
+STATS count=0 open=0 quarantined=0 critical=0 mean=0 median=0 p90=0 top=NONE
+ERR RANGE
+STATS count=0 open=0 quarantined=0 critical=0 mean=0 median=0 p90=0 top=NONE

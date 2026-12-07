@@ -1,0 +1,16 @@
+CREATE id=t1 cat=th limit=10000
+CREATE id=t2 cat=th limit=10000
+CREATE id=t3 cat=th limit=10000
+CREATE id=t4 cat=th limit=10000
+CREATE id=t5 cat=th limit=10000
+SPEND id=t1 amount=7999
+SPEND id=t2 amount=8000
+SPEND id=t3 amount=8001
+SPEND id=t4 amount=10000
+SPEND id=t5 amount=10001
+FILTER status=UNDER
+FILTER status=NEAR
+FILTER status=OVER
+FILTER min_usage=8000 max_usage=10000 sort=id
+REPORT
+EXIT

@@ -1,0 +1,17 @@
+OK REGISTER w1 risk=910 threat=1820 severity=CRITICAL
+OK REGISTER w2 risk=640 threat=1024 severity=HIGH
+OK REGISTER w3 risk=300 threat=360 severity=LOW
+OK UPDATE w2 risk=640 status=QUARANTINED threat=1024
+OK UPDATE w3 risk=750 status=OPEN threat=900
+REC w2 w2.bin 640 QUARANTINED 1024 HIGH
+TOTAL 1
+REPORT w1 target=w1.bin risk=910 threat=1820 severity=CRITICAL status=OPEN size=4096 pct=666 autoq=1
+STATS count=3 open=2 quarantined=1 critical=1 mean=766 median=750 p90=910 top=integrity
+OK REMOVE w1 total=2
+STATS count=2 open=1 quarantined=1 critical=0 mean=695 median=695 p90=750 top=integrity
+ROLLBACK n=2 restored=2 remaining=4
+STATS count=3 open=2 quarantined=1 critical=1 mean=616 median=640 p90=910 top=integrity
+LEADERBOARD n=3
+RANK 1 w1 1820 CRITICAL
+RANK 2 w2 1024 HIGH
+RANK 3 w3 360 LOW

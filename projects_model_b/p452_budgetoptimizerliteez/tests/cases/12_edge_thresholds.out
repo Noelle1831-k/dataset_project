@@ -1,0 +1,30 @@
+OK CREATE id=t1 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=t2 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=t3 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=t4 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=t5 limit=10000 usage_bp=0 status=UNDER
+OK SPEND id=t1 spent=7999 usage_bp=7999 status=UNDER
+OK SPEND id=t2 spent=8000 usage_bp=8000 status=NEAR
+OK SPEND id=t3 spent=8001 usage_bp=8001 status=NEAR
+OK SPEND id=t4 spent=10000 usage_bp=10000 status=NEAR
+OK SPEND id=t5 spent=10001 usage_bp=10001 status=OVER
+OK FILTER count=1 shown=1
+ROW id=t1 cat=th limit=10000 spent=7999 usage_bp=7999 status=UNDER
+OK FILTER count=3 shown=3
+ROW id=t2 cat=th limit=10000 spent=8000 usage_bp=8000 status=NEAR
+ROW id=t3 cat=th limit=10000 spent=8001 usage_bp=8001 status=NEAR
+ROW id=t4 cat=th limit=10000 spent=10000 usage_bp=10000 status=NEAR
+OK FILTER count=1 shown=1
+ROW id=t5 cat=th limit=10000 spent=10001 usage_bp=10001 status=OVER
+OK FILTER count=3 shown=3
+ROW id=t2 cat=th limit=10000 spent=8000 usage_bp=8000 status=NEAR
+ROW id=t3 cat=th limit=10000 spent=8001 usage_bp=8001 status=NEAR
+ROW id=t4 cat=th limit=10000 spent=10000 usage_bp=10000 status=NEAR
+OK REPORT
+TOTAL limit=50000 spent=44001 usage_bp=8800
+MEAN usage_bp=8800
+MEDIAN usage_bp=8001
+P90 usage_bp=10001
+OUTLIERS count=0
+STATUS under=1 near=3 over=1
+TOP id=t5 usage_bp=10001 limit=10000

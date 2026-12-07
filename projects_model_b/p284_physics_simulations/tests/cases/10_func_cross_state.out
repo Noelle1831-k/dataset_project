@@ -1,0 +1,12 @@
+OK REGISTER id=x1 mass=600 x=10 v=20 q=1 ke=240
+OK REGISTER id=x2 mass=800 x=-10 v=-40 q=-1 ke=1280
+OK STEP ticks=8 g=-2 bodies=2 time=8
+FILTER matched=1 returned=1
+ITEM id=x1 mass=600 x=98 v=4 q=1 ke=9
+OK UPDATE id=x1 mass=600 x=98 v=4 q=5 ke=9
+OK REMOVE id=x2
+OK ROLLBACK n=1 bodies=2 time=8 rev=4
+OK STEP ticks=2 g=3 bodies=2 time=10
+FILTER matched=1 returned=1
+ITEM id=x2 mass=800 x=-505 v=-50 q=-1 ke=2000
+REPORT bodies=2 steps=2 time=10 mass=1400 momentum=-34000 energy=2060 mean=1030 median=1030 p90=2000 outliers=0

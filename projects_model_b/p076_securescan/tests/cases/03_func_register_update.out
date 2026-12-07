@@ -1,0 +1,15 @@
+OK REGISTER r1 risk=250 threat=200 severity=LOW
+OK REGISTER r2 risk=480 threat=576 severity=MEDIUM
+OK REGISTER r3 risk=870 threat=1740 severity=CRITICAL
+OK UPDATE r1 risk=660 status=OPEN threat=528
+OK UPDATE r2 risk=480 status=IGNORED threat=576
+OK UPDATE r3 risk=870 status=QUARANTINED threat=1740
+OK UPDATE r2 risk=410 status=OPEN threat=492
+ERR DUP_ID
+REPORT r1 target=r1.bin risk=660 threat=528 severity=HIGH status=OPEN size=10 pct=333 autoq=0
+REPORT r2 target=r2.bin risk=410 threat=492 severity=MEDIUM status=OPEN size=900 pct=0 autoq=0
+REPORT r3 target=r3.bin risk=870 threat=1740 severity=CRITICAL status=QUARANTINED size=2048 pct=666 autoq=1
+REC r3 r3.bin 870 QUARANTINED 1740 CRITICAL
+REC r1 r1.bin 660 OPEN 528 HIGH
+REC r2 r2.bin 410 OPEN 492 MEDIUM
+TOTAL 3

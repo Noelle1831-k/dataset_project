@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p094_code_collaboration_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two creations, one detail read and a default ranking scan."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full lifecycle: review to full coverage, resolve conflicts, merge."
+    },
+    {
+      "id": "03_func_create_chain",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_chain.in",
+      "out_file": "cases/03_func_create_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Creation across priorities and detail reporting for every workspace."
+    },
+    {
+      "id": "04_func_review_cap",
+      "tag": "functional",
+      "in_file": "cases/04_func_review_cap.in",
+      "out_file": "cases/04_func_review_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reviewed-line accumulation with capping at the declared line total."
+    },
+    {
+      "id": "05_func_conflict_bounds",
+      "tag": "functional",
+      "in_file": "cases/05_func_conflict_bounds.in",
+      "out_file": "cases/05_func_conflict_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conflict counter growth, score collapse and recovery to zero."
+    },
+    {
+      "id": "06_func_merge_gate",
+      "tag": "functional",
+      "in_file": "cases/06_func_merge_gate.in",
+      "out_file": "cases/06_func_merge_gate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Merge policy rejects empty coverage, then conflicts, then succeeds."
+    },
+    {
+      "id": "07_func_filter_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_tiebreak.in",
+      "out_file": "cases/07_func_filter_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores must fall back to ascending identifier ordering."
+    },
+    {
+      "id": "08_func_filter_status_top",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_status_top.in",
+      "out_file": "cases/08_func_filter_status_top.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every status projection branch plus case folding and top truncation."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layered rollbacks undo merges, reviews, conflicts and creations."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations across three workspaces with cross reads."
+    },
+    {
+      "id": "11_func_priority_bands",
+      "tag": "functional",
+      "in_file": "cases/11_func_priority_bands.in",
+      "out_file": "cases/11_func_priority_bands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority bands 1..5 and extreme conflict deltas drive the score bands."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry, zero-line workspace and unknown identifiers."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact score equality sweeps for the FILTER min_score predicate."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative fields, leading zeros and the maximum line bound."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element median, four-way score ties and top=1 truncation."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the loop immediately; trailing lines must never run."
+    },
+    {
+      "id": "17_cf_guard_continue",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guard_continue.in",
+      "out_file": "cases/17_cf_guard_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses skip duplicate, unknown and malformed commands."
+    },
+    {
+      "id": "18_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating.in",
+      "out_file": "cases/18_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating review/conflict branches, then a QUIT terminator."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys, bad numbers, then clean recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, policy, status and range failures with recovery."
+    },
+    {
+      "id": "21_err_after_rollback",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_after_rollback.in",
+      "out_file": "cases/21_err_after_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors do not corrupt the journal; rollback restores exact prior state."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "60 workspaces and roughly 560 mixed commands at scale."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "120 creation cycles with merge, conflict and rollback churn."
+    }
+  ]
+}

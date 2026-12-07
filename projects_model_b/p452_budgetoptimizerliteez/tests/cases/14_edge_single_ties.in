@@ -1,0 +1,11 @@
+CREATE id=only cat=x limit=10000
+SPEND id=only amount=1
+REPORT
+FILTER sort=usage order=desc top=1
+CREATE id=a cat=x limit=10000
+CREATE id=b cat=x limit=10000
+SPEND id=a amount=5000
+SPEND id=b amount=5000
+FILTER sort=usage order=desc top=1
+FILTER sort=usage order=asc top=2
+EXIT

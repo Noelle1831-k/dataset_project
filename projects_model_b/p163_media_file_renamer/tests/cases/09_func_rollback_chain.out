@@ -1,0 +1,15 @@
+ERR EMPTY
+OK REGISTER id=z1 total=1
+OK UPDATE id=z1 field=size value=50
+RENAME id=z1 old=first.jpg new=old_first.jpg
+OK RENAME dry=0 changed=1
+OK REMOVE id=z1 total=0
+RESULT count=0 total=0
+OK ROLLBACK steps=1 remaining=3
+RESULT count=1 total=1
+FILE id=z1 name=old_first.jpg kind=image size=50 folder=x
+OK ROLLBACK steps=2 remaining=1
+RESULT count=1 total=1
+FILE id=z1 name=first.jpg kind=image size=5 folder=x
+OK ROLLBACK steps=1 remaining=0
+OK REPORT groups=0 files=0 total=0

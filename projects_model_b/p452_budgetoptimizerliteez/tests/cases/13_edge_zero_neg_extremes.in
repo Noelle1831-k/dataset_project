@@ -1,0 +1,12 @@
+CREATE id=x cat=c limit=0
+CREATE id=x cat=c limit=-1
+CREATE id=x cat=c limit=1000000001
+CREATE id=max cat=c limit=1000000000
+SPEND id=max amount=0
+SPEND id=max amount=1000000000
+UPDATE id=max limit=1
+FILTER min_usage=999999
+ROLLBACK n=0
+ROLLBACK n=2
+REPORT
+EXIT

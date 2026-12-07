@@ -1,0 +1,11 @@
+REGISTER id=x1 mass=600 x=10 v=20 q=1
+REGISTER id=x2 mass=800 x=-10 v=-40 q=-1
+STEP ticks=8 g=-2
+FILTER x_min=0 sort=ke
+UPDATE id=x1 q=5
+REMOVE id=x2
+ROLLBACK n=1
+STEP ticks=2 g=3
+FILTER v_max=0 sort=id
+REPORT
+EXIT

@@ -1,0 +1,24 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=18
+OK REGISTER emp=E200 name=Bob dept=OPS balance=15
+OK REGISTER emp=E300 name=Cara dept=SLS balance=10
+OK REQUEST req=R1 emp=E100 start=20260401 days=4 reason=family status=PENDING
+OK REQUEST req=R2 emp=E200 start=20260406 days=3 reason=travel status=PENDING
+OK REQUEST req=R3 emp=E300 start=20260413 days=2 reason=personal status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M100 note=covered balance=14 used=4
+OK DECIDE req=R2 status=REJECTED manager=M200 note=coverage balance=15 used=0
+OK CANCEL req=R3 status=CANCELLED refunded=0 balance=10 used=0
+OK FILTER count=3
+ROW req=R1 emp=E100 start=20260401 days=4 status=APPROVED reason=family
+ROW req=R2 emp=E200 start=20260406 days=3 status=REJECTED reason=travel
+ROW req=R3 emp=E300 start=20260413 days=2 status=CANCELLED reason=personal
+OK REPORT mode=leaderboard count=3 top=3
+RANK rank=1 emp=E100 dept=ENG used=4 balance=14 capacity=18 utilization_bp=2222
+RANK rank=2 emp=E200 dept=OPS used=0 balance=15 capacity=15 utilization_bp=0
+RANK rank=3 emp=E300 dept=SLS used=0 balance=10 capacity=10 utilization_bp=0
+OK ROLLBACK steps=2 journal=7
+OK FILTER count=1
+ROW req=R1 emp=E100 start=20260401 days=4 status=APPROVED reason=family
+OK REPORT employees=3 requests=3 pending=2 approved=1 rejected=0 cancelled=0 approved_days=4 used_total=4 utilization_bp=930
+DEPT dept=ENG employees=1 used=4 capacity=18 utilization_bp=2222
+DEPT dept=OPS employees=1 used=0 capacity=15 utilization_bp=0
+DEPT dept=SLS employees=1 used=0 capacity=10 utilization_bp=0

@@ -1,0 +1,12 @@
+CREATE id=s1 owner=o1 lines=30 priority=2
+CREATE id=s2 owner=o2 lines=60 priority=4
+CREATE id=s3 owner=o3 lines=90 priority=1
+REVIEW id=s1 lines=30
+MERGE id=s1
+REVIEW id=s2 lines=20
+CONFLICT id=s3 delta=1
+FILTER min_score=0 status=OPEN
+FILTER min_score=0 status=REVIEW
+FILTER min_score=0 status=MERGED
+FILTER min_score=0 status=ALL top=2
+FILTER min_score=0 status=open

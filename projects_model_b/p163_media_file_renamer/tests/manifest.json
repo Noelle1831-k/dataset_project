@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p163_media_file_renamer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two registrations, one ordered filter and a report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, update, rename, query and rollback together."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field plus duplicate and missing-id recovery."
+    },
+    {
+      "id": "04_func_rename_prefix",
+      "tag": "functional",
+      "in_file": "cases/04_func_rename_prefix.in",
+      "out_file": "cases/04_func_rename_prefix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Prefix rename with selector, dry-run and destination folder."
+    },
+    {
+      "id": "05_func_rename_suffix",
+      "tag": "functional",
+      "in_file": "cases/05_func_rename_suffix.in",
+      "out_file": "cases/05_func_rename_suffix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Suffix and template transforms over folder subsets."
+    },
+    {
+      "id": "06_func_rename_collision",
+      "tag": "functional",
+      "in_file": "cases/06_func_rename_collision.in",
+      "out_file": "cases/06_func_rename_collision.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Collision serials and independent template expansion."
+    },
+    {
+      "id": "07_func_remove_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_remove_filter.in",
+      "out_file": "cases/07_func_remove_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal, absent ids and predicate intersection."
+    },
+    {
+      "id": "08_func_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_report.in",
+      "out_file": "cases/08_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even group statistics with p90 and totals."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reverse replay of register, update, rename and removal."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Selectors, destination moves and cross-command state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty catalog queries and empty-history rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive size bounds and limit zero/one sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, maximum size and invalid extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record and equal-key tie breaking in both orders."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops immediately and later commands are not read."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero limits, filtered scans, clamped rollback and EOF."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys, bad enums and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful state repair."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "615 deterministic mixed commands over a broad catalog."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rename/query cycles."
+    }
+  ]
+}

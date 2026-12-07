@@ -1,0 +1,13 @@
+ADD id=gate frames=50 duration_ms=1000
+MARK clip=gate frame=0 bps=0
+MARK clip=gate frame=1 bps=999
+MARK clip=gate frame=2 bps=1000
+MARK clip=gate frame=3 bps=4999
+MARK clip=gate frame=4 bps=5000
+MARK clip=gate frame=49 bps=10000
+FILTER clip=gate min_bps=5000
+FILTER clip=gate min_bps=0 start=1 end=3
+FILTER clip=gate min_bps=10000
+FILTER clip=gate min_bps=5001
+FILTER clip=gate min_bps=999 start=3 end=2
+EXIT

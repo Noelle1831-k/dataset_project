@@ -1,0 +1,11 @@
+OK REGISTER id=r1 mass=10 x=0 v=0 q=0 ke=0
+OK REGISTER id=r2 mass=20 x=1 v=1 q=0 ke=0
+OK UPDATE id=r1 mass=10 x=0 v=9 q=0 ke=0
+OK STEP ticks=7 g=1 bodies=2 time=7
+OK REMOVE id=r2
+OK ROLLBACK n=1 bodies=2 time=7 rev=4
+OK ROLLBACK n=2 bodies=2 time=0 rev=2
+OK ROLLBACK n=1 bodies=1 time=0 rev=1
+FILTER matched=1 returned=1
+ITEM id=r1 mass=10 x=0 v=0 q=0 ke=0
+REPORT bodies=1 steps=0 time=0 mass=10 momentum=0 energy=0 mean=0 median=0 p90=0 outliers=0

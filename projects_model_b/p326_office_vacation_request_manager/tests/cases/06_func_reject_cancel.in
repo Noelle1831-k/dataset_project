@@ -1,0 +1,13 @@
+REGISTER emp=E300 name=Cara dept=SLS balance=12
+REGISTER emp=E400 name=Dan dept=SLS balance=6
+REQUEST req=R1 emp=E300 start=20260302 days=5
+DECIDE req=R1 decision=approve manager=M3
+CANCEL req=R1 actor=E300
+CANCEL req=R1 actor=E300
+REQUEST req=R2 emp=E300 start=20260401 days=4
+DECIDE req=R2 decision=reject manager=M3 note=scheduling
+DECIDE req=R2 decision=approve manager=M3
+REQUEST req=R3 emp=E300 start=20260501 days=2
+CANCEL req=R3 actor=E400
+CANCEL req=R3 actor=E300
+REPORT

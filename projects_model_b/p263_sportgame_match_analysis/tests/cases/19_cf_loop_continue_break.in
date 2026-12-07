@@ -1,0 +1,13 @@
+# noise first
+
+REGISTER match=k1 sport=football home=a away=b
+BOGUS
+RECORD match=k1 goals=2 assists=0 minutes=20
+REGISTER match=k1 sport=football home=a away=b
+UPDATE match=k1 field=goals value=1 mode=delta
+FILTER sport=football
+   
+FILTER nope=1
+REPORT scope=match match=k1
+REPORT scope=nope
+QUIT

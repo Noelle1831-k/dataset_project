@@ -1,0 +1,19 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=10
+OK REGISTER emp=E200 name=Bob dept=OPS balance=10
+OK REGISTER emp=E300 name=Cara dept=SLS balance=10
+OK REQUEST req=RA emp=E200 start=20260601 days=3 reason=PTO status=PENDING
+OK DECIDE req=RA status=APPROVED manager=M2 note=- balance=7 used=3
+OK REQUEST req=RB emp=E100 start=20260601 days=3 reason=PTO status=PENDING
+OK DECIDE req=RB status=APPROVED manager=M1 note=- balance=7 used=3
+OK REQUEST req=RC emp=E300 start=20260601 days=1 reason=PTO status=PENDING
+OK DECIDE req=RC status=APPROVED manager=M3 note=- balance=9 used=1
+OK REPORT mode=leaderboard count=1 top=1
+RANK rank=1 emp=E100 dept=ENG used=3 balance=7 capacity=10 utilization_bp=3000
+OK REPORT mode=leaderboard count=3 top=3
+RANK rank=1 emp=E100 dept=ENG used=3 balance=7 capacity=10 utilization_bp=3000
+RANK rank=2 emp=E200 dept=OPS used=3 balance=7 capacity=10 utilization_bp=3000
+RANK rank=3 emp=E300 dept=SLS used=1 balance=9 capacity=10 utilization_bp=1000
+OK FILTER count=3
+ROW req=RA emp=E200 start=20260601 days=3 status=APPROVED reason=PTO
+ROW req=RB emp=E100 start=20260601 days=3 status=APPROVED reason=PTO
+ROW req=RC emp=E300 start=20260601 days=1 status=APPROVED reason=PTO

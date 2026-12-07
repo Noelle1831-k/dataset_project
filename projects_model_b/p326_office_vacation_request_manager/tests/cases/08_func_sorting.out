@@ -1,0 +1,22 @@
+OK REGISTER emp=E100 name=Alice dept=ENG balance=15
+OK REGISTER emp=E200 name=Bob dept=OPS balance=15
+OK REGISTER emp=E300 name=Cara dept=SLS balance=15
+OK REQUEST req=R9 emp=E200 start=20260501 days=4 reason=PTO status=PENDING
+OK REQUEST req=R1 emp=E100 start=20260501 days=2 reason=PTO status=PENDING
+OK REQUEST req=R7 emp=E300 start=20260502 days=1 reason=PTO status=PENDING
+OK FILTER count=3
+ROW req=R1 emp=E100 start=20260501 days=2 status=PENDING reason=PTO
+ROW req=R9 emp=E200 start=20260501 days=4 status=PENDING reason=PTO
+ROW req=R7 emp=E300 start=20260502 days=1 status=PENDING reason=PTO
+OK FILTER count=3
+ROW req=R1 emp=E100 start=20260501 days=2 status=PENDING reason=PTO
+ROW req=R7 emp=E300 start=20260502 days=1 status=PENDING reason=PTO
+ROW req=R9 emp=E200 start=20260501 days=4 status=PENDING reason=PTO
+OK FILTER count=3
+ROW req=R9 emp=E200 start=20260501 days=4 status=PENDING reason=PTO
+ROW req=R1 emp=E100 start=20260501 days=2 status=PENDING reason=PTO
+ROW req=R7 emp=E300 start=20260502 days=1 status=PENDING reason=PTO
+OK FILTER count=3
+ROW req=R1 emp=E100 start=20260501 days=2 status=PENDING reason=PTO
+ROW req=R9 emp=E200 start=20260501 days=4 status=PENDING reason=PTO
+ROW req=R7 emp=E300 start=20260502 days=1 status=PENDING reason=PTO

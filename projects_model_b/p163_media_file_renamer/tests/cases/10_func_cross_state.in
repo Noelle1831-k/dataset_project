@@ -1,0 +1,11 @@
+REGISTER id=x1 name=a.jpg kind=image size=100 folder=in
+REGISTER id=x2 name=b.png kind=image size=200 folder=in
+REGISTER id=x3 name=c.wav kind=audio size=300 folder=in
+REGISTER id=x4 name=d.jpg kind=image size=400 folder=out
+RENAME mode=template value={id} kind=image folder=in dest=album
+UPDATE id=x3 field=folder value=album
+FILTER folder=album sort=name
+REPORT by=folder
+ROLLBACK steps=2
+FILTER folder=in sort=id
+REPORT by=kind

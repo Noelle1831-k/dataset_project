@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p326_office_vacation_request_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, request, approve, inspect, and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed decisions, cancellation, rollback, and leaderboard."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration uniqueness, empty tables, and employee report."
+    },
+    {
+      "id": "04_func_request_overlap",
+      "tag": "functional",
+      "in_file": "cases/04_func_request_overlap.in",
+      "out_file": "cases/04_func_request_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Request creation, duplicate detection, and inclusive overlap checks."
+    },
+    {
+      "id": "05_func_approval_balance",
+      "tag": "functional",
+      "in_file": "cases/05_func_approval_balance.in",
+      "out_file": "cases/05_func_approval_balance.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact balance consumption and insufficient-balance rejection."
+    },
+    {
+      "id": "06_func_reject_cancel",
+      "tag": "functional",
+      "in_file": "cases/06_func_reject_cancel.in",
+      "out_file": "cases/06_func_reject_cancel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rejection, owner cancellation, refunds, and state guards."
+    },
+    {
+      "id": "07_func_filter_scope",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_scope.in",
+      "out_file": "cases/07_func_filter_scope.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Department, employee, request, and status predicates."
+    },
+    {
+      "id": "08_func_sorting",
+      "tag": "functional",
+      "in_file": "cases/08_func_sorting.in",
+      "out_file": "cases/08_func_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key sorting, descending days, and tie-breaking."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback restores request and balance history."
+    },
+    {
+      "id": "10_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_metrics.in",
+      "out_file": "cases/10_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Department utilization, approval totals, and top-K ranking."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty protocol, empty tables, and absent rollback history."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact balance, zero capacity, max tenure, and top bounds."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, maximum, and leap-date validation."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, equal usage, deterministic top-K ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the remaining command stream."
+    },
+    {
+      "id": "16_cf_conditional_flow",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_conditional_flow.in",
+      "out_file": "cases/16_cf_conditional_flow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, guards, predicate short-circuit, and error continuation."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, key sets, types, and command recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures each followed by a valid recovery path."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five-hundred-plus scale commands with broad status mix."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutation, cancellation, rollback, and query churn."
+    }
+  ]
+}

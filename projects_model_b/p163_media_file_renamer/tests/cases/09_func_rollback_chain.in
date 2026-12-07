@@ -1,0 +1,12 @@
+ROLLBACK
+REGISTER id=z1 name=first.jpg kind=image size=5 folder=x
+UPDATE id=z1 field=size value=50
+RENAME mode=prefix value=old_
+REMOVE id=z1
+FILTER
+ROLLBACK steps=1
+FILTER
+ROLLBACK steps=2
+FILTER
+ROLLBACK steps=99
+REPORT by=kind

@@ -1,0 +1,17 @@
+REGISTER emp=E1 name=Alice dept=ENG balance=5
+REQUEST req=R1 emp=E999 start=20260101 days=3
+REQUEST req=R1 emp=E1 start=20260101 days=3
+REQUEST req=R1 emp=E1 start=20260101 days=3
+REQUEST req=R2 emp=E1 start=20260102 days=2
+REQUEST req=R3 emp=E1 start=20260104 days=3
+DECIDE req=R404 decision=approve manager=M1
+DECIDE req=R1 decision=approve manager=M1
+DECIDE req=R1 decision=approve manager=M1
+REQUEST req=R4 emp=E1 start=20260110 days=5
+DECIDE req=R4 decision=approve manager=M1
+CANCEL req=R1 actor=E2
+ROLLBACK steps=6
+ROLLBACK steps=2
+DECIDE req=R1 decision=approve manager=M1
+CANCEL req=R1 actor=E1
+REPORT

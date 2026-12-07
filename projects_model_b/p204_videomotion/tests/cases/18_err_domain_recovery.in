@@ -1,0 +1,11 @@
+REPORT clip=ghost
+MARK clip=ghost frame=0 bps=1
+ROLLBACK
+ADD id=ghost frames=8 duration_ms=16
+ADD id=ghost frames=8 duration_ms=16
+MARK clip=ghost frame=7 bps=10000
+ROLLBACK
+ROLLBACK
+REPORT clip=ghost
+FILTER clip=ghost min_bps=10001
+EXIT

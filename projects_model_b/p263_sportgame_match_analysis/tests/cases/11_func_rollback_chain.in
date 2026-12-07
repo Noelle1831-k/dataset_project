@@ -1,0 +1,12 @@
+REGISTER match=b1 sport=football home=a away=b
+RECORD match=b1 goals=1 assists=1 minutes=30
+UPDATE match=b1 field=goals value=7
+REGISTER match=b2 sport=football home=c away=d
+RECORD match=b2 goals=2 assists=2 minutes=60
+REMOVE match=b1
+ROLLBACK n=1
+REPORT scope=match match=b1
+ROLLBACK n=2
+FILTER sort=id order=asc
+ROLLBACK n=9
+REPORT scope=all

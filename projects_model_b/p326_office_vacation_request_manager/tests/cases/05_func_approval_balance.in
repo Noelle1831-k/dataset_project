@@ -1,0 +1,10 @@
+REGISTER emp=E100 name=Alice dept=ENG balance=10
+REQUEST req=R1 emp=E100 start=20260301 days=4
+DECIDE req=R1 decision=approve manager=M1
+REQUEST req=R2 emp=E100 start=20260310 days=6
+DECIDE req=R2 decision=approve manager=M1
+REQUEST req=R3 emp=E100 start=20260401 days=1
+DECIDE req=R3 decision=approve manager=M1
+DECIDE req=R3 decision=reject manager=M1 note=no_balance
+REPORT
+FILTER status=approved sort=days

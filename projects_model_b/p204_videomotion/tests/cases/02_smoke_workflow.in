@@ -1,0 +1,10 @@
+ADD id=drone frames=2000 duration_ms=60000
+MARK clip=drone frame=100 bps=5000
+MARK clip=drone frame=150 bps=9100
+MARK clip=drone frame=151 bps=9100
+ADD id=dashcam frames=500 duration_ms=20000
+MARK clip=dashcam frame=10 bps=300
+FILTER clip=drone min_bps=4000
+LEADERBOARD clip=drone k=2
+REPORT clip=dashcam
+EXIT

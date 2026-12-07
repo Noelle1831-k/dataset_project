@@ -1,0 +1,15 @@
+REGISTER emp=E1 name=Edge dept=ENG balance=5
+REGISTER emp=E2 name=Zero dept=OPS balance=0
+REGISTER emp=E3 name=Max dept=SLS balance=365
+REQUEST req=R1 emp=E1 start=20260201 days=5
+DECIDE req=R1 decision=approve manager=M1
+REQUEST req=R2 emp=E1 start=20260210 days=5
+DECIDE req=R2 decision=approve manager=M1
+DECIDE req=R2 decision=reject manager=M1
+REQUEST req=R3 emp=E2 start=20260201 days=1
+DECIDE req=R3 decision=approve manager=M2
+REQUEST req=R4 emp=E3 start=20260201 days=60
+DECIDE req=R4 decision=approve manager=M3
+REPORT mode=leaderboard top=0
+REPORT mode=leaderboard top=20
+FILTER sort=days

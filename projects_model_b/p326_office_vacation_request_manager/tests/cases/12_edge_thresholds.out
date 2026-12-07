@@ -1,0 +1,22 @@
+OK REGISTER emp=E1 name=Edge dept=ENG balance=5
+OK REGISTER emp=E2 name=Zero dept=OPS balance=0
+OK REGISTER emp=E3 name=Max dept=SLS balance=365
+OK REQUEST req=R1 emp=E1 start=20260201 days=5 reason=PTO status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M1 note=- balance=0 used=5
+OK REQUEST req=R2 emp=E1 start=20260210 days=5 reason=PTO status=PENDING
+ERR BALANCE
+OK DECIDE req=R2 status=REJECTED manager=M1 note=- balance=0 used=5
+OK REQUEST req=R3 emp=E2 start=20260201 days=1 reason=PTO status=PENDING
+ERR BALANCE
+OK REQUEST req=R4 emp=E3 start=20260201 days=60 reason=PTO status=PENDING
+OK DECIDE req=R4 status=APPROVED manager=M3 note=- balance=305 used=60
+ERR ARG
+OK REPORT mode=leaderboard count=3 top=20
+RANK rank=1 emp=E3 dept=SLS used=60 balance=305 capacity=365 utilization_bp=1643
+RANK rank=2 emp=E1 dept=ENG used=5 balance=0 capacity=5 utilization_bp=10000
+RANK rank=3 emp=E2 dept=OPS used=0 balance=0 capacity=0 utilization_bp=0
+OK FILTER count=4
+ROW req=R4 emp=E3 start=20260201 days=60 status=APPROVED reason=PTO
+ROW req=R1 emp=E1 start=20260201 days=5 status=APPROVED reason=PTO
+ROW req=R2 emp=E1 start=20260210 days=5 status=REJECTED reason=PTO
+ROW req=R3 emp=E2 start=20260201 days=1 status=PENDING reason=PTO

@@ -1,0 +1,16 @@
+OK REGISTER p1 risk=450 threat=720 severity=MEDIUM
+OK REGISTER p2 risk=780 threat=1560 severity=HIGH
+ERR POLICY
+OK UPDATE p1 risk=600 status=OPEN threat=960
+OK UPDATE p1 risk=600 status=QUARANTINED threat=960
+OK UPDATE p2 risk=780 status=CLEARED threat=1560
+ERR POLICY
+OK UPDATE p2 risk=700 status=CLEARED threat=1400
+OK UPDATE p2 risk=700 status=CLEARED threat=1400
+ERR POLICY
+OK UPDATE p1 risk=600 status=IGNORED threat=960
+OK UPDATE p1 risk=600 status=OPEN threat=960
+REPORT p1 target=p1.bin risk=600 threat=960 severity=HIGH status=OPEN size=10 pct=0 autoq=1
+REPORT p2 target=p2.bin risk=700 threat=1400 severity=HIGH status=CLEARED size=20 pct=500 autoq=1
+REC p1 p1.bin 600 OPEN 960 HIGH
+TOTAL 1

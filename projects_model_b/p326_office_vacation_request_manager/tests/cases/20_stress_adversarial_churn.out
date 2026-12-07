@@ -1,0 +1,954 @@
+OK REGISTER emp=E00 name=Churn0 dept=D0 balance=21
+OK REGISTER emp=E01 name=Churn1 dept=D1 balance=22
+OK REGISTER emp=E02 name=Churn2 dept=D2 balance=26
+OK REGISTER emp=E03 name=Churn3 dept=D0 balance=25
+OK REGISTER emp=E04 name=Churn4 dept=D1 balance=27
+OK REGISTER emp=E05 name=Churn5 dept=D2 balance=23
+OK REGISTER emp=E06 name=Churn6 dept=D0 balance=29
+OK REGISTER emp=E07 name=Churn7 dept=D1 balance=25
+OK REGISTER emp=E08 name=Churn8 dept=D2 balance=27
+OK REGISTER emp=E09 name=Churn9 dept=D0 balance=23
+OK REQUEST req=C0000 emp=E00 start=20260101 days=1 reason=churn status=PENDING
+OK DECIDE req=C0000 status=REJECTED manager=M0 note=- balance=21 used=0
+ERR STATE
+OK FILTER count=1
+ROW req=C0000 emp=E00 start=20260101 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=11
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=0 balance=21 capacity=21 utilization_bp=0
+RANK rank=2 emp=E01 dept=D1 used=0 balance=22 capacity=22 utilization_bp=0
+OK REQUEST req=C0001 emp=E01 start=20260102 days=1 reason=churn status=PENDING
+OK DECIDE req=C0001 status=APPROVED manager=M1 note=- balance=21 used=1
+OK CANCEL req=C0001 status=CANCELLED refunded=1 balance=22 used=0
+OK FILTER count=1
+ROW req=C0001 emp=E01 start=20260102 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=13
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E00 dept=D0 used=0 balance=21 capacity=21 utilization_bp=0
+OK REQUEST req=C0002 emp=E02 start=20260103 days=1 reason=churn status=PENDING
+OK DECIDE req=C0002 status=APPROVED manager=M0 note=- balance=25 used=1
+OK CANCEL req=C0002 status=CANCELLED refunded=1 balance=26 used=0
+OK FILTER count=1
+ROW req=C0002 emp=E02 start=20260103 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=15
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0003 emp=E03 start=20260104 days=1 reason=churn status=PENDING
+OK DECIDE req=C0003 status=REJECTED manager=M1 note=- balance=25 used=0
+ERR STATE
+OK FILTER count=1
+ROW req=C0003 emp=E03 start=20260104 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=16
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0004 emp=E04 start=20260105 days=1 reason=churn status=PENDING
+OK DECIDE req=C0004 status=APPROVED manager=M0 note=- balance=26 used=1
+OK CANCEL req=C0004 status=CANCELLED refunded=1 balance=27 used=0
+OK FILTER count=1
+ROW req=C0004 emp=E04 start=20260105 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=18
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0005 emp=E05 start=20260106 days=1 reason=churn status=PENDING
+OK DECIDE req=C0005 status=APPROVED manager=M1 note=- balance=22 used=1
+OK CANCEL req=C0005 status=CANCELLED refunded=1 balance=23 used=0
+OK FILTER count=1
+ROW req=C0005 emp=E05 start=20260106 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=20
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0006 emp=E06 start=20260107 days=1 reason=churn status=PENDING
+OK DECIDE req=C0006 status=REJECTED manager=M0 note=- balance=29 used=0
+ERR STATE
+OK FILTER count=1
+ROW req=C0006 emp=E06 start=20260107 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0007 emp=E07 start=20260108 days=1 reason=churn status=PENDING
+OK DECIDE req=C0007 status=APPROVED manager=M1 note=- balance=24 used=1
+OK CANCEL req=C0007 status=CANCELLED refunded=1 balance=25 used=0
+OK FILTER count=1
+ROW req=C0007 emp=E07 start=20260108 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0008 emp=E08 start=20260109 days=1 reason=churn status=PENDING
+OK DECIDE req=C0008 status=APPROVED manager=M0 note=- balance=26 used=1
+OK CANCEL req=C0008 status=CANCELLED refunded=1 balance=27 used=0
+OK FILTER count=1
+ROW req=C0008 emp=E08 start=20260109 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0009 emp=E09 start=20260110 days=1 reason=churn status=PENDING
+OK DECIDE req=C0009 status=REJECTED manager=M1 note=- balance=23 used=0
+ERR STATE
+OK FILTER count=1
+ROW req=C0009 emp=E09 start=20260110 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+RANK rank=2 emp=E02 dept=D2 used=1 balance=25 capacity=26 utilization_bp=384
+OK REQUEST req=C0010 emp=E00 start=20260111 days=1 reason=churn status=PENDING
+OK DECIDE req=C0010 status=APPROVED manager=M0 note=- balance=20 used=1
+OK CANCEL req=C0010 status=CANCELLED refunded=1 balance=21 used=0
+OK FILTER count=1
+ROW req=C0010 emp=E00 start=20260111 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+RANK rank=2 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+OK REQUEST req=C0011 emp=E01 start=20260112 days=1 reason=churn status=PENDING
+OK DECIDE req=C0011 status=APPROVED manager=M1 note=- balance=20 used=2
+OK CANCEL req=C0011 status=CANCELLED refunded=1 balance=21 used=1
+OK FILTER count=1
+ROW req=C0011 emp=E01 start=20260112 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+RANK rank=2 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+OK REQUEST req=C0012 emp=E02 start=20260113 days=1 reason=churn status=PENDING
+OK DECIDE req=C0012 status=REJECTED manager=M0 note=- balance=25 used=1
+ERR STATE
+OK FILTER count=1
+ROW req=C0012 emp=E02 start=20260113 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+RANK rank=2 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+OK REQUEST req=C0013 emp=E03 start=20260114 days=1 reason=churn status=PENDING
+OK DECIDE req=C0013 status=APPROVED manager=M1 note=- balance=24 used=1
+OK CANCEL req=C0013 status=CANCELLED refunded=1 balance=25 used=0
+OK FILTER count=1
+ROW req=C0013 emp=E03 start=20260114 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+RANK rank=2 emp=E01 dept=D1 used=1 balance=21 capacity=22 utilization_bp=454
+OK REQUEST req=C0014 emp=E04 start=20260115 days=1 reason=churn status=PENDING
+OK DECIDE req=C0014 status=APPROVED manager=M0 note=- balance=25 used=2
+OK CANCEL req=C0014 status=CANCELLED refunded=1 balance=26 used=1
+OK FILTER count=1
+ROW req=C0014 emp=E04 start=20260115 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+RANK rank=2 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+OK REQUEST req=C0015 emp=E05 start=20260116 days=1 reason=churn status=PENDING
+OK DECIDE req=C0015 status=REJECTED manager=M1 note=- balance=22 used=1
+ERR STATE
+OK FILTER count=1
+ROW req=C0015 emp=E05 start=20260116 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+RANK rank=2 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+OK REQUEST req=C0016 emp=E06 start=20260117 days=1 reason=churn status=PENDING
+OK DECIDE req=C0016 status=APPROVED manager=M0 note=- balance=28 used=1
+OK CANCEL req=C0016 status=CANCELLED refunded=1 balance=29 used=0
+OK FILTER count=1
+ROW req=C0016 emp=E06 start=20260117 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+RANK rank=2 emp=E00 dept=D0 used=1 balance=20 capacity=21 utilization_bp=476
+OK REQUEST req=C0017 emp=E07 start=20260118 days=1 reason=churn status=PENDING
+OK DECIDE req=C0017 status=APPROVED manager=M1 note=- balance=23 used=2
+OK CANCEL req=C0017 status=CANCELLED refunded=1 balance=24 used=1
+OK FILTER count=1
+ROW req=C0017 emp=E07 start=20260118 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+RANK rank=2 emp=E07 dept=D1 used=2 balance=23 capacity=25 utilization_bp=800
+OK REQUEST req=C0018 emp=E08 start=20260119 days=1 reason=churn status=PENDING
+OK DECIDE req=C0018 status=REJECTED manager=M0 note=- balance=26 used=1
+ERR STATE
+OK FILTER count=1
+ROW req=C0018 emp=E08 start=20260119 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+RANK rank=2 emp=E07 dept=D1 used=2 balance=23 capacity=25 utilization_bp=800
+OK REQUEST req=C0019 emp=E09 start=20260120 days=1 reason=churn status=PENDING
+OK DECIDE req=C0019 status=APPROVED manager=M1 note=- balance=22 used=1
+OK CANCEL req=C0019 status=CANCELLED refunded=1 balance=23 used=0
+OK FILTER count=1
+ROW req=C0019 emp=E09 start=20260120 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+RANK rank=2 emp=E07 dept=D1 used=2 balance=23 capacity=25 utilization_bp=800
+OK REQUEST req=C0020 emp=E00 start=20260121 days=1 reason=churn status=PENDING
+OK DECIDE req=C0020 status=APPROVED manager=M0 note=- balance=19 used=2
+OK CANCEL req=C0020 status=CANCELLED refunded=1 balance=20 used=1
+OK FILTER count=1
+ROW req=C0020 emp=E00 start=20260121 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+OK REQUEST req=C0021 emp=E01 start=20260122 days=1 reason=churn status=PENDING
+OK DECIDE req=C0021 status=REJECTED manager=M1 note=- balance=21 used=1
+ERR STATE
+OK FILTER count=1
+ROW req=C0021 emp=E01 start=20260122 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E04 dept=D1 used=2 balance=25 capacity=27 utilization_bp=740
+OK REQUEST req=C0022 emp=E02 start=20260123 days=1 reason=churn status=PENDING
+OK DECIDE req=C0022 status=APPROVED manager=M0 note=- balance=24 used=2
+OK CANCEL req=C0022 status=CANCELLED refunded=1 balance=25 used=1
+OK FILTER count=1
+ROW req=C0022 emp=E02 start=20260123 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0023 emp=E03 start=20260124 days=1 reason=churn status=PENDING
+OK DECIDE req=C0023 status=APPROVED manager=M1 note=- balance=23 used=2
+OK CANCEL req=C0023 status=CANCELLED refunded=1 balance=24 used=1
+OK FILTER count=1
+ROW req=C0023 emp=E03 start=20260124 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0024 emp=E04 start=20260125 days=1 reason=churn status=PENDING
+OK DECIDE req=C0024 status=REJECTED manager=M0 note=- balance=25 used=2
+ERR STATE
+OK FILTER count=1
+ROW req=C0024 emp=E04 start=20260125 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0025 emp=E05 start=20260126 days=1 reason=churn status=PENDING
+OK DECIDE req=C0025 status=APPROVED manager=M1 note=- balance=21 used=2
+OK CANCEL req=C0025 status=CANCELLED refunded=1 balance=22 used=1
+OK FILTER count=1
+ROW req=C0025 emp=E05 start=20260126 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0026 emp=E06 start=20260127 days=1 reason=churn status=PENDING
+OK DECIDE req=C0026 status=APPROVED manager=M0 note=- balance=27 used=2
+OK CANCEL req=C0026 status=CANCELLED refunded=1 balance=28 used=1
+OK FILTER count=1
+ROW req=C0026 emp=E06 start=20260127 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0027 emp=E07 start=20260128 days=1 reason=churn status=PENDING
+OK DECIDE req=C0027 status=REJECTED manager=M1 note=- balance=23 used=2
+ERR STATE
+OK FILTER count=1
+ROW req=C0027 emp=E07 start=20260128 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0028 emp=E08 start=20260129 days=1 reason=churn status=PENDING
+OK DECIDE req=C0028 status=APPROVED manager=M0 note=- balance=25 used=2
+OK CANCEL req=C0028 status=CANCELLED refunded=1 balance=26 used=1
+OK FILTER count=1
+ROW req=C0028 emp=E08 start=20260129 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0029 emp=E09 start=20260130 days=1 reason=churn status=PENDING
+OK DECIDE req=C0029 status=APPROVED manager=M1 note=- balance=21 used=2
+OK CANCEL req=C0029 status=CANCELLED refunded=1 balance=22 used=1
+OK FILTER count=1
+ROW req=C0029 emp=E09 start=20260130 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0030 emp=E00 start=20260131 days=1 reason=churn status=PENDING
+OK DECIDE req=C0030 status=REJECTED manager=M0 note=- balance=19 used=2
+ERR STATE
+OK FILTER count=1
+ROW req=C0030 emp=E00 start=20260131 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E02 dept=D2 used=2 balance=24 capacity=26 utilization_bp=769
+OK REQUEST req=C0031 emp=E01 start=20260201 days=1 reason=churn status=PENDING
+OK DECIDE req=C0031 status=APPROVED manager=M1 note=- balance=20 used=2
+OK CANCEL req=C0031 status=CANCELLED refunded=1 balance=21 used=1
+OK FILTER count=1
+ROW req=C0031 emp=E01 start=20260201 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+RANK rank=2 emp=E01 dept=D1 used=2 balance=20 capacity=22 utilization_bp=909
+OK REQUEST req=C0032 emp=E02 start=20260202 days=1 reason=churn status=PENDING
+OK DECIDE req=C0032 status=APPROVED manager=M0 note=- balance=23 used=3
+OK CANCEL req=C0032 status=CANCELLED refunded=1 balance=24 used=2
+OK FILTER count=1
+ROW req=C0032 emp=E02 start=20260202 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+OK REQUEST req=C0033 emp=E03 start=20260203 days=1 reason=churn status=PENDING
+OK DECIDE req=C0033 status=REJECTED manager=M1 note=- balance=24 used=1
+ERR STATE
+OK FILTER count=1
+ROW req=C0033 emp=E03 start=20260203 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E00 dept=D0 used=2 balance=19 capacity=21 utilization_bp=952
+OK REQUEST req=C0034 emp=E04 start=20260204 days=1 reason=churn status=PENDING
+OK DECIDE req=C0034 status=APPROVED manager=M0 note=- balance=24 used=3
+OK CANCEL req=C0034 status=CANCELLED refunded=1 balance=25 used=2
+OK FILTER count=1
+ROW req=C0034 emp=E04 start=20260204 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E04 dept=D1 used=3 balance=24 capacity=27 utilization_bp=1111
+OK REQUEST req=C0035 emp=E05 start=20260205 days=1 reason=churn status=PENDING
+OK DECIDE req=C0035 status=APPROVED manager=M1 note=- balance=20 used=3
+OK CANCEL req=C0035 status=CANCELLED refunded=1 balance=21 used=2
+OK FILTER count=1
+ROW req=C0035 emp=E05 start=20260205 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E04 dept=D1 used=3 balance=24 capacity=27 utilization_bp=1111
+OK REQUEST req=C0036 emp=E06 start=20260206 days=1 reason=churn status=PENDING
+OK DECIDE req=C0036 status=REJECTED manager=M0 note=- balance=27 used=2
+ERR STATE
+OK FILTER count=1
+ROW req=C0036 emp=E06 start=20260206 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E04 dept=D1 used=3 balance=24 capacity=27 utilization_bp=1111
+OK REQUEST req=C0037 emp=E07 start=20260207 days=1 reason=churn status=PENDING
+OK DECIDE req=C0037 status=APPROVED manager=M1 note=- balance=22 used=3
+OK CANCEL req=C0037 status=CANCELLED refunded=1 balance=23 used=2
+OK FILTER count=1
+ROW req=C0037 emp=E07 start=20260207 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E04 dept=D1 used=3 balance=24 capacity=27 utilization_bp=1111
+OK REQUEST req=C0038 emp=E08 start=20260208 days=1 reason=churn status=PENDING
+OK DECIDE req=C0038 status=APPROVED manager=M0 note=- balance=24 used=3
+OK CANCEL req=C0038 status=CANCELLED refunded=1 balance=25 used=2
+OK FILTER count=1
+ROW req=C0038 emp=E08 start=20260208 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E04 dept=D1 used=3 balance=24 capacity=27 utilization_bp=1111
+OK REQUEST req=C0039 emp=E09 start=20260209 days=1 reason=churn status=PENDING
+OK DECIDE req=C0039 status=REJECTED manager=M1 note=- balance=21 used=2
+ERR STATE
+OK FILTER count=1
+ROW req=C0039 emp=E09 start=20260209 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+RANK rank=2 emp=E04 dept=D1 used=3 balance=24 capacity=27 utilization_bp=1111
+OK REQUEST req=C0040 emp=E00 start=20260210 days=1 reason=churn status=PENDING
+OK DECIDE req=C0040 status=APPROVED manager=M0 note=- balance=18 used=3
+OK CANCEL req=C0040 status=CANCELLED refunded=1 balance=19 used=2
+OK FILTER count=1
+ROW req=C0040 emp=E00 start=20260210 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+RANK rank=2 emp=E02 dept=D2 used=3 balance=23 capacity=26 utilization_bp=1153
+OK REQUEST req=C0041 emp=E01 start=20260211 days=1 reason=churn status=PENDING
+OK DECIDE req=C0041 status=APPROVED manager=M1 note=- balance=19 used=3
+OK CANCEL req=C0041 status=CANCELLED refunded=1 balance=20 used=2
+OK FILTER count=1
+ROW req=C0041 emp=E01 start=20260211 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+RANK rank=2 emp=E01 dept=D1 used=3 balance=19 capacity=22 utilization_bp=1363
+OK REQUEST req=C0042 emp=E02 start=20260212 days=1 reason=churn status=PENDING
+OK DECIDE req=C0042 status=REJECTED manager=M0 note=- balance=23 used=3
+ERR STATE
+OK FILTER count=1
+ROW req=C0042 emp=E02 start=20260212 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+RANK rank=2 emp=E01 dept=D1 used=3 balance=19 capacity=22 utilization_bp=1363
+OK REQUEST req=C0043 emp=E03 start=20260213 days=1 reason=churn status=PENDING
+OK DECIDE req=C0043 status=APPROVED manager=M1 note=- balance=23 used=2
+OK CANCEL req=C0043 status=CANCELLED refunded=1 balance=24 used=1
+OK FILTER count=1
+ROW req=C0043 emp=E03 start=20260213 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+RANK rank=2 emp=E01 dept=D1 used=3 balance=19 capacity=22 utilization_bp=1363
+OK REQUEST req=C0044 emp=E04 start=20260214 days=1 reason=churn status=PENDING
+OK DECIDE req=C0044 status=APPROVED manager=M0 note=- balance=23 used=4
+OK CANCEL req=C0044 status=CANCELLED refunded=1 balance=24 used=3
+OK FILTER count=1
+ROW req=C0044 emp=E04 start=20260214 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+RANK rank=2 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+OK REQUEST req=C0045 emp=E05 start=20260215 days=1 reason=churn status=PENDING
+OK DECIDE req=C0045 status=REJECTED manager=M1 note=- balance=21 used=2
+ERR STATE
+OK FILTER count=1
+ROW req=C0045 emp=E05 start=20260215 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+RANK rank=2 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+OK REQUEST req=C0046 emp=E06 start=20260216 days=1 reason=churn status=PENDING
+OK DECIDE req=C0046 status=APPROVED manager=M0 note=- balance=26 used=3
+OK CANCEL req=C0046 status=CANCELLED refunded=1 balance=27 used=2
+OK FILTER count=1
+ROW req=C0046 emp=E06 start=20260216 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+RANK rank=2 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+OK REQUEST req=C0047 emp=E07 start=20260217 days=1 reason=churn status=PENDING
+OK DECIDE req=C0047 status=APPROVED manager=M1 note=- balance=21 used=4
+OK CANCEL req=C0047 status=CANCELLED refunded=1 balance=22 used=3
+OK FILTER count=1
+ROW req=C0047 emp=E07 start=20260217 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+RANK rank=2 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+OK REQUEST req=C0048 emp=E08 start=20260218 days=1 reason=churn status=PENDING
+OK DECIDE req=C0048 status=REJECTED manager=M0 note=- balance=24 used=3
+ERR STATE
+OK FILTER count=1
+ROW req=C0048 emp=E08 start=20260218 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+RANK rank=2 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+OK REQUEST req=C0049 emp=E09 start=20260219 days=1 reason=churn status=PENDING
+OK DECIDE req=C0049 status=APPROVED manager=M1 note=- balance=20 used=3
+OK CANCEL req=C0049 status=CANCELLED refunded=1 balance=21 used=2
+OK FILTER count=1
+ROW req=C0049 emp=E09 start=20260219 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+RANK rank=2 emp=E00 dept=D0 used=3 balance=18 capacity=21 utilization_bp=1428
+OK REQUEST req=C0050 emp=E00 start=20260220 days=1 reason=churn status=PENDING
+OK DECIDE req=C0050 status=APPROVED manager=M0 note=- balance=17 used=4
+OK CANCEL req=C0050 status=CANCELLED refunded=1 balance=18 used=3
+OK FILTER count=1
+ROW req=C0050 emp=E00 start=20260220 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+OK REQUEST req=C0051 emp=E01 start=20260221 days=1 reason=churn status=PENDING
+OK DECIDE req=C0051 status=REJECTED manager=M1 note=- balance=19 used=3
+ERR STATE
+OK FILTER count=1
+ROW req=C0051 emp=E01 start=20260221 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E04 dept=D1 used=4 balance=23 capacity=27 utilization_bp=1481
+OK REQUEST req=C0052 emp=E02 start=20260222 days=1 reason=churn status=PENDING
+OK DECIDE req=C0052 status=APPROVED manager=M0 note=- balance=22 used=4
+OK CANCEL req=C0052 status=CANCELLED refunded=1 balance=23 used=3
+OK FILTER count=1
+ROW req=C0052 emp=E02 start=20260222 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0053 emp=E03 start=20260223 days=1 reason=churn status=PENDING
+OK DECIDE req=C0053 status=APPROVED manager=M1 note=- balance=22 used=3
+OK CANCEL req=C0053 status=CANCELLED refunded=1 balance=23 used=2
+OK FILTER count=1
+ROW req=C0053 emp=E03 start=20260223 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0054 emp=E04 start=20260224 days=1 reason=churn status=PENDING
+OK DECIDE req=C0054 status=REJECTED manager=M0 note=- balance=23 used=4
+ERR STATE
+OK FILTER count=1
+ROW req=C0054 emp=E04 start=20260224 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0055 emp=E05 start=20260225 days=1 reason=churn status=PENDING
+OK DECIDE req=C0055 status=APPROVED manager=M1 note=- balance=20 used=3
+OK CANCEL req=C0055 status=CANCELLED refunded=1 balance=21 used=2
+OK FILTER count=1
+ROW req=C0055 emp=E05 start=20260225 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0056 emp=E06 start=20260226 days=1 reason=churn status=PENDING
+OK DECIDE req=C0056 status=APPROVED manager=M0 note=- balance=25 used=4
+OK CANCEL req=C0056 status=CANCELLED refunded=1 balance=26 used=3
+OK FILTER count=1
+ROW req=C0056 emp=E06 start=20260226 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0057 emp=E07 start=20260227 days=1 reason=churn status=PENDING
+OK DECIDE req=C0057 status=REJECTED manager=M1 note=- balance=22 used=3
+ERR STATE
+OK FILTER count=1
+ROW req=C0057 emp=E07 start=20260227 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0058 emp=E08 start=20260228 days=1 reason=churn status=PENDING
+OK DECIDE req=C0058 status=APPROVED manager=M0 note=- balance=23 used=4
+OK CANCEL req=C0058 status=CANCELLED refunded=1 balance=24 used=3
+OK FILTER count=1
+ROW req=C0058 emp=E08 start=20260228 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0059 emp=E09 start=20260301 days=1 reason=churn status=PENDING
+OK DECIDE req=C0059 status=APPROVED manager=M1 note=- balance=19 used=4
+OK CANCEL req=C0059 status=CANCELLED refunded=1 balance=20 used=3
+OK FILTER count=1
+ROW req=C0059 emp=E09 start=20260301 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0060 emp=E00 start=20260302 days=1 reason=churn status=PENDING
+OK DECIDE req=C0060 status=REJECTED manager=M0 note=- balance=17 used=4
+ERR STATE
+OK FILTER count=1
+ROW req=C0060 emp=E00 start=20260302 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E02 dept=D2 used=4 balance=22 capacity=26 utilization_bp=1538
+OK REQUEST req=C0061 emp=E01 start=20260303 days=1 reason=churn status=PENDING
+OK DECIDE req=C0061 status=APPROVED manager=M1 note=- balance=18 used=4
+OK CANCEL req=C0061 status=CANCELLED refunded=1 balance=19 used=3
+OK FILTER count=1
+ROW req=C0061 emp=E01 start=20260303 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+RANK rank=2 emp=E01 dept=D1 used=4 balance=18 capacity=22 utilization_bp=1818
+OK REQUEST req=C0062 emp=E02 start=20260304 days=1 reason=churn status=PENDING
+OK DECIDE req=C0062 status=APPROVED manager=M0 note=- balance=21 used=5
+OK CANCEL req=C0062 status=CANCELLED refunded=1 balance=22 used=4
+OK FILTER count=1
+ROW req=C0062 emp=E02 start=20260304 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+OK REQUEST req=C0063 emp=E03 start=20260305 days=1 reason=churn status=PENDING
+OK DECIDE req=C0063 status=REJECTED manager=M1 note=- balance=22 used=3
+ERR STATE
+OK FILTER count=1
+ROW req=C0063 emp=E03 start=20260305 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E00 dept=D0 used=4 balance=17 capacity=21 utilization_bp=1904
+OK REQUEST req=C0064 emp=E04 start=20260306 days=1 reason=churn status=PENDING
+OK DECIDE req=C0064 status=APPROVED manager=M0 note=- balance=22 used=5
+OK CANCEL req=C0064 status=CANCELLED refunded=1 balance=23 used=4
+OK FILTER count=1
+ROW req=C0064 emp=E04 start=20260306 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E04 dept=D1 used=5 balance=22 capacity=27 utilization_bp=1851
+OK REQUEST req=C0065 emp=E05 start=20260307 days=1 reason=churn status=PENDING
+OK DECIDE req=C0065 status=APPROVED manager=M1 note=- balance=19 used=4
+OK CANCEL req=C0065 status=CANCELLED refunded=1 balance=20 used=3
+OK FILTER count=1
+ROW req=C0065 emp=E05 start=20260307 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E04 dept=D1 used=5 balance=22 capacity=27 utilization_bp=1851
+OK REQUEST req=C0066 emp=E06 start=20260308 days=1 reason=churn status=PENDING
+OK DECIDE req=C0066 status=REJECTED manager=M0 note=- balance=25 used=4
+ERR STATE
+OK FILTER count=1
+ROW req=C0066 emp=E06 start=20260308 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E04 dept=D1 used=5 balance=22 capacity=27 utilization_bp=1851
+OK REQUEST req=C0067 emp=E07 start=20260309 days=1 reason=churn status=PENDING
+OK DECIDE req=C0067 status=APPROVED manager=M1 note=- balance=21 used=4
+OK CANCEL req=C0067 status=CANCELLED refunded=1 balance=22 used=3
+OK FILTER count=1
+ROW req=C0067 emp=E07 start=20260309 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E04 dept=D1 used=5 balance=22 capacity=27 utilization_bp=1851
+OK REQUEST req=C0068 emp=E08 start=20260310 days=1 reason=churn status=PENDING
+OK DECIDE req=C0068 status=APPROVED manager=M0 note=- balance=22 used=5
+OK CANCEL req=C0068 status=CANCELLED refunded=1 balance=23 used=4
+OK FILTER count=1
+ROW req=C0068 emp=E08 start=20260310 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E04 dept=D1 used=5 balance=22 capacity=27 utilization_bp=1851
+OK REQUEST req=C0069 emp=E09 start=20260311 days=1 reason=churn status=PENDING
+OK DECIDE req=C0069 status=REJECTED manager=M1 note=- balance=20 used=3
+ERR STATE
+OK FILTER count=1
+ROW req=C0069 emp=E09 start=20260311 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+RANK rank=2 emp=E04 dept=D1 used=5 balance=22 capacity=27 utilization_bp=1851
+OK REQUEST req=C0070 emp=E00 start=20260312 days=1 reason=churn status=PENDING
+OK DECIDE req=C0070 status=APPROVED manager=M0 note=- balance=16 used=5
+OK CANCEL req=C0070 status=CANCELLED refunded=1 balance=17 used=4
+OK FILTER count=1
+ROW req=C0070 emp=E00 start=20260312 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+RANK rank=2 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+OK REQUEST req=C0071 emp=E01 start=20260313 days=1 reason=churn status=PENDING
+OK DECIDE req=C0071 status=APPROVED manager=M1 note=- balance=17 used=5
+OK CANCEL req=C0071 status=CANCELLED refunded=1 balance=18 used=4
+OK FILTER count=1
+ROW req=C0071 emp=E01 start=20260313 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+RANK rank=2 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+OK REQUEST req=C0072 emp=E02 start=20260314 days=1 reason=churn status=PENDING
+OK DECIDE req=C0072 status=REJECTED manager=M0 note=- balance=21 used=5
+ERR STATE
+OK FILTER count=1
+ROW req=C0072 emp=E02 start=20260314 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+RANK rank=2 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+OK REQUEST req=C0073 emp=E03 start=20260315 days=1 reason=churn status=PENDING
+OK DECIDE req=C0073 status=APPROVED manager=M1 note=- balance=21 used=4
+OK CANCEL req=C0073 status=CANCELLED refunded=1 balance=22 used=3
+OK FILTER count=1
+ROW req=C0073 emp=E03 start=20260315 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+RANK rank=2 emp=E02 dept=D2 used=5 balance=21 capacity=26 utilization_bp=1923
+OK REQUEST req=C0074 emp=E04 start=20260316 days=1 reason=churn status=PENDING
+OK DECIDE req=C0074 status=APPROVED manager=M0 note=- balance=21 used=6
+OK CANCEL req=C0074 status=CANCELLED refunded=1 balance=22 used=5
+OK FILTER count=1
+ROW req=C0074 emp=E04 start=20260316 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+RANK rank=2 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+OK REQUEST req=C0075 emp=E05 start=20260317 days=1 reason=churn status=PENDING
+OK DECIDE req=C0075 status=REJECTED manager=M1 note=- balance=19 used=4
+ERR STATE
+OK FILTER count=1
+ROW req=C0075 emp=E05 start=20260317 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+RANK rank=2 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+OK REQUEST req=C0076 emp=E06 start=20260318 days=1 reason=churn status=PENDING
+OK DECIDE req=C0076 status=APPROVED manager=M0 note=- balance=24 used=5
+OK CANCEL req=C0076 status=CANCELLED refunded=1 balance=25 used=4
+OK FILTER count=1
+ROW req=C0076 emp=E06 start=20260318 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+RANK rank=2 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+OK REQUEST req=C0077 emp=E07 start=20260319 days=1 reason=churn status=PENDING
+OK DECIDE req=C0077 status=APPROVED manager=M1 note=- balance=20 used=5
+OK CANCEL req=C0077 status=CANCELLED refunded=1 balance=21 used=4
+OK FILTER count=1
+ROW req=C0077 emp=E07 start=20260319 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+RANK rank=2 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+OK REQUEST req=C0078 emp=E08 start=20260320 days=1 reason=churn status=PENDING
+OK DECIDE req=C0078 status=REJECTED manager=M0 note=- balance=22 used=5
+ERR STATE
+OK FILTER count=1
+ROW req=C0078 emp=E08 start=20260320 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+RANK rank=2 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+OK REQUEST req=C0079 emp=E09 start=20260321 days=1 reason=churn status=PENDING
+OK DECIDE req=C0079 status=APPROVED manager=M1 note=- balance=19 used=4
+OK CANCEL req=C0079 status=CANCELLED refunded=1 balance=20 used=3
+OK FILTER count=1
+ROW req=C0079 emp=E09 start=20260321 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+RANK rank=2 emp=E00 dept=D0 used=5 balance=16 capacity=21 utilization_bp=2380
+OK REQUEST req=C0080 emp=E00 start=20260322 days=1 reason=churn status=PENDING
+OK DECIDE req=C0080 status=APPROVED manager=M0 note=- balance=15 used=6
+OK CANCEL req=C0080 status=CANCELLED refunded=1 balance=16 used=5
+OK FILTER count=1
+ROW req=C0080 emp=E00 start=20260322 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+OK REQUEST req=C0081 emp=E01 start=20260323 days=1 reason=churn status=PENDING
+OK DECIDE req=C0081 status=REJECTED manager=M1 note=- balance=18 used=4
+ERR STATE
+OK FILTER count=1
+ROW req=C0081 emp=E01 start=20260323 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E04 dept=D1 used=6 balance=21 capacity=27 utilization_bp=2222
+OK REQUEST req=C0082 emp=E02 start=20260324 days=1 reason=churn status=PENDING
+OK DECIDE req=C0082 status=APPROVED manager=M0 note=- balance=20 used=6
+OK CANCEL req=C0082 status=CANCELLED refunded=1 balance=21 used=5
+OK FILTER count=1
+ROW req=C0082 emp=E02 start=20260324 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0083 emp=E03 start=20260325 days=1 reason=churn status=PENDING
+OK DECIDE req=C0083 status=APPROVED manager=M1 note=- balance=20 used=5
+OK CANCEL req=C0083 status=CANCELLED refunded=1 balance=21 used=4
+OK FILTER count=1
+ROW req=C0083 emp=E03 start=20260325 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0084 emp=E04 start=20260326 days=1 reason=churn status=PENDING
+OK DECIDE req=C0084 status=REJECTED manager=M0 note=- balance=21 used=6
+ERR STATE
+OK FILTER count=1
+ROW req=C0084 emp=E04 start=20260326 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0085 emp=E05 start=20260327 days=1 reason=churn status=PENDING
+OK DECIDE req=C0085 status=APPROVED manager=M1 note=- balance=18 used=5
+OK CANCEL req=C0085 status=CANCELLED refunded=1 balance=19 used=4
+OK FILTER count=1
+ROW req=C0085 emp=E05 start=20260327 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0086 emp=E06 start=20260328 days=1 reason=churn status=PENDING
+OK DECIDE req=C0086 status=APPROVED manager=M0 note=- balance=23 used=6
+OK CANCEL req=C0086 status=CANCELLED refunded=1 balance=24 used=5
+OK FILTER count=1
+ROW req=C0086 emp=E06 start=20260328 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0087 emp=E07 start=20260329 days=1 reason=churn status=PENDING
+OK DECIDE req=C0087 status=REJECTED manager=M1 note=- balance=20 used=5
+ERR STATE
+OK FILTER count=1
+ROW req=C0087 emp=E07 start=20260329 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0088 emp=E08 start=20260330 days=1 reason=churn status=PENDING
+OK DECIDE req=C0088 status=APPROVED manager=M0 note=- balance=21 used=6
+OK CANCEL req=C0088 status=CANCELLED refunded=1 balance=22 used=5
+OK FILTER count=1
+ROW req=C0088 emp=E08 start=20260330 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0089 emp=E09 start=20260331 days=1 reason=churn status=PENDING
+OK DECIDE req=C0089 status=APPROVED manager=M1 note=- balance=18 used=5
+OK CANCEL req=C0089 status=CANCELLED refunded=1 balance=19 used=4
+OK FILTER count=1
+ROW req=C0089 emp=E09 start=20260331 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0090 emp=E00 start=20260401 days=1 reason=churn status=PENDING
+OK DECIDE req=C0090 status=REJECTED manager=M0 note=- balance=15 used=6
+ERR STATE
+OK FILTER count=1
+ROW req=C0090 emp=E00 start=20260401 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0091 emp=E01 start=20260402 days=1 reason=churn status=PENDING
+OK DECIDE req=C0091 status=APPROVED manager=M1 note=- balance=17 used=5
+OK CANCEL req=C0091 status=CANCELLED refunded=1 balance=18 used=4
+OK FILTER count=1
+ROW req=C0091 emp=E01 start=20260402 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+RANK rank=2 emp=E02 dept=D2 used=6 balance=20 capacity=26 utilization_bp=2307
+OK REQUEST req=C0092 emp=E02 start=20260403 days=1 reason=churn status=PENDING
+OK DECIDE req=C0092 status=APPROVED manager=M0 note=- balance=19 used=7
+OK CANCEL req=C0092 status=CANCELLED refunded=1 balance=20 used=6
+OK FILTER count=1
+ROW req=C0092 emp=E02 start=20260403 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=7 balance=19 capacity=26 utilization_bp=2692
+RANK rank=2 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+OK REQUEST req=C0093 emp=E03 start=20260404 days=1 reason=churn status=PENDING
+OK DECIDE req=C0093 status=REJECTED manager=M1 note=- balance=21 used=4
+ERR STATE
+OK FILTER count=1
+ROW req=C0093 emp=E03 start=20260404 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=7 balance=19 capacity=26 utilization_bp=2692
+RANK rank=2 emp=E00 dept=D0 used=6 balance=15 capacity=21 utilization_bp=2857
+OK REQUEST req=C0094 emp=E04 start=20260405 days=1 reason=churn status=PENDING
+OK DECIDE req=C0094 status=APPROVED manager=M0 note=- balance=20 used=7
+OK CANCEL req=C0094 status=CANCELLED refunded=1 balance=21 used=6
+OK FILTER count=1
+ROW req=C0094 emp=E04 start=20260405 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=7 balance=19 capacity=26 utilization_bp=2692
+RANK rank=2 emp=E04 dept=D1 used=7 balance=20 capacity=27 utilization_bp=2592
+OK REQUEST req=C0095 emp=E05 start=20260406 days=1 reason=churn status=PENDING
+OK DECIDE req=C0095 status=APPROVED manager=M1 note=- balance=17 used=6
+OK CANCEL req=C0095 status=CANCELLED refunded=1 balance=18 used=5
+OK FILTER count=1
+ROW req=C0095 emp=E05 start=20260406 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=3 journal=21
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=7 balance=19 capacity=26 utilization_bp=2692
+RANK rank=2 emp=E04 dept=D1 used=7 balance=20 capacity=27 utilization_bp=2592
+OK REQUEST req=C0096 emp=E06 start=20260407 days=1 reason=churn status=PENDING
+OK DECIDE req=C0096 status=REJECTED manager=M0 note=- balance=23 used=6
+ERR STATE
+OK FILTER count=1
+ROW req=C0096 emp=E06 start=20260407 days=1 status=REJECTED reason=churn
+OK ROLLBACK steps=1 journal=22
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=7 balance=19 capacity=26 utilization_bp=2692
+RANK rank=2 emp=E04 dept=D1 used=7 balance=20 capacity=27 utilization_bp=2592
+OK REQUEST req=C0097 emp=E07 start=20260408 days=1 reason=churn status=PENDING
+OK DECIDE req=C0097 status=APPROVED manager=M1 note=- balance=19 used=6
+OK CANCEL req=C0097 status=CANCELLED refunded=1 balance=20 used=5
+OK FILTER count=1
+ROW req=C0097 emp=E07 start=20260408 days=1 status=CANCELLED reason=churn
+OK ROLLBACK steps=1 journal=23
+OK REPORT mode=leaderboard count=2 top=2
+RANK rank=1 emp=E02 dept=D2 used=7 balance=19 capacity=26 utilization_bp=2692
+RANK rank=2 emp=E04 dept=D1 used=7 balance=20 capacity=27 utilization_bp=2592
+OK FILTER count=57
+ROW req=C0001 emp=E01 start=20260102 days=1 status=APPROVED reason=churn
+ROW req=C0002 emp=E02 start=20260103 days=1 status=APPROVED reason=churn
+ROW req=C0004 emp=E04 start=20260105 days=1 status=APPROVED reason=churn
+ROW req=C0005 emp=E05 start=20260106 days=1 status=APPROVED reason=churn
+ROW req=C0007 emp=E07 start=20260108 days=1 status=APPROVED reason=churn
+ROW req=C0008 emp=E08 start=20260109 days=1 status=APPROVED reason=churn
+ROW req=C0010 emp=E00 start=20260111 days=1 status=APPROVED reason=churn
+ROW req=C0013 emp=E03 start=20260114 days=1 status=APPROVED reason=churn
+ROW req=C0014 emp=E04 start=20260115 days=1 status=APPROVED reason=churn
+ROW req=C0016 emp=E06 start=20260117 days=1 status=APPROVED reason=churn
+ROW req=C0017 emp=E07 start=20260118 days=1 status=APPROVED reason=churn
+ROW req=C0019 emp=E09 start=20260120 days=1 status=APPROVED reason=churn
+ROW req=C0020 emp=E00 start=20260121 days=1 status=APPROVED reason=churn
+ROW req=C0022 emp=E02 start=20260123 days=1 status=APPROVED reason=churn
+ROW req=C0025 emp=E05 start=20260126 days=1 status=APPROVED reason=churn
+ROW req=C0026 emp=E06 start=20260127 days=1 status=APPROVED reason=churn
+ROW req=C0028 emp=E08 start=20260129 days=1 status=APPROVED reason=churn
+ROW req=C0029 emp=E09 start=20260130 days=1 status=APPROVED reason=churn
+ROW req=C0031 emp=E01 start=20260201 days=1 status=APPROVED reason=churn
+ROW req=C0032 emp=E02 start=20260202 days=1 status=APPROVED reason=churn
+ROW req=C0034 emp=E04 start=20260204 days=1 status=APPROVED reason=churn
+ROW req=C0037 emp=E07 start=20260207 days=1 status=APPROVED reason=churn
+ROW req=C0038 emp=E08 start=20260208 days=1 status=APPROVED reason=churn
+ROW req=C0040 emp=E00 start=20260210 days=1 status=APPROVED reason=churn
+ROW req=C0041 emp=E01 start=20260211 days=1 status=APPROVED reason=churn
+ROW req=C0043 emp=E03 start=20260213 days=1 status=APPROVED reason=churn
+ROW req=C0044 emp=E04 start=20260214 days=1 status=APPROVED reason=churn
+ROW req=C0046 emp=E06 start=20260216 days=1 status=APPROVED reason=churn
+ROW req=C0049 emp=E09 start=20260219 days=1 status=APPROVED reason=churn
+ROW req=C0050 emp=E00 start=20260220 days=1 status=APPROVED reason=churn
+ROW req=C0052 emp=E02 start=20260222 days=1 status=APPROVED reason=churn
+ROW req=C0053 emp=E03 start=20260223 days=1 status=APPROVED reason=churn
+ROW req=C0055 emp=E05 start=20260225 days=1 status=APPROVED reason=churn
+ROW req=C0056 emp=E06 start=20260226 days=1 status=APPROVED reason=churn
+ROW req=C0058 emp=E08 start=20260228 days=1 status=APPROVED reason=churn
+ROW req=C0061 emp=E01 start=20260303 days=1 status=APPROVED reason=churn
+ROW req=C0062 emp=E02 start=20260304 days=1 status=APPROVED reason=churn
+ROW req=C0064 emp=E04 start=20260306 days=1 status=APPROVED reason=churn
+ROW req=C0065 emp=E05 start=20260307 days=1 status=APPROVED reason=churn
+ROW req=C0067 emp=E07 start=20260309 days=1 status=APPROVED reason=churn
+ROW req=C0068 emp=E08 start=20260310 days=1 status=APPROVED reason=churn
+ROW req=C0070 emp=E00 start=20260312 days=1 status=APPROVED reason=churn
+ROW req=C0073 emp=E03 start=20260315 days=1 status=APPROVED reason=churn
+ROW req=C0074 emp=E04 start=20260316 days=1 status=APPROVED reason=churn
+ROW req=C0076 emp=E06 start=20260318 days=1 status=APPROVED reason=churn
+ROW req=C0077 emp=E07 start=20260319 days=1 status=APPROVED reason=churn
+ROW req=C0079 emp=E09 start=20260321 days=1 status=APPROVED reason=churn
+ROW req=C0080 emp=E00 start=20260322 days=1 status=APPROVED reason=churn
+ROW req=C0082 emp=E02 start=20260324 days=1 status=APPROVED reason=churn
+ROW req=C0085 emp=E05 start=20260327 days=1 status=APPROVED reason=churn
+ROW req=C0086 emp=E06 start=20260328 days=1 status=APPROVED reason=churn
+ROW req=C0088 emp=E08 start=20260330 days=1 status=APPROVED reason=churn
+ROW req=C0089 emp=E09 start=20260331 days=1 status=APPROVED reason=churn
+ROW req=C0091 emp=E01 start=20260402 days=1 status=APPROVED reason=churn
+ROW req=C0092 emp=E02 start=20260403 days=1 status=APPROVED reason=churn
+ROW req=C0094 emp=E04 start=20260405 days=1 status=APPROVED reason=churn
+ROW req=C0097 emp=E07 start=20260408 days=1 status=APPROVED reason=churn
+OK REPORT employees=10 requests=90 pending=33 approved=57 rejected=0 cancelled=0 approved_days=57 used_total=57 utilization_bp=2298
+DEPT dept=D0 employees=4 used=21 capacity=98 utilization_bp=2142
+DEPT dept=D1 employees=3 used=18 capacity=74 utilization_bp=2432
+DEPT dept=D2 employees=3 used=18 capacity=76 utilization_bp=2368

@@ -1,0 +1,12 @@
+REGISTER emp=E500 name=Eve dept=HR balance=14
+REQUEST req=R1 emp=E500 start=20260601 days=4
+DECIDE req=R1 decision=approve manager=M5
+REQUEST req=R2 emp=E500 start=20260608 days=3
+DECIDE req=R2 decision=reject manager=M5
+REPORT
+ROLLBACK steps=2
+FILTER
+ROLLBACK steps=2
+REPORT
+REQUEST req=R3 emp=E500 start=20260701 days=2
+DECIDE req=R3 decision=approve manager=M5

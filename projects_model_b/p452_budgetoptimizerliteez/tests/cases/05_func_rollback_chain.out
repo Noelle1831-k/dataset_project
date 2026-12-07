@@ -1,0 +1,27 @@
+OK CREATE id=r1 limit=30000 usage_bp=0 status=UNDER
+OK CREATE id=r2 limit=45000 usage_bp=0 status=UNDER
+OK SPEND id=r1 spent=9000 usage_bp=3000 status=UNDER
+OK UPDATE id=r2 limit=50000 spent=0 usage_bp=0 status=UNDER
+OK REMOVE id=r1 removed=1
+OK ROLLBACK undone=2 journal=3
+OK FILTER count=2 shown=2
+ROW id=r1 cat=food limit=30000 spent=9000 usage_bp=3000 status=UNDER
+ROW id=r2 cat=travel limit=45000 spent=0 usage_bp=0 status=UNDER
+OK REPORT
+TOTAL limit=75000 spent=9000 usage_bp=1200
+MEAN usage_bp=1500
+MEDIAN usage_bp=1500
+P90 usage_bp=3000
+OUTLIERS count=0
+STATUS under=2 near=0 over=0
+TOP id=r1 usage_bp=3000 limit=30000
+OK ROLLBACK undone=3 journal=0
+OK FILTER count=0 shown=0
+OK REPORT
+TOTAL limit=0 spent=0 usage_bp=0
+MEAN usage_bp=0
+MEDIAN usage_bp=0
+P90 usage_bp=0
+OUTLIERS count=0
+STATUS under=0 near=0 over=0
+TOP id=- usage_bp=0 limit=0

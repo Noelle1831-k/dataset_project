@@ -1,0 +1,14 @@
+ADD id=t frames=100 duration_ms=86400000
+ADD id=one frames=1 duration_ms=86400001
+MARK clip=t frame=0 bps=0
+MARK clip=t frame=1 bps=2499
+MARK clip=t frame=2 bps=2500
+MARK clip=t frame=3 bps=5000
+MARK clip=t frame=4 bps=9999
+MARK clip=t frame=5 bps=10000
+FILTER clip=t min_bps=2500
+FILTER clip=t min_bps=2501
+FILTER clip=t min_bps=0
+FILTER clip=t min_bps=10000
+LEADERBOARD clip=t k=6
+EXIT

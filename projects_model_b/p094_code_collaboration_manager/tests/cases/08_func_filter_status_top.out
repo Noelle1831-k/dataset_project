@@ -1,0 +1,18 @@
+OK CREATE id=s1 rev=1 status=OPEN score=8
+OK CREATE id=s2 rev=1 status=OPEN score=16
+OK CREATE id=s3 rev=1 status=OPEN score=4
+OK REVIEW id=s1 reviewed=30 coverage_bp=10000 score=78
+OK MERGE id=s1 rev=3 status=MERGED score=88
+OK REVIEW id=s2 reviewed=20 coverage_bp=3333 score=39
+OK CONFLICT id=s3 conflicts=1 score=0
+RESULT count=1 mean=0 max=0 p90=0 median_lines=90
+ROW rank=1 id=s3 score=0 lines=90 status=OPEN
+RESULT count=1 mean=39 max=39 p90=39 median_lines=60
+ROW rank=1 id=s2 score=39 lines=60 status=REVIEW
+RESULT count=1 mean=88 max=88 p90=88 median_lines=30
+ROW rank=1 id=s1 score=88 lines=30 status=MERGED
+RESULT count=2 mean=63 max=88 p90=39 median_lines=45
+ROW rank=1 id=s1 score=88 lines=30 status=MERGED
+ROW rank=2 id=s2 score=39 lines=60 status=REVIEW
+RESULT count=1 mean=0 max=0 p90=0 median_lines=90
+ROW rank=1 id=s3 score=0 lines=90 status=OPEN

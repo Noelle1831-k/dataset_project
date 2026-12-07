@@ -1,0 +1,10 @@
+OK REGISTER id=z1 mass=10 x=1 v=1 q=0 ke=0
+OK REGISTER id=z2 mass=20 x=2 v=2 q=1 ke=0
+OK REMOVE id=z1
+FILTER matched=1 returned=1
+ITEM id=z2 mass=20 x=2 v=2 q=1 ke=0
+OK ROLLBACK n=1 bodies=2 time=0 rev=2
+ERR DUP_ID
+FILTER matched=2 returned=2
+ITEM id=z2 mass=20 x=2 v=2 q=1 ke=0
+ITEM id=z1 mass=10 x=1 v=1 q=0 ke=0

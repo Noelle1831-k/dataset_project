@@ -1,0 +1,23 @@
+OK REGISTER id=x1 total=1
+OK REGISTER id=x2 total=2
+OK REGISTER id=x3 total=3
+OK REGISTER id=x4 total=4
+RENAME id=x1 old=a.jpg new=x1.jpg
+RENAME id=x2 old=b.png new=x2.png
+OK RENAME dry=0 changed=2
+OK UPDATE id=x3 field=folder value=album
+RESULT count=3 total=3
+FILE id=x3 name=c.wav kind=audio size=300 folder=album
+FILE id=x1 name=x1.jpg kind=image size=100 folder=album
+FILE id=x2 name=x2.png kind=image size=200 folder=album
+GROUP key=album count=3 total=600 mean=200 median=200 min=100 max=300 p90=300
+GROUP key=out count=1 total=400 mean=400 median=400 min=400 max=400 p90=400
+OK REPORT groups=2 files=4 total=1000
+OK ROLLBACK steps=2 remaining=4
+RESULT count=3 total=3
+FILE id=x1 name=a.jpg kind=image size=100 folder=in
+FILE id=x2 name=b.png kind=image size=200 folder=in
+FILE id=x3 name=c.wav kind=audio size=300 folder=in
+GROUP key=audio count=1 total=300 mean=300 median=300 min=300 max=300 p90=300
+GROUP key=image count=3 total=700 mean=233 median=200 min=100 max=400 p90=400
+OK REPORT groups=2 files=4 total=1000

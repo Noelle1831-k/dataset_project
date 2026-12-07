@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p204_videomotion",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one clip, sample three frames and read the report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two clips, threshold filter, hotspot ranking and empty-clip report."
+    },
+    {
+      "id": "03_func_add_mark",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_mark.in",
+      "out_file": "cases/03_func_add_mark.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, same-frame overwrite and aggregate counter coherence."
+    },
+    {
+      "id": "04_func_track_window",
+      "tag": "functional",
+      "in_file": "cases/04_func_track_window.in",
+      "out_file": "cases/04_func_track_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive windows, single-frame windows and out-of-window samples."
+    },
+    {
+      "id": "05_func_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter.in",
+      "out_file": "cases/05_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threshold filtering with and without an explicit window."
+    },
+    {
+      "id": "06_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_leaderboard_ties.in",
+      "out_file": "cases/06_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ordering with repeated scores resolved by frame ascending."
+    },
+    {
+      "id": "07_func_report_median",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_median.in",
+      "out_file": "cases/07_func_report_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median for odd and even counts, p90 rank and coverage rounding."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-deep undo chain plus an exhausted journal rejection."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two clips mutated independently; per-clip rollups stay isolated."
+    },
+    {
+      "id": "10_func_bounds_update",
+      "tag": "functional",
+      "in_file": "cases/10_func_bounds_update.in",
+      "out_file": "cases/10_func_bounds_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Extreme frame indices, overwrite arithmetic and full-range tracking."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-frame clip with no samples: every read path reports zeros."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact == / < / <= sweeps at 0, 2500, 5000 and 10000 plus duration edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and overlong numeric literals are rejected with RANGE/ARG."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One sample, even-count median and full ties across many frames."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, a mid-stream EXIT and a trailing QUIT block later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved malformed lines never break the loop; valid work continues."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing values, duplicate keys, unknown keys and absent arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NO_CLIP / DUP_ID / EMPTY_JOURNAL rejections followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "650 deterministic operations across three 100k-frame clips."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "360-step create/update/delete/rollback churn with interleaved queries."
+    }
+  ]
+}

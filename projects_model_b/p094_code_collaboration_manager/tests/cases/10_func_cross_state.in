@@ -1,0 +1,13 @@
+CREATE id=x1 owner=ann lines=64 priority=3
+CREATE id=x2 owner=bob lines=32 priority=3
+CREATE id=x3 owner=cyd lines=16 priority=1
+REVIEW id=x1 lines=32
+REVIEW id=x2 lines=32
+CONFLICT id=x3 delta=2
+REPORT id=x1
+REPORT id=x2
+REPORT id=x3
+REVIEW id=x1 lines=32
+MERGE id=x1
+FILTER min_score=0
+REPORT id=x1

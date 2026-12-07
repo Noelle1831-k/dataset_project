@@ -1,0 +1,13 @@
+OK REGISTER id=p1 total=1
+OK REGISTER id=p2 total=2
+OK REGISTER id=a1 total=3
+OK UPDATE id=a1 field=size value=333
+RENAME id=p1 old=frame_01.jpg new=frame_01_final.jpg
+RENAME id=p2 old=frame_02.jpg new=frame_02_final.jpg
+OK RENAME dry=0 changed=2
+RESULT count=2 total=2
+FILE id=p1 name=frame_01_final.jpg kind=image size=100 folder=raw
+FILE id=p2 name=frame_02_final.jpg kind=image size=200 folder=raw
+OK ROLLBACK steps=1 remaining=4
+GROUP key=raw count=3 total=633 mean=211 median=200 min=100 max=333 p90=333
+OK REPORT groups=1 files=3 total=633

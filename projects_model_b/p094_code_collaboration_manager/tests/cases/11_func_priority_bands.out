@@ -1,0 +1,11 @@
+OK CREATE id=p1 rev=1 status=OPEN score=4
+OK CREATE id=p2 rev=1 status=OPEN score=20
+OK REVIEW id=p2 reviewed=7 coverage_bp=10000 score=90
+OK CONFLICT id=p2 conflicts=10 score=30
+OK CONFLICT id=p2 conflicts=0 score=90
+OK MERGE id=p2 rev=5 status=MERGED score=100
+DETAIL id=p1 owner=o1 lines=0 reviewed=0 coverage_bp=0 conflicts=0 priority=1 status=OPEN rev=1 score=4
+DETAIL id=p2 owner=o2 lines=7 reviewed=7 coverage_bp=10000 conflicts=0 priority=5 status=MERGED rev=5 score=100
+RESULT count=2 mean=52 max=100 p90=4 median_lines=3
+ROW rank=1 id=p2 score=100 lines=7 status=MERGED
+ROW rank=2 id=p1 score=4 lines=0 status=OPEN

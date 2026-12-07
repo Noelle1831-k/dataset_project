@@ -1,0 +1,13 @@
+ADD id=left frames=300 duration_ms=12000
+ADD id=right frames=300 duration_ms=12000
+MARK clip=left frame=0 bps=100
+MARK clip=right frame=0 bps=9000
+MARK clip=left frame=299 bps=200
+MARK clip=right frame=299 bps=1000
+REPORT clip=left
+REPORT clip=right
+LEADERBOARD clip=right k=3
+ROLLBACK
+REPORT clip=right
+REPORT clip=left
+EXIT

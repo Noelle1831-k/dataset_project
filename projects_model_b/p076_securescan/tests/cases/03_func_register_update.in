@@ -1,0 +1,13 @@
+REGISTER r1 r1.bin 250 pup 10
+REGISTER r2 r2.bin 480 integrity 900
+REGISTER r3 r3.bin 870 ransomware 2048
+UPDATE r1 risk=660
+UPDATE r2 status=IGNORED
+UPDATE r3 status=QUARANTINED
+UPDATE r2 status=OPEN risk=410
+REGISTER r1 r1.bin 300 malware 5
+REPORT r1
+REPORT r2
+REPORT r3
+FILTER risk>=410
+EXIT

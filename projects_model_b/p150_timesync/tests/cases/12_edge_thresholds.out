@@ -1,0 +1,30 @@
+REPORT count=0 open=0 done=0 total_duration=0 mean_score=0 median_score=0 p90_score=0 completion_bp=0
+OK REGISTER E0
+OK REGISTER E1
+OK REGISTER E2
+OK UPDATE E0
+OK UPDATE E1
+OK UPDATE E2
+FILTER total=1
+ROW E0 Zero 5 1 0 1 OPEN 0 0
+FILTER total=1
+ROW E1 One 1 1 1439 1440 OPEN 100 500
+FILTER total=3
+ROW E0 Zero 5 1 0 1 OPEN 0 0
+ROW E2 Two 5 240 1200 1440 DONE 100 150
+ROW E1 One 1 1 1439 1440 OPEN 100 500
+FILTER total=1
+ROW E1 One 1 1 1439 1440 OPEN 100 500
+FILTER total=2
+ROW E0 Zero 5 1 0 1 OPEN 0 0
+ROW E2 Two 5 240 1200 1440 DONE 100 150
+FILTER total=0
+FILTER total=1
+ROW E0 Zero 5 1 0 1 OPEN 0 0
+FILTER total=1
+ROW E1 One 1 1 1439 1440 OPEN 100 500
+LEADERBOARD n=2
+RANK 1 E1 500
+RANK 2 E2 150
+REPORT count=3 open=2 done=1 total_duration=242 mean_score=216 median_score=150 p90_score=500 completion_bp=3333
+BYE

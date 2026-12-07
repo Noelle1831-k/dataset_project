@@ -1,0 +1,19 @@
+OK ADD gate frames=50
+OK MARK gate frame=0 bps=0
+OK MARK gate frame=1 bps=999
+OK MARK gate frame=2 bps=1000
+OK MARK gate frame=3 bps=4999
+OK MARK gate frame=4 bps=5000
+OK MARK gate frame=49 bps=10000
+OK FILTER gate count=2
+FRAME 4 5000
+FRAME 49 10000
+OK FILTER gate count=3
+FRAME 1 999
+FRAME 2 1000
+FRAME 3 4999
+OK FILTER gate count=1
+FRAME 49 10000
+OK FILTER gate count=1
+FRAME 49 10000
+ERR RANGE 3:2

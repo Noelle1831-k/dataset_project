@@ -1,0 +1,18 @@
+OK REGISTER emp=E1 name=Alice dept=ENG balance=5
+ERR NOTFOUND
+OK REQUEST req=R1 emp=E1 start=20260101 days=3 reason=PTO status=PENDING
+ERR DUP
+ERR OVERLAP
+OK REQUEST req=R3 emp=E1 start=20260104 days=3 reason=PTO status=PENDING
+ERR NOTFOUND
+OK DECIDE req=R1 status=APPROVED manager=M1 note=- balance=2 used=3
+ERR STATE
+OK REQUEST req=R4 emp=E1 start=20260110 days=5 reason=PTO status=PENDING
+ERR BALANCE
+ERR STATE
+ERR EMPTY
+OK ROLLBACK steps=2 journal=3
+OK DECIDE req=R1 status=APPROVED manager=M1 note=- balance=2 used=3
+OK CANCEL req=R1 status=CANCELLED refunded=3 balance=5 used=0
+OK REPORT employees=1 requests=2 pending=1 approved=0 rejected=0 cancelled=1 approved_days=0 used_total=0 utilization_bp=0
+DEPT dept=ENG employees=1 used=0 capacity=5 utilization_bp=0

@@ -1,0 +1,15 @@
+OK REGISTER emp=E1 name=Alice dept=ENG balance=8
+ERR UNKNOWN
+OK FILTER count=0
+OK REGISTER emp=E2 name=Bob dept=OPS balance=5
+OK REQUEST req=R1 emp=E2 start=20260401 days=2 reason=PTO status=PENDING
+OK FILTER count=1
+ROW req=R1 emp=E2 start=20260401 days=2 status=PENDING reason=PTO
+ERR ARG
+OK FILTER count=1
+ROW req=R1 emp=E2 start=20260401 days=2 status=PENDING reason=PTO
+OK ROLLBACK steps=1 journal=2
+OK FILTER count=0
+ERR NOTFOUND
+OK REQUEST req=R1 emp=E2 start=20260401 days=2 reason=PTO status=PENDING
+OK DECIDE req=R1 status=APPROVED manager=M2 note=- balance=3 used=2

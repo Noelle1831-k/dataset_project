@@ -1,0 +1,9 @@
+CREATE id=p1 owner=o1 lines=0 priority=1
+CREATE id=p2 owner=o2 lines=7 priority=5
+REVIEW id=p2 lines=7
+CONFLICT id=p2 delta=10
+CONFLICT id=p2 delta=-10
+MERGE id=p2
+REPORT id=p1
+REPORT id=p2
+FILTER min_score=0 top=10

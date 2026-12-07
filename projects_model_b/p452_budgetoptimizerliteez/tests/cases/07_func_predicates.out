@@ -1,0 +1,15 @@
+OK CREATE id=p1 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=p2 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=p3 limit=10000 usage_bp=0 status=UNDER
+OK CREATE id=p4 limit=10000 usage_bp=0 status=UNDER
+OK SPEND id=p1 spent=2000 usage_bp=2000 status=UNDER
+OK SPEND id=p2 spent=9000 usage_bp=9000 status=NEAR
+OK SPEND id=p3 spent=9000 usage_bp=9000 status=NEAR
+OK SPEND id=p4 spent=18000 usage_bp=18000 status=OVER
+OK FILTER count=1 shown=1
+ROW id=p2 cat=food limit=10000 spent=9000 usage_bp=9000 status=NEAR
+OK FILTER count=1 shown=1
+ROW id=p4 cat=fun limit=10000 spent=18000 usage_bp=18000 status=OVER
+OK FILTER count=2 shown=2
+ROW id=p2 cat=food limit=10000 spent=9000 usage_bp=9000 status=NEAR
+ROW id=p3 cat=fun limit=10000 spent=9000 usage_bp=9000 status=NEAR

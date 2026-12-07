@@ -1,0 +1,14 @@
+OK CREATE id=j1 rev=1 status=OPEN score=8
+OK CREATE id=j2 rev=1 status=OPEN score=16
+OK REVIEW id=j1 reviewed=10 coverage_bp=2500 score=25
+OK CONFLICT id=j1 conflicts=1 score=19
+OK ROLLBACK steps=1 remaining=3
+DETAIL id=j1 owner=ann lines=40 reviewed=10 coverage_bp=2500 conflicts=0 priority=2 status=REVIEW rev=2 score=25
+OK ROLLBACK steps=2 remaining=1
+RESULT count=1 mean=8 max=8 p90=8 median_lines=40
+ROW rank=1 id=j1 score=8 lines=40 status=OPEN
+ERR RANGE
+OK CREATE id=j3 rev=1 status=OPEN score=12
+OK ROLLBACK steps=1 remaining=1
+RESULT count=1 mean=8 max=8 p90=8 median_lines=40
+ROW rank=1 id=j1 score=8 lines=40 status=OPEN

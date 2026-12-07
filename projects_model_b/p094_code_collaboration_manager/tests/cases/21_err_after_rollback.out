@@ -1,0 +1,13 @@
+OK CREATE id=r1 rev=1 status=OPEN score=4
+OK CREATE id=r2 rev=1 status=OPEN score=8
+OK REVIEW id=r2 reviewed=5 coverage_bp=2500 score=25
+ERR UNKNOWN
+OK CONFLICT id=r2 conflicts=1 score=19
+OK ROLLBACK steps=2 remaining=2
+DETAIL id=r2 owner=bob lines=20 reviewed=0 coverage_bp=0 conflicts=0 priority=2 status=OPEN rev=1 score=8
+RESULT count=2 mean=6 max=8 p90=4 median_lines=15
+ROW rank=1 id=r2 score=8 lines=20 status=OPEN
+ROW rank=2 id=r1 score=4 lines=10 status=OPEN
+OK ROLLBACK steps=2 remaining=0
+RESULT count=0 mean=0 max=0 p90=0 median_lines=0
+BYE

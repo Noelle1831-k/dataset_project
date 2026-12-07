@@ -1,0 +1,563 @@
+REGISTER id=c0000 name=churn_0000.jpg kind=image size=140805 folder=base
+REGISTER id=c0001 name=churn_0001.jpg kind=video size=149153 folder=base
+REGISTER id=c0002 name=churn_0002.jpg kind=audio size=472925 folder=base
+REGISTER id=c0003 name=churn_0003.jpg kind=image size=51458 folder=base
+REGISTER id=c0004 name=churn_0004.jpg kind=video size=234022 folder=base
+REGISTER id=c0005 name=churn_0005.jpg kind=audio size=351299 folder=base
+REGISTER id=c0006 name=churn_0006.jpg kind=image size=488117 folder=base
+REGISTER id=c0007 name=churn_0007.jpg kind=video size=57017 folder=base
+REGISTER id=c0008 name=churn_0008.jpg kind=audio size=492314 folder=base
+REGISTER id=c0009 name=churn_0009.jpg kind=image size=53646 folder=base
+REGISTER id=c0010 name=churn_0010.jpg kind=video size=244358 folder=base
+REGISTER id=c0011 name=churn_0011.jpg kind=audio size=42904 folder=base
+REGISTER id=c0012 name=churn_0012.jpg kind=image size=898 folder=base
+REGISTER id=c0013 name=churn_0013.jpg kind=video size=175419 folder=base
+REGISTER id=c0014 name=churn_0014.jpg kind=audio size=115376 folder=base
+REGISTER id=c0015 name=churn_0015.jpg kind=image size=12287 folder=base
+REGISTER id=c0016 name=churn_0016.jpg kind=video size=138052 folder=base
+REGISTER id=c0017 name=churn_0017.jpg kind=audio size=52062 folder=base
+REGISTER id=c0018 name=churn_0018.jpg kind=image size=123434 folder=base
+REGISTER id=c0019 name=churn_0019.jpg kind=video size=260566 folder=base
+REGISTER id=c0020 name=churn_0020.jpg kind=audio size=148812 folder=base
+REGISTER id=c0021 name=churn_0021.jpg kind=image size=493225 folder=base
+REGISTER id=c0022 name=churn_0022.jpg kind=video size=442102 folder=base
+REGISTER id=c0023 name=churn_0023.jpg kind=audio size=471520 folder=base
+REGISTER id=c0024 name=churn_0024.jpg kind=image size=210099 folder=base
+REGISTER id=c0025 name=churn_0025.jpg kind=video size=214684 folder=base
+REGISTER id=c0026 name=churn_0026.jpg kind=audio size=257151 folder=base
+REGISTER id=c0027 name=churn_0027.jpg kind=image size=358412 folder=base
+REGISTER id=c0028 name=churn_0028.jpg kind=video size=321660 folder=base
+REGISTER id=c0029 name=churn_0029.jpg kind=audio size=355145 folder=base
+REGISTER id=c0030 name=churn_0030.jpg kind=image size=77956 folder=base
+REGISTER id=c0031 name=churn_0031.jpg kind=video size=423611 folder=base
+REGISTER id=c0032 name=churn_0032.jpg kind=audio size=461071 folder=base
+REGISTER id=c0033 name=churn_0033.jpg kind=image size=274180 folder=base
+REGISTER id=c0034 name=churn_0034.jpg kind=video size=228370 folder=base
+REGISTER id=c0035 name=churn_0035.jpg kind=audio size=384811 folder=base
+REGISTER id=c0036 name=churn_0036.jpg kind=image size=359358 folder=base
+REGISTER id=c0037 name=churn_0037.jpg kind=video size=184923 folder=base
+REGISTER id=c0038 name=churn_0038.jpg kind=audio size=484809 folder=base
+REGISTER id=c0039 name=churn_0039.jpg kind=image size=393987 folder=base
+REGISTER id=c0040 name=churn_0041.png kind=image size=80175 folder=cycle
+REGISTER id=c0041 name=churn_0042.png kind=image size=215121 folder=cycle
+UPDATE id=c0033 field=size value=630581
+UPDATE id=c0000 field=folder value=part00
+REMOVE id=c0007
+RENAME mode=template value={kind}_{idx}_00 kind=image dest=ren00 dry=1
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+ROLLBACK steps=1
+REGISTER id=c0042 name=churn_0043.png kind=image size=402994 folder=cycle
+REGISTER id=c0043 name=churn_0044.png kind=image size=47581 folder=cycle
+UPDATE id=c0005 field=folder value=part01
+UPDATE id=c0036 field=folder value=part01
+REMOVE id=c0040
+RENAME mode=template value={kind}_{idx}_01 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0044 name=churn_0045.png kind=image size=325532 folder=cycle
+REGISTER id=c0045 name=churn_0046.png kind=image size=163007 folder=cycle
+UPDATE id=c0030 field=folder value=part02
+UPDATE id=c0043 field=folder value=part02
+REMOVE id=c0042
+RENAME mode=template value={kind}_{idx}_02 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0046 name=churn_0047.png kind=image size=190700 folder=cycle
+REGISTER id=c0047 name=churn_0048.png kind=image size=60537 folder=cycle
+UPDATE id=c0037 field=folder value=part03
+UPDATE id=c0044 field=folder value=part03
+REMOVE id=c0020
+RENAME mode=template value={kind}_{idx}_03 kind=image dest=ren03 dry=1
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0048 name=churn_0049.png kind=image size=363449 folder=cycle
+REGISTER id=c0049 name=churn_0050.png kind=image size=8422 folder=cycle
+UPDATE id=c0011 field=folder value=part04
+UPDATE id=c0005 field=size value=80960
+REMOVE id=c0030
+RENAME mode=template value={kind}_{idx}_04 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=4
+ROLLBACK steps=2
+REGISTER id=c0050 name=churn_0051.png kind=image size=243012 folder=cycle
+REGISTER id=c0051 name=churn_0052.png kind=image size=460593 folder=cycle
+UPDATE id=c0046 field=folder value=part05
+UPDATE id=c0047 field=folder value=part05
+REMOVE id=c0005
+RENAME mode=template value={kind}_{idx}_05 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0052 name=churn_0053.png kind=image size=110288 folder=cycle
+REGISTER id=c0053 name=churn_0054.png kind=image size=101403 folder=cycle
+UPDATE id=c0023 field=size value=407858
+UPDATE id=c0017 field=folder value=part06
+REMOVE id=c0024
+RENAME mode=template value={kind}_{idx}_06 kind=image dest=ren06 dry=1
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0054 name=churn_0055.png kind=image size=98313 folder=cycle
+REGISTER id=c0055 name=churn_0056.png kind=image size=432891 folder=cycle
+UPDATE id=c0003 field=size value=500655
+UPDATE id=c0013 field=folder value=part07
+REMOVE id=c0023
+RENAME mode=template value={kind}_{idx}_07 kind=image dest=ren00 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0056 name=churn_0057.png kind=image size=211935 folder=cycle
+REGISTER id=c0057 name=churn_0058.png kind=image size=309521 folder=cycle
+UPDATE id=c0003 field=folder value=part08
+UPDATE id=c0048 field=folder value=part08
+REMOVE id=c0046
+RENAME mode=template value={kind}_{idx}_08 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=3
+ROLLBACK steps=3
+REGISTER id=c0058 name=churn_0059.png kind=image size=350889 folder=cycle
+REGISTER id=c0059 name=churn_0060.png kind=image size=198307 folder=cycle
+UPDATE id=c0029 field=folder value=part00
+UPDATE id=c0012 field=size value=602143
+REMOVE id=c0035
+RENAME mode=template value={kind}_{idx}_09 kind=image dest=ren02 dry=1
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0060 name=churn_0061.png kind=image size=225606 folder=cycle
+REGISTER id=c0061 name=churn_0062.png kind=image size=490802 folder=cycle
+UPDATE id=c0058 field=size value=569890
+UPDATE id=c0060 field=folder value=part01
+REMOVE id=c0055
+RENAME mode=template value={kind}_{idx}_10 kind=image dest=ren03 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0062 name=churn_0063.png kind=image size=499141 folder=cycle
+REGISTER id=c0063 name=churn_0064.png kind=image size=202784 folder=cycle
+UPDATE id=c0036 field=folder value=part02
+UPDATE id=c0039 field=folder value=part02
+REMOVE id=c0049
+RENAME mode=template value={kind}_{idx}_11 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0064 name=churn_0065.png kind=image size=181807 folder=cycle
+REGISTER id=c0065 name=churn_0066.png kind=image size=134247 folder=cycle
+UPDATE id=c0016 field=folder value=part03
+UPDATE id=c0047 field=folder value=part03
+REMOVE id=c0010
+RENAME mode=template value={kind}_{idx}_12 kind=image dest=ren05 dry=1
+FILTER kind=image sort=size order=desc limit=2
+ROLLBACK steps=1
+REGISTER id=c0066 name=churn_0067.png kind=image size=5293 folder=cycle
+REGISTER id=c0067 name=churn_0068.png kind=image size=14852 folder=cycle
+UPDATE id=c0011 field=folder value=part04
+UPDATE id=c0052 field=folder value=part04
+REMOVE id=c0039
+RENAME mode=template value={kind}_{idx}_13 kind=image dest=ren06 dry=0
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0068 name=churn_0069.png kind=image size=339114 folder=cycle
+REGISTER id=c0069 name=churn_0070.png kind=image size=79038 folder=cycle
+UPDATE id=c0062 field=size value=164302
+UPDATE id=c0062 field=folder value=part05
+REMOVE id=c0012
+RENAME mode=template value={kind}_{idx}_14 kind=image dest=ren00 dry=0
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0070 name=churn_0071.png kind=image size=368700 folder=cycle
+REGISTER id=c0071 name=churn_0072.png kind=image size=102721 folder=cycle
+UPDATE id=c0018 field=folder value=part06
+UPDATE id=c0037 field=folder value=part06
+REMOVE id=c0019
+RENAME mode=template value={kind}_{idx}_15 kind=image dest=ren01 dry=1
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0072 name=churn_0073.png kind=image size=229945 folder=cycle
+REGISTER id=c0073 name=churn_0074.png kind=image size=313561 folder=cycle
+UPDATE id=c0067 field=size value=559637
+UPDATE id=c0000 field=size value=637981
+REMOVE id=c0050
+RENAME mode=template value={kind}_{idx}_16 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=1
+ROLLBACK steps=2
+REGISTER id=c0074 name=churn_0075.png kind=image size=223078 folder=cycle
+REGISTER id=c0075 name=churn_0076.png kind=image size=440158 folder=cycle
+UPDATE id=c0036 field=folder value=part08
+UPDATE id=c0062 field=folder value=part08
+REMOVE id=c0003
+RENAME mode=template value={kind}_{idx}_17 kind=image dest=ren03 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0076 name=churn_0077.png kind=image size=279320 folder=cycle
+REGISTER id=c0077 name=churn_0078.png kind=image size=357967 folder=cycle
+UPDATE id=c0054 field=folder value=part00
+UPDATE id=c0066 field=folder value=part00
+REMOVE id=c0015
+RENAME mode=template value={kind}_{idx}_18 kind=image dest=ren04 dry=1
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0078 name=churn_0079.png kind=image size=95264 folder=cycle
+REGISTER id=c0079 name=churn_0080.png kind=image size=251316 folder=cycle
+UPDATE id=c0028 field=size value=500358
+UPDATE id=c0029 field=folder value=part01
+REMOVE id=c0016
+RENAME mode=template value={kind}_{idx}_19 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0080 name=churn_0081.png kind=image size=382735 folder=cycle
+REGISTER id=c0081 name=churn_0082.png kind=image size=29531 folder=cycle
+UPDATE id=c0048 field=folder value=part02
+UPDATE id=c0001 field=size value=33771
+REMOVE id=c0029
+RENAME mode=template value={kind}_{idx}_20 kind=image dest=ren06 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+ROLLBACK steps=3
+REGISTER id=c0082 name=churn_0083.png kind=image size=316847 folder=cycle
+REGISTER id=c0083 name=churn_0084.png kind=image size=23939 folder=cycle
+UPDATE id=c0027 field=size value=441465
+UPDATE id=c0078 field=size value=633950
+REMOVE id=c0026
+RENAME mode=template value={kind}_{idx}_21 kind=image dest=ren00 dry=1
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0084 name=churn_0085.png kind=image size=177131 folder=cycle
+REGISTER id=c0085 name=churn_0086.png kind=image size=319449 folder=cycle
+UPDATE id=c0047 field=size value=84928
+UPDATE id=c0060 field=folder value=part04
+REMOVE id=c0000
+RENAME mode=template value={kind}_{idx}_22 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0086 name=churn_0087.png kind=image size=52911 folder=cycle
+REGISTER id=c0087 name=churn_0088.png kind=image size=32193 folder=cycle
+UPDATE id=c0068 field=folder value=part05
+UPDATE id=c0067 field=folder value=part05
+REMOVE id=c0031
+RENAME mode=template value={kind}_{idx}_23 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0088 name=churn_0089.png kind=image size=213206 folder=cycle
+REGISTER id=c0089 name=churn_0090.png kind=image size=81757 folder=cycle
+UPDATE id=c0027 field=size value=465395
+UPDATE id=c0087 field=folder value=part06
+REMOVE id=c0008
+RENAME mode=template value={kind}_{idx}_24 kind=image dest=ren03 dry=1
+FILTER kind=image sort=size order=desc limit=4
+ROLLBACK steps=1
+REGISTER id=c0090 name=churn_0091.png kind=image size=443142 folder=cycle
+REGISTER id=c0091 name=churn_0092.png kind=image size=298837 folder=cycle
+UPDATE id=c0065 field=size value=624255
+UPDATE id=c0034 field=folder value=part07
+REMOVE id=c0027
+RENAME mode=template value={kind}_{idx}_25 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0092 name=churn_0093.png kind=image size=142383 folder=cycle
+REGISTER id=c0093 name=churn_0094.png kind=image size=150298 folder=cycle
+UPDATE id=c0043 field=folder value=part08
+UPDATE id=c0043 field=size value=114811
+REMOVE id=c0092
+RENAME mode=template value={kind}_{idx}_26 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0094 name=churn_0095.png kind=image size=113162 folder=cycle
+REGISTER id=c0095 name=churn_0096.png kind=image size=254917 folder=cycle
+UPDATE id=c0074 field=size value=224339
+UPDATE id=c0032 field=size value=626654
+REMOVE id=c0036
+RENAME mode=template value={kind}_{idx}_27 kind=image dest=ren06 dry=1
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0096 name=churn_0097.png kind=image size=464435 folder=cycle
+REGISTER id=c0097 name=churn_0098.png kind=image size=104250 folder=cycle
+UPDATE id=c0006 field=size value=178859
+UPDATE id=c0067 field=folder value=part01
+REMOVE id=c0068
+RENAME mode=template value={kind}_{idx}_28 kind=image dest=ren00 dry=0
+FILTER kind=image sort=size order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c0098 name=churn_0099.png kind=image size=280998 folder=cycle
+REGISTER id=c0099 name=churn_0100.png kind=image size=272853 folder=cycle
+UPDATE id=c0070 field=size value=425286
+UPDATE id=c0076 field=folder value=part02
+REMOVE id=c0097
+RENAME mode=template value={kind}_{idx}_29 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0100 name=churn_0101.png kind=image size=393616 folder=cycle
+REGISTER id=c0101 name=churn_0102.png kind=image size=410154 folder=cycle
+UPDATE id=c0060 field=size value=80893
+UPDATE id=c0043 field=folder value=part03
+REMOVE id=c0048
+RENAME mode=template value={kind}_{idx}_30 kind=image dest=ren02 dry=1
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0102 name=churn_0103.png kind=image size=101882 folder=cycle
+REGISTER id=c0103 name=churn_0104.png kind=image size=286774 folder=cycle
+UPDATE id=c0037 field=folder value=part04
+UPDATE id=c0033 field=folder value=part04
+REMOVE id=c0099
+RENAME mode=template value={kind}_{idx}_31 kind=image dest=ren03 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0104 name=churn_0105.png kind=image size=285161 folder=cycle
+REGISTER id=c0105 name=churn_0106.png kind=image size=226234 folder=cycle
+UPDATE id=c0002 field=size value=204258
+UPDATE id=c0080 field=folder value=part05
+REMOVE id=c0021
+RENAME mode=template value={kind}_{idx}_32 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=2
+ROLLBACK steps=3
+REGISTER id=c0106 name=churn_0107.png kind=image size=168286 folder=cycle
+REGISTER id=c0107 name=churn_0108.png kind=image size=38537 folder=cycle
+UPDATE id=c0054 field=size value=427505
+UPDATE id=c0079 field=folder value=part06
+REMOVE id=c0094
+RENAME mode=template value={kind}_{idx}_33 kind=image dest=ren05 dry=1
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0108 name=churn_0109.png kind=image size=107978 folder=cycle
+REGISTER id=c0109 name=churn_0110.png kind=image size=348221 folder=cycle
+UPDATE id=c0103 field=size value=204249
+UPDATE id=c0071 field=folder value=part07
+REMOVE id=c0096
+RENAME mode=template value={kind}_{idx}_34 kind=image dest=ren06 dry=0
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0110 name=churn_0111.png kind=image size=302959 folder=cycle
+REGISTER id=c0111 name=churn_0112.png kind=image size=148933 folder=cycle
+UPDATE id=c0061 field=folder value=part08
+UPDATE id=c0082 field=folder value=part08
+REMOVE id=c0090
+RENAME mode=template value={kind}_{idx}_35 kind=image dest=ren00 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0112 name=churn_0113.png kind=image size=152062 folder=cycle
+REGISTER id=c0113 name=churn_0114.png kind=image size=49050 folder=cycle
+UPDATE id=c0034 field=folder value=part00
+UPDATE id=c0084 field=folder value=part00
+REMOVE id=c0110
+RENAME mode=template value={kind}_{idx}_36 kind=image dest=ren01 dry=1
+FILTER kind=image sort=size order=desc limit=1
+ROLLBACK steps=1
+REGISTER id=c0114 name=churn_0115.png kind=image size=472523 folder=cycle
+REGISTER id=c0115 name=churn_0116.png kind=image size=468280 folder=cycle
+UPDATE id=c0033 field=size value=274800
+UPDATE id=c0037 field=folder value=part01
+REMOVE id=c0107
+RENAME mode=template value={kind}_{idx}_37 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0116 name=churn_0117.png kind=image size=261098 folder=cycle
+REGISTER id=c0117 name=churn_0118.png kind=image size=103454 folder=cycle
+UPDATE id=c0074 field=size value=298958
+UPDATE id=c0004 field=folder value=part02
+REMOVE id=c0062
+RENAME mode=template value={kind}_{idx}_38 kind=image dest=ren03 dry=0
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0118 name=churn_0119.png kind=image size=428039 folder=cycle
+REGISTER id=c0119 name=churn_0120.png kind=image size=114023 folder=cycle
+UPDATE id=c0078 field=folder value=part03
+UPDATE id=c0022 field=size value=58559
+REMOVE id=c0078
+RENAME mode=template value={kind}_{idx}_39 kind=image dest=ren04 dry=1
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0120 name=churn_0121.png kind=image size=58448 folder=cycle
+REGISTER id=c0121 name=churn_0122.png kind=image size=21973 folder=cycle
+UPDATE id=c0060 field=size value=74597
+UPDATE id=c0032 field=size value=219616
+REMOVE id=c0121
+RENAME mode=template value={kind}_{idx}_40 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+ROLLBACK steps=2
+REGISTER id=c0122 name=churn_0123.png kind=image size=389013 folder=cycle
+REGISTER id=c0123 name=churn_0124.png kind=image size=9775 folder=cycle
+UPDATE id=c0074 field=size value=33607
+UPDATE id=c0119 field=size value=185980
+REMOVE id=c0022
+RENAME mode=template value={kind}_{idx}_41 kind=image dest=ren06 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0124 name=churn_0125.png kind=image size=236287 folder=cycle
+REGISTER id=c0125 name=churn_0126.png kind=image size=496603 folder=cycle
+UPDATE id=c0120 field=size value=415216
+UPDATE id=c0087 field=folder value=part06
+REMOVE id=c0119
+RENAME mode=template value={kind}_{idx}_42 kind=image dest=ren00 dry=1
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0126 name=churn_0127.png kind=image size=18976 folder=cycle
+REGISTER id=c0127 name=churn_0128.png kind=image size=26763 folder=cycle
+UPDATE id=c0052 field=size value=489757
+UPDATE id=c0081 field=size value=318462
+REMOVE id=c0117
+RENAME mode=template value={kind}_{idx}_43 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0128 name=churn_0129.png kind=image size=266327 folder=cycle
+REGISTER id=c0129 name=churn_0130.png kind=image size=309572 folder=cycle
+UPDATE id=c0085 field=size value=512432
+UPDATE id=c0077 field=folder value=part08
+REMOVE id=c0006
+RENAME mode=template value={kind}_{idx}_44 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=4
+ROLLBACK steps=3
+REGISTER id=c0130 name=churn_0131.png kind=image size=302493 folder=cycle
+REGISTER id=c0131 name=churn_0132.png kind=image size=319934 folder=cycle
+UPDATE id=c0043 field=folder value=part00
+UPDATE id=c0072 field=folder value=part00
+REMOVE id=c0047
+RENAME mode=template value={kind}_{idx}_45 kind=image dest=ren03 dry=1
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0132 name=churn_0133.png kind=image size=358305 folder=cycle
+REGISTER id=c0133 name=churn_0134.png kind=image size=341954 folder=cycle
+UPDATE id=c0038 field=size value=51387
+UPDATE id=c0011 field=size value=294730
+REMOVE id=c0038
+RENAME mode=template value={kind}_{idx}_46 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0134 name=churn_0135.png kind=image size=146911 folder=cycle
+REGISTER id=c0135 name=churn_0136.png kind=image size=225646 folder=cycle
+UPDATE id=c0095 field=folder value=part02
+UPDATE id=c0112 field=size value=430413
+REMOVE id=c0073
+RENAME mode=template value={kind}_{idx}_47 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0136 name=churn_0137.png kind=image size=393397 folder=cycle
+REGISTER id=c0137 name=churn_0138.png kind=image size=93457 folder=cycle
+UPDATE id=c0116 field=folder value=part03
+UPDATE id=c0112 field=size value=530993
+REMOVE id=c0085
+RENAME mode=template value={kind}_{idx}_48 kind=image dest=ren06 dry=1
+FILTER kind=image sort=size order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c0138 name=churn_0139.png kind=image size=168018 folder=cycle
+REGISTER id=c0139 name=churn_0140.png kind=image size=263984 folder=cycle
+UPDATE id=c0072 field=folder value=part04
+UPDATE id=c0134 field=folder value=part04
+REMOVE id=c0043
+RENAME mode=template value={kind}_{idx}_49 kind=image dest=ren00 dry=0
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0140 name=churn_0141.png kind=image size=433899 folder=cycle
+REGISTER id=c0141 name=churn_0142.png kind=image size=396594 folder=cycle
+UPDATE id=c0106 field=size value=242295
+UPDATE id=c0060 field=size value=319786
+REMOVE id=c0115
+RENAME mode=template value={kind}_{idx}_50 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0142 name=churn_0143.png kind=image size=465414 folder=cycle
+REGISTER id=c0143 name=churn_0144.png kind=image size=387972 folder=cycle
+UPDATE id=c0075 field=size value=375024
+UPDATE id=c0112 field=size value=574889
+REMOVE id=c0123
+RENAME mode=template value={kind}_{idx}_51 kind=image dest=ren02 dry=1
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0144 name=churn_0145.png kind=image size=478759 folder=cycle
+REGISTER id=c0145 name=churn_0146.png kind=image size=330748 folder=cycle
+UPDATE id=c0083 field=folder value=part07
+UPDATE id=c0140 field=folder value=part07
+REMOVE id=c0004
+RENAME mode=template value={kind}_{idx}_52 kind=image dest=ren03 dry=0
+FILTER kind=image sort=size order=desc limit=2
+ROLLBACK steps=2
+REGISTER id=c0146 name=churn_0147.png kind=image size=173446 folder=cycle
+REGISTER id=c0147 name=churn_0148.png kind=image size=350221 folder=cycle
+UPDATE id=c0105 field=size value=599666
+UPDATE id=c0129 field=size value=228554
+REMOVE id=c0009
+RENAME mode=template value={kind}_{idx}_53 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0148 name=churn_0149.png kind=image size=214636 folder=cycle
+REGISTER id=c0149 name=churn_0150.png kind=image size=247395 folder=cycle
+UPDATE id=c0131 field=folder value=part00
+UPDATE id=c0065 field=folder value=part00
+REMOVE id=c0140
+RENAME mode=template value={kind}_{idx}_54 kind=image dest=ren05 dry=1
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0150 name=churn_0151.png kind=image size=82571 folder=cycle
+REGISTER id=c0151 name=churn_0152.png kind=image size=172345 folder=cycle
+UPDATE id=c0091 field=folder value=part01
+UPDATE id=c0083 field=size value=239698
+REMOVE id=c0126
+RENAME mode=template value={kind}_{idx}_55 kind=image dest=ren06 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0152 name=churn_0153.png kind=image size=415604 folder=cycle
+REGISTER id=c0153 name=churn_0154.png kind=image size=443817 folder=cycle
+UPDATE id=c0061 field=size value=629799
+UPDATE id=c0098 field=size value=499981
+REMOVE id=c0100
+RENAME mode=template value={kind}_{idx}_56 kind=image dest=ren00 dry=0
+FILTER kind=image sort=size order=desc limit=1
+ROLLBACK steps=3
+REGISTER id=c0154 name=churn_0155.png kind=image size=336852 folder=cycle
+REGISTER id=c0155 name=churn_0156.png kind=image size=60171 folder=cycle
+UPDATE id=c0041 field=size value=510784
+UPDATE id=c0064 field=size value=185501
+REMOVE id=c0045
+RENAME mode=template value={kind}_{idx}_57 kind=image dest=ren01 dry=1
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0156 name=churn_0157.png kind=image size=373289 folder=cycle
+REGISTER id=c0157 name=churn_0158.png kind=image size=441491 folder=cycle
+UPDATE id=c0079 field=size value=164531
+UPDATE id=c0142 field=size value=288096
+REMOVE id=c0125
+RENAME mode=template value={kind}_{idx}_58 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0158 name=churn_0159.png kind=image size=171909 folder=cycle
+REGISTER id=c0159 name=churn_0160.png kind=image size=138122 folder=cycle
+UPDATE id=c0157 field=folder value=part05
+UPDATE id=c0152 field=folder value=part05
+REMOVE id=c0044
+RENAME mode=template value={kind}_{idx}_59 kind=image dest=ren03 dry=0
+FILTER kind=image sort=size order=desc limit=4
+REGISTER id=c0160 name=churn_0161.png kind=image size=21216 folder=cycle
+REGISTER id=c0161 name=churn_0162.png kind=image size=309358 folder=cycle
+UPDATE id=c0129 field=folder value=part06
+UPDATE id=c0134 field=size value=169810
+REMOVE id=c0093
+RENAME mode=template value={kind}_{idx}_60 kind=image dest=ren04 dry=1
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+ROLLBACK steps=1
+REGISTER id=c0162 name=churn_0163.png kind=image size=377938 folder=cycle
+REGISTER id=c0163 name=churn_0164.png kind=image size=457767 folder=cycle
+UPDATE id=c0129 field=size value=571340
+UPDATE id=c0105 field=size value=154384
+REMOVE id=c0124
+RENAME mode=template value={kind}_{idx}_61 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0164 name=churn_0165.png kind=image size=188458 folder=cycle
+REGISTER id=c0165 name=churn_0166.png kind=image size=11876 folder=cycle
+UPDATE id=c0075 field=size value=315111
+UPDATE id=c0082 field=folder value=part08
+REMOVE id=c0112
+RENAME mode=template value={kind}_{idx}_62 kind=image dest=ren06 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0166 name=churn_0167.png kind=image size=135961 folder=cycle
+REGISTER id=c0167 name=churn_0168.png kind=image size=190190 folder=cycle
+UPDATE id=c0130 field=size value=128769
+UPDATE id=c0135 field=folder value=part00
+REMOVE id=c0041
+RENAME mode=template value={kind}_{idx}_63 kind=image dest=ren00 dry=1
+FILTER kind=image sort=size order=desc limit=3
+REGISTER id=c0168 name=churn_0169.png kind=image size=107258 folder=cycle
+REGISTER id=c0169 name=churn_0170.png kind=image size=239349 folder=cycle
+UPDATE id=c0134 field=size value=446414
+UPDATE id=c0166 field=folder value=part01
+REMOVE id=c0151
+RENAME mode=template value={kind}_{idx}_64 kind=image dest=ren01 dry=0
+FILTER kind=image sort=size order=desc limit=4
+ROLLBACK steps=2
+REGISTER id=c0170 name=churn_0171.png kind=image size=340291 folder=cycle
+REGISTER id=c0171 name=churn_0172.png kind=image size=138835 folder=cycle
+UPDATE id=c0129 field=folder value=part02
+UPDATE id=c0086 field=size value=653180
+REMOVE id=c0139
+RENAME mode=template value={kind}_{idx}_65 kind=image dest=ren02 dry=0
+FILTER kind=image sort=size order=desc limit=0
+REPORT by=folder
+REGISTER id=c0172 name=churn_0173.png kind=image size=18770 folder=cycle
+REGISTER id=c0173 name=churn_0174.png kind=image size=346852 folder=cycle
+UPDATE id=c0122 field=size value=200125
+UPDATE id=c0095 field=folder value=part03
+REMOVE id=c0069
+RENAME mode=template value={kind}_{idx}_66 kind=image dest=ren03 dry=1
+FILTER kind=image sort=size order=desc limit=1
+REGISTER id=c0174 name=churn_0175.png kind=image size=119170 folder=cycle
+REGISTER id=c0175 name=churn_0176.png kind=image size=256114 folder=cycle
+UPDATE id=c0086 field=size value=182293
+UPDATE id=c0083 field=size value=254349
+REMOVE id=c0051
+RENAME mode=template value={kind}_{idx}_67 kind=image dest=ren04 dry=0
+FILTER kind=image sort=size order=desc limit=2
+REGISTER id=c0176 name=churn_0177.png kind=image size=172438 folder=cycle
+REGISTER id=c0177 name=churn_0178.png kind=image size=338248 folder=cycle
+UPDATE id=c0153 field=folder value=part05
+UPDATE id=c0103 field=folder value=part05
+REMOVE id=c0148
+RENAME mode=template value={kind}_{idx}_68 kind=image dest=ren05 dry=0
+FILTER kind=image sort=size order=desc limit=3
+ROLLBACK steps=3
+REGISTER id=c0178 name=churn_0179.png kind=image size=81992 folder=cycle
+REGISTER id=c0179 name=churn_0180.png kind=image size=412528 folder=cycle
+UPDATE id=c0059 field=folder value=part06
+UPDATE id=c0076 field=size value=532160
+REMOVE id=c0013
+RENAME mode=template value={kind}_{idx}_69 kind=image dest=ren06 dry=1
+FILTER kind=image sort=size order=desc limit=4
+FILTER sort=id limit=12

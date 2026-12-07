@@ -1,0 +1,13 @@
+ADD id=loop frames=40 duration_ms=800
+
+MARK clip=loop frame=0 bps=1000
+MARK
+MARK clip=loop frame=1 bps=2000
+oops a=b=c
+MARK clip=loop frame=2 bps=3000
+TRACK clip=loop start=0 end=2
+   
+FILTER clip=loop min_bps=1500
+LEADERBOARD clip=loop k=2
+REPORT clip=loop
+EXIT

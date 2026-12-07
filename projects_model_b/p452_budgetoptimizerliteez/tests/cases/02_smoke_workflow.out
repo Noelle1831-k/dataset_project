@@ -1,0 +1,17 @@
+OK CREATE id=b1 limit=40000 usage_bp=0 status=UNDER
+OK CREATE id=b2 limit=60000 usage_bp=0 status=UNDER
+OK SPEND id=b1 spent=8000 usage_bp=2000 status=UNDER
+OK SPEND id=b2 spent=45000 usage_bp=7500 status=UNDER
+OK UPDATE id=b1 limit=30000 spent=8000 usage_bp=2666 status=UNDER
+OK REMOVE id=b2 removed=1
+OK FILTER count=1 shown=1
+ROW id=b1 cat=food limit=30000 spent=8000 usage_bp=2666 status=UNDER
+OK ROLLBACK undone=1 journal=5
+OK REPORT
+TOTAL limit=90000 spent=53000 usage_bp=5888
+MEAN usage_bp=5083
+MEDIAN usage_bp=5083
+P90 usage_bp=7500
+OUTLIERS count=0
+STATUS under=2 near=0 over=0
+TOP id=b2 usage_bp=7500 limit=60000

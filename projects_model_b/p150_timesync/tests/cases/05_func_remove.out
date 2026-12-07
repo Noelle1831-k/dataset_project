@@ -1,0 +1,12 @@
+OK REGISTER R1
+OK REGISTER R2
+OK REMOVE R2
+ERR NOT_FOUND
+FILTER total=1
+ROW R1 Keep 2 50 100 150 OPEN 0 0
+OK ROLLBACK n=1
+FILTER total=2
+ROW R1 Keep 2 50 100 150 OPEN 0 0
+ROW R2 Drop 4 30 200 230 OPEN 0 0
+REPORT count=2 open=2 done=0 total_duration=80 mean_score=0 median_score=0 p90_score=0 completion_bp=0
+BYE

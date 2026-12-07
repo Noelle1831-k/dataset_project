@@ -1,0 +1,16 @@
+OK REGISTER l1 risk=200 threat=160 severity=LOW
+REPORT l1 target=l1.bin risk=200 threat=160 severity=LOW status=OPEN size=1 pct=0 autoq=0
+TOTAL 0
+OK UPDATE l1 risk=900 status=OPEN threat=720
+OK UPDATE l1 risk=900 status=QUARANTINED threat=720
+ROLLBACK n=1 restored=1 remaining=2
+ROLLBACK n=1 restored=1 remaining=1
+REPORT l1 target=l1.bin risk=200 threat=160 severity=LOW status=OPEN size=1 pct=0 autoq=0
+OK REGISTER l2 risk=100 threat=80 severity=LOW
+REC l1 l1.bin 200 OPEN 160 LOW
+REC l2 l2.bin 100 OPEN 80 LOW
+TOTAL 2
+OK REMOVE l2 total=1
+OK REMOVE l1 total=0
+STATS count=0 open=0 quarantined=0 critical=0 mean=0 median=0 p90=0 top=NONE
+LEADERBOARD n=0

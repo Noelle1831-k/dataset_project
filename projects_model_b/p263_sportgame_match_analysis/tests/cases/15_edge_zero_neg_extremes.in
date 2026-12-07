@@ -1,0 +1,14 @@
+REGISTER match=z1 sport=football home=a away=b
+REGISTER match=z2 sport=football home=c away=d
+RECORD match=z1 goals=0 assists=0 minutes=0
+RECORD match=z2 goals=99 assists=99 minutes=999
+REPORT scope=match match=z1
+REPORT scope=match match=z2
+UPDATE match=z1 field=goals value=-1
+UPDATE match=z1 field=goals value=+5
+UPDATE match=z1 field=goals value=-5 mode=delta
+UPDATE match=z2 field=minutes value=-999 mode=delta
+UPDATE match=z2 field=minutes value=-1 mode=delta
+UPDATE match=z2 field=goals value=0 mode=delta
+RECORD match=z1 goals=-0 assists=0 minutes=0
+RECORD match=z1 goals=1000000 assists=0 minutes=0
