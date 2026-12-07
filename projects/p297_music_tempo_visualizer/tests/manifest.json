@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p297_music_tempo_visualizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Load one track, append samples, read stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two tracks, range scan, ranking, undo."
+    },
+    {
+      "id": "03_func_load_sample",
+      "tag": "functional",
+      "in_file": "cases/03_func_load_sample.in",
+      "out_file": "cases/03_func_load_sample.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Creation, duplicate detection, monotonic sample appends."
+    },
+    {
+      "id": "04_func_set_del",
+      "tag": "functional",
+      "in_file": "cases/04_func_set_del.in",
+      "out_file": "cases/04_func_set_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates and deletions with inverse restoration."
+    },
+    {
+      "id": "05_func_query_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_query_ranges.in",
+      "out_file": "cases/05_func_query_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range scans, empty results, span limits."
+    },
+    {
+      "id": "06_func_stats",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats.in",
+      "out_file": "cases/06_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregates, deviations, peak selection and median."
+    },
+    {
+      "id": "07_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_tiebreak.in",
+      "out_file": "cases/07_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking by delta, avg, then lexicographic id."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain draining to empty history."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations observed by later queries."
+    },
+    {
+      "id": "10_func_multi_track",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_track.in",
+      "out_file": "cases/10_func_multi_track.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Independent per-track state and id ordering."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only stdin."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bpm/ms/k boundaries and one-past values."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero offsets, negative inputs, huge values and zero k."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-sample tracks with identical metrics."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream before trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid and invalid lines; errors never abort the loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, numeric syntax, id charset, command case."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every domain error followed by a valid recovery command."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic mixed commands across eight tracks."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "420 interleaved add/set/del/undo churn commands."
+    },
+    {
+      "id": "21_func_peak_deviation",
+      "tag": "functional",
+      "in_file": "cases/21_func_peak_deviation.in",
+      "out_file": "cases/21_func_peak_deviation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Peak ms tie goes to earliest sample; deviation sums."
+    },
+    {
+      "id": "22_func_median_even",
+      "tag": "functional",
+      "in_file": "cases/22_func_median_even.in",
+      "out_file": "cases/22_func_median_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count lower median and floored averages."
+    }
+  ]
+}

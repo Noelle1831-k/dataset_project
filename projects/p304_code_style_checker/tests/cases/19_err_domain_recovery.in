@@ -1,0 +1,17 @@
+ADD bad/id py 10 4 1 10 0
+ADD ok py 10 4 1 10 0
+ADD ok2 rust 10 4 1 10 0
+ADD ok2 py 0 4 1 10 0
+ADD ok2 py 10 4 1 101 0
+ADD ok2 py 10 4 1 10 -1
+ADD ok2 py 10 4 1 10 0
+ADD ok2 py 10 4 1 10 0
+UPDATE absent 10 4 1 10 0
+UNDO
+CHECK ok2
+DEL ok
+UNDO
+CHECK ok
+RANK rust 3 0
+STATS rust
+RANK * 2 0

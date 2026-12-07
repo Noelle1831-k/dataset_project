@@ -1,0 +1,22 @@
+OK ADD b1
+OK ADD b2
+OK ADD b3
+OK ADD b4
+OK QUARANTINE b4
+OK PURGE 2
+OK LIST 2
+b1 file 100 0 removed x1
+b2 file 90 0 removed x2
+OK HEALTH 4 1 1 2 0 65 80 33
+OK UNDO PURGE
+OK LIST 1
+b4 log 50 0 quarantined x4
+OK PURGE 4
+OK LIST 4
+b1 file 100 0 removed x1
+b2 file 90 0 removed x2
+b3 file 80 0 removed x3
+b4 log 50 0 removed x4
+OK HEALTH 4 0 0 4 0 0 0 100
+OK UNDO PURGE
+OK HEALTH 4 3 1 0 0 80 100 18

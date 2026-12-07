@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p405_party_formation_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic initialization, roster adds, ranking and party evaluation."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Formation, evaluation, query, stats and rollback in one workflow."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, delete, re-add, update and missing-id behaviour."
+    },
+    {
+      "id": "04_func_form_basic",
+      "tag": "functional",
+      "in_file": "cases/04_func_form_basic.in",
+      "out_file": "cases/04_func_form_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Formation at several sizes with role and synergy bonuses."
+    },
+    {
+      "id": "05_func_form_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/05_func_form_tiebreak.in",
+      "out_file": "cases/05_func_form_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal power, synergy and class exercise id tie-breaking."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain replays inverse roster and party states."
+    },
+    {
+      "id": "07_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_filter.in",
+      "out_file": "cases/07_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Class filtering order, empty filters and party membership after delete."
+    },
+    {
+      "id": "08_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ties.in",
+      "out_file": "cases/08_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-k ranking with power and synergy ties resolved by id."
+    },
+    {
+      "id": "09_func_stats_math",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_math.in",
+      "out_file": "cases/09_func_stats_math.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean floor, min/max and distinct-class aggregates."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Formation reacts to delete, stronger re-add and undo of a formation."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum ids, stats, party sizes and top-k bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative identifiers, out-of-range stats and huge integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single low-stat member, zero ties and a repeated no-op update."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, malformed guards, then QUIT stops later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated scans, class sweeps and continuing after a delete."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, type, class and range errors followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and missing ids, invalid sizes, undo empty and recovery."
+    },
+    {
+      "id": "19_cf_quit_without_init",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_quit_without_init.in",
+      "out_file": "cases/19_cf_quit_without_init.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Commands operate before INIT and QUIT terminates immediately."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "650 deterministic mixed commands over a growing roster."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Adversarial add/delete/undo churn with replayed ids and errors."
+    }
+  ]
+}

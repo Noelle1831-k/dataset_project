@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p073_drift_legends",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "core lifecycle: init, drift, state, finish, rank, stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "workflow with tuning, undo, finish and a trailing QUIT"
+    },
+    {
+      "id": "03_func_init_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_state.in",
+      "out_file": "cases/03_func_init_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init/state/finish matrix over all cars and tracks"
+    },
+    {
+      "id": "04_func_drift_scoring",
+      "tag": "functional",
+      "in_file": "cases/04_func_drift_scoring.in",
+      "out_file": "cases/04_func_drift_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scoring grid across angles, speeds and tick counts"
+    },
+    {
+      "id": "05_func_setup_tuning",
+      "tag": "functional",
+      "in_file": "cases/05_func_setup_tuning.in",
+      "out_file": "cases/05_func_setup_tuning.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "setup basis points change scoring and can be undone"
+    },
+    {
+      "id": "06_func_combo_streak",
+      "tag": "functional",
+      "in_file": "cases/06_func_combo_streak.in",
+      "out_file": "cases/06_func_combo_streak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "combo multiplier ramp, cap and reset on a bad line"
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "repeated undo replays snapshots then reports NO_HISTORY"
+    },
+    {
+      "id": "08_func_finish_rank",
+      "tag": "functional",
+      "in_file": "cases/08_func_finish_rank.in",
+      "out_file": "cases/08_func_finish_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard ordering with identical-score tie-breaks"
+    },
+    {
+      "id": "09_func_rank_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_filter.in",
+      "out_file": "cases/09_func_rank_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k ranking with car filters and invalid arguments"
+    },
+    {
+      "id": "10_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregate.in",
+      "out_file": "cases/10_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate statistics, even/odd medians and drops"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive/exclusive boundaries for every range check"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, zero, oversized and unknown identifiers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-run leaderboard, oversized k and tie ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard-clause early exits interleaved with valid commands"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "corner wrap-around, rejected ticks and periodic undo"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "argc, type, unknown-command and exit-with-args syntax errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain failures always recover into valid commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "long deterministic mixed workload over all commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/update/delete/undo/query churn"
+    },
+    {
+      "id": "21_func_drop_recovery",
+      "tag": "functional",
+      "in_file": "cases/21_func_drop_recovery.in",
+      "out_file": "cases/21_func_drop_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "drop removes runs, shifts ranking and keeps stats consistent"
+    },
+    {
+      "id": "22_edge_fuel_exhaust",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_fuel_exhaust.in",
+      "out_file": "cases/22_edge_fuel_exhaust.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "fuel drains until NO_FUEL and state stays consistent"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p110_battle_strategy",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a field, deploy two units and read state."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deploy, move, fight and roll back a skirmish."
+    },
+    {
+      "id": "03_func_deploy_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_deploy_state.in",
+      "out_file": "cases/03_func_deploy_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deploy out of id order and inspect the full roster."
+    },
+    {
+      "id": "04_func_move",
+      "tag": "functional",
+      "in_file": "cases/04_func_move.in",
+      "out_file": "cases/04_func_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Movement, same-sector rejection and out-of-range sectors."
+    },
+    {
+      "id": "05_func_combat_win",
+      "tag": "functional",
+      "in_file": "cases/05_func_combat_win.in",
+      "out_file": "cases/05_func_combat_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained winning assaults retire targets and drain power."
+    },
+    {
+      "id": "06_func_combat_draw",
+      "tag": "functional",
+      "in_file": "cases/06_func_combat_draw.in",
+      "out_file": "cases/06_func_combat_draw.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Power ties inside the draw band damage both sides."
+    },
+    {
+      "id": "07_func_combat_lose",
+      "tag": "functional",
+      "in_file": "cases/07_func_combat_lose.in",
+      "out_file": "cases/07_func_combat_lose.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A weaker attacker loses power and defeated units cannot strike."
+    },
+    {
+      "id": "08_func_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo.in",
+      "out_file": "cases/08_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated undo unwinds combat, redeploys and finally the empty stack."
+    },
+    {
+      "id": "09_func_query_modes",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_modes.in",
+      "out_file": "cases/09_func_query_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sector, name-prefix and status filters with bad modes."
+    },
+    {
+      "id": "10_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_ties.in",
+      "out_file": "cases/10_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ranking resolves power ties by sector then id."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input must produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact combat bands at diff -2, 0, +2 and outside them."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero supply, max power, negative numbers and long names."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-unit roster, empty medians and an undo without effects."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guards before INIT and QUIT stopping the remaining stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wide roster drives sorting loops, median and top-sector ties."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, bad numerals and unknown commands recover afterwards."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicates, exhausted supply and combat misuse followed by valid play."
+    },
+    {
+      "id": "21_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_command.in",
+      "out_file": "cases/21_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved combat, undo and a re-INIT that clears history."
+    },
+    {
+      "id": "22_edge_supply_exhaustion",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_supply_exhaustion.in",
+      "out_file": "cases/22_edge_supply_exhaustion.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Supply drains exactly to zero and undo refunds it."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic deployment, movement and combat steps."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred churn steps mixing combat, undo and filters."
+    }
+  ]
+}

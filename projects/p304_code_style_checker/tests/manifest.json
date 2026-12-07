@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p304_code_style_checker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add and inspect one well-formed source record."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed-language CRUD through undo and ranking."
+    },
+    {
+      "id": "03_func_add_check",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_check.in",
+      "out_file": "cases/03_func_add_check.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and missing checks around valid adds."
+    },
+    {
+      "id": "04_func_update_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_undo.in",
+      "out_file": "cases/04_func_update_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update snapshots and inverse replay."
+    },
+    {
+      "id": "05_func_delete_restore",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_restore.in",
+      "out_file": "cases/05_func_delete_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, missing lookup, undo restore and repeat delete."
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties resolve by ascending id, with limits."
+    },
+    {
+      "id": "07_func_filter_language",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_language.in",
+      "out_file": "cases/07_func_filter_language.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Language and minimum-score filters."
+    },
+    {
+      "id": "08_func_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats.in",
+      "out_file": "cases/08_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median, floor mean, extrema and flagged counts."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking and statistics across successive mutations."
+    },
+    {
+      "id": "10_func_issue_categories",
+      "tag": "functional",
+      "in_file": "cases/10_func_issue_categories.in",
+      "out_file": "cases/10_func_issue_categories.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Each category and all deductions together."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact metric and score-grade threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero values, negative tokens and extreme bounds."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Singleton statistics then a four-way tie."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard failures and QUIT terminating the stream early."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dense blank/invalid rows skipped while loops continue."
+    },
+    {
+      "id": "17_cf_alternating_branches",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating_branches.in",
+      "out_file": "cases/17_cf_alternating_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated score transitions through A/B/C/D branches."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown words, arity, types and extra fields, then recovery."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad ids, languages, ranges and duplicate recovery."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 640-command mixed scale workload."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn."
+    }
+  ]
+}

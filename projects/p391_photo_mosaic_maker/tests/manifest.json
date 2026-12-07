@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p391_photo_mosaic_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal canvas, tile placement, stats and ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end place, stats, undo and rerank workflow."
+    },
+    {
+      "id": "03_func_canvas_tile_place",
+      "tag": "functional",
+      "in_file": "cases/03_func_canvas_tile_place.in",
+      "out_file": "cases/03_func_canvas_tile_place.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tile registration, scaling, negative clipping and update."
+    },
+    {
+      "id": "04_func_styles_effects",
+      "tag": "functional",
+      "in_file": "cases/04_func_styles_effects.in",
+      "out_file": "cases/04_func_styles_effects.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Normal, invert and dim effects across canvas resets."
+    },
+    {
+      "id": "05_func_erase_query",
+      "tag": "functional",
+      "in_file": "cases/05_func_erase_query.in",
+      "out_file": "cases/05_func_erase_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rectangle erasure, stats transitions and ranking."
+    },
+    {
+      "id": "06_func_undo_basic",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_basic.in",
+      "out_file": "cases/06_func_undo_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-step undo and no-history recovery."
+    },
+    {
+      "id": "07_func_undo_batch",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_batch.in",
+      "out_file": "cases/07_func_undo_batch.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-step and over-deep batch rollback."
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Area ties broken by focus then identifier."
+    },
+    {
+      "id": "09_func_ranking_focus_update",
+      "tag": "functional",
+      "in_file": "cases/09_func_ranking_focus_update.in",
+      "out_file": "cases/09_func_ranking_focus_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Focus update and tile resize without repainting old cells."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command tile update, erase, undo and rank."
+    },
+    {
+      "id": "11_func_complex_overlap",
+      "tag": "functional",
+      "in_file": "cases/11_func_complex_overlap.in",
+      "out_file": "cases/11_func_complex_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layered overlap, batch undo and partial ranking."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stream with no output."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scale and coordinate threshold sweep around clipping edges."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero/255 colors, negative origins and zero-change erasure."
+    },
+    {
+      "id": "15_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_ties.in",
+      "out_file": "cases/15_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-cell canvas with equal-area tile tie handling."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, bad resets and valid recovery paths."
+    },
+    {
+      "id": "17_cf_loop_clipping",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_clipping.in",
+      "out_file": "cases/17_cf_loop_clipping.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated clipped stamps and loop-driven erase scans."
+    },
+    {
+      "id": "18_cf_guarded_scans",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_guarded_scans.in",
+      "out_file": "cases/18_cf_guarded_scans.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guarded placements, erases and rollback."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type, domain and arity errors followed by recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing canvas, unknown tile and invalid rectangle recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Six hundred and thirty deterministic commands on a 40x30 canvas."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved placement, update, erase, undo and queries."
+    }
+  ]
+}
