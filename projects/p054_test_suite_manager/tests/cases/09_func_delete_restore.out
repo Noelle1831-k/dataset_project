@@ -1,0 +1,20 @@
+OK SUITE d
+OK CASE k1
+OK CASE k2
+OK CASE k3
+RANK 3
+R 1 k3 199500 d
+R 2 k1 159700 d
+R 3 k2 139800 d
+OK DEL k2
+OK DEL k3
+QUERY d 1
+C k1 3 300 159700
+STATS cases=1 suites=1 total_duration=300 mean_score=159700 p50_duration=300 over_budget=0
+OK UNDO DEL
+OK UNDO DEL
+QUERY d 3
+C k3 5 500 199500
+C k1 3 300 159700
+C k2 2 200 139800
+STATS cases=3 suites=1 total_duration=1000 mean_score=166333 p50_duration=300 over_budget=0

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p068_teamrecruiter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add prospects, query, rank, sign, and inspect stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete scouting workflow with signing, training, release, and undo."
+    },
+    {
+      "id": "03_func_add_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_query.in",
+      "out_file": "cases/03_func_add_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Role filters, wildcard queries, and deterministic id ordering."
+    },
+    {
+      "id": "04_func_sign_budget",
+      "tag": "functional",
+      "in_file": "cases/04_func_sign_budget.in",
+      "out_file": "cases/04_func_sign_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signing validates budget, roster cap, duplicates, and missing ids."
+    },
+    {
+      "id": "05_func_release_refund",
+      "tag": "functional",
+      "in_file": "cases/05_func_release_refund.in",
+      "out_file": "cases/05_func_release_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even release refunds, then LIFO restoration."
+    },
+    {
+      "id": "06_func_train_cap",
+      "tag": "functional",
+      "in_file": "cases/06_func_train_cap.in",
+      "out_file": "cases/06_func_train_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Training costs, potential ceiling, and undo of skill gain."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five nested state transitions are replayed backwards."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Value ties break by skill, potential, and ascending id; k is capped."
+    },
+    {
+      "id": "09_func_stats_roles",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_roles.in",
+      "out_file": "cases/09_func_stats_roles.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer averages, signed cost aggregation, and role tie-break."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries and rankings exclude signed players across undo transitions."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin must produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact zero, hundred, zero budget, and potential boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and out-of-range integers are rejected without crashes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single/tied records, oversized rank request, and no-match query."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates immediately and ignores later valid commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated failures alternate with successful actions before EOF."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity, non-numeric tokens, unknown commands, and pre-init guards."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, range, missing, cap, and budget errors followed by recovery."
+    },
+    {
+      "id": "21_func_role_filter",
+      "tag": "functional",
+      "in_file": "cases/21_func_role_filter.in",
+      "out_file": "cases/21_func_role_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact role filtering, signed exclusion, and release visibility."
+    },
+    {
+      "id": "22_edge_undo_empty",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_undo_empty.in",
+      "out_file": "cases/22_edge_undo_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo before/after INIT and after a reset must report NO_HISTORY."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred deterministic mixed operations over a large prospect pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred interleaved additions, signings, releases, undos, and queries."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p138_time_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create two tasks, run one timer and print a listing plus stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full mini workflow: create, start, stop, query, rank and undo."
+    },
+    {
+      "id": "03_func_task_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_task_lifecycle.in",
+      "out_file": "cases/03_func_task_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Task creation, deletion round trips and id reuse."
+    },
+    {
+      "id": "04_func_timer_accumulation",
+      "tag": "functional",
+      "in_file": "cases/04_func_timer_accumulation.in",
+      "out_file": "cases/04_func_timer_accumulation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated start/stop cycles accumulate elapsed minutes per task."
+    },
+    {
+      "id": "05_func_alarm_alerts",
+      "tag": "functional",
+      "in_file": "cases/05_func_alarm_alerts.in",
+      "out_file": "cases/05_func_alarm_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alarm insertion, duplicate rejection, capacity and alert counts."
+    },
+    {
+      "id": "06_func_query_modes",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_modes.in",
+      "out_file": "cases/06_func_query_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ALL, RUNNING, NAME and OVER filters including empty result sets."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties broken by ascending id, plus k=0 and k>n."
+    },
+    {
+      "id": "08_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_report.in",
+      "out_file": "cases/08_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, max, running and over aggregates across snapshots."
+    },
+    {
+      "id": "09_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_rollback.in",
+      "out_file": "cases/09_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long undo chain restoring timer, alarm and deletion state."
+    },
+    {
+      "id": "10_func_budget_thresholds",
+      "tag": "functional",
+      "in_file": "cases/10_func_budget_thresholds.in",
+      "out_file": "cases/10_func_budget_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget usage basis points for zero, capped and exact budgets."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin yields no output and exit code 0."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary sweeps for bps, OVER limits and alarm firing."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and maximum ids, budgets, timestamps and names."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-task median and lower-middle median for even counts."
+    },
+    {
+      "id": "21_edge_history_depth",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_history_depth.in",
+      "out_file": "cases/21_edge_history_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "History depth cap of 64 snapshots with exhausted undo."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines ignored and QUIT terminating the stream early."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid/invalid timer transitions across several tasks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, bad arity, bad names and non-integer literals."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "585 deterministic commands over 25 tasks with mixed operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "309 interleaved add/start/stop/del/undo/query operations."
+    },
+    {
+      "id": "22_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/22_func_cross_state.in",
+      "out_file": "cases/22_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores running timers and alarms across queries and stats."
+    }
+  ]
+}

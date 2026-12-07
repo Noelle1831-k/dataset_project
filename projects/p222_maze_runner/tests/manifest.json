@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p222_maze_runner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialise a 3x3 board, walk two steps and read state plus stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Collect two stars, bump a wall, finish the level and advance."
+    },
+    {
+      "id": "03_func_init_set",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_set.in",
+      "out_file": "cases/03_func_init_set.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "SET before INIT is an error; after INIT every cell kind is editable."
+    },
+    {
+      "id": "04_func_move_blocked",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_blocked.in",
+      "out_file": "cases/04_func_move_blocked.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Walls around the start block movement and keep the blocked counter honest."
+    },
+    {
+      "id": "05_func_star_scoring",
+      "tag": "functional",
+      "in_file": "cases/05_func_star_scoring.in",
+      "out_file": "cases/05_func_star_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stars add ten points each and UNDO restores a consumed star."
+    },
+    {
+      "id": "06_func_win_levels",
+      "tag": "functional",
+      "in_file": "cases/06_func_win_levels.in",
+      "out_file": "cases/06_func_win_levels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A WIN adds the tick bonus, freezes the board and NEXT grows the grid."
+    },
+    {
+      "id": "07_func_undo_sequence",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_sequence.in",
+      "out_file": "cases/07_func_undo_sequence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain replays position, score, ticks and star cells."
+    },
+    {
+      "id": "08_func_path_bfs",
+      "tag": "functional",
+      "in_file": "cases/08_func_path_bfs.in",
+      "out_file": "cases/08_func_path_bfs.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "BFS distances across a walled corridor, including NOPATH and zero distance."
+    },
+    {
+      "id": "09_func_nearest_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_nearest_ties.in",
+      "out_file": "cases/09_func_nearest_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nearest stars rank by distance then row then column, with k truncation."
+    },
+    {
+      "id": "10_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_aggregates.in",
+      "out_file": "cases/10_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three completed levels keep cumulative totals and floor-divided averages."
+    },
+    {
+      "id": "21_func_mixed_protocol",
+      "tag": "functional",
+      "in_file": "cases/21_func_mixed_protocol.in",
+      "out_file": "cases/21_func_mixed_protocol.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "PATH, NEAREST, UNDO and STATS interleave with movement on one board."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin still exits zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dimension and k limits: 1x1, 60x60, k=1, k=200 and k=201."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-range coordinates are rejected without dying."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A lone cell board blocks every direction; ties resolve to ascending row."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, guard clauses, an early QUIT and trailing garbage."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A 60 step corridor sweep with blocked detours and a star backtrack."
+    },
+    {
+      "id": "22_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_alternating.in",
+      "out_file": "cases/22_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating legal and illegal moves, then valid queries recover the session."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Non-integers, floats, missing arguments and unknown verbs."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are followed by valid recovery commands on the same board."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred mixed commands over growing boards with cumulative stats."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved INIT, SET, MOVE, UNDO, PATH, NEXT and invalid verbs."
+    }
+  ]
+}

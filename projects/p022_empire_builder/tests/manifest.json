@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p022_empire_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic init, build, train and one short tick."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end workflow with a successful raid and undo."
+    },
+    {
+      "id": "03_func_init_build",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_build.in",
+      "out_file": "cases/03_func_init_build.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every building type is constructed and then an unaffordable batch fails."
+    },
+    {
+      "id": "04_func_train_raid_win",
+      "tag": "functional",
+      "in_file": "cases/04_func_train_raid_win.in",
+      "out_file": "cases/04_func_train_raid_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trained army wins two raids with loot and casualties."
+    },
+    {
+      "id": "05_func_tick_production",
+      "tag": "functional",
+      "in_file": "cases/05_func_tick_production.in",
+      "out_file": "cases/05_func_tick_production.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick production from all four yielding building types with upkeep."
+    },
+    {
+      "id": "06_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_rollback.in",
+      "out_file": "cases/06_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo chain walks the empire back to its initial snapshot."
+    },
+    {
+      "id": "07_func_query_listings",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_listings.in",
+      "out_file": "cases/07_func_query_listings.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All query shapes including range scans and top-k listing."
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties resolve by ascending type name after count descending."
+    },
+    {
+      "id": "09_func_raid_outcomes",
+      "tag": "functional",
+      "in_file": "cases/09_func_raid_outcomes.in",
+      "out_file": "cases/09_func_raid_outcomes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Win, draw and loss branches of the raid resolver."
+    },
+    {
+      "id": "10_func_stats_score",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_score.in",
+      "out_file": "cases/10_func_stats_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate score, power, defense and raid win-rate statistics."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin yields empty output and exit code zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary acceptance and one-past rejection for every limit."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero resources, negative and signed arguments, plus explicit plus signs."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-unit army against draw, win and loss garrison thresholds."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop early and blank lines are skipped."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Starvation loop deserts units one per tick until the army is gone."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity and bad types, then a valid recovery command."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown domains and illegal raid names, then successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands exercising the full state machine."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved build/train/raid/undo churn with exhausted history."
+    }
+  ]
+}

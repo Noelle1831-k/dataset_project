@@ -1,0 +1,26 @@
+OK SUITE lim
+OK SUITE lim2
+ERR RANGE
+ERR RANGE
+ERR RANGE
+OK CASE dmax
+ERR RANGE
+OK CASE ok
+QUERY lim 2
+C ok 5 1 199999
+C dmax 1 100000 20000
+STATS cases=2 suites=2 total_duration=100001 mean_score=109999 p50_duration=1 over_budget=1
+SCHED lim 0 0 2
+SCHED lim 1 1 1
+PICK ok 5 1
+SCHED lim 1 1 1
+PICK ok 5 1
+ERR RANGE
+ERR RANGE
+RANK 1
+R 1 ok 199999 lim
+RANK 2
+R 1 ok 199999 lim
+R 2 dmax 20000 lim
+ERR RANGE
+ERR RANGE

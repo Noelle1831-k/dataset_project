@@ -1,0 +1,19 @@
+OK SUITE core
+OK CASE c_alpha
+OK CASE c_beta
+OK CASE c_gamma
+QUERY core 3
+C c_gamma 4 100 179900
+C c_alpha 4 250 179750
+C c_beta 2 900 139100
+OK UPDATE c_beta
+QUERY core 3
+C c_beta 5 400 199600
+C c_gamma 4 100 179900
+C c_alpha 4 250 179750
+STATS cases=3 suites=1 total_duration=750 mean_score=186416 p50_duration=250 over_budget=0
+OK DEL c_alpha
+QUERY core 2
+C c_beta 5 400 199600
+C c_gamma 4 100 179900
+STATS cases=2 suites=1 total_duration=500 mean_score=189750 p50_duration=100 over_budget=0

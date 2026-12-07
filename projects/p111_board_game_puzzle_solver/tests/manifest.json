@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p111_board_game_puzzle_solver",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic init, set, state and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "click, solve, undo workflow"
+    },
+    {
+      "id": "03_func_set_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_set_state.in",
+      "out_file": "cases/03_func_set_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "set several cells and inspect state"
+    },
+    {
+      "id": "04_func_click_cross",
+      "tag": "functional",
+      "in_file": "cases/04_func_click_cross.in",
+      "out_file": "cases/04_func_click_cross.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross toggles at corner, edge and corner"
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo SET and CLICK entries back to empty"
+    },
+    {
+      "id": "06_func_solve_basic",
+      "tag": "functional",
+      "in_file": "cases/06_func_solve_basic.in",
+      "out_file": "cases/06_func_solve_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "solve empty board and single-light boards"
+    },
+    {
+      "id": "07_func_solve_tie",
+      "tag": "functional",
+      "in_file": "cases/07_func_solve_tie.in",
+      "out_file": "cases/07_func_solve_tie.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie-breaking among equal-length press lists"
+    },
+    {
+      "id": "08_func_eval_metrics",
+      "tag": "functional",
+      "in_file": "cases/08_func_eval_metrics.in",
+      "out_file": "cases/08_func_eval_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "energy and solvability change over time"
+    },
+    {
+      "id": "09_func_stats_flow",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_flow.in",
+      "out_file": "cases/09_func_stats_flow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "counters across commands and re-init reset"
+    },
+    {
+      "id": "10_func_reinit_reset",
+      "tag": "functional",
+      "in_file": "cases/10_func_reinit_reset.in",
+      "out_file": "cases/10_func_reinit_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "re-init clears history and statistics"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only input produces no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "dimension boundary sweep 1..6 versus 0 and 7"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, signed and extreme integer arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-row and single-column edge boards"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown commands and QUIT argument guard"
+    },
+    {
+      "id": "16_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break.in",
+      "out_file": "cases/16_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank line skipping, guard clauses and empty undo"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed arity and non-integer arguments"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands on a 6x6 board"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn with re-init and undo"
+    },
+    {
+      "id": "21_func_solve_medium",
+      "tag": "functional",
+      "in_file": "cases/21_func_solve_medium.in",
+      "out_file": "cases/21_func_solve_medium.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "solver on 5x5 boards with mixed patterns"
+    },
+    {
+      "id": "22_edge_all_on",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_all_on.in",
+      "out_file": "cases/22_edge_all_on.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "fully lit 6x6 board solve and click"
+    }
+  ]
+}
