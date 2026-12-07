@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p173_videohighlighter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Config, two clips, aggregate stats and a registry listing."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add clips, build a reel, retune one score and rebuild."
+    },
+    {
+      "id": "03_func_config_echo",
+      "tag": "functional",
+      "in_file": "cases/03_func_config_echo.in",
+      "out_file": "cases/03_func_config_echo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default config visible in STATS then four CONFIG sweeps echoed back."
+    },
+    {
+      "id": "04_func_add_del_counts",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_del_counts.in",
+      "out_file": "cases/04_func_add_del_counts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Insert, delete, reinsert and observe count transitions."
+    },
+    {
+      "id": "05_func_update_shifts_rank",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_shifts_rank.in",
+      "out_file": "cases/05_func_update_shifts_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score updates reorder the priority queue between builds."
+    },
+    {
+      "id": "06_func_build_budget",
+      "tag": "functional",
+      "in_file": "cases/06_func_build_budget.in",
+      "out_file": "cases/06_func_build_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget and max-clip caps truncate the greedy reel."
+    },
+    {
+      "id": "07_func_build_overlap_reject",
+      "tag": "functional",
+      "in_file": "cases/07_func_build_overlap_reject.in",
+      "out_file": "cases/07_func_build_overlap_reject.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overlapping candidates are skipped, freeing budget after a delete."
+    },
+    {
+      "id": "08_func_list_filter_range",
+      "tag": "functional",
+      "in_file": "cases/08_func_list_filter_range.in",
+      "out_file": "cases/08_func_list_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score-range filters including an inverted range."
+    },
+    {
+      "id": "09_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_stack.in",
+      "out_file": "cases/09_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated undo walks the snapshot stack back to the empty registry."
+    },
+    {
+      "id": "10_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_median.in",
+      "out_file": "cases/10_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even and odd medians plus overlap pair counts across deletes."
+    },
+    {
+      "id": "21_func_build_tiebreak_order",
+      "tag": "functional",
+      "in_file": "cases/21_func_build_tiebreak_order.in",
+      "out_file": "cases/21_func_build_tiebreak_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full tie on score, duration and start resolved by ascending id."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exit code zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive limits on target, max clips, score and duration."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero-width clips, negative literals and oversized integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-clip registry then four identical scores."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits the remaining input lines."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Continue on overlap and break on the max-clip guard."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every arity mistake across all commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "22_err_cmd_unknown",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_cmd_unknown.in",
+      "out_file": "cases/22_err_cmd_unknown.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, mixed case aliases and empty lines."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Roughly 620 commands mixing wide inserts, builds and filters."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "480 interleaved mutations, undos, queries and rebuilds."
+    }
+  ]
+}

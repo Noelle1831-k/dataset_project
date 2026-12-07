@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p456_sports_team_performance_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one team, record one game, read stats and rank."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-team workflow with update, list, compare, undo."
+    },
+    {
+      "id": "03_func_crud_teams",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_teams.in",
+      "out_file": "cases/03_func_crud_teams.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Team creation, duplicate rejection and name validation."
+    },
+    {
+      "id": "04_func_game_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/04_func_game_lifecycle.in",
+      "out_file": "cases/04_func_game_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Game create, duplicate guard, update and delete cycle."
+    },
+    {
+      "id": "05_func_stats_report",
+      "tag": "functional",
+      "in_file": "cases/05_func_stats_report.in",
+      "out_file": "cases/05_func_stats_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean floors, rating formula and best-game selection."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking tie-break chain: rating, goals, possession, identifier."
+    },
+    {
+      "id": "07_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_rollback.in",
+      "out_file": "cases/07_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inverse replay across create, update, delete and team removal."
+    },
+    {
+      "id": "08_func_compare_teams",
+      "tag": "functional",
+      "in_file": "cases/08_func_compare_teams.in",
+      "out_file": "cases/08_func_compare_teams.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Head-to-head comparison diffs and verdict branches."
+    },
+    {
+      "id": "09_func_list_order",
+      "tag": "functional",
+      "in_file": "cases/09_func_list_order.in",
+      "out_file": "cases/09_func_list_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Byte-order listing of interleaved identifiers."
+    },
+    {
+      "id": "10_func_bulk_workflow",
+      "tag": "functional",
+      "in_file": "cases/10_func_bulk_workflow.in",
+      "out_file": "cases/10_func_bulk_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state accumulation over many teams and games."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 0/10000 acceptance and one-past rejection."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed, zero-padded, negative and overflow integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, identical aggregates and best-game ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, arity failures and an early QUIT fence."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dense invalid/valid alternation over a long scan loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, identifier, integer and arity errors across verbs."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic commands across eight teams and 320 games."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo/query churn with noise."
+    }
+  ]
+}

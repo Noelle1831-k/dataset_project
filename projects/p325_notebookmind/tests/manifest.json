@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p325_notebookmind",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic creation, ranking, aggregate and substring lookup."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Link weighting, update, undo and statistics workflow."
+    },
+    {
+      "id": "03_func_create_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_update.in",
+      "out_file": "cases/03_func_create_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field plus page-local ranking."
+    },
+    {
+      "id": "04_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_delete_undo.in",
+      "out_file": "cases/04_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete deactivates graph edges; undo restores idea and linkage."
+    },
+    {
+      "id": "05_func_link_rank",
+      "tag": "functional",
+      "in_file": "cases/05_func_link_rank.in",
+      "out_file": "cases/05_func_link_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted inbound link scores and kind filtering."
+    },
+    {
+      "id": "06_func_find",
+      "tag": "functional",
+      "in_file": "cases/06_func_find.in",
+      "out_file": "cases/06_func_find.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-sensitive substring search over label, color and kind."
+    },
+    {
+      "id": "07_func_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats.in",
+      "out_file": "cases/07_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate means, lower median, extrema, colors and kinds."
+    },
+    {
+      "id": "08_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_command.in",
+      "out_file": "cases/08_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-page links and page mutation followed by rollback."
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-score tie break by ascending id and top-k truncation."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full inverse replay of create, update, link and delete."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin exits cleanly with no records."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact lower and upper domain thresholds, with invalid neighbours."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero and negative inputs are rejected without state loss."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record aggregates and exact multi-record score ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard exits, malformed early returns and QUIT short circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continuation, duplicate guard and self-link rejection."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command's arity/type validation followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain and missing-id errors followed by valid recovery and undo."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Six hundred deterministic CRUD/link/query operations at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved creates, updates, links, deletes, undos and scans."
+    },
+    {
+      "id": "21_edge_whitespace",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_whitespace.in",
+      "out_file": "cases/21_edge_whitespace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tabs, repeated spaces, lowercase command and substring search."
+    },
+    {
+      "id": "22_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_alternating.in",
+      "out_file": "cases/22_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating branch outcomes across filters, deletes and undo."
+    }
+  ]
+}
