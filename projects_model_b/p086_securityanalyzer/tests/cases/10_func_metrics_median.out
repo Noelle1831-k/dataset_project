@@ -1,0 +1,35 @@
+OK asset=m01 crit=10
+OK asset=m02 crit=20
+OK asset=m03 crit=30
+OK asset=m04 crit=40
+OK asset=m05 crit=50
+OK asset=m06 crit=60
+OK finding=CVE-M-01 risk=10
+OK finding=CVE-M-02 risk=20
+OK finding=CVE-M-03 risk=30
+OK finding=CVE-M-04 risk=40
+OK finding=CVE-M-05 risk=50
+OK finding=CVE-M-06 risk=100
+OK finding=CVE-M-07 risk=50
+RANK pos=1 id=m06 host=m6.example risk=150 open=2 posture=0
+RANK pos=2 id=m05 host=m5.example risk=50 open=1 posture=50
+RANK pos=3 id=m04 host=m4.example risk=40 open=1 posture=60
+RANK pos=4 id=m03 host=m3.example risk=30 open=1 posture=70
+RANK pos=5 id=m02 host=m2.example risk=20 open=1 posture=80
+RANK pos=6 id=m01 host=m1.example risk=10 open=1 posture=90
+METRICS mean=50 median=30 p90=150 spread=140 outliers=1
+ASSET id=m01 host=m1.example crit=10 open=1 closed=0 risk=10 posture=90 top=CRIT
+ASSET id=m02 host=m2.example crit=20 open=1 closed=0 risk=20 posture=80 top=CRIT
+ASSET id=m03 host=m3.example crit=30 open=1 closed=0 risk=30 posture=70 top=CRIT
+ASSET id=m04 host=m4.example crit=40 open=1 closed=0 risk=40 posture=60 top=CRIT
+ASSET id=m05 host=m5.example crit=50 open=1 closed=0 risk=50 posture=50 top=CRIT
+ASSET id=m06 host=m6.example crit=60 open=2 closed=0 risk=150 posture=0 top=CRIT
+SUMMARY assets=6 findings=7 open=7 total_risk=300
+FINDING asset=m06 cve=CVE-M-06 sev=CRIT cvss=100 status=open risk=100
+FINDING asset=m05 cve=CVE-M-05 sev=CRIT cvss=50 status=open risk=50
+FINDING asset=m06 cve=CVE-M-07 sev=CRIT cvss=50 status=open risk=50
+FINDING asset=m04 cve=CVE-M-04 sev=CRIT cvss=40 status=open risk=40
+FINDING asset=m03 cve=CVE-M-03 sev=CRIT cvss=30 status=open risk=30
+FINDING asset=m02 cve=CVE-M-02 sev=CRIT cvss=20 status=open risk=20
+FINDING asset=m01 cve=CVE-M-01 sev=CRIT cvss=10 status=open risk=10
+FILTER count=7 open=7 risk=300

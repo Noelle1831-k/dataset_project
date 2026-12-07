@@ -1,0 +1,21 @@
+OK REGISTER id=TR180 status=planned estimate_min=18
+ERR NOT_FOUND id=TR181
+ERR NOT_FOUND id=TR181
+ERR CONFLICT id=TR180 reason=not_active
+OK START id=TR180 status=active estimate_min=18
+ERR CONFLICT id=TR180 reason=state
+ERR TYPE key=actual_min
+OK COMPLETE id=TR180 status=done actual_min=25 delta_min=7
+ALERT id=TR180 late_min=7
+ERR CONFLICT id=TR180 reason=state
+ERR CONFLICT id=TR180 reason=completed
+ERR NOT_FOUND id=TR181
+OK REMOVE id=TR180
+OK ROLLBACK steps=3 restored=3
+OK UPDATE id=TR180 estimate_min=23
+FILTER count=1
+TRIP id=TR180 mode=car status=planned distance_m=6000 base_min=4 traffic_bps=0 wait_min=7 estimate_min=23 actual_min=NA
+REPORT trips=1 planned=1 active=0 done=0 total_distance_m=6000 avg_distance_m=6000 total_estimate_min=23 avg_estimate_min=23 total_actual_min=0 avg_actual_min=0 late=0
+ERR CONFLICT id=TR180 reason=exists
+ERR RANGE key=steps
+ERR ARG key=extra

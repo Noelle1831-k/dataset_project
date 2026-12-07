@@ -1,0 +1,13 @@
+REGISTER id=d1 priority=1 effort=1 deadline=30 category=ok
+REGISTER id=d2 priority=9 effort=10 deadline=10 category=ok
+UPDATE id=d2 priority=6
+UPDATE id=missing effort=50
+REMOVE id=missing
+ROLLBACK steps=999
+ROLLBACK steps=-1
+ROLLBACK steps=abc
+FILTER min_deadline=-2
+REGISTER id=d3 priority=5 effort=600 deadline=1 category=ok
+REPORT
+LEADERBOARD k=3
+EXIT

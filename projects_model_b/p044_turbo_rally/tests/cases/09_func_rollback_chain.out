@@ -1,0 +1,21 @@
+OK REGISTER id=RB class=rally
+OK TUNE id=RB grip=70 power=65 mass=45 durability=70 tunes=1
+OK RUN id=RB stage=1 weather=dry status=finished time_ms=71429 wear=20
+OK REGISTER id=RC class=rally
+OK RUN id=RC stage=1 weather=wet status=finished time_ms=76466 wear=25
+RESULT count=2 total=2
+ROW id=RB class=rally stage=1 weather=dry status=finished time_ms=71429 wear=20
+ROW id=RC class=rally stage=1 weather=wet status=finished time_ms=76466 wear=25
+OK ROLLBACK depth=3
+REPORT id=RB name=RB class=rally grip=70 power=65 mass=45 durability=70 tunes=1
+STATS id=RB attempts=1 finishes=1 dnfs=0 best_ms=71429 mean_ms=71429 median_ms=71429 p90_ms=71429 spread_ms=0 outliers=0
+LEADERBOARD stage=1 entries=1
+RANK rank=1 id=RB time_ms=71429
+OK ROLLBACK depth=2
+REPORT id=RB name=RB class=rally grip=70 power=65 mass=45 durability=70 tunes=1
+STATS id=RB attempts=0 finishes=0 dnfs=0 best_ms=0 mean_ms=0 median_ms=0 p90_ms=0 spread_ms=0 outliers=0
+OK ROLLBACK depth=1
+REPORT id=RB name=RB class=rally grip=60 power=65 mass=45 durability=70 tunes=0
+STATS id=RB attempts=0 finishes=0 dnfs=0 best_ms=0 mean_ms=0 median_ms=0 p90_ms=0 spread_ms=0 outliers=0
+OK ROLLBACK depth=0
+RESULT count=0 total=0

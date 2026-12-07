@@ -1,0 +1,17 @@
+REGISTER id=z1 host=z1.example crit=0
+REGISTER id=z2 host=z2.example crit=100
+FINDING asset=z1 cve=CVE-Z-01 sev=LOW cvss=0
+FINDING asset=z1 cve=CVE-Z-02 sev=LOW cvss=1
+FINDING asset=z1 cve=CVE-Z-10 sev=CRIT cvss=100
+FINDING asset=z1 cve=CVE-Z-11 sev=CRIT cvss=100
+FINDING asset=z1 cve=CVE-Z-12 sev=CRIT cvss=100
+FINDING asset=z1 cve=CVE-Z-13 sev=CRIT cvss=100
+FINDING asset=z1 cve=CVE-Z-14 sev=CRIT cvss=100
+REPORT
+REPORT asset=z1
+FINDING asset=z2 cve=CVE-Z-N1 sev=MED cvss=-5
+FINDING asset=z2 cve=CVE-Z-N2 sev=MED cvss=101
+FINDING asset=z2 cve=CVE-Z-00 sev=MED cvss=0
+FILTER asset=z1 sev=CRIT
+LEADERBOARD
+REPORT asset=z2

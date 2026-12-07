@@ -1,0 +1,23 @@
+OK asset=solo crit=100
+OK finding=CVE-S-01 risk=100
+ASSET id=solo host=solo.example crit=100 open=1 closed=0 risk=100 posture=0 top=CRIT
+FINDING asset=solo cve=CVE-S-01 sev=CRIT cvss=100 status=open risk=100
+SUMMARY findings=1 open=1 risk=100
+RANK pos=1 id=solo host=solo.example risk=100 open=1 posture=0
+METRICS mean=100 median=100 p90=100 spread=0 outliers=0
+OK asset=twin_a crit=40
+OK asset=twin_b crit=40
+OK finding=CVE-T-A risk=45
+OK finding=CVE-T-B risk=45
+RANK pos=1 id=solo host=solo.example risk=100 open=1 posture=0
+RANK pos=2 id=twin_a host=twin.example risk=45 open=1 posture=55
+RANK pos=3 id=twin_b host=twin.example risk=45 open=1 posture=55
+METRICS mean=63 median=45 p90=100 spread=55 outliers=0
+FINDING asset=solo cve=CVE-S-01 sev=CRIT cvss=100 status=open risk=100
+FINDING asset=twin_b cve=CVE-T-B sev=MED cvss=100 status=open risk=45
+FINDING asset=twin_a cve=CVE-T-A sev=HIGH cvss=60 status=open risk=45
+FILTER count=3 open=3 risk=190
+ASSET id=solo host=solo.example crit=100 open=1 closed=0 risk=100 posture=0 top=CRIT
+ASSET id=twin_a host=twin.example crit=40 open=1 closed=0 risk=45 posture=55 top=HIGH
+ASSET id=twin_b host=twin.example crit=40 open=1 closed=0 risk=45 posture=55 top=MED
+SUMMARY assets=3 findings=3 open=3 total_risk=190

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p311_transportation_time_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, start, complete and filter one walk trip."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-trip workflow with update, query and rollback."
+    },
+    {
+      "id": "03_func_modes",
+      "tag": "functional",
+      "in_file": "cases/03_func_modes.in",
+      "out_file": "cases/03_func_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register all five travel modes and rank estimates."
+    },
+    {
+      "id": "04_func_update_reestimate",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_reestimate.in",
+      "out_file": "cases/04_func_update_reestimate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained updates recompute estimates and roll back."
+    },
+    {
+      "id": "05_func_lifecycle_alerts",
+      "tag": "functional",
+      "in_file": "cases/05_func_lifecycle_alerts.in",
+      "out_file": "cases/05_func_lifecycle_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact, late and one-minute-late completion alerts."
+    },
+    {
+      "id": "06_func_remove_restore",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_restore.in",
+      "out_file": "cases/06_func_remove_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal is reversible through journal replay."
+    },
+    {
+      "id": "07_func_filter_matrix",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_matrix.in",
+      "out_file": "cases/07_func_filter_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate combinations across mode, status and distance."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback chains restore lifecycle and deletion states."
+    },
+    {
+      "id": "09_func_report_rollup",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_rollup.in",
+      "out_file": "cases/09_func_report_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Report totals and averages after completion and removal."
+    },
+    {
+      "id": "10_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_sort_ties.in",
+      "out_file": "cases/10_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Primary ties break by ascending identifier in both orders."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state report, filter and rollback guards."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero/one distance and 0/9999/10000 basis-point boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and maximum fields, negative rejection and recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row limit and ascending-id tie breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty query and QUIT short-circuit trailing input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rejected guards followed by valid alternating queries."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown command, malformed tokens, missing/duplicate and typed arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lifecycle conflicts, missing ids and rollback recovery without exit."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "250 registrations, 150 starts, 120 completions and rollback batches."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registrations, updates, removals and rollbacks interleaved for 560+ commands."
+    }
+  ]
+}

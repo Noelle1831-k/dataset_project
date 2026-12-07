@@ -1,0 +1,17 @@
+OK REGISTER id=q1 score=6490
+OK REGISTER id=q2 score=2165
+OK UPDATE id=q1 score=6520
+TASK id=q1 priority=5 effort=200 deadline=3 category=focus score=6520
+TASK id=q2 priority=2 effort=15 deadline=28 category=admin score=2165
+FILTER count=2
+RANK 1 id=q1 score=6520 priority=5 deadline=3
+LEADERBOARD count=1
+REPORT count=2 total_effort=215 mean_effort=107 median_effort=107 p90_effort=200 urgent=1 top_category=admin
+OK REMOVE id=q2
+OK ROLLBACK steps=1 version=3 count=2
+TASK id=q2 priority=2 effort=15 deadline=28 category=admin score=2165
+FILTER count=1
+OK UPDATE id=q1 score=5670
+RANK 1 id=q1 score=5670 priority=5 deadline=20
+RANK 2 id=q2 score=2165 priority=2 deadline=28
+LEADERBOARD count=2

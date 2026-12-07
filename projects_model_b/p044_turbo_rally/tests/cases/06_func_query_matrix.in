@@ -1,0 +1,17 @@
+REGISTER id=QB class=buggy durability=100
+REGISTER id=QT class=truck durability=100
+REGISTER id=QR class=rally durability=100
+REGISTER id=QX class=buggy durability=1
+RUN id=QB stage=1 weather=dry surface=2
+RUN id=QB stage=2 weather=wet surface=3
+RUN id=QT stage=1 weather=mud surface=4
+RUN id=QR stage=1 weather=snow surface=1
+RUN id=QR stage=2 weather=dry surface=1
+RUN id=QX stage=3 weather=dry surface=5
+QUERY class=buggy
+QUERY class=buggy status=dnf
+QUERY stage=1 sort=time
+QUERY weather=dry sort=stage order=asc
+QUERY min_time=60000 max_time=75000 sort=class
+QUERY sort=time order=desc limit=3
+QUIT

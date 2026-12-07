@@ -1,0 +1,12 @@
+REGISTER id=q1 priority=5 effort=90 deadline=3 category=focus
+REGISTER id=q2 priority=2 effort=15 deadline=28 category=admin
+UPDATE id=q1 effort=200
+FILTER sort=score order=desc
+LEADERBOARD k=1
+REPORT
+REMOVE id=q2
+ROLLBACK steps=1
+FILTER category=admin
+UPDATE id=q1 deadline=20
+LEADERBOARD k=2
+EXIT

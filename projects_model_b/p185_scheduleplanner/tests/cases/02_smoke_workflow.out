@@ -1,0 +1,12 @@
+OK REGISTER id=A2 score=3120
+OK UPDATE id=A2 score=5450
+OK REGISTER id=B2 score=6620
+TASK id=A2 priority=4 effort=50 deadline=3 category=home score=5450
+FILTER count=1
+OK REMOVE id=A2
+REPORT count=1 total_effort=600 mean_effort=600 median_effort=600 p90_effort=600 urgent=1 top_category=deep
+OK ROLLBACK steps=1 version=3 count=2
+REPORT count=2 total_effort=650 mean_effort=325 median_effort=325 p90_effort=600 urgent=2 top_category=deep
+RANK 1 id=B2 score=6620 priority=5 deadline=1
+RANK 2 id=A2 score=5450 priority=4 deadline=3
+LEADERBOARD count=2

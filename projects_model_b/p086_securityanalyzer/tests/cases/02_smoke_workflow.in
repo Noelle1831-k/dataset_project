@@ -1,0 +1,11 @@
+REGISTER id=db01 host=db.example crit=90
+REGISTER id=app01 host=app.example
+FINDING asset=db01 cve=CVE-2023-1111 sev=CRIT cvss=95
+FINDING asset=db01 cve=CVE-2023-2222 sev=MED cvss=55
+FINDING asset=app01 cve=CVE-2023-3333 sev=LOW cvss=30
+PATCH asset=db01 cve=CVE-2023-1111
+FILTER asset=db01
+REPORT
+ROLLBACK n=2
+REPORT
+EXIT

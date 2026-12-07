@@ -1,0 +1,18 @@
+REGISTER id=TR120 mode=walk distance_m=0 base_min=0 traffic_bps=0 wait_min=0
+REGISTER id=TR121 mode=walk distance_m=1 base_min=0 traffic_bps=0 wait_min=0
+REGISTER id=TR122 mode=car distance_m=100 base_min=0 traffic_bps=0 wait_min=0
+REGISTER id=TR123 mode=car distance_m=100 base_min=0 traffic_bps=9999 wait_min=0
+REGISTER id=TR124 mode=car distance_m=100 base_min=0 traffic_bps=10000 wait_min=0
+START id=TR120
+COMPLETE id=TR120 actual_min=0
+START id=TR121
+COMPLETE id=TR121 actual_min=1
+START id=TR122
+COMPLETE id=TR122 actual_min=1
+START id=TR123
+COMPLETE id=TR123 actual_min=2
+FILTER min_distance_m=0 max_distance_m=1 sort=distance
+FILTER min_distance_m=100 max_distance_m=100 sort=estimate order=desc limit=3
+FILTER sort=actual order=asc limit=1
+REPORT
+EXIT

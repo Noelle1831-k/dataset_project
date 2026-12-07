@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p086_securityanalyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single asset register/finding/report path"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two assets, patch and rollback round trip"
+    },
+    {
+      "id": "03_func_register_bounds",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_bounds.in",
+      "out_file": "cases/03_func_register_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "crit bounds, id charset and duplicate asset"
+    },
+    {
+      "id": "04_func_findings_matrix",
+      "tag": "functional",
+      "in_file": "cases/04_func_findings_matrix.in",
+      "out_file": "cases/04_func_findings_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all severities against cvss 0/25/50/100"
+    },
+    {
+      "id": "05_func_patch_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/05_func_patch_lifecycle.in",
+      "out_file": "cases/05_func_patch_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "patch, re-patch refusal and open/closed views"
+    },
+    {
+      "id": "06_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_predicates.in",
+      "out_file": "cases/06_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "combined severity, asset, status and cvss predicates"
+    },
+    {
+      "id": "07_func_report_rollup",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_rollup.in",
+      "out_file": "cases/07_func_report_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-asset rollup totals and scoped report"
+    },
+    {
+      "id": "08_func_leaderboard_order",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_order.in",
+      "out_file": "cases/08_func_leaderboard_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "risk then open then id ordering with n caps"
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained rollback of patch, finding and register"
+    },
+    {
+      "id": "10_func_metrics_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_metrics_median.in",
+      "out_file": "cases/10_func_metrics_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean, lower median, p90 and outlier rollup"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty state queries and blank line handling"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact cvss_min, n and rollback boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative, overflow risk and posture clamp"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single asset plus tied risk ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses, EXIT args and QUIT stop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "predicate continue paths and n=1 truncation"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, arg and range failures with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate, state, missing id and rollback recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 command scale run over 40 assets"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn, rollback and query cycles"
+    }
+  ]
+}

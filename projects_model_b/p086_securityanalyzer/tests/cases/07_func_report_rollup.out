@@ -1,0 +1,24 @@
+OK asset=r01 crit=20
+OK asset=r02 crit=95
+OK asset=r03 crit=50
+OK finding=CVE-R-01 risk=27
+OK finding=CVE-R-02 risk=100
+OK finding=CVE-R-03 risk=60
+OK finding=CVE-R-04 risk=7
+OK closed=CVE-R-02
+ASSET id=r01 host=roll1.example crit=20 open=1 closed=0 risk=27 posture=73 top=MED
+ASSET id=r02 host=roll2.example crit=95 open=1 closed=1 risk=60 posture=40 top=HIGH
+ASSET id=r03 host=roll3.example crit=50 open=1 closed=0 risk=7 posture=93 top=LOW
+SUMMARY assets=3 findings=4 open=3 total_risk=94
+ASSET id=r02 host=roll2.example crit=95 open=1 closed=1 risk=60 posture=40 top=HIGH
+FINDING asset=r02 cve=CVE-R-02 sev=CRIT cvss=100 status=closed risk=100
+FINDING asset=r02 cve=CVE-R-03 sev=HIGH cvss=80 status=open risk=60
+SUMMARY findings=2 open=1 risk=60
+FINDING asset=r02 cve=CVE-R-02 sev=CRIT cvss=100 status=closed risk=100
+FINDING asset=r02 cve=CVE-R-03 sev=HIGH cvss=80 status=open risk=60
+FINDING asset=r01 cve=CVE-R-01 sev=MED cvss=60 status=open risk=27
+FINDING asset=r03 cve=CVE-R-04 sev=LOW cvss=35 status=open risk=7
+FILTER count=4 open=3 risk=194
+RANK pos=1 id=r02 host=roll2.example risk=60 open=1 posture=40
+RANK pos=2 id=r01 host=roll1.example risk=27 open=1 posture=73
+METRICS mean=43 median=27 p90=60 spread=33 outliers=0

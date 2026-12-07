@@ -1,0 +1,13 @@
+FILTER limit=1
+REGISTER id=TR14C mode=car distance_m=6000 base_min=4 traffic_bps=0 wait_min=2
+REGISTER id=TR14A mode=car distance_m=6000 base_min=4 traffic_bps=0 wait_min=2
+REGISTER id=TR14B mode=car distance_m=6000 base_min=4 traffic_bps=0 wait_min=2
+REGISTER id=TR14S mode=walk distance_m=300 base_min=1 traffic_bps=0 wait_min=0
+FILTER sort=estimate order=desc limit=2
+START id=TR14A
+START id=TR14B
+COMPLETE id=TR14A actual_min=20
+COMPLETE id=TR14B actual_min=20
+FILTER sort=actual order=desc limit=3
+REPORT
+EXIT

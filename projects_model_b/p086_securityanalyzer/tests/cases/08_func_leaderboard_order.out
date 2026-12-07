@@ -1,0 +1,26 @@
+OK asset=a_high crit=10
+OK asset=b_high crit=90
+OK asset=c_tie crit=50
+OK asset=d_tie crit=50
+OK finding=CVE-LB-01 risk=60
+OK finding=CVE-LB-02 risk=45
+OK finding=CVE-LB-03 risk=15
+OK finding=CVE-LB-04 risk=60
+OK finding=CVE-LB-05 risk=60
+RANK pos=1 id=b_high host=lb2.example risk=60 open=2 posture=40
+METRICS mean=60 median=60 p90=60 spread=0 outliers=0
+RANK pos=1 id=b_high host=lb2.example risk=60 open=2 posture=40
+RANK pos=2 id=a_high host=lb1.example risk=60 open=1 posture=40
+RANK pos=3 id=c_tie host=lb3.example risk=60 open=1 posture=40
+RANK pos=4 id=d_tie host=lb4.example risk=60 open=1 posture=40
+METRICS mean=60 median=60 p90=60 spread=0 outliers=0
+RANK pos=1 id=b_high host=lb2.example risk=60 open=2 posture=40
+RANK pos=2 id=a_high host=lb1.example risk=60 open=1 posture=40
+RANK pos=3 id=c_tie host=lb3.example risk=60 open=1 posture=40
+RANK pos=4 id=d_tie host=lb4.example risk=60 open=1 posture=40
+METRICS mean=60 median=60 p90=60 spread=0 outliers=0
+ASSET id=a_high host=lb1.example crit=10 open=1 closed=0 risk=60 posture=40 top=CRIT
+ASSET id=b_high host=lb2.example crit=90 open=2 closed=0 risk=60 posture=40 top=CRIT
+ASSET id=c_tie host=lb3.example crit=50 open=1 closed=0 risk=60 posture=40 top=CRIT
+ASSET id=d_tie host=lb4.example crit=50 open=1 closed=0 risk=60 posture=40 top=HIGH
+SUMMARY assets=4 findings=5 open=5 total_risk=240

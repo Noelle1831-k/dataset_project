@@ -1,0 +1,16 @@
+OK REGISTER id=c1 score=2060
+OK REGISTER id=c2 score=3120
+OK UPDATE id=c1 score=6060
+OK REMOVE id=c2
+OK ROLLBACK steps=2 version=2 count=2
+TASK id=c1 priority=1 effort=10 deadline=10 category=a score=2060
+TASK id=c2 priority=2 effort=20 deadline=9 category=b score=3120
+FILTER count=2
+REPORT count=2 total_effort=30 mean_effort=15 median_effort=15 p90_effort=20 urgent=0 top_category=a
+OK REGISTER id=c3 score=5460
+OK REMOVE id=c3
+OK ROLLBACK steps=1 version=3 count=3
+TASK id=c1 priority=1 effort=10 deadline=10 category=a score=2060
+TASK id=c2 priority=2 effort=20 deadline=9 category=b score=3120
+TASK id=c3 priority=4 effort=60 deadline=3 category=c score=5460
+FILTER count=3

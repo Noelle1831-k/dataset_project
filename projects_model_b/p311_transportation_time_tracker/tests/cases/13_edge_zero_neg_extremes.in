@@ -1,0 +1,12 @@
+REGISTER id=TR130 mode=train distance_m=0 base_min=0 traffic_bps=10000 wait_min=0
+REGISTER id=TR131 mode=train distance_m=1000000 base_min=1440 traffic_bps=10000 wait_min=1440
+REGISTER id=TR132 mode=walk distance_m=-1 base_min=0 traffic_bps=0 wait_min=0
+START id=TR130
+COMPLETE id=TR130 actual_min=0
+START id=TR131
+COMPLETE id=TR131 actual_min=-1
+COMPLETE id=TR131 actual_min=10000
+FILTER min_distance_m=-1
+FILTER min_distance_m=0 max_distance_m=0
+REPORT
+EXIT

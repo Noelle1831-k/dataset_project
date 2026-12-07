@@ -1,0 +1,17 @@
+OK REGISTER id=TR060A status=planned estimate_min=13
+OK REGISTER id=TR060B status=planned estimate_min=23
+OK REGISTER id=TR060C status=planned estimate_min=44
+OK START id=TR060A status=active estimate_min=13
+OK COMPLETE id=TR060A status=done actual_min=15 delta_min=2
+ALERT id=TR060A late_min=2
+OK REMOVE id=TR060B
+OK REMOVE id=TR060A
+FILTER count=1
+TRIP id=TR060C mode=car status=planned distance_m=15000 base_min=6 traffic_bps=1000 wait_min=5 estimate_min=44 actual_min=NA
+REPORT trips=1 planned=1 active=0 done=0 total_distance_m=15000 avg_distance_m=15000 total_estimate_min=44 avg_estimate_min=44 total_actual_min=0 avg_actual_min=0 late=0
+OK ROLLBACK steps=2 restored=2
+FILTER count=3
+TRIP id=TR060A mode=walk status=done distance_m=800 base_min=2 traffic_bps=0 wait_min=1 estimate_min=13 actual_min=15
+TRIP id=TR060B mode=bike status=planned distance_m=4000 base_min=4 traffic_bps=0 wait_min=3 estimate_min=23 actual_min=NA
+TRIP id=TR060C mode=car status=planned distance_m=15000 base_min=6 traffic_bps=1000 wait_min=5 estimate_min=44 actual_min=NA
+REPORT trips=3 planned=2 active=0 done=1 total_distance_m=19800 avg_distance_m=6600 total_estimate_min=80 avg_estimate_min=26 total_actual_min=15 avg_actual_min=15 late=1

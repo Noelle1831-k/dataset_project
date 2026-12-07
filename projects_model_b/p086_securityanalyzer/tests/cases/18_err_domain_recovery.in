@@ -1,0 +1,15 @@
+REGISTER id=d1 host=domain1.example crit=50
+FINDING asset=d1 cve=CVE-D-01 sev=MED cvss=50
+FINDING asset=d1 cve=CVE-D-01 sev=HIGH cvss=80
+PATCH asset=d1 cve=CVE-D-01
+PATCH asset=d1 cve=CVE-D-01
+PATCH asset=d1 cve=CVE-D-99
+PATCH asset=ghost cve=CVE-D-01
+FILTER asset=ghost
+ROLLBACK n=99
+REPORT asset=ghost
+FINDING asset=d1 cve=CVE-D-02 sev=LOW cvss=5
+REPORT asset=d1
+ROLLBACK n=2
+REPORT asset=d1
+LEADERBOARD n=2

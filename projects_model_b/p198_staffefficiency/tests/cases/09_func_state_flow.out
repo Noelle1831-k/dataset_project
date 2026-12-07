@@ -1,0 +1,14 @@
+OK HIRE id=x role=eng skill=40 morale=70 load=0 eff=5200
+OK HIRE id=y role=sales skill=95 morale=70 load=0 eff=8500
+OK ASSIGN id=x units=45 load=45 eff=4075 status=ACTIVE
+OK ASSIGN id=y units=75 load=75 eff=6625 status=ACTIVE
+OK FEEDBACK id=x delta=-20 morale=50 eff=3275
+OK TRAIN id=y gain=5 skill=100 load=80 eff=6800
+LIST count=1
+ITEM rank=1 id=y role=sales eff=6800
+DETAIL id=y role=sales skill=100 morale=70 load=80 eff=6800 band=STRONG
+STATS count=2 avg_eff=5037 median_eff=6800 max_eff=6800 min_eff=3275 high_load=1 low_morale=0
+OK ROLLBACK steps=2 restored=2 employees=2
+LIST count=2
+ITEM rank=1 id=y role=sales eff=6625
+ITEM rank=2 id=x role=eng eff=4075

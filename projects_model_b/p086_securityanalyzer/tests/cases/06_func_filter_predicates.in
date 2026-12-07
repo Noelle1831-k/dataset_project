@@ -1,0 +1,14 @@
+REGISTER id=f01 host=filter1.example crit=40
+REGISTER id=f02 host=filter2.example crit=80
+FINDING asset=f01 cve=CVE-F-01 sev=LOW cvss=10
+FINDING asset=f01 cve=CVE-F-02 sev=HIGH cvss=70
+FINDING asset=f02 cve=CVE-F-03 sev=CRIT cvss=70
+FINDING asset=f02 cve=CVE-F-04 sev=MED cvss=40
+FINDING asset=f02 cve=CVE-F-05 sev=HIGH cvss=90
+PATCH asset=f02 cve=CVE-F-03
+FILTER sev=HIGH
+FILTER cvss_min=70
+FILTER asset=f02 status=open
+FILTER sev=CRIT
+FILTER status=closed sev=CRIT
+FILTER asset=f01 cvss_min=11

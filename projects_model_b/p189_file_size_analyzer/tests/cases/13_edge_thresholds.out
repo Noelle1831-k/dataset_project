@@ -1,0 +1,14 @@
+OK REGISTER id=1
+OK REGISTER id=2
+OK REGISTER id=3
+FILTER count=1
+ROW id=2 path=/b size=100 category=docs
+FILTER count=1
+ROW id=1 path=/a size=0 category=docs
+FILTER count=1
+ROW id=3 path=/c size=200 category=docs
+OK UPDATE id=1
+FILTER count=2
+ROW id=1 path=/a size=100 category=docs
+ROW id=2 path=/b size=100 category=docs
+REPORT count=3 total=400 mean=133 median=100 p90=200 max=200

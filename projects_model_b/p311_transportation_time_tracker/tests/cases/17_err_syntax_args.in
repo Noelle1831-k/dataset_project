@@ -1,0 +1,14 @@
+BOGUS flag=1
+REGISTER id=TR170
+REGISTER id=TR170 id=TR170
+REGISTER id=TR170 mode=walk distance_m=abc base_min=1 traffic_bps=0 wait_min=0
+REGISTER id=TR171 mode=boat distance_m=100 base_min=1 traffic_bps=0 wait_min=0
+REGISTER id=TR172 mode=walk distance_m=100 base_min=1 traffic_bps=0 wait_min=0 colour=red
+REGISTER id=TR171 mode=walk distance_m=100 base_min=1 traffic_bps=0 wait_min=0
+FILTER limit=101
+FILTER sort=colour
+ROLLBACK
+REGISTER id=TR170 mode=bike distance_m=2500 base_min=2 traffic_bps=0 wait_min=1
+FILTER sort=id
+REPORT
+EXIT

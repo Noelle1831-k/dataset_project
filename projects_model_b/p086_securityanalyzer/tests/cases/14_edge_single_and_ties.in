@@ -1,0 +1,11 @@
+REGISTER id=solo host=solo.example crit=100
+FINDING asset=solo cve=CVE-S-01 sev=CRIT cvss=100
+REPORT asset=solo
+LEADERBOARD n=1
+REGISTER id=twin_a host=twin.example crit=40
+REGISTER id=twin_b host=twin.example crit=40
+FINDING asset=twin_a cve=CVE-T-A sev=HIGH cvss=60
+FINDING asset=twin_b cve=CVE-T-B sev=MED cvss=100
+LEADERBOARD n=3
+FILTER cvss_min=60
+REPORT

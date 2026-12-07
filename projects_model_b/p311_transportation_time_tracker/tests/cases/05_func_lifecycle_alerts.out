@@ -1,0 +1,16 @@
+OK REGISTER id=TR050A status=planned estimate_min=17
+OK START id=TR050A status=active estimate_min=17
+OK REGISTER id=TR050B status=planned estimate_min=20
+OK START id=TR050B status=active estimate_min=20
+OK REGISTER id=TR050C status=planned estimate_min=16
+OK START id=TR050C status=active estimate_min=16
+OK COMPLETE id=TR050A status=done actual_min=17 delta_min=0
+OK COMPLETE id=TR050B status=done actual_min=27 delta_min=7
+ALERT id=TR050B late_min=7
+OK COMPLETE id=TR050C status=done actual_min=17 delta_min=1
+ALERT id=TR050C late_min=1
+FILTER count=3
+TRIP id=TR050B mode=car status=done distance_m=6000 base_min=3 traffic_bps=2000 wait_min=2 estimate_min=20 actual_min=27
+TRIP id=TR050A mode=walk status=done distance_m=1000 base_min=3 traffic_bps=0 wait_min=2 estimate_min=17 actual_min=17
+TRIP id=TR050C mode=bus status=done distance_m=3000 base_min=3 traffic_bps=2000 wait_min=2 estimate_min=16 actual_min=17
+REPORT trips=3 planned=0 active=0 done=3 total_distance_m=10000 avg_distance_m=3333 total_estimate_min=53 avg_estimate_min=17 total_actual_min=61 avg_actual_min=20 late=2

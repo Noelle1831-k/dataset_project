@@ -1,0 +1,13 @@
+OK REGISTER id=TR130 status=planned estimate_min=0
+OK REGISTER id=TR131 status=planned estimate_min=3880
+ERR RANGE key=distance_m
+OK START id=TR130 status=active estimate_min=0
+OK COMPLETE id=TR130 status=done actual_min=0 delta_min=0
+OK START id=TR131 status=active estimate_min=3880
+ERR RANGE key=actual_min
+OK COMPLETE id=TR131 status=done actual_min=10000 delta_min=6120
+ALERT id=TR131 late_min=6120
+ERR RANGE key=min_distance_m
+FILTER count=1
+TRIP id=TR130 mode=train status=done distance_m=0 base_min=0 traffic_bps=10000 wait_min=0 estimate_min=0 actual_min=0
+REPORT trips=2 planned=0 active=0 done=2 total_distance_m=1000000 avg_distance_m=500000 total_estimate_min=3880 avg_estimate_min=1940 total_actual_min=10000 avg_actual_min=5000 late=1

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p044_turbo_rally",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic registration, one stage run, query and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Workflow through mutation, race and undo; EOF exit."
+    },
+    {
+      "id": "03_func_register_models",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_models.in",
+      "out_file": "cases/03_func_register_models.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Vehicle defaults plus class and attribute extremes."
+    },
+    {
+      "id": "04_func_tuning_bounds",
+      "tag": "functional",
+      "in_file": "cases/04_func_tuning_bounds.in",
+      "out_file": "cases/04_func_tuning_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed deltas, all attributes and exact tuning bounds."
+    },
+    {
+      "id": "05_func_weather_physics",
+      "tag": "functional",
+      "in_file": "cases/05_func_weather_physics.in",
+      "out_file": "cases/05_func_weather_physics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weather penalties, surface scaling and class costs."
+    },
+    {
+      "id": "06_func_query_matrix",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_matrix.in",
+      "out_file": "cases/06_func_query_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every filter predicate and several multi-key orderings."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Best-per-vehicle ranking and identifier tie break."
+    },
+    {
+      "id": "08_func_report_statistics",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_statistics.in",
+      "out_file": "cases/08_func_report_statistics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, p90 and DNF-aware report statistics."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshots and replay across a five-step transaction chain."
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State transitions shared by tune, run, query, rank and undo."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry, empty filters and ignored blank lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wear equal-to, just-over and just-under durability."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative deltas at both attribute extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single vehicle repetition and exact identifier tie resolution."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Normal early exit must suppress all trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop guards, case folding, blank-line continue and EXIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys and unknown arguments recover cleanly."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain, range and query errors followed by state-preserving valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "610-command deterministic mixed read/write scale workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved tuning, racing, queries and rollback churn."
+    }
+  ]
+}

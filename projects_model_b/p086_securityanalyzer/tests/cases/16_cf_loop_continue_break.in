@@ -1,0 +1,18 @@
+REGISTER id=c1 host=loop1.example crit=30
+REGISTER id=c2 host=loop2.example crit=60
+FINDING asset=c1 cve=CVE-C-00 sev=LOW cvss=0
+FINDING asset=c2 cve=CVE-C-01 sev=MED cvss=13
+FINDING asset=c1 cve=CVE-C-02 sev=HIGH cvss=26
+FINDING asset=c2 cve=CVE-C-03 sev=CRIT cvss=39
+FINDING asset=c1 cve=CVE-C-04 sev=LOW cvss=52
+FINDING asset=c2 cve=CVE-C-05 sev=MED cvss=65
+FINDING asset=c1 cve=CVE-C-06 sev=HIGH cvss=78
+FINDING asset=c2 cve=CVE-C-07 sev=CRIT cvss=91
+PATCH asset=c2 cve=CVE-C-01
+FILTER status=open cvss_min=40
+FILTER asset=c1 status=closed
+FILTER sev=LOW
+LEADERBOARD n=1
+REPORT
+ROLLBACK n=8
+REPORT

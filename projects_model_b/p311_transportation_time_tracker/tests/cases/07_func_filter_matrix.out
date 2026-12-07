@@ -1,0 +1,26 @@
+OK REGISTER id=TR070A status=planned estimate_min=6
+OK REGISTER id=TR070B status=planned estimate_min=19
+OK REGISTER id=TR070C status=planned estimate_min=10
+OK REGISTER id=TR070D status=planned estimate_min=20
+OK REGISTER id=TR070E status=planned estimate_min=63
+OK REGISTER id=TR070F status=planned estimate_min=39
+OK START id=TR070A status=active estimate_min=6
+OK START id=TR070B status=active estimate_min=19
+OK START id=TR070F status=active estimate_min=39
+OK COMPLETE id=TR070A status=done actual_min=8 delta_min=2
+ALERT id=TR070A late_min=2
+OK COMPLETE id=TR070B status=done actual_min=30 delta_min=11
+ALERT id=TR070B late_min=11
+FILTER count=3
+TRIP id=TR070B mode=car status=done distance_m=7000 base_min=2 traffic_bps=1000 wait_min=1 estimate_min=19 actual_min=30
+TRIP id=TR070C mode=car status=planned distance_m=3000 base_min=2 traffic_bps=1000 wait_min=1 estimate_min=10 actual_min=NA
+TRIP id=TR070A mode=car status=done distance_m=1000 base_min=2 traffic_bps=1000 wait_min=1 estimate_min=6 actual_min=8
+ERR SYNTAX token=asc
+FILTER count=4
+TRIP id=TR070D mode=bus status=planned distance_m=5000 base_min=2 traffic_bps=1000 wait_min=1 estimate_min=20 actual_min=NA
+TRIP id=TR070E mode=walk status=planned distance_m=5000 base_min=2 traffic_bps=0 wait_min=1 estimate_min=63 actual_min=NA
+TRIP id=TR070B mode=car status=done distance_m=7000 base_min=2 traffic_bps=1000 wait_min=1 estimate_min=19 actual_min=30
+TRIP id=TR070F mode=bike status=active distance_m=9000 base_min=2 traffic_bps=0 wait_min=1 estimate_min=39 actual_min=NA
+FILTER count=1
+TRIP id=TR070B mode=car status=done distance_m=7000 base_min=2 traffic_bps=1000 wait_min=1 estimate_min=19 actual_min=30
+REPORT trips=6 planned=3 active=1 done=2 total_distance_m=30000 avg_distance_m=5000 total_estimate_min=157 avg_estimate_min=26 total_actual_min=38 avg_actual_min=19 late=2

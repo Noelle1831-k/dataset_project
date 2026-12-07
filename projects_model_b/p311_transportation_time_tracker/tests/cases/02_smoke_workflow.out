@@ -1,0 +1,13 @@
+OK REGISTER id=TR002A status=planned estimate_min=19
+OK REGISTER id=TR002B status=planned estimate_min=32
+OK UPDATE id=TR002B estimate_min=36
+OK START id=TR002A status=active estimate_min=19
+OK COMPLETE id=TR002A status=done actual_min=20 delta_min=1
+ALERT id=TR002A late_min=1
+FILTER count=1
+TRIP id=TR002A mode=bike status=done distance_m=3600 base_min=3 traffic_bps=0 wait_min=1 estimate_min=19 actual_min=20
+OK ROLLBACK steps=2 restored=2
+FILTER count=2
+TRIP id=TR002A mode=bike status=planned distance_m=3600 base_min=3 traffic_bps=0 wait_min=1 estimate_min=19 actual_min=NA
+TRIP id=TR002B mode=car status=planned distance_m=9000 base_min=5 traffic_bps=2500 wait_min=8 estimate_min=36 actual_min=NA
+REPORT trips=2 planned=2 active=0 done=0 total_distance_m=12600 avg_distance_m=6300 total_estimate_min=55 avg_estimate_min=27 total_actual_min=0 avg_actual_min=0 late=0

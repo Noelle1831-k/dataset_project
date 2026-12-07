@@ -1,0 +1,13 @@
+OK REGISTER id=R1 score=3090
+OK REGISTER id=R2 score=5430
+OK REMOVE id=R1
+TASK id=R2 priority=4 effort=80 deadline=4 category=ops score=5430
+FILTER count=1
+OK ROLLBACK steps=1 version=2 count=2
+TASK id=R1 priority=2 effort=40 deadline=10 category=ops score=3090
+TASK id=R2 priority=4 effort=80 deadline=4 category=ops score=5430
+FILTER count=2
+OK ROLLBACK steps=1 version=1 count=1
+TASK id=R1 priority=2 effort=40 deadline=10 category=ops score=3090
+FILTER count=1
+REPORT count=1 total_effort=40 mean_effort=40 median_effort=40 p90_effort=40 urgent=0 top_category=ops

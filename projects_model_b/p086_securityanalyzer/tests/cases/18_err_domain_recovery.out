@@ -1,0 +1,21 @@
+OK asset=d1 crit=50
+OK finding=CVE-D-01 risk=22
+ERR DUPLICATE
+OK closed=CVE-D-01
+ERR STATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR RANGE
+ERR NOT_FOUND
+OK finding=CVE-D-02 risk=1
+ASSET id=d1 host=domain1.example crit=50 open=1 closed=1 risk=1 posture=99 top=LOW
+FINDING asset=d1 cve=CVE-D-01 sev=MED cvss=50 status=closed risk=22
+FINDING asset=d1 cve=CVE-D-02 sev=LOW cvss=5 status=open risk=1
+SUMMARY findings=2 open=1 risk=1
+ROLLBACK undone=2 remaining=2
+ASSET id=d1 host=domain1.example crit=50 open=1 closed=0 risk=22 posture=78 top=MED
+FINDING asset=d1 cve=CVE-D-01 sev=MED cvss=50 status=open risk=22
+SUMMARY findings=1 open=1 risk=22
+RANK pos=1 id=d1 host=domain1.example risk=22 open=1 posture=78
+METRICS mean=22 median=22 p90=22 spread=0 outliers=0

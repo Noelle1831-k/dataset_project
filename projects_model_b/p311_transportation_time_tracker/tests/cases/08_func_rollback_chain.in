@@ -1,0 +1,13 @@
+REGISTER id=TR080A mode=walk distance_m=1000 base_min=2 traffic_bps=0 wait_min=1
+REGISTER id=TR080B mode=bike distance_m=5000 base_min=4 traffic_bps=0 wait_min=2
+UPDATE id=TR080A distance_m=1500
+START id=TR080A
+COMPLETE id=TR080A actual_min=25
+REMOVE id=TR080B
+ROLLBACK steps=3
+FILTER sort=id
+REPORT
+ROLLBACK steps=2
+REPORT
+FILTER sort=id
+EXIT

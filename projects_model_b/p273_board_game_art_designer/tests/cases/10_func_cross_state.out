@@ -1,0 +1,13 @@
+OK REGISTER id=X1 rev=1
+OK REGISTER id=X2 rev=1
+OK UPDATE id=X2 rev=2
+FILTER count=1
+ASSET id=X2 kind=TILE palette=9 complexity=90 score=240 status=REVIEW rev=2
+LEADERBOARD count=2
+RANK rank=1 id=X1 score=600 complexity=44
+RANK rank=2 id=X2 score=240 complexity=90
+OK REMOVE id=X1
+ERR NOT_FOUND
+OK ROLLBACK id=X1 steps=1
+ASSET id=X1 kind=DIE palette=8 complexity=44 score=600 status=DRAFT rev=1
+REPORT total=2 draft=1 review=1 approved=0 archived=0 avg_score=420 median_score=420 max_score=600 alerts=3

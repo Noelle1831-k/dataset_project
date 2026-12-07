@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p185_scheduleplanner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one task and inspect the three read views."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, revise, delete, undo, and report."
+    },
+    {
+      "id": "03_func_register_scores",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_scores.in",
+      "out_file": "cases/03_func_register_scores.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score formula across extreme field combinations."
+    },
+    {
+      "id": "04_func_update_score",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_score.in",
+      "out_file": "cases/04_func_update_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates replace fields and recompute scores."
+    },
+    {
+      "id": "05_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_rollback.in",
+      "out_file": "cases/05_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Successful single and repeated rollback of deletes."
+    },
+    {
+      "id": "06_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort.in",
+      "out_file": "cases/06_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range predicates, descending sort, and truncation."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores resolve by ascending task id."
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd sample effort rollup and category winner."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step undo, then a fresh mutation version."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State crossed through every command family."
+    },
+    {
+      "id": "11_func_categories",
+      "tag": "functional",
+      "in_file": "cases/11_func_categories.in",
+      "out_file": "cases/11_func_categories.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-category tie-break and category filters."
+    },
+    {
+      "id": "12_func_range_ties",
+      "tag": "functional",
+      "in_file": "cases/12_func_range_ties.in",
+      "out_file": "cases/12_func_range_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive effort ranges and stable equal-key sorting."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Read commands on an empty registry and failed undo."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive boundaries and invalid undo depths."
+    },
+    {
+      "id": "15_edge_zero_negative",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_negative.in",
+      "out_file": "cases/15_edge_zero_negative.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero/negative extremes rejected before recovery."
+    },
+    {
+      "id": "16_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_ties.in",
+      "out_file": "cases/16_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, tie ranking, and even median."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exit guard, recovery, and QUIT termination."
+    },
+    {
+      "id": "18_cf_continue",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_continue.in",
+      "out_file": "cases/18_cf_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating failures and successes continue the loop."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, type, duplicate, and conflict paths."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain bounds, missing ids, and undo depth recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 generated mutations and queries over 320 tasks."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved CRUD, rollback, and query churn cycles."
+    }
+  ]
+}

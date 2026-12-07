@@ -1,0 +1,13 @@
+REGISTER id=a_high host=lb1.example crit=10
+REGISTER id=b_high host=lb2.example crit=90
+REGISTER id=c_tie host=lb3.example crit=50
+REGISTER id=d_tie host=lb4.example crit=50
+FINDING asset=a_high cve=CVE-LB-01 sev=CRIT cvss=60
+FINDING asset=b_high cve=CVE-LB-02 sev=CRIT cvss=45
+FINDING asset=b_high cve=CVE-LB-03 sev=CRIT cvss=15
+FINDING asset=c_tie cve=CVE-LB-04 sev=CRIT cvss=60
+FINDING asset=d_tie cve=CVE-LB-05 sev=HIGH cvss=80
+LEADERBOARD n=1
+LEADERBOARD n=4
+LEADERBOARD n=100
+REPORT

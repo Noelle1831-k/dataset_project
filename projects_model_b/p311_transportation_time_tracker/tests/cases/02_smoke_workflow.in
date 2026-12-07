@@ -1,0 +1,10 @@
+REGISTER id=TR002A mode=bike distance_m=3600 base_min=3 traffic_bps=0 wait_min=1
+REGISTER id=TR002B mode=car distance_m=9000 base_min=5 traffic_bps=2500 wait_min=4
+UPDATE id=TR002B wait_min=8
+START id=TR002A
+COMPLETE id=TR002A actual_min=20
+FILTER status=done sort=actual order=desc
+ROLLBACK steps=2
+FILTER sort=id
+REPORT
+QUIT

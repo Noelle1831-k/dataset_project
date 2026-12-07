@@ -1,0 +1,562 @@
+REGISTER id=C001 mode=bike distance_m=1800 base_min=1 traffic_bps=0 wait_min=9
+REGISTER id=C002 mode=car distance_m=1449 base_min=18 traffic_bps=2379 wait_min=2
+REGISTER id=C003 mode=bus distance_m=6262 base_min=17 traffic_bps=3406 wait_min=11
+REGISTER id=C004 mode=train distance_m=8927 base_min=13 traffic_bps=0 wait_min=11
+REGISTER id=C005 mode=walk distance_m=2412 base_min=16 traffic_bps=0 wait_min=5
+REGISTER id=C006 mode=bike distance_m=371 base_min=8 traffic_bps=0 wait_min=8
+REGISTER id=C007 mode=car distance_m=4923 base_min=10 traffic_bps=1521 wait_min=7
+REGISTER id=C008 mode=bus distance_m=4248 base_min=11 traffic_bps=3458 wait_min=8
+REGISTER id=C009 mode=train distance_m=2012 base_min=18 traffic_bps=0 wait_min=3
+REGISTER id=C010 mode=walk distance_m=1712 base_min=6 traffic_bps=0 wait_min=7
+REGISTER id=C011 mode=bike distance_m=6975 base_min=9 traffic_bps=0 wait_min=10
+REGISTER id=C012 mode=car distance_m=4338 base_min=16 traffic_bps=1323 wait_min=5
+REGISTER id=C013 mode=bus distance_m=586 base_min=15 traffic_bps=781 wait_min=5
+REGISTER id=C014 mode=train distance_m=5635 base_min=7 traffic_bps=0 wait_min=3
+REGISTER id=C015 mode=walk distance_m=8003 base_min=10 traffic_bps=0 wait_min=10
+REGISTER id=C016 mode=bike distance_m=2848 base_min=9 traffic_bps=0 wait_min=12
+REGISTER id=C017 mode=car distance_m=3974 base_min=3 traffic_bps=1347 wait_min=10
+REGISTER id=C018 mode=bus distance_m=6783 base_min=12 traffic_bps=1783 wait_min=10
+REGISTER id=C019 mode=train distance_m=2562 base_min=4 traffic_bps=0 wait_min=2
+REGISTER id=C020 mode=walk distance_m=4210 base_min=16 traffic_bps=0 wait_min=0
+REGISTER id=C021 mode=bike distance_m=835 base_min=2 traffic_bps=0 wait_min=12
+REGISTER id=C022 mode=car distance_m=6919 base_min=12 traffic_bps=3237 wait_min=12
+REGISTER id=C023 mode=bus distance_m=1648 base_min=6 traffic_bps=452 wait_min=11
+REGISTER id=C024 mode=train distance_m=5435 base_min=10 traffic_bps=0 wait_min=7
+REGISTER id=C025 mode=walk distance_m=8123 base_min=19 traffic_bps=0 wait_min=11
+REGISTER id=C026 mode=bike distance_m=335 base_min=16 traffic_bps=0 wait_min=11
+REGISTER id=C027 mode=car distance_m=4260 base_min=8 traffic_bps=630 wait_min=8
+REGISTER id=C028 mode=bus distance_m=4760 base_min=18 traffic_bps=571 wait_min=8
+REGISTER id=C029 mode=train distance_m=7878 base_min=20 traffic_bps=0 wait_min=3
+REGISTER id=C030 mode=walk distance_m=2350 base_min=3 traffic_bps=0 wait_min=3
+REGISTER id=C031 mode=bike distance_m=3436 base_min=0 traffic_bps=0 wait_min=9
+REGISTER id=C032 mode=car distance_m=1729 base_min=14 traffic_bps=2412 wait_min=0
+REGISTER id=C033 mode=bus distance_m=1657 base_min=6 traffic_bps=340 wait_min=1
+REGISTER id=C034 mode=train distance_m=6543 base_min=11 traffic_bps=0 wait_min=6
+REGISTER id=C035 mode=walk distance_m=7575 base_min=1 traffic_bps=0 wait_min=3
+REGISTER id=C036 mode=bike distance_m=6449 base_min=19 traffic_bps=0 wait_min=11
+REGISTER id=C037 mode=car distance_m=1278 base_min=15 traffic_bps=25 wait_min=10
+REGISTER id=C038 mode=bus distance_m=2616 base_min=5 traffic_bps=2119 wait_min=9
+REGISTER id=C039 mode=train distance_m=1114 base_min=19 traffic_bps=0 wait_min=4
+REGISTER id=C040 mode=walk distance_m=8062 base_min=10 traffic_bps=0 wait_min=5
+COMPLETE id=C033 actual_min=161
+UPDATE id=C006 wait_min=37
+FILTER mode=train sort=distance order=asc limit=4
+COMPLETE id=C022 actual_min=231
+REGISTER id=C041 mode=bike distance_m=4094 base_min=3 traffic_bps=0 wait_min=9
+UPDATE id=C004 mode=walk
+COMPLETE id=C029 actual_min=180
+UPDATE id=C023 wait_min=913
+COMPLETE id=C041 actual_min=34
+ROLLBACK steps=1
+REPORT
+REGISTER id=C042 mode=train distance_m=47 base_min=23 traffic_bps=0 wait_min=7
+REGISTER id=C043 mode=bike distance_m=1642 base_min=7 traffic_bps=0 wait_min=1
+REGISTER id=C044 mode=bike distance_m=7188 base_min=20 traffic_bps=0 wait_min=10
+REMOVE id=C031
+ROLLBACK steps=2
+UPDATE id=C009 mode=train
+FILTER mode=bike status=planned sort=id order=desc limit=3
+REMOVE id=C011
+COMPLETE id=C013 actual_min=30
+REMOVE id=C042
+REGISTER id=C045 mode=bike distance_m=2013 base_min=12 traffic_bps=0 wait_min=9
+ROLLBACK steps=3
+REMOVE id=C013
+FILTER mode=train sort=id order=desc limit=6
+ROLLBACK steps=2
+REMOVE id=C023
+REGISTER id=C046 mode=bus distance_m=4734 base_min=6 traffic_bps=3500 wait_min=0
+UPDATE id=C022 wait_min=7
+REPORT
+START id=C030
+REGISTER id=C047 mode=walk distance_m=2881 base_min=21 traffic_bps=0 wait_min=2
+UPDATE id=C001 mode=car
+FILTER sort=actual order=desc limit=5
+START id=C039
+REGISTER id=C048 mode=bus distance_m=7771 base_min=3 traffic_bps=3840 wait_min=1
+COMPLETE id=C030 actual_min=117
+UPDATE id=C001 traffic_bps=1149
+REGISTER id=C049 mode=walk distance_m=4597 base_min=21 traffic_bps=0 wait_min=8
+REGISTER id=C050 mode=train distance_m=8102 base_min=8 traffic_bps=0 wait_min=8
+REGISTER id=C051 mode=bike distance_m=5176 base_min=9 traffic_bps=0 wait_min=11
+COMPLETE id=C044 actual_min=96
+REMOVE id=C001
+REGISTER id=C052 mode=bike distance_m=2114 base_min=24 traffic_bps=0 wait_min=13
+REPORT
+START id=C002
+START id=C020
+COMPLETE id=C031 actual_min=261
+COMPLETE id=C036 actual_min=167
+COMPLETE id=C014 actual_min=16
+ROLLBACK steps=4
+UPDATE id=C049 wait_min=1367
+START id=C052
+REGISTER id=C053 mode=bike distance_m=4437 base_min=8 traffic_bps=0 wait_min=12
+REGISTER id=C054 mode=bike distance_m=7743 base_min=21 traffic_bps=0 wait_min=8
+REPORT
+START id=C013
+REMOVE id=C032
+FILTER sort=distance order=desc limit=4
+UPDATE id=C054 wait_min=680
+START id=C009
+UPDATE id=C009 distance_m=670356
+ROLLBACK steps=2
+UPDATE id=C054 base_min=883
+START id=C007
+UPDATE id=C024 wait_min=422
+START id=C027
+REMOVE id=C013
+START id=C004
+UPDATE id=C034 mode=walk
+COMPLETE id=C027 actual_min=8
+REGISTER id=C055 mode=walk distance_m=2195 base_min=24 traffic_bps=0 wait_min=11
+REPORT
+ROLLBACK steps=4
+ROLLBACK steps=2
+START id=C015
+REMOVE id=C008
+REGISTER id=C056 mode=train distance_m=3080 base_min=14 traffic_bps=0 wait_min=5
+REGISTER id=C057 mode=walk distance_m=7805 base_min=23 traffic_bps=0 wait_min=5
+ROLLBACK steps=2
+REMOVE id=C046
+ROLLBACK steps=4
+COMPLETE id=C052 actual_min=37
+REGISTER id=C058 mode=bus distance_m=1977 base_min=23 traffic_bps=1201 wait_min=5
+UPDATE id=C043 traffic_bps=5875
+UPDATE id=C016 traffic_bps=1849
+START id=C010
+COMPLETE id=C007 actual_min=112
+REGISTER id=C059 mode=train distance_m=6882 base_min=13 traffic_bps=0 wait_min=13
+REGISTER id=C060 mode=car distance_m=547 base_min=14 traffic_bps=853 wait_min=8
+REMOVE id=C021
+REGISTER id=C061 mode=train distance_m=7031 base_min=6 traffic_bps=0 wait_min=2
+ROLLBACK steps=1
+REPORT
+START id=C029
+COMPLETE id=C026 actual_min=230
+UPDATE id=C061 distance_m=790816
+UPDATE id=C005 wait_min=1183
+COMPLETE id=C008 actual_min=155
+REGISTER id=C062 mode=train distance_m=7443 base_min=23 traffic_bps=0 wait_min=12
+REMOVE id=C025
+ROLLBACK steps=3
+REGISTER id=C063 mode=car distance_m=6296 base_min=22 traffic_bps=475 wait_min=15
+ROLLBACK steps=1
+REMOVE id=C051
+FILTER status=active sort=actual order=asc limit=2
+START id=C055
+START id=C021
+REGISTER id=C064 mode=train distance_m=6600 base_min=19 traffic_bps=0 wait_min=4
+ROLLBACK steps=4
+ROLLBACK steps=1
+UPDATE id=C007 mode=bike
+START id=C046
+UPDATE id=C008 base_min=590
+REGISTER id=C065 mode=bike distance_m=7252 base_min=2 traffic_bps=0 wait_min=6
+REMOVE id=C055
+ROLLBACK steps=3
+START id=C056
+COMPLETE id=C063 actual_min=180
+REPORT
+COMPLETE id=C029 actual_min=24
+REPORT
+UPDATE id=C014 traffic_bps=5764
+UPDATE id=C035 mode=train
+COMPLETE id=C014 actual_min=296
+REMOVE id=C061
+ROLLBACK steps=2
+REMOVE id=C026
+START id=C057
+COMPLETE id=C013 actual_min=196
+FILTER mode=train status=active sort=actual order=desc limit=2
+START id=C035
+FILTER sort=id order=desc limit=2
+REGISTER id=C066 mode=walk distance_m=9664 base_min=0 traffic_bps=0 wait_min=11
+UPDATE id=C028 mode=bus
+START id=C042
+UPDATE id=C046 distance_m=134439
+FILTER status=done sort=distance order=desc limit=4
+UPDATE id=C028 distance_m=820440
+FILTER mode=car status=planned sort=actual order=asc limit=1
+UPDATE id=C065 traffic_bps=1707
+UPDATE id=C035 traffic_bps=7001
+REMOVE id=C066
+REPORT
+UPDATE id=C062 mode=walk
+ROLLBACK steps=2
+START id=C016
+UPDATE id=C041 distance_m=472865
+REMOVE id=C033
+REGISTER id=C067 mode=bus distance_m=1170 base_min=0 traffic_bps=3973 wait_min=12
+COMPLETE id=C016 actual_min=133
+ROLLBACK steps=3
+UPDATE id=C049 traffic_bps=2905
+REGISTER id=C068 mode=bike distance_m=3641 base_min=1 traffic_bps=0 wait_min=12
+START id=C011
+UPDATE id=C056 wait_min=229
+START id=C026
+REGISTER id=C069 mode=train distance_m=7944 base_min=15 traffic_bps=0 wait_min=0
+REGISTER id=C070 mode=car distance_m=4652 base_min=12 traffic_bps=4894 wait_min=4
+START id=C056
+COMPLETE id=C031 actual_min=68
+START id=C052
+COMPLETE id=C009 actual_min=2
+START id=C068
+START id=C068
+REMOVE id=C015
+START id=C045
+REPORT
+REPORT
+REMOVE id=C014
+REMOVE id=C034
+REMOVE id=C005
+REPORT
+REGISTER id=C071 mode=walk distance_m=6151 base_min=16 traffic_bps=0 wait_min=6
+REMOVE id=C065
+FILTER mode=bike status=active sort=distance order=desc limit=2
+UPDATE id=C020 distance_m=133800
+UPDATE id=C001 mode=train
+REGISTER id=C072 mode=car distance_m=5904 base_min=24 traffic_bps=2968 wait_min=2
+COMPLETE id=C044 actual_min=154
+COMPLETE id=C030 actual_min=138
+COMPLETE id=C021 actual_min=206
+COMPLETE id=C024 actual_min=196
+UPDATE id=C049 base_min=237
+REMOVE id=C018
+START id=C031
+UPDATE id=C033 distance_m=124428
+START id=C043
+REPORT
+UPDATE id=C047 mode=bus
+REGISTER id=C073 mode=walk distance_m=6415 base_min=19 traffic_bps=0 wait_min=1
+REPORT
+UPDATE id=C072 wait_min=727
+UPDATE id=C025 distance_m=415364
+COMPLETE id=C014 actual_min=152
+UPDATE id=C007 distance_m=143419
+REGISTER id=C074 mode=car distance_m=9057 base_min=0 traffic_bps=2404 wait_min=8
+REGISTER id=C075 mode=train distance_m=443 base_min=23 traffic_bps=0 wait_min=2
+FILTER sort=distance order=desc limit=3
+REPORT
+REGISTER id=C076 mode=car distance_m=352 base_min=19 traffic_bps=1837 wait_min=10
+REGISTER id=C077 mode=car distance_m=8174 base_min=6 traffic_bps=895 wait_min=0
+FILTER status=planned sort=id order=desc limit=6
+COMPLETE id=C067 actual_min=157
+REPORT
+UPDATE id=C026 mode=walk
+REPORT
+ROLLBACK steps=2
+REMOVE id=C072
+REGISTER id=C078 mode=walk distance_m=4952 base_min=4 traffic_bps=0 wait_min=14
+REPORT
+START id=C015
+START id=C008
+COMPLETE id=C073 actual_min=60
+REGISTER id=C079 mode=train distance_m=3756 base_min=23 traffic_bps=0 wait_min=0
+REGISTER id=C080 mode=bus distance_m=8923 base_min=17 traffic_bps=1698 wait_min=4
+REPORT
+START id=C053
+REMOVE id=C074
+REGISTER id=C081 mode=bus distance_m=344 base_min=4 traffic_bps=250 wait_min=7
+START id=C050
+REMOVE id=C069
+COMPLETE id=C015 actual_min=6
+START id=C067
+REPORT
+START id=C062
+REPORT
+REPORT
+UPDATE id=C037 mode=bike
+ROLLBACK steps=1
+FILTER sort=actual order=desc limit=1
+REMOVE id=C035
+UPDATE id=C019 wait_min=489
+START id=C012
+UPDATE id=C009 base_min=1300
+COMPLETE id=C049 actual_min=263
+FILTER status=done sort=estimate order=desc limit=4
+REGISTER id=C082 mode=bike distance_m=6201 base_min=16 traffic_bps=0 wait_min=15
+COMPLETE id=C015 actual_min=213
+REPORT
+REMOVE id=C050
+REPORT
+REGISTER id=C083 mode=walk distance_m=8107 base_min=10 traffic_bps=0 wait_min=0
+REMOVE id=C027
+START id=C014
+FILTER status=planned sort=estimate order=asc limit=1
+START id=C045
+UPDATE id=C082 wait_min=1023
+REGISTER id=C084 mode=walk distance_m=4767 base_min=5 traffic_bps=0 wait_min=0
+COMPLETE id=C001 actual_min=121
+REMOVE id=C033
+REPORT
+ROLLBACK steps=2
+REPORT
+START id=C058
+FILTER status=active sort=estimate order=desc limit=3
+START id=C078
+REMOVE id=C052
+REGISTER id=C085 mode=bus distance_m=202 base_min=3 traffic_bps=2522 wait_min=6
+START id=C016
+UPDATE id=C035 traffic_bps=924
+REGISTER id=C086 mode=car distance_m=6284 base_min=11 traffic_bps=3091 wait_min=3
+START id=C027
+UPDATE id=C077 distance_m=174853
+REPORT
+COMPLETE id=C050 actual_min=186
+FILTER sort=id order=desc limit=3
+REMOVE id=C013
+COMPLETE id=C061 actual_min=43
+UPDATE id=C042 base_min=176
+REGISTER id=C087 mode=train distance_m=580 base_min=1 traffic_bps=0 wait_min=2
+ROLLBACK steps=4
+START id=C011
+REPORT
+UPDATE id=C003 base_min=768
+COMPLETE id=C003 actual_min=165
+COMPLETE id=C053 actual_min=59
+START id=C012
+REPORT
+UPDATE id=C035 mode=train
+COMPLETE id=C082 actual_min=213
+REGISTER id=C088 mode=bus distance_m=9038 base_min=0 traffic_bps=3863 wait_min=6
+START id=C037
+START id=C052
+ROLLBACK steps=1
+START id=C027
+START id=C043
+UPDATE id=C078 traffic_bps=5922
+REGISTER id=C089 mode=train distance_m=7 base_min=14 traffic_bps=0 wait_min=13
+REGISTER id=C090 mode=train distance_m=4367 base_min=2 traffic_bps=0 wait_min=2
+FILTER mode=walk status=done sort=estimate order=asc limit=4
+REMOVE id=C034
+REMOVE id=C068
+UPDATE id=C063 base_min=1398
+REPORT
+FILTER status=planned sort=estimate order=desc limit=4
+START id=C013
+COMPLETE id=C059 actual_min=267
+REPORT
+COMPLETE id=C084 actual_min=13
+REMOVE id=C060
+START id=C084
+COMPLETE id=C085 actual_min=169
+COMPLETE id=C077 actual_min=73
+ROLLBACK steps=1
+START id=C079
+UPDATE id=C069 distance_m=572230
+REGISTER id=C091 mode=bus distance_m=6052 base_min=2 traffic_bps=2165 wait_min=2
+REMOVE id=C077
+REMOVE id=C031
+UPDATE id=C074 mode=walk
+REPORT
+FILTER mode=car sort=id order=asc limit=3
+ROLLBACK steps=1
+START id=C088
+FILTER status=planned sort=id order=desc limit=3
+REGISTER id=C092 mode=bus distance_m=1611 base_min=24 traffic_bps=108 wait_min=6
+REGISTER id=C093 mode=bike distance_m=9431 base_min=21 traffic_bps=0 wait_min=15
+FILTER mode=train status=done sort=distance order=desc limit=1
+UPDATE id=C027 wait_min=373
+REMOVE id=C085
+START id=C023
+REPORT
+REGISTER id=C094 mode=car distance_m=1724 base_min=12 traffic_bps=4395 wait_min=9
+UPDATE id=C071 base_min=993
+UPDATE id=C014 base_min=1044
+START id=C053
+FILTER mode=bike status=active sort=estimate order=asc limit=2
+FILTER status=done sort=distance order=asc limit=1
+START id=C011
+REMOVE id=C056
+UPDATE id=C013 distance_m=164939
+ROLLBACK steps=2
+REGISTER id=C095 mode=bus distance_m=7968 base_min=16 traffic_bps=3487 wait_min=11
+FILTER mode=bus sort=actual order=asc limit=3
+REPORT
+REGISTER id=C096 mode=car distance_m=9585 base_min=9 traffic_bps=1126 wait_min=8
+COMPLETE id=C027 actual_min=180
+UPDATE id=C069 traffic_bps=3523
+REMOVE id=C089
+COMPLETE id=C081 actual_min=29
+UPDATE id=C048 distance_m=518054
+COMPLETE id=C028 actual_min=242
+FILTER status=active sort=actual order=asc limit=5
+UPDATE id=C032 base_min=511
+REPORT
+UPDATE id=C041 wait_min=270
+UPDATE id=C094 distance_m=899173
+ROLLBACK steps=4
+REPORT
+START id=C002
+REGISTER id=C097 mode=bike distance_m=9796 base_min=23 traffic_bps=0 wait_min=12
+FILTER sort=estimate order=desc limit=5
+REGISTER id=C098 mode=bike distance_m=4572 base_min=7 traffic_bps=0 wait_min=11
+REGISTER id=C099 mode=car distance_m=7596 base_min=9 traffic_bps=516 wait_min=10
+ROLLBACK steps=2
+FILTER sort=id order=asc limit=3
+REGISTER id=C100 mode=car distance_m=4013 base_min=23 traffic_bps=492 wait_min=1
+START id=C030
+START id=C054
+START id=C026
+START id=C032
+UPDATE id=C006 mode=bike
+UPDATE id=C066 wait_min=191
+REPORT
+REPORT
+REMOVE id=C019
+REGISTER id=C101 mode=bike distance_m=6353 base_min=13 traffic_bps=0 wait_min=2
+START id=C009
+START id=C082
+UPDATE id=C009 distance_m=412234
+ROLLBACK steps=1
+ROLLBACK steps=1
+FILTER status=active sort=estimate order=desc limit=4
+REMOVE id=C062
+REMOVE id=C078
+COMPLETE id=C056 actual_min=198
+START id=C091
+FILTER mode=bike status=active sort=id order=desc limit=6
+REMOVE id=C090
+REPORT
+START id=C065
+START id=C032
+REGISTER id=C102 mode=train distance_m=2731 base_min=15 traffic_bps=0 wait_min=8
+COMPLETE id=C016 actual_min=212
+REPORT
+START id=C020
+ROLLBACK steps=4
+ROLLBACK steps=1
+UPDATE id=C018 distance_m=717291
+UPDATE id=C043 base_min=543
+COMPLETE id=C081 actual_min=72
+COMPLETE id=C083 actual_min=297
+UPDATE id=C036 wait_min=1288
+COMPLETE id=C011 actual_min=120
+COMPLETE id=C092 actual_min=234
+COMPLETE id=C054 actual_min=188
+ROLLBACK steps=1
+COMPLETE id=C088 actual_min=262
+START id=C054
+ROLLBACK steps=4
+REPORT
+COMPLETE id=C098 actual_min=172
+REMOVE id=C069
+REGISTER id=C103 mode=bus distance_m=3205 base_min=7 traffic_bps=3139 wait_min=2
+REMOVE id=C074
+REPORT
+START id=C068
+REMOVE id=C011
+REMOVE id=C073
+UPDATE id=C036 base_min=814
+ROLLBACK steps=3
+REGISTER id=C104 mode=walk distance_m=8811 base_min=4 traffic_bps=0 wait_min=10
+START id=C017
+FILTER status=active sort=actual order=asc limit=6
+ROLLBACK steps=2
+REMOVE id=C002
+START id=C058
+START id=C076
+REGISTER id=C105 mode=bike distance_m=341 base_min=2 traffic_bps=0 wait_min=2
+REMOVE id=C072
+REMOVE id=C019
+REPORT
+REMOVE id=C046
+START id=C096
+UPDATE id=C008 traffic_bps=1559
+REGISTER id=C106 mode=car distance_m=7791 base_min=3 traffic_bps=4135 wait_min=6
+REPORT
+REMOVE id=C036
+UPDATE id=C014 base_min=466
+REPORT
+REMOVE id=C090
+UPDATE id=C080 base_min=326
+ROLLBACK steps=1
+COMPLETE id=C021 actual_min=269
+REGISTER id=C107 mode=train distance_m=3849 base_min=3 traffic_bps=0 wait_min=13
+REMOVE id=C073
+FILTER mode=bus status=done sort=distance order=asc limit=1
+REGISTER id=C108 mode=train distance_m=6658 base_min=14 traffic_bps=0 wait_min=11
+FILTER mode=walk status=active sort=actual order=asc limit=2
+COMPLETE id=C108 actual_min=180
+REPORT
+START id=C019
+FILTER sort=id order=asc limit=5
+FILTER mode=bike sort=id order=asc limit=3
+START id=C043
+START id=C085
+FILTER mode=bus sort=estimate order=desc limit=4
+REPORT
+REGISTER id=C109 mode=train distance_m=6776 base_min=2 traffic_bps=0 wait_min=12
+REGISTER id=C110 mode=car distance_m=4331 base_min=1 traffic_bps=2244 wait_min=0
+REPORT
+UPDATE id=C054 traffic_bps=6973
+ROLLBACK steps=2
+START id=C087
+REGISTER id=C111 mode=bus distance_m=4004 base_min=3 traffic_bps=3448 wait_min=4
+FILTER mode=train status=done sort=estimate order=asc limit=5
+UPDATE id=C087 base_min=12
+ROLLBACK steps=1
+REMOVE id=C015
+START id=C092
+REPORT
+COMPLETE id=C069 actual_min=148
+REMOVE id=C059
+REMOVE id=C077
+ROLLBACK steps=3
+START id=C057
+REMOVE id=C070
+REGISTER id=C112 mode=bike distance_m=6178 base_min=12 traffic_bps=0 wait_min=4
+REPORT
+REGISTER id=C113 mode=walk distance_m=4780 base_min=19 traffic_bps=0 wait_min=12
+REPORT
+REMOVE id=C045
+UPDATE id=C095 traffic_bps=7709
+REGISTER id=C114 mode=bike distance_m=548 base_min=3 traffic_bps=0 wait_min=8
+START id=C041
+ROLLBACK steps=1
+START id=C002
+UPDATE id=C091 traffic_bps=4361
+REGISTER id=C115 mode=bike distance_m=7950 base_min=23 traffic_bps=0 wait_min=15
+REPORT
+FILTER mode=walk sort=id order=asc limit=6
+REGISTER id=C116 mode=bus distance_m=5975 base_min=13 traffic_bps=164 wait_min=8
+START id=C085
+UPDATE id=C108 mode=walk
+UPDATE id=C010 wait_min=788
+REPORT
+REGISTER id=C117 mode=car distance_m=5998 base_min=5 traffic_bps=2998 wait_min=10
+FILTER mode=train status=planned sort=id order=desc limit=4
+COMPLETE id=C061 actual_min=198
+UPDATE id=C108 base_min=1333
+UPDATE id=C013 mode=bike
+REMOVE id=C027
+START id=C081
+REMOVE id=C082
+ROLLBACK steps=1
+COMPLETE id=C082 actual_min=148
+REPORT
+START id=C075
+COMPLETE id=C087 actual_min=6
+FILTER sort=distance order=asc limit=3
+START id=C092
+COMPLETE id=C105 actual_min=180
+COMPLETE id=C085 actual_min=160
+COMPLETE id=C023 actual_min=161
+REMOVE id=C083
+REGISTER id=C118 mode=train distance_m=4046 base_min=19 traffic_bps=0 wait_min=6
+UPDATE id=C011 mode=train
+REPORT
+UPDATE id=C048 wait_min=140
+REGISTER id=C119 mode=bike distance_m=1195 base_min=24 traffic_bps=0 wait_min=3
+REGISTER id=C120 mode=car distance_m=137 base_min=4 traffic_bps=221 wait_min=4
+REMOVE id=C083
+REGISTER id=C121 mode=bike distance_m=8204 base_min=13 traffic_bps=0 wait_min=7
+REPORT
+COMPLETE id=C040 actual_min=132
+START id=C067
+ROLLBACK steps=2
+UPDATE id=C071 distance_m=504075
+FILTER status=done sort=estimate order=desc limit=6
+REPORT
+EXIT

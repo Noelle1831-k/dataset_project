@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p052_solar_system_explorer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one explorer, inspect it and exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Travel, scan, rank and undo once."
+    },
+    {
+      "id": "03_func_init_move",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_move.in",
+      "out_file": "cases/03_func_init_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate init, route costs and cross-body travel."
+    },
+    {
+      "id": "04_func_scan_modes",
+      "tag": "functional",
+      "in_file": "cases/04_func_scan_modes.in",
+      "out_file": "cases/04_func_scan_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All scan modes plus laboratory bonus."
+    },
+    {
+      "id": "05_func_upgrades",
+      "tag": "functional",
+      "in_file": "cases/05_func_upgrades.in",
+      "out_file": "cases/05_func_upgrades.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fuel upgrades change capacity before long routes."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Science ties resolve by ID; explicit order sweeps."
+    },
+    {
+      "id": "07_func_body_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_body_filter.in",
+      "out_file": "cases/07_func_body_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Body predicate and filtered aggregate metrics."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-step rollback and an exhausted undo stack."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upgrade, scan, rollback two and rescan."
+    },
+    {
+      "id": "10_func_default_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_default_report.in",
+      "out_file": "cases/10_func_default_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default report plus ascending hull ordering."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input lines and empty-world report."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact low-fuel and low-hull reserve boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero fuel/credits and invalid negative bounds."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single mission, zero-science ties and even median."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid EXIT arguments followed by guarded exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Error guards, blank continuation and recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type, option and ID validation followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors then valid mutation and report recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Eight explorers over 592 interleaved deterministic operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create/update/remove-history/query churn cycles."
+    }
+  ]
+}

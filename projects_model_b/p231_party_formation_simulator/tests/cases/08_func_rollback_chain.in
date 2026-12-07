@@ -1,0 +1,13 @@
+REGISTER id=j1 role=TANK power=100 synergy=100
+REGISTER id=j2 role=DPS power=200 synergy=200
+REGISTER id=j3 role=HEALER power=300 synergy=300
+FORM party=first members=j1,j2,j3
+UPDATE id=j1 power=900
+ROLLBACK step=2
+RANK top=2
+ROLLBACK step=0
+RANK top=2
+REGISTER id=j4 role=SUPPORT power=777 synergy=888
+ROLLBACK step=1
+EVAL party=first
+EXIT

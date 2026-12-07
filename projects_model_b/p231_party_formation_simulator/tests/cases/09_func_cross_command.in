@@ -1,0 +1,14 @@
+REGISTER id=c1 role=TANK power=1000 synergy=100
+REGISTER id=c2 role=DPS power=900 synergy=200
+REGISTER id=c3 role=HEALER power=800 synergy=300
+REGISTER id=c4 role=SUPPORT power=700 synergy=400
+FORM party=old members=c1,c2,c3
+EVAL party=old
+UPDATE id=c1 power=10000 synergy=10000
+EVAL party=old
+FORM party=new members=c2,c3,c4
+UPDATE id=c4 power=10000 synergy=10000
+RANK top=3
+ROLLBACK step=5
+EVAL party=old
+EXIT

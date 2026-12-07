@@ -1,0 +1,18 @@
+REGISTER id=h role=ROGUE power=100 synergy=100
+REGISTER id=h role=TANK power=100 synergy=100
+REGISTER id=h role=TANK power=100 synergy=100
+REGISTER id=k role=DPS power=100 synergy=100
+FORM party=p members=h,k
+FORM party=p members=h,k,missing
+FORM party=p members=h,k,missing2,extra
+UPDATE id=none power=500
+EVAL party=none
+ROLLBACK step=99
+REGISTER id=m role=HEALER power=500 synergy=500
+FORM party=p members=h,k,m
+EVAL party=p
+REMOVE id=k
+EVAL party=p
+ROLLBACK step=3
+RANK top=2
+EXIT

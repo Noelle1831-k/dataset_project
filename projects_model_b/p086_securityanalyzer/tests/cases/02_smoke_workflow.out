@@ -1,0 +1,16 @@
+OK asset=db01 crit=90
+OK asset=app01 crit=50
+OK finding=CVE-2023-1111 risk=95
+OK finding=CVE-2023-2222 risk=24
+OK finding=CVE-2023-3333 risk=6
+OK closed=CVE-2023-1111
+FINDING asset=db01 cve=CVE-2023-1111 sev=CRIT cvss=95 status=closed risk=95
+FINDING asset=db01 cve=CVE-2023-2222 sev=MED cvss=55 status=open risk=24
+FILTER count=2 open=1 risk=119
+ASSET id=app01 host=app.example crit=50 open=1 closed=0 risk=6 posture=94 top=LOW
+ASSET id=db01 host=db.example crit=90 open=1 closed=1 risk=24 posture=76 top=MED
+SUMMARY assets=2 findings=3 open=2 total_risk=30
+ROLLBACK undone=2 remaining=4
+ASSET id=app01 host=app.example crit=50 open=0 closed=0 risk=0 posture=100 top=NONE
+ASSET id=db01 host=db.example crit=90 open=2 closed=0 risk=119 posture=0 top=CRIT
+SUMMARY assets=2 findings=2 open=2 total_risk=119

@@ -1,0 +1,13 @@
+REGISTER id=X1 grip=65 power=70 mass=50
+REGISTER id=X2 class=truck mass=80
+TUNE id=X1 durability=+10
+RUN id=X1 stage=4 weather=mud surface=3
+RUN id=X2 stage=4 weather=mud surface=3
+QUERY stage=4 class=rally
+LEADERBOARD stage=4 limit=2
+ROLLBACK n=1
+REPORT id=X1
+QUERY status=finished stage=4 sort=time
+ROLLBACK n=2
+REPORT id=X1
+QUIT

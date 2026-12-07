@@ -1,0 +1,12 @@
+REGISTER id=r01 host=roll1.example crit=20
+REGISTER id=r02 host=roll2.example crit=95
+REGISTER id=r03 host=roll3.example crit=50
+FINDING asset=r01 cve=CVE-R-01 sev=MED cvss=60
+FINDING asset=r02 cve=CVE-R-02 sev=CRIT cvss=100
+FINDING asset=r02 cve=CVE-R-03 sev=HIGH cvss=80
+FINDING asset=r03 cve=CVE-R-04 sev=LOW cvss=35
+PATCH asset=r02 cve=CVE-R-02
+REPORT
+REPORT asset=r02
+FILTER
+LEADERBOARD n=2

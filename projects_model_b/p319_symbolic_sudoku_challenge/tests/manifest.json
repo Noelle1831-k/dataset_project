@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p319_symbolic_sudoku_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic initialization and read-only reports."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hint, place, check, rollback workflow."
+    },
+    {
+      "id": "03_func_init_difficulties",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_difficulties.in",
+      "out_file": "cases/03_func_init_difficulties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Difficulty preset, hint journal and restore."
+    },
+    {
+      "id": "04_func_place_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_place_remove.in",
+      "out_file": "cases/04_func_place_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Placement and removal mutate the indexed grid."
+    },
+    {
+      "id": "05_func_fixed_occupied",
+      "tag": "functional",
+      "in_file": "cases/05_func_fixed_occupied.in",
+      "out_file": "cases/05_func_fixed_occupied.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Immutable clues, occupied cells, conflicts and recovery."
+    },
+    {
+      "id": "06_func_hint_policy",
+      "tag": "functional",
+      "in_file": "cases/06_func_hint_policy.in",
+      "out_file": "cases/06_func_hint_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic fewest-candidate hint policy."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback stops cleanly at empty history."
+    },
+    {
+      "id": "08_func_remove_replace",
+      "tag": "functional",
+      "in_file": "cases/08_func_remove_replace.in",
+      "out_file": "cases/08_func_remove_replace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove then replace and roll back two transactions."
+    },
+    {
+      "id": "09_func_solved_boundary",
+      "tag": "functional",
+      "in_file": "cases/09_func_solved_boundary.in",
+      "out_file": "cases/09_func_solved_boundary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete solution reaches solved status and bonus score."
+    },
+    {
+      "id": "10_func_state_crosscheck",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_crosscheck.in",
+      "out_file": "cases/10_func_state_crosscheck.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state and invalid value rejection."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input lines produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact coordinate and symbol boundary sweeps."
+    },
+    {
+      "id": "13_edge_negative_values",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_negative_values.in",
+      "out_file": "cases/13_edge_negative_values.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed negatives and surplus arguments are rejected."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-candidate ranking and row-major tie stability."
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits remaining input."
+    },
+    {
+      "id": "16_cf_guards_loops",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guards_loops.in",
+      "out_file": "cases/16_cf_guards_loops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, error recovery and EXIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax and argument types each emit one error."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors recover and preserve usable state."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 seeded mixed operations with periodic reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated create/update/remove/undo/query churn."
+    }
+  ]
+}

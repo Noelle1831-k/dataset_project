@@ -1,0 +1,12 @@
+OK REGISTER id=1
+OK REGISTER id=2
+OK UPDATE id=1
+FILTER count=1
+ROW id=2 path=/y size=20 category=old
+FILTER count=1
+ROW id=1 path=/x size=300 category=new
+ROLLBACK count=1
+LEADERBOARD count=2
+RANK=1 id=2 path=/y size=20 category=old
+RANK=2 id=1 path=/x size=10 category=old
+REPORT count=2 total=30 mean=15 median=15 p90=20 max=20

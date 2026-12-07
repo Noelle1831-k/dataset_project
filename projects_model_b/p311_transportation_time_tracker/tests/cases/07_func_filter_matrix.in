@@ -1,0 +1,17 @@
+REGISTER id=TR070A mode=car distance_m=1000 base_min=2 traffic_bps=1000 wait_min=1
+REGISTER id=TR070B mode=car distance_m=7000 base_min=2 traffic_bps=1000 wait_min=1
+REGISTER id=TR070C mode=car distance_m=3000 base_min=2 traffic_bps=1000 wait_min=1
+REGISTER id=TR070D mode=bus distance_m=5000 base_min=2 traffic_bps=1000 wait_min=1
+REGISTER id=TR070E mode=walk distance_m=5000 base_min=2 traffic_bps=0 wait_min=1
+REGISTER id=TR070F mode=bike distance_m=9000 base_min=2 traffic_bps=0 wait_min=1
+START id=TR070A
+START id=TR070B
+START id=TR070F
+COMPLETE id=TR070A actual_min=8
+COMPLETE id=TR070B actual_min=30
+FILTER mode=car sort=distance order=desc
+FILTER mode=car status=planned sort=estimate asc limit=2
+FILTER min_distance_m=5000 max_distance_m=9000 sort=distance
+FILTER status=done sort=actual order=desc limit=1
+REPORT
+EXIT

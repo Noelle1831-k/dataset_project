@@ -1,0 +1,19 @@
+RUN id=NONE stage=1 weather=dry surface=1
+REGISTER id=OK class=rocket
+REGISTER id=OK class=truck
+REGISTER id=OK class=truck durability=100
+REGISTER id=OK class=rally durability=100
+RUN id=OK stage=0 weather=hail surface=1
+RUN id=OK stage=2 weather=hail surface=6
+RUN id=OK stage=2 weather=snow surface=2
+QUERY status=lost
+QUERY sort=colour
+QUERY order=sideways
+QUERY min_time=80000 max_time=70000
+QUERY limit=0
+ROLLBACK n=0
+ROLLBACK n=99
+LEADERBOARD stage=2 class=rally
+REPORT id=OK
+REPORT id=NOPE
+QUIT

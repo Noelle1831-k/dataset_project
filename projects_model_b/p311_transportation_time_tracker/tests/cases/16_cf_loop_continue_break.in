@@ -1,0 +1,28 @@
+REGISTER id=TR160A mode=walk distance_m=100 base_min=1 traffic_bps=0 wait_min=0
+REGISTER id=TR160B mode=car distance_m=5000 base_min=2 traffic_bps=1000 wait_min=1
+REGISTER id=TR160C mode=bike distance_m=2000 base_min=1 traffic_bps=0 wait_min=0
+REGISTER id=TR160D mode=bus distance_m=8000 base_min=3 traffic_bps=1500 wait_min=2
+REGISTER id=TR160E mode=train distance_m=30000 base_min=4 traffic_bps=0 wait_min=3
+REGISTER id=TR160F mode=walk distance_m=12000 base_min=5 traffic_bps=0 wait_min=4
+START id=TR160A
+START id=TR160B
+COMPLETE id=TR160A actual_min=2
+COMPLETE id=TR160B actual_min=16
+FILTER limit=0
+FILTER sort=id limit=1
+FILTER min_distance_m=900 max_distance_m=100
+FILTER mode=boat
+REPORT extra=1
+FILTER status=done sort=actual order=asc limit=2
+REPORT
+START id=TR160E
+START id=TR160E
+COMPLETE id=TR160E actual_min=40
+FILTER status=active
+ROLLBACK steps=1
+REPORT
+REMOVE id=TR160F
+FILTER sort=id order=desc limit=3
+ROLLBACK steps=2
+REPORT
+EXIT

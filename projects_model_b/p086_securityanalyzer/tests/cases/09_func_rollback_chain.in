@@ -1,0 +1,11 @@
+REGISTER id=rb01 host=rb1.example crit=30
+FINDING asset=rb01 cve=CVE-RB-01 sev=HIGH cvss=75
+FINDING asset=rb01 cve=CVE-RB-02 sev=LOW cvss=20
+PATCH asset=rb01 cve=CVE-RB-01
+REPORT asset=rb01
+ROLLBACK
+REPORT asset=rb01
+ROLLBACK n=2
+REPORT
+ROLLBACK n=1
+REPORT

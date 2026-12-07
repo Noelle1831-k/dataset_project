@@ -1,0 +1,14 @@
+
+register id=LOOP class=buggy durability=100
+tUnE id=LOOP grip=+5 power=-5
+
+RUN id=LOOP stage=1 weather=dry surface=1
+RUN id=LOOP stage=1 weather=wet surface=2
+QUERY status=finished min_time=0 max_time=999999 sort=time order=asc
+QUERY class=buggy status=dnf limit=5
+LEADERBOARD stage=1 limit=1
+
+REPORT id=LOOP
+rollback n=0
+QUERY
+exit

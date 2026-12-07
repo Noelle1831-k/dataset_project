@@ -1,0 +1,19 @@
+BOGUS
+REGISTER id
+REGISTER id=x host
+REGISTER id=x id=y host=h
+REGISTER id=x host=h crit=101
+REGISTER id=x host=h crit=abc
+FINDING asset=x
+FINDING asset=nope cve=C sev=HIGH cvss=10
+FINDING asset=x cve=C sev=URGENT cvss=10
+PATCH
+PATCH asset=x cve=
+REPORT mode=full
+FILTER weird=1
+ROLLBACK n=-1
+LEADERBOARD n=999
+REGISTER id=recover host=recover.example crit=45
+FINDING asset=recover cve=CVE-OK-01 sev=HIGH cvss=77
+REPORT asset=recover
+EXIT

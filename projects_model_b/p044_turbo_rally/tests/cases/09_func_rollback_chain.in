@@ -1,0 +1,16 @@
+REGISTER id=RB
+TUNE id=RB grip=+10
+RUN id=RB stage=1 weather=dry surface=2
+REGISTER id=RC
+RUN id=RC stage=1 weather=wet surface=2
+QUERY limit=10
+ROLLBACK n=2
+REPORT id=RB
+LEADERBOARD stage=1
+ROLLBACK n=1
+REPORT id=RB
+ROLLBACK n=1
+REPORT id=RB
+ROLLBACK n=1
+QUERY
+QUIT
