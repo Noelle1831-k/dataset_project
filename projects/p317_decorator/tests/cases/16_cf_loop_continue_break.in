@@ -1,0 +1,23 @@
+
+DEF aa border 1 1 gold
+DEF bb frame 2 2 ink
+DEF cc ornament 3 1 rose
+DEF dd pattern 1 4 teal
+DEF ee border 2 3 gold
+ADD r1 aa 0 0 1
+ADD r2 bb 1 1 2
+ADD r3 cc 2 2 3
+ADD r4 dd 3 3 4
+ADD r5 ee 4 4 5
+ADD r6 aa 5 5 6
+ADD r7 bb 6 6 7
+ADD r8 cc 7 7 8
+QUERY hist kind
+QUERY filter kind border
+QUERY box 0 0 30 30
+QUERY top 50
+DEL r4
+DEL r5
+UNDO 1
+QUERY list
+QUERY hist color

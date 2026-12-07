@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p317_decorator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Define one pattern, place it, list and inspect it."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create-transform-rank-delete-undo workflow."
+    },
+    {
+      "id": "03_func_def_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_def_list.in",
+      "out_file": "cases/03_func_def_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Definitions, three placements, ASCII id ordering and lookup."
+    },
+    {
+      "id": "04_func_filter",
+      "tag": "functional",
+      "in_file": "cases/04_func_filter.in",
+      "out_file": "cases/04_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every exact-field filter plus invalid color rejection."
+    },
+    {
+      "id": "05_func_box",
+      "tag": "functional",
+      "in_file": "cases/05_func_box.in",
+      "out_file": "cases/05_func_box.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive footprint-box intersection at several boundaries."
+    },
+    {
+      "id": "06_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_top_ties.in",
+      "out_file": "cases/06_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking by area with deterministic id tie breaks and kind filter."
+    },
+    {
+      "id": "07_func_scale_del",
+      "tag": "functional",
+      "in_file": "cases/07_func_scale_del.in",
+      "out_file": "cases/07_func_scale_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scale changes derived area; delete then missing lookup."
+    },
+    {
+      "id": "08_func_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo.in",
+      "out_file": "cases/08_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step snapshot rollback across all mutation kinds."
+    },
+    {
+      "id": "09_func_hist",
+      "tag": "functional",
+      "in_file": "cases/09_func_hist.in",
+      "out_file": "cases/09_func_hist.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Histogram bucket ordering with count and lexical tie breaks."
+    },
+    {
+      "id": "10_func_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats.in",
+      "out_file": "cases/10_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, lower median, extrema, distinct colors, unused asset."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 1000,
+      "description": "Blank and whitespace-only input yields no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum dimensions, coordinates, scale and degenerate boxes."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero accepted, negative coordinates and scale rejected."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-item statistics, oversized top-k and equal-area ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and invalid actions before valid recovery, then QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scan, bucket, filter and rank loops over a larger composition."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every syntax, arity, token and option error followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and missing domain objects, bad undo, then clean recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "681 deterministic mixed operations at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved churn, undo, duplicates and queries."
+    }
+  ]
+}

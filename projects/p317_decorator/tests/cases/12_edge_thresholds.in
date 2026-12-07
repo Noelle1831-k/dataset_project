@@ -1,0 +1,14 @@
+
+DEF edge frame 1000 1000 az
+ADD top edge 1000000 1000000 10
+ADD tiny edge 0 0 1
+QUERY stats
+QUERY box 1000000 1000000 1000000 1000000
+QUERY box 999999 999999 999999 999999
+QUERY top 1
+QUERY filter asset edge
+DEF off frame 1000 1000 az
+ADD odd off 0 0 1
+DEL odd
+UNDO 1
+QUERY list
