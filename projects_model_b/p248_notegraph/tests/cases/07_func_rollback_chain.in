@@ -1,0 +1,16 @@
+ADD id=r1 label=Rr1 color=amber weight=11
+ADD id=r2 label=Rr2 color=amber weight=22
+ADD id=r3 label=Rr3 color=amber weight=33
+ADD id=r4 label=Rr4 color=amber weight=44
+LINK src=r1 dst=r2 label=e12 weight=5
+LINK src=r2 dst=r3 label=e23 weight=6
+UPDATE id=r4 color=red weight=99
+REMOVE id=r2
+FILTER sort=id
+ROLLBACK steps=1
+FILTER sort=id
+ROLLBACK steps=2
+REPORT limit=4
+ROLLBACK steps=99
+ROLLBACK steps=1
+EXIT

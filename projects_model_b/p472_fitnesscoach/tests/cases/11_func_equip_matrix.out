@@ -1,0 +1,28 @@
+OK ADDEX id=n1 count=1
+OK ADDEX id=d1 count=2
+OK ADDEX id=b1 count=3
+OK ADDEX id=m1 count=4
+OK ADDEX id=c1 count=5
+OK REGISTER id=n1x goal=STRENGTH users=1
+OK REGISTER id=d1x goal=STRENGTH users=2
+OK REGISTER id=ax goal=STRENGTH users=3
+OK REGISTER id=mx goal=STRENGTH users=4
+PLAN user=n1x weeks=1 days=2 pool=1
+DAY w=1 d=1 focus=CHEST ex=n1 min=20 sets=4 reps=8
+DAY w=1 d=2 focus=BACK ex=n1 min=20 sets=4 reps=8
+OK PLAN user=n1x days=2 total=40 pool=1
+PLAN user=d1x weeks=1 days=2 pool=2
+DAY w=1 d=1 focus=CHEST ex=d1,n1 min=50 sets=4 reps=8
+DAY w=1 d=2 focus=BACK ex=d1,n1 min=50 sets=4 reps=8
+OK PLAN user=d1x days=2 total=100 pool=2
+PLAN user=ax weeks=1 days=2 pool=2
+DAY w=1 d=1 focus=CHEST ex=d1,n1 min=50 sets=4 reps=8
+DAY w=1 d=2 focus=BACK ex=d1,n1 min=50 sets=4 reps=8
+OK PLAN user=ax days=2 total=100 pool=2
+PLAN user=mx weeks=1 days=2 pool=1
+DAY w=1 d=1 focus=CHEST ex=n1 min=20 sets=4 reps=8
+DAY w=1 d=2 focus=BACK ex=n1 min=20 sets=4 reps=8
+OK PLAN user=mx days=2 total=40 pool=1
+ERR NOT_ELIGIBLE
+ERR NOT_ELIGIBLE
+REPORT user=mx goal=STRENGTH level=2 equip=MACH sessions=0 volume=0 mean=0 median=0 p90=0 best=0 muscles=- plan=1x2

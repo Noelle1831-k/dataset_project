@@ -1,0 +1,14 @@
+OK REGISTER id=L1 category=A amount_cents=10 count=1
+ERR SYNTAX
+ERR ARG
+OK REGISTER id=L3 category=B amount_cents=20 count=2
+FILTER count=2 total_cents=30
+EXPENSE id=L3 category=B amount_cents=20
+EXPENSE id=L1 category=A amount_cents=10
+ROLLBACK restored=0 rev=2 count=2
+STATS category=A count=1 total_cents=10 mean_cents=10 median_cents=10 p90_cents=10 over_budget=0
+ROLLBACK restored=2 rev=0 count=0
+STATS category=A count=0 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0
+ERR NOT_FOUND
+OK BUDGET category=A limit_cents=0 spend_cents=0 over_budget=0
+STATS category=A count=0 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0

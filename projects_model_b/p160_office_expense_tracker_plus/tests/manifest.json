@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p160_office_expense_tracker_plus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic registration and two reports."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end workflow with undo and removal."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration, duplicate, and update branches."
+    },
+    {
+      "id": "04_func_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove.in",
+      "out_file": "cases/04_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal lifecycle and missing identifiers."
+    },
+    {
+      "id": "05_func_budget_thresholds",
+      "tag": "functional",
+      "in_file": "cases/05_func_budget_thresholds.in",
+      "out_file": "cases/05_func_budget_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Strict budget comparisons and empty scope."
+    },
+    {
+      "id": "06_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_ranges.in",
+      "out_file": "cases/06_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range filtering and invalid range handling."
+    },
+    {
+      "id": "07_func_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats.in",
+      "out_file": "cases/07_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, p90, and over-budget rollups."
+    },
+    {
+      "id": "08_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ties.in",
+      "out_file": "cases/08_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard ties break by category and id."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback replay and exhaustion."
+    },
+    {
+      "id": "10_func_categories",
+      "tag": "functional",
+      "in_file": "cases/10_func_categories.in",
+      "out_file": "cases/10_func_categories.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget-only, spend-only, and overrun category rows."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All reports and mutations on empty state."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact budget, amount, and inclusive range thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero values, leading zeros, negatives, and integer ceilings."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record statistics and deterministic equal-value ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exit guards stop input processing promptly."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recoverable loop iterations, no-op guards, and exhausted rollback."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad syntax, arity, identifiers, and numeric types with recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate/not-found/range errors followed by rollback recovery."
+    },
+    {
+      "id": "21_func_mixed_scope",
+      "tag": "functional",
+      "in_file": "cases/21_func_mixed_scope.in",
+      "out_file": "cases/21_func_mixed_scope.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcard versus category scopes and empty budgeted categories."
+    },
+    {
+      "id": "22_err_rollback_bounds",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_rollback_bounds.in",
+      "out_file": "cases/22_err_rollback_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback argument bounds and restoration of zero-budget state."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 deterministic bulk ledger operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/report churn."
+    }
+  ]
+}

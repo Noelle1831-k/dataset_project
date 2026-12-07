@@ -1,0 +1,16 @@
+OK CREATE id=left slots=2
+OK CREATE id=right slots=2
+OK PLACE id=la template=left slot=1 area=40000
+OK PLACE id=rb template=right slot=1 area=40000
+OK FILTER matched=1
+PHOTO id=la template=left slot=1 frame=0,0,200,200 border=0 effect=none area=40000
+OK FILTER matched=1
+PHOTO id=rb template=right slot=1 frame=0,0,200,200 border=0 effect=none area=40000
+OK ADJUST id=la frame=200,200,200,200 area=40000
+OK STYLE id=rb border=31 effect=vignette
+OK FILTER matched=2
+PHOTO id=la template=left slot=1 frame=200,200,200,200 border=0 effect=none area=40000
+PHOTO id=rb template=right slot=1 frame=0,0,200,200 border=31 effect=vignette area=40000
+SUMMARY template=right count=1 area=40000 coverage_bp=2500 mean_area=40000 median_area=40000 p90_area=40000 outliers=0 border_sum=31
+OK ROLLBACK steps=2 remaining=4
+SUMMARY template=right count=1 area=40000 coverage_bp=2500 mean_area=40000 median_area=40000 p90_area=40000 outliers=0 border_sum=0

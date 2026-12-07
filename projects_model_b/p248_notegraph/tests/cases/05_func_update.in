@@ -1,0 +1,14 @@
+ADD id=m label=Mutable color=blue weight=75
+ADD id=n label=Neighbor color=gray weight=25
+LINK src=m dst=n label=depends weight=45
+UPDATE id=m label=Mutable_2 color=red weight=90
+UPDATE id=m weight=5
+UPDATE id=m color=cyan
+UPDATE id=m
+UPDATE id=absent weight=20
+UPDATE id=n color=green
+FILTER sort=id
+REPORT limit=2
+ROLLBACK steps=2
+REPORT limit=2
+EXIT

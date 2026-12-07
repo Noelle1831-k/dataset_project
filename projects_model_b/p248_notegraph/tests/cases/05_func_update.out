@@ -1,0 +1,19 @@
+OK ADD id=m
+OK ADD id=n
+OK LINK src=m dst=n weight=45
+OK UPDATE id=m
+OK UPDATE id=m
+ERR BAD_ARG
+ERR BAD_ARG
+ERR NOT_FOUND
+OK UPDATE id=n
+OK FILTER total=2 shown=2
+NODE id=m label=Mutable_2 color=red weight=5
+NODE id=n label=Neighbor color=green weight=25
+STATS nodes=2 edges=1 weight_sum=30 weight_mean=15 weight_median=5 weight_p90=25 outliers=0
+RANK rank=1 id=n score=95 in=1 out=0
+RANK rank=2 id=m score=55 in=0 out=1
+OK ROLLBACK steps=2
+STATS nodes=2 edges=1 weight_sum=115 weight_mean=57 weight_median=25 weight_p90=90 outliers=1
+RANK rank=1 id=m score=225 in=0 out=1
+RANK rank=2 id=n score=95 in=1 out=0

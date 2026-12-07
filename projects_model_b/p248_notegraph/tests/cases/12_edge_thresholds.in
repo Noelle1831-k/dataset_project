@@ -1,0 +1,12 @@
+ADD id=t0 label=Threshold_t0 color=blue weight=0
+ADD id=t80 label=Threshold_t80 color=blue weight=80
+ADD id=t81 label=Threshold_t81 color=blue weight=81
+ADD id=t100 label=Threshold_t100 color=blue weight=100
+FILTER min_weight=80 max_weight=80
+FILTER min_weight=81 max_weight=81
+FILTER min_weight=80 max_weight=81 sort=id
+REPORT limit=4
+UPDATE id=t80 weight=81
+UPDATE id=t81 weight=80
+REPORT limit=4
+EXIT

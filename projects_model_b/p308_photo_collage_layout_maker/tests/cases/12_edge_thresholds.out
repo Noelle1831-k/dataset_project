@@ -1,0 +1,17 @@
+OK CREATE id=edge slots=3
+OK PLACE id=e1 template=edge slot=1 area=1600
+OK PLACE id=e2 template=edge slot=2 area=1600
+OK FILTER matched=2
+PHOTO id=e1 template=edge slot=1 frame=0,0,40,40 border=0 effect=none area=1600
+PHOTO id=e2 template=edge slot=2 frame=60,60,40,40 border=0 effect=none area=1600
+OK FILTER matched=2
+PHOTO id=e1 template=edge slot=1 frame=0,0,40,40 border=0 effect=none area=1600
+PHOTO id=e2 template=edge slot=2 frame=60,60,40,40 border=0 effect=none area=1600
+OK STYLE id=e1 border=0 effect=none
+OK STYLE id=e2 border=32 effect=mono
+ERR BAD_ARG
+OK ROLLBACK steps=1 remaining=4
+OK FILTER matched=2
+PHOTO id=e1 template=edge slot=1 frame=0,0,40,40 border=0 effect=none area=1600
+PHOTO id=e2 template=edge slot=2 frame=60,60,40,40 border=0 effect=none area=1600
+SUMMARY template=edge count=2 area=3200 coverage_bp=3200 mean_area=1600 median_area=1600 p90_area=1600 outliers=0 border_sum=0

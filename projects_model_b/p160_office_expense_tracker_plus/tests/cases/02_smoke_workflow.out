@@ -1,0 +1,20 @@
+OK BUDGET category=TRAVEL limit_cents=100000 spend_cents=0 over_budget=0
+OK REGISTER id=E001 category=TRAVEL amount_cents=60000 count=1
+OK REGISTER id=E002 category=MEALS amount_cents=25000 count=2
+OK UPDATE id=E002 amount_cents=40000 category=MEALS count=2
+STATS category=TRAVEL count=1 total_cents=60000 mean_cents=60000 median_cents=60000 p90_cents=60000 over_budget=0
+FILTER count=2 total_cents=100000
+EXPENSE id=E001 category=TRAVEL amount_cents=60000
+EXPENSE id=E002 category=MEALS amount_cents=40000
+TOP k=2
+RANK 1 category=TRAVEL total_cents=60000 count=1
+RANK 2 category=MEALS total_cents=40000 count=1
+CATEGORIES count=2
+CATEGORY name=MEALS spend_cents=40000 budget_cents=NONE over_budget=0
+CATEGORY name=TRAVEL spend_cents=60000 budget_cents=100000 over_budget=0
+ROLLBACK restored=1 rev=3 count=2
+CATEGORIES count=2
+CATEGORY name=MEALS spend_cents=25000 budget_cents=NONE over_budget=0
+CATEGORY name=TRAVEL spend_cents=60000 budget_cents=100000 over_budget=0
+OK REMOVE id=E001 count=1
+STATS category=* count=1 total_cents=25000 mean_cents=25000 median_cents=25000 p90_cents=25000 over_budget=0

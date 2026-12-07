@@ -1,0 +1,12 @@
+OK BUDGET category=CAP limit_cents=100 spend_cents=0 over_budget=0
+OK REGISTER id=T1 category=CAP amount_cents=99 count=1
+OK REGISTER id=T2 category=CAP amount_cents=1 count=2
+STATS category=CAP count=2 total_cents=100 mean_cents=50 median_cents=99 p90_cents=99 over_budget=0
+OK BUDGET category=CAP limit_cents=99 spend_cents=100 over_budget=1
+OK REGISTER id=T3 category=CAP amount_cents=0 count=3
+STATS category=CAP count=3 total_cents=100 mean_cents=33 median_cents=1 p90_cents=99 over_budget=1
+OK UPDATE id=T1 amount_cents=1000000000 category=CAP count=3
+OK REGISTER id=MAX category=MAXCAT amount_cents=1000000000 count=4
+FILTER count=1 total_cents=1000000000
+EXPENSE id=MAX category=MAXCAT amount_cents=1000000000
+ROLLBACK restored=0 rev=7 count=4

@@ -1,0 +1,19 @@
+OK CREATE id=l1 seq=1
+OK CREATE id=l2 seq=2
+OK CREATE id=l3 seq=3
+OK STROKE id=l1 strokes=30 intensity=512
+OK STROKE id=l2 strokes=30 intensity=512
+OK STROKE id=l3 strokes=30 intensity=512
+OK REMOVE id=l2 archived=2
+OK LAYER id=l2 cols=20 rows=20 palette=2 strokes=30 intensity=512 filters=0 score=5829 status=ARCHIVED
+RANK 1 id=l1 score=5829
+RANK 2 id=l3 score=5829
+OK RANK count=2 mean=5829 median=5829
+ERR E_DUP
+OK ROLLBACK undone=1 live=3
+OK ROLLBACK undone=1 live=3
+OK LAYER id=l2 cols=20 rows=20 palette=2 strokes=30 intensity=512 filters=0 score=5829 status=LIVE
+RANK 1 id=l1 score=5829
+RANK 2 id=l2 score=5829
+RANK 3 id=l3 score=200
+OK RANK count=3 mean=3952 median=5829

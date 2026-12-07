@@ -1,0 +1,15 @@
+OK ADDEX id=e1 count=1
+OK REGISTER id=u1 goal=STRENGTH users=1
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+ERR SYNTAX
+OK LOG user=u1 ex=e1 volume=5000 sessions=1 total=5000
+OK REGISTER id=u2 goal=FATLOSS users=2
+OK LOG user=u2 ex=e1 volume=500 sessions=1 total=500
+REPORT user=u2 goal=FATLOSS level=2 equip=ANY sessions=1 volume=500 mean=500 median=500 p90=500 best=500 muscles=CHEST:500 plan=-
+RANK pos=1 id=u1 goal=STRENGTH volume=5000 sessions=1
+RANK pos=2 id=u2 goal=FATLOSS volume=500 sessions=1
+OK BOARD count=2 volume=5500
+OK ROLLBACK step=5 depth=4
+REPORT user=u2 goal=FATLOSS level=2 equip=ANY sessions=0 volume=0 mean=0 median=0 p90=0 best=0 muscles=- plan=-

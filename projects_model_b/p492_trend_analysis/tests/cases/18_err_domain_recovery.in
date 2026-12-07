@@ -1,0 +1,18 @@
+TRACK id=n1 topic=valid category=health sentiment=0 reach=100 engagement=20
+TRACK id=n1 topic=again category=health sentiment=0 reach=0 engagement=0
+TRACK id=n2 topic=weather category=health sentiment=0 reach=1 engagement=1
+TRACK id=bad! topic=x category=sports sentiment=0 reach=1 engagement=1
+TRACK id=n3 topic=x category=sports sentiment=-101 reach=1 engagement=1
+TRACK id=n3 topic=x category=sports sentiment=0 reach=1000001 engagement=1
+UPDATE id=ghost reach=2
+UPDATE id=n1
+UPDATE id=n1 sentiment=200
+UPDATE id=n1 reach=777
+REMOVE id=ghost
+REMOVE id=n1
+ROLLBACK steps=2
+FILTER id=n1
+ROLLBACK steps=99
+TRACK id=n9 topic=recovered category=business sentiment=9 reach=900 engagement=90
+REPORT
+EXIT

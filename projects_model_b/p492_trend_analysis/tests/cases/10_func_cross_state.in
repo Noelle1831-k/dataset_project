@@ -1,0 +1,11 @@
+TRACK id=x1 topic=water category=health sentiment=12 reach=100 engagement=20
+TRACK id=x2 topic=team category=sports sentiment=-30 reach=600 engagement=80
+UPDATE id=x1 reach=900 engagement=300
+ROLLBACK steps=1
+FILTER id=x1
+UPDATE id=x2 category=entertainment
+REMOVE id=x1
+ROLLBACK steps=2
+FILTER sort=id
+REPORT
+EXIT

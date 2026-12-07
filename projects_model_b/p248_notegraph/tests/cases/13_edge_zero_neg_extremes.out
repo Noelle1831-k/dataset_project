@@ -1,0 +1,20 @@
+OK ADD id=zero
+OK ADD id=max
+OK UPDATE id=zero
+OK UPDATE id=max
+ERR BAD_ARG
+ERR BAD_ARG
+OK UPDATE id=max
+OK UPDATE id=max
+ERR BAD_ARG
+ERR BAD_ARG
+OK FILTER total=2 shown=2
+NODE id=max label=Maximum color=red weight=0
+NODE id=zero label=Zero color=gray weight=100
+STATS nodes=2 edges=0 weight_sum=100 weight_mean=50 weight_median=0 weight_p90=100 outliers=1
+RANK rank=1 id=zero score=200 in=0 out=0
+RANK rank=2 id=max score=0 in=0 out=0
+OK ROLLBACK steps=1
+STATS nodes=2 edges=0 weight_sum=105 weight_mean=52 weight_median=5 weight_p90=100 outliers=1
+RANK rank=1 id=zero score=200 in=0 out=0
+RANK rank=2 id=max score=10 in=0 out=0

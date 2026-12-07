@@ -1,0 +1,16 @@
+OK REGISTER id=R1 category=A amount_cents=100 count=1
+OK BUDGET category=A limit_cents=50 spend_cents=100 over_budget=1
+OK UPDATE id=R1 amount_cents=200 category=A count=1
+OK REMOVE id=R1 count=0
+OK REGISTER id=R2 category=B amount_cents=300 count=1
+ROLLBACK restored=2 rev=3 count=1
+CATEGORIES count=1
+CATEGORY name=A spend_cents=200 budget_cents=50 over_budget=1
+ROLLBACK restored=1 rev=2 count=1
+FILTER count=1 total_cents=100
+EXPENSE id=R1 category=A amount_cents=100
+ROLLBACK restored=2 rev=0 count=0
+CATEGORIES count=0
+ROLLBACK restored=0 rev=0 count=0
+ROLLBACK restored=0 rev=0 count=0
+OK REGISTER id=R9 category=C amount_cents=400 count=1

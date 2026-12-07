@@ -1,0 +1,14 @@
+OK REGISTER id=alpha
+OK UPDATE id=alpha
+OK UPDATE id=alpha
+OK REGISTER id=beta
+OK REMOVE id=alpha
+OK ROLLBACK restored=1 remaining=4
+OK ANALYZE id=alpha
+STATS lines=1 words=3 unique=3 avg_len=4 tone=100 rhyme=0 repeat=0 score=3000
+OK ROLLBACK restored=2 remaining=2
+OK ANALYZE id=alpha
+STATS lines=1 words=3 unique=3 avg_len=4 tone=100 rhyme=0 repeat=0 score=3000
+ERR NOT_FOUND
+OK ROLLBACK restored=2 remaining=0
+ERR NOT_FOUND

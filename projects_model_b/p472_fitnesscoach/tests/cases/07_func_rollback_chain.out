@@ -1,0 +1,22 @@
+OK ADDEX id=e1 count=1
+OK ADDEX id=e2 count=2
+OK ADDEX id=e3 count=3
+OK ADDEX id=e4 count=4
+OK ADDEX id=e5 count=5
+OK ADDEX id=e6 count=6
+OK REGISTER id=u1 goal=STRENGTH users=1
+OK LOG user=u1 ex=e1 volume=300 sessions=1 total=300
+PLAN user=u1 weeks=2 days=2 pool=3
+DAY w=1 d=1 focus=CHEST ex=e1,e5,e3 min=75 sets=4 reps=8
+DAY w=1 d=2 focus=BACK ex=e3,e1,e5 min=75 sets=4 reps=8
+DAY w=2 d=1 focus=LEGS ex=e5,e1,e3 min=75 sets=4 reps=8
+DAY w=2 d=2 focus=ARMS ex=e1,e5,e3 min=75 sets=4 reps=8
+OK PLAN user=u1 days=4 total=300 pool=3
+OK ROLLBACK step=9 depth=8
+OK ROLLBACK step=8 depth=7
+OK ROLLBACK step=7 depth=6
+ERR NOT_FOUND
+OK ROLLBACK step=6 depth=5
+OK ROLLBACK step=5 depth=4
+ERR DUP
+ERR NOT_FOUND

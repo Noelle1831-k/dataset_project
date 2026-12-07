@@ -1,0 +1,16 @@
+OK BUDGET category=FOOD limit_cents=5000 spend_cents=0 over_budget=0
+OK BUDGET category=TRAVEL limit_cents=1000 spend_cents=0 over_budget=0
+OK BUDGET category=EMPTY limit_cents=0 spend_cents=0 over_budget=0
+OK REGISTER id=M1 category=FOOD amount_cents=4999 count=1
+OK REGISTER id=M2 category=FOOD amount_cents=2 count=2
+OK REGISTER id=M3 category=TRAVEL amount_cents=0 count=3
+STATS category=FOOD count=2 total_cents=5001 mean_cents=2500 median_cents=4999 p90_cents=4999 over_budget=1
+STATS category=TRAVEL count=1 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0
+STATS category=EMPTY count=0 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0
+STATS category=* count=3 total_cents=5001 mean_cents=1667 median_cents=2 p90_cents=4999 over_budget=0
+FILTER count=2 total_cents=5001
+EXPENSE id=M1 category=FOOD amount_cents=4999
+EXPENSE id=M2 category=FOOD amount_cents=2
+TOP k=2
+RANK 1 category=FOOD total_cents=5001 count=2
+RANK 2 category=TRAVEL total_cents=0 count=1

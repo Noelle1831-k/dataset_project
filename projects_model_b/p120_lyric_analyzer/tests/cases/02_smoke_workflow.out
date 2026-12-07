@@ -1,0 +1,18 @@
+OK REGISTER id=alpha
+OK REGISTER id=beta
+OK REGISTER id=gamma
+OK ANALYZE id=alpha
+STATS lines=4 words=11 unique=9 avg_len=4 tone=95 rhyme=0 repeat=1818 score=3001
+OK FILTER count=1
+SONG id=alpha title=Ember genre=pop theme=love words=11
+OK LEADERBOARD by=score count=3
+RANK pos=1 id=gamma value=3683
+RANK pos=2 id=alpha value=3001
+RANK pos=3 id=beta value=2999
+OK UPDATE id=alpha
+OK FILTER count=1
+SONG id=alpha title=Ember genre=pop theme=hope words=11
+OK REMOVE id=beta
+OK ROLLBACK restored=1 remaining=4
+OK ANALYZE id=beta
+STATS lines=4 words=14 unique=13 avg_len=3 tone=0 rhyme=0 repeat=714 score=2999

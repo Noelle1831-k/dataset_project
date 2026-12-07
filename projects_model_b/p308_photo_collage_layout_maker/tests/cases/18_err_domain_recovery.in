@@ -1,0 +1,15 @@
+CREATE id=recover name=Recover canvas=400x400 capacity=2
+PLACE id=lost template=missing slot=1 x=0 y=0 w=100 h=100
+PLACE id=ra template=recover slot=1 x=0 y=0 w=100 h=100
+PLACE id=ra template=recover slot=2 x=0 y=0 w=100 h=100
+PLACE id=rb template=recover slot=1 x=0 y=0 w=10 h=10
+PLACE id=rb template=recover slot=3 x=0 y=0 w=10 h=10
+PLACE id=rc template=recover slot=2 x=390 y=0 w=20 h=20
+ADJUST id=ghost x=1
+STYLE id=ra border=33 effect=mono
+ROLLBACK steps=1
+PLACE id=rc template=recover slot=2 x=300 y=300 w=100 h=100
+STYLE id=rc border=7 effect=mono
+REPORT template=recover
+FILTER template=recover sort=area limit=1
+EXIT

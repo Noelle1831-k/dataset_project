@@ -1,0 +1,13 @@
+REGISTER id=alpha title=One artist=A genre=pop bpm=120 theme=love lyrics=love+will+rise
+UPDATE id=alpha title=Two bpm=130 theme=hope
+UPDATE id=alpha title=Three lyrics=hope+will+shine
+REGISTER id=beta title=B artist=Q genre=rock bpm=88 theme=loss lyrics=rain+fall
+REMOVE id=alpha
+ROLLBACK steps=1
+ANALYZE id=alpha
+ROLLBACK steps=2
+ANALYZE id=alpha
+ANALYZE id=beta
+ROLLBACK steps=2
+ANALYZE id=beta
+EXIT

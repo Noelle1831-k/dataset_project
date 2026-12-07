@@ -1,0 +1,12 @@
+OK REGISTER id=D1 category=A amount_cents=10 count=1
+ERR DUPLICATE
+OK UPDATE id=D1 amount_cents=30 category=A count=1
+OK REMOVE id=D1 count=0
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK BUDGET category=A limit_cents=25 spend_cents=0 over_budget=0
+ERR ARG
+ERR ARG
+STATS category=A count=0 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0
+ROLLBACK restored=2 rev=2 count=1
+STATS category=A count=1 total_cents=30 mean_cents=30 median_cents=30 p90_cents=30 over_budget=0

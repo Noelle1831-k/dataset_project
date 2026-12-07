@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p119_art_renderer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one layer create/stroke/inspect/rank"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two-layer workflow with archive and undo"
+    },
+    {
+      "id": "03_func_create_stroke",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_stroke.in",
+      "out_file": "cases/03_func_create_stroke.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stroke accumulation and intensity clamping"
+    },
+    {
+      "id": "04_func_filter_kinds",
+      "tag": "functional",
+      "in_file": "cases/04_func_filter_kinds.in",
+      "out_file": "cases/04_func_filter_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all five filters chained on one layer"
+    },
+    {
+      "id": "05_func_inspect_fields",
+      "tag": "functional",
+      "in_file": "cases/05_func_inspect_fields.in",
+      "out_file": "cases/05_func_inspect_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "field rendering across palette and dimension extremes"
+    },
+    {
+      "id": "06_func_remove_archive",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_archive.in",
+      "out_file": "cases/06_func_remove_archive.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "soft delete, duplicate guard and archive undo"
+    },
+    {
+      "id": "07_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_tiebreak.in",
+      "out_file": "cases/07_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score tie then strokes desc then id asc"
+    },
+    {
+      "id": "08_func_rank_topk",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_topk.in",
+      "out_file": "cases/08_func_rank_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k truncation and k bounds"
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rollback chains restore strokes, filters and archives"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved mutation and query state machine"
+    },
+    {
+      "id": "21_func_palette_drift",
+      "tag": "functional",
+      "in_file": "cases/21_func_palette_drift.in",
+      "out_file": "cases/21_func_palette_drift.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "posterize palette wrap and mixed filter totals"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and queries against an empty registry"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive bounds sweeps for dims, palette, strokes and rank"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, zero-padded and oversized numeric tokens"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single layer, tie pairs and empty-after-removal"
+    },
+    {
+      "id": "22_edge_median_even",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_median_even.in",
+      "out_file": "cases/22_edge_median_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even-count median floor and odd-count median"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits the loop and trailing input is ignored"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line continue, lower-case verbs and alternating invalid/valid"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, identifier, numeric and filter-name syntax errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing, archived and duplicate errors followed by recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "651 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn cycles with undo"
+    }
+  ]
+}

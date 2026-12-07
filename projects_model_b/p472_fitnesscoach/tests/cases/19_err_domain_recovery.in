@@ -1,0 +1,14 @@
+ADDEX id=e1 name=bench muscle=CHEST level=1 equip=DB dur=30
+REGISTER id=u1 goal=STRENGTH level=3 equip=DB minutes=45
+REGISTER id=u1 goal=STRENGTH level=3 equip=DB minutes=45
+ADDEX id=e1 name=bench muscle=CHEST level=1 equip=DB dur=30
+REPORT id=ghost
+LOG id=u1 ex=e2 reps=10 load=10
+LOG id=ghost ex=e1 reps=10 load=10
+ADDEX id=e2 name=press muscle=CHEST level=4 equip=BAR dur=45
+LOG id=u1 ex=e2 reps=10 load=10
+ROLLBACK
+LOG id=u1 ex=e2 reps=10 load=10
+REPORT id=u1
+BOARD n=2
+EXIT

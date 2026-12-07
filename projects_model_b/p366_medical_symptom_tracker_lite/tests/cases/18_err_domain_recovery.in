@@ -1,0 +1,15 @@
+UPDATE id=ghost severity=5
+REMOVE id=ghost
+REPORT patient=ghost
+LOG id=D1 patient=ann symptom=fever severity=8 duration=20
+LOG id=D1 patient=bob symptom=cough severity=3 duration=30
+ROLLBACK n=50
+REMOVE id=D1
+REMOVE id=D1
+ROLLBACK n=1
+RFILTER
+FILTER
+UPDATE id=D1 severity=9
+REPORT patient=ann
+LEADERBOARD k=3
+EXIT

@@ -1,0 +1,23 @@
+OK ADD id=hub
+OK ADD id=left
+OK ADD id=right
+OK LINK src=hub dst=left weight=20
+OK LINK src=hub dst=right weight=30
+OK LINK src=left dst=right weight=15
+OK REMOVE id=hub edges=2
+ERR NOT_FOUND
+OK FILTER total=2 shown=2
+NODE id=left label=Left color=blue weight=30
+NODE id=right label=Right color=green weight=40
+STATS nodes=2 edges=1 weight_sum=70 weight_mean=35 weight_median=30 weight_p90=40 outliers=0
+RANK rank=1 id=right score=95 in=1 out=0
+RANK rank=2 id=left score=75 in=0 out=1
+OK ROLLBACK steps=1
+OK FILTER total=3 shown=3
+NODE id=hub label=Hub color=violet weight=95
+NODE id=left label=Left color=blue weight=30
+NODE id=right label=Right color=green weight=40
+STATS nodes=3 edges=3 weight_sum=165 weight_mean=55 weight_median=40 weight_p90=95 outliers=1
+RANK rank=1 id=hub score=240 in=0 out=2
+RANK rank=2 id=right score=125 in=2 out=0
+RANK rank=3 id=left score=95 in=1 out=1

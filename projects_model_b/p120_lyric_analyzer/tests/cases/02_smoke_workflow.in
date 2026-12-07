@@ -1,0 +1,12 @@
+REGISTER id=alpha title=Ember artist=Aster genre=pop bpm=120 theme=love lyrics=love+will+rise/love+will+shine/dream+of+light/never+fall
+REGISTER id=beta title=Static artist=Noise genre=rock bpm=90 theme=loss lyrics=rain+on+the+glass/cold+and+lost/fear+in+the+dark/tears+fall+alone
+REGISTER id=gamma title=Orbit artist=Nova genre=jazz bpm=150 theme=city lyrics=city+lights+glow/time+moves+slow/people+pass+by/home+is+far
+ANALYZE id=alpha
+FILTER genre=pop
+LEADERBOARD by=score top=3
+UPDATE id=alpha bpm=128 theme=hope
+FILTER theme=hope
+REMOVE id=beta
+ROLLBACK steps=1
+ANALYZE id=beta
+EXIT

@@ -1,0 +1,17 @@
+OK BUDGET category=TRAVEL limit_cents=500 spend_cents=0 over_budget=0
+OK BUDGET category=MEALS limit_cents=0 spend_cents=0 over_budget=0
+OK REGISTER id=C1 category=TRAVEL amount_cents=500 count=1
+OK REGISTER id=C2 category=TRAVEL amount_cents=1 count=2
+OK REGISTER id=C3 category=MEALS amount_cents=0 count=3
+CATEGORIES count=2
+CATEGORY name=MEALS spend_cents=0 budget_cents=0 over_budget=0
+CATEGORY name=TRAVEL spend_cents=501 budget_cents=500 over_budget=1
+OK REGISTER id=C4 category=MISC amount_cents=5 count=4
+CATEGORIES count=3
+CATEGORY name=MEALS spend_cents=0 budget_cents=0 over_budget=0
+CATEGORY name=MISC spend_cents=5 budget_cents=NONE over_budget=0
+CATEGORY name=TRAVEL spend_cents=501 budget_cents=500 over_budget=1
+TOP k=3
+RANK 1 category=TRAVEL total_cents=501 count=2
+RANK 2 category=MISC total_cents=5 count=1
+RANK 3 category=MEALS total_cents=0 count=1

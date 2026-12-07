@@ -1,0 +1,10 @@
+LOG id=W1 patient=ann symptom=nausea severity=2 duration=5
+UPDATE id=W9 severity=4
+FILTER patient=ann
+LOG id=W1 patient=ann symptom=nausea severity=3 duration=6
+UPDATE id=W1 severity=10
+ALERT id=W1
+FILTER min_sev=9
+REMOVE id=W9
+REPORT patient=ann
+EXIT

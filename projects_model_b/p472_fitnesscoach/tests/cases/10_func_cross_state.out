@@ -1,0 +1,19 @@
+OK ADDEX id=e1 count=1
+OK ADDEX id=e2 count=2
+OK ADDEX id=e3 count=3
+OK REGISTER id=u1 goal=STRENGTH users=1
+OK LOG user=u1 ex=e1 volume=100 sessions=1 total=100
+OK REMOVEEX id=e1 count=2
+PLAN user=u1 weeks=1 days=2 pool=1
+DAY w=1 d=1 focus=CHEST ex=e3 min=20 sets=4 reps=8
+DAY w=1 d=2 focus=BACK ex=e3 min=20 sets=4 reps=8
+OK PLAN user=u1 days=2 total=40 pool=1
+REPORT user=u1 goal=STRENGTH level=3 equip=DB sessions=1 volume=100 mean=100 median=100 p90=100 best=100 muscles=CHEST:100 plan=1x2
+OK ROLLBACK step=7 depth=6
+REPORT user=u1 goal=STRENGTH level=3 equip=DB sessions=1 volume=100 mean=100 median=100 p90=100 best=100 muscles=CHEST:100 plan=-
+OK ROLLBACK step=6 depth=5
+EX id=e1 name=bench muscle=CHEST level=1 equip=DB dur=30
+EX id=e2 name=press muscle=CHEST level=2 equip=BAR dur=45
+OK SEARCH count=2
+OK LOG user=u1 ex=e1 volume=100 sessions=2 total=200
+REPORT user=u1 goal=STRENGTH level=3 equip=DB sessions=2 volume=200 mean=100 median=100 p90=100 best=100 muscles=CHEST:200 plan=-

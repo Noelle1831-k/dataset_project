@@ -1,0 +1,12 @@
+OK REGISTER id=Z1 category=ZERO amount_cents=0 count=1
+OK UPDATE id=Z1 amount_cents=0 category=ZERO count=1
+OK REGISTER id=Z2 category=ODD amount_cents=1 count=2
+ERR ARG
+ERR RANGE
+OK REGISTER id=Z5 category=BIG amount_cents=1000000000 count=3
+STATS category=ZERO count=1 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0
+FILTER count=2 total_cents=1
+EXPENSE id=Z2 category=ODD amount_cents=1
+EXPENSE id=Z1 category=ZERO amount_cents=0
+TOP k=1
+RANK 1 category=BIG total_cents=1000000000 count=1

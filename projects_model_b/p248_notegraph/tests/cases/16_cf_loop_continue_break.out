@@ -1,0 +1,29 @@
+OK ADD id=c1
+OK FILTER total=0 shown=0
+OK FILTER total=1 shown=1
+NODE id=c1 label=Cycle color=blue weight=10
+ERR BAD_ARG
+OK ADD id=c2
+OK LINK src=c1 dst=c2 weight=5
+ERR BAD_ARG
+OK UPDATE id=c2
+OK FILTER total=1 shown=1
+NODE id=c1 label=Cycle color=blue weight=10
+OK FILTER total=2 shown=1
+NODE id=c1 label=Cycle color=blue weight=10
+ERR NOT_FOUND
+ERR BAD_ARG
+OK FILTER total=2 shown=2
+NODE id=c1 label=Cycle color=blue weight=10
+NODE id=c2 label=Cycle2 color=red weight=20
+STATS nodes=2 edges=1 weight_sum=30 weight_mean=15 weight_median=10 weight_p90=20 outliers=0
+RANK rank=1 id=c2 score=45 in=1 out=0
+OK UPDATE id=c1
+OK UPDATE id=c2
+OK FILTER total=1 shown=1
+NODE id=c2 label=Cycle2 color=red weight=99
+OK REMOVE id=c2 edges=1
+OK ROLLBACK steps=1
+STATS nodes=2 edges=1 weight_sum=109 weight_mean=54 weight_median=10 weight_p90=99 outliers=1
+RANK rank=1 id=c2 score=203 in=1 out=0
+RANK rank=2 id=c1 score=25 in=0 out=1

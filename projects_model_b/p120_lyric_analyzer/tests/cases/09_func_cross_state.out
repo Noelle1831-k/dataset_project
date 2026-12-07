@@ -1,0 +1,18 @@
+OK REGISTER id=alpha
+OK REGISTER id=beta
+OK UPDATE id=alpha
+OK FILTER count=2
+SONG id=alpha title=Ember genre=rock theme=loss words=11
+SONG id=beta title=Static genre=rock theme=loss words=14
+OK FILTER count=0
+OK UPDATE id=beta
+OK ANALYZE id=beta
+STATS lines=2 words=6 unique=6 avg_len=4 tone=100 rhyme=0 repeat=0 score=3000
+OK FILTER count=2
+SONG id=alpha title=Ember genre=rock theme=loss words=11
+SONG id=beta title=Static genre=rock theme=loss words=6
+OK REMOVE id=alpha
+OK FILTER count=1
+SONG id=beta title=Static genre=rock theme=loss words=6
+OK LEADERBOARD by=tone count=1
+RANK pos=1 id=beta value=100

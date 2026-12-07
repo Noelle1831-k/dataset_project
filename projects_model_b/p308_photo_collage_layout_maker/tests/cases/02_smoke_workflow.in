@@ -1,0 +1,12 @@
+CREATE id=t_flow name=Journal canvas=1200x900 capacity=6
+PLACE id=p_cover template=t_flow slot=1 x=0 y=0 w=600 h=450
+PLACE id=p_note template=t_flow slot=2 x=600 y=0 w=300 h=300
+STYLE id=p_cover border=6 effect=warm
+STYLE id=p_note border=2 effect=mono
+ADJUST id=p_note w=600 h=300
+FILTER template=t_flow sort=width limit=1
+REPORT template=t_flow
+ROLLBACK steps=1
+ADJUST id=p_note w=600 h=300
+REPORT template=t_flow
+EXIT

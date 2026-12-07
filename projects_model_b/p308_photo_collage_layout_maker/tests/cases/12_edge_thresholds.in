@@ -1,0 +1,12 @@
+CREATE id=edge name=Edge canvas=100x100 capacity=3
+PLACE id=e1 template=edge slot=1 x=0 y=0 w=40 h=40
+PLACE id=e2 template=edge slot=2 x=60 y=60 w=40 h=40
+FILTER min_w=40 max_w=40
+FILTER min_area=1600 max_area=1600
+STYLE id=e1 border=0 effect=none
+STYLE id=e2 border=32 effect=mono
+ADJUST id=e2 w=41
+ROLLBACK
+FILTER sort=area limit=2
+REPORT template=edge
+EXIT

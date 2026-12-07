@@ -1,0 +1,11 @@
+ERR ARG
+ROLLBACK restored=0 rev=0 count=0
+ERR RANGE
+OK BUDGET category=B limit_cents=0 spend_cents=0 over_budget=0
+OK REGISTER id=B1 category=B amount_cents=0 count=1
+OK REGISTER id=B2 category=B amount_cents=1000000000 count=2
+STATS category=B count=2 total_cents=1000000000 mean_cents=500000000 median_cents=1000000000 p90_cents=1000000000 over_budget=1
+ERR ARG
+ROLLBACK restored=0 rev=3 count=2
+ROLLBACK restored=1 rev=2 count=1
+STATS category=B count=1 total_cents=0 mean_cents=0 median_cents=0 p90_cents=0 over_budget=0

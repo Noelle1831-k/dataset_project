@@ -1,0 +1,21 @@
+ADD id=c1 label=Cycle weight=10 color=blue
+FILTER min_weight=20
+FILTER min_weight=0
+LINK src=c1 dst=c1 label=bad
+ADD id=c2 label=Cycle2 weight=20
+LINK src=c1 dst=c2 label=ok weight=5
+UPDATE id=c2 color=nope
+UPDATE id=c2 color=red
+FILTER color=blue
+FILTER sort=weight order=asc limit=1
+REMOVE id=missing
+ROLLBACK steps=92
+FILTER
+REPORT limit=1
+UPDATE id=c1 label=Cycle_1
+UPDATE id=c2 weight=99
+FILTER min_weight=99
+REMOVE id=c2
+ROLLBACK steps=1
+REPORT limit=2
+EXIT

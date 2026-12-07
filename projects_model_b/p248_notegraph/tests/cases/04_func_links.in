@@ -1,0 +1,14 @@
+ADD id=a label=Node_A color=blue weight=50
+ADD id=b label=Node_B color=blue weight=60
+ADD id=c label=Node_C color=blue weight=70
+ADD id=d label=Node_D color=blue weight=80
+LINK src=a dst=b label=feeds weight=10
+LINK src=b dst=c label=feeds weight=20
+LINK src=c dst=d label=feeds weight=30
+LINK src=d dst=a label=loops weight=40
+LINK src=a dst=b label=duplicate weight=99
+LINK src=a dst=a label=self weight=5
+LINK src=a dst=ghost label=missing weight=5
+FILTER sort=weight order=desc limit=4
+REPORT limit=4
+EXIT

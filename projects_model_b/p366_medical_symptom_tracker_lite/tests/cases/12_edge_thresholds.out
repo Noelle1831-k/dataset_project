@@ -1,0 +1,16 @@
+OK LOG T1 1 0
+OK LOG T2 7 1439
+OK LOG T3 8 1440
+ALERT T3 sev=8
+OK LOG T4 10 1440
+ALERT T4 sev=10
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+FILTER 1
+ITEM T3 ann cough 8 1440 1
+ERR BAD_ARG
+FILTER 1
+ITEM T1 ann cough 1 0 1
+REPORT patient=ann count=3 avg_sev_bp=5333 max_sev=8 total_dur=2879 med_dur=1439 p90_dur=1440
+BYE

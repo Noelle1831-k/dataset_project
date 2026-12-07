@@ -1,0 +1,14 @@
+OK REGISTER id=g1 goal=STRENGTH users=1
+ERR DUP
+ERR UNKNOWN_CMD
+REPORT user=g1 goal=STRENGTH level=2 equip=DB sessions=0 volume=0 mean=0 median=0 p90=0 best=0 muscles=- plan=-
+OK ADDEX id=g2 count=1
+ERR RANGE
+OK LOG user=g1 ex=g2 volume=200 sessions=1 total=200
+OK LOG user=g1 ex=g2 volume=200 sessions=2 total=400
+EX id=g2 name=push muscle=CHEST level=1 equip=DB dur=20
+OK SEARCH count=1
+OK ROLLBACK step=4 depth=3
+REPORT user=g1 goal=STRENGTH level=2 equip=DB sessions=1 volume=200 mean=200 median=200 p90=200 best=200 muscles=CHEST:200 plan=-
+OK ROLLBACK step=3 depth=2
+REPORT user=g1 goal=STRENGTH level=2 equip=DB sessions=0 volume=0 mean=0 median=0 p90=0 best=0 muscles=- plan=-

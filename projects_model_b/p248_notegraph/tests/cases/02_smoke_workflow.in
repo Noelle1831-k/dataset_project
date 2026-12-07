@@ -1,0 +1,9 @@
+ADD id=plan label=Plan color=green weight=60
+ADD id=research label=Research color=red weight=90
+LINK src=plan dst=research label=requires weight=25
+UPDATE id=plan weight=65
+REPORT limit=2
+FILTER sort=weight order=desc
+ROLLBACK steps=1
+REPORT limit=1
+EXIT

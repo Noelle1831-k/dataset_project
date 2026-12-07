@@ -1,0 +1,17 @@
+ADD id=ok label=Okay weight=50 color=blue
+ADD id=ok label=Duplicate color=red
+ADD id=bad! label=Bad
+ADD id=col label=Color color=cyan
+ADD id=wt label=Weight weight=101
+ADD id=neg label=Neg weight=-3
+ADD id=nolabel label=
+LINK src=ok dst=ghost label=edge
+LINK src=ok dst=ok label=self
+UPDATE id=ghost weight=10
+REMOVE id=ghost
+ROLLBACK steps=0
+ROLLBACK steps=1
+UPDATE id=ok color=green weight=88
+FILTER color=green
+REPORT limit=3
+EXIT

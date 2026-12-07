@@ -1,0 +1,21 @@
+OK ADD id=a
+OK ADD id=b
+OK ADD id=c
+OK ADD id=d
+OK LINK src=a dst=b weight=10
+OK LINK src=b dst=c weight=20
+OK LINK src=c dst=d weight=30
+OK LINK src=d dst=a weight=40
+ERR EXISTS
+ERR BAD_ARG
+ERR NOT_FOUND
+OK FILTER total=4 shown=4
+NODE id=d label=Node_D color=blue weight=80
+NODE id=c label=Node_C color=blue weight=70
+NODE id=b label=Node_B color=blue weight=60
+NODE id=a label=Node_A color=blue weight=50
+STATS nodes=4 edges=4 weight_sum=260 weight_mean=65 weight_median=60 weight_p90=80 outliers=0
+RANK rank=1 id=d score=230 in=1 out=1
+RANK rank=2 id=c score=190 in=1 out=1
+RANK rank=3 id=a score=150 in=1 out=1
+RANK rank=4 id=b score=150 in=1 out=1

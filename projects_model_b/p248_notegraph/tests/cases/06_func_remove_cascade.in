@@ -1,0 +1,14 @@
+ADD id=hub label=Hub color=violet weight=95
+ADD id=left label=Left color=blue weight=30
+ADD id=right label=Right color=green weight=40
+LINK src=hub dst=left label=owns weight=20
+LINK src=hub dst=right label=owns weight=30
+LINK src=left dst=right label=peer weight=15
+REMOVE id=hub
+REMOVE id=hub
+FILTER
+REPORT limit=3
+ROLLBACK steps=1
+FILTER
+REPORT limit=3
+EXIT

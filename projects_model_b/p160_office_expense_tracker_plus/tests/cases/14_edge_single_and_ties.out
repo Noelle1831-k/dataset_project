@@ -1,0 +1,16 @@
+OK REGISTER id=ONE category=ONE amount_cents=500 count=1
+STATS category=* count=1 total_cents=500 mean_cents=500 median_cents=500 p90_cents=500 over_budget=0
+TOP k=1
+RANK 1 category=ONE total_cents=500 count=1
+FILTER count=1 total_cents=500
+EXPENSE id=ONE category=ONE amount_cents=500
+OK REGISTER id=T2 category=TIE amount_cents=500 count=2
+OK REGISTER id=T3 category=TIE amount_cents=500 count=3
+TOP k=2
+RANK 1 category=TIE total_cents=1000 count=2
+RANK 2 category=ONE total_cents=500 count=1
+FILTER count=3 total_cents=1500
+EXPENSE id=ONE category=ONE amount_cents=500
+EXPENSE id=T2 category=TIE amount_cents=500
+EXPENSE id=T3 category=TIE amount_cents=500
+OK UPDATE id=T2 amount_cents=400 category=TIE count=3

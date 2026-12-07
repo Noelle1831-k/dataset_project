@@ -1,0 +1,26 @@
+OK ADD id=r1
+OK ADD id=r2
+OK ADD id=r3
+OK ADD id=r4
+OK LINK src=r1 dst=r2 weight=5
+OK LINK src=r2 dst=r3 weight=6
+OK UPDATE id=r4
+OK REMOVE id=r2 edges=2
+OK FILTER total=3 shown=3
+NODE id=r1 label=Rr1 color=amber weight=11
+NODE id=r3 label=Rr3 color=amber weight=33
+NODE id=r4 label=Rr4 color=red weight=99
+OK ROLLBACK steps=1
+OK FILTER total=4 shown=4
+NODE id=r1 label=Rr1 color=amber weight=11
+NODE id=r2 label=Rr2 color=amber weight=22
+NODE id=r3 label=Rr3 color=amber weight=33
+NODE id=r4 label=Rr4 color=red weight=99
+OK ROLLBACK steps=2
+STATS nodes=4 edges=1 weight_sum=110 weight_mean=27 weight_median=22 weight_p90=44 outliers=0
+RANK rank=1 id=r4 score=88 in=0 out=0
+RANK rank=2 id=r3 score=66 in=0 out=0
+RANK rank=3 id=r2 score=49 in=1 out=0
+RANK rank=4 id=r1 score=27 in=0 out=1
+ERR BAD_ARG
+OK ROLLBACK steps=1

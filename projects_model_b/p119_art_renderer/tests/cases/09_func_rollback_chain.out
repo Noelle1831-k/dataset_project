@@ -1,0 +1,13 @@
+OK CREATE id=r1 seq=1
+OK CREATE id=r2 seq=2
+OK STROKE id=r1 strokes=10 intensity=505
+OK FILTER id=r2 kind=EDGE intensity=500 filters=1 score=575
+OK REMOVE id=r1 archived=1
+OK ROLLBACK undone=2 live=2
+OK LAYER id=r1 cols=30 rows=30 palette=2 strokes=10 intensity=505 filters=0 score=1451 status=LIVE
+OK LAYER id=r2 cols=30 rows=30 palette=2 strokes=0 intensity=500 filters=0 score=200 status=LIVE
+ERR E_RANGE
+OK ROLLBACK undone=1 live=2
+RANK 1 id=r1 score=200
+RANK 2 id=r2 score=200
+OK RANK count=2 mean=200 median=200

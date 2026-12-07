@@ -1,0 +1,13 @@
+CREATE id=left name=Left canvas=400x400 capacity=2
+CREATE id=right name=Right canvas=400x400 capacity=2
+PLACE id=la template=left slot=1 x=0 y=0 w=200 h=200
+PLACE id=rb template=right slot=1 x=0 y=0 w=200 h=200
+FILTER template=left
+FILTER template=right effect=none
+ADJUST id=la x=200 y=200
+STYLE id=rb border=31 effect=vignette
+FILTER min_w=200 max_w=200 sort=width
+REPORT template=right
+ROLLBACK steps=2
+REPORT template=right
+EXIT

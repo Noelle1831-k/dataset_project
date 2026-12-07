@@ -1,0 +1,16 @@
+OK ADDEX id=e1 count=1
+OK ADDEX id=e3 count=2
+OK ADDEX id=e5 count=3
+OK ADDEX id=e7 count=4
+OK ADDEX id=e9 count=5
+OK REGISTER id=u3 goal=ENDURANCE users=1
+ERR NOT_ELIGIBLE
+OK LOG user=u3 ex=e3 volume=200 sessions=1 total=200
+OK LOG user=u3 ex=e5 volume=300 sessions=2 total=500
+OK LOG user=u3 ex=e7 volume=400 sessions=3 total=900
+OK LOG user=u3 ex=e9 volume=500 sessions=4 total=1400
+REPORT user=u3 goal=ENDURANCE level=1 equip=NONE sessions=4 volume=1400 mean=350 median=350 p90=500 best=500 muscles=BACK:200,LEGS:300,CORE:400,CARDIO:500 plan=-
+OK LOG user=u3 ex=e9 volume=0 sessions=5 total=1400
+REPORT user=u3 goal=ENDURANCE level=1 equip=NONE sessions=5 volume=1400 mean=280 median=300 p90=500 best=500 muscles=BACK:200,LEGS:300,CORE:400,CARDIO:500 plan=-
+RANK pos=1 id=u3 goal=ENDURANCE volume=1400 sessions=5
+OK BOARD count=1 volume=1400
