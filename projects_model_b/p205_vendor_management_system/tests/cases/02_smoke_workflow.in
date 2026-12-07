@@ -1,0 +1,10 @@
+REGISTER id=V010 name=Globex tier=4 category=STAFFING spend=100000
+RATE V010 score=35
+RATE V010 score=30
+REPORT group=status
+UPDATE V010 status=PROBATION
+RATE V010 score=72
+UPDATE V010 status=ACTIVE reason=recovered
+ROLLBACK n=1
+FILTER tier = 4 sort=perf dir=asc
+QUIT

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p013_space_colony_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one colony, inspect it, and list the leaderboard."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise the core build-advance-report workflow."
+    },
+    {
+      "id": "03_func_upgrades",
+      "tag": "functional",
+      "in_file": "cases/03_func_upgrades.in",
+      "out_file": "cases/03_func_upgrades.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated construction upgrades one structure and raises capacity."
+    },
+    {
+      "id": "04_func_production",
+      "tag": "functional",
+      "in_file": "cases/04_func_production.in",
+      "out_file": "cases/04_func_production.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All production structure types contribute distinct resources."
+    },
+    {
+      "id": "05_func_demolish",
+      "tag": "functional",
+      "in_file": "cases/05_func_demolish.in",
+      "out_file": "cases/05_func_demolish.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Demolish levels, refund inventory, and then report the empty structure slot."
+    },
+    {
+      "id": "06_func_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo.in",
+      "out_file": "cases/06_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo an advance and then an upgrade, checking exact restored state."
+    },
+    {
+      "id": "07_func_rank_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_sort.in",
+      "out_file": "cases/07_func_rank_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard ordering with differing scores."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-deep snapshot rollback chain."
+    },
+    {
+      "id": "09_func_multicolony",
+      "tag": "functional",
+      "in_file": "cases/09_func_multicolony.in",
+      "out_file": "cases/09_func_multicolony.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved state across two independent colonies."
+    },
+    {
+      "id": "10_func_full_cycle",
+      "tag": "functional",
+      "in_file": "cases/10_func_full_cycle.in",
+      "out_file": "cases/10_func_full_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Use every stateful command in one coherent cycle."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty input lines, an empty registry, and missing identifiers."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick bounds and the exact level-five MAX_LEVEL threshold."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long resource exhaustion and signed/zero integer edges."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-colony summaries and identifier tie-breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits all following input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid branches continue processing until an explicit QUIT guard."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, identifier, and integer decoding errors followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Planet, duplicate, structure, resource, and rollback errors with recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560+ deterministic mixed commands over eight colonies."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create/update/remove/undo/query churn with invalid traffic."
+    }
+  ]
+}

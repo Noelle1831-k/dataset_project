@@ -1,0 +1,11 @@
+OK REGISTER pid=seller flair=Smith balance=100000
+OK REGISTER pid=other flair=Buyer balance=100000
+OK POST lid=l1 seller=seller item=sword cat=gear qty=3 price=500
+OK POST lid=l2 seller=seller item=potion cat=potion qty=10 price=25
+ERR DUP_LISTING l2
+ERR NO_PLAYER ghost
+ERR BAD_ARG qty
+ERR BAD_ARG price
+OK FILTER count=2 total=2
+ROW lid=l2 item=potion seller=seller price=25 qty=10 rating=0
+ROW lid=l1 item=sword seller=seller price=500 qty=3 rating=0

@@ -1,0 +1,31 @@
+OK BUDGET category=misc cents=1000
+OK REGISTERED id=31 category=misc cents=400 day=1 count=1
+REPORT scope=category=misc count=1 total=400 avg=400 median=400 p90=400 max=400 min=400
+ROLLUP spend=400 budget=1000 remaining=600 util=4000
+CATEGORY name=misc spent=400 budget=1000 util=4000 status=UNDER
+FORECAST horizon=30 basis_days=1 projected=12000
+OUTLIERS count=0 threshold=800
+END categories=1
+OK BUDGET category=misc cents=400
+REPORT scope=category=misc count=1 total=400 avg=400 median=400 p90=400 max=400 min=400
+ROLLUP spend=400 budget=400 remaining=0 util=10000
+CATEGORY name=misc spent=400 budget=400 util=10000 status=EXACT
+ALERT category=misc level=CRITICAL util=10000
+FORECAST horizon=30 basis_days=1 projected=12000
+OUTLIERS count=0 threshold=800
+END categories=1
+OK BUDGET category=misc cents=200
+REPORT scope=category=misc count=1 total=400 avg=400 median=400 p90=400 max=400 min=400
+ROLLUP spend=400 budget=200 remaining=0 util=20000
+CATEGORY name=misc spent=400 budget=200 util=20000 status=OVER
+ALERT category=misc level=CRITICAL util=20000
+FORECAST horizon=30 basis_days=1 projected=12000
+OUTLIERS count=0 threshold=800
+END categories=1
+OK BUDGET category=misc cents=0
+REPORT scope=category=misc count=1 total=400 avg=400 median=400 p90=400 max=400 min=400
+ROLLUP spend=400 budget=0 remaining=0 util=0
+CATEGORY name=misc spent=400 budget=0 util=0 status=NOBUDGET
+FORECAST horizon=30 basis_days=1 projected=12000
+OUTLIERS count=0 threshold=800
+END categories=1

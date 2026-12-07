@@ -1,0 +1,19 @@
+REGISTER id=R01 name=Recovery tier=2 category=IT spend=100000
+REGISTER id=R01 name=Duplicate tier=2 category=IT spend=1
+UPDATE R99 spend=1
+REMOVE R99
+RATE R99 score=50
+UPDATE R01 spend=10000000
+UPDATE R01 spend=10000001
+RATE R01 score=20
+RATE R01 score=21
+RATE R01 score=99
+RATE R01 score=50
+UPDATE R01 status=SUSPENDED reason=short
+UPDATE R01 status=SUSPENDED reason=compliance_hold
+UPDATE R01 status=ACTIVE reason=cleared
+RATE R01 score=70
+ROLLBACK n=3
+FILTER sort=risk dir=desc
+REPORT
+EXIT

@@ -1,0 +1,13 @@
+REGISTER id=c1 class=Alpha total=1
+REGISTER id=c2 class=Beta total=2
+TRAIN classes=2 samples=2 accuracy_bps=10000
+ERR TYPE
+LEADERBOARD rank=1 class=Alpha count=1 centroid=0,0 spread=0
+LEADERBOARD rank=2 class=Beta count=1 centroid=10,10 spread=0
+ERR NOT_FOUND
+PREDICT class=Alpha distance=50 centroids=2
+REGISTER id=c3 class=Alpha total=3
+TRAIN classes=2 samples=3 accuracy_bps=10000
+LEADERBOARD rank=1 class=Alpha count=2 centroid=-2,-2 spread=26
+LEADERBOARD rank=1 class=Alpha count=2 centroid=-2,-2 spread=26
+LEADERBOARD rank=2 class=Beta count=1 centroid=10,10 spread=0

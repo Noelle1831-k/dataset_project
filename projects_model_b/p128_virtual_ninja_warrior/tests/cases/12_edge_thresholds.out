@@ -1,0 +1,21 @@
+OK REGISTER id=t1 name=A hp=21 stamina=11 stealth=0
+OK REGISTER id=t2 name=B hp=22 stamina=12 stealth=0
+OK REGISTER id=t3 name=C hp=100 stamina=100 stealth=0
+OK MOVE id=t1 score=10 hp=21 stamina=10 missions=1
+ALERT STAMINA_LOW id=t1
+OK MOVE id=t2 score=10 hp=22 stamina=11 missions=1
+OK MOVE id=t3 score=50 hp=100 stamina=95 missions=1
+ALERT PROMOTED id=t3 tier=CHUNIN
+OK MOVE id=t3 score=100 hp=100 stamina=90 missions=2
+ALERT PROMOTED id=t3 tier=JONIN
+OK MOVE id=t3 score=200 hp=99 stamina=80 missions=3
+ALERT PROMOTED id=t3 tier=MASTER
+OK MOVE id=t3 score=300 hp=98 stamina=70 missions=4
+OK FILTER count=1
+NINJA id=t3 name=C score=300 hp=98 stamina=70 stealth=0 missions=4 status=ACTIVE
+OK FILTER count=1
+NINJA id=t3 name=C score=300 hp=98 stamina=70 stealth=0 missions=4 status=ACTIVE
+OK FILTER count=1
+NINJA id=t3 name=C score=300 hp=98 stamina=70 stealth=0 missions=4 status=ACTIVE
+OK UPDATE id=t1 hp=20 stamina=10 stealth=0 status=ACTIVE
+OK REPORT count=3 active=3 down=0 total_score=320 avg_score=106 median_score=10 p90=300 max_score=300 total_missions=6 outliers=1

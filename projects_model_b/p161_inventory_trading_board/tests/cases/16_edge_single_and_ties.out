@@ -1,0 +1,20 @@
+OK REGISTER pid=a flair=A balance=100000
+OK REGISTER pid=b flair=B balance=100000
+OK REGISTER pid=c flair=C balance=100000
+OK POST lid=z9 seller=a item=sword cat=gear qty=1 price=500
+OK POST lid=a1 seller=b item=axe cat=gear qty=1 price=500
+OK RATE pid=a score=5 count=1 mean_bps=50000
+OK RATE pid=b score=3 count=1 mean_bps=30000
+OK FILTER count=2 total=2
+ROW lid=z9 item=sword seller=a price=500 qty=1 rating=50000
+ROW lid=a1 item=axe seller=b price=500 qty=1 rating=30000
+OK POST lid=t2 seller=c item=bow cat=gear qty=1 price=700
+OK POST lid=t1 seller=a item=bow cat=gear qty=1 price=700
+OK RATE pid=c score=4 count=1 mean_bps=40000
+OK RATE pid=a score=4 count=2 mean_bps=45000
+OK FILTER count=4 total=4
+ROW lid=z9 item=sword seller=a price=500 qty=1 rating=45000
+ROW lid=a1 item=axe seller=b price=500 qty=1 rating=30000
+ROW lid=t1 item=bow seller=a price=700 qty=1 rating=45000
+ROW lid=t2 item=bow seller=c price=700 qty=1 rating=40000
+OK FILTER count=0 total=0

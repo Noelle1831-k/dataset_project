@@ -1,0 +1,24 @@
+OK REGISTER id=N01 tier=1 spend=0 status=ACTIVE
+OK RATE id=N01 score=0 perf=0 status=PROBATION alerts=2
+ALERT LOW_SCORE id=N01 score=0
+ALERT PROBATION id=N01 perf=0
+ERR RANGE spend out of range
+OK REGISTER id=N03 tier=3 spend=10000000 status=ACTIVE
+ERR RANGE spend out of range
+ERR RANGE score out of range
+ERR RANGE score out of range
+ERR RANGE tier out of range
+ERR RANGE tier out of range
+ERR RANGE spend out of range
+OK FILTER count=2 matched=2
+V id=N01 name=Zero tier=1 category=IT spend=0 perf=0 risk=30 status=PROBATION
+V id=N03 name=Big tier=3 category=IT spend=10000000 perf=0 risk=75 status=ACTIVE
+OK FILTER count=2 matched=2
+V id=N03 name=Big tier=3 category=IT spend=10000000 perf=0 risk=75 status=ACTIVE
+V id=N01 name=Zero tier=1 category=IT spend=0 perf=0 risk=30 status=PROBATION
+OK REPORT vendors=2 spend_total=10000000 perf_mean=0 perf_median=0 perf_p90=0 risk_mean=52 active=1 probation=1 suspended=0
+JOURNAL pushed=3 depth=3 rollbacks=0 last=REGISTER
+G key=T1 n=1 spend=0 perf_mean=0
+G key=T3 n=1 spend=10000000 perf_mean=0
+OK FILTER count=1 matched=1
+V id=N01 name=Zero tier=1 category=IT spend=0 perf=0 risk=30 status=PROBATION

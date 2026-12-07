@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p003_street_racers",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT, one REGISTER, STATS, EXIT"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-car garage, runs, leaderboard, undo"
+    },
+    {
+      "id": "03_func_register_tune",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_tune.in",
+      "out_file": "cases/03_func_register_tune.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and stat tuning with clamping"
+    },
+    {
+      "id": "04_func_run_routes",
+      "tag": "functional",
+      "in_file": "cases/04_func_run_routes.in",
+      "out_file": "cases/04_func_run_routes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Same car across all three route formulas"
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested register, tune and run rollback chain"
+    },
+    {
+      "id": "06_func_standings_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_standings_sort.in",
+      "out_file": "cases/06_func_standings_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Class filter, minimum, limit and id ties"
+    },
+    {
+      "id": "07_func_stats_class",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_class.in",
+      "out_file": "cases/07_func_stats_class.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Class-partitioned integer statistics"
+    },
+    {
+      "id": "08_func_bust_policy",
+      "tag": "functional",
+      "in_file": "cases/08_func_bust_policy.in",
+      "out_file": "cases/08_func_bust_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Both enforcement branches and clean escapes"
+    },
+    {
+      "id": "09_func_capacity_reset",
+      "tag": "functional",
+      "in_file": "cases/09_func_capacity_reset.in",
+      "out_file": "cases/09_func_capacity_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity rejection and INIT world reset"
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved state, queries and rollback"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input, empty garage queries and empty undo"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact heat, handling, traffic and speed cutoffs"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero stats, negative deltas and extreme inputs"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-car leaders and exact multi-key ties"
+    },
+    {
+      "id": "15_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_capacity.in",
+      "out_file": "cases/15_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum garage size and boundary tuning values"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits trailing commands"
+    },
+    {
+      "id": "17_cf_branch_switches",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_branch_switches.in",
+      "out_file": "cases/17_cf_branch_switches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guard branches, errors and QUIT"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad tokens, types, keys and ranges recover"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicates, missing ids, capacity and undo floor"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic runs plus aggregate queries"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500 interleaved tune/run/undo/query cycles"
+    }
+  ]
+}

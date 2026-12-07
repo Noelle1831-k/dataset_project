@@ -1,0 +1,20 @@
+OK REGISTER id=Y01 tier=1 spend=1000 status=ACTIVE
+OK REGISTER id=Y02 tier=2 spend=2000 status=ACTIVE
+OK FILTER count=1 matched=2
+V id=Y01 name=Ay tier=1 category=IT spend=1000 perf=0 risk=30 status=ACTIVE
+OK RATE id=Y02 score=80 perf=80 status=ACTIVE alerts=0
+OK FILTER count=1 matched=2
+V id=Y01 name=Ay tier=1 category=IT spend=1000 perf=0 risk=30 status=ACTIVE
+OK RATE id=Y02 score=20 perf=50 status=PROBATION alerts=2
+ALERT LOW_SCORE id=Y02 score=20
+ALERT PROBATION id=Y02 perf=50
+OK RATE id=Y02 score=20 perf=40 status=PROBATION alerts=1
+ALERT LOW_SCORE id=Y02 score=20
+OK REPORT vendors=2 spend_total=3000 perf_mean=20 perf_median=20 perf_p90=0 risk_mean=28 active=1 probation=1 suspended=0
+JOURNAL pushed=5 depth=5 rollbacks=0 last=RATE
+G key=ACTIVE n=1 spend=1000 perf_mean=0
+OK FILTER count=0 matched=0
+OK UPDATE id=Y02 fields=1 status=PROBATION perf=40 risk=27
+OK UPDATE id=Y02 fields=1 status=ACTIVE perf=40 risk=27
+OK FILTER count=1 matched=2
+V id=Y02 name=Bee tier=2 category=IT spend=2000 perf=40 risk=27 status=ACTIVE

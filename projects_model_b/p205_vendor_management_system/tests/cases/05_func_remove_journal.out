@@ -1,0 +1,20 @@
+OK REGISTER id=C01 tier=1 spend=1000 status=ACTIVE
+OK REGISTER id=C02 tier=2 spend=2000 status=ACTIVE
+OK REGISTER id=C03 tier=3 spend=3000 status=ACTIVE
+OK REGISTER id=C04 tier=4 spend=4000 status=ACTIVE
+OK REMOVE id=C02 remaining=3
+OK FILTER count=3 matched=3
+V id=C01 name=One tier=1 category=IT spend=1000 perf=0 risk=30 status=ACTIVE
+V id=C03 name=Three tier=3 category=IT spend=3000 perf=0 risk=45 status=ACTIVE
+V id=C04 name=Four tier=4 category=IT spend=4000 perf=0 risk=55 status=ACTIVE
+OK ROLLBACK steps=1 vendors=4
+OK FILTER count=4 matched=4
+V id=C01 name=One tier=1 category=IT spend=1000 perf=0 risk=30 status=ACTIVE
+V id=C02 name=Two tier=2 category=IT spend=2000 perf=0 risk=37 status=ACTIVE
+V id=C03 name=Three tier=3 category=IT spend=3000 perf=0 risk=45 status=ACTIVE
+V id=C04 name=Four tier=4 category=IT spend=4000 perf=0 risk=55 status=ACTIVE
+OK REMOVE id=C02 remaining=3
+ERR NOT_FOUND id C02
+OK ROLLBACK steps=2 vendors=3
+OK REPORT vendors=3 spend_total=6000 perf_mean=0 perf_median=0 perf_p90=0 risk_mean=37 active=3 probation=0 suspended=0
+JOURNAL pushed=6 depth=3 rollbacks=2 last=REGISTER

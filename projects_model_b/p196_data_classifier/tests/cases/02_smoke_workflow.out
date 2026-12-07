@@ -1,0 +1,11 @@
+REGISTER id=n1 class=Red total=1
+REGISTER id=n2 class=Red total=2
+REGISTER id=n3 class=Blue total=3
+TRAIN classes=2 samples=3 accuracy_bps=10000
+LEADERBOARD rank=1 class=Red count=2 centroid=5,0 spread=50
+LEADERBOARD rank=2 class=Blue count=1 centroid=0,10 spread=0
+UPDATE id=n3 class=Blue total=3
+ERR NO_MODEL
+TRAIN classes=2 samples=3 accuracy_bps=10000
+ROLLBACK restored=1 total=3 trained=1
+PREDICT class=Red distance=25 centroids=2

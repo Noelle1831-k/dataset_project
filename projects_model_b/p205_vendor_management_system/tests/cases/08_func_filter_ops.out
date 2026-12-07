@@ -1,0 +1,36 @@
+OK REGISTER id=F01 tier=1 spend=10000 status=ACTIVE
+OK REGISTER id=F02 tier=2 spend=60000 status=ACTIVE
+OK REGISTER id=F03 tier=3 spend=120000 status=ACTIVE
+OK REGISTER id=F04 tier=4 spend=240000 status=ACTIVE
+OK RATE id=F01 score=95 perf=95 status=ACTIVE alerts=0
+OK RATE id=F02 score=74 perf=74 status=ACTIVE alerts=0
+OK RATE id=F03 score=41 perf=41 status=ACTIVE alerts=0
+OK RATE id=F04 score=18 perf=18 status=PROBATION alerts=2
+ALERT LOW_SCORE id=F04 score=18
+ALERT PROBATION id=F04 perf=18
+OK FILTER count=2 matched=2
+V id=F01 name=Ana tier=1 category=IT spend=10000 perf=95 risk=6 status=ACTIVE
+V id=F02 name=Bob tier=2 category=IT spend=60000 perf=74 risk=19 status=ACTIVE
+OK FILTER count=2 matched=2
+V id=F04 name=Dee tier=4 category=HR spend=240000 perf=18 risk=54 status=PROBATION
+V id=F03 name=Cid tier=3 category=HR spend=120000 perf=41 risk=36 status=ACTIVE
+OK FILTER count=2 matched=2
+V id=F03 name=Cid tier=3 category=HR spend=120000 perf=41 risk=36 status=ACTIVE
+V id=F04 name=Dee tier=4 category=HR spend=240000 perf=18 risk=54 status=PROBATION
+OK FILTER count=3 matched=3
+V id=F01 name=Ana tier=1 category=IT spend=10000 perf=95 risk=6 status=ACTIVE
+V id=F03 name=Cid tier=3 category=HR spend=120000 perf=41 risk=36 status=ACTIVE
+V id=F04 name=Dee tier=4 category=HR spend=240000 perf=18 risk=54 status=PROBATION
+OK FILTER count=3 matched=3
+V id=F01 name=Ana tier=1 category=IT spend=10000 perf=95 risk=6 status=ACTIVE
+V id=F02 name=Bob tier=2 category=IT spend=60000 perf=74 risk=19 status=ACTIVE
+V id=F03 name=Cid tier=3 category=HR spend=120000 perf=41 risk=36 status=ACTIVE
+OK FILTER count=2 matched=2
+V id=F03 name=Cid tier=3 category=HR spend=120000 perf=41 risk=36 status=ACTIVE
+V id=F04 name=Dee tier=4 category=HR spend=240000 perf=18 risk=54 status=PROBATION
+OK FILTER count=1 matched=1
+V id=F03 name=Cid tier=3 category=HR spend=120000 perf=41 risk=36 status=ACTIVE
+OK FILTER count=1 matched=1
+V id=F04 name=Dee tier=4 category=HR spend=240000 perf=18 risk=54 status=PROBATION
+OK FILTER count=1 matched=2
+V id=F04 name=Dee tier=4 category=HR spend=240000 perf=18 risk=54 status=PROBATION

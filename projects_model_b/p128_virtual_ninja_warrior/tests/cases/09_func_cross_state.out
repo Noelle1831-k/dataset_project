@@ -1,0 +1,19 @@
+OK REGISTER id=x1 name=Kaze hp=65 stamina=80 stealth=60
+OK MOVE id=x1 score=96 hp=65 stamina=71 missions=1
+ALERT PROMOTED id=x1 tier=CHUNIN
+OK UPDATE id=x1 hp=25 stamina=100 stealth=60 status=ACTIVE
+OK MOVE id=x1 score=252 hp=24 stamina=85 missions=2
+ALERT PROMOTED id=x1 tier=MASTER
+OK REGISTER id=x2 name=Mist hp=90 stamina=45 stealth=12
+OK MOVE id=x2 score=241 hp=88 stamina=21 missions=1
+ALERT PROMOTED id=x2 tier=MASTER
+OK ROLLBACK steps=1 remaining=5
+OK RANK count=2
+RANK rank=1 id=x1 score=252 missions=2 tier=MASTER
+RANK rank=2 id=x2 score=0 missions=0 tier=GENIN
+OK UPDATE id=x2 hp=0 stamina=45 stealth=12 status=DOWN
+ERR DOWN
+OK FILTER count=2
+NINJA id=x1 name=Kaze score=252 hp=24 stamina=85 stealth=60 missions=2 status=ACTIVE
+NINJA id=x2 name=Mist score=0 hp=0 stamina=45 stealth=12 missions=0 status=DOWN
+OK REPORT count=2 active=1 down=1 total_score=252 avg_score=126 median_score=0 p90=252 max_score=252 total_missions=2 outliers=0

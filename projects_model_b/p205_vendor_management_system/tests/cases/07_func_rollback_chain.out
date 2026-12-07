@@ -1,0 +1,13 @@
+OK REGISTER id=E01 tier=1 spend=100000 status=ACTIVE
+OK REGISTER id=E02 tier=2 spend=100000 status=ACTIVE
+OK REGISTER id=E03 tier=3 spend=100000 status=ACTIVE
+OK RATE id=E01 score=90 perf=90 status=ACTIVE alerts=0
+OK UPDATE id=E01 fields=1 status=ACTIVE perf=90 risk=11
+OK ROLLBACK steps=1 vendors=3
+OK FILTER count=1 matched=1
+V id=E01 name=East tier=1 category=FINANCE spend=100000 perf=90 risk=9 status=ACTIVE
+OK ROLLBACK steps=2 vendors=2
+ERR SYNTAX filter needs field op value
+ERR ROLLBACK only 2 snapshots available
+OK REPORT vendors=2 spend_total=200000 perf_mean=0 perf_median=0 perf_p90=0 risk_mean=35 active=2 probation=0 suspended=0
+JOURNAL pushed=5 depth=2 rollbacks=2 last=REGISTER

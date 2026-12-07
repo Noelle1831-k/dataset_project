@@ -1,0 +1,33 @@
+OK REGISTERED id=41 category=groceries cents=100 day=1 count=1
+OK REGISTERED id=42 category=groceries cents=900 day=10 count=2
+OK REGISTERED id=43 category=groceries cents=5000 day=20 count=3
+OK REGISTERED id=44 category=transport cents=700 day=15 count=4
+OK BUDGET category=groceries cents=20000
+REPORT scope=all count=3 total=6600 avg=2200 median=900 p90=900 max=5000 min=700
+ROLLUP spend=6600 budget=20000 remaining=13400 util=3300
+CATEGORY name=groceries spent=5900 budget=20000 util=2950 status=UNDER
+CATEGORY name=transport spent=700 budget=0 util=0 status=NOBUDGET
+FORECAST horizon=30 basis_days=20 projected=9900
+OUTLIERS count=1 threshold=4400
+END categories=2
+REPORT scope=all count=2 total=1600 avg=800 median=800 p90=700 max=900 min=700
+ROLLUP spend=1600 budget=20000 remaining=18400 util=800
+CATEGORY name=groceries spent=900 budget=20000 util=450 status=UNDER
+CATEGORY name=transport spent=700 budget=0 util=0 status=NOBUDGET
+FORECAST horizon=30 basis_days=15 projected=3200
+OUTLIERS count=0 threshold=1600
+END categories=2
+REPORT scope=category=transport count=1 total=700 avg=700 median=700 p90=700 max=700 min=700
+ROLLUP spend=700 budget=0 remaining=0 util=0
+CATEGORY name=transport spent=700 budget=0 util=0 status=NOBUDGET
+FORECAST horizon=10 basis_days=15 projected=466
+OUTLIERS count=0 threshold=1400
+END categories=1
+ERR BAD_RANGE
+REPORT scope=all count=4 total=6700 avg=1675 median=800 p90=900 max=5000 min=100
+ROLLUP spend=6700 budget=20000 remaining=13300 util=3350
+CATEGORY name=groceries spent=6000 budget=20000 util=3000 status=UNDER
+CATEGORY name=transport spent=700 budget=0 util=0 status=NOBUDGET
+FORECAST horizon=30 basis_days=20 projected=10050
+OUTLIERS count=1 threshold=3350
+END categories=2

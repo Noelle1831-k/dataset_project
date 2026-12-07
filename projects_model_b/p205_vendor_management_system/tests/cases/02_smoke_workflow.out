@@ -1,0 +1,17 @@
+OK REGISTER id=V010 tier=4 spend=100000 status=ACTIVE
+OK RATE id=V010 score=35 perf=35 status=PROBATION alerts=2
+ALERT LOW_SCORE id=V010 score=35
+ALERT PROBATION id=V010 perf=35
+OK RATE id=V010 score=30 perf=32 status=SUSPENDED alerts=2
+ALERT LOW_SCORE id=V010 score=30
+ALERT SUSPENDED id=V010 spend=100000
+OK REPORT vendors=1 spend_total=100000 perf_mean=32 perf_median=32 perf_p90=32 risk_mean=49 active=0 probation=0 suspended=1
+JOURNAL pushed=3 depth=3 rollbacks=0 last=RATE
+G key=SUSPENDED n=1 spend=100000 perf_mean=32
+OK UPDATE id=V010 fields=1 status=PROBATION perf=32 risk=49
+OK RATE id=V010 score=72 perf=45 status=SUSPENDED alerts=1
+ALERT SUSPENDED id=V010 spend=100000
+OK UPDATE id=V010 fields=1 status=ACTIVE perf=45 risk=45
+OK ROLLBACK steps=1 vendors=1
+OK FILTER count=1 matched=1
+V id=V010 name=Globex tier=4 category=STAFFING spend=100000 perf=45 risk=45 status=SUSPENDED

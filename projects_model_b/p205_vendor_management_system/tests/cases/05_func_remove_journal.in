@@ -1,0 +1,13 @@
+REGISTER id=C01 name=One tier=1 category=IT spend=1000
+REGISTER id=C02 name=Two tier=2 category=IT spend=2000
+REGISTER id=C03 name=Three tier=3 category=IT spend=3000
+REGISTER id=C04 name=Four tier=4 category=IT spend=4000
+REMOVE C02
+FILTER status = ACTIVE sort=id
+ROLLBACK n=1
+FILTER status = ACTIVE sort=id
+REMOVE C02
+REMOVE C02
+ROLLBACK n=2
+REPORT
+EXIT

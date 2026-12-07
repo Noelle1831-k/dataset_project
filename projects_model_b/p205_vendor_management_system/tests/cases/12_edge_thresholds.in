@@ -1,0 +1,22 @@
+REGISTER id=T01 name=Low tier=1 category=IT spend=99999
+REGISTER id=T02 name=High tier=2 category=IT spend=100000
+RATE T01 score=39
+RATE T01 score=40
+RATE T01 score=59
+RATE T01 score=60
+RATE T02 score=40
+RATE T02 score=39
+RATE T02 score=40
+RATE T02 score=39
+FILTER spend <= 99999 sort=id
+FILTER spend > 99999 sort=id
+FILTER spend >= 100000 sort=id
+FILTER risk == 12 sort=id
+FILTER perf < 45 sort=id
+FILTER perf >= 45 sort=id
+FILTER tier < 2 sort=id
+FILTER tier <= 2 sort=id
+FILTER tier != 1 sort=id
+FILTER tier = 2 limit=1
+REPORT group=status
+EXIT

@@ -1,0 +1,40 @@
+OK REGISTER id=T01 tier=1 spend=99999 status=ACTIVE
+OK REGISTER id=T02 tier=2 spend=100000 status=ACTIVE
+OK RATE id=T01 score=39 perf=39 status=PROBATION alerts=2
+ALERT LOW_SCORE id=T01 score=39
+ALERT PROBATION id=T01 perf=39
+OK RATE id=T01 score=40 perf=39 status=PROBATION alerts=0
+OK RATE id=T01 score=59 perf=46 status=PROBATION alerts=0
+OK RATE id=T01 score=60 perf=49 status=ACTIVE alerts=0
+OK RATE id=T02 score=40 perf=40 status=ACTIVE alerts=0
+OK RATE id=T02 score=39 perf=39 status=PROBATION alerts=2
+ALERT LOW_SCORE id=T02 score=39
+ALERT PROBATION id=T02 perf=39
+OK RATE id=T02 score=40 perf=39 status=PROBATION alerts=0
+OK RATE id=T02 score=39 perf=39 status=SUSPENDED alerts=2
+ALERT LOW_SCORE id=T02 score=39
+ALERT SUSPENDED id=T02 spend=100000
+OK FILTER count=1 matched=1
+V id=T01 name=Low tier=1 category=IT spend=99999 perf=49 risk=18 status=ACTIVE
+OK FILTER count=1 matched=1
+V id=T02 name=High tier=2 category=IT spend=100000 perf=39 risk=29 status=SUSPENDED
+OK FILTER count=1 matched=1
+V id=T02 name=High tier=2 category=IT spend=100000 perf=39 risk=29 status=SUSPENDED
+OK FILTER count=0 matched=0
+OK FILTER count=1 matched=1
+V id=T02 name=High tier=2 category=IT spend=100000 perf=39 risk=29 status=SUSPENDED
+OK FILTER count=1 matched=1
+V id=T01 name=Low tier=1 category=IT spend=99999 perf=49 risk=18 status=ACTIVE
+OK FILTER count=1 matched=1
+V id=T01 name=Low tier=1 category=IT spend=99999 perf=49 risk=18 status=ACTIVE
+OK FILTER count=2 matched=2
+V id=T01 name=Low tier=1 category=IT spend=99999 perf=49 risk=18 status=ACTIVE
+V id=T02 name=High tier=2 category=IT spend=100000 perf=39 risk=29 status=SUSPENDED
+OK FILTER count=1 matched=1
+V id=T02 name=High tier=2 category=IT spend=100000 perf=39 risk=29 status=SUSPENDED
+OK FILTER count=1 matched=1
+V id=T02 name=High tier=2 category=IT spend=100000 perf=39 risk=29 status=SUSPENDED
+OK REPORT vendors=2 spend_total=199999 perf_mean=44 perf_median=44 perf_p90=39 risk_mean=23 active=1 probation=0 suspended=1
+JOURNAL pushed=10 depth=10 rollbacks=0 last=RATE
+G key=ACTIVE n=1 spend=99999 perf_mean=49
+G key=SUSPENDED n=1 spend=100000 perf_mean=39

@@ -1,0 +1,11 @@
+REGISTER id=x1 class=Alpha total=1
+REGISTER id=x2 class=Beta total=2
+TRAIN classes=2 samples=2 accuracy_bps=10000
+PREDICT class=Alpha distance=32 centroids=2
+REGISTER id=x3 class=Alpha total=3
+ERR NO_MODEL
+TRAIN classes=2 samples=3 accuracy_bps=10000
+LEADERBOARD rank=1 class=Alpha count=2 centroid=0,0 spread=1
+UPDATE id=x3 class=Gamma total=3
+TRAIN classes=3 samples=3 accuracy_bps=10000
+PREDICT class=Beta distance=50 centroids=3

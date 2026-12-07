@@ -1,0 +1,21 @@
+OK REGISTER pid=zed flair=Z balance=100000
+OK REGISTER pid=amy flair=A balance=100000
+OK REGISTER pid=bob flair=B balance=100000
+OK POST lid=z1 seller=zed item=sword cat=gear qty=1 price=900
+OK POST lid=a1 seller=amy item=axe cat=gear qty=2 price=900
+OK POST lid=b1 seller=bob item=bow cat=gear qty=3 price=900
+OK POST lid=p1 seller=zed item=elixir cat=potion qty=4 price=400
+OK POST lid=p2 seller=amy item=herb cat=potion qty=5 price=400
+OK RATE pid=zed score=3 count=1 mean_bps=30000
+OK RATE pid=amy score=5 count=1 mean_bps=50000
+OK RATE pid=bob score=4 count=1 mean_bps=40000
+OK FILTER count=3 total=3
+ROW lid=a1 item=axe seller=amy price=900 qty=2 rating=50000
+ROW lid=b1 item=bow seller=bob price=900 qty=3 rating=40000
+ROW lid=z1 item=sword seller=zed price=900 qty=1 rating=30000
+OK FILTER count=1 total=2
+ROW lid=p2 item=herb seller=amy price=400 qty=5 rating=50000
+OK FILTER count=3 total=5
+ROW lid=p2 item=herb seller=amy price=400 qty=5 rating=50000
+ROW lid=p1 item=elixir seller=zed price=400 qty=4 rating=30000
+ROW lid=a1 item=axe seller=amy price=900 qty=2 rating=50000

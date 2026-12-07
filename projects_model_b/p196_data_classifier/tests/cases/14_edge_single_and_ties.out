@@ -1,0 +1,12 @@
+REGISTER id=solo class=Only total=1
+TRAIN classes=1 samples=1 accuracy_bps=10000
+PREDICT class=Only distance=0 centroids=1
+PREDICT class=Only distance=20002800098 centroids=1
+REGISTER id=tieA class=Alpha total=2
+REGISTER id=tieB class=Beta total=3
+TRAIN classes=3 samples=3 accuracy_bps=10000
+LEADERBOARD rank=1 class=Alpha count=1 centroid=0,0 spread=0
+LEADERBOARD rank=2 class=Beta count=1 centroid=10,0 spread=0
+PREDICT class=Alpha distance=25 centroids=3
+UPDATE id=tieB class=Beta total=3
+TRAIN classes=3 samples=3 accuracy_bps=10000

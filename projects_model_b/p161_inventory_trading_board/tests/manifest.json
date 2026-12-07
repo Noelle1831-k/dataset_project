@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p161_inventory_trading_board",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two registrations, one listing and a single purchase."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full happy path across every command verb."
+    },
+    {
+      "id": "03_func_register_dup",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_dup.in",
+      "out_file": "cases/03_func_register_dup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate registration followed by a fresh trader."
+    },
+    {
+      "id": "04_func_post_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/04_func_post_lifecycle.in",
+      "out_file": "cases/04_func_post_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Listing creation, duplicate ids, unknown sellers and bad quantities."
+    },
+    {
+      "id": "05_func_buy_partial",
+      "tag": "functional",
+      "in_file": "cases/05_func_buy_partial.in",
+      "out_file": "cases/05_func_buy_partial.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Partial fills, exact sell-out, then a reused listing id."
+    },
+    {
+      "id": "06_func_buy_multi",
+      "tag": "functional",
+      "in_file": "cases/06_func_buy_multi.in",
+      "out_file": "cases/06_func_buy_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two buyers share one listing while the seller attempts a self trade."
+    },
+    {
+      "id": "07_func_remove_owner",
+      "tag": "functional",
+      "in_file": "cases/07_func_remove_owner.in",
+      "out_file": "cases/07_func_remove_owner.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ownership guard, successful withdrawal and a repeat removal."
+    },
+    {
+      "id": "08_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_sort.in",
+      "out_file": "cases/08_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Price ties broken by rating then listing id, plus wildcard limits."
+    },
+    {
+      "id": "09_func_rate_rollup",
+      "tag": "functional",
+      "in_file": "cases/09_func_rate_rollup.in",
+      "out_file": "cases/09_func_rate_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basis-point means, floor rounding and invalid score rejection."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-step rollback replay, full unwind and post-unwind re-registration."
+    },
+    {
+      "id": "11_func_wildcard_limit",
+      "tag": "functional",
+      "in_file": "cases/11_func_wildcard_limit.in",
+      "out_file": "cases/11_func_wildcard_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wildcard matching, inclusive ceilings and limit clamping."
+    },
+    {
+      "id": "12_func_fee_rounding",
+      "tag": "functional",
+      "in_file": "cases/12_func_fee_rounding.in",
+      "out_file": "cases/12_func_fee_rounding.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fee floor behaviour at 0, 399, 400, 12345 and 9999 cents."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches EOF without output."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact quantity, price, funds, inclusive range and limit boundaries."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, oversized and zero-padded numeric literals."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-character ids, rating ties and listing-id tie-breaks."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed-case QUIT stops the loop before trailing commands run."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continues, mixed-case verbs and an EXIT break."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every verb rejects wrong arity while the loop keeps running."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery operations."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "598 deterministic commands across the whole board."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+REGISTER V01 name=Pos tier=1 category=IT spend=1
+REGISTER id=Q01 name=NoTier category=IT spend=1
+REGISTER id=Q02 name=NoSpend tier=1 category=IT
+REGISTER id=Q03 name=Bad tier=9 category=IT spend=1
+REGISTER id=Q04 name=Bad tier=1 category=IT spend=1 spend=2
+REGISTER id=Q05 name=Bad tier=1 category=IT spend=1 junk=3
+UPDATE Q01
+UPDATE Q01 tier=2 reason=why
+UPDATE Q01 status=BROKEN
+RATE Q01
+RATE Q01 score=abc
+ROLLBACK n=0
+ROLLBACK
+FILTER tier
+FILTER morph = 1
+FILTER tier @ 1
+FILTER tier = 1 sort=morph
+FILTER tier = 1 dir=sideways
+FILTER tier = 1 limit=0
+REPORT group=morph
+REPORT top=0
+REGISTER id=Q01 name=Good tier=2 category=IT spend=5000
+RATE Q01 score=55
+FILTER id = Q01
+EXIT

@@ -1,0 +1,19 @@
+OK REGISTER id=D01 tier=2 spend=100000 status=ACTIVE
+OK RATE id=D01 score=39 perf=39 status=PROBATION alerts=2
+ALERT LOW_SCORE id=D01 score=39
+ALERT PROBATION id=D01 perf=39
+OK RATE id=D01 score=60 perf=49 status=ACTIVE alerts=0
+OK RATE id=D01 score=59 perf=52 status=ACTIVE alerts=0
+OK REPORT vendors=1 spend_total=100000 perf_mean=52 perf_median=52 perf_p90=52 risk_mean=26 active=1 probation=0 suspended=0
+JOURNAL pushed=4 depth=4 rollbacks=0 last=RATE
+G key=ACTIVE n=1 spend=100000 perf_mean=52
+OK REGISTER id=D02 tier=3 spend=99999 status=ACTIVE
+OK RATE id=D02 score=12 perf=12 status=PROBATION alerts=2
+ALERT LOW_SCORE id=D02 score=12
+ALERT PROBATION id=D02 perf=12
+OK RATE id=D02 score=13 perf=12 status=PROBATION alerts=1
+ALERT LOW_SCORE id=D02 score=13
+OK RATE id=D02 score=99 perf=41 status=ACTIVE alerts=0
+OK ROLLBACK steps=1 vendors=2
+OK REPORT vendors=2 spend_total=199999 perf_mean=32 perf_median=32 perf_p90=12 risk_mean=34 active=1 probation=1 suspended=0
+JOURNAL pushed=8 depth=7 rollbacks=1 last=RATE

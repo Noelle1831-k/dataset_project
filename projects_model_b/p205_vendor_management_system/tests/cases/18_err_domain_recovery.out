@@ -1,0 +1,24 @@
+OK REGISTER id=R01 tier=2 spend=100000 status=ACTIVE
+ERR DUPLICATE id R01
+ERR NOT_FOUND id R99
+ERR NOT_FOUND id R99
+ERR NOT_FOUND id R99
+OK UPDATE id=R01 fields=1 status=ACTIVE perf=0 risk=67
+ERR RANGE spend out of range
+OK RATE id=R01 score=20 perf=20 status=PROBATION alerts=2
+ALERT LOW_SCORE id=R01 score=20
+ALERT PROBATION id=R01 perf=20
+OK RATE id=R01 score=21 perf=20 status=SUSPENDED alerts=2
+ALERT LOW_SCORE id=R01 score=21
+ALERT SUSPENDED id=R01 spend=10000000
+ERR POLICY vendor suspended
+ERR POLICY vendor suspended
+OK UPDATE id=R01 fields=1 status=SUSPENDED perf=20 risk=62
+OK UPDATE id=R01 fields=1 status=SUSPENDED perf=20 risk=62
+OK UPDATE id=R01 fields=1 status=ACTIVE perf=20 risk=62
+OK RATE id=R01 score=70 perf=37 status=SUSPENDED alerts=1
+ALERT SUSPENDED id=R01 spend=10000000
+OK ROLLBACK steps=3 vendors=1
+ERR SYNTAX filter needs field op value
+OK REPORT vendors=1 spend_total=10000000 perf_mean=20 perf_median=20 perf_p90=20 risk_mean=62 active=0 probation=0 suspended=1
+JOURNAL pushed=8 depth=5 rollbacks=1 last=UPDATE

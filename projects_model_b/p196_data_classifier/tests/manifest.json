@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p196_data_classifier",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two classes, train, then nearest-centroid predict."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Train/update invalidation and rollback restore a trained model."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD identity, duplicate rejection, and update totals."
+    },
+    {
+      "id": "04_func_remove_lookup",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_lookup.in",
+      "out_file": "cases/04_func_remove_lookup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal lookup, missing-id recovery, and empty totals."
+    },
+    {
+      "id": "05_func_train_accuracy",
+      "tag": "functional",
+      "in_file": "cases/05_func_train_accuracy.in",
+      "out_file": "cases/05_func_train_accuracy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Resubstitution accuracy with one deliberately misclassified point."
+    },
+    {
+      "id": "06_func_predict_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/06_func_predict_tiebreak.in",
+      "out_file": "cases/06_func_predict_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Symmetric distances resolve ties by ascending class label."
+    },
+    {
+      "id": "07_func_leaderboard_rank",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_rank.in",
+      "out_file": "cases/07_func_leaderboard_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Count descending and label ascending multi-key ranking."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step restoration across create/update/remove snapshots."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mutation invalidates the model; retraining restores predictions."
+    },
+    {
+      "id": "10_func_mixed_classes",
+      "tag": "functional",
+      "in_file": "cases/10_func_mixed_classes.in",
+      "out_file": "cases/10_func_mixed_classes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four-class training, ranking cutoff, and prediction near a boundary."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines only, then EOF, produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Coordinate, leaderboard, and rollback bounds at exact edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative centroids use truncation toward zero."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-class accuracy plus duplicate-count ranking tie."
+    },
+    {
+      "id": "15_edge_bounds_len",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_bounds_len.in",
+      "out_file": "cases/15_edge_bounds_len.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixteen-character identifiers/labels, signs, and leading zeros."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors are non-fatal, then EXIT terminates before trailing input."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, syntax, type, range, and option-bound failures."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful retraining and rollback recovery."
+    },
+    {
+      "id": "21_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/21_cf_alternating.in",
+      "out_file": "cases/21_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guards, empty filters, and recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Deterministic 600-command scale workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved create/update/remove/query/rollback churn."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+OK REGISTER s001
+OK REGISTER s002
+OK REGISTER s003
+OK REGISTER s004
+OK REGISTER s005
+OK UPDATE s003 rating
+OK UPDATE s003 cost
+RESULT 2
+s001 France Paris museum 88 25000
+s004 France Paris gallery 88 12000
+OK ROLLBACK 2 5
+RESULT 2
+s001 France Paris museum 88 25000
+s004 France Paris gallery 88 12000
+REPORT total=5 avg_rating=81 median_rating=88 p90_rating=92 total_cost=69000
+CATEGORIES museum=1 landmark=1 festival=1 gallery=1 heritage=1

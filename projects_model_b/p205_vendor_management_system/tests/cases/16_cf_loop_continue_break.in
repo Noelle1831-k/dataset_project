@@ -1,0 +1,13 @@
+REGISTER id=Y01 name=Ay tier=1 category=IT spend=1000
+REGISTER id=Y02 name=Bee tier=2 category=IT spend=2000
+FILTER tier >= 1 sort=spend dir=asc limit=1
+RATE Y02 score=80
+FILTER tier >= 1 sort=id limit=1
+RATE Y02 score=20
+RATE Y02 score=20
+REPORT group=status top=1
+FILTER status = SUSPENDED
+UPDATE Y02 status=PROBATION
+UPDATE Y02 status=ACTIVE
+FILTER status = ACTIVE sort=perf dir=desc limit=1
+QUIT

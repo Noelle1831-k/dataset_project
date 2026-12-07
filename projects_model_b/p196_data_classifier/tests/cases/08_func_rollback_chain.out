@@ -1,0 +1,10 @@
+REGISTER id=r1 class=Alpha total=1
+REGISTER id=r2 class=Beta total=2
+UPDATE id=r1 class=Alpha total=2
+REMOVE id=r2 total=1
+TRAIN classes=1 samples=1 accuracy_bps=10000
+ROLLBACK restored=2 total=2 trained=0
+ROLLBACK restored=1 total=1 trained=0
+ROLLBACK restored=1 total=0 trained=0
+ERR NO_HISTORY
+ERR NO_HISTORY

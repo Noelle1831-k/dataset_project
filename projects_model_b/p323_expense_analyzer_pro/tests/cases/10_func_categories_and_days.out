@@ -1,0 +1,34 @@
+OK REGISTERED id=81 category=groceries cents=100 day=1 count=1
+OK REGISTERED id=82 category=transport cents=200 day=31 count=2
+OK REGISTERED id=83 category=utilities cents=300 day=15 count=3
+OK REGISTERED id=84 category=dining cents=400 day=7 count=4
+OK REGISTERED id=85 category=health cents=500 day=22 count=5
+OK REGISTERED id=86 category=rent cents=600 day=2 count=6
+OK REGISTERED id=87 category=misc cents=700 day=30 count=7
+OK REGISTERED id=88 category=travel cents=800 day=16 count=8
+OK BUDGET category=groceries cents=1000
+OK BUDGET category=rent cents=500
+REPORT scope=all count=8 total=3600 avg=450 median=450 p90=700 max=800 min=100
+ROLLUP spend=3600 budget=1500 remaining=0 util=24000
+CATEGORY name=dining spent=400 budget=0 util=0 status=NOBUDGET
+CATEGORY name=groceries spent=100 budget=1000 util=1000 status=UNDER
+CATEGORY name=health spent=500 budget=0 util=0 status=NOBUDGET
+CATEGORY name=misc spent=700 budget=0 util=0 status=NOBUDGET
+CATEGORY name=rent spent=600 budget=500 util=12000 status=OVER
+ALERT category=rent level=CRITICAL util=12000
+CATEGORY name=transport spent=200 budget=0 util=0 status=NOBUDGET
+CATEGORY name=travel spent=800 budget=0 util=0 status=NOBUDGET
+CATEGORY name=utilities spent=300 budget=0 util=0 status=NOBUDGET
+FORECAST horizon=30 basis_days=31 projected=3483
+OUTLIERS count=0 threshold=900
+END categories=8
+LEADERBOARD k=8 total=3600 categories=8
+1 name=travel spent=800 share=2222
+2 name=misc spent=700 share=1944
+3 name=rent spent=600 share=1666
+4 name=health spent=500 share=1388
+5 name=dining spent=400 share=1111
+6 name=utilities spent=300 share=833
+7 name=transport spent=200 share=555
+8 name=groceries spent=100 share=277
+END

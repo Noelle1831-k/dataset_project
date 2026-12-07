@@ -1,0 +1,13 @@
+OK REGISTER pid=a flair=Alpha balance=100000
+OK REGISTER pid=b flair=Beta balance=100000
+OK POST lid=l1 seller=a item=ore cat=gear qty=5 price=200
+OK TRADE lid=l1 qty=2 cost=400 fee=10 net=390 buyer_balance=99600 left=3
+OK RATE pid=a score=4 count=1 mean_bps=40000
+OK ROLLBACK applied=2 depth=3
+OK TRADE lid=l1 qty=2 cost=400 fee=10 net=390 buyer_balance=99600 left=3
+OK RATE pid=a score=5 count=1 mean_bps=50000
+OK FILTER count=1 total=1
+ROW lid=l1 item=ore seller=a price=200 qty=3 rating=50000
+OK ROLLBACK applied=3 depth=2
+ERR DUP_PLAYER a
+OK FILTER count=0 total=0

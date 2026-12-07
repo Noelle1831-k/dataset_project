@@ -1,0 +1,15 @@
+OK REGISTER id=e1 name=A hp=1 stamina=0 stealth=0
+OK REGISTER id=e2 name=B hp=100 stamina=100 stealth=100
+ERR NO_STAMINA
+OK MOVE id=e2 score=1010 hp=90 stamina=0 missions=1
+ALERT PROMOTED id=e2 tier=MASTER
+ALERT STAMINA_LOW id=e2
+OK UPDATE id=e1 hp=0 stamina=0 stealth=0 status=DOWN
+ERR DOWN
+OK UPDATE id=e1 hp=1 stamina=1 stealth=1 status=ACTIVE
+ERR NO_STAMINA
+OK ROLLBACK steps=1 remaining=4
+OK FILTER count=2
+NINJA id=e2 name=B score=1010 hp=90 stamina=0 stealth=100 missions=1 status=ACTIVE
+NINJA id=e1 name=A score=0 hp=0 stamina=0 stealth=0 missions=0 status=DOWN
+OK REPORT count=2 active=1 down=1 total_score=1010 avg_score=505 median_score=0 p90=1010 max_score=1010 total_missions=1 outliers=0

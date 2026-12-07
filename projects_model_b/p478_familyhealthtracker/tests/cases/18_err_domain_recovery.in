@@ -1,0 +1,14 @@
+REMOVE id=ghost
+LOG id=ghost metric=steps value=100 day=1
+REGISTER id=dup name=Dup age=20 role=adult weight=50.0 height=160 goal=8000
+REGISTER id=dup name=Dup age=20 role=adult weight=50.0 height=160 goal=8000
+UPDATE id=dup field=role value=robot
+UPDATE id=dup field=weight value=600.0
+LOG id=dup metric=bp_sys value=49 day=1
+SCHEDULE id=dup kind=med day=0 title=pill
+ROLLBACK steps=1
+REGISTER id=dup name=Dup age=20 role=adult weight=50.0 height=160 goal=8000
+LOG id=dup metric=steps value=5000 day=4
+REPORT id=dup
+REPORT metric=score top=2
+EXIT

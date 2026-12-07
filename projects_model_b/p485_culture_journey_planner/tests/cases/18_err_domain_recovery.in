@@ -1,0 +1,15 @@
+REGISTER s001 France Paris museum 88 25000
+REGISTER s002 Japan Kyoto landmark 92 18000
+REGISTER s003 Italy Rome festival 76 9000
+REGISTER s004 France Paris gallery 88 12000
+REGISTER s005 Egypt Cairo heritage 65 5000
+REGISTER s001 Japan Kyoto museum 50 10
+REMOVE missing
+ROLLBACK 99
+UPDATE s001 rating 200
+UPDATE s001 category hall
+UPDATE s001 cost 1234
+FILTER country=France min_rating=88
+ROLLBACK 1
+REPORT
+LEADERBOARD 3

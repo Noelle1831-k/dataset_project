@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p478_familyhealthtracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two relatives and inspect one profile."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, change, schedule, report and undo."
+    },
+    {
+      "id": "03_func_profile_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_profile_lifecycle.in",
+      "out_file": "cases/03_func_profile_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every UPDATE field and a full profile report."
+    },
+    {
+      "id": "04_func_vitals_score",
+      "tag": "functional",
+      "in_file": "cases/04_func_vitals_score.in",
+      "out_file": "cases/04_func_vitals_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Log weight, height, pressure and activity in sequence."
+    },
+    {
+      "id": "05_func_bp_thresholds",
+      "tag": "functional",
+      "in_file": "cases/05_func_bp_thresholds.in",
+      "out_file": "cases/05_func_bp_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise both systolic and diastolic threshold branches."
+    },
+    {
+      "id": "06_func_scheduling",
+      "tag": "functional",
+      "in_file": "cases/06_func_scheduling.in",
+      "out_file": "cases/06_func_scheduling.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Appointments, medication reminders and duplicate guard."
+    },
+    {
+      "id": "07_func_removal",
+      "tag": "functional",
+      "in_file": "cases/07_func_removal.in",
+      "out_file": "cases/07_func_removal.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removing a member also removes their appointments."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo restores profiles and schedule counters."
+    },
+    {
+      "id": "09_func_member_report",
+      "tag": "functional",
+      "in_file": "cases/09_func_member_report.in",
+      "out_file": "cases/09_func_member_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unrecorded pressure and activity render as placeholders."
+    },
+    {
+      "id": "10_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/10_func_leaderboard.in",
+      "out_file": "cases/10_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ranking with deterministic id tie breaks."
+    },
+    {
+      "id": "21_func_goal_filters",
+      "tag": "functional",
+      "in_file": "cases/21_func_goal_filters.in",
+      "out_file": "cases/21_func_goal_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Goal changes combined with role and age filtering."
+    },
+    {
+      "id": "22_func_metric_ranking",
+      "tag": "functional",
+      "in_file": "cases/22_func_metric_ranking.in",
+      "out_file": "cases/22_func_metric_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weight, BMI, steps and log-count ordering modes."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input and an empty leaderboard are harmless."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact BMI, pressure, age and goal threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero values, impossible ranges and negative input."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A one-member cohort and an exact five-way score tie."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT terminates immediately while QUIT arguments are rejected."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, unknown commands and error continuations do not stop the loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed keys, unknown fields and invalid types."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A 570-command deterministic vital-stream workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved update, log, remove, rollback and report cycles."
+    }
+  ]
+}

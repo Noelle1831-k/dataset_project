@@ -1,0 +1,12 @@
+REGISTER id=E01 name=East tier=1 category=FINANCE spend=100000
+REGISTER id=E02 name=West tier=2 category=FINANCE spend=100000
+REGISTER id=E03 name=South tier=3 category=FINANCE spend=100000
+RATE E01 score=90
+UPDATE E01 spend=200000
+ROLLBACK n=1
+FILTER id = E01
+ROLLBACK n=2
+FILTER sort=id
+ROLLBACK n=5
+REPORT
+EXIT

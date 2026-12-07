@@ -1,0 +1,14 @@
+OK REGISTER pid=a flair=A balance=100000
+OK REGISTER pid=b flair=B balance=100000
+OK POST lid=l seller=a item=ore cat=gear qty=2 price=100
+ERR SYNTAX args
+OK FILTER count=1 total=1
+ROW lid=l item=ore seller=a price=100 qty=2 rating=0
+OK TRADE lid=l qty=1 cost=100 fee=2 net=98 buyer_balance=99900 left=1
+ERR SELF_TRADE l
+OK FILTER count=1 total=1
+ROW lid=l item=ore seller=a price=100 qty=1 rating=0
+OK RATE pid=a score=5 count=1 mean_bps=50000
+OK ROLLBACK applied=1 depth=4
+OK FILTER count=1 total=1
+ROW lid=l item=ore seller=a price=100 qty=1 rating=0

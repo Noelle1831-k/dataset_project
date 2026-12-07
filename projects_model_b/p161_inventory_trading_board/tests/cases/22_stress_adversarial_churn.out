@@ -1,0 +1,259 @@
+OK REGISTER pid=C0 flair=T0 balance=100000
+OK REGISTER pid=C1 flair=T1 balance=100000
+OK REGISTER pid=C2 flair=T2 balance=100000
+OK REGISTER pid=C3 flair=T3 balance=100000
+OK REGISTER pid=C4 flair=T4 balance=100000
+OK REGISTER pid=C5 flair=T5 balance=100000
+OK POST lid=X00 seller=C0 item=good0 cat=gear qty=4 price=300
+OK POST lid=X01 seller=C1 item=good1 cat=potion qty=4 price=340
+OK POST lid=X02 seller=C2 item=good2 cat=weapon qty=4 price=380
+OK POST lid=X03 seller=C3 item=good3 cat=scroll qty=4 price=420
+OK POST lid=X04 seller=C4 item=good4 cat=food qty=4 price=460
+OK POST lid=X05 seller=C5 item=good5 cat=gear qty=4 price=500
+OK POST lid=X06 seller=C0 item=good6 cat=potion qty=4 price=540
+OK POST lid=X07 seller=C1 item=good7 cat=weapon qty=4 price=580
+OK POST lid=X08 seller=C2 item=good8 cat=scroll qty=4 price=620
+OK POST lid=X09 seller=C3 item=good9 cat=food qty=4 price=660
+OK POST lid=X10 seller=C4 item=good10 cat=gear qty=4 price=700
+OK POST lid=X11 seller=C5 item=good11 cat=potion qty=4 price=740
+ERR DUP_LISTING X00
+OK TRADE lid=X11 qty=1 cost=740 fee=18 net=722 buyer_balance=99260 left=3
+OK RATE pid=C0 score=3 count=1 mean_bps=30000
+OK REMOVE lid=X10 qty=4
+OK ROLLBACK applied=3 depth=18
+OK FILTER count=0 total=0
+OK TRADE lid=X06 qty=1 cost=540 fee=13 net=527 buyer_balance=99460 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ERR DUP_LISTING X07
+ERR SELF_TRADE X11
+OK RATE pid=C4 score=5 count=1 mean_bps=50000
+ERR NOT_OWNER X07
+OK ROLLBACK applied=2 depth=18
+OK FILTER count=0 total=0
+OK TRADE lid=X01 qty=1 cost=340 fee=8 net=332 buyer_balance=99660 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ERR DUP_LISTING X02
+OK TRADE lid=X10 qty=3 cost=2100 fee=52 net=2048 buyer_balance=98232 left=1
+OK RATE pid=C5 score=5 count=1 mean_bps=50000
+OK REMOVE lid=X09 qty=4
+OK ROLLBACK applied=2 depth=20
+OK FILTER count=5 total=12
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+ROW lid=X02 item=good2 seller=C2 price=380 qty=4 rating=0
+ROW lid=X03 item=good3 seller=C3 price=420 qty=4 rating=0
+ROW lid=X04 item=good4 seller=C4 price=460 qty=4 rating=0
+OK TRADE lid=X08 qty=1 cost=620 fee=15 net=605 buyer_balance=99380 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ERR DUP_LISTING X09
+OK TRADE lid=X08 qty=3 cost=1860 fee=46 net=1814 buyer_balance=98140 left=0
+OK RATE pid=C1 score=2 count=1 mean_bps=20000
+OK REMOVE lid=X04 qty=4
+OK ROLLBACK applied=3 depth=21
+OK FILTER count=0 total=0
+OK TRADE lid=X03 qty=1 cost=420 fee=10 net=410 buyer_balance=101628 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ERR DUP_LISTING X04
+OK TRADE lid=X04 qty=2 cost=920 fee=23 net=897 buyer_balance=97312 left=2
+OK RATE pid=C0 score=3 count=1 mean_bps=30000
+ERR NOT_OWNER X07
+OK ROLLBACK applied=2 depth=22
+OK FILTER count=0 total=0
+OK TRADE lid=X10 qty=1 cost=700 fee=17 net=683 buyer_balance=99300 left=0
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ERR DUP_LISTING X11
+OK TRADE lid=X09 qty=3 cost=1980 fee=49 net=1931 buyer_balance=96252 left=1
+OK RATE pid=C5 score=2 count=1 mean_bps=20000
+OK REMOVE lid=X08 qty=3
+OK ROLLBACK applied=3 depth=23
+OK FILTER count=1 total=11
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+OK TRADE lid=X05 qty=1 cost=500 fee=12 net=488 buyer_balance=99500 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ERR DUP_LISTING X06
+OK TRADE lid=X06 qty=1 cost=540 fee=13 net=527 buyer_balance=99248 left=3
+OK RATE pid=C2 score=1 count=1 mean_bps=10000
+OK REMOVE lid=X05 qty=3
+OK ROLLBACK applied=3 depth=24
+OK FILTER count=2 total=11
+ROW lid=X00 item=good0 seller=C0 price=300 qty=4 rating=0
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+OK TRADE lid=X00 qty=1 cost=300 fee=7 net=293 buyer_balance=97932 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=0
+ERR DUP_LISTING X01
+ERR SELF_TRADE X11
+OK RATE pid=C0 score=3 count=1 mean_bps=30000
+OK REMOVE lid=X03 qty=3
+OK ROLLBACK applied=2 depth=25
+OK FILTER count=3 total=6
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=0
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+ROW lid=X02 item=good2 seller=C2 price=380 qty=4 rating=0
+OK TRADE lid=X07 qty=1 cost=580 fee=14 net=566 buyer_balance=99685 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=0
+ERR DUP_LISTING X08
+OK TRADE lid=X03 qty=1 cost=420 fee=10 net=410 buyer_balance=99265 left=2
+OK RATE pid=C1 score=1 count=1 mean_bps=10000
+ERR NOT_OWNER X01
+OK ROLLBACK applied=1 depth=27
+OK FILTER count=0 total=0
+OK TRADE lid=X02 qty=1 cost=380 fee=9 net=371 buyer_balance=99820 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=0
+ERR DUP_LISTING X03
+OK TRADE lid=X08 qty=3 cost=1860 fee=46 net=1814 buyer_balance=97933 left=0
+OK RATE pid=C1 score=1 count=1 mean_bps=10000
+ERR NOT_OWNER X11
+OK ROLLBACK applied=1 depth=29
+OK FILTER count=4 total=10
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=0
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+ROW lid=X02 item=good2 seller=C2 price=380 qty=3 rating=0
+ROW lid=X03 item=good3 seller=C3 price=420 qty=2 rating=0
+OK TRADE lid=X09 qty=1 cost=660 fee=16 net=644 buyer_balance=101651 left=3
+OK FILTER count=1 total=1
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=0
+OK POST lid=X10 seller=C0 item=wave70 cat=gear qty=2 price=270
+ERR SELF_TRADE X06
+OK RATE pid=C0 score=3 count=1 mean_bps=30000
+OK REMOVE lid=X10 qty=2
+OK ROLLBACK applied=1 depth=32
+OK FILTER count=0 total=0
+OK TRADE lid=X04 qty=1 cost=460 fee=11 net=449 buyer_balance=99328 left=3
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X05
+OK TRADE lid=X02 qty=2 cost=760 fee=19 net=741 buyer_balance=99704 left=1
+OK RATE pid=C4 score=1 count=1 mean_bps=10000
+OK REMOVE lid=X10 qty=2
+OK ROLLBACK applied=3 depth=33
+OK FILTER count=0 total=0
+OK TRADE lid=X11 qty=1 cost=740 fee=18 net=722 buyer_balance=97193 left=3
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X00
+OK TRADE lid=X03 qty=2 cost=840 fee=21 net=819 buyer_balance=100610 left=0
+OK RATE pid=C5 score=2 count=1 mean_bps=20000
+ERR NOT_OWNER X05
+OK ROLLBACK applied=2 depth=34
+OK FILTER count=4 total=9
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+ROW lid=X02 item=good2 seller=C2 price=380 qty=3 rating=0
+OK TRADE lid=X06 qty=1 cost=540 fee=13 net=527 buyer_balance=97958 left=3
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X07
+ERR NO_LISTING X08
+OK RATE pid=C3 score=4 count=1 mean_bps=40000
+ERR NOT_OWNER X05
+OK ROLLBACK applied=3 depth=33
+OK FILTER count=3 total=11
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+OK TRADE lid=X01 qty=1 cost=340 fee=8 net=332 buyer_balance=101110 left=2
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X02
+ERR SELF_TRADE X03
+OK RATE pid=C3 score=5 count=1 mean_bps=50000
+ERR NO_LISTING X08
+OK ROLLBACK applied=2 depth=33
+OK FILTER count=4 total=11
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+ROW lid=X02 item=good2 seller=C2 price=380 qty=3 rating=0
+ERR NO_LISTING X08
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X09
+ERR SELF_TRADE X11
+OK RATE pid=C4 score=3 count=1 mean_bps=30000
+ERR NOT_OWNER X03
+OK ROLLBACK applied=1 depth=33
+OK FILTER count=2 total=10
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+OK TRADE lid=X03 qty=1 cost=420 fee=10 net=410 buyer_balance=101680 left=1
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=2 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X04
+OK TRADE lid=X07 qty=3 cost=1740 fee=43 net=1697 buyer_balance=97588 left=0
+OK RATE pid=C4 score=5 count=1 mean_bps=50000
+ERR NOT_OWNER X04
+OK ROLLBACK applied=2 depth=34
+OK FILTER count=0 total=0
+OK TRADE lid=X10 qty=1 cost=270 fee=6 net=264 buyer_balance=99058 left=1
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X11
+OK TRADE lid=X05 qty=3 cost=1500 fee=37 net=1463 buyer_balance=96998 left=0
+OK RATE pid=C3 score=5 count=1 mean_bps=50000
+ERR NOT_OWNER X01
+OK ROLLBACK applied=1 depth=36
+OK FILTER count=0 total=0
+ERR NO_LISTING X05
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ERR DUP_LISTING X06
+OK TRADE lid=X03 qty=1 cost=420 fee=10 net=410 buyer_balance=100101 left=0
+OK RATE pid=C2 score=3 count=1 mean_bps=30000
+ERR NOT_OWNER X04
+OK ROLLBACK applied=2 depth=36
+OK FILTER count=2 total=10
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+OK TRADE lid=X00 qty=1 cost=300 fee=7 net=293 buyer_balance=96698 left=2
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=2 rating=30000
+ERR DUP_LISTING X01
+OK TRADE lid=X06 qty=3 cost=1620 fee=40 net=1580 buyer_balance=98901 left=1
+OK RATE pid=C1 score=3 count=1 mean_bps=30000
+ERR NO_LISTING X08
+OK ROLLBACK applied=3 depth=36
+OK FILTER count=1 total=6
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+OK TRADE lid=X07 qty=1 cost=580 fee=14 net=566 buyer_balance=100870 left=2
+OK FILTER count=2 total=2
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+OK POST lid=X08 seller=C4 item=wave140 cat=gear qty=2 price=340
+OK TRADE lid=X11 qty=2 cost=1480 fee=37 net=1443 buyer_balance=96084 left=2
+OK RATE pid=C5 score=4 count=1 mean_bps=40000
+ERR NOT_OWNER X07
+OK ROLLBACK applied=2 depth=38
+OK FILTER count=6 total=11
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ROW lid=X01 item=good1 seller=C1 price=340 qty=3 rating=0
+ROW lid=X08 item=wave140 seller=C4 price=340 qty=2 rating=0
+ROW lid=X02 item=good2 seller=C2 price=380 qty=3 rating=0
+ROW lid=X03 item=good3 seller=C3 price=420 qty=1 rating=0
+OK TRADE lid=X02 qty=1 cost=380 fee=9 net=371 buyer_balance=100494 left=2
+OK FILTER count=3 total=3
+ROW lid=X10 item=wave70 seller=C0 price=270 qty=1 rating=30000
+ROW lid=X00 item=good0 seller=C0 price=300 qty=3 rating=30000
+ROW lid=X08 item=wave140 seller=C4 price=340 qty=2 rating=0
+ERR DUP_LISTING X03
+OK TRADE lid=X11 qty=3 cost=2220 fee=55 net=2165 buyer_balance=99021 left=1
+OK RATE pid=C0 score=4 count=2 mean_bps=35000

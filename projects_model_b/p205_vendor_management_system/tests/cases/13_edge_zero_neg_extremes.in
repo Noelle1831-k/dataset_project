@@ -1,0 +1,15 @@
+REGISTER id=N01 name=Zero tier=1 category=IT spend=0
+RATE N01 score=0
+REGISTER id=N02 name=Neg tier=2 category=IT spend=-1
+REGISTER id=N03 name=Big tier=3 category=IT spend=10000000
+REGISTER id=N04 name=Over tier=4 category=IT spend=10000001
+RATE N01 score=-5
+RATE N01 score=101
+UPDATE N01 tier=0
+UPDATE N01 tier=5
+UPDATE N01 spend=-100
+FILTER spend >= 0 sort=spend dir=asc
+FILTER risk >= 0 sort=risk dir=desc
+REPORT group=tier
+FILTER spend = 0
+EXIT

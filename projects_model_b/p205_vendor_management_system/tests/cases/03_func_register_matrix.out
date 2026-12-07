@@ -1,0 +1,18 @@
+OK REGISTER id=A01 tier=1 spend=0 status=ACTIVE
+OK REGISTER id=A02 tier=2 spend=50000 status=ACTIVE
+OK REGISTER id=A03 tier=3 spend=99999 status=ACTIVE
+OK REGISTER id=A04 tier=4 spend=100000 status=ACTIVE
+OK REGISTER id=A05 tier=1 spend=1000000 status=ACTIVE
+ERR DUPLICATE id A01
+OK FILTER count=2 matched=2
+V id=A01 name=Alpha tier=1 category=IT spend=0 perf=0 risk=30 status=ACTIVE
+V id=A05 name=Epsilon tier=1 category=LOGISTICS spend=1000000 perf=0 risk=50 status=ACTIVE
+OK FILTER count=2 matched=2
+V id=A04 name=Delta tier=4 category=HR spend=100000 perf=0 risk=57 status=ACTIVE
+V id=A03 name=Gamma tier=3 category=HR spend=99999 perf=0 risk=46 status=ACTIVE
+OK REPORT vendors=5 spend_total=1249999 perf_mean=0 perf_median=0 perf_p90=0 risk_mean=44 active=5 probation=0 suspended=0
+JOURNAL pushed=5 depth=5 rollbacks=0 last=REGISTER
+G key=T1 n=2 spend=1000000 perf_mean=0
+G key=T2 n=1 spend=50000 perf_mean=0
+G key=T3 n=1 spend=99999 perf_mean=0
+G key=T4 n=1 spend=100000 perf_mean=0

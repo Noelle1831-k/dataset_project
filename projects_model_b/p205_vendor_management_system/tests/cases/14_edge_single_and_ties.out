@@ -1,0 +1,19 @@
+OK REGISTER id=S01 tier=4 spend=10000000 status=ACTIVE
+OK RATE id=S01 score=100 perf=100 status=ACTIVE alerts=0
+OK RATE id=S01 score=0 perf=50 status=PROBATION alerts=2
+ALERT LOW_SCORE id=S01 score=0
+ALERT PROBATION id=S01 perf=50
+OK FILTER count=1 matched=1
+V id=S01 name=Single tier=4 category=SECURITY spend=10000000 perf=50 risk=72 status=PROBATION
+OK REPORT vendors=1 spend_total=10000000 perf_mean=50 perf_median=50 perf_p90=50 risk_mean=72 active=0 probation=1 suspended=0
+JOURNAL pushed=3 depth=3 rollbacks=0 last=RATE
+G key=PROBATION n=1 spend=10000000 perf_mean=50
+OK ROLLBACK steps=1 vendors=1
+OK REPORT vendors=1 spend_total=10000000 perf_mean=100 perf_median=100 perf_p90=100 risk_mean=60 active=1 probation=0 suspended=0
+JOURNAL pushed=3 depth=2 rollbacks=1 last=RATE
+OK ROLLBACK steps=1 vendors=1
+OK REPORT vendors=1 spend_total=10000000 perf_mean=0 perf_median=0 perf_p90=0 risk_mean=85 active=1 probation=0 suspended=0
+JOURNAL pushed=3 depth=1 rollbacks=2 last=REGISTER
+G key=T4 n=1 spend=10000000 perf_mean=0
+OK ROLLBACK steps=1 vendors=0
+ERR EMPTY no vendors registered

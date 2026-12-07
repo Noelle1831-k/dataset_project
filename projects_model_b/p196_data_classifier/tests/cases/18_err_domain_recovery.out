@@ -1,0 +1,18 @@
+ERR NO_DATA
+ERR NO_MODEL
+ERR NO_MODEL
+ERR NO_HISTORY
+REGISTER id=r1 class=Alpha total=1
+ERR EXISTS
+ERR NOT_FOUND
+ERR NOT_FOUND
+TRAIN classes=1 samples=1 accuracy_bps=10000
+LEADERBOARD rank=1 class=Alpha count=1 centroid=0,0 spread=0
+PREDICT class=Alpha distance=18 centroids=1
+UPDATE id=r1 class=Beta total=1
+ERR NO_MODEL
+ROLLBACK restored=1 total=1 trained=1
+PREDICT class=Alpha distance=18 centroids=1
+TRAIN classes=1 samples=1 accuracy_bps=10000
+ROLLBACK restored=1 total=0 trained=0
+ERR NO_MODEL
