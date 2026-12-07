@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p291_melody_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Load a preset, add two notes, list and summarize"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full add/set/copy/rank/undo round trip"
+    },
+    {
+      "id": "03_func_style_presets",
+      "tag": "functional",
+      "in_file": "cases/03_func_style_presets.in",
+      "out_file": "cases/03_func_style_presets.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every preset re-scores scale membership"
+    },
+    {
+      "id": "04_func_add_set_delete",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_set_delete.in",
+      "out_file": "cases/04_func_add_set_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three editable fields plus deletion"
+    },
+    {
+      "id": "05_func_copy_paste_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_copy_paste_chain.in",
+      "out_file": "cases/05_func_copy_paste_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Copies of copies keep pitch/dur/vel and append order"
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep undo replay restores order, values and presets"
+    },
+    {
+      "id": "07_func_query_window",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_window.in",
+      "out_file": "cases/07_func_query_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive duration windows including exact bounds"
+    },
+    {
+      "id": "08_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_tiebreak.in",
+      "out_file": "cases/08_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties resolve by ascending identifier"
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even medians plus distinct pitch counting"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking reacts to preset swaps and rollbacks"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input terminates cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min/max boundaries for pitch, duration, velocity and k"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed literals, leading zeros and oversized integers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-note state then a perfect three-way score tie"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject bad arity before touching state; QUIT stops the loop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved loop of adds, edits, duplicate rejects and deletes"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity, bad identifiers, bad integers and unknown commands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain rejections followed by valid recovery and undo arithmetic"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands over a large orchestration"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved copy/delete/undo/preset churn with wide pitch spread"
+    },
+    {
+      "id": "21_err_undo_after_failure",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_undo_after_failure.in",
+      "out_file": "cases/21_err_undo_after_failure.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failed edits never consume undo history"
+    }
+  ]
+}

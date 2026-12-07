@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p387_panorama_stitcher",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic add, query, rank and undo"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-frame panorama workflow"
+    },
+    {
+      "id": "03_func_add_move",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_move.in",
+      "out_file": "cases/03_func_add_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Translation and absolute origins"
+    },
+    {
+      "id": "04_func_expose_clamp",
+      "tag": "functional",
+      "in_file": "cases/04_func_expose_clamp.in",
+      "out_file": "cases/04_func_expose_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Luminance clamping and journaling"
+    },
+    {
+      "id": "05_func_align_overlap",
+      "tag": "functional",
+      "in_file": "cases/05_func_align_overlap.in",
+      "out_file": "cases/05_func_align_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overlap snapping and total shift"
+    },
+    {
+      "id": "06_func_align_gaps",
+      "tag": "functional",
+      "in_file": "cases/06_func_align_gaps.in",
+      "out_file": "cases/06_func_align_gaps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seam counting at tolerance boundaries"
+    },
+    {
+      "id": "07_func_query_regions",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_regions.in",
+      "out_file": "cases/07_func_query_regions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Half-open intersection scans"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Area and luminance tie breaks"
+    },
+    {
+      "id": "09_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_stack.in",
+      "out_file": "cases/09_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested mutation groups replay"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State changes shared by commands"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact argument and gap boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero-sized queries and negative origins"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single frame and exact duplicate keys"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops processing; blank lines skip"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many filtered scans and early stop"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type and argument failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid work"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 600-command workload"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creates, updates, undo and scans"
+    },
+    {
+      "id": "21_func_stats_checksum",
+      "tag": "functional",
+      "in_file": "cases/21_func_stats_checksum.in",
+      "out_file": "cases/21_func_stats_checksum.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate median, checksum and span"
+    },
+    {
+      "id": "22_cf_case_and_quit",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_case_and_quit.in",
+      "out_file": "cases/22_cf_case_and_quit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive routing and midstream quit"
+    },
+    {
+      "id": "23_err_numeric_edges",
+      "tag": "error_handling",
+      "in_file": "cases/23_err_numeric_edges.in",
+      "out_file": "cases/23_err_numeric_edges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sign, digit and range validation"
+    },
+    {
+      "id": "24_edge_capacity_full",
+      "tag": "boundary",
+      "in_file": "cases/24_edge_capacity_full.in",
+      "out_file": "cases/24_edge_capacity_full.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity refusal at 256 live frames"
+    }
+  ]
+}

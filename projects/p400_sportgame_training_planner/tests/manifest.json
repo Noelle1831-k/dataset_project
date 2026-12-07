@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p400_sportgame_training_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT, two ADDs, STATE, LIST, STATS, TOP and QUIT."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create/update/delete/undo cycle with ranking refresh."
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stateful commands before INIT fail, INIT resets ids and plan."
+    },
+    {
+      "id": "04_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_delete.in",
+      "out_file": "cases/04_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential updates reshape costs, delete removes mid-list item."
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Drain the undo stack then observe ERR NO_UNDO recovery."
+    },
+    {
+      "id": "06_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filter.in",
+      "out_file": "cases/06_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIST threshold scans including an exact-equality boundary."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal tonnage forces cost tie-break then ascending id tie-break."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd and even median branches plus empty aggregate reset."
+    },
+    {
+      "id": "09_func_state_transitions",
+      "tag": "functional",
+      "in_file": "cases/09_func_state_transitions.in",
+      "out_file": "cases/09_func_state_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "STATE accounting stays consistent across update/del/undo."
+    },
+    {
+      "id": "10_func_undo_after_delete",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_after_delete.in",
+      "out_file": "cases/10_func_undo_after_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo of DEL restores identifier ordering without rewinding next id."
+    },
+    {
+      "id": "11_func_mixed_session",
+      "tag": "functional",
+      "in_file": "cases/11_func_mixed_session.in",
+      "out_file": "cases/11_func_mixed_session.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long mixed session exercising every command in one stream."
+    },
+    {
+      "id": "12_func_capacity_recovery",
+      "tag": "functional",
+      "in_file": "cases/12_func_capacity_recovery.in",
+      "out_file": "cases/12_func_capacity_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget rejection followed by a lighter plan and re-add."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin terminates on EOF with no output."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum field values plus capacity 1 exhaustion."
+    },
+    {
+      "id": "15_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_zero_neg_extremes.in",
+      "out_file": "cases/15_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero loads, negative arguments and oversized integers are rejected."
+    },
+    {
+      "id": "16_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_and_ties.in",
+      "out_file": "cases/16_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single item, over-large TOP k, duplicate metrics and EOF exit."
+    },
+    {
+      "id": "17_edge_capacity_exact",
+      "tag": "boundary",
+      "in_file": "cases/17_edge_capacity_exact.in",
+      "out_file": "cases/17_edge_capacity_exact.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity exactly met succeeds, one more equal-cost block fails."
+    },
+    {
+      "id": "18_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_early_exits.in",
+      "out_file": "cases/18_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits the remaining stream immediately."
+    },
+    {
+      "id": "19_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_loop_continue_break.in",
+      "out_file": "cases/19_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are skipped, unknown verbs do not break the loop."
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, type and range violations each report ERR SYNTAX or ERR ARG."
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NOTFOUND, NO_UNDO and CAPACITY errors are followed by valid recovery."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed operations at plan scale."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 interleaved add/update/del/undo/query operations."
+    }
+  ]
+}
