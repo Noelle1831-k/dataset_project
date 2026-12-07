@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p174_board_game_strategy_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT, ADD, STATE, QUERY, STATS happy path"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full ADD/MOVE/EVAL/DEL/UNDO cycle"
+    },
+    {
+      "id": "03_func_add_query",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_query.in",
+      "out_file": "cases/03_func_add_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "lane and power band queries"
+    },
+    {
+      "id": "04_func_move_win",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_win.in",
+      "out_file": "cases/04_func_move_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "win detection, clamping and same-lane loss"
+    },
+    {
+      "id": "05_func_eval_score",
+      "tag": "functional",
+      "in_file": "cases/05_func_eval_score.in",
+      "out_file": "cases/05_func_eval_score.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score and winrate over games/turns"
+    },
+    {
+      "id": "06_func_state_stats",
+      "tag": "functional",
+      "in_file": "cases/06_func_state_stats.in",
+      "out_file": "cases/06_func_state_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "STATE plus repeated STATS aggregates"
+    },
+    {
+      "id": "07_func_undo_move",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_move.in",
+      "out_file": "cases/07_func_undo_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo of stacked MOVE actions"
+    },
+    {
+      "id": "08_func_undo_add_del",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_add_del.in",
+      "out_file": "cases/08_func_undo_add_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo of ADD and DEL inverses"
+    },
+    {
+      "id": "09_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filter.in",
+      "out_file": "cases/09_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive range filters and rejects"
+    },
+    {
+      "id": "10_func_tie_order",
+      "tag": "functional",
+      "in_file": "cases/10_func_tie_order.in",
+      "out_file": "cases/10_func_tie_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "power tie-break order and median"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "4999/5000 power and lane equality"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero powers and negative deltas clamped"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record stats and one-lane board"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command then QUIT stops reading"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and invalid lines interleaved"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, numeric and name validation errors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/move/del/undo/query"
+    },
+    {
+      "id": "21_func_reinit_reset",
+      "tag": "functional",
+      "in_file": "cases/21_func_reinit_reset.in",
+      "out_file": "cases/21_func_reinit_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT resets state, history and lanes"
+    },
+    {
+      "id": "22_edge_capacity",
+      "tag": "functional",
+      "in_file": "cases/22_edge_capacity.in",
+      "out_file": "cases/22_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity limit with delete/undo cycles"
+    }
+  ]
+}

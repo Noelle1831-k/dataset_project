@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p028_medieval_kingdom_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a kingdom, raise three structures and print every view."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Build, advance ticks, upgrade, rank and roll back one transition."
+    },
+    {
+      "id": "03_func_build_types",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_types.in",
+      "out_file": "cases/03_func_build_types.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One building of every type: costs, canonical type report and scores."
+    },
+    {
+      "id": "04_func_upgrade_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_chain.in",
+      "out_file": "cases/04_func_upgrade_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Escalating upgrade prices up to level five, then the cap error."
+    },
+    {
+      "id": "05_func_demolish_refund",
+      "tag": "functional",
+      "in_file": "cases/05_func_demolish_refund.in",
+      "out_file": "cases/05_func_demolish_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Refunds floor half of total investment, including odd values."
+    },
+    {
+      "id": "06_func_tick_events",
+      "tag": "functional",
+      "in_file": "cases/06_func_tick_events.in",
+      "out_file": "cases/06_func_tick_events.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Harvest and raid branches across ticks seven, eleven and twenty-two."
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four rollbacks replay earlier states, then the stack runs dry."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores fall back to ascending names; rank limits zero and large."
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate levels, integer mean and per-type report with mixed levels."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved economy: tick income funds upgrades then demolitions."
+    },
+    {
+      "id": "11_func_mixed_economy",
+      "tag": "functional",
+      "in_file": "cases/11_func_mixed_economy.in",
+      "out_file": "cases/11_func_mixed_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Balanced economy over twenty ticks exercises long-run aggregation."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Only blank and whitespace lines: no protocol output at all."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact affordability, one-short failures and tick/rank limit sweeps."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero resources, extreme values and signed or malformed integers."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One building, identical-score ties and a single-entry rank."
+    },
+    {
+      "id": "16_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_capacity.in",
+      "out_file": "cases/16_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty-four structures fill the cap; the sixty-fifth returns RANGE."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guards fire before INIT, empty kingdoms reject queries, QUIT stops input."
+    },
+    {
+      "id": "18_cf_loop_break_continue",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_break_continue.in",
+      "out_file": "cases/18_cf_loop_break_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long tick loops hit harvest, raid, starvation and repeated bad rows."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, arity faults, illegal names and non-numeric fields."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every domain error is followed by a valid command that recovers."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 generated commands over a growing economy."
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "520 churn commands mixing add/update/delete/undo/query."
+    }
+  ]
+}

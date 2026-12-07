@@ -1,0 +1,19 @@
+OK INIT day=0 cash=1000 capacity=50
+OK STOCK unpriced qty=10 cost=10 cash=900
+OK STOCK empty qty=10 cost=10 cash=800
+OK PRICE empty price=20
+OK STEP days=1 day=1 cash=1000 revenue=200 profit=100
+LIST 2
+SKU empty qty=0 cost=10 price=20 sold=10 revenue=200 profit=100
+SKU unpriced qty=10 cost=10 price=0 sold=0 revenue=0 profit=0
+OK STOCK sale qty=20 cost=40 cash=200
+OK PRICE sale price=100
+OK STAFF w wage=300
+OK STEP days=10 day=9 cash=-200 revenue=2200 profit=-1100
+STATE day=9 cash=-200 capacity=50 used=10 rep=46 staff=1 status=BANKRUPT
+ERR BANKRUPT
+OK UNDO day=1 cash=200
+STATE day=1 cash=200 capacity=50 used=30 rep=48 staff=1 status=OK
+OK FIRE w staff=0
+OK STEP days=5 day=6 cash=2200 revenue=2200 profit=1300
+STATS skus=3 active=2 sold=30 revenue=2200 cogs=900 wages=0 gross=1300 net=1300 lost=9 avg=650 median=100

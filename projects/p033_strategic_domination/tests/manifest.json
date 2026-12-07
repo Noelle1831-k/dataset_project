@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p033_strategic_domination",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize a small world and exercise the read-only surface."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recruit, fortify, attack and roll back one complete turn."
+    },
+    {
+      "id": "03_func_recruit",
+      "tag": "functional",
+      "in_file": "cases/03_func_recruit.in",
+      "out_file": "cases/03_func_recruit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recruitment costs, ownership guards and repeated undo."
+    },
+    {
+      "id": "04_func_capture",
+      "tag": "functional",
+      "in_file": "cases/04_func_capture.in",
+      "out_file": "cases/04_func_capture.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A decisive attack captures a hill province and changes rankings."
+    },
+    {
+      "id": "05_func_attrition",
+      "tag": "functional",
+      "in_file": "cases/05_func_attrition.in",
+      "out_file": "cases/05_func_attrition.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failed attacks inflict deterministic attrition while forts persist."
+    },
+    {
+      "id": "06_func_fortify",
+      "tag": "functional",
+      "in_file": "cases/06_func_fortify.in",
+      "out_file": "cases/06_func_fortify.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fortification spending, the 100-point cap and rollback."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshots replay state in strict reverse order."
+    },
+    {
+      "id": "08_func_queries",
+      "tag": "functional",
+      "in_file": "cases/08_func_queries.in",
+      "out_file": "cases/08_func_queries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All query modes plus invalid filters and missing ids."
+    },
+    {
+      "id": "09_func_ranking",
+      "tag": "functional",
+      "in_file": "cases/09_func_ranking.in",
+      "out_file": "cases/09_func_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking ties, top-k clamping and invalid k values."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Captured provinces accept later commands and participate in stats."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin exits without producing output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact capacity and fortification boundaries on both sides."
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-initialization guards, zeros, negatives and out-of-range ids."
+    },
+    {
+      "id": "14_edge_single",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single.in",
+      "out_file": "cases/14_edge_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-province world, self attack and empty owner result."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and QUIT termination skip all trailing input."
+    },
+    {
+      "id": "16_cf_loop_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_recovery.in",
+      "out_file": "cases/16_cf_loop_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating success and failure paths followed by recovery."
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arities, unknown commands and invalid numeric tokens."
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are followed by valid recovery and undo."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred plus deterministic recruit, attack and reporting commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred randomized but seeded interleaved state transitions."
+    }
+  ]
+}

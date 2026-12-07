@@ -1,0 +1,23 @@
+OK CAR a1 1
+ERR UNKNOWN
+ERR NO_TRACK
+OK TRACK t1 1
+ERR NO_CAR
+OK RACE R1 time=46666 score=68 shifts=1 wear=13 gear=2
+ERR DUP_CAR
+OK TRACK t2 2
+OK RACE R2 time=25316 score=100210 shifts=0 wear=50 gear=6
+OK RACE R3 time=130000 score=35 shifts=0 wear=50 gear=1
+LIST 2
+R2 a1 t2 25316 100210 3
+R3 a1 t2 130000 35 3
+LIST 2
+R2 a1 t2 25316 100210 3
+R3 a1 t2 130000 35 3
+TOP 3
+1 R2 a1 t2 25316 100210
+2 R1 a1 t1 46666 68
+3 R3 a1 t2 130000 35
+OK UNDO RUN a1 depth=5
+ERR BAD_ARG
+STATS races=2 cars=1 tracks=2 total_time=71982 mean_time=35991 median_time=35991 best_score=100210 mean_score=50139 wear=63

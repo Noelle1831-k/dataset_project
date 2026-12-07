@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p107_retail_manager",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, stock one SKU, price it and read state/list/query."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-SKU store with staff advanced three days and reported."
+    },
+    {
+      "id": "03_func_inventory",
+      "tag": "functional",
+      "in_file": "cases/03_func_inventory.in",
+      "out_file": "cases/03_func_inventory.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted-average restocking, exact capacity saturation and overflow."
+    },
+    {
+      "id": "04_func_pricing",
+      "tag": "functional",
+      "in_file": "cases/04_func_pricing.in",
+      "out_file": "cases/04_func_pricing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Price changes before and after demand, per-unit profit recomputation."
+    },
+    {
+      "id": "05_func_staffing",
+      "tag": "functional",
+      "in_file": "cases/05_func_staffing.in",
+      "out_file": "cases/05_func_staffing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hire six, reject the seventh, fire, re-hire and check wage ledger."
+    },
+    {
+      "id": "06_func_step_demand",
+      "tag": "functional",
+      "in_file": "cases/06_func_step_demand.in",
+      "out_file": "cases/06_func_step_demand.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All four markup bands plus a below-cost price and staff demand bonus."
+    },
+    {
+      "id": "07_func_undo",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo.in",
+      "out_file": "cases/07_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo every mutation kind, drain the stack and verify NO_UNDO."
+    },
+    {
+      "id": "08_func_reporting",
+      "tag": "functional",
+      "in_file": "cases/08_func_reporting.in",
+      "out_file": "cases/08_func_reporting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Id-sorted listing, unsold SKU in stats, aggregate mean and median."
+    },
+    {
+      "id": "09_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_ranking_ties.in",
+      "out_file": "cases/09_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal profit and revenue ties resolve by ascending SKU id."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved stock/price/step/undo keeps ledger and stock consistent."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines are ignored before QUIT."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact basis-point band edges and inclusive/exclusive numeric limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero cash, one-unit shelf, negative arguments and maximum price."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single SKU, single shelf, rank truncation and the six-staff cap."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clause before INIT and QUIT short-circuiting later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Skips zero-price/zero-stock SKUs, bankrupt break, undo recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed verbs, arity, integer syntax and report modes recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NO_SKU/NO_EMP/CAPACITY/CASH/ARG errors followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 500+ command scale run with periodic undo and reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adversarial add/price/staff/step/undo/query churn with bad args mixed in."
+    }
+  ]
+}
