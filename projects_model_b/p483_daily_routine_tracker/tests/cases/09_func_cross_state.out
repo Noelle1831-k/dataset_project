@@ -1,0 +1,14 @@
+OK REGISTER id=X1 version=1
+OK REGISTER id=X2 version=2
+OK LOG id=X1 version=3
+OK LOG id=X2 version=4
+OK UPDATE id=X1 version=5
+OK REMOVE id=X2 version=6
+REPORT id=X1 name=CROSS target=20 priority=3 days=MON,TUE,WED logged=1 total=25 mean=25 median=25 met=1 scheduled=12 adherence=833 streak=1 status=OFF_TRACK score=1183
+LEADERBOARD metric=score count=1
+RANK rank=1 id=X1 metric=score value=1183 adherence=833 streak=1 total=25 priority=3
+OK ROLLBACK version=5
+REPORT id=X2 name=SECOND target=15 priority=1 days=TUE,THU logged=1 total=15 mean=15 median=15 met=1 scheduled=8 adherence=1250 streak=1 status=OFF_TRACK score=1400
+LEADERBOARD metric=score count=2
+RANK rank=1 id=X2 metric=score value=1400 adherence=1250 streak=1 total=15 priority=1
+RANK rank=2 id=X1 metric=score value=1183 adherence=833 streak=1 total=25 priority=3

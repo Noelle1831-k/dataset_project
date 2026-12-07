@@ -1,0 +1,9 @@
+OK REGISTER id=A
+OK LOG id=A sessions=1 minutes=40 vocab=2 grammar=1
+OK LOG id=A sessions=2 minutes=50 vocab=5 grammar=3
+ALERT id=A code=GOAL_HALF
+REPORT id=A name=Ace status=active sessions=2 minutes=50 vocab=5 grammar=3 target=100 progress_bps=5000 mastery_bps=70 alert=ontrack
+OK LOG id=A sessions=3 minutes=75 vocab=10 grammar=6
+OK LOG id=A sessions=4 minutes=100 vocab=11 grammar=7
+ALERT id=A code=GOAL_MET
+REPORT id=A name=Ace status=active sessions=4 minutes=100 vocab=11 grammar=7 target=100 progress_bps=10000 mastery_bps=148 alert=complete

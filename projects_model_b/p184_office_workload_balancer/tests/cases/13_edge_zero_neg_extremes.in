@@ -1,0 +1,12 @@
+REGISTER emp=A name=ann capacity=1 skill=1
+REGISTER emp=B name=ben capacity=-1 skill=5
+REGISTER emp=C name=cy capacity=1000 skill=100
+REGISTER emp=D name=dee capacity=+5 skill=+7
+ASSIGN task=T1 emp=C effort=1000 priority=5
+ASSIGN task=T2 emp=C effort=1 priority=5
+ASSIGN task=T3 emp=D effort=0 priority=1
+LEADERBOARD top=0 metric=score
+LEADERBOARD top=4 metric=bogus
+ROLLBACK steps=-1
+FILTER capacity_min=-1 load_max=-1
+EXIT

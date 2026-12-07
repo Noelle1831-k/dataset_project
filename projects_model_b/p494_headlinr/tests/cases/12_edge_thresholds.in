@@ -1,0 +1,13 @@
+PUBLISH id=e1 topic=t source=s quality=0 length=1
+PUBLISH id=e2 topic=t source=s quality=100 length=100000
+PUBLISH id=e3 topic=t source=s quality=101 length=5
+PUBLISH id=e4 topic=t source=s quality=5 length=0
+PUBLISH id=e5 topic=t source=s quality=5 length=100001
+PREF topic=t weight=0
+PREF topic=t weight=100
+PREF topic=t weight=101
+HEADLINES topic=t limit=1
+HEADLINES topic=t limit=100
+HEADLINES topic=t limit=101
+ROLLBACK steps=1
+REPORT

@@ -1,0 +1,30 @@
+OK REGISTERED id=t1 severity=3 duration=0 band=LOW
+OK REGISTERED id=t2 severity=4 duration=0 band=MODERATE
+OK REGISTERED id=t3 severity=6 duration=0 band=MODERATE
+OK REGISTERED id=t4 severity=7 duration=100 band=HIGH
+ALERT id=t4 band=HIGH severity=7
+OK REGISTERED id=t5 severity=10 duration=3650 band=HIGH
+ALERT id=t5 band=HIGH severity=10
+OK FILTER count=4
+ITEM id=t5 severity=10 duration=3650 burden=8300 band=HIGH
+ITEM id=t4 severity=7 duration=100 burden=900 band=HIGH
+ITEM id=t3 severity=6 duration=0 burden=600 band=MODERATE
+ITEM id=t2 severity=4 duration=0 burden=400 band=MODERATE
+OK FILTER count=1
+ITEM id=t5 severity=10 duration=3650 burden=8300 band=HIGH
+OK FILTER count=1
+ITEM id=t5 severity=10 duration=3650 burden=8300 band=HIGH
+OK FILTER count=5
+ITEM id=t5 severity=10 duration=3650 burden=8300 band=HIGH
+ITEM id=t4 severity=7 duration=100 burden=900 band=HIGH
+ITEM id=t3 severity=6 duration=0 burden=600 band=MODERATE
+ITEM id=t2 severity=4 duration=0 burden=400 band=MODERATE
+ITEM id=t1 severity=3 duration=0 burden=300 band=LOW
+ERR ARG
+OK UPDATED id=t2 severity=7 duration=1 band=HIGH
+ALERT id=t2 band=HIGH severity=7
+OK FILTER count=3
+ITEM id=t5 severity=10 duration=3650 burden=8300 band=HIGH
+ITEM id=t4 severity=7 duration=100 burden=900 band=HIGH
+ITEM id=t2 severity=7 duration=1 burden=702 band=HIGH
+OK REPORT id=t5 condition=Max severity=10 duration=3650 updates=0 logs=0 avg_symptom_x100=0 minutes=0 burden=8300 band=HIGH

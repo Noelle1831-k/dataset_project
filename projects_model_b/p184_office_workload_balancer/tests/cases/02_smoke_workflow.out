@@ -1,0 +1,11 @@
+OK REGISTER emp=A name=alice capacity=30 skill=50
+OK ASSIGN task=W emp=A load=12 util=4000
+OK UPDATE task=W status=DONE load=0
+OK FILTER matched=1
+EMP emp=A name=alice skill=50 capacity=30 load=0 util=0
+SUMMARY employees=1 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=load top=1
+RANK 1 emp=A name=alice load=0 util=0 score=0
+OK ROLLBACK steps=2 employees=1 tasks=0 depth=1
+OK FILTER matched=1
+EMP emp=A name=alice skill=50 capacity=30 load=0 util=0

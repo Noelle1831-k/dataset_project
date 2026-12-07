@@ -1,0 +1,15 @@
+PIXEL id=ghost hex=ABCDEF
+GENERATE id=ghost
+FILTER id=ghost
+INSPECT id=ghost
+ROLLBACK id=ghost
+LOAD id=live name=live
+GENERATE id=live
+FILTER id=live
+ROLLBACK id=live
+PIXEL id=live hex=ABCDEF count=3
+PIXEL id=live hex=123456 count=4
+ROLLBACK id=live steps=2
+GENERATE id=live
+INSPECT id=live
+LEADERBOARD

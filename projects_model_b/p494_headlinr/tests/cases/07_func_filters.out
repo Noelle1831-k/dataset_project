@@ -1,0 +1,18 @@
+OK PUBLISH id=f1 seq=1
+OK PUBLISH id=f2 seq=2
+OK PUBLISH id=f3 seq=3
+OK PUBLISH id=f4 seq=4
+FEED count=1 topic=tech source=times
+RANK pos=1 id=f2 topic=tech source=times quality=90 length=50 score=900950
+END FEED
+FEED count=2 topic=* source=wire
+RANK pos=1 id=f1 topic=tech source=wire quality=90 length=50 score=900950
+RANK pos=2 id=f3 topic=world source=wire quality=90 length=50 score=900950
+END FEED
+FEED count=1 topic=world source=daily
+RANK pos=1 id=f4 topic=world source=daily quality=60 length=60 score=600940
+END FEED
+FEED count=0 topic=none source=*
+END FEED
+REPORT articles=4 topics=2 sources=3 mean=82 median=90 p90=90 top=tech words=210 best=900950
+END REPORT

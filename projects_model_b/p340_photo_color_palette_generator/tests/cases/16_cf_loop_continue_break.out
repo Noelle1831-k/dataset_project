@@ -1,0 +1,15 @@
+OK LOAD id=loop name=loop
+OK PIXEL id=loop hex=#000000 added=1 total=1 colors=1 alert=none
+OK PIXEL id=loop hex=#FFFFFF added=1 total=2 colors=2 alert=none
+OK PIXEL id=loop hex=#FF0000 added=2 total=4 colors=3 alert=none
+FILTER id=loop sort=count matched=3 shown=1
+COLOR id=loop hex=#FF0000 count=2 hue=0 lum=76
+OK PIXEL id=loop hex=#00FF00 added=2 total=6 colors=4 alert=none
+FILTER id=loop sort=count matched=4 shown=1
+COLOR id=loop hex=#00FF00 count=2 hue=120 lum=149
+INSPECT id=loop name=loop unique=4 total=6 mean_lum=120 median_lum=112 min_lum=0 max_lum=255 dominant=#00FF00
+PALETTE id=loop mode=dominant size=2
+PALETTE id=loop rank=1 src=#00FF00 out=#00FF00 count=2 hue=120 lum=149 role=dominant
+PALETTE id=loop rank=2 src=#FF0000 out=#FF0000 count=2 hue=0 lum=76 role=dominant
+OK ROLLBACK id=loop applied=1 remaining=4 active=yes
+INSPECT id=loop name=loop unique=3 total=4 mean_lum=110 median_lum=76 min_lum=0 max_lum=255 dominant=#FF0000

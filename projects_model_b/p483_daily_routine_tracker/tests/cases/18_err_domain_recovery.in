@@ -1,0 +1,13 @@
+ROLLBACK
+REGISTER id=R1 name=RECOVER target=20 priority=3 days=MON,TUE
+REGISTER id=R1 name=AGAIN target=20 priority=2 days=MON
+LOG id=MISSING slot=0 minutes=10
+UPDATE id=R1
+REMOVE id=MISSING
+LOG id=R1 slot=0 minutes=20
+REPORT id=R1
+REMOVE id=R1
+REPORT id=R1
+ROLLBACK
+REPORT id=R1
+EXIT

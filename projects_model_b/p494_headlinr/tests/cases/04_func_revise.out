@@ -1,0 +1,18 @@
+OK PREF topic=tech weight=90
+OK PREF topic=world weight=20
+OK PUBLISH id=t1 seq=1
+OK PUBLISH id=w1 seq=2
+OK PUBLISH id=s1 seq=3
+FEED count=3 topic=* source=*
+RANK pos=1 id=t1 topic=tech source=wire quality=40 length=500 score=90400500
+RANK pos=2 id=w1 topic=world source=wire quality=95 length=100 score=20950900
+RANK pos=3 id=s1 topic=sport source=post quality=90 length=50 score=900950
+END FEED
+OK PREF topic=tech weight=30
+FEED count=3 topic=* source=*
+RANK pos=1 id=t1 topic=tech source=wire quality=40 length=500 score=30400500
+RANK pos=2 id=w1 topic=world source=wire quality=95 length=100 score=20950900
+RANK pos=3 id=s1 topic=sport source=post quality=90 length=50 score=900950
+END FEED
+REPORT articles=3 topics=3 sources=2 mean=75 median=90 p90=95 top=sport words=650 best=30400500
+END REPORT

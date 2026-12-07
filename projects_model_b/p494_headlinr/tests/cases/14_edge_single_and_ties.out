@@ -1,0 +1,18 @@
+OK PUBLISH id=only seq=1
+FEED count=1 topic=* source=*
+RANK pos=1 id=only topic=solo source=wire quality=50 length=1000 score=500000
+END FEED
+FEED count=1 topic=solo source=wire
+RANK pos=1 id=only topic=solo source=wire quality=50 length=1000 score=500000
+END FEED
+OK PUBLISH id=t2 seq=2
+OK PUBLISH id=t1 seq=3
+FEED count=2 topic=news source=*
+RANK pos=1 id=t1 topic=news source=wire quality=70 length=900 score=700100
+RANK pos=2 id=t2 topic=news source=wire quality=70 length=900 score=700100
+END FEED
+FEED count=1 topic=news source=*
+RANK pos=1 id=t1 topic=news source=wire quality=70 length=900 score=700100
+END FEED
+REPORT articles=3 topics=2 sources=1 mean=63 median=70 p90=70 top=news words=2800 best=700100
+END REPORT

@@ -1,0 +1,14 @@
+OK PUBLISH id=r1 seq=1
+OK PUBLISH id=r2 seq=2
+OK PREF topic=tech weight=80
+OK REVISE id=r1 quality=99 length=100
+OK RETRACT id=r2
+OK ROLLBACK applied=3
+FEED count=2 topic=tech source=*
+RANK pos=1 id=r2 topic=tech source=wire quality=20 length=200 score=200800
+RANK pos=2 id=r1 topic=tech source=wire quality=10 length=100 score=100900
+END FEED
+OK ROLLBACK applied=2
+REPORT articles=0 topics=0 sources=0 mean=0 median=0 p90=0 top=- words=0 best=0
+END REPORT
+OK ROLLBACK applied=0

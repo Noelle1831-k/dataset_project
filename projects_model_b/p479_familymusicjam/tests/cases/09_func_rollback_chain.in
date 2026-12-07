@@ -1,0 +1,16 @@
+REGISTER id=b1 member=ana instrument=piano tempo=90 bars=8 level=3
+REGISTER id=b2 member=ben instrument=drums tempo=90 bars=8 level=2
+REGISTER id=b3 member=cy instrument=guitar tempo=90 bars=8 level=4
+UPDATE id=b1 field=level value=5
+UPDATE id=b2 field=tempo value=180
+REMOVE id=b3
+ROLLBACK n=1
+INSPECT id=b3
+INSPECT id=b2
+ROLLBACK n=2
+INSPECT id=b1
+INSPECT id=b2
+REPORT
+ROLLBACK n=1
+REPORT
+EXIT

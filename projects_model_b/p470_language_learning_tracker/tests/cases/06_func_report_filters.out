@@ -1,0 +1,21 @@
+OK REGISTER id=L1
+OK REGISTER id=L2
+OK REGISTER id=L3
+OK REGISTER id=L4
+OK LOG id=L1 sessions=1 minutes=20 vocab=4 grammar=1
+OK LOG id=L2 sessions=1 minutes=70 vocab=8 grammar=3
+ALERT id=L2 code=GOAL_HALF
+OK LOG id=L3 sessions=1 minutes=50 vocab=2 grammar=5
+ALERT id=L3 code=GOAL_HALF
+OK UPDATE id=L3 field=status value=paused
+OK LOG id=L4 sessions=1 minutes=90 vocab=1 grammar=1
+ALERT id=L4 code=GOAL_MET
+ROW id=L4 name=Dee status=active sessions=1 minutes=90 vocab=1 grammar=1 target=70 progress_bps=10000 mastery_bps=80 alert=complete
+ROW id=L2 name=Bo status=active sessions=1 minutes=70 vocab=8 grammar=3 target=90 progress_bps=7777 mastery_bps=95 alert=ontrack
+ROW id=L1 name=Ana status=active sessions=1 minutes=20 vocab=4 grammar=1 target=100 progress_bps=2000 mastery_bps=33 alert=behind
+SUMMARY learners=3 active=3 paused=0 minutes=180 sessions=3 vocab=13 grammar=5 mean_minutes=60 median_minutes=70 p90_minutes=90
+ROW id=L1 name=Ana status=active sessions=1 minutes=20 vocab=4 grammar=1 target=100 progress_bps=2000 mastery_bps=33 alert=behind
+ROW id=L4 name=Dee status=active sessions=1 minutes=90 vocab=1 grammar=1 target=70 progress_bps=10000 mastery_bps=80 alert=complete
+ROW id=L2 name=Bo status=active sessions=1 minutes=70 vocab=8 grammar=3 target=90 progress_bps=7777 mastery_bps=95 alert=ontrack
+ROW id=L3 name=Cy status=paused sessions=1 minutes=50 vocab=2 grammar=5 target=80 progress_bps=6250 mastery_bps=71 alert=paused
+SUMMARY learners=4 active=3 paused=1 minutes=230 sessions=4 vocab=15 grammar=10 mean_minutes=57 median_minutes=60 p90_minutes=90

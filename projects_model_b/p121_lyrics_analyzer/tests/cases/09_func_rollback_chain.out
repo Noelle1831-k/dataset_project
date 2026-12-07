@@ -1,0 +1,17 @@
+OK REGISTERED b1
+OK LINE b1 lines=1 words=2
+OK REGISTERED b2
+OK LINE b2 lines=1 words=2
+OK UPDATED b1 bpm=140
+OK REMOVED b2
+ERR NOT_FOUND
+OK ROLLBACK steps=1 songs=2 journal=5
+REPORT b2 lines=1 words=2 unique=2 avg_len_bp=55000 lexical_bp=10000 sentiment_bp=0 rhyme_bp=0 repetition_bp=5000 theme=NIGHT status=ACTIVE bpm=120 genre=rock
+OK ROLLBACK steps=0 songs=2 journal=5
+OK ROLLBACK steps=2 songs=2 journal=3
+REPORT b1 lines=1 words=2 unique=2 avg_len_bp=50000 lexical_bp=10000 sentiment_bp=5000 rhyme_bp=0 repetition_bp=5000 theme=GENERAL status=ACTIVE bpm=100 genre=pop
+LEADERBOARD metric=words count=2
+RANK 1 id=b1 value=2
+RANK 2 id=b2 value=0
+OK ROLLBACK steps=3 songs=0 journal=0
+LEADERBOARD metric=lines count=0

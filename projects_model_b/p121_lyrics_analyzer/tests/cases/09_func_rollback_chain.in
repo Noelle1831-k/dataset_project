@@ -1,0 +1,15 @@
+REGISTER id=b1 title=B1 genre=pop bpm=100
+LINE id=b1 text=first light
+REGISTER id=b2 title=B2 genre=rock bpm=120
+LINE id=b2 text=second night
+UPDATE id=b1 field=bpm value=140
+REMOVE id=b2
+REPORT id=b2
+ROLLBACK steps=1
+REPORT id=b2
+ROLLBACK steps=0
+ROLLBACK steps=2
+REPORT id=b1
+LEADERBOARD metric=words top=3
+ROLLBACK steps=3
+LEADERBOARD metric=lines top=3

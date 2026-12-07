@@ -1,0 +1,15 @@
+OK REGISTER id=S
+OK LOG id=S sessions=1 minutes=10 vocab=0 grammar=0
+ROW id=S name=Sam status=active sessions=1 minutes=10 vocab=0 grammar=0 target=50 progress_bps=2000 mastery_bps=8 alert=behind
+SUMMARY learners=1 active=1 paused=0 minutes=10 sessions=1 vocab=0 grammar=0 mean_minutes=10 median_minutes=10 p90_minutes=10
+OK REGISTER id=T1
+OK REGISTER id=T2
+OK LOG id=T1 sessions=1 minutes=20 vocab=1 grammar=0
+OK LOG id=T2 sessions=1 minutes=20 vocab=1 grammar=0
+ROW id=T1 name=A status=active sessions=1 minutes=20 vocab=1 grammar=0 target=50 progress_bps=4000 mastery_bps=19 alert=behind
+ROW id=T2 name=B status=active sessions=1 minutes=20 vocab=1 grammar=0 target=50 progress_bps=4000 mastery_bps=19 alert=behind
+ROW id=S name=Sam status=active sessions=1 minutes=10 vocab=0 grammar=0 target=50 progress_bps=2000 mastery_bps=8 alert=behind
+SUMMARY learners=3 active=3 paused=0 minutes=50 sessions=3 vocab=2 grammar=0 mean_minutes=16 median_minutes=20 p90_minutes=20
+RANK rank=1 id=T1 metric=mastery value=19
+RANK rank=2 id=T2 metric=mastery value=19
+RANK rank=3 id=S metric=mastery value=8

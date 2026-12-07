@@ -1,0 +1,14 @@
+LOAD id=r name=chain
+PIXEL id=r hex=100000 count=1
+PIXEL id=r hex=200000 count=2
+PIXEL id=r hex=300000 count=3
+PIXEL id=r hex=400000 count=4
+ROLLBACK id=r steps=2
+INSPECT id=r
+ROLLBACK id=r steps=9
+INSPECT id=r
+ROLLBACK id=r steps=1
+INSPECT id=r
+LOAD id=r name=recovered
+PIXEL id=r hex=ABCDEF count=5
+INSPECT id=r

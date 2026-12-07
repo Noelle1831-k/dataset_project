@@ -1,0 +1,22 @@
+PIXEL
+LOAD id=only
+LOAD id=bad! name=x
+LOAD id=x name=bad name=name
+LOAD id=x name=good extra
+LOAD id=x name=valid
+PIXEL id=x hex=12345 count=2
+PIXEL id=x hex=GGGGGG count=2
+PIXEL id=x hex=ABCDEF count=0
+PIXEL id=x hex=ABCDEF count=-3
+PIXEL id=x hex=ABCDEF count=1x
+GENERATE id=x top=0
+GENERATE id=x top=33
+GENERATE id=x top=2 mode=rainbow
+FILTER id=x sort=bad
+FILTER id=x min_lum=300
+FILTER id=x min_lum=200 max_lum=100
+ROLLBACK id=x steps=0
+LEADERBOARD top=65
+LOAD id=x name=valid
+PIXEL id=x hex=ABCDEF count=2
+INSPECT id=x

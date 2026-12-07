@@ -1,0 +1,22 @@
+OK REGISTERED id=a1 severity=4 duration=300 band=MODERATE
+OK REGISTERED id=b1 severity=6 duration=120 band=MODERATE
+OK REGISTERED id=c1 severity=9 duration=500 band=HIGH
+ALERT id=c1 band=HIGH severity=9
+OK REGISTERED id=d1 severity=2 duration=30 band=LOW
+OK REGISTERED id=e1 severity=8 duration=600 band=HIGH
+ALERT id=e1 band=HIGH severity=8
+OK LOGGED id=a1 symptom=cough logs=1
+OK LOGGED id=b1 symptom=cough logs=1
+OK LOGGED id=c1 symptom=breath logs=1
+OK LOGGED id=d1 symptom=itch logs=1
+OK LOGGED id=e1 symptom=breath logs=1
+OK UPDATED id=d1 severity=5 duration=80 band=MODERATE
+OK REPORT scope=ALL count=5 logs=5 minutes=170 avg_severity_x100=640 high=2 moderate=3 low=0
+TOP rank=1 id=e1 burden=2111 severity=8
+TOP rank=2 id=c1 burden=2000 severity=9
+TOP rank=3 id=a1 burden=1066 severity=4
+OK FILTER count=4
+ITEM id=c1 severity=9 duration=500 burden=2000 band=HIGH
+ITEM id=e1 severity=8 duration=600 burden=2111 band=HIGH
+ITEM id=b1 severity=6 duration=120 burden=928 band=MODERATE
+ITEM id=d1 severity=5 duration=80 burden=706 band=MODERATE

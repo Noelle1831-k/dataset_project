@@ -1,0 +1,16 @@
+OK PUBLISH id=z1 seq=1
+OK PREF topic=zero weight=0
+FEED count=1 topic=zero source=*
+RANK pos=1 id=z1 topic=zero source=zero quality=0 length=1 score=999
+END FEED
+OK PUBLISH id=z2 seq=2
+OK PREF topic=zero weight=100
+FEED count=2 topic=zero source=*
+RANK pos=1 id=z2 topic=zero source=zero quality=100 length=100000 score=101000000
+RANK pos=2 id=z1 topic=zero source=zero quality=0 length=1 score=100000999
+END FEED
+ERR VALUE
+ERR VALUE
+ERR VALUE
+REPORT articles=2 topics=1 sources=1 mean=50 median=50 p90=100 top=zero words=100001 best=101000000
+END REPORT

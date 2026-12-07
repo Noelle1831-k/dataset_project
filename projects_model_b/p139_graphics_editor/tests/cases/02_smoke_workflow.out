@@ -1,0 +1,13 @@
+OK NEW id=a rev=0 w=100 h=100 bg=0
+OK NEW id=b rev=0 w=200 h=150 bg=255
+OK EDIT id=a rev=1 op=RESIZE w=120 h=80
+OK EDIT id=b rev=1 op=FILTER w=200 h=150
+OK EDIT id=b rev=2 op=TEXT w=200 h=150
+OK REMOVE id=a rev=1
+FOUND n=1
+ROW id=b w=200 h=150 rev=2 ink=80 state=active
+OK UNDO id=a rev=1 steps=1 state=active
+RANK metric=w k=2
+ROW rank=1 id=b value=200
+ROW rank=2 id=a value=120
+STATS total=2 active=2 removed=0 mean_w=160 median_w=120 p90_w=120 mean_rev=1 max_rev=2 inksum=80 outliers=1 filters=2

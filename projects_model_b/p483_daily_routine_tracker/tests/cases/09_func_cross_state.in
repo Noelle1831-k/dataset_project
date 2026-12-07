@@ -1,0 +1,12 @@
+REGISTER id=X1 name=CROSS target=20 priority=3 days=MON,WED,FRI
+REGISTER id=X2 name=SECOND target=15 priority=1 days=TUE,THU
+LOG id=X1 slot=0 minutes=25
+LOG id=X2 slot=1 minutes=15
+UPDATE id=X1 days=MON,TUE,WED
+REMOVE id=X2
+REPORT id=X1
+LEADERBOARD metric=score limit=2
+ROLLBACK
+REPORT id=X2
+LEADERBOARD metric=score limit=2
+EXIT

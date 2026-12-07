@@ -1,0 +1,21 @@
+OK ADD e0
+OK ADD e1
+ALERT e1 HIGH
+OK REPORT count=2
+STATS count=2 avg=50 median=50 p90=0
+TOP e1 100 work
+OK REPORT count=2
+STATS count=2 avg=50 median=50 p90=0
+TOP e1 100 work
+TOP e0 0 work
+OK CONNECT e0
+NETWORK nodes=1 edges=0
+LEVEL 0 e0
+ERR SYNTAX
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+OK REPORT count=2
+STATS count=2 avg=50 median=50 p90=0
+TOP e1 100 work
+TOP e0 0 work

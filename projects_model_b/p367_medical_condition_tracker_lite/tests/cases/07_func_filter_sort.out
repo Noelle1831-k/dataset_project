@@ -1,0 +1,25 @@
+OK REGISTERED id=p7a severity=7 duration=20 band=HIGH
+ALERT id=p7a band=HIGH severity=7
+OK REGISTERED id=p7b severity=7 duration=20 band=HIGH
+ALERT id=p7b band=HIGH severity=7
+OK REGISTERED id=p5a severity=5 duration=100 band=MODERATE
+OK REGISTERED id=p5b severity=5 duration=200 band=MODERATE
+OK FILTER count=4
+ITEM id=p7a severity=7 duration=20 burden=740 band=HIGH
+ITEM id=p7b severity=7 duration=20 burden=740 band=HIGH
+ITEM id=p5b severity=5 duration=200 burden=900 band=MODERATE
+ITEM id=p5a severity=5 duration=100 burden=700 band=MODERATE
+OK FILTER count=2
+ITEM id=p7a severity=7 duration=20 burden=740 band=HIGH
+ITEM id=p7b severity=7 duration=20 burden=740 band=HIGH
+OK FILTER count=1
+ITEM id=p5b severity=5 duration=200 burden=900 band=MODERATE
+OK UPDATED id=p5b severity=6 duration=200 band=MODERATE
+OK FILTER count=3
+ITEM id=p7a severity=7 duration=20 burden=740 band=HIGH
+ITEM id=p7b severity=7 duration=20 burden=740 band=HIGH
+ITEM id=p5b severity=6 duration=200 burden=1000 band=MODERATE
+OK REPORT scope=ALL count=4 logs=0 minutes=0 avg_severity_x100=625 high=2 moderate=2 low=0
+TOP rank=1 id=p5b burden=1000 severity=6
+TOP rank=2 id=p7a burden=740 severity=7
+TOP rank=3 id=p7b burden=740 severity=7

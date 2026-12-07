@@ -1,0 +1,20 @@
+OK REGISTER emp=Z name=zed capacity=100 skill=50
+OK REGISTER emp=A name=ann capacity=100 skill=50
+OK REGISTER emp=M name=mia capacity=50 skill=80
+OK ASSIGN task=T1 emp=Z load=20 util=2000
+OK ASSIGN task=T2 emp=A load=20 util=2000
+OK ASSIGN task=T3 emp=M load=25 util=5000
+SUMMARY employees=3 tasks=3 open=3 total_load=65 mean_load=21 median_load=20 p90_load=25
+METRIC name=load top=3
+RANK 1 emp=M name=mia load=25 util=5000 score=25
+RANK 2 emp=A name=ann load=20 util=2000 score=20
+RANK 3 emp=Z name=zed load=20 util=2000 score=20
+SUMMARY employees=3 tasks=3 open=3 total_load=65 mean_load=21 median_load=20 p90_load=25
+METRIC name=util top=2
+RANK 1 emp=M name=mia load=25 util=5000 score=5000
+RANK 2 emp=A name=ann load=20 util=2000 score=2000
+SUMMARY employees=3 tasks=3 open=3 total_load=65 mean_load=21 median_load=20 p90_load=25
+METRIC name=score top=3
+RANK 1 emp=M name=mia load=25 util=5000 score=13000
+RANK 2 emp=A name=ann load=20 util=2000 score=8500
+RANK 3 emp=Z name=zed load=20 util=2000 score=8500

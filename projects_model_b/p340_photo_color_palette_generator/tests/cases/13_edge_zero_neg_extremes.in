@@ -1,0 +1,11 @@
+LOAD id=z name=extremes
+PIXEL id=z hex=000000 count=100000
+PIXEL id=z hex=FFFFFF count=100000
+PIXEL id=z hex=010101 count=99999
+PIXEL id=z hex=FFFFFE count=1
+INSPECT id=z
+FILTER id=z min_lum=0 max_lum=0 sort=count top=5
+FILTER id=z min_lum=254 max_lum=255 sort=hex top=5
+GENERATE id=z top=2 mode=complementary
+ROLLBACK id=z steps=2
+INSPECT id=z

@@ -1,0 +1,18 @@
+REGISTER id=x1 title=X1 genre=pop bpm=100
+LINE id=x1 text=alpha beta gamma
+REGISTER id=x2 title=X2 genre=folk bpm=80
+report id=x1
+UPDATE id=x2 field=bpm value=90
+LINE id=x2 text=delta epsilon
+LEADERBOARD metric=words top=2
+REMOVE id=x1
+LEADERBOARD metric=words top=2
+ROLLBACK steps=1
+LINE id=x1 text=after the rollback
+REPORT id=x1
+UPDATE id=x2 field=status value=archived
+LINE id=x2 text=zeta eta theta
+LEADERBOARD metric=words status=ARCHIVED top=2
+ROLLBACK steps=2
+REPORT id=x2
+LEADERBOARD metric=lines top=2

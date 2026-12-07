@@ -1,0 +1,18 @@
+OK REGISTER emp=A name=ann capacity=24 skill=61
+OK REGISTER emp=B name=ben capacity=30 skill=90
+OK ASSIGN task=T1 emp=A load=9 util=3750
+OK ASSIGN task=T2 emp=A load=16 util=6666
+OK ASSIGN task=T3 emp=B load=11 util=3666
+OK UPDATE task=T2 status=DONE load=9
+OK REMOVE task=T3 emp=B
+OK ROLLBACK steps=2 employees=2 tasks=3 depth=5
+SUMMARY employees=2 tasks=3 open=3 total_load=27 mean_load=13 median_load=13 p90_load=16
+METRIC name=score top=2
+RANK 1 emp=B name=ben load=11 util=3666 score=13333
+RANK 2 emp=A name=ann load=16 util=6666 score=10267
+OK REMOVE emp=A tasks=2
+OK ROLLBACK steps=1 employees=2 tasks=3 depth=5
+OK UPDATE task=T1 status=DONE load=7
+SUMMARY employees=2 tasks=3 open=2 total_load=18 mean_load=9 median_load=9 p90_load=11
+METRIC name=util top=1
+RANK 1 emp=B name=ben load=11 util=3666 score=3666

@@ -1,0 +1,30 @@
+OK ADD t0
+OK ADD t89
+OK ADD t90
+ALERT t90 HIGH
+OK ADD t100
+ALERT t100 HIGH
+OK REPORT count=4
+STATS count=4 avg=69 median=89 p90=90
+TOP t100 100 work
+TOP t90 90 work
+TOP t89 89 work
+TOP t0 0 work
+OK REPORT count=3
+STATS count=3 avg=93 median=90 p90=90
+TOP t100 100 work
+TOP t90 90 work
+TOP t89 89 work
+OK REPORT count=2
+STATS count=2 avg=95 median=95 p90=90
+TOP t100 100 work
+TOP t90 90 work
+OK REPORT count=1
+STATS count=1 avg=100 median=100 p90=100
+TOP t100 100 work
+OK UPDATE t89
+ALERT t89 HIGH
+OK ADD deep
+OK CONNECT deep
+NETWORK nodes=1 edges=0
+LEVEL 0 deep

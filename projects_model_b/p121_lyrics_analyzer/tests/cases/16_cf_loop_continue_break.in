@@ -1,0 +1,18 @@
+REGISTER id=c1 title=C1 genre=pop bpm=100
+LINE id=c1 text=still alive
+BOGUS
+LEADERBOARD metric=words top=1
+UPDATE id=c1 field=bpm value=abc
+LINE id=c1 text=still alive again
+REPORT id=c1
+
+UPDATE id=c1 field=genre value=metal
+UPDATE id=c1 field=status value=ARCHIVED
+LEADERBOARD metric=words status=archived top=3
+UPDATE id=c1 field=status value=ACTIVE
+LEADERBOARD metric=words status=ACTIVE top=1
+UPDATE id=c1 field=title value=Renamed
+UPDATE id=c1 field=bpm value=250
+REPORT id=c1
+LEADERBOARD metric=avg_len top=1
+EXIT

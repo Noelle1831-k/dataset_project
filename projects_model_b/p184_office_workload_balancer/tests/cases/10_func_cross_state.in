@@ -1,0 +1,14 @@
+REGISTER emp=A name=ann capacity=24 skill=61
+REGISTER emp=B name=ben capacity=30 skill=90
+ASSIGN task=T1 emp=A effort=9 priority=2
+ASSIGN task=T2 emp=A effort=7 priority=5
+ASSIGN task=T3 emp=B effort=11 priority=1
+UPDATE task=T2 status=DONE
+REMOVE task=T3
+ROLLBACK steps=2
+LEADERBOARD top=2 metric=score
+REMOVE emp=A
+ROLLBACK steps=1
+UPDATE task=T1 status=DONE
+LEADERBOARD top=1 metric=util
+EXIT

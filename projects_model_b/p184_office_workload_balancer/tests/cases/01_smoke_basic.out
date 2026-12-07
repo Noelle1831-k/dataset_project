@@ -1,0 +1,13 @@
+OK REGISTER emp=E1 name=user1 capacity=40 skill=70
+OK REGISTER emp=E2 name=user2 capacity=50 skill=90
+OK REGISTER emp=E3 name=user3 capacity=60 skill=90
+OK ASSIGN task=T1 emp=E1 load=10 util=2500
+OK ASSIGN task=T2 emp=E2 load=5 util=1000
+OK FILTER matched=3
+EMP emp=E1 name=user1 skill=70 capacity=40 load=10 util=2500
+EMP emp=E2 name=user2 skill=90 capacity=50 load=5 util=1000
+EMP emp=E3 name=user3 skill=90 capacity=60 load=0 util=0
+SUMMARY employees=3 tasks=2 open=2 total_load=15 mean_load=5 median_load=5 p90_load=10
+METRIC name=score top=2
+RANK 1 emp=E2 name=user2 load=5 util=1000 score=12000
+RANK 2 emp=E3 name=user3 load=0 util=0 score=11500

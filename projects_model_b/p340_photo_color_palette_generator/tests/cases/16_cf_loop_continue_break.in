@@ -1,0 +1,15 @@
+
+LOAD id=loop name=loop
+PIXEL id=loop hex=000000 count=1
+
+PIXEL id=loop hex=FFFFFF count=1
+   
+PIXEL id=loop hex=FF0000 count=2
+FILTER id=loop min_lum=0 max_lum=255 sort=count top=1
+PIXEL id=loop hex=00FF00 count=2
+FILTER id=loop min_lum=0 max_lum=255 sort=count top=1
+INSPECT id=loop
+GENERATE id=loop top=2
+ROLLBACK id=loop steps=1
+INSPECT id=loop
+QUIT

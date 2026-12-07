@@ -1,0 +1,1965 @@
+OK REGISTER emp=E000 name=user000 capacity=50 skill=90
+OK ASSIGN task=T000 emp=E000 load=8 util=1600
+OK UPDATE task=T000 status=DONE load=0
+OK UPDATE emp=E000 capacity=60 load=0
+SUMMARY employees=1 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=1
+RANK 1 emp=E000 name=user000 load=0 util=0 score=11500
+OK FILTER matched=1
+EMP emp=E000 name=user000 skill=90 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T000 emp=E000
+OK ROLLBACK steps=2 employees=1 tasks=1 depth=3
+OK FILTER matched=1
+EMP emp=E000 name=user000 skill=90 capacity=50 load=0 util=0
+OK UPDATE task=T000 status=OPEN load=8
+OK REMOVE emp=E000 tasks=1
+OK REGISTER emp=E000 name=dup000 capacity=50 skill=90
+OK REGISTER emp=E001 name=user001 capacity=50 skill=36
+OK ASSIGN task=T001 emp=E001 load=9 util=1800
+OK UPDATE task=T001 status=DONE load=0
+OK UPDATE emp=E001 capacity=60 load=0
+SUMMARY employees=2 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=2
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E001 name=user001 load=0 util=0 score=6100
+OK FILTER matched=1
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T001 emp=E001
+OK ROLLBACK steps=2 employees=2 tasks=1 depth=9
+OK FILTER matched=2
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=user001 skill=36 capacity=50 load=0 util=0
+OK UPDATE task=T001 status=OPEN load=9
+OK REMOVE emp=E001 tasks=1
+OK REGISTER emp=E001 name=dup001 capacity=50 skill=36
+OK REGISTER emp=E002 name=user002 capacity=50 skill=32
+OK ASSIGN task=T002 emp=E002 load=5 util=1000
+OK UPDATE task=T002 status=DONE load=0
+OK UPDATE emp=E002 capacity=60 load=0
+SUMMARY employees=3 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E001 name=dup001 load=0 util=0 score=6100
+RANK 3 emp=E002 name=user002 load=0 util=0 score=5700
+OK FILTER matched=1
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T002 emp=E002
+OK ROLLBACK steps=2 employees=3 tasks=1 depth=15
+OK FILTER matched=3
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=user002 skill=32 capacity=50 load=0 util=0
+OK UPDATE task=T002 status=OPEN load=5
+OK REMOVE emp=E002 tasks=1
+OK REGISTER emp=E002 name=dup002 capacity=50 skill=32
+OK REGISTER emp=E003 name=user003 capacity=50 skill=34
+OK ASSIGN task=T003 emp=E003 load=4 util=800
+OK UPDATE task=T003 status=DONE load=0
+OK UPDATE emp=E003 capacity=60 load=0
+SUMMARY employees=4 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E001 name=dup001 load=0 util=0 score=6100
+RANK 3 emp=E003 name=user003 load=0 util=0 score=5900
+OK FILTER matched=1
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T003 emp=E003
+OK ROLLBACK steps=2 employees=4 tasks=1 depth=21
+OK FILTER matched=4
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=user003 skill=34 capacity=50 load=0 util=0
+OK UPDATE task=T003 status=OPEN load=4
+OK REMOVE emp=E003 tasks=1
+OK REGISTER emp=E003 name=dup003 capacity=50 skill=34
+OK REGISTER emp=E004 name=user004 capacity=50 skill=65
+OK ASSIGN task=T004 emp=E004 load=4 util=800
+OK UPDATE task=T004 status=DONE load=0
+OK UPDATE emp=E004 capacity=60 load=0
+SUMMARY employees=5 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E004 name=user004 load=0 util=0 score=9000
+RANK 3 emp=E001 name=dup001 load=0 util=0 score=6100
+OK FILTER matched=2
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=user004 skill=65 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T004 emp=E004
+OK ROLLBACK steps=2 employees=5 tasks=1 depth=27
+OK FILTER matched=5
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=user004 skill=65 capacity=50 load=0 util=0
+OK UPDATE task=T004 status=OPEN load=4
+OK REMOVE emp=E004 tasks=1
+OK REGISTER emp=E004 name=dup004 capacity=50 skill=65
+OK REGISTER emp=E005 name=user005 capacity=50 skill=56
+OK ASSIGN task=T005 emp=E005 load=6 util=1200
+OK UPDATE task=T005 status=DONE load=0
+OK UPDATE emp=E005 capacity=60 load=0
+SUMMARY employees=6 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E004 name=dup004 load=0 util=0 score=9000
+RANK 3 emp=E005 name=user005 load=0 util=0 score=8100
+OK FILTER matched=3
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=user005 skill=56 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T005 emp=E005
+OK ROLLBACK steps=2 employees=6 tasks=1 depth=33
+OK FILTER matched=6
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=user005 skill=56 capacity=50 load=0 util=0
+OK UPDATE task=T005 status=OPEN load=6
+OK REMOVE emp=E005 tasks=1
+OK REGISTER emp=E005 name=dup005 capacity=50 skill=56
+OK REGISTER emp=E006 name=user006 capacity=50 skill=45
+OK ASSIGN task=T006 emp=E006 load=9 util=1800
+OK UPDATE task=T006 status=DONE load=0
+OK UPDATE emp=E006 capacity=60 load=0
+SUMMARY employees=7 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E004 name=dup004 load=0 util=0 score=9000
+RANK 3 emp=E005 name=dup005 load=0 util=0 score=8100
+OK FILTER matched=3
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T006 emp=E006
+OK ROLLBACK steps=2 employees=7 tasks=1 depth=39
+OK FILTER matched=7
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=user006 skill=45 capacity=50 load=0 util=0
+OK UPDATE task=T006 status=OPEN load=9
+OK REMOVE emp=E006 tasks=1
+OK REGISTER emp=E006 name=dup006 capacity=50 skill=45
+OK REGISTER emp=E007 name=user007 capacity=50 skill=44
+OK ASSIGN task=T007 emp=E007 load=8 util=1600
+OK UPDATE task=T007 status=DONE load=0
+OK UPDATE emp=E007 capacity=60 load=0
+SUMMARY employees=8 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E004 name=dup004 load=0 util=0 score=9000
+RANK 3 emp=E005 name=dup005 load=0 util=0 score=8100
+OK FILTER matched=3
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T007 emp=E007
+OK ROLLBACK steps=2 employees=8 tasks=1 depth=45
+OK FILTER matched=8
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=user007 skill=44 capacity=50 load=0 util=0
+OK UPDATE task=T007 status=OPEN load=8
+OK REMOVE emp=E007 tasks=1
+OK REGISTER emp=E007 name=dup007 capacity=50 skill=44
+OK REGISTER emp=E008 name=user008 capacity=50 skill=54
+OK ASSIGN task=T008 emp=E008 load=6 util=1200
+OK UPDATE task=T008 status=DONE load=0
+OK UPDATE emp=E008 capacity=60 load=0
+SUMMARY employees=9 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E004 name=dup004 load=0 util=0 score=9000
+RANK 3 emp=E005 name=dup005 load=0 util=0 score=8100
+OK FILTER matched=4
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=user008 skill=54 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T008 emp=E008
+OK ROLLBACK steps=2 employees=9 tasks=1 depth=51
+OK FILTER matched=9
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=user008 skill=54 capacity=50 load=0 util=0
+OK UPDATE task=T008 status=OPEN load=6
+OK REMOVE emp=E008 tasks=1
+OK REGISTER emp=E008 name=dup008 capacity=50 skill=54
+OK REGISTER emp=E009 name=user009 capacity=50 skill=78
+OK ASSIGN task=T009 emp=E009 load=9 util=1800
+OK UPDATE task=T009 status=DONE load=0
+OK UPDATE emp=E009 capacity=60 load=0
+SUMMARY employees=10 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E009 name=user009 load=0 util=0 score=10300
+RANK 3 emp=E004 name=dup004 load=0 util=0 score=9000
+OK FILTER matched=5
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=user009 skill=78 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T009 emp=E009
+OK ROLLBACK steps=2 employees=10 tasks=1 depth=57
+OK FILTER matched=10
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=user009 skill=78 capacity=50 load=0 util=0
+OK UPDATE task=T009 status=OPEN load=9
+OK REMOVE emp=E009 tasks=1
+OK REGISTER emp=E009 name=dup009 capacity=50 skill=78
+OK REGISTER emp=E010 name=user010 capacity=50 skill=80
+OK ASSIGN task=T010 emp=E010 load=5 util=1000
+OK UPDATE task=T010 status=DONE load=0
+OK UPDATE emp=E010 capacity=60 load=0
+SUMMARY employees=11 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E010 name=user010 load=0 util=0 score=10500
+RANK 3 emp=E009 name=dup009 load=0 util=0 score=10300
+OK FILTER matched=6
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=user010 skill=80 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T010 emp=E010
+OK ROLLBACK steps=2 employees=11 tasks=1 depth=63
+OK FILTER matched=11
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=user010 skill=80 capacity=50 load=0 util=0
+OK UPDATE task=T010 status=OPEN load=5
+OK REMOVE emp=E010 tasks=1
+OK REGISTER emp=E010 name=dup010 capacity=50 skill=80
+OK REGISTER emp=E011 name=user011 capacity=50 skill=41
+OK ASSIGN task=T011 emp=E011 load=3 util=600
+OK UPDATE task=T011 status=DONE load=0
+OK UPDATE emp=E011 capacity=60 load=0
+SUMMARY employees=12 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E010 name=dup010 load=0 util=0 score=10500
+RANK 3 emp=E009 name=dup009 load=0 util=0 score=10300
+OK FILTER matched=6
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T011 emp=E011
+OK ROLLBACK steps=2 employees=12 tasks=1 depth=69
+OK FILTER matched=12
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=user011 skill=41 capacity=50 load=0 util=0
+OK UPDATE task=T011 status=OPEN load=3
+OK REMOVE emp=E011 tasks=1
+OK REGISTER emp=E011 name=dup011 capacity=50 skill=41
+OK REGISTER emp=E012 name=user012 capacity=50 skill=65
+OK ASSIGN task=T012 emp=E012 load=5 util=1000
+OK UPDATE task=T012 status=DONE load=0
+OK UPDATE emp=E012 capacity=60 load=0
+SUMMARY employees=13 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E010 name=dup010 load=0 util=0 score=10500
+RANK 3 emp=E009 name=dup009 load=0 util=0 score=10300
+OK FILTER matched=7
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=user012 skill=65 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T012 emp=E012
+OK ROLLBACK steps=2 employees=13 tasks=1 depth=75
+OK FILTER matched=13
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=user012 skill=65 capacity=50 load=0 util=0
+OK UPDATE task=T012 status=OPEN load=5
+OK REMOVE emp=E012 tasks=1
+OK REGISTER emp=E012 name=dup012 capacity=50 skill=65
+OK REGISTER emp=E013 name=user013 capacity=50 skill=22
+OK ASSIGN task=T013 emp=E013 load=8 util=1600
+OK UPDATE task=T013 status=DONE load=0
+OK UPDATE emp=E013 capacity=60 load=0
+SUMMARY employees=14 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E010 name=dup010 load=0 util=0 score=10500
+RANK 3 emp=E009 name=dup009 load=0 util=0 score=10300
+OK FILTER matched=7
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T013 emp=E013
+OK ROLLBACK steps=2 employees=14 tasks=1 depth=81
+OK FILTER matched=14
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=user013 skill=22 capacity=50 load=0 util=0
+OK UPDATE task=T013 status=OPEN load=8
+OK REMOVE emp=E013 tasks=1
+OK REGISTER emp=E013 name=dup013 capacity=50 skill=22
+OK REGISTER emp=E014 name=user014 capacity=50 skill=33
+OK ASSIGN task=T014 emp=E014 load=9 util=1800
+OK UPDATE task=T014 status=DONE load=0
+OK UPDATE emp=E014 capacity=60 load=0
+SUMMARY employees=15 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E010 name=dup010 load=0 util=0 score=10500
+RANK 3 emp=E009 name=dup009 load=0 util=0 score=10300
+OK FILTER matched=7
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T014 emp=E014
+OK ROLLBACK steps=2 employees=15 tasks=1 depth=87
+OK FILTER matched=15
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=user014 skill=33 capacity=50 load=0 util=0
+OK UPDATE task=T014 status=OPEN load=9
+OK REMOVE emp=E014 tasks=1
+OK REGISTER emp=E014 name=dup014 capacity=50 skill=33
+OK REGISTER emp=E015 name=user015 capacity=50 skill=84
+OK ASSIGN task=T015 emp=E015 load=4 util=800
+OK UPDATE task=T015 status=DONE load=0
+OK UPDATE emp=E015 capacity=60 load=0
+SUMMARY employees=16 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E015 name=user015 load=0 util=0 score=10900
+RANK 3 emp=E010 name=dup010 load=0 util=0 score=10500
+OK FILTER matched=8
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=user015 skill=84 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T015 emp=E015
+OK ROLLBACK steps=2 employees=16 tasks=1 depth=93
+OK FILTER matched=16
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=user015 skill=84 capacity=50 load=0 util=0
+OK UPDATE task=T015 status=OPEN load=4
+OK REMOVE emp=E015 tasks=1
+OK REGISTER emp=E015 name=dup015 capacity=50 skill=84
+OK REGISTER emp=E016 name=user016 capacity=50 skill=45
+OK ASSIGN task=T016 emp=E016 load=6 util=1200
+OK UPDATE task=T016 status=DONE load=0
+OK UPDATE emp=E016 capacity=60 load=0
+SUMMARY employees=17 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E015 name=dup015 load=0 util=0 score=10900
+RANK 3 emp=E010 name=dup010 load=0 util=0 score=10500
+OK FILTER matched=8
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T016 emp=E016
+OK ROLLBACK steps=2 employees=17 tasks=1 depth=99
+OK FILTER matched=17
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=user016 skill=45 capacity=50 load=0 util=0
+OK UPDATE task=T016 status=OPEN load=6
+OK REMOVE emp=E016 tasks=1
+OK REGISTER emp=E016 name=dup016 capacity=50 skill=45
+OK REGISTER emp=E017 name=user017 capacity=50 skill=79
+OK ASSIGN task=T017 emp=E017 load=3 util=600
+OK UPDATE task=T017 status=DONE load=0
+OK UPDATE emp=E017 capacity=60 load=0
+SUMMARY employees=18 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E015 name=dup015 load=0 util=0 score=10900
+RANK 3 emp=E010 name=dup010 load=0 util=0 score=10500
+OK FILTER matched=9
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=user017 skill=79 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T017 emp=E017
+OK ROLLBACK steps=2 employees=18 tasks=1 depth=105
+OK FILTER matched=18
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=user017 skill=79 capacity=50 load=0 util=0
+OK UPDATE task=T017 status=OPEN load=3
+OK REMOVE emp=E017 tasks=1
+OK REGISTER emp=E017 name=dup017 capacity=50 skill=79
+OK REGISTER emp=E018 name=user018 capacity=50 skill=56
+OK ASSIGN task=T018 emp=E018 load=9 util=1800
+OK UPDATE task=T018 status=DONE load=0
+OK UPDATE emp=E018 capacity=60 load=0
+SUMMARY employees=19 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E015 name=dup015 load=0 util=0 score=10900
+RANK 3 emp=E010 name=dup010 load=0 util=0 score=10500
+OK FILTER matched=10
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=user018 skill=56 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T018 emp=E018
+OK ROLLBACK steps=2 employees=19 tasks=1 depth=111
+OK FILTER matched=19
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=user018 skill=56 capacity=50 load=0 util=0
+OK UPDATE task=T018 status=OPEN load=9
+OK REMOVE emp=E018 tasks=1
+OK REGISTER emp=E018 name=dup018 capacity=50 skill=56
+OK REGISTER emp=E019 name=user019 capacity=50 skill=66
+OK ASSIGN task=T019 emp=E019 load=9 util=1800
+OK UPDATE task=T019 status=DONE load=0
+OK UPDATE emp=E019 capacity=60 load=0
+SUMMARY employees=20 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E015 name=dup015 load=0 util=0 score=10900
+RANK 3 emp=E010 name=dup010 load=0 util=0 score=10500
+OK FILTER matched=11
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=user019 skill=66 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T019 emp=E019
+OK ROLLBACK steps=2 employees=20 tasks=1 depth=117
+OK FILTER matched=20
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=user019 skill=66 capacity=50 load=0 util=0
+OK UPDATE task=T019 status=OPEN load=9
+OK REMOVE emp=E019 tasks=1
+OK REGISTER emp=E019 name=dup019 capacity=50 skill=66
+OK REGISTER emp=E020 name=user020 capacity=50 skill=62
+OK ASSIGN task=T020 emp=E020 load=6 util=1200
+OK UPDATE task=T020 status=DONE load=0
+OK UPDATE emp=E020 capacity=60 load=0
+SUMMARY employees=21 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E015 name=dup015 load=0 util=0 score=10900
+RANK 3 emp=E010 name=dup010 load=0 util=0 score=10500
+OK FILTER matched=12
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=user020 skill=62 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T020 emp=E020
+OK ROLLBACK steps=2 employees=21 tasks=1 depth=123
+OK FILTER matched=21
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=user020 skill=62 capacity=50 load=0 util=0
+OK UPDATE task=T020 status=OPEN load=6
+OK REMOVE emp=E020 tasks=1
+OK REGISTER emp=E020 name=dup020 capacity=50 skill=62
+OK REGISTER emp=E021 name=user021 capacity=50 skill=88
+OK ASSIGN task=T021 emp=E021 load=3 util=600
+OK UPDATE task=T021 status=DONE load=0
+OK UPDATE emp=E021 capacity=60 load=0
+SUMMARY employees=22 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 2 emp=E021 name=user021 load=0 util=0 score=11300
+RANK 3 emp=E015 name=dup015 load=0 util=0 score=10900
+OK FILTER matched=13
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=user021 skill=88 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T021 emp=E021
+OK ROLLBACK steps=2 employees=22 tasks=1 depth=129
+OK FILTER matched=22
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=user021 skill=88 capacity=50 load=0 util=0
+OK UPDATE task=T021 status=OPEN load=3
+OK REMOVE emp=E021 tasks=1
+OK REGISTER emp=E021 name=dup021 capacity=50 skill=88
+OK REGISTER emp=E022 name=user022 capacity=50 skill=94
+OK ASSIGN task=T022 emp=E022 load=4 util=800
+OK UPDATE task=T022 status=DONE load=0
+OK UPDATE emp=E022 capacity=60 load=0
+SUMMARY employees=23 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=user022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=14
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=user022 skill=94 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T022 emp=E022
+OK ROLLBACK steps=2 employees=23 tasks=1 depth=135
+OK FILTER matched=23
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=user022 skill=94 capacity=50 load=0 util=0
+OK UPDATE task=T022 status=OPEN load=4
+OK REMOVE emp=E022 tasks=1
+OK REGISTER emp=E022 name=dup022 capacity=50 skill=94
+OK REGISTER emp=E023 name=user023 capacity=50 skill=78
+OK ASSIGN task=T023 emp=E023 load=7 util=1400
+OK UPDATE task=T023 status=DONE load=0
+OK UPDATE emp=E023 capacity=60 load=0
+SUMMARY employees=24 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=15
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=user023 skill=78 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T023 emp=E023
+OK ROLLBACK steps=2 employees=24 tasks=1 depth=141
+OK FILTER matched=24
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=user023 skill=78 capacity=50 load=0 util=0
+OK UPDATE task=T023 status=OPEN load=7
+OK REMOVE emp=E023 tasks=1
+OK REGISTER emp=E023 name=dup023 capacity=50 skill=78
+OK REGISTER emp=E024 name=user024 capacity=50 skill=23
+OK ASSIGN task=T024 emp=E024 load=3 util=600
+OK UPDATE task=T024 status=DONE load=0
+OK UPDATE emp=E024 capacity=60 load=0
+SUMMARY employees=25 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=15
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T024 emp=E024
+OK ROLLBACK steps=2 employees=25 tasks=1 depth=147
+OK FILTER matched=25
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=user024 skill=23 capacity=50 load=0 util=0
+OK UPDATE task=T024 status=OPEN load=3
+OK REMOVE emp=E024 tasks=1
+OK REGISTER emp=E024 name=dup024 capacity=50 skill=23
+OK REGISTER emp=E025 name=user025 capacity=50 skill=22
+OK ASSIGN task=T025 emp=E025 load=7 util=1400
+OK UPDATE task=T025 status=DONE load=0
+OK UPDATE emp=E025 capacity=60 load=0
+SUMMARY employees=26 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=15
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T025 emp=E025
+OK ROLLBACK steps=2 employees=26 tasks=1 depth=153
+OK FILTER matched=26
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=user025 skill=22 capacity=50 load=0 util=0
+OK UPDATE task=T025 status=OPEN load=7
+OK REMOVE emp=E025 tasks=1
+OK REGISTER emp=E025 name=dup025 capacity=50 skill=22
+OK REGISTER emp=E026 name=user026 capacity=50 skill=47
+OK ASSIGN task=T026 emp=E026 load=2 util=400
+OK UPDATE task=T026 status=DONE load=0
+OK UPDATE emp=E026 capacity=60 load=0
+SUMMARY employees=27 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=15
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T026 emp=E026
+OK ROLLBACK steps=2 employees=27 tasks=1 depth=159
+OK FILTER matched=27
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=user026 skill=47 capacity=50 load=0 util=0
+OK UPDATE task=T026 status=OPEN load=2
+OK REMOVE emp=E026 tasks=1
+OK REGISTER emp=E026 name=dup026 capacity=50 skill=47
+OK REGISTER emp=E027 name=user027 capacity=50 skill=55
+OK ASSIGN task=T027 emp=E027 load=7 util=1400
+OK UPDATE task=T027 status=DONE load=0
+OK UPDATE emp=E027 capacity=60 load=0
+SUMMARY employees=28 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=16
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=user027 skill=55 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T027 emp=E027
+OK ROLLBACK steps=2 employees=28 tasks=1 depth=165
+OK FILTER matched=28
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=user027 skill=55 capacity=50 load=0 util=0
+OK UPDATE task=T027 status=OPEN load=7
+OK REMOVE emp=E027 tasks=1
+OK REGISTER emp=E027 name=dup027 capacity=50 skill=55
+OK REGISTER emp=E028 name=user028 capacity=50 skill=65
+OK ASSIGN task=T028 emp=E028 load=5 util=1000
+OK UPDATE task=T028 status=DONE load=0
+OK UPDATE emp=E028 capacity=60 load=0
+SUMMARY employees=29 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=17
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=user028 skill=65 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T028 emp=E028
+OK ROLLBACK steps=2 employees=29 tasks=1 depth=171
+OK FILTER matched=29
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=user028 skill=65 capacity=50 load=0 util=0
+OK UPDATE task=T028 status=OPEN load=5
+OK REMOVE emp=E028 tasks=1
+OK REGISTER emp=E028 name=dup028 capacity=50 skill=65
+OK REGISTER emp=E029 name=user029 capacity=50 skill=36
+OK ASSIGN task=T029 emp=E029 load=5 util=1000
+OK UPDATE task=T029 status=DONE load=0
+OK UPDATE emp=E029 capacity=60 load=0
+SUMMARY employees=30 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=17
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T029 emp=E029
+OK ROLLBACK steps=2 employees=30 tasks=1 depth=177
+OK FILTER matched=30
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=user029 skill=36 capacity=50 load=0 util=0
+OK UPDATE task=T029 status=OPEN load=5
+OK REMOVE emp=E029 tasks=1
+OK REGISTER emp=E029 name=dup029 capacity=50 skill=36
+OK REGISTER emp=E030 name=user030 capacity=50 skill=75
+OK ASSIGN task=T030 emp=E030 load=3 util=600
+OK UPDATE task=T030 status=DONE load=0
+OK UPDATE emp=E030 capacity=60 load=0
+SUMMARY employees=31 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=18
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=user030 skill=75 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T030 emp=E030
+OK ROLLBACK steps=2 employees=31 tasks=1 depth=183
+OK FILTER matched=31
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=user030 skill=75 capacity=50 load=0 util=0
+OK UPDATE task=T030 status=OPEN load=3
+OK REMOVE emp=E030 tasks=1
+OK REGISTER emp=E030 name=dup030 capacity=50 skill=75
+OK REGISTER emp=E031 name=user031 capacity=50 skill=76
+OK ASSIGN task=T031 emp=E031 load=3 util=600
+OK UPDATE task=T031 status=DONE load=0
+OK UPDATE emp=E031 capacity=60 load=0
+SUMMARY employees=32 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 2 emp=E000 name=dup000 load=0 util=0 score=11500
+RANK 3 emp=E021 name=dup021 load=0 util=0 score=11300
+OK FILTER matched=19
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=user031 skill=76 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T031 emp=E031
+OK ROLLBACK steps=2 employees=32 tasks=1 depth=189
+OK FILTER matched=32
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=user031 skill=76 capacity=50 load=0 util=0
+OK UPDATE task=T031 status=OPEN load=3
+OK REMOVE emp=E031 tasks=1
+OK REGISTER emp=E031 name=dup031 capacity=50 skill=76
+OK REGISTER emp=E032 name=user032 capacity=50 skill=95
+OK ASSIGN task=T032 emp=E032 load=5 util=1000
+OK UPDATE task=T032 status=DONE load=0
+OK UPDATE emp=E032 capacity=60 load=0
+SUMMARY employees=33 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=user032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=20
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=user032 skill=95 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T032 emp=E032
+OK ROLLBACK steps=2 employees=33 tasks=1 depth=195
+OK FILTER matched=33
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=user032 skill=95 capacity=50 load=0 util=0
+OK UPDATE task=T032 status=OPEN load=5
+OK REMOVE emp=E032 tasks=1
+OK REGISTER emp=E032 name=dup032 capacity=50 skill=95
+OK REGISTER emp=E033 name=user033 capacity=50 skill=73
+OK ASSIGN task=T033 emp=E033 load=9 util=1800
+OK UPDATE task=T033 status=DONE load=0
+OK UPDATE emp=E033 capacity=60 load=0
+SUMMARY employees=34 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=21
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=user033 skill=73 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T033 emp=E033
+OK ROLLBACK steps=2 employees=34 tasks=1 depth=201
+OK FILTER matched=34
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=user033 skill=73 capacity=50 load=0 util=0
+OK UPDATE task=T033 status=OPEN load=9
+OK REMOVE emp=E033 tasks=1
+OK REGISTER emp=E033 name=dup033 capacity=50 skill=73
+OK REGISTER emp=E034 name=user034 capacity=50 skill=70
+OK ASSIGN task=T034 emp=E034 load=5 util=1000
+OK UPDATE task=T034 status=DONE load=0
+OK UPDATE emp=E034 capacity=60 load=0
+SUMMARY employees=35 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=22
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=user034 skill=70 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T034 emp=E034
+OK ROLLBACK steps=2 employees=35 tasks=1 depth=207
+OK FILTER matched=35
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=user034 skill=70 capacity=50 load=0 util=0
+OK UPDATE task=T034 status=OPEN load=5
+OK REMOVE emp=E034 tasks=1
+OK REGISTER emp=E034 name=dup034 capacity=50 skill=70
+OK REGISTER emp=E035 name=user035 capacity=50 skill=40
+OK ASSIGN task=T035 emp=E035 load=2 util=400
+OK UPDATE task=T035 status=DONE load=0
+OK UPDATE emp=E035 capacity=60 load=0
+SUMMARY employees=36 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=22
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T035 emp=E035
+OK ROLLBACK steps=2 employees=36 tasks=1 depth=213
+OK FILTER matched=36
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E035 name=user035 skill=40 capacity=50 load=0 util=0
+OK UPDATE task=T035 status=OPEN load=2
+OK REMOVE emp=E035 tasks=1
+OK REGISTER emp=E035 name=dup035 capacity=50 skill=40
+OK REGISTER emp=E036 name=user036 capacity=50 skill=84
+OK ASSIGN task=T036 emp=E036 load=8 util=1600
+OK UPDATE task=T036 status=DONE load=0
+OK UPDATE emp=E036 capacity=60 load=0
+SUMMARY employees=37 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=23
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E036 name=user036 skill=84 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T036 emp=E036
+OK ROLLBACK steps=2 employees=37 tasks=1 depth=219
+OK FILTER matched=37
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E035 name=dup035 skill=40 capacity=50 load=0 util=0
+EMP emp=E036 name=user036 skill=84 capacity=50 load=0 util=0
+OK UPDATE task=T036 status=OPEN load=8
+OK REMOVE emp=E036 tasks=1
+OK REGISTER emp=E036 name=dup036 capacity=50 skill=84
+OK REGISTER emp=E037 name=user037 capacity=50 skill=45
+OK ASSIGN task=T037 emp=E037 load=6 util=1200
+OK UPDATE task=T037 status=DONE load=0
+OK UPDATE emp=E037 capacity=60 load=0
+SUMMARY employees=38 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=23
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E036 name=dup036 skill=84 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T037 emp=E037
+OK ROLLBACK steps=2 employees=38 tasks=1 depth=225
+OK FILTER matched=38
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E035 name=dup035 skill=40 capacity=50 load=0 util=0
+EMP emp=E036 name=dup036 skill=84 capacity=50 load=0 util=0
+EMP emp=E037 name=user037 skill=45 capacity=50 load=0 util=0
+OK UPDATE task=T037 status=OPEN load=6
+OK REMOVE emp=E037 tasks=1
+OK REGISTER emp=E037 name=dup037 capacity=50 skill=45
+OK REGISTER emp=E038 name=user038 capacity=50 skill=74
+OK ASSIGN task=T038 emp=E038 load=5 util=1000
+OK UPDATE task=T038 status=DONE load=0
+OK UPDATE emp=E038 capacity=60 load=0
+SUMMARY employees=39 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=24
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E036 name=dup036 skill=84 capacity=50 load=0 util=0
+EMP emp=E038 name=user038 skill=74 capacity=60 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T038 emp=E038
+OK ROLLBACK steps=2 employees=39 tasks=1 depth=231
+OK FILTER matched=39
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E035 name=dup035 skill=40 capacity=50 load=0 util=0
+EMP emp=E036 name=dup036 skill=84 capacity=50 load=0 util=0
+EMP emp=E037 name=dup037 skill=45 capacity=50 load=0 util=0
+EMP emp=E038 name=user038 skill=74 capacity=50 load=0 util=0
+OK UPDATE task=T038 status=OPEN load=5
+OK REMOVE emp=E038 tasks=1
+OK REGISTER emp=E038 name=dup038 capacity=50 skill=74
+OK REGISTER emp=E039 name=user039 capacity=50 skill=21
+OK ASSIGN task=T039 emp=E039 load=3 util=600
+OK UPDATE task=T039 status=DONE load=0
+OK UPDATE emp=E039 capacity=60 load=0
+SUMMARY employees=40 tasks=1 open=0 total_load=0 mean_load=0 median_load=0 p90_load=0
+METRIC name=score top=3
+RANK 1 emp=E032 name=dup032 load=0 util=0 score=12000
+RANK 2 emp=E022 name=dup022 load=0 util=0 score=11900
+RANK 3 emp=E000 name=dup000 load=0 util=0 score=11500
+OK FILTER matched=24
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E036 name=dup036 skill=84 capacity=50 load=0 util=0
+EMP emp=E038 name=dup038 skill=74 capacity=50 load=0 util=0
+ERR OVERLOAD
+OK REMOVE task=T039 emp=E039
+OK ROLLBACK steps=2 employees=40 tasks=1 depth=237
+OK FILTER matched=40
+EMP emp=E000 name=dup000 skill=90 capacity=50 load=0 util=0
+EMP emp=E001 name=dup001 skill=36 capacity=50 load=0 util=0
+EMP emp=E002 name=dup002 skill=32 capacity=50 load=0 util=0
+EMP emp=E003 name=dup003 skill=34 capacity=50 load=0 util=0
+EMP emp=E004 name=dup004 skill=65 capacity=50 load=0 util=0
+EMP emp=E005 name=dup005 skill=56 capacity=50 load=0 util=0
+EMP emp=E006 name=dup006 skill=45 capacity=50 load=0 util=0
+EMP emp=E007 name=dup007 skill=44 capacity=50 load=0 util=0
+EMP emp=E008 name=dup008 skill=54 capacity=50 load=0 util=0
+EMP emp=E009 name=dup009 skill=78 capacity=50 load=0 util=0
+EMP emp=E010 name=dup010 skill=80 capacity=50 load=0 util=0
+EMP emp=E011 name=dup011 skill=41 capacity=50 load=0 util=0
+EMP emp=E012 name=dup012 skill=65 capacity=50 load=0 util=0
+EMP emp=E013 name=dup013 skill=22 capacity=50 load=0 util=0
+EMP emp=E014 name=dup014 skill=33 capacity=50 load=0 util=0
+EMP emp=E015 name=dup015 skill=84 capacity=50 load=0 util=0
+EMP emp=E016 name=dup016 skill=45 capacity=50 load=0 util=0
+EMP emp=E017 name=dup017 skill=79 capacity=50 load=0 util=0
+EMP emp=E018 name=dup018 skill=56 capacity=50 load=0 util=0
+EMP emp=E019 name=dup019 skill=66 capacity=50 load=0 util=0
+EMP emp=E020 name=dup020 skill=62 capacity=50 load=0 util=0
+EMP emp=E021 name=dup021 skill=88 capacity=50 load=0 util=0
+EMP emp=E022 name=dup022 skill=94 capacity=50 load=0 util=0
+EMP emp=E023 name=dup023 skill=78 capacity=50 load=0 util=0
+EMP emp=E024 name=dup024 skill=23 capacity=50 load=0 util=0
+EMP emp=E025 name=dup025 skill=22 capacity=50 load=0 util=0
+EMP emp=E026 name=dup026 skill=47 capacity=50 load=0 util=0
+EMP emp=E027 name=dup027 skill=55 capacity=50 load=0 util=0
+EMP emp=E028 name=dup028 skill=65 capacity=50 load=0 util=0
+EMP emp=E029 name=dup029 skill=36 capacity=50 load=0 util=0
+EMP emp=E030 name=dup030 skill=75 capacity=50 load=0 util=0
+EMP emp=E031 name=dup031 skill=76 capacity=50 load=0 util=0
+EMP emp=E032 name=dup032 skill=95 capacity=50 load=0 util=0
+EMP emp=E033 name=dup033 skill=73 capacity=50 load=0 util=0
+EMP emp=E034 name=dup034 skill=70 capacity=50 load=0 util=0
+EMP emp=E035 name=dup035 skill=40 capacity=50 load=0 util=0
+EMP emp=E036 name=dup036 skill=84 capacity=50 load=0 util=0
+EMP emp=E037 name=dup037 skill=45 capacity=50 load=0 util=0
+EMP emp=E038 name=dup038 skill=74 capacity=50 load=0 util=0
+EMP emp=E039 name=user039 skill=21 capacity=50 load=0 util=0
+OK UPDATE task=T039 status=OPEN load=3
+OK REMOVE emp=E039 tasks=1
+OK REGISTER emp=E039 name=dup039 capacity=50 skill=21

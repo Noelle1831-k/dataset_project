@@ -1,0 +1,21 @@
+OK LOAD id=x name=cross
+OK PIXEL id=x hex=#FF8800 added=7 total=7 colors=1 alert=none
+OK PIXEL id=x hex=#0088FF added=5 total=12 colors=2 alert=none
+OK PIXEL id=x hex=#8800FF added=3 total=15 colors=3 alert=none
+FILTER id=x sort=hue matched=3 shown=2
+COLOR id=x hex=#FF8800 count=7 hue=32 lum=156
+COLOR id=x hex=#0088FF count=5 hue=208 lum=108
+PALETTE id=x mode=complementary size=3
+PALETTE id=x rank=1 src=#FF8800 out=#0077FF count=7 hue=32 lum=156 role=complement
+PALETTE id=x rank=2 src=#0088FF out=#FF7700 count=5 hue=208 lum=108 role=complement
+PALETTE id=x rank=3 src=#8800FF out=#77FF00 count=3 hue=272 lum=69 role=complement
+OK ROLLBACK id=x applied=1 remaining=3 active=yes
+FILTER id=x sort=count matched=2 shown=2
+COLOR id=x hex=#FF8800 count=7 hue=32 lum=156
+COLOR id=x hex=#0088FF count=5 hue=208 lum=108
+INSPECT id=x name=cross unique=2 total=12 mean_lum=132 median_lum=132 min_lum=108 max_lum=156 dominant=#FF8800
+LEADERBOARD count=1
+RANK pos=1 id=x name=cross unique=2 total=12 score=2012
+OK LOAD id=x name=replacement
+OK PIXEL id=x hex=#000000 added=1 total=1 colors=1 alert=none
+INSPECT id=x name=replacement unique=1 total=1 mean_lum=0 median_lum=0 min_lum=0 max_lum=0 dominant=#000000

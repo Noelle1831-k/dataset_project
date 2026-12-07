@@ -1,0 +1,23 @@
+OK REGISTERED id=t1 severity=7 duration=100 band=HIGH
+ALERT id=t1 band=HIGH severity=7
+OK REGISTERED id=t2 severity=7 duration=100 band=HIGH
+ALERT id=t2 band=HIGH severity=7
+OK REGISTERED id=t3 severity=5 duration=100 band=MODERATE
+OK LOGGED id=t1 symptom=ache logs=1
+OK LOGGED id=t2 symptom=ache logs=1
+OK LOGGED id=t3 symptom=ache logs=1
+OK FILTER count=3
+ITEM id=t1 severity=7 duration=100 burden=980 band=HIGH
+ITEM id=t2 severity=7 duration=100 burden=980 band=HIGH
+ITEM id=t3 severity=5 duration=100 burden=780 band=MODERATE
+OK REPORT scope=ALL count=3 logs=3 minutes=150 avg_severity_x100=633 high=2 moderate=1 low=0
+TOP rank=1 id=t1 burden=980 severity=7
+TOP rank=2 id=t2 burden=980 severity=7
+TOP rank=3 id=t3 burden=780 severity=5
+OK REPORT id=t3 condition=Gamma severity=5 duration=100 updates=0 logs=1 avg_symptom_x100=500 minutes=50 burden=780 band=MODERATE
+SYMPTOM rank=1 name=ache count=1 severity_sum=5 minutes=50
+OK ROLLBACK steps=3 remaining=3 active=3
+OK FILTER count=3
+ITEM id=t1 severity=7 duration=100 burden=900 band=HIGH
+ITEM id=t2 severity=7 duration=100 burden=900 band=HIGH
+ITEM id=t3 severity=5 duration=100 burden=700 band=MODERATE

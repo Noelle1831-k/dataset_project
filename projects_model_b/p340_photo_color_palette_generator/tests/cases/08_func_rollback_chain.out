@@ -1,0 +1,14 @@
+OK LOAD id=r name=chain
+OK PIXEL id=r hex=#100000 added=1 total=1 colors=1 alert=none
+OK PIXEL id=r hex=#200000 added=2 total=3 colors=2 alert=none
+OK PIXEL id=r hex=#300000 added=3 total=6 colors=3 alert=none
+OK PIXEL id=r hex=#400000 added=4 total=10 colors=4 alert=none
+OK ROLLBACK id=r applied=2 remaining=3 active=yes
+INSPECT id=r name=chain unique=2 total=3 mean_lum=6 median_lum=6 min_lum=4 max_lum=9 dominant=#200000
+OK ROLLBACK id=r applied=3 remaining=0 active=no
+ERR NOT_FOUND
+ERR EMPTY
+ERR NOT_FOUND
+OK LOAD id=r name=recovered
+OK PIXEL id=r hex=#ABCDEF added=5 total=5 colors=1 alert=none
+INSPECT id=r name=recovered unique=1 total=5 mean_lum=198 median_lum=198 min_lum=198 max_lum=198 dominant=#ABCDEF

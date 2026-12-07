@@ -1,0 +1,43 @@
+REGISTER
+REGISTER id
+REGISTER id=x1
+REGISTER id=x1 title=T genre=pop bpm=abc
+REGISTER id=x1 title=T genre=pop bpm=
+REGISTER id=x1 title=T genre=pop bpm=1e3
+REGISTER id=bad! title=T genre=pop bpm=100
+REGISTER id=abcdefghijklmnopq title=T genre=pop bpm=100
+REGISTER id=x1 title=Two Words genre=pop bpm=100
+REGISTER id=x1 title=Good genre=polka bpm=100
+REGISTER id=x1 title=Good genre=pop bpm=100
+REGISTER id=x1 title=Again genre=pop bpm=101
+UPDATE id=x1 field=tempo value=90
+UPDATE id=x1 field=bpm value=301
+UPDATE id=x1 field=status value=RETIRED
+UPDATE id=nope field=bpm value=90
+UPDATE id=nope field=tempo value=90
+UPDATE id=x1
+LINE id=x1
+LINE id=x1 text=
+LINE text=hello
+LINE id=x1 words=hello
+LINE id=nope text=hello
+REMOVE
+REMOVE id=x1
+REMOVE id=x1
+REPORT
+REPORT id=ghost
+REPORT x1
+LEADERBOARD
+LEADERBOARD metric=tempo top=3
+LEADERBOARD metric=words
+LEADERBOARD metric=words top=abc
+LEADERBOARD metric=words top=3 genre=polka
+LEADERBOARD metric=words top=3 status=RETIRED
+LEADERBOARD metric=words top=3 min_bpm=abc
+ROLLBACK
+ROLLBACK steps=abc
+ROLLBACK steps=9
+NOPE a b c
+REGISTER id=z1 title=Zed genre=rap bpm=111
+LINE id=z1 text=back from the errors
+REPORT id=z1

@@ -1,0 +1,14 @@
+OK PREF topic=tech weight=50
+OK PUBLISH id=z9 seq=1
+OK PUBLISH id=a1 seq=2
+OK PUBLISH id=m5 seq=3
+FEED count=3 topic=tech source=*
+RANK pos=1 id=a1 topic=tech source=wire quality=70 length=300 score=50700700
+RANK pos=2 id=m5 topic=tech source=wire quality=70 length=300 score=50700700
+RANK pos=3 id=z9 topic=tech source=wire quality=70 length=300 score=50700700
+END FEED
+OK ROLLBACK applied=1
+FEED count=2 topic=tech source=*
+RANK pos=1 id=a1 topic=tech source=wire quality=70 length=300 score=50700700
+RANK pos=2 id=z9 topic=tech source=wire quality=70 length=300 score=50700700
+END FEED

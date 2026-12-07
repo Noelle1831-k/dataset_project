@@ -1,0 +1,20 @@
+OK ADD n1
+OK ADD n2
+OK ADD n3
+ALERT n3 HIGH
+OK LINK n1 n2
+OK LINK n1 n3
+OK UPDATE n2
+OK REPORT count=2
+STATS count=2 avg=85 median=85 p90=75
+TOP n3 95 work
+TOP n2 75 work
+OK CONNECT n1
+NETWORK nodes=3 edges=2
+LEVEL 0 n1
+LEVEL 1 n2 n3
+OK ROLLBACK 2 notes=3
+OK REPORT count=2
+STATS count=2 avg=87 median=87 p90=80
+TOP n3 95 work
+TOP n2 80 ideas

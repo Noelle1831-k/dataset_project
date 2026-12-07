@@ -1,0 +1,13 @@
+LOAD id=s name=single
+PIXEL id=s hex=ABCDEF count=42
+GENERATE id=s top=32
+FILTER id=s top=64
+INSPECT id=s
+LOAD id=tie name=ties
+PIXEL id=tie hex=FF0000 count=5
+PIXEL id=tie hex=00FF00 count=5
+PIXEL id=tie hex=0000FF count=5
+PIXEL id=tie hex=FFFFFF count=5
+PIXEL id=tie hex=000000 count=5
+GENERATE id=tie top=5 mode=dominant
+FILTER id=tie sort=count top=3

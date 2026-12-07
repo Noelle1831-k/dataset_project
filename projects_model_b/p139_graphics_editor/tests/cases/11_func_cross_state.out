@@ -1,0 +1,20 @@
+OK NEW id=x1 rev=0 w=120 h=90 bg=0
+OK NEW id=x2 rev=0 w=200 h=70 bg=3
+OK EDIT id=x1 rev=1 op=FILTER w=120 h=90
+OK EDIT id=x2 rev=1 op=TEXT w=200 h=70
+FOUND n=2
+ROW id=x2 w=200 h=70 rev=1 ink=300 state=active
+ROW id=x1 w=120 h=90 rev=1 ink=0 state=active
+RANK metric=h k=2
+ROW rank=1 id=x1 value=90
+ROW rank=2 id=x2 value=70
+OK REMOVE id=x2 rev=1
+FOUND n=1
+ROW id=x1 w=120 h=90 rev=1 ink=0 state=active
+FOUND n=1
+ROW id=x2 w=200 h=70 rev=1 ink=300 state=removed
+OK UNDO id=x2 rev=1 steps=1 state=active
+OK EDIT id=x1 rev=2 op=BRIGHT w=120 h=90
+IMAGE id=x1 state=active w=120 h=90 bg=0 bright=-25 contrast=0 rot=0 filter=SHARPEN texts=0 textlen=0 shapes=0 area=0 ink=0 rev=2 hash=417623851
+OK UNDO id=x1 rev=0 steps=2 state=active
+STATS total=2 active=2 removed=0 mean_w=160 median_w=120 p90_w=120 mean_rev=0 max_rev=1 inksum=300 outliers=1 filters=1

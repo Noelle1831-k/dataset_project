@@ -1,0 +1,23 @@
+OK ADD c1
+ERR EXISTS
+ERR NOT_FOUND
+OK REPORT count=1
+STATS count=1 avg=11 median=11 p90=11
+TOP c1 11 work
+ERR NOT_FOUND
+OK ADD c2
+OK LINK c1 c2
+OK CONNECT c1
+NETWORK nodes=2 edges=1
+LEVEL 0 c1
+LEVEL 1 c2
+OK REPORT count=2
+STATS count=2 avg=16 median=16 p90=11
+TOP c2 22 work
+TOP c1 11 work
+OK ADD c3
+OK ROLLBACK 1 notes=2
+OK REPORT count=2
+STATS count=2 avg=16 median=16 p90=11
+TOP c2 22 work
+TOP c1 11 work

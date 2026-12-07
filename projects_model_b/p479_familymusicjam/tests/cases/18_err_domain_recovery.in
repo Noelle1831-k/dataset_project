@@ -1,0 +1,17 @@
+REGISTER id=d1 member=ana instrument=piano tempo=90 bars=8 level=3
+REGISTER id=d1 member=ben instrument=drums tempo=90 bars=8 level=2
+REGISTER id=d2 member=ben instrument=cello tempo=90 bars=8 level=2
+REGISTER id=d3 member=ben instrument=piano tempo=90 bars=8 level=9
+UPDATE id=nope field=tempo value=100
+UPDATE id=d1 field=speed value=100
+UPDATE id=d1 field=tempo value=300
+REMOVE id=ghost
+ROLLBACK n=5
+INSPECT id=d1
+UPDATE id=d1 field=tempo value=200
+INSPECT id=d1
+REMOVE id=d1
+ROLLBACK n=2
+INSPECT id=d1
+REPORT
+EXIT

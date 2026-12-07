@@ -1,0 +1,13 @@
+LOAD id=x name=cross
+PIXEL id=x hex=FF8800 count=7
+PIXEL id=x hex=0088FF count=5
+PIXEL id=x hex=8800FF count=3
+FILTER id=x min_lum=30 max_lum=180 sort=hue top=2
+GENERATE id=x top=3 mode=complementary
+ROLLBACK id=x steps=1
+FILTER id=x sort=count top=5
+INSPECT id=x
+LEADERBOARD top=1
+LOAD id=x name=replacement
+PIXEL id=x hex=000000 count=1
+INSPECT id=x

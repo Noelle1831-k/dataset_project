@@ -1,0 +1,16 @@
+OK LOAD id=z name=extremes
+OK PIXEL id=z hex=#000000 added=100000 total=100000 colors=1 alert=none
+OK PIXEL id=z hex=#FFFFFF added=100000 total=200000 colors=2 alert=none
+OK PIXEL id=z hex=#010101 added=99999 total=299999 colors=3 alert=none
+OK PIXEL id=z hex=#FFFFFE added=1 total=300000 colors=4 alert=none
+INSPECT id=z name=extremes unique=4 total=300000 mean_lum=127 median_lum=127 min_lum=0 max_lum=255 dominant=#000000
+FILTER id=z sort=count matched=1 shown=1
+COLOR id=z hex=#000000 count=100000 hue=0 lum=0
+FILTER id=z sort=hex matched=2 shown=2
+COLOR id=z hex=#FFFFFE count=1 hue=60 lum=254
+COLOR id=z hex=#FFFFFF count=100000 hue=0 lum=255
+PALETTE id=z mode=complementary size=2
+PALETTE id=z rank=1 src=#000000 out=#FFFFFF count=100000 hue=0 lum=0 role=complement
+PALETTE id=z rank=2 src=#FFFFFF out=#000000 count=100000 hue=0 lum=255 role=complement
+OK ROLLBACK id=z applied=2 remaining=3 active=yes
+INSPECT id=z name=extremes unique=2 total=200000 mean_lum=127 median_lum=127 min_lum=0 max_lum=255 dominant=#000000

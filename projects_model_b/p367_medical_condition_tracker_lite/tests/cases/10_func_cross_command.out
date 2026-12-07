@@ -1,0 +1,23 @@
+OK REGISTERED id=x1 severity=4 duration=120 band=MODERATE
+OK REGISTERED id=x2 severity=7 duration=240 band=HIGH
+ALERT id=x2 band=HIGH severity=7
+OK LOGGED id=x1 symptom=itch logs=1
+OK LOGGED id=x2 symptom=scale logs=1
+OK FILTER count=2
+ITEM id=x2 severity=7 duration=240 burden=1269 band=HIGH
+ITEM id=x1 severity=4 duration=120 burden=718 band=MODERATE
+OK UPDATED id=x1 severity=6 duration=180 band=MODERATE
+OK REPORT scope=ALL count=2 logs=2 minutes=75 avg_severity_x100=650 high=1 moderate=1 low=0
+TOP rank=1 id=x2 burden=1269 severity=7
+TOP rank=2 id=x1 burden=1038 severity=6
+OK LOGGED id=x1 symptom=dry logs=2
+OK FILTER count=2
+ITEM id=x2 severity=7 duration=240 burden=1269 band=HIGH
+ITEM id=x1 severity=6 duration=180 burden=1105 band=MODERATE
+OK ROLLBACK steps=2 remaining=4 active=2
+OK REPORT scope=ALL count=2 logs=2 minutes=75 avg_severity_x100=550 high=1 moderate=1 low=0
+TOP rank=1 id=x2 burden=1269 severity=7
+TOP rank=2 id=x1 burden=718 severity=4
+OK REMOVED id=x2
+OK FILTER count=1
+ITEM id=x1 severity=4 duration=120 burden=718 band=MODERATE

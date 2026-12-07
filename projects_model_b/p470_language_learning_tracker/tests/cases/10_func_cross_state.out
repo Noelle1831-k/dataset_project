@@ -1,0 +1,13 @@
+OK REGISTER id=B1
+OK REGISTER id=B2
+OK LOG id=B1 sessions=1 minutes=45 vocab=5 grammar=2
+ALERT id=B1 code=GOAL_HALF
+OK LOG id=B2 sessions=1 minutes=45 vocab=5 grammar=2
+ALERT id=B2 code=GOAL_HALF
+ROW id=B2 name=Alpha status=active sessions=1 minutes=45 vocab=5 grammar=2 target=90 progress_bps=5000 mastery_bps=61 alert=ontrack
+ROW id=B1 name=Zeta status=active sessions=1 minutes=45 vocab=5 grammar=2 target=90 progress_bps=5000 mastery_bps=61 alert=ontrack
+SUMMARY learners=2 active=2 paused=0 minutes=90 sessions=2 vocab=10 grammar=4 mean_minutes=45 median_minutes=45 p90_minutes=45
+OK UPDATE id=B1 field=name value=Beta
+ROW id=B1 name=Beta status=active sessions=1 minutes=45 vocab=5 grammar=2 target=90 progress_bps=5000 mastery_bps=61 alert=ontrack
+ROW id=B2 name=Alpha status=active sessions=1 minutes=45 vocab=5 grammar=2 target=90 progress_bps=5000 mastery_bps=61 alert=ontrack
+SUMMARY learners=2 active=2 paused=0 minutes=90 sessions=2 vocab=10 grammar=4 mean_minutes=45 median_minutes=45 p90_minutes=45
