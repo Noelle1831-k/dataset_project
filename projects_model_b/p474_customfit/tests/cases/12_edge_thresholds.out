@@ -1,0 +1,61 @@
+OK REGISTERED min
+OK REGISTERED max
+OK REGISTERED low
+OK REGISTERED edge
+OK REGISTERED high
+OK PLAN P0001 user=min sessions=2 rest=5 weekly=40 load=17
+DAY 1 min=20 load=8 E16+E03
+DAY 2 min=20 load=9 E12+E13
+OK PLAN P0002 user=max sessions=7 rest=0 weekly=840 load=304
+DAY 1 min=120 load=41 E02+E10+E04+E01
+DAY 2 min=120 load=44 E07+E02+E10+E04
+DAY 3 min=120 load=47 E15+E07+E02+E10
+DAY 4 min=120 load=40 E03+E15+E07+E02
+DAY 5 min=120 load=47 E09+E03+E15+E07
+DAY 6 min=120 load=44 E01+E09+E03+E15
+DAY 7 min=120 load=41 E04+E01+E09+E03
+OK REPORT min
+PROFILE id=min level=1 goal=mobility days=2 minutes=20 equipment=bodyweight adherence=0
+PLAN P0001 sessions=2 rest=5 weekly=40 load=17 state=ACTIVE
+LOAD mean=8 median=8 p90=9 min=8 max=9
+SCORE value=0
+PROGRESS user=1 plan=1
+ALERT LOW_ADHERENCE
+OK REPORT edge
+PROFILE id=edge level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=40
+PLAN none sessions=0 rest=4 weekly=0 load=0 state=NONE
+LOAD mean=0 median=0 p90=0 min=0 max=0
+SCORE value=0
+PROGRESS user=1 plan=0
+ALERT NO_PLAN
+OK REPORT high
+PROFILE id=high level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=41
+PLAN none sessions=0 rest=4 weekly=0 load=0 state=NONE
+LOAD mean=0 median=0 p90=0 min=0 max=0
+SCORE value=0
+PROGRESS user=1 plan=0
+ALERT NO_PLAN
+OK FILTER count=3
+FILTER id=edge level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=40 plan=none state=NONE
+FILTER id=high level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=41 plan=none state=NONE
+FILTER id=max level=5 goal=strength days=7 minutes=120 equipment=gym adherence=100 plan=P0002 state=ACTIVE
+OK FILTER count=1
+FILTER id=min level=1 goal=mobility days=2 minutes=20 equipment=bodyweight adherence=0 plan=P0001 state=ACTIVE
+OK FILTER count=1
+FILTER id=max level=5 goal=strength days=7 minutes=120 equipment=gym adherence=100 plan=P0002 state=ACTIVE
+OK FILTER count=1
+FILTER id=min level=1 goal=mobility days=2 minutes=20 equipment=bodyweight adherence=0 plan=P0001 state=ACTIVE
+OK FILTER count=1
+FILTER id=max level=5 goal=strength days=7 minutes=120 equipment=gym adherence=100 plan=P0002 state=ACTIVE
+OK FILTER count=5
+FILTER id=edge level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=40 plan=none state=NONE
+OK FILTER count=5
+FILTER id=edge level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=40 plan=none state=NONE
+FILTER id=high level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=41 plan=none state=NONE
+FILTER id=low level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=39 plan=none state=NONE
+FILTER id=max level=5 goal=strength days=7 minutes=120 equipment=gym adherence=100 plan=P0002 state=ACTIVE
+FILTER id=min level=1 goal=mobility days=2 minutes=20 equipment=bodyweight adherence=0 plan=P0001 state=ACTIVE
+OK LEADERBOARD metric=load count=3
+RANK 1 id=max value=304
+RANK 2 id=min value=17
+RANK 3 id=edge value=0

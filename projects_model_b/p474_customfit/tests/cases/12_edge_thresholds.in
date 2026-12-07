@@ -1,0 +1,19 @@
+REGISTER user=min level=1 goal=mobility days=2 minutes=20 equipment=bodyweight adherence=0
+REGISTER user=max level=5 goal=strength days=7 minutes=120 equipment=gym adherence=100
+REGISTER user=low level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=39
+REGISTER user=edge level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=40
+REGISTER user=high level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=41
+GENERATE user=min
+GENERATE user=max
+REPORT user=min
+REPORT user=edge
+REPORT user=high
+FILTER min_adherence=40 sort=adherence order=asc
+FILTER level=1
+FILTER level=5
+FILTER days=2
+FILTER days=7
+FILTER limit=1 sort=id
+FILTER limit=20
+LEADERBOARD metric=load top=3
+EXIT

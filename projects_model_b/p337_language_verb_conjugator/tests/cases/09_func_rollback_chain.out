@@ -1,0 +1,19 @@
+OK REGISTER id=H1
+OK CONJ id=H1 form=hablo score=90 mastery=new
+OK UPDATE id=H1
+OK REMOVE id=H1
+OK REGISTER id=H2
+OK ROLLBACK seq=5 action=REGISTER
+OK ROLLBACK seq=4 action=REMOVE
+OK ROLLBACK seq=3 action=UPDATE
+OK VIEW id=H1 verb=hablar lang=es group=ar mastery=new
+FORM person=1 tense=PRESENT value=hablo
+FORM person=2 tense=PRESENT value=hablas
+FORM person=3 tense=PRESENT value=habla
+FORM person=4 tense=PRESENT value=hablamos
+FORM person=5 tense=PRESENT value=hablais
+FORM person=6 tense=PRESENT value=hablan
+OK FILTER n=1 ids=H1
+OK ROLLBACK seq=2 action=CONJUGATE
+OK ROLLBACK seq=1 action=REGISTER
+OK REPORT count=0 avg=0 median=0 p90=0 irregular=0 drills=0

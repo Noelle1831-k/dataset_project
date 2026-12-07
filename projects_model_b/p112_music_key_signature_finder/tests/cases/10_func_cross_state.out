@@ -1,0 +1,20 @@
+OK REGISTER id=one notes=3
+OK REGISTER id=two notes=4
+OK ANALYZE id=one key=C:major signature=0 confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK ANALYZE id=two key=A:minor signature=0 confidence_bp=7317 notes=4 unique=3 tonic_hits=2
+OK UPDATE id=one notes=4
+OK ANALYZE id=one key=G:major signature=1s confidence_bp=7317 notes=4 unique=3 tonic_hits=2
+OK FILTER count=1 ids=one avg_bp=7317 median_bp=7317 p90_bp=7317 outliers=0
+OK ROLLBACK steps=2 revision=4 active=2
+OK FILTER count=1 ids=one avg_bp=6000 median_bp=6000 p90_bp=6000 outliers=0
+OK UPDATE id=one notes=3
+OK ANALYZE id=one key=F:major signature=1f confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK REMOVE id=two
+OK LEADERBOARD count=1
+ROW rank=1 id=one key=F:major signature=1f confidence_bp=6000 notes=3
+OK ROLLBACK steps=2 revision=5 active=2
+OK REGISTER id=three notes=3
+OK ANALYZE id=three key=D:major signature=2s confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK LEADERBOARD count=2
+ROW rank=1 id=two key=A:minor signature=0 confidence_bp=7317 notes=4
+ROW rank=2 id=three key=D:major signature=2s confidence_bp=6000 notes=3

@@ -1,0 +1,12 @@
+REGISTER id=R1 verb=saltar lang=es group=ar stem=salt irregular=0
+REGISTER id=R2 verb=vendre lang=fr group=re stem=vend irregular=0
+CONJUGATE id=R2 tense=PRESENT person=1
+REMOVE id=R1
+CONJUGATE id=R1 tense=PRESENT person=1
+SEARCH mode=view id=R1
+UPDATE id=R1 field=stem value=salt
+SEARCH mode=filter
+ROLLBACK
+SEARCH mode=filter
+REPORT
+EXIT

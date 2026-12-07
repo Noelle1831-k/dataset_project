@@ -1,0 +1,24 @@
+REGISTER emp=Z name=Zero skill=0 capacity=0
+ADD task=E1 title=Max skill=100 effort=40 priority=5
+ASSIGN task=E1 emp=Z
+REGISTER emp=M name=Max skill=100 capacity=80
+ASSIGN task=E1 emp=M
+ADD task=E2 title=Fill skill=0 effort=40 priority=1
+ASSIGN task=E2 emp=M
+ADD task=E3 title=Over skill=0 effort=1 priority=1
+ASSIGN task=E3 emp=M
+PROGRESS task=E2 delta=100
+ASSIGN task=E3 emp=M
+FILTER status=ACTIVE limit=200
+FILTER limit=200
+ROLLBACK n=0
+REMOVE task=E3
+PROGRESS task=E1 delta=61
+PROGRESS task=E1 delta=39
+REGISTER emp=X name=Xen skill=101 capacity=80
+REGISTER emp=Y name=Yan skill=0 capacity=81
+ADD task=E4 title=Bad skill=0 effort=0 priority=1
+ADD task=E5 title=BadP skill=0 effort=1 priority=6
+FILTER limit=201
+ROLLBACK n=1001
+REPORT

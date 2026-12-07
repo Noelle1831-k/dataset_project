@@ -1,0 +1,17 @@
+REGISTER user=l1 level=1 goal=strength days=2 minutes=20 equipment=bodyweight adherence=10
+REGISTER user=l2 level=2 goal=endurance days=3 minutes=45 equipment=bodyweight adherence=40
+REGISTER user=l3 level=3 goal=weight_loss days=4 minutes=60 equipment=basic adherence=55
+REGISTER user=l4 level=4 goal=mobility days=5 minutes=70 equipment=gym adherence=70
+REGISTER user=l5 level=5 goal=strength days=7 minutes=120 equipment=gym adherence=90
+GENERATE user=l2
+GENERATE user=l3
+GENERATE user=l5
+FILTER level=3
+FILTER goal=strength
+FILTER days=4
+FILTER equipment=bodyweight
+FILTER min_adherence=55 sort=id
+FILTER sort=compact order=asc
+FILTER sort=adherence order=desc limit=3
+FILTER sort=load order=desc limit=2
+EXIT

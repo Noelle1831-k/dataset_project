@@ -1,0 +1,18 @@
+OK REGISTER emp=E1 skill=60 capacity=10
+OK ADD task=T1 skill=40 effort=4 priority=2
+OK ASSIGN task=T1 emp=E1 load=4/10
+OK PROGRESS task=T1 progress=100 status=COMPLETE
+OK REMOVE task=T1
+OK ADD task=T1 skill=50 effort=3 priority=3
+ERR DUPLICATE
+OK ASSIGN task=T1 emp=E1 load=3/10
+ERR BUSY
+OK ROLLBACK undone=3 depth=4
+ROW task=T1 emp=E1 status=COMPLETE progress=100 skill=40 effort=4 priority=2
+FILTER count=1
+REPORT employees=1 tasks=1 open=0 active=0 complete=1
+UTIL bps=0
+SKILL_MEAN x100=6000
+LOAD_MEDIAN x100=0
+EFFORT_P90 x100=400
+OUTLIERS count=0

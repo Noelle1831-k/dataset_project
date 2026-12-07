@@ -1,0 +1,15 @@
+REGISTER user=neg level=-1 goal=strength days=3 minutes=30 equipment=gym
+REGISTER user=zero level=0 goal=strength days=0 minutes=0 equipment=bodyweight
+REGISTER user=big level=999 goal=strength days=99 minutes=9999 equipment=gym
+UPDATE user=ghost level=-2
+ROLLBACK steps=-1
+ROLLBACK steps=0
+ROLLBACK steps=99
+REGISTER user=ok level=1 goal=endurance days=2 minutes=20 equipment=bodyweight adherence=0
+UPDATE user=ok minutes=-20
+UPDATE user=ok adherence=101
+FILTER level=-1
+LEADERBOARD metric=adherence top=0
+FILTER limit=0
+REPORT user=ok
+EXIT

@@ -1,0 +1,20 @@
+OK REGISTER emp=A skill=50 capacity=10
+OK REGISTER emp=B skill=80 capacity=6
+OK ADD task=T1 skill=50 effort=10 priority=1
+OK ADD task=T2 skill=90 effort=2 priority=5
+OK ADD task=T3 skill=60 effort=3 priority=3
+OK ASSIGN task=T1 emp=A load=10/10
+ERR SKILL
+OK ASSIGN task=T3 emp=B load=3/6
+ERR SKILL
+OK PROGRESS task=T3 progress=100 status=COMPLETE
+ERR SKILL
+OK ADD task=T4 skill=70 effort=5 priority=2
+OK ASSIGN task=T4 emp=B load=5/6
+ERR STATE
+REPORT employees=2 tasks=4 open=1 active=2 complete=1
+UTIL bps=9375
+SKILL_MEAN x100=6500
+LOAD_MEDIAN x100=750
+EFFORT_P90 x100=500
+OUTLIERS count=0

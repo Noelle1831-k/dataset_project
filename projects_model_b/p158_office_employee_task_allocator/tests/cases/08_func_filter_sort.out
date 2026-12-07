@@ -1,0 +1,47 @@
+OK REGISTER emp=E1 skill=40 capacity=8
+OK REGISTER emp=E2 skill=50 capacity=12
+OK REGISTER emp=E3 skill=60 capacity=16
+OK REGISTER emp=E4 skill=70 capacity=20
+OK REGISTER emp=E5 skill=80 capacity=24
+OK ADD task=A1 skill=30 effort=2 priority=2
+OK ADD task=A2 skill=50 effort=5 priority=4
+OK ADD task=A3 skill=60 effort=3 priority=1
+OK ADD task=A4 skill=70 effort=6 priority=5
+OK ADD task=A5 skill=40 effort=1 priority=3
+ERR SKILL
+ERR SKILL
+ERR SKILL
+OK ASSIGN task=A1 emp=E4 load=2/20
+ERR STATE
+ROW task=A4 emp=- status=OPEN progress=0 skill=70 effort=6 priority=5
+ROW task=A3 emp=- status=OPEN progress=0 skill=60 effort=3 priority=1
+ROW task=A2 emp=- status=OPEN progress=0 skill=50 effort=5 priority=4
+FILTER count=3
+ROW task=A5 emp=- status=OPEN progress=0 skill=40 effort=1 priority=3
+ROW task=A1 emp=E4 status=ACTIVE progress=0 skill=30 effort=2 priority=2
+FILTER count=2
+ROW task=A4 emp=- status=OPEN progress=0 skill=70 effort=6 priority=5
+ROW task=A2 emp=- status=OPEN progress=0 skill=50 effort=5 priority=4
+ROW task=A5 emp=- status=OPEN progress=0 skill=40 effort=1 priority=3
+ROW task=A1 emp=E4 status=ACTIVE progress=0 skill=30 effort=2 priority=2
+ROW task=A3 emp=- status=OPEN progress=0 skill=60 effort=3 priority=1
+FILTER count=5
+ROW task=A1 emp=E4 status=ACTIVE progress=0 skill=30 effort=2 priority=2
+ROW task=A2 emp=- status=OPEN progress=0 skill=50 effort=5 priority=4
+ROW task=A3 emp=- status=OPEN progress=0 skill=60 effort=3 priority=1
+ROW task=A4 emp=- status=OPEN progress=0 skill=70 effort=6 priority=5
+ROW task=A5 emp=- status=OPEN progress=0 skill=40 effort=1 priority=3
+FILTER count=5
+ROW task=A1 emp=E4 status=ACTIVE progress=0 skill=30 effort=2 priority=2
+ROW task=A2 emp=- status=OPEN progress=0 skill=50 effort=5 priority=4
+ROW task=A3 emp=- status=OPEN progress=0 skill=60 effort=3 priority=1
+ROW task=A4 emp=- status=OPEN progress=0 skill=70 effort=6 priority=5
+ROW task=A5 emp=- status=OPEN progress=0 skill=40 effort=1 priority=3
+FILTER count=5
+ROW task=A1 emp=E4 status=ACTIVE progress=0 skill=30 effort=2 priority=2
+ROW task=A2 emp=- status=OPEN progress=0 skill=50 effort=5 priority=4
+ROW task=A3 emp=- status=OPEN progress=0 skill=60 effort=3 priority=1
+ROW task=A4 emp=- status=OPEN progress=0 skill=70 effort=6 priority=5
+FILTER count=4
+FILTER count=0
+FILTER count=0

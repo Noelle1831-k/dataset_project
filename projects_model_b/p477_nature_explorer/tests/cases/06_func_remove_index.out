@@ -1,0 +1,23 @@
+OK SPECIES sid=fern rarity=2
+OK SPECIES sid=owl rarity=4
+OK SPECIES sid=reed rarity=1
+OK OBSERVE oid=r1 points=4
+OK OBSERVE oid=r2 points=7
+OK OBSERVE oid=r3 points=1
+OK OBSERVE oid=r4 points=0
+OK OBSERVE oid=r5 points=2
+OK REPORT species=3 observations=5 units=14 points=14 mean_conf_bp=5300 median_conf=55 p90_conf=90 rare_obs=2 top_habitat=forest
+OK REMOVE oid=r2
+OK REPORT species=3 observations=4 units=12 points=7 mean_conf_bp=4375 median_conf=42 p90_conf=80 rare_obs=1 top_habitat=forest
+OK LEADERBOARD count=3
+RANK pos=1 sid=fern name=fern points=6 observations=2
+RANK pos=2 sid=reed name=reed points=1 observations=1
+RANK pos=3 sid=owl name=owl points=0 observations=1
+ERR NOTFOUND
+OK REPORT species=3 observations=4 units=12 points=7 mean_conf_bp=4375 median_conf=42 p90_conf=80 rare_obs=1 top_habitat=forest
+OK ROLLBACK undone=1 depth=8
+OK REPORT species=3 observations=5 units=14 points=14 mean_conf_bp=5300 median_conf=55 p90_conf=90 rare_obs=2 top_habitat=forest
+OK LEADERBOARD count=3
+RANK pos=1 sid=owl name=owl points=7 observations=2
+RANK pos=2 sid=fern name=fern points=6 observations=2
+RANK pos=3 sid=reed name=reed points=1 observations=1

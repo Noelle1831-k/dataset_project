@@ -1,0 +1,19 @@
+OK REGISTER emp=Z skill=0 capacity=0
+OK ADD task=T0 skill=0 effort=1 priority=1
+ERR CAPACITY
+ERR RANGE
+ERR RANGE
+ERR BAD_ARG
+OK ADD task=T3 skill=0 effort=40 priority=5
+ROW task=T0 emp=- status=OPEN progress=0 skill=0 effort=1 priority=1
+ROW task=T3 emp=- status=OPEN progress=0 skill=0 effort=40 priority=5
+FILTER count=2
+ERR RANGE
+OK REMOVE task=T0
+ERR NOT_FOUND
+REPORT employees=1 tasks=1 open=1 active=0 complete=0
+UTIL bps=0
+SKILL_MEAN x100=0
+LOAD_MEDIAN x100=0
+EFFORT_P90 x100=4000
+OUTLIERS count=0

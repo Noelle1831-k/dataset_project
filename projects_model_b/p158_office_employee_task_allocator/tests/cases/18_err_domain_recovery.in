@@ -1,0 +1,15 @@
+REGISTER emp=E1 name=Ann skill=30 capacity=5
+REGISTER emp=E1 name=Dup skill=30 capacity=5
+ADD task=T1 title=Big skill=80 effort=9 priority=5
+ASSIGN task=T1 emp=E1
+ADD task=T2 title=Fit skill=20 effort=5 priority=1
+ASSIGN task=T2 emp=E1
+PROGRESS task=T2 delta=50
+ASSIGN task=T2 emp=E1
+REMOVE emp=E1
+REGISTER emp=E2 name=Bob skill=90 capacity=10
+ASSIGN task=T1 emp=E2
+PROGRESS task=T1 delta=100
+REPORT
+ROLLBACK n=3
+REPORT

@@ -1,0 +1,14 @@
+OK REGISTER id=x notes=3
+OK ANALYZE id=x key=C:major signature=0 confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+ERR CONFLICT id=x
+ERR NOT_FOUND id=missing
+OK REMOVE id=x
+ERR NOT_FOUND id=x
+ERR RANGE steps=99
+OK ROLLBACK steps=2 revision=1 active=1
+OK FILTER count=0 ids=none avg_bp=0 median_bp=0 p90_bp=0 outliers=0
+OK ANALYZE id=x key=C:major signature=0 confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK REMOVE id=x
+OK ROLLBACK steps=1 revision=2 active=1
+OK LEADERBOARD count=1
+ROW rank=1 id=x key=C:major signature=0 confidence_bp=6000 notes=3

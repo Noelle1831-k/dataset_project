@@ -1,0 +1,20 @@
+OK REGISTERED id=Q1 score=500 status=active
+OK MILESTONE id=Q1 seq=1 score=600 adherence_bps=5000
+REPORT id=Q1 status=active plan=plus score=600 adherence_bps=5000 milestones=1 last_kind=med trend=rising band=steady
+FILTER count=1 mean=600 median=600 max=600
+ROW id=Q1 status=active plan=plus score=600 adherence_bps=5000 milestones=1
+LEADERBOARD count=1 mean=600
+RANK 1 Q1 600 steady
+OK ROLLBACK scope=global reverted=1 patients=1
+REPORT id=Q1 status=active plan=plus score=500 adherence_bps=0 milestones=0 last_kind=none trend=none band=steady
+OK REGISTERED id=Q2 score=500 status=active
+OK MILESTONE id=Q2 seq=1 score=600 adherence_bps=5000
+FILTER count=2 mean=550 median=550 max=600
+ROW id=Q1 status=active plan=plus score=500 adherence_bps=0 milestones=0
+ROW id=Q2 status=active plan=plus score=600 adherence_bps=5000 milestones=1
+FILTER count=2 mean=550 median=550 max=600
+ROW id=Q2 status=active plan=plus score=600 adherence_bps=5000 milestones=1
+ROW id=Q1 status=active plan=plus score=500 adherence_bps=0 milestones=0
+LEADERBOARD count=2 mean=550
+RANK 1 Q2 600 steady
+RANK 2 Q1 500 steady

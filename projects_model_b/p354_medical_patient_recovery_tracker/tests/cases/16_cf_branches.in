@@ -1,0 +1,20 @@
+REGISTER id=G1 name=Bea plan=basic baseline=100
+UPDATE id=G1 status=on_hold
+UPDATE id=G1 status=active
+UPDATE id=G1 status=on_hold
+UPDATE id=G1 status=active
+MILESTONE id=G1 kind=med points=10
+ROLLBACK id=G1 steps=1
+MILESTONE id=G1 kind=med points=10
+ROLLBACK id=G1 steps=1
+FILTER status=on_hold
+FILTER status=active min_score=100
+FILTER status=active min_score=101
+FILTER plan=intensive
+LEADERBOARD k=1
+REGISTER id=G2 name=Cyrus plan=intensive baseline=900
+FILTER min_score=900 k=1
+FILTER sort=score k=0
+ROLLBACK steps=1
+LEADERBOARD k=2
+EXIT

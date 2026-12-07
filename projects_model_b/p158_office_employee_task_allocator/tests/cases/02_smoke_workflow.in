@@ -1,0 +1,15 @@
+REGISTER emp=E1 name=Ann skill=90 capacity=24
+REGISTER emp=E2 name=Bob skill=70 capacity=16
+REGISTER emp=E3 name=Cid skill=50 capacity=10
+ADD task=T1 title=Deck skill=80 effort=6 priority=5
+ADD task=T2 title=Budget skill=60 effort=4 priority=3
+ADD task=T3 title=Archive skill=20 effort=2 priority=1
+ASSIGN task=T1 emp=E1
+PROGRESS task=T1 delta=40
+AUTO
+PROGRESS task=T1 delta=60
+FILTER status=COMPLETE sort=priority order=desc
+REPORT
+ROLLBACK n=2
+FILTER status=ALL sort=task
+QUIT

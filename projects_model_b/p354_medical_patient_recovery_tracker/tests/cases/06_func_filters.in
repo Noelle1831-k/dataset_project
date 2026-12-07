@@ -1,0 +1,18 @@
+REGISTER id=F1 name=Lena plan=basic baseline=100
+MILESTONE id=F1 kind=med points=50
+REGISTER id=F2 name=Milo plan=plus baseline=500
+MILESTONE id=F2 kind=pt points=80
+REGISTER id=F3 name=Nina plan=intensive baseline=800
+MILESTONE id=F3 kind=appt points=200
+REGISTER id=F4 name=Omar plan=basic baseline=300
+MILESTONE id=F4 kind=pt points=10
+REGISTER id=F5 name=Pia plan=plus baseline=200
+UPDATE id=F5 status=on_hold
+FILTER status=active sort=score
+FILTER plan=basic sort=id
+FILTER kind=pt sort=name
+FILTER status=on_hold plan=plus
+FILTER plan=intensive min_score=800
+FILTER min_score=1000
+FILTER sort=id k=2
+EXIT

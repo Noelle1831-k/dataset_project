@@ -1,0 +1,14 @@
+REGISTER id=B0 name=Yara plan=basic baseline=0
+REGISTER id=B8 name=Zane plan=plus baseline=800
+MILESTONE id=B8 kind=med points=200
+REPORT id=B0
+REPORT id=B8
+MILESTONE id=B0 kind=med points=0
+REPORT id=B0
+FILTER min_score=0 sort=id
+FILTER min_score=1000 sort=id
+FILTER min_score=999 sort=id
+LEADERBOARD k=1
+ROLLBACK steps=99
+FILTER sort=id
+EXIT

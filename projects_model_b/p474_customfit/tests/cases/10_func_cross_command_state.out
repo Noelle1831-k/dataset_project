@@ -1,0 +1,40 @@
+OK REGISTERED csa
+OK PLAN P0001 user=csa sessions=3 rest=4 weekly=120 load=43
+DAY 1 min=40 load=15 E03+E04
+DAY 2 min=40 load=13 E02+E03
+DAY 3 min=40 load=15 E01+E02
+OK UPDATED csa fields=1
+OK REPORT csa
+PROFILE id=csa level=2 goal=strength days=3 minutes=70 equipment=bodyweight adherence=50
+PLAN P0001 sessions=3 rest=4 weekly=120 load=43 state=STALE
+LOAD mean=14 median=15 p90=15 min=13 max=15
+SCORE value=21
+PROGRESS user=2 plan=1
+ALERT PLAN_STALE
+OK PLAN P0002 user=csa sessions=3 rest=4 weekly=210 load=69
+DAY 1 min=70 load=24 E03+E04+E01
+DAY 2 min=70 load=23 E02+E03+E04
+DAY 3 min=70 load=22 E01+E02+E03
+OK UPDATED csa fields=1
+OK REPORT csa
+PROFILE id=csa level=2 goal=strength days=3 minutes=70 equipment=bodyweight adherence=85
+PLAN P0002 sessions=3 rest=4 weekly=210 load=69 state=ACTIVE
+LOAD mean=23 median=23 p90=24 min=22 max=24
+SCORE value=58
+PROGRESS user=2 plan=2
+OK ROLLBACK steps=4 users=1
+OK REPORT csa
+PROFILE id=csa level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=50
+PLAN none sessions=0 rest=4 weekly=0 load=0 state=NONE
+LOAD mean=0 median=0 p90=0 min=0 max=0
+SCORE value=0
+PROGRESS user=1 plan=0
+ALERT NO_PLAN
+OK PLAN P0001 user=csa sessions=3 rest=4 weekly=120 load=43
+DAY 1 min=40 load=15 E03+E04
+DAY 2 min=40 load=13 E02+E03
+DAY 3 min=40 load=15 E01+E02
+OK FILTER count=1
+FILTER id=csa level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=50 plan=P0001 state=ACTIVE
+OK LEADERBOARD metric=load count=1
+RANK 1 id=csa value=43

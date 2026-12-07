@@ -1,0 +1,11 @@
+REGISTER id=A1 verb=cantar lang=es group=ar stem=cant irregular=0
+REGISTER id=B2 verb=comer lang=es group=er stem=com irregular=0
+REGISTER id=C3 verb=vivre lang=fr group=re stem=viv irregular=0
+CONJUGATE id=A1 tense=PAST person=1
+UPDATE id=B2 field=stem value=com
+SEARCH mode=rank k=3
+SEARCH mode=filter lang=es
+ROLLBACK
+REMOVE id=C3
+REPORT
+EXIT

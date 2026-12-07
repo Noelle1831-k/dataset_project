@@ -1,0 +1,14 @@
+REMOVE id=missing-1
+INSPECT id=missing-2
+REGISTER id=rec-1 cat=tech sent=10 reads=3000 shares=30
+REGISTER id=rec-1 cat=tech sent=20 reads=100 shares=1
+UPDATE id=rec-1 sent=900
+UPDATE id=rec-1 cat=nonsense
+UPDATE id=rec-1 sent=55 reads=6000
+FILTER cat=tech
+ROLLBACK n=1
+FILTER cat=tech
+REGISTER id=rec-1 cat=tech sent=20 reads=100 shares=1
+ROLLBACK n=3
+FILTER
+EXIT

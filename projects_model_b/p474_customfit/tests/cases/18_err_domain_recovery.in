@@ -1,0 +1,14 @@
+UPDATE user=ghost level=2
+GENERATE user=ghost
+REMOVE user=ghost
+ROLLBACK
+REGISTER user=dup level=2 goal=strength days=3 minutes=40 equipment=bodyweight
+REGISTER user=dup level=4 goal=mobility days=5 minutes=60 equipment=gym
+UPDATE user=dup goal=cardio
+UPDATE user=dup days=8
+GENERATE user=dup
+REMOVE user=dup
+ROLLBACK steps=1
+FILTER
+REPORT user=dup
+EXIT

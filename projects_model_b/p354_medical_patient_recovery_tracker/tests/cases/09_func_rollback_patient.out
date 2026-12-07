@@ -1,0 +1,17 @@
+OK REGISTERED id=R1 score=100 status=active
+OK MILESTONE id=R1 seq=1 score=120 adherence_bps=1000
+OK MILESTONE id=R1 seq=2 score=160 adherence_bps=3000
+OK MILESTONE id=R1 seq=3 score=232 adherence_bps=6600
+OK MILESTONE id=R1 seq=4 score=316 adherence_bps=10000
+OK REGISTERED id=R2 score=50 status=active
+OK MILESTONE id=R2 seq=1 score=60 adherence_bps=833
+REPORT id=R1 status=active plan=plus score=316 adherence_bps=10000 milestones=4 last_kind=appt trend=rising band=guarded
+OK ROLLBACK id=R1 reverted=2 score=160
+REPORT id=R1 status=active plan=plus score=160 adherence_bps=3000 milestones=2 last_kind=med trend=rising band=critical
+OK ROLLBACK id=R2 reverted=1 score=50
+REPORT id=R2 status=active plan=basic score=50 adherence_bps=0 milestones=0 last_kind=none trend=none band=critical
+FILTER count=2 mean=105 median=105 max=160
+ROW id=R1 status=active plan=plus score=160 adherence_bps=3000 milestones=2
+ROW id=R2 status=active plan=basic score=50 adherence_bps=0 milestones=0
+OK ROLLBACK id=R1 reverted=3 score=0
+ERR NOT_FOUND

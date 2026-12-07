@@ -1,0 +1,18 @@
+OK REGISTER id=n1 rev=1
+OK REGISTER id=n2 rev=1
+OK UPDATE id=n1 rev=2
+OK ARCHIVE id=n2 status=ARCHIVED rev=2
+OK UPDATE id=n2 rev=3
+FILTER count=2 shown=2 mean=35 median=35 p90=30
+NOTE id=n1 book=work title=a words=30 status=ACTIVE tags=alpha rev=2
+NOTE id=n2 book=work title=b words=40 status=ARCHIVED tags=- rev=3
+OK ROLLBACK undone=2 live=2
+FILTER count=2 shown=2 mean=25 median=25 p90=20
+NOTE id=n1 book=work title=a words=30 status=ACTIVE tags=alpha rev=2
+NOTE id=n2 book=work title=b words=20 status=ACTIVE tags=- rev=1
+OK ROLLBACK undone=1 live=2
+FILTER count=2 shown=2 mean=15 median=15 p90=10
+NOTE id=n1 book=work title=a words=10 status=ACTIVE tags=alpha rev=1
+NOTE id=n2 book=work title=b words=20 status=ACTIVE tags=- rev=1
+OK ROLLBACK undone=2 live=0
+LEADERBOARD count=0 scanned=0 mean=0 median=0 p90=0

@@ -1,0 +1,16 @@
+REGISTER id=R1 name=Uma plan=plus baseline=100
+MILESTONE id=R1 kind=med points=20
+MILESTONE id=R1 kind=med points=40
+MILESTONE id=R1 kind=pt points=60
+MILESTONE id=R1 kind=appt points=80
+REGISTER id=R2 name=Vik plan=basic baseline=50
+MILESTONE id=R2 kind=med points=10
+REPORT id=R1
+ROLLBACK id=R1 steps=2
+REPORT id=R1
+ROLLBACK id=R2 steps=1
+REPORT id=R2
+FILTER sort=id
+ROLLBACK id=R1 steps=5
+REPORT id=R1
+EXIT

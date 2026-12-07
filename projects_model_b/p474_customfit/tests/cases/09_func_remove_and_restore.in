@@ -1,0 +1,14 @@
+REGISTER user=rmA level=2 goal=strength days=3 minutes=45 equipment=bodyweight adherence=60
+REGISTER user=rmB level=3 goal=endurance days=4 minutes=55 equipment=basic adherence=70
+REGISTER user=rmC level=4 goal=mobility days=5 minutes=70 equipment=gym adherence=80
+GENERATE user=rmA
+GENERATE user=rmB
+GENERATE user=rmC
+REMOVE user=rmB
+REPORT user=rmB
+FILTER sort=load order=desc
+LEADERBOARD metric=weekly top=5
+REMOVE user=rmA
+ROLLBACK steps=1
+FILTER sort=id
+EXIT

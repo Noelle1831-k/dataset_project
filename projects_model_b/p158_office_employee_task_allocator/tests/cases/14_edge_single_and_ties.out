@@ -1,0 +1,27 @@
+OK REGISTER emp=A skill=50 capacity=10
+OK REGISTER emp=B skill=50 capacity=10
+ERR NOT_FOUND
+OK ADD task=Q1 skill=50 effort=4 priority=2
+OK ADD task=Q2 skill=50 effort=4 priority=2
+OK ADD task=Q3 skill=20 effort=2 priority=2
+OK ADD task=Q4 skill=20 effort=2 priority=2
+ASSIGN task=Q1 emp=A load=4/10
+ASSIGN task=Q2 emp=B load=4/10
+ASSIGN task=Q3 emp=A load=6/10
+ASSIGN task=Q4 emp=B load=6/10
+AUTO assigned=4 skipped=0
+FILTER count=0
+ROW task=Q3 emp=A status=ACTIVE progress=0 skill=20 effort=2 priority=2
+ROW task=Q4 emp=B status=ACTIVE progress=0 skill=20 effort=2 priority=2
+ROW task=Q1 emp=A status=ACTIVE progress=0 skill=50 effort=4 priority=2
+ROW task=Q2 emp=B status=ACTIVE progress=0 skill=50 effort=4 priority=2
+FILTER count=4
+ROW task=Q2 emp=B status=ACTIVE progress=0 skill=50 effort=4 priority=2
+ROW task=Q3 emp=A status=ACTIVE progress=0 skill=20 effort=2 priority=2
+FILTER count=2
+REPORT employees=2 tasks=4 open=0 active=4 complete=0
+UTIL bps=6000
+SKILL_MEAN x100=5000
+LOAD_MEDIAN x100=600
+EFFORT_P90 x100=400
+OUTLIERS count=0

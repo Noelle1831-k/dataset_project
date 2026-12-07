@@ -1,0 +1,18 @@
+REGISTER id=one notes=C4,E4,G4
+REGISTER id=two notes=A3,C4,E4,A4
+ANALYZE id=one
+ANALYZE id=two
+UPDATE id=one notes=G3,B3,D4,G4
+ANALYZE id=one
+FILTER mode=major
+ROLLBACK steps=2
+FILTER mode=major
+UPDATE id=one notes=F4,A4,C5
+ANALYZE id=one
+REMOVE id=two
+LEADERBOARD n=5
+ROLLBACK steps=2
+REGISTER id=three notes=D4,F#4,A4
+ANALYZE id=three
+LEADERBOARD n=3
+EXIT

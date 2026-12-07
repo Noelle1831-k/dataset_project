@@ -1,0 +1,31 @@
+OK REGISTERED rmA
+OK REGISTERED rmB
+OK REGISTERED rmC
+OK PLAN P0001 user=rmA sessions=3 rest=4 weekly=135 load=45
+DAY 1 min=45 load=17 E04+E01
+DAY 2 min=45 load=15 E03+E04
+DAY 3 min=45 load=13 E02+E03
+OK PLAN P0002 user=rmB sessions=4 rest=3 weekly=220 load=83
+DAY 1 min=55 load=22 E11+E08
+DAY 2 min=55 load=20 E06+E05
+DAY 3 min=55 load=19 E08+E14
+DAY 4 min=55 load=22 E05+E11
+OK PLAN P0003 user=rmC sessions=5 rest=2 weekly=350 load=119
+DAY 1 min=70 load=20 E12+E13+E16+E03
+DAY 2 min=70 load=26 E03+E08+E12+E13
+DAY 3 min=70 load=24 E13+E16+E03+E08
+DAY 4 min=70 load=24 E08+E12+E13+E16
+DAY 5 min=70 load=25 E16+E03+E08+E12
+OK REMOVED rmB
+ERR NOT_FOUND
+OK FILTER count=2
+FILTER id=rmC level=4 goal=mobility days=5 minutes=70 equipment=gym adherence=80 plan=P0003 state=ACTIVE
+FILTER id=rmA level=2 goal=strength days=3 minutes=45 equipment=bodyweight adherence=60 plan=P0001 state=ACTIVE
+OK LEADERBOARD metric=weekly count=2
+RANK 1 id=rmC value=350
+RANK 2 id=rmA value=135
+OK REMOVED rmA
+OK ROLLBACK steps=1 users=2
+OK FILTER count=2
+FILTER id=rmA level=2 goal=strength days=3 minutes=45 equipment=bodyweight adherence=60 plan=P0001 state=ACTIVE
+FILTER id=rmC level=4 goal=mobility days=5 minutes=70 equipment=gym adherence=80 plan=P0003 state=ACTIVE

@@ -1,0 +1,11 @@
+REGISTER user=bo level=3 goal=endurance days=4 minutes=50 equipment=basic
+REGISTER user=cy level=1 goal=mobility days=2 minutes=25 equipment=bodyweight adherence=30
+GENERATE user=bo
+UPDATE user=cy adherence=70
+LEADERBOARD metric=weekly top=3
+FILTER sort=id
+REMOVE user=bo
+ROLLBACK steps=1
+REPORT user=bo
+QUIT
+REPORT user=cy

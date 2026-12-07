@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p354_medical_patient_recovery_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two registrations, milestones, report, filter and board."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full workflow with hold/active toggle and board refresh."
+    },
+    {
+      "id": "03_func_kinds",
+      "tag": "functional",
+      "in_file": "cases/03_func_kinds.in",
+      "out_file": "cases/03_func_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three milestone kinds and their weights."
+    },
+    {
+      "id": "04_func_states",
+      "tag": "functional",
+      "in_file": "cases/04_func_states.in",
+      "out_file": "cases/04_func_states.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status transitions, idempotent update error, terminal lock."
+    },
+    {
+      "id": "05_func_trends",
+      "tag": "functional",
+      "in_file": "cases/05_func_trends.in",
+      "out_file": "cases/05_func_trends.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rising, falling, flat, single and empty trend branches."
+    },
+    {
+      "id": "06_func_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_filters.in",
+      "out_file": "cases/06_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status, plan, kind, min_score and limit predicates."
+    },
+    {
+      "id": "07_func_sorting",
+      "tag": "functional",
+      "in_file": "cases/07_func_sorting.in",
+      "out_file": "cases/07_func_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie ordering by id, name and score with limits."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ranking, tie-break by id, discharged entry."
+    },
+    {
+      "id": "09_func_rollback_patient",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_patient.in",
+      "out_file": "cases/09_func_rollback_patient.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Patient-scoped multi-step rollback and replay."
+    },
+    {
+      "id": "10_func_cross",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross.in",
+      "out_file": "cases/10_func_cross.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command chain with global rollback then scoped rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty registry queries and missing id."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score cap, min_score 999/1000 and steps=99 sweep."
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, oversized and malformed extremes."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single patient, board beyond size and duplicate-name ties."
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT terminates the stream before trailing garbage."
+    },
+    {
+      "id": "16_cf_branches",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_branches.in",
+      "out_file": "cases/16_cf_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating transitions, guarded filters and rollback branches."
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, vocabulary, range and unknown-verb errors."
+    },
+    {
+      "id": "18_err_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_recovery.in",
+      "out_file": "cases/18_err_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every error followed by a valid recovery command."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "14 patients and ~500 deterministic chained commands."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "18 churn cycles mixing create, update, rollback and queries."
+    }
+  ]
+}

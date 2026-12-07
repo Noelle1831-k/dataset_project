@@ -1,0 +1,27 @@
+REGISTER id=lp-00 cat=politics sent=-6 reads=1000 shares=0
+UPDATE id=lp-00 sent=-20 reads=2500
+FILTER minheat=0 order=id
+BADTOKEN
+REGISTER id=lp-01 cat=business sent=-5 reads=1400 shares=30
+REGISTER id=lp-02 cat=tech sent=-4 reads=1800 shares=60
+REGISTER id=lp-03 cat=sports sent=-3 reads=2200 shares=90
+UPDATE id=lp-03 sent=-8 reads=2800
+REGISTER id=lp-04 cat=science sent=-2 reads=2600 shares=120
+FILTER minheat=800 order=id
+REGISTER id=lp-05 cat=culture sent=-1 reads=3000 shares=150
+BADTOKEN
+REGISTER id=lp-06 cat=politics sent=0 reads=3400 shares=180
+UPDATE id=lp-06 sent=4 reads=3100
+REGISTER id=lp-07 cat=business sent=1 reads=3800 shares=210
+REGISTER id=lp-08 cat=tech sent=2 reads=4200 shares=240
+FILTER minheat=1600 order=id
+REGISTER id=lp-09 cat=sports sent=3 reads=4600 shares=270
+UPDATE id=lp-09 sent=16 reads=3400
+REGISTER id=lp-10 cat=science sent=4 reads=5000 shares=300
+BADTOKEN
+REGISTER id=lp-11 cat=culture sent=5 reads=5400 shares=330
+REPORT
+LEADERBOARD k=6
+ROLLBACK n=2
+FILTER limit=3
+EXIT

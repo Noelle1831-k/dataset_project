@@ -1,0 +1,26 @@
+REPORT employees=0 tasks=0 open=0 active=0 complete=0
+UTIL bps=0
+SKILL_MEAN x100=0
+LOAD_MEDIAN x100=0
+EFFORT_P90 x100=0
+OUTLIERS count=0
+OK REGISTER emp=A skill=60 capacity=20
+OK REGISTER emp=B skill=90 capacity=10
+OK REGISTER emp=C skill=50 capacity=30
+OK REGISTER emp=D skill=70 capacity=8
+OK ADD task=T1 skill=40 effort=5 priority=1
+OK ADD task=T2 skill=40 effort=3 priority=2
+OK ADD task=T3 skill=40 effort=8 priority=3
+OK ADD task=T4 skill=40 effort=2 priority=4
+OK ADD task=T5 skill=40 effort=4 priority=5
+OK ASSIGN task=T1 emp=A load=5/20
+OK ASSIGN task=T2 emp=B load=3/10
+OK ASSIGN task=T3 emp=C load=8/30
+OK ASSIGN task=T4 emp=D load=2/8
+OK PROGRESS task=T4 progress=100 status=COMPLETE
+REPORT employees=4 tasks=5 open=1 active=3 complete=1
+UTIL bps=2352
+SKILL_MEAN x100=6750
+LOAD_MEDIAN x100=400
+EFFORT_P90 x100=500
+OUTLIERS count=1

@@ -1,0 +1,28 @@
+REGISTER id=T1 verb=hablar lang=es group=ar stem=habl irregular=0
+CONJUGATE id=T1 tense=PRESENT person=3
+CONJUGATE id=T1 tense=PRESENT person=6
+SEARCH mode=view id=T1
+REGISTER id=T2 verb=beber lang=es group=er stem=beb irregular=0
+CONJUGATE id=T2 tense=PRESENT person=4
+UPDATE id=T2 field=irregular value=1
+CONJUGATE id=T2 tense=PRESENT person=1
+SEARCH mode=view id=T2
+REGISTER id=T3 verb=partir lang=es group=ir stem=part irregular=0
+CONJUGATE id=T3 tense=PRESENT person=6
+CONJUGATE id=T3 tense=PRESENT person=6
+CONJUGATE id=T3 tense=PRESENT person=6
+CONJUGATE id=T3 tense=PRESENT person=6
+UPDATE id=T3 field=irregular value=1
+CONJUGATE id=T3 tense=PRESENT person=6
+SEARCH mode=view id=T3
+REGISTER id=T4 verb=parler lang=fr group=er stem=parl irregular=1
+CONJUGATE id=T4 tense=PRESENT person=3
+CONJUGATE id=T4 tense=PRESENT person=3
+UPDATE id=T4 field=irregular value=0
+CONJUGATE id=T4 tense=PRESENT person=3
+SEARCH mode=view id=T4
+SEARCH mode=filter min_score=400
+SEARCH mode=filter min_score=395
+SEARCH mode=rank k=4
+REPORT
+EXIT

@@ -1,0 +1,13 @@
+REGISTER id=a notes=C4,E4,G4
+REGISTER id=b notes=D4,F#4,A4
+ANALYZE id=a
+UPDATE id=b notes=A3,C4,E4,A4
+ANALYZE id=b
+REMOVE id=a
+ROLLBACK steps=3
+FILTER
+LEADERBOARD n=5
+ROLLBACK steps=4
+FILTER
+REGISTER id=c notes=G3,B3,D4
+EXIT

@@ -1,0 +1,22 @@
+OK REGISTERED ra
+OK REGISTERED rb
+OK PLAN P0001 user=ra sessions=3 rest=4 weekly=120 load=43
+DAY 1 min=40 load=15 E03+E04
+DAY 2 min=40 load=13 E02+E03
+DAY 3 min=40 load=15 E01+E02
+OK UPDATED rb fields=1
+OK ROLLBACK steps=1 users=2
+OK FILTER count=2
+FILTER id=ra level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=0 plan=P0001 state=ACTIVE
+FILTER id=rb level=3 goal=endurance days=4 minutes=50 equipment=basic adherence=0 plan=none state=NONE
+OK ROLLBACK steps=2 users=1
+OK FILTER count=1
+FILTER id=ra level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=0 plan=none state=NONE
+ERR RANGE
+OK REGISTERED rc
+OK PLAN P0001 user=rc sessions=2 rest=5 weekly=50 load=21
+DAY 1 min=25 load=14 E03+E08
+DAY 2 min=25 load=7 E13+E16
+OK ROLLBACK steps=2 users=1
+OK FILTER count=1
+FILTER id=ra level=2 goal=strength days=3 minutes=40 equipment=bodyweight adherence=0 plan=none state=NONE

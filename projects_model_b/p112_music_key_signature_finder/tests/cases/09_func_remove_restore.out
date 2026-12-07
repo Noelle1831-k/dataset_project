@@ -1,0 +1,16 @@
+OK REGISTER id=keep notes=3
+OK REGISTER id=gone notes=3
+OK ANALYZE id=keep key=F:major signature=1f confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK ANALYZE id=gone key=E:major signature=4s confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK REMOVE id=gone
+OK FILTER count=1 ids=keep avg_bp=6000 median_bp=6000 p90_bp=6000 outliers=0
+OK ROLLBACK steps=1 revision=4 active=2
+OK FILTER count=2 ids=gone,keep avg_bp=6000 median_bp=6000 p90_bp=6000 outliers=0
+OK LEADERBOARD count=2
+ROW rank=1 id=gone key=E:major signature=4s confidence_bp=6000 notes=3
+ROW rank=2 id=keep key=F:major signature=1f confidence_bp=6000 notes=3
+OK REMOVE id=gone
+ERR NOT_FOUND id=gone
+OK ROLLBACK steps=1 revision=4 active=2
+OK REMOVE id=keep
+OK FILTER count=1 ids=gone avg_bp=6000 median_bp=6000 p90_bp=6000 outliers=0

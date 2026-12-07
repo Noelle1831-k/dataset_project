@@ -1,0 +1,13 @@
+REGISTER id=n1 book=work title=a words=10 tags=alpha
+REGISTER id=n2 book=work title=b words=20
+UPDATE id=n1 words=30
+ARCHIVE id=n2
+UPDATE id=n2 words=40
+FILTER sort=id
+ROLLBACK n=2
+FILTER sort=id
+ROLLBACK n=1
+FILTER sort=id
+ROLLBACK n=99
+LEADERBOARD k=3
+EXIT

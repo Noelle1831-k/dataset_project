@@ -1,0 +1,20 @@
+OK SPECIES sid=a rarity=2
+OK SPECIES sid=b rarity=3
+OK OBSERVE oid=b1 points=1
+OK OBSERVE oid=b2 points=1
+OK OBSERVE oid=b3 points=7
+OK UPDATE oid=b1 points=4
+OK REMOVE oid=b2
+OK REPORT species=1 observations=2 units=6 points=11 mean_conf_bp=9500 median_conf=95 p90_conf=100 rare_obs=0 top_habitat=forest
+OK ROLLBACK undone=2 depth=5
+OK REPORT species=2 observations=3 units=7 points=9 mean_conf_bp=6000 median_conf=60 p90_conf=90 rare_obs=0 top_habitat=forest
+OK LEADERBOARD count=2
+RANK pos=1 sid=a name=a points=8 observations=2
+RANK pos=2 sid=b name=b points=1 observations=1
+OK ROLLBACK undone=1 depth=4
+OK REPORT species=2 observations=2 units=3 points=2 mean_conf_bp=4500 median_conf=45 p90_conf=60 rare_obs=0 top_habitat=forest
+OK ROLLBACK undone=2 depth=2
+OK REPORT species=0 observations=0 units=0 points=0 mean_conf_bp=0 median_conf=0 p90_conf=0 rare_obs=0 top_habitat=none
+ERR BAD_ARG
+ERR RANGE
+OK REPORT species=0 observations=0 units=0 points=0 mean_conf_bp=0 median_conf=0 p90_conf=0 rare_obs=0 top_habitat=none

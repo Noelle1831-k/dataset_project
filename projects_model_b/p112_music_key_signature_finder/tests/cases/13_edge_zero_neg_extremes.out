@@ -1,0 +1,15 @@
+OK REGISTER id=chrom notes=13
+OK ANALYZE id=chrom key=C:major signature=0 confidence_bp=2736 notes=13 unique=7 tonic_hits=2
+OK REGISTER id=single notes=1
+OK ANALYZE id=single key=C:major signature=0 confidence_bp=4782 notes=1 unique=1 tonic_hits=1
+OK REGISTER id=hi notes=1
+OK ANALYZE id=hi key=B:minor signature=2s confidence_bp=4782 notes=1 unique=1 tonic_hits=1
+ERR ARG
+ERR RANGE steps=999
+OK ROLLBACK steps=1 revision=5 active=3
+OK FILTER count=2 ids=chrom,single avg_bp=3759 median_bp=3759 p90_bp=4782 outliers=0
+OK LEADERBOARD count=2
+ROW rank=1 id=single key=C:major signature=0 confidence_bp=4782 notes=1
+ROW rank=2 id=chrom key=C:major signature=0 confidence_bp=2736 notes=13
+ERR ARG
+OK FILTER count=2 ids=chrom,single avg_bp=3759 median_bp=3759 p90_bp=4782 outliers=0

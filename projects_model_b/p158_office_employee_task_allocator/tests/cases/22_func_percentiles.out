@@ -1,0 +1,29 @@
+OK REGISTER emp=E1 skill=40 capacity=12
+OK REGISTER emp=E2 skill=50 capacity=12
+OK REGISTER emp=E3 skill=60 capacity=12
+OK REGISTER emp=E4 skill=70 capacity=20
+OK ADD task=P1 skill=10 effort=1 priority=1
+OK ADD task=P2 skill=10 effort=2 priority=2
+OK ADD task=P3 skill=10 effort=3 priority=3
+OK ADD task=P4 skill=10 effort=4 priority=4
+OK ADD task=P5 skill=10 effort=5 priority=5
+OK ADD task=P6 skill=10 effort=6 priority=1
+OK ASSIGN task=P1 emp=E1 load=1/12
+OK ASSIGN task=P2 emp=E2 load=2/12
+OK ASSIGN task=P3 emp=E3 load=3/12
+OK ASSIGN task=P4 emp=E4 load=4/20
+REPORT employees=4 tasks=6 open=2 active=4 complete=0
+UTIL bps=1785
+SKILL_MEAN x100=5500
+LOAD_MEDIAN x100=250
+EFFORT_P90 x100=500
+OUTLIERS count=1
+OK ADD task=P7 skill=10 effort=8 priority=2
+OK ASSIGN task=P7 emp=E4 load=12/20
+OK PROGRESS task=P1 progress=100 status=COMPLETE
+REPORT employees=4 tasks=7 open=2 active=4 complete=1
+UTIL bps=3035
+SKILL_MEAN x100=5500
+LOAD_MEDIAN x100=250
+EFFORT_P90 x100=600
+OUTLIERS count=1

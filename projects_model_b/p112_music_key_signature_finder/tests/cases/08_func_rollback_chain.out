@@ -1,0 +1,13 @@
+OK REGISTER id=a notes=3
+OK REGISTER id=b notes=3
+OK ANALYZE id=a key=C:major signature=0 confidence_bp=6000 notes=3 unique=3 tonic_hits=1
+OK UPDATE id=b notes=4
+OK ANALYZE id=b key=A:minor signature=0 confidence_bp=7317 notes=4 unique=3 tonic_hits=2
+OK REMOVE id=a
+OK ROLLBACK steps=3 revision=3 active=2
+OK FILTER count=1 ids=a avg_bp=6000 median_bp=6000 p90_bp=6000 outliers=0
+OK LEADERBOARD count=1
+ROW rank=1 id=a key=C:major signature=0 confidence_bp=6000 notes=3
+ERR RANGE steps=4
+OK FILTER count=1 ids=a avg_bp=6000 median_bp=6000 p90_bp=6000 outliers=0
+OK REGISTER id=c notes=3

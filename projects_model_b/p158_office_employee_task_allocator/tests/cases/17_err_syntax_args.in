@@ -1,0 +1,19 @@
+REGISTER emp=E1 name=Ann skill=80 capacity=20
+BOGUS
+register emp=E2 name=Bob skill=50 capacity=10
+REGISTER emp=E3 name=Eve skill=50 capacity=10 extra=1
+REGISTER emp=E3 name=Eve skill=50
+REGISTER emp= name=Eve skill=50 capacity=10
+REGISTER emp=E3 name=Eve skill=abc capacity=10
+REGISTER emp=E3 name=Eve skill=50 capacity=10=20
+REGISTER =E4 name=Ned skill=50 capacity=10
+ADD task=T1 title=Deck skill=50 effort=2 priority=1 junk=1
+ASSIGN task=T1
+PROGRESS task=T1
+REGISTER emp=E4 name=Ned skill=50 capacity=10
+FILTER sort=bogus
+FILTER status=OPEN extra=1
+ROLLBACK
+REMOVE
+REMOVE emp=E4 task=T1
+FILTER

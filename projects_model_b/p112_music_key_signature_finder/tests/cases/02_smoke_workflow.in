@@ -1,0 +1,12 @@
+REGISTER id=one notes=G3,A3,B3,D4,E4,G4
+REGISTER id=two notes=D4,F#4,A4,C#5,E5
+ANALYZE id=one
+ANALYZE id=two
+FILTER key=G
+LEADERBOARD n=2
+UPDATE id=one notes=D4,E4,F#4,A4
+ANALYZE id=one
+ROLLBACK steps=2
+REMOVE id=two
+FILTER mode=minor
+QUIT

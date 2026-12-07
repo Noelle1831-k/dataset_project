@@ -1,0 +1,23 @@
+REGISTER emp=E1 name=Name1 skill=40 capacity=8
+REGISTER emp=E2 name=Name2 skill=50 capacity=12
+REGISTER emp=E3 name=Name3 skill=60 capacity=16
+REGISTER emp=E4 name=Name4 skill=70 capacity=20
+REGISTER emp=E5 name=Name5 skill=80 capacity=24
+ADD task=A1 title=Aaa skill=30 effort=2 priority=2
+ADD task=A2 title=Bbb skill=50 effort=5 priority=4
+ADD task=A3 title=Ccc skill=60 effort=3 priority=1
+ADD task=A4 title=Ddd skill=70 effort=6 priority=5
+ADD task=A5 title=Eee skill=40 effort=1 priority=3
+ASSIGN task=A2 emp=E1
+ASSIGN task=A3 emp=E2
+ASSIGN task=A4 emp=E3
+ASSIGN task=A1 emp=E4
+PROGRESS task=A4 delta=100
+FILTER status=ALL sort=skill order=desc limit=3
+FILTER sort=effort order=asc limit=2
+FILTER sort=priority order=desc
+FILTER sort=progress order=desc
+FILTER sort=emp order=asc
+FILTER sort=name limit=4
+FILTER status=COMPLETE
+FILTER limit=0

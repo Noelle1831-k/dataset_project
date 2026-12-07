@@ -1,0 +1,16 @@
+REGISTER id=L1 verb=hablar lang=es group=ar stem=habl irregular=0
+REGISTER id=L2 verb=beber lang=es group=er stem=beb irregular=1
+REGISTER id=L3 verb=partir lang=es group=ir stem=part irregular=0
+REGISTER id=L4 verb=parler lang=fr group=er stem=parl irregular=0
+CONJUGATE id=L1 tense=PRESENT person=3
+CONJUGATE id=L2 tense=PRESENT person=6
+CONJUGATE id=L3 tense=PAST person=1
+CONJUGATE id=L4 tense=PRESENT person=2
+SEARCH mode=filter lang=es min_score=75
+SEARCH mode=filter group=ar
+SEARCH mode=filter lang=fr irregular=0
+SEARCH mode=rank k=1 group=er
+REPORT
+ROLLBACK
+REPORT
+EXIT
