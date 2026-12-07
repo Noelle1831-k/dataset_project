@@ -1,0 +1,20 @@
+OK REGISTER id=scan total=800 status=MEDIUM density=8750
+OK REGISTER id=emit total=330 status=SMALL density=9090
+RESULT count=2 shown=2
+ROW id=emit lang=OTHER loc=300 comments=20 blanks=10 deps=1 total=330 density=9090
+ROW id=scan lang=OTHER loc=700 comments=70 blanks=30 deps=3 total=800 density=8750
+OK UPDATE id=scan field=comments value=200 status=MEDIUM
+RESULT count=2 shown=2
+ROW id=scan lang=OTHER loc=700 comments=200 blanks=30 deps=3 total=930 density=7526
+ROW id=emit lang=OTHER loc=300 comments=20 blanks=10 deps=1 total=330 density=9090
+OK REMOVE id=emit remaining=1
+OK ROLLBACK applied=2 journal=2
+OK UPDATE id=emit field=deps value=5 status=SMALL
+RESULT count=2 shown=2
+ROW id=scan lang=OTHER loc=700 comments=70 blanks=30 deps=3 total=800 density=8750
+ROW id=emit lang=OTHER loc=300 comments=20 blanks=10 deps=5 total=330 density=9090
+SUMMARY modules=2 loc=1000 total=1130 density=8849
+TYPES EMPTY=0 SMALL=1 MEDIUM=1 LARGE=0
+MEDIAN loc=500 deps=4
+P90 loc=700 deps=5
+TOP id=scan loc=700 total=800

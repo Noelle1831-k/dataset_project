@@ -1,0 +1,17 @@
+REGISTER A1 OK weapon=iron armor=chain rank=2 score=0 coins=300
+REGISTER B2 OK weapon=steel armor=plate rank=1 score=0 coins=300
+CRAFT A1 OK slot=weapon tier=4 cost=300 coins=0
+HUNT A1 WIN monster=M003 attack=129 threat=110 gain=520 score=520 coins=260 hunts=1 rank=2
+HUNT B2 LOSS monster=M005 attack=118 threat=210 gain=21 score=21 coins=310 hunts=1 rank=1
+FILTER count=2
+M001 zone=forest threat=40 reward=180
+M002 zone=forest threat=75 reward=340
+LEADERBOARD count=2
+1 A1 score=520 hunts=1 rank=2
+2 B2 score=21 hunts=1 rank=1
+REPORT hunters=2 hunts_total=2 score_total=541 mean=270 median=270 p90=520 outliers=0
+ROLLBACK A1 OK steps=1 removed=1 weapon=crystal armor=chain rank=2 hunts=0 score=0 coins=0
+LEADERBOARD count=2
+1 B2 score=21 hunts=1 rank=1
+2 A1 score=0 hunts=0 rank=2
+REPORT hunters=2 hunts_total=1 score_total=21 mean=21 median=21 p90=21 outliers=0

@@ -1,0 +1,10 @@
+REGISTER id=a lang=C loc=100 comments=10 blanks=5 deps=1
+REGISTER id=b lang=PY loc=20 comments=2 blanks=1 deps=0
+UPDATE id=a field=loc value=600
+REMOVE id=b
+FILTER sort=loc order=desc limit=4
+ROLLBACK steps=2
+FILTER sort=loc order=desc limit=4
+ROLLBACK steps=2
+REPORT
+EXIT

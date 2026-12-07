@@ -1,0 +1,13 @@
+REGISTER p0 Zero 0 5
+REGISTER p1 One 25 10
+REGISTER p2 Two 50 15
+REGISTER p3 Three 75 20
+REGISTER p4 Four 100 25
+SCHEDULE p4 0
+SCHEDULE p2 100
+FILTER priority>=50 sort=priority order=desc limit=2
+FILTER priority<=25 sort=duration order=desc
+FILTER status=PENDING scheduled=no sort=id order=desc limit=3
+FILTER status=ACTIVE
+FILTER scheduled=yes sort=start
+EXIT

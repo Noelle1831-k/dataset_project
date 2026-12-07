@@ -1,0 +1,13 @@
+OK QUERY count=0
+ERR SYNTAX
+OK REGISTER id=c1 total=1
+OK UPDATE id=c1 status=OPEN rev=2
+ERR NOT_FOUND
+ROW id=c1 league=prem status=OPEN prob=5910 edge=1910
+OK QUERY count=1
+OK REPORT matches=1 open=1 void=0 settled=0 avg_home=5910 median_edge=1910 p90_edge=1910 outliers=0 top=c1
+OK ROLLBACK steps=1 total=1
+ROW id=c1 league=prem status=OPEN prob=5420 edge=1420
+OK QUERY count=1
+OK EVAL id=c1 home=5420 draw=2480 away=2100 pick=HOME edge=1420 stake=10
+OK EXIT

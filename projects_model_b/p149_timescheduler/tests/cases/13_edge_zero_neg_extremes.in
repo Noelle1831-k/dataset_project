@@ -1,0 +1,15 @@
+REGISTER bad0 Neg  -1 10
+REGISTER bad1 Zero 10 0
+REGISTER bad2 Huge 101 10
+SCHEDULE bad0 -1
+SCHEDULE bad0 1440
+REGISTER ok Valid 1 1
+SCHEDULE ok 0
+UPDATE ok priority -1
+UPDATE ok priority 101
+UPDATE ok duration 0
+FILTER priority>=-1
+FILTER limit=0
+LEADERBOARD 0
+REPORT
+EXIT

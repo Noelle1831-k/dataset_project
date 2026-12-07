@@ -1,0 +1,13 @@
+REGISTER id=dup lang=C loc=100 comments=10 blanks=5 deps=1
+REGISTER id=dup lang=PY loc=200 comments=20 blanks=10 deps=2
+UPDATE id=missing field=loc value=5
+REMOVE id=missing
+UPDATE id=dup field=loc value=-5
+UPDATE id=dup field=loc value=1000001
+REGISTER id=dup lang=XX loc=1 comments=0 blanks=0 deps=0
+REGISTER id=bad! lang=C loc=1 comments=0 blanks=0 deps=0
+REGISTER id=ok lang=CPP loc=300 comments=30 blanks=15 deps=3
+FILTER lang=CPP limit=3
+ROLLBACK steps=1
+REPORT
+EXIT

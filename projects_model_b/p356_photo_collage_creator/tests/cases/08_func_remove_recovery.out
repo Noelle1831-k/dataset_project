@@ -1,0 +1,19 @@
+OK CREATE EDIT 250 250 7
+OK PLACE EDIT one x=0 y=0 w=30 h=30 rotation=0 border=0
+OK PLACE EDIT two x=40 y=0 w=30 h=30 rotation=0 border=0
+OK PLACE EDIT three x=80 y=0 w=30 h=30 rotation=0 border=0
+OK REMOVE EDIT two
+COUNT 2
+ITEM one x=0 y=0 w=30 h=30 rotation=0 border=0 area=900
+ITEM three x=80 y=0 w=30 h=30 rotation=0 border=0 area=900
+OK ROLLBACK EDIT steps=1 images=3
+OK REMOVE EDIT three
+COUNT 2
+ITEM one x=0 y=0 w=30 h=30 rotation=0 border=0 area=900
+ITEM two x=40 y=0 w=30 h=30 rotation=0 border=0 area=900
+OK ROLLBACK EDIT steps=1 images=3
+COUNT 3
+ITEM one x=0 y=0 w=30 h=30 rotation=0 border=0 area=900
+ITEM three x=80 y=0 w=30 h=30 rotation=0 border=0 area=900
+ITEM two x=40 y=0 w=30 h=30 rotation=0 border=0 area=900
+REPORT EDIT images=3 area=2700 coverage_bp=432 overlap=0 mean_area=900 median_area=900 p90_area=900 outliers=0 score=432 bg=7

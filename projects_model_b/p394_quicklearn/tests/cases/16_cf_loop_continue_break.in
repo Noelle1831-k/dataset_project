@@ -1,0 +1,13 @@
+REGISTER id=l1 title=Loop_One category=loop level=1 minutes=10 rating=1000 format=guide
+
+REGISTER id=l2 title=Loop_Two category=loop level=2 minutes=20 rating=2000 format=guide
+BADARG
+UPDATE id=l1 level=3
+FILTER category=loop max_minutes=10
+UPDATE id=l2 minutes=25
+FILTER category=loop
+LEADERBOARD top=1
+UPDATE id=l1 format=summary
+FILTER format=guide
+REPORT
+EXIT

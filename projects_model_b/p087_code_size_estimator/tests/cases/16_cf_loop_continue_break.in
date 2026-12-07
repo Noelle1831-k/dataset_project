@@ -1,0 +1,12 @@
+REGISTER id=l1 lang=C loc=10 comments=1 blanks=1 deps=0
+
+   
+UPDATE id=l1 field=comments value=2
+FILTER lang=C min_loc=0 max_loc=100 sort=loc order=desc limit=1
+
+FILTER lang=PY limit=2
+REPORT
+REGISTER id=l2 lang=PY loc=200 comments=20 blanks=10 deps=2
+FILTER lang=PY sort=id order=asc limit=2
+QUIT
+REPORT

@@ -1,0 +1,9 @@
+REGISTER id=keep lang=RS loc=640 comments=100 blanks=20 deps=2
+REGISTER id=drop lang=TS loc=1200 comments=300 blanks=100 deps=6
+REGISTER id=tiny lang=C loc=12 comments=4 blanks=2 deps=1
+REMOVE id=drop
+FILTER lang=ANY sort=id order=asc limit=10
+REPORT
+REMOVE id=tiny
+FILTER lang=C min_loc=0 max_loc=1000000 sort=loc order=asc limit=2
+EXIT

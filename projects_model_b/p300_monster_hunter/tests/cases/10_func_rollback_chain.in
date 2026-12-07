@@ -1,0 +1,18 @@
+REGISTER id=H1 weapon=bone armor=leather rank=0
+REGISTER id=H2 weapon=iron armor=chain rank=0
+HUNT id=H1 monster=M001 tactic=strike
+HUNT id=H2 monster=M002 tactic=trap
+CRAFT id=H1 slot=weapon tier=2
+CRAFT id=H2 slot=armor tier=3
+HUNT id=H1 monster=M002 tactic=strike
+HUNT id=H2 monster=M003 tactic=trap
+REPORT
+ROLLBACK id=H1 steps=2
+REPORT id=H1
+REPORT id=H2
+HUNT id=H1 monster=M001 tactic=ambush
+ROLLBACK id=H2 steps=2
+REPORT
+LEADERBOARD top=2
+EXIT
+

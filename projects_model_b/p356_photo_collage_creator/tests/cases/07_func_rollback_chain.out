@@ -1,0 +1,14 @@
+OK CREATE REWIND 400 300 5
+OK PLACE REWIND a x=0 y=0 w=50 h=50 rotation=0 border=0
+OK PLACE REWIND b x=60 y=0 w=50 h=50 rotation=0 border=0
+OK ADJUST REWIND a w=80
+OK ADJUST REWIND b border=4
+OK REMOVE REWIND a
+COUNT 1
+ITEM b x=60 y=0 w=50 h=50 rotation=0 border=4 area=2500
+OK ROLLBACK REWIND steps=2 images=2
+COUNT 2
+ITEM a x=0 y=0 w=80 h=50 rotation=0 border=0 area=4000
+ITEM b x=60 y=0 w=50 h=50 rotation=0 border=0 area=2500
+ERR STATE
+REPORT REWIND images=2 area=6500 coverage_bp=541 overlap=1000 mean_area=3250 median_area=2500 p90_area=2500 outliers=0 score=375 bg=5

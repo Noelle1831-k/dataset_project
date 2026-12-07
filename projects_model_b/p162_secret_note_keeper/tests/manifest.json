@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p162_secret_note_keeper",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add and inspect one note"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD then undo and report"
+    },
+    {
+      "id": "03_func_add_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_show.in",
+      "out_file": "cases/03_func_add_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple inserts and payload rendering"
+    },
+    {
+      "id": "04_func_edit_revisions",
+      "tag": "functional",
+      "in_file": "cases/04_func_edit_revisions.in",
+      "out_file": "cases/04_func_edit_revisions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Revision increments across two edits"
+    },
+    {
+      "id": "05_func_delete_lookup",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_lookup.in",
+      "out_file": "cases/05_func_delete_lookup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete visibility and restoration"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo chain restores then removes"
+    },
+    {
+      "id": "07_func_find_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_find_filters.in",
+      "out_file": "cases/07_func_find_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Notebook and priority predicates"
+    },
+    {
+      "id": "08_func_find_sorting_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_find_sorting_ties.in",
+      "out_file": "cases/08_func_find_sorting_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All sort modes and tie breakers"
+    },
+    {
+      "id": "09_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_stats.in",
+      "out_file": "cases/09_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean and median over odd and even counts"
+    },
+    {
+      "id": "10_func_notebook_isolation",
+      "tag": "functional",
+      "in_file": "cases/10_func_notebook_isolation.in",
+      "out_file": "cases/10_func_notebook_isolation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Notebook isolation and global ranking"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty state, blank lines and empty undo"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact priority threshold sweeps"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negatives, extremes and range guards"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single note lifecycle and repeated keys"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed exit, early stop and ignored tail"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated guards, filtered loops and limits"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad commands, arity, numbers and selectors"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "610 randomized stateful commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/edit/remove/undo/query cycles"
+    }
+  ]
+}

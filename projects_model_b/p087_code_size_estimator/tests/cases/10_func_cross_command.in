@@ -1,0 +1,11 @@
+REGISTER id=scan lang=OTHER loc=700 comments=70 blanks=30 deps=3
+REGISTER id=emit lang=OTHER loc=300 comments=20 blanks=10 deps=1
+FILTER lang=OTHER sort=density order=desc limit=2
+UPDATE id=scan field=comments value=200
+FILTER lang=OTHER sort=density order=asc limit=2
+REMOVE id=emit
+ROLLBACK steps=2
+UPDATE id=emit field=deps value=5
+FILTER sort=total order=desc limit=2
+REPORT
+EXIT

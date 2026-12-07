@@ -1,0 +1,11 @@
+OK REGISTER id=a total=1
+OK REGISTER id=b total=2
+OK REMOVE id=a total=1
+ERR NOT_FOUND
+ROW id=b league=prem status=OPEN prob=4300 edge=300
+OK QUERY count=1
+OK ROLLBACK steps=1 total=2
+ROW id=a league=prem status=OPEN prob=5350 edge=1350
+ROW id=b league=prem status=OPEN prob=4300 edge=300
+OK QUERY count=2
+OK EXIT

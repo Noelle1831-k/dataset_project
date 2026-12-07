@@ -1,0 +1,11 @@
+QUERY
+BOGUS a=1
+REGISTER id=c1 league=prem home=a away=b hr=61 ar=49 ho=250 do=330 ao=280
+UPDATE id=c1 hr=75
+UPDATE id=ghost hr=5
+QUERY sort=edge limit=1
+QUERY mode=report
+ROLLBACK steps=1
+QUERY
+EVAL id=c1 stake=10
+EXIT

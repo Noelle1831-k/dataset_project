@@ -1,0 +1,13 @@
+ROLLBACK
+REGISTER id=d1 title=Domain category=err level=3 minutes=30 rating=7000 format=guide
+REGISTER id=d1 title=Duplicate category=err level=3 minutes=30 rating=7000 format=guide
+UPDATE id=absent rating=9000
+REMOVE id=absent
+UPDATE id=d1 rating=10001
+UPDATE id=d1 format=audio
+REMOVE id=d1
+ROLLBACK steps=1
+FILTER id=d1
+UPDATE id=d1 rating=8000
+REPORT
+EXIT

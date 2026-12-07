@@ -1,0 +1,14 @@
+OK ADD id=s1 seq=1
+OK LOG id=s1 spent=50 focus=10000
+OK DONE id=s1 at=3 score=10000
+OK ADD id=s2 seq=4
+OK LOG id=s2 spent=50 focus=10000
+OK DONE id=s2 at=6 score=10000
+OK ADD id=s3 seq=7
+OK LOG id=s3 spent=100 focus=2000
+OK DONE id=s3 at=9 score=3100
+ALERT LOW score=3100
+TASK id=s1 cat=DEEP status=done est=100 spent=50 due=100 done_at=3 score=10000
+TASK id=s2 cat=DEEP status=done est=100 spent=50 due=1 done_at=6 score=10000
+TASK id=s3 cat=DEEP status=done est=10 spent=100 due=9 done_at=9 score=3100
+TOTAL matched=3 shown=3

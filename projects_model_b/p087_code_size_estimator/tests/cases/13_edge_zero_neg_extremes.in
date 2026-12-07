@@ -1,0 +1,10 @@
+REGISTER id=zero lang=C loc=0 comments=0 blanks=0 deps=0
+REGISTER id=huge lang=OTHER loc=1000000 comments=1000000 blanks=1000000 deps=1000000
+UPDATE id=huge field=deps value=0
+UPDATE id=huge field=comments value=0
+FILTER sort=total order=desc limit=5
+REPORT
+UPDATE id=zero field=loc value=-1
+UPDATE id=zero field=loc value=1000001
+ROLLBACK steps=0
+EXIT

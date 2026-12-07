@@ -1,0 +1,25 @@
+OK REGISTER S1 domain=physics instrument=telescope
+OK REGISTER S2 domain=physics instrument=telescope
+OK REGISTER S3 domain=physics instrument=telescope
+OK REGISTER S4 domain=chemistry instrument=reactor
+OK REGISTER S5 domain=chemistry instrument=reactor
+OK REGISTER S6 domain=biology instrument=microscope
+OK MEASURE S1 n=1 median=-900
+OK MEASURE S1 n=2 median=-900
+OK MEASURE S3 n=1 median=5
+OK MEASURE S3 n=2 median=5
+OK MEASURE S4 n=1 median=7
+OK MEASURE S4 n=2 median=7
+ALERT S4 score=7113 class=nominal
+OK MEASURE S4 n=3 median=8
+OK MEASURE S4 n=4 median=8
+OK MEASURE S4 n=5 median=9
+STATS sessions=6 trials=9 mean=4516 median=4500 p90=5833 outliers=2
+DOMAIN physics=3 chemistry=2 biology=1
+SCAN 3
+S S3 physics 6800 5 2
+S S2 physics 5000 0 0
+S S1 physics 800 -900 2
+SCAN 2
+S S4 chemistry 4500 9 5
+S S5 chemistry 4166 0 0

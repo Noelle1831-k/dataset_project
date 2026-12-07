@@ -1,0 +1,18 @@
+REGISTER H1 OK weapon=bone armor=leather rank=0 score=0 coins=300
+REGISTER H2 OK weapon=iron armor=chain rank=0 score=0 coins=300
+HUNT H1 WIN monster=M001 attack=54 threat=40 gain=180 score=180 coins=390 hunts=1 rank=0
+HUNT H2 WIN monster=M002 attack=81 threat=75 gain=340 score=340 coins=470 hunts=1 rank=0
+CRAFT H1 OK slot=weapon tier=2 cost=150 coins=240
+CRAFT H2 OK slot=armor tier=3 cost=150 coins=320
+HUNT H1 LOSS monster=M002 attack=68 threat=75 gain=7 score=187 coins=243 hunts=2 rank=0
+HUNT H2 LOSS monster=M003 attack=88 threat=110 gain=11 score=351 coins=325 hunts=2 rank=0
+REPORT hunters=2 hunts_total=4 score_total=538 mean=134 median=95 p90=340 outliers=1
+ROLLBACK H1 OK steps=2 removed=2 weapon=bone armor=leather rank=0 hunts=1 score=180 coins=390
+REPORT H1 OK weapon=bone armor=leather rank=0 hunts=1 score=180 coins=390 mean=180 median=180 p90=180 outliers=0
+REPORT H2 OK weapon=iron armor=plate rank=0 hunts=2 score=351 coins=325 mean=175 median=175 p90=340 outliers=0
+HUNT H1 WIN monster=M001 attack=66 threat=40 gain=180 score=360 coins=480 hunts=2 rank=0
+ROLLBACK H2 OK steps=2 removed=2 weapon=iron armor=chain rank=0 hunts=1 score=340 coins=470
+REPORT hunters=2 hunts_total=3 score_total=700 mean=233 median=180 p90=340 outliers=0
+LEADERBOARD count=2
+1 H1 score=360 hunts=2 rank=0
+2 H2 score=340 hunts=1 rank=0

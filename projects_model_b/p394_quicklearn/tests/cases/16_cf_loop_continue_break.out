@@ -1,0 +1,16 @@
+OK REGISTER id=l1 score=5000 total=1
+OK REGISTER id=l2 score=6950 total=2
+ERR SYNTAX
+OK UPDATE id=l1 score=6000 total=2
+OK FILTER count=1
+ITEM id=l1 score=6000 title=Loop_One category=loop level=3 minutes=10 rating=1000 format=guide
+OK UPDATE id=l2 score=6925 total=2
+OK FILTER count=2
+ITEM id=l2 score=6925 title=Loop_Two category=loop level=2 minutes=25 rating=2000 format=guide
+ITEM id=l1 score=6000 title=Loop_One category=loop level=3 minutes=10 rating=1000 format=guide
+OK LEADERBOARD count=1
+RANK rank=1 id=l2 score=6925
+OK UPDATE id=l1 score=6075 total=2
+OK FILTER count=1
+ITEM id=l2 score=6925 title=Loop_Two category=loop level=2 minutes=25 rating=2000 format=guide
+OK REPORT total=2 categories=1 mean_rating=1500 median_rating=1500 p90_rating=2000 mean_score=6500

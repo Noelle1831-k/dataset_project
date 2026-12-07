@@ -1,0 +1,14 @@
+OK REGISTER B1 domain=biology instrument=microscope
+OK REGISTER B2 domain=chemistry instrument=reactor
+OK MEASURE B1 n=1 median=5
+OK MEASURE B1 n=2 median=-5
+OK MEASURE B2 n=1 median=40
+SCAN 1
+S B1 biology 5600 -5 2
+SCAN 1
+S B2 chemistry 6033 40 1
+STATS sessions=2 trials=3 mean=5816 median=5600 p90=5600 outliers=0
+DOMAIN physics=0 chemistry=1 biology=1
+RANK 2
+R 1 B2 6033 7400
+R 2 B1 5600 6000

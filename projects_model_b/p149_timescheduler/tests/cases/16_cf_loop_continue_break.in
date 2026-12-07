@@ -1,0 +1,14 @@
+
+REGISTER loop A 1 1
+NOPE
+UPDATE missing priority 5
+REGISTER loop A 1 1
+FILTER scheduled=no
+SCHEDULE loop 0
+FILTER scheduled=yes
+FILTER limit=0
+UPDATE loop status ACTIVE
+UPDATE loop status DONE
+FILTER status=DONE
+LEADERBOARD 1
+QUIT

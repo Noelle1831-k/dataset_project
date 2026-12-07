@@ -1,0 +1,14 @@
+OK ADD id=a seq=1
+OK LOG id=a spent=25 focus=9000
+OK DONE id=a at=3 score=10000
+OK ADD id=b seq=4
+OK LOG id=b spent=80 focus=6000
+TASK id=a cat=ADMIN status=done est=40 spent=25 due=10 done_at=3 score=10000
+TASK id=b cat=REVIEW status=open est=60 spent=80 due=20 done_at=0 score=0
+TOTAL matched=2 shown=2
+REPORT n=1 mean=10000 median=10000 p90=10000 best=10000 worst=10000 util=16000 ontime=1 focus=9000
+CAT cat=ADMIN n=1 mean=10000 util=16000
+OK ROLLBACK steps=1 seq=4
+TASK id=a cat=ADMIN status=done est=40 spent=25 due=10 done_at=3 score=10000
+TASK id=b cat=REVIEW status=open est=60 spent=0 due=20 done_at=0 score=0
+TOTAL matched=2 shown=2

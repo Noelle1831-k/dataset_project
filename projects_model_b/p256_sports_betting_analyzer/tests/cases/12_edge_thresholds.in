@@ -1,0 +1,9 @@
+REGISTER id=lo league=prem home=a away=b hr=0 ar=100 ho=101 do=1000 ao=101
+REGISTER id=hi league=prem home=c away=d hr=100 ar=0 ho=1000 do=101 ao=1000
+EVAL id=lo stake=0
+UPDATE id=hi hr=100 ar=0 ho=1000 do=101 ao=1000
+EVAL id=hi stake=100000
+QUERY sort=prob limit=1
+QUERY mode=board league=prem k=1
+UPDATE id=hi stake=1
+EXIT

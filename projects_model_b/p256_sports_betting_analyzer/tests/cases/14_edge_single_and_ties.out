@@ -1,0 +1,14 @@
+OK REGISTER id=t2 total=1
+OK REGISTER id=t1 total=2
+OK REGISTER id=t3 total=3
+ROW id=t1 league=prem status=OPEN prob=5000 edge=1000
+ROW id=t2 league=prem status=OPEN prob=5000 edge=1000
+ROW id=t3 league=prem status=OPEN prob=5000 edge=1000
+OK QUERY count=3
+ROW rank=1 id=t1 edge=1000 prob=5000
+ROW rank=2 id=t2 edge=1000 prob=5000
+ROW rank=3 id=t3 edge=1000 prob=5000
+OK QUERY count=3
+OK ROLLBACK steps=1 total=2
+OK REPORT matches=2 open=2 void=0 settled=0 avg_home=5000 median_edge=1000 p90_edge=1000 outliers=0 top=t1
+OK EXIT

@@ -1,0 +1,16 @@
+ADD id=a1 cat=DEEP est=10
+
+ADD id=a1 cat=DEEP est=10 due=2 extra=1
+ADD id=a1 cat=UNKNOWN est=10 due=2
+ADD id=bad!id cat=DEEP est=10 due=2
+ADD id=a1 cat=DEEP est=abc due=2
+LOG id=a1 min=30 focus=20000
+
+ROLLBACK n=x
+FILTER sort=magic
+FILTER status=weird
+
+HELP
+ADD id=a1 cat=DEEP est=10 due=2
+LOG id=a1 min=5
+EXIT
