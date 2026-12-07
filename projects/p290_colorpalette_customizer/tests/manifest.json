@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p290_colorpalette_customizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create a palette, add two swatches, rank and report statistics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-palette workflow exercising every state transition."
+    },
+    {
+      "id": "03_func_create_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_add.in",
+      "out_file": "cases/03_func_create_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential swatch insertion and complete ordering."
+    },
+    {
+      "id": "04_func_adjust",
+      "tag": "functional",
+      "in_file": "cases/04_func_adjust.in",
+      "out_file": "cases/04_func_adjust.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Saturation, brightness and contrast deltas in both directions."
+    },
+    {
+      "id": "05_func_mix_gradient",
+      "tag": "functional",
+      "in_file": "cases/05_func_mix_gradient.in",
+      "out_file": "cases/05_func_mix_gradient.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer channel gradients across multiple percentages."
+    },
+    {
+      "id": "06_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_replay.in",
+      "out_file": "cases/06_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested history replay and new mutations after rollback."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic luminance ordering and index tie-breaks."
+    },
+    {
+      "id": "08_func_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats.in",
+      "out_file": "cases/08_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate channel, luminance and uniqueness statistics."
+    },
+    {
+      "id": "09_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filter.in",
+      "out_file": "cases/09_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Luminance range scans at inclusive boundaries."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-palette state and history affecting independent palettes."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact k, luminance and reversed-boundary sweeps."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero channels and maximal negative and positive adjustments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entry operations, duplicate rejection and equal-luminance ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Argument guards return early while later valid commands still run."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated range scans and state mutation across filtered loops."
+    },
+    {
+      "id": "17_cf_guard_shortcircuit",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guard_shortcircuit.in",
+      "out_file": "cases/17_cf_guard_shortcircuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short-circuit guards with boundary percentages and undo chains."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed identifiers, colors, integers and command arity with recovery."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-range indices, deltas, percentages, filters and empty undo recovery."
+    },
+    {
+      "id": "20_err_recovery_deep",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_recovery_deep.in",
+      "out_file": "cases/20_err_recovery_deep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep alternating failure and successful mutation recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Eight-hundred deterministic mixed commands across three palettes."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, adjust, mix, rank, stats, invalid probes and undo churn."
+    }
+  ]
+}

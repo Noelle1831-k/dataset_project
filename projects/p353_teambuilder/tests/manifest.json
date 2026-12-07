@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p353_teambuilder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, two scouts, list, stats, top-k, quit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scout, train, two matches, stats, undo, history"
+    },
+    {
+      "id": "03_func_scout_train",
+      "tag": "functional",
+      "in_file": "cases/03_func_scout_train.in",
+      "out_file": "cases/03_func_scout_train.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "training curve, capped athlete still pays fee"
+    },
+    {
+      "id": "04_func_cut_refund",
+      "tag": "functional",
+      "in_file": "cases/04_func_cut_refund.in",
+      "out_file": "cases/04_func_cut_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "floor refunds, id reuse after cut, zero-cost cut"
+    },
+    {
+      "id": "05_func_match_win",
+      "tag": "functional",
+      "in_file": "cases/05_func_match_win.in",
+      "out_file": "cases/05_func_match_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "strong attack beats weak defence and pays win reward"
+    },
+    {
+      "id": "06_func_match_loss",
+      "tag": "functional",
+      "in_file": "cases/06_func_match_loss.in",
+      "out_file": "cases/06_func_match_loss.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty attack and weak defence lose to strong opponent"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stacked undo restores budget, tick, roster and log"
+    },
+    {
+      "id": "08_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_tiebreak.in",
+      "out_file": "cases/08_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rating ties break by skill then ascending id"
+    },
+    {
+      "id": "09_func_filters_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_filters_stats.in",
+      "out_file": "cases/09_func_filters_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every role filter plus even and odd median sweeps"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budget flows across scout/train/match/cut then undo"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin exits cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact budget equality, unit caps, 75-point gain knee"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero cost/skill, negative args, exact maxima"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one-athlete squad, identical ties, undo of a tie"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses return early and QUIT stops the loop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "continue in role scans, break on capped training"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, casing, bad names and bogus subcommands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity, duplicate, budget, missing id then recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "680 deterministic mixed operations on a capped squad"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add/update/del/undo/query churn"
+    }
+  ]
+}

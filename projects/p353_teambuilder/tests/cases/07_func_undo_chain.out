@@ -1,0 +1,22 @@
+OK INIT budget=900
+OK SCOUT 21 budget=800
+OK SCOUT 22 budget=680
+OK TRAIN 21 skill=54 cost=10
+OK MATCH ours=1 theirs=3 result=LOSS points=0 budget=675
+OK CUT 22 refund=48
+OK UNDO CUT 22
+OK UNDO MATCH 60/60
+OK UNDO TRAIN 21
+STATS budget=680 tick=2 roster=2 wins=0 draws=0 losses=0 points=0 mean_skill=42 median_skill=42 top_skill=44 spent=220
+ATHLETE 21 P21 MID 100 40 0
+ATHLETE 22 P22 MID 120 44 0
+END 2
+LOG 1 1 SCOUT 21
+LOG 2 2 SCOUT 22
+END 2
+OK UNDO SCOUT 22
+OK UNDO SCOUT 21
+ERR UNDO
+STATS budget=900 tick=0 roster=0 wins=0 draws=0 losses=0 points=0 mean_skill=0 median_skill=0 top_skill=0 spent=0
+OK INIT budget=50
+ERR UNDO

@@ -1,0 +1,20 @@
+OK SUITE exp 3 -2 2
+OK ADD C1
+OK ADD C2
+OK ADD C3
+BEGIN CSV exp
+C3,ERR,5000,-2 -1 0,5413
+C1,UNIT,900,1 2 3,230
+C2,EDGE,100,-2 0 2,5689
+END CSV 3
+BEGIN JSON exp
+{"id":"C3","kind":"ERR","weight":5000,"args":[-2,-1,0],"expected":5413}
+{"id":"C1","kind":"UNIT","weight":900,"args":[1,2,3],"expected":230}
+{"id":"C2","kind":"EDGE","weight":100,"args":[-2,0,2],"expected":5689}
+END JSON 3
+OK SUITE blank 1 0 0
+BEGIN CSV blank
+END CSV 0
+BEGIN JSON blank
+END JSON 0
+ERR MODE

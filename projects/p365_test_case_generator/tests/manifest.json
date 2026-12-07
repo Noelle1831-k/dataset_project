@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p365_test_case_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create a suite, insert two cases, list and aggregate"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "generate, rank, mutate, undo and export"
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full add/update/delete lifecycle with duplicate delete"
+    },
+    {
+      "id": "04_func_gen_coverage",
+      "tag": "functional",
+      "in_file": "cases/04_func_gen_coverage.in",
+      "out_file": "cases/04_func_gen_coverage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "batch generation for all four kinds and coverage bp"
+    },
+    {
+      "id": "05_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_tiebreak.in",
+      "out_file": "cases/05_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal weights order by numeric case id"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained undo, history exhaustion and re-add"
+    },
+    {
+      "id": "07_func_find_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_find_filters.in",
+      "out_file": "cases/07_func_find_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "predicate filters across kinds and weights"
+    },
+    {
+      "id": "08_func_export_formats",
+      "tag": "functional",
+      "in_file": "cases/08_func_export_formats.in",
+      "out_file": "cases/08_func_export_formats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CSV/JSON export including empty suite and bad mode"
+    },
+    {
+      "id": "09_func_multi_suite",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_suite.in",
+      "out_file": "cases/09_func_multi_suite.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "independent suites with different arity and domains"
+    },
+    {
+      "id": "10_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_median.in",
+      "out_file": "cases/10_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean and median for even and odd counts"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank/whitespace-only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "weight, domain, generator-count and top-k thresholds"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "extreme signed args and zero domain handling"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-case suite, k beyond size, tie ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard-clause failures and QUIT stops trailing input"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "sorted filtering, early top-k break, repeated generation"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed syntax, arity and argument types"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "invalid kind/weight/id followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "560 deterministic mixed mutations and queries"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "interleaved churn of add/update/delete/undo/query"
+    }
+  ]
+}
