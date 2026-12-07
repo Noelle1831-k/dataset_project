@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p056_farm_life_simulator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization, state display and market listing."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end plant, livestock, harvest and sale workflow."
+    },
+    {
+      "id": "03_func_init_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_state.in",
+      "out_file": "cases/03_func_init_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT reset semantics and pre-init guards."
+    },
+    {
+      "id": "04_func_plant_harvest",
+      "tag": "functional",
+      "in_file": "cases/04_func_plant_harvest.in",
+      "out_file": "cases/04_func_plant_harvest.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All crop catalogs, maturity boundary and harvest yields."
+    },
+    {
+      "id": "05_func_step_seasons",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_seasons.in",
+      "out_file": "cases/05_func_step_seasons.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weather cycling and season advance at day 30."
+    },
+    {
+      "id": "06_func_animals_produce",
+      "tag": "functional",
+      "in_file": "cases/06_func_animals_produce.in",
+      "out_file": "cases/06_func_animals_produce.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Livestock maturity, production intervals and stock sales."
+    },
+    {
+      "id": "07_func_market",
+      "tag": "functional",
+      "in_file": "cases/07_func_market.in",
+      "out_file": "cases/07_func_market.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seasonal and weather market price changes."
+    },
+    {
+      "id": "08_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_rollback.in",
+      "out_file": "cases/08_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo snapshots and inverse state replay."
+    },
+    {
+      "id": "09_func_queries",
+      "tag": "functional",
+      "in_file": "cases/09_func_queries.in",
+      "out_file": "cases/09_func_queries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtered queries across every entity category."
+    },
+    {
+      "id": "10_func_stats_churn",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_churn.in",
+      "out_file": "cases/10_func_stats_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state across harvest, animals and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin exits zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact cash, energy and growth threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and recovery after domain errors."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entities and deterministic ranking ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, early exits and ignored post-QUIT input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop-driven growth, harvest drains and undo continuation."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type, arity and unknown-name validation."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cash, stock and missing-ID errors followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands at scale with valid state transitions."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, grow, harvest, buy, sell, undo and query churn."
+    }
+  ]
+}

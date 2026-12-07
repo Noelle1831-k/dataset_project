@@ -1,0 +1,17 @@
+SETUP bad_id_with_too_many_chars en fr 1000
+SETUP bad$id en fr 1000
+SETUP ok en zz 1000
+SETUP ok en fr abc
+SETUP ok en fr 1.5
+SETUP ok en fr +5
+SETUP ok en fr 1234567890123
+SETUP ok en fr 1000
+ADD ok 0 0 1000
+ADD ok 0 0 1000 |
+ADD ok 0 0 1000 this text is fine
+ADD ok 0 0 1000 abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij 
+ADD ok 0 0 1000 piped|text
+EXPORT ok pdf
+UNDO ok
+STATS ok
+QUIT

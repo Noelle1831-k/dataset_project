@@ -1,0 +1,16 @@
+OK SETUP m1 en fr 30000
+OK SETUP m2 es de 30000
+OK ADD m1 0
+OK ADD m2 0
+OK TRANS m1 0 manual
+OK TRANS m2 0 manual
+OK UNDO m1 TRANS 1
+STATS m1 cues=1 translated=0 coverage_bp=0 chars=3 mean_ms=2000 median_ms=2000 min_start=0 max_end=2000 risk=5
+STATS m2 cues=1 translated=1 coverage_bp=10000 chars=3 mean_ms=2000 median_ms=2000 min_start=0 max_end=2000 risk=0
+OK UNDO m2 TRANS 1
+STATS m1 cues=1 translated=0 coverage_bp=0 chars=3 mean_ms=2000 median_ms=2000 min_start=0 max_end=2000 risk=5
+STATS m2 cues=1 translated=0 coverage_bp=0 chars=4 mean_ms=2000 median_ms=2000 min_start=0 max_end=2000 risk=5
+QUERY m1 1
+0 0 2000 raw one
+QUERY m2 1
+0 0 2000 raw zwei

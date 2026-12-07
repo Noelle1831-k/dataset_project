@@ -1,0 +1,14 @@
+SETUP ext en de 3600000
+SETUP min en es 1
+ADD min 0 0 1 x
+ADD ext 0 0 3600000 full span cue
+ADD ext 1 -5 100 negative start
+ADD ext 2 100 50 reversed
+ADD ext 3 999999999999 100 big start
+ADD ext 4 1234567890123 1234567890123 thirteen digits
+QUERY ext -100 100
+QUERY min 0 1
+STATS ext
+STATS min
+EXPORT min txt
+QUIT

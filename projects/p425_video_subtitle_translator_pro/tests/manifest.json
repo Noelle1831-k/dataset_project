@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p425_video_subtitle_translator_pro",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "setup, three cues, stats and a range query"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full pipeline: manual edit, auto batch, ranking, export, undo"
+    },
+    {
+      "id": "03_func_add_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_crud.in",
+      "out_file": "cases/03_func_add_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate index rejection, delete and re-create"
+    },
+    {
+      "id": "04_func_translate_manual",
+      "tag": "functional",
+      "in_file": "cases/04_func_translate_manual.in",
+      "out_file": "cases/04_func_translate_manual.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "manual status survives AUTO and undo restores status"
+    },
+    {
+      "id": "05_func_auto_machine",
+      "tag": "functional",
+      "in_file": "cases/05_func_auto_machine.in",
+      "out_file": "cases/05_func_auto_machine.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "hash lexicon differs per destination language"
+    },
+    {
+      "id": "06_func_retime_edit",
+      "tag": "functional",
+      "in_file": "cases/06_func_retime_edit.in",
+      "out_file": "cases/06_func_retime_edit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "retiming reorders cue listing by start time"
+    },
+    {
+      "id": "07_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_replay.in",
+      "out_file": "cases/07_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stack unwind across add, edit, trans and delete"
+    },
+    {
+      "id": "08_func_export_formats",
+      "tag": "functional",
+      "in_file": "cases/08_func_export_formats.in",
+      "out_file": "cases/08_func_export_formats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "srt, vtt and txt rendering with millisecond padding"
+    },
+    {
+      "id": "09_func_query_ranges",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_ranges.in",
+      "out_file": "cases/09_func_query_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "closed-interval intersection semantics"
+    },
+    {
+      "id": "10_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_tiebreak.in",
+      "out_file": "cases/10_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal risks break ties by start then index"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stdin yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact reading-budget, zero-length and query endpoints"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, reversed, oversized and 13-digit numbers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single cue workspace with rank/query/undo"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "argument-count guards fall through to a valid session"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "auto skips manual cues and QUIT stops the loop"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "id, language, numeric, text and format failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery and the video cap"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands over three videos"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "220 interleaved add/update/delete/undo/query operations"
+    },
+    {
+      "id": "21_func_multi_video",
+      "tag": "functional",
+      "in_file": "cases/21_func_multi_video.in",
+      "out_file": "cases/21_func_multi_video.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "per-video undo stacks stay independent"
+    },
+    {
+      "id": "22_cf_interleaved_ops",
+      "tag": "control_flow",
+      "in_file": "cases/22_cf_interleaved_ops.in",
+      "out_file": "cases/22_cf_interleaved_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating mutation and inspection phases"
+    }
+  ]
+}

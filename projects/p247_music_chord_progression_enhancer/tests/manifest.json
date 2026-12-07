@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p247_music_chord_progression_enhancer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "load a I-IV-V-I progression, show, analyze and print stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two progressions, extension insert, suggest, rank and undo"
+    },
+    {
+      "id": "03_func_load_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_load_show.in",
+      "out_file": "cases/03_func_load_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "load variants plus SHOW function filters and range scan"
+    },
+    {
+      "id": "04_func_insert_replace",
+      "tag": "functional",
+      "in_file": "cases/04_func_insert_replace.in",
+      "out_file": "cases/04_func_insert_replace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "insert at head/middle/tail then replace chords"
+    },
+    {
+      "id": "05_func_delete_drain",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_drain.in",
+      "out_file": "cases/05_func_delete_drain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete middle/head/tail and drain to empty then refill"
+    },
+    {
+      "id": "06_func_suggest_extensions",
+      "tag": "functional",
+      "in_file": "cases/06_func_suggest_extensions.in",
+      "out_file": "cases/06_func_suggest_extensions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "extension candidates for triads, 7/9 chords and diminished"
+    },
+    {
+      "id": "07_func_suggest_sub_inv",
+      "tag": "functional",
+      "in_file": "cases/07_func_suggest_sub_inv.in",
+      "out_file": "cases/07_func_suggest_sub_inv.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "substitution and inversion candidates across modes and inversions"
+    },
+    {
+      "id": "08_func_analyze_cadence",
+      "tag": "functional",
+      "in_file": "cases/08_func_analyze_cadence.in",
+      "out_file": "cases/08_func_analyze_cadence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "authentic/deceptive/plagal cadence bonuses and tension totals"
+    },
+    {
+      "id": "09_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_tiebreak.in",
+      "out_file": "cases/09_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score ordering with identical scores resolved by ascending id"
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deep undo chain restores every intermediate chord list"
+    },
+    {
+      "id": "11_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_command_state.in",
+      "out_file": "cases/11_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-progression state survives interleaved rank/undo/analyze"
+    },
+    {
+      "id": "12_edge_empty_stdin",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty_stdin.in",
+      "out_file": "cases/12_edge_empty_stdin.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace-only lines ignored, EOF exit"
+    },
+    {
+      "id": "13_edge_position_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_position_thresholds.in",
+      "out_file": "cases/13_edge_position_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact len, len+1, len-1 and zero position sweeps"
+    },
+    {
+      "id": "14_edge_zero_negative_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_negative_extremes.in",
+      "out_file": "cases/14_edge_zero_negative_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative and zero positions, zero/huge rank limits, empty progression"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-chord progressions, equal scores and empty-progression refill"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses, duplicate id exit and QUIT stopping the stream"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter skips (continue), rank cut-off loop and repeated deletes"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and tokenizer syntax errors followed by valid recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain validation errors each followed by successful commands"
+    },
+    {
+      "id": "20_err_capacity_limits",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_capacity_limits.in",
+      "out_file": "cases/20_err_capacity_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "progression count cap, chord cap, duplicate ids and recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed mutations and queries over six progressions"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 interleaved add/del/set/undo/suggest operations with stale positions"
+    },
+    {
+      "id": "23_edge_keys_modes",
+      "tag": "boundary",
+      "in_file": "cases/23_edge_keys_modes.in",
+      "out_file": "cases/23_edge_keys_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every key signature in both modes with mixed extensions"
+    }
+  ]
+}

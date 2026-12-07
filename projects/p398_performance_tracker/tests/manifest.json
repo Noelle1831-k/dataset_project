@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p398_performance_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create three athletes, list, rank, and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, filter, delete, undo, and rank in one workflow."
+    },
+    {
+      "id": "03_func_add_inventory",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_inventory.in",
+      "out_file": "cases/03_func_add_inventory.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-order insertion is normalized by ascending identifier."
+    },
+    {
+      "id": "04_func_metric_updates",
+      "tag": "functional",
+      "in_file": "cases/04_func_metric_updates.in",
+      "out_file": "cases/04_func_metric_updates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every component accepts a state transition and old values are restored by undo."
+    },
+    {
+      "id": "05_func_delete_restore",
+      "tag": "functional",
+      "in_file": "cases/05_func_delete_restore.in",
+      "out_file": "cases/05_func_delete_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion removes rows, undo restores a complete snapshot."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A mixed add, set, and delete chain unwinds exactly in reverse order."
+    },
+    {
+      "id": "07_func_filter_scan",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_scan.in",
+      "out_file": "cases/07_func_filter_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Metric filters use inclusive lower thresholds across all metrics."
+    },
+    {
+      "id": "08_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ties.in",
+      "out_file": "cases/08_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal values break ties by ascending numeric identifier."
+    },
+    {
+      "id": "09_func_stats_distribution",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_distribution.in",
+      "out_file": "cases/09_func_stats_distribution.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count median, floor mean, extrema, and above-75 count are exact."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations and read commands observe one shared state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input produces no output and a clean exit."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 75 and 76 values, inclusive filters, and strict threshold counts."
+    },
+    {
+      "id": "13_edge_zero_negative_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_negative_extremes.in",
+      "out_file": "cases/13_edge_zero_negative_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zeros are valid, negative identifiers and values fail, and recovery continues."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single perfect athlete then empty-state statistics after undo."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates before queued trailing commands."
+    },
+    {
+      "id": "16_cf_loop_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_recovery.in",
+      "out_file": "cases/16_cf_loop_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, unknown commands, errors, and valid work alternate in the loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, tokens, identifiers, names, and numbers recover in place."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicates, missing IDs, ranges, and invalid metrics do not corrupt later state."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred plus commands exercise capacity-safe bulk mutations and scans."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred commands interleave creation, churn, undo, ranking, and stats."
+    }
+  ]
+}

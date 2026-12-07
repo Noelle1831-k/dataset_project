@@ -1,0 +1,15 @@
+OK SETUP u en de 80000
+OK ADD u 0
+OK ADD u 1
+ERR ARGC
+OK TRANS u 0 manual
+OK DEL u 1
+STATS u cues=1 translated=1 coverage_bp=10000 chars=9 mean_ms=1000 median_ms=1000 min_start=0 max_end=1000 risk=0
+OK UNDO u DEL 1
+STATS u cues=2 translated=1 coverage_bp=5000 chars=13 mean_ms=1000 median_ms=1000 min_start=0 max_end=2000 risk=5
+OK UNDO u TRANS 1
+OK UNDO u ADD 1
+OK UNDO u ADD 1
+ERR NO_UNDO
+ERR NO_UNDO
+STATS u cues=0 translated=0 coverage_bp=0 chars=0 mean_ms=0 median_ms=0 min_start=0 max_end=0 risk=0

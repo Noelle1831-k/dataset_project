@@ -1,0 +1,11 @@
+SETUP th en fr 1000
+ADD th 0 0 1000 abcdefghijklmnopqrst
+ADD th 1 0 1000 abcdefghijklmnopqrstu
+ADD th 2 500 500 zero length reject
+ADD th 3 0 1001 beyond reject
+QUERY th 0 0
+QUERY th 1000 1000
+QUERY th 0 1000
+RANK th 2
+STATS th
+QUIT
