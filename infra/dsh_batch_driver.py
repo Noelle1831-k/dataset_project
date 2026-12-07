@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """
-4-Worker DeepSeek Harness (`dsh`) Batch Code-Data Production Dispatcher.
+Ephemeral Single-Task Multi-Worker DeepSeek Harness (`dsh`) Batch Code-Data Dispatcher.
 
-Directly commands 4 concurrent `dsh --profile headless` subagent processes in a
-zero-barrier sliding-window pool over all 500 SRDD tasks.
+Runs up to `--concurrency` (e.g. 8) tasks in parallel using strictly ONE-SHOT
+ephemeral workers (`worker-001` .. `worker-500`):
+  - Every task spawns a brand-new dedicated OS thread + fresh cold-start `dsh --profile headless` process.
+  - Once that single task completes, the worker retires permanently (`workers_retired += 1`),
+    its `dsh` process group is terminated, and it is NEVER reused for any other task.
 
 Key engineering guarantees:
-  1. True 4-worker concurrency (`--concurrency 4`) with zero cross-language barriers.
-  2. Fresh cold-start `dsh --profile headless` process per task (zero context rot!).
+  1. Max `--concurrency` (default 8) parallel tasks via `BoundedSemaphore` with zero cross-language barriers.
+  2. Strict 1-task-per-worker lifecycle: zero worker reuse across tasks, zero context rot.
   3. Byte-identical KV-cache-optimized IMMUTABLE_PREFIX piped via stdin.
   4. Independent post-generation verification via `infra/smoke_runner.py --all-langs --audit-wm`
      (never trusts LLM self-reporting alone!).
-  5. Optional automatic targeted repair pass (`--max-retries 1`) feeding exact failure
-     JSON from `smoke_runner.py` into a fresh `dsh` subagent.
-  6. 100% crash-safe checkpointing (`reports/generation_status.jsonl`), per-task logs
-     (`reports/worker_logs/<task_id>.log`), and real-time `reports/live_progress.json`.
+  5. Optional automatic targeted repair pass (`--max-retries`) feeding exact failure
+     JSON from `smoke_runner.py` into a brand-new cold-start `dsh` invocation.
+  6. 100% crash-safe checkpointing (`--status-file`), per-task logs (`--log-dir`),
+     and real-time progress JSON (`--progress-file`).
 """
 
 from __future__ import annotations
@@ -28,7 +31,6 @@ import subprocess
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -226,6 +228,7 @@ def invoke_dsh_once(
     steps = 0
     cache_read_total = 0
     output_tokens_total = 0
+    session_id = ""
 
     try:
         proc = subprocess.Popen(
@@ -271,13 +274,15 @@ def invoke_dsh_once(
                         try:
                             ev = json.loads(s)
                             et = ev.get("type")
-                            if et == "status" and ev.get("phase") == "step_end":
+                            if et == "session" and ev.get("sessionId"):
+                                session_id = str(ev.get("sessionId"))
+                            elif et == "status" and ev.get("phase") == "step_end":
                                 steps = int(ev.get("step", steps))
                                 usage = ev.get("usage") or {}
                                 cache_read_total += int(usage.get("cacheReadTokens", 0))
                                 output_tokens_total += int(usage.get("outputTokens", 0))
                                 if on_event:
-                                    on_event(steps=steps, last_tool="step_end", cache_read=cache_read_total)
+                                    on_event(steps=steps, last_tool="step_end", cache_read=cache_read_total, session_id=session_id)
                                 if max_steps > 0 and steps >= max_steps:
                                     step_capped = True
                                     lf.write(f"=== DSH MAX_STEPS CAP HIT ({steps} >= {max_steps}) ===\n")
@@ -286,23 +291,26 @@ def invoke_dsh_once(
                                     break
                             elif et == "tool_call":
                                 if on_event:
-                                    on_event(steps=steps + 1, last_tool=str(ev.get("tool", "?")), cache_read=cache_read_total)
+                                    on_event(steps=steps + 1, last_tool=str(ev.get("tool", "?")), cache_read=cache_read_total, session_id=session_id)
                         except json.JSONDecodeError:
                             pass
             proc.wait(timeout=10)
         finally:
             timer.cancel()
+            # Ensure ephemeral process group is completely terminated after single use
+            _kill_proc()
 
         elapsed = round(time.perf_counter() - t0, 2)
         with log_path.open("a", encoding="utf-8") as lf:
             lf.write(
-                f"=== DSH STREAM END (rc={proc.returncode}, timed_out={timed_out}, step_capped={step_capped}, "
+                f"=== DSH STREAM END (rc={proc.returncode}, session={session_id}, timed_out={timed_out}, step_capped={step_capped}, "
                 f"elapsed={elapsed}s, steps={steps}, out_tok={output_tokens_total}, cache_read={cache_read_total}) ===\n"
             )
         return {
             "timed_out": timed_out,
             "step_capped": step_capped,
             "returncode": proc.returncode,
+            "session_id": session_id,
             "elapsed_sec": elapsed,
             "steps": steps,
             "output_tokens": output_tokens_total,
@@ -316,6 +324,7 @@ def invoke_dsh_once(
             "timed_out": timed_out,
             "step_capped": step_capped,
             "returncode": -1,
+            "session_id": session_id,
             "elapsed_sec": elapsed,
             "steps": steps,
             "output_tokens": output_tokens_total,
@@ -324,7 +333,7 @@ def invoke_dsh_once(
 
 
 def process_one_task(
-    worker_slot: int,
+    worker_id: str,
     task: dict[str, Any],
     prefix: str,
     workspace_root: Path,
@@ -350,7 +359,8 @@ def process_one_task(
             "task_id": task_id,
             "category": task.get("category", "Unknown"),
             "status": "PASS",
-            "worker": worker_slot,
+            "worker": worker_id,
+            "session_ids": [],
             "attempts": 0,
             "elapsed_sec": round(time.perf_counter() - t_start, 2),
             "cases_per_lang": pre["cases_per_lang"],
@@ -370,6 +380,7 @@ def process_one_task(
         repair_context = f"Reason: {pre.get('reason')}\nSmoke runner output:\n{gate_json[:3000]}"
 
     attempts = 0
+    session_ids: list[str] = []
     last_gate: dict[str, Any] = {}
     last_dsh: dict[str, Any] = {}
 
@@ -389,6 +400,8 @@ def process_one_task(
             on_event=on_event,
             max_steps=max_steps,
         )
+        if last_dsh.get("session_id"):
+            session_ids.append(str(last_dsh["session_id"]))
         last_gate = run_independent_gate(
             workspace_root, task_id, min_cases, min_primary_files, projects_rel=projects_rel
         )
@@ -397,7 +410,8 @@ def process_one_task(
                 "task_id": task_id,
                 "category": task.get("category", "Unknown"),
                 "status": "PASS",
-                "worker": worker_slot,
+                "worker": worker_id,
+                "session_ids": session_ids,
                 "attempts": attempts,
                 "elapsed_sec": round(time.perf_counter() - t_start, 2),
                 "cases_per_lang": last_gate["cases_per_lang"],
@@ -419,7 +433,8 @@ def process_one_task(
         "task_id": task_id,
         "category": task.get("category", "Unknown"),
         "status": status,
-        "worker": worker_slot,
+        "worker": worker_id,
+        "session_ids": session_ids,
         "attempts": attempts,
         "elapsed_sec": round(time.perf_counter() - t_start, 2),
         "cases_per_lang": last_gate.get("cases_per_lang", 0),
@@ -522,8 +537,8 @@ def main() -> int:
         pending = pending[: args.limit]
 
     print(
-        f"[DSH-DRIVER] total_queue={len(all_tasks)} already_pass={len(already_done)} "
-        f"pending_this_run={len(pending)} concurrency={args.concurrency}",
+        f"[DSH-DRIVER] mode=ephemeral_single_task total_queue={len(all_tasks)} already_pass={len(already_done)} "
+        f"pending_this_run={len(pending)} max_concurrency={args.concurrency}",
         flush=True,
     )
     if not pending:
@@ -533,9 +548,13 @@ def main() -> int:
     lock = threading.Lock()
     git_lock = threading.Lock()
     pending_git_pass: list[str] = []
-    cursor = {"idx": 0}
+    sem = threading.BoundedSemaphore(args.concurrency)
     stats = {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
+        "worker_mode": "ephemeral_single_task",
+        "max_concurrency": args.concurrency,
+        "workers_spawned": 0,
+        "workers_retired": 0,
         "total_queue": len(all_tasks),
         "already_pass_before_run": len(already_done),
         "target_this_run": len(pending),
@@ -564,37 +583,34 @@ def main() -> int:
 
     write_progress()
 
-    def worker_loop(slot_id: int) -> None:
-        while True:
+    def run_ephemeral_worker(worker_id: str, seq: int, task: dict[str, Any]) -> None:
+        """One-shot ephemeral worker: executes strictly ONE task, then retires permanently."""
+        try:
             with lock:
-                if cursor["idx"] >= len(pending):
-                    stats["active_tasks"].pop(f"W{slot_id}", None)
-                    write_progress()
-                    return
-                idx = cursor["idx"]
-                cursor["idx"] += 1
-                task = pending[idx]
-                stats["active_tasks"][f"W{slot_id}"] = {
+                stats["workers_spawned"] += 1
+                stats["active_tasks"][worker_id] = {
                     "task_id": task["task_id"],
-                    "seq": f"{idx + 1}/{len(pending)}",
+                    "seq": f"{seq}/{len(pending)}",
                     "started_at": datetime.now(timezone.utc).isoformat(),
                 }
                 write_progress()
-            print(f"[W{slot_id}] START ({idx + 1}/{len(pending)}) {task['task_id']}", flush=True)
+            print(f"[{worker_id}] SPAWN ({seq}/{len(pending)}) {task['task_id']}", flush=True)
 
-            def _on_ev(steps: int, last_tool: str, cache_read: int) -> None:
+            def _on_ev(steps: int, last_tool: str, cache_read: int, session_id: str = "") -> None:
                 with lock:
-                    cur = stats["active_tasks"].get(f"W{slot_id}")
+                    cur = stats["active_tasks"].get(worker_id)
                     if cur:
                         cur["steps"] = steps
                         cur["last_tool"] = last_tool
                         cur["cache_read_tokens"] = cache_read
+                        if session_id:
+                            cur["session_id"] = session_id
                         write_progress()
 
             res = process_one_task(
-                worker_slot=slot_id,
+                worker_id=worker_id,
                 task=task,
-                prefix=extract_immutable_prefix(prompt_path),
+                prefix=prefix,
                 workspace_root=ws,
                 dsh_bin=args.dsh_bin,
                 patch_path=patch_path,
@@ -613,6 +629,7 @@ def main() -> int:
                 with status_path.open("a", encoding="utf-8") as sf:
                     sf.write(json.dumps(res, ensure_ascii=False) + "\n")
                 stats["completed_this_run"] += 1
+                stats["workers_retired"] += 1
                 if res["status"] == "PASS":
                     stats["pass_this_run"] += 1
                     if args.git_push_every > 0:
@@ -625,10 +642,10 @@ def main() -> int:
                     stats["partial_fail_this_run"] += 1
                 else:
                     stats["error_this_run"] += 1
-                stats["active_tasks"].pop(f"W{slot_id}", None)
+                stats["active_tasks"].pop(worker_id, None)
                 write_progress()
             print(
-                f"[W{slot_id}] DONE  ({stats['completed_this_run']}/{len(pending)}) {res['task_id']} "
+                f"[{worker_id}] RETIRE ({stats['completed_this_run']}/{len(pending)}) {res['task_id']} "
                 f"status={res['status']} elapsed={res['elapsed_sec']}s cases={res['cases_per_lang']} "
                 f"wm_sites={res['wm_sites']} notes={res['notes'][:80]}",
                 flush=True,
@@ -644,11 +661,25 @@ def main() -> int:
                         progress_rel=progress_rel,
                         cohort_label=args.cohort_label,
                     )
+        finally:
+            sem.release()
 
-    with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
-        futs = [pool.submit(worker_loop, slot) for slot in range(args.concurrency)]
-        for fut in as_completed(futs):
-            fut.result()
+    # Dispatch 1 dedicated ephemeral OS thread + 1 fresh dsh process per task, capped at `concurrency` in flight
+    threads: list[threading.Thread] = []
+    for idx, task in enumerate(pending, 1):
+        sem.acquire()
+        worker_id = f"worker-{idx:03d}"
+        t = threading.Thread(
+            target=run_ephemeral_worker,
+            args=(worker_id, idx, task),
+            name=worker_id,
+            daemon=False,
+        )
+        t.start()
+        threads.append(t)
+
+    for t in threads:
+        t.join()
 
     total_pass_final = stats["already_pass_before_run"] + stats["pass_this_run"]
     if args.git_push_every > 0 and pending_git_pass:
