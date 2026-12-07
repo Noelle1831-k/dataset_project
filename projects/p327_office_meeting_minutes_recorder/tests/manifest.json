@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p327_office_meeting_minutes_recorder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One meeting through join, note, ranking and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two meetings, close, list and undo."
+    },
+    {
+      "id": "03_func_crud_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_update.in",
+      "out_file": "cases/03_func_crud_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, read and update meeting titles and dates."
+    },
+    {
+      "id": "04_func_attendees_duplicates",
+      "tag": "functional",
+      "in_file": "cases/04_func_attendees_duplicates.in",
+      "out_file": "cases/04_func_attendees_duplicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Attendee weights feed scores and duplicate names are rejected."
+    },
+    {
+      "id": "05_func_notes_aggregation",
+      "tag": "functional",
+      "in_file": "cases/05_func_notes_aggregation.in",
+      "out_file": "cases/05_func_notes_aggregation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Notes aggregate minutes and duration into ranking scores."
+    },
+    {
+      "id": "06_func_close_and_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_close_and_undo.in",
+      "out_file": "cases/06_func_close_and_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Closing locks a meeting and undo restores the open state."
+    },
+    {
+      "id": "07_func_list_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_filters.in",
+      "out_file": "cases/07_func_list_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "OPEN, CLOSED and ALL filters plus date/id ordering."
+    },
+    {
+      "id": "08_func_top_tiebreaks",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_tiebreaks.in",
+      "out_file": "cases/08_func_top_tiebreaks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "TOP uses score, date ascending and id ascending."
+    },
+    {
+      "id": "09_func_stats_range",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_range.in",
+      "out_file": "cases/09_func_stats_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive date range statistics with floor mean."
+    },
+    {
+      "id": "10_func_cross_command_undo",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_undo.in",
+      "out_file": "cases/10_func_cross_command_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated undo replays across create, join, note and close."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact lower and upper bounds for dates, weights, minutes and duration."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and signed extremes are rejected with recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single meeting and exact score/date/id ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Validation guards reject before mutation and later commands recover."
+    },
+    {
+      "id": "16_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_alternating.in",
+      "out_file": "cases/16_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating invalid and valid branches exercise continue/break paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, numbers, identifiers, words and scopes."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing, duplicate, closed and empty-history errors followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "600 deterministic commands across create, join, note, close and queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Mixed updates, joins, notes, closes, undos, queries and errors."
+    }
+  ]
+}

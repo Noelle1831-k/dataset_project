@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p358_photo_collage_frame_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "canvas, one framed placement, list and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two images, two frames, geom update, rank"
+    },
+    {
+      "id": "03_func_image_registry",
+      "tag": "functional",
+      "in_file": "cases/03_func_image_registry.in",
+      "out_file": "cases/03_func_image_registry.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "image registration incl duplicate and zero id"
+    },
+    {
+      "id": "04_func_frame_borders",
+      "tag": "functional",
+      "in_file": "cases/04_func_frame_borders.in",
+      "out_file": "cases/04_func_frame_borders.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "frame border thickness and matte arithmetic"
+    },
+    {
+      "id": "05_func_place_geom",
+      "tag": "functional",
+      "in_file": "cases/05_func_place_geom.in",
+      "out_file": "cases/05_func_place_geom.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "placement plus geometry updates and bounds"
+    },
+    {
+      "id": "06_func_drop_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_drop_undo.in",
+      "out_file": "cases/06_func_drop_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "drop twice then undo replay"
+    },
+    {
+      "id": "07_func_list_order",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_order.in",
+      "out_file": "cases/07_func_list_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "geometric ordering and pid tie-break"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rank ties, top-k clipping and invalid k"
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate totals, mean, max and min"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo across placement and canvas reset"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact canvas/image/border boundary sweep"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and oversized arguments"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single placement, clipped rank, list of one"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops processing remaining lines"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "invalid lines skipped, recoveries, repeated undo"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and number-format errors only"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "400 interleaved churn commands"
+    },
+    {
+      "id": "21_func_matte_borders",
+      "tag": "functional",
+      "in_file": "cases/21_func_matte_borders.in",
+      "out_file": "cases/21_func_matte_borders.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "matte arithmetic across border widths"
+    },
+    {
+      "id": "22_edge_capacity_limit",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity_limit.in",
+      "out_file": "cases/22_edge_capacity_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "placement capacity limit and stats"
+    }
+  ]
+}

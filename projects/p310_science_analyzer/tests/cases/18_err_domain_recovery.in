@@ -1,0 +1,19 @@
+ADD 1bad metric 5
+ADD ok 1metric 5
+ADD ok metric nope
+ADD ok metric 1000001
+UPDATE absent 7
+DEL absent
+RANK metric -1
+OUTLIERS metric 101
+ADD ok metric 5
+ADD ok metric 6
+UPDATE ok 8
+UNDO
+DEL ok
+UNDO
+LIST metric
+STATS metric
+RANK metric 1
+OUTLIERS metric 2
+REPORT

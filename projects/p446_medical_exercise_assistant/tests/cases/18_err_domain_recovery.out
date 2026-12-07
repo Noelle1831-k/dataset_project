@@ -1,0 +1,21 @@
+ERR NO_HISTORY
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ADD 2601
+ERR EXISTS
+OK PRESCRIBE p 2601
+ERR DUPLICATE
+OK LOG p 2601
+ERR NO_PATIENT
+STATS ex=1 patients=1 prescriptions=1 sessions=1 avg=75
+OK DELETE 2601 1
+STATS ex=0 patients=0 prescriptions=0 sessions=0 avg=0
+OK UNDO DELETE
+RANK 1 2601 Valid 75 50 100 100
+OK ADD 2602
+ERR NOT_FOUND
+STATS ex=2 patients=1 prescriptions=1 sessions=1 avg=75
+OK UNDO ADD
+OK UNDO LOG
+STATS ex=1 patients=1 prescriptions=1 sessions=0 avg=0

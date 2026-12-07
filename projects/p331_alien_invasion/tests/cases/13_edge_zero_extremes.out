@@ -1,0 +1,18 @@
+OK INIT base=100 energy=0 ammo=0 capacity=2
+OK DEPLOY A 1
+ALIEN A 0 100 500 1 1
+END 1
+STATS active=1 kills=0 breaches=0 base=100 energy=0 ammo=0 score=0 mean=100 median=100
+ERR AMMO
+OK ADVANCE breaches=0 active=1 base=100
+STATS active=1 kills=0 breaches=0 base=100 energy=0 ammo=0 score=0 mean=90 median=90
+OK UNDO depth=1
+STATS active=1 kills=0 breaches=0 base=100 energy=0 ammo=0 score=0 mean=100 median=100
+OK INIT base=100 energy=10000 ammo=2 capacity=50
+OK DEPLOY boss 1
+OK FIRE boss KILL 1099
+OK ADVANCE breaches=0 active=0 base=100
+STATS active=0 kills=1 breaches=0 base=100 energy=9500 ammo=1 score=1099 mean=0 median=0
+OK DEPLOY late 1
+OK UNDO depth=3
+STATS active=0 kills=1 breaches=0 base=100 energy=9500 ammo=1 score=1099 mean=0 median=0

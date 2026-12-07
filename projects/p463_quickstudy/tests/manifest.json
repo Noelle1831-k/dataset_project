@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p463_quickstudy",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create summaries, search, rank and summarize."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, plan, undo and recompute statistics."
+    },
+    {
+      "id": "03_func_add_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update.in",
+      "out_file": "cases/03_func_add_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ADD and UPDATE across multiple records."
+    },
+    {
+      "id": "04_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_delete_undo.in",
+      "out_file": "cases/04_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "DELETE followed by exact snapshot restoration."
+    },
+    {
+      "id": "05_func_search_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_search_filter.in",
+      "out_file": "cases/05_func_search_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive title and category search."
+    },
+    {
+      "id": "06_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_top_ranking.in",
+      "out_file": "cases/06_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ranking with a deliberate score tie."
+    },
+    {
+      "id": "07_func_plan_greedy",
+      "tag": "functional",
+      "in_file": "cases/07_func_plan_greedy.in",
+      "out_file": "cases/07_func_plan_greedy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ratio ordering, budget fit and skipped items."
+    },
+    {
+      "id": "08_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_aggregate.in",
+      "out_file": "cases/08_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count median and category aggregation."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State changes shared across all commands."
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A LIFO chain of three distinct undo snapshots."
+    },
+    {
+      "id": "11_func_ties_and_order",
+      "tag": "functional",
+      "in_file": "cases/11_func_ties_and_order.in",
+      "out_file": "cases/11_func_ties_and_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores break ties by ascending ID."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum and maximum numeric thresholds."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative values are rejected safely."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A one-item store at several limits."
+    },
+    {
+      "id": "16_edge_limit_caps",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_limit_caps.in",
+      "out_file": "cases/16_edge_limit_caps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "TOP and PLAN maximum boundaries with empty categories."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard failures, early success and QUIT termination."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty scans, hidden records and later recovery."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, types and surplus arguments."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic mixed workload."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations, undo and queries."
+    }
+  ]
+}
