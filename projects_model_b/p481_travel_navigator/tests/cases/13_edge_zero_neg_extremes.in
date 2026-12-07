@@ -1,0 +1,9 @@
+ADD id=z from=A to=B mode=BUS minutes=0007 km=0001 cost=0 safety=0
+ADD id=neg from=A to=B mode=BUS minutes=-1 km=1 cost=0 safety=50
+ADD id=plus from=A to=B mode=BUS minutes=5 km=1 cost=0 safety=50
+ADD id=huge from=A to=B mode=BUS minutes=999999999999999999999 km=1 cost=0 safety=50
+FILTER sort=cost limit=1
+FILTER max_minutes=0
+ROLLBACK version=999999999
+ROLLBACK version=0
+EXIT

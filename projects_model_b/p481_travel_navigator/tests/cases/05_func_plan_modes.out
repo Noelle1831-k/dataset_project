@@ -1,0 +1,18 @@
+OK ADD id=m1 from=A to=B mode=METRO minutes=8 km=4 cost=120 safety=88
+OK ADD id=m2 from=B to=D mode=BUS minutes=7 km=3 cost=90 safety=74
+OK ADD id=w1 from=A to=C mode=WALK minutes=20 km=2 cost=0 safety=96
+OK ADD id=w2 from=C to=D mode=WALK minutes=15 km=2 cost=0 safety=96
+OK ADD id=t1 from=A to=D mode=TAXI minutes=50 km=22 cost=1600 safety=60
+OK PLAN from=A to=D minutes=15 km=7 cost=210 hops=2
+LEG 1 id=m1 from=A to=B mode=METRO minutes=8 km=4 cost=120 safety=88
+LEG 2 id=m2 from=B to=D mode=BUS minutes=7 km=3 cost=90 safety=74
+STATS count=2 total_minutes=15 total_km=7 total_cost=210 mean_minutes=7 median_minutes=7 p90_minutes=8 min_minutes=7 max_minutes=8
+OK PLAN from=A to=D minutes=35 km=4 cost=0 hops=2
+LEG 1 id=w1 from=A to=C mode=WALK minutes=20 km=2 cost=0 safety=96
+LEG 2 id=w2 from=C to=D mode=WALK minutes=15 km=2 cost=0 safety=96
+STATS count=2 total_minutes=35 total_km=4 total_cost=0 mean_minutes=17 median_minutes=17 p90_minutes=20 min_minutes=15 max_minutes=20
+ERR NO_ROUTE
+OK FILTER matched=1 shown=1
+ROUTE id=m2 from=B to=D mode=BUS minutes=7 km=3 cost=90 safety=74
+STATS count=1 total_minutes=7 total_km=3 total_cost=90 mean_minutes=7 median_minutes=7 p90_minutes=7 min_minutes=7 max_minutes=7
+OK EXIT

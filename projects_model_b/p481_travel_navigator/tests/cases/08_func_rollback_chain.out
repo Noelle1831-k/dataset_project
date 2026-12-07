@@ -1,0 +1,17 @@
+OK ADD id=a from=A to=B mode=BUS minutes=10 km=4 cost=100 safety=80
+OK ADD id=b from=B to=C mode=METRO minutes=8 km=3 cost=90 safety=88
+OK UPDATE id=a from=A to=B mode=BUS minutes=12 km=4 cost=100 safety=80
+OK REMOVE id=b
+OK ADD id=c from=C to=D mode=WALK minutes=9 km=1 cost=0 safety=97
+OK ROLLBACK version=0 count=0
+OK FILTER matched=0 shown=0
+STATS count=0 total_minutes=0 total_km=0 total_cost=0 mean_minutes=0 median_minutes=0 p90_minutes=0 min_minutes=0 max_minutes=0
+ERR VERSION
+OK FILTER matched=0 shown=0
+STATS count=0 total_minutes=0 total_km=0 total_cost=0 mean_minutes=0 median_minutes=0 p90_minutes=0 min_minutes=0 max_minutes=0
+OK ADD id=d from=D to=E mode=BIKE minutes=14 km=3 cost=0 safety=92
+ERR VERSION
+OK FILTER matched=1 shown=1
+ROUTE id=d from=D to=E mode=BIKE minutes=14 km=3 cost=0 safety=92
+STATS count=1 total_minutes=14 total_km=3 total_cost=0 mean_minutes=14 median_minutes=14 p90_minutes=14 min_minutes=14 max_minutes=14
+OK EXIT

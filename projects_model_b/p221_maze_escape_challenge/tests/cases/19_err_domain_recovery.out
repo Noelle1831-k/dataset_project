@@ -1,0 +1,14 @@
+OK INIT run=R1 level=1 budget=100 size=7x8 start=0,0 exit=6,7
+ERR BOUNDS
+ERR WALL
+ERR EMPTY
+OK INIT run=R2 level=1 budget=100 size=7x8 start=0,0 exit=6,7
+OK MOVE run=R2 pos=0,1 tile=FLOOR steps=1 energy=99 status=ACTIVE
+OK UNDO run=R2 reverted=1 pos=0,0 steps=0 energy=100 status=ACTIVE
+OK MOVE run=R2 pos=0,1 tile=FLOOR steps=1 energy=99 status=ACTIVE
+OK SCORE run=R2 value=1458 status=ACTIVE steps=1 energy=99 traps=0
+OK INIT run=R3 level=2 budget=120 size=8x9 start=0,0 exit=7,8
+ERR WALL
+OK INSPECT run=R3 pos=0,0 tile=START steps=0 energy=120 traps=0 status=ACTIVE
+OK STATS runs=3 active=3 escaped=0 exhausted=0 avg_score=1452 median_steps=0 p90_steps=1 outliers=1 top=R3:1475,R2:1458,R1:1425
+BYE

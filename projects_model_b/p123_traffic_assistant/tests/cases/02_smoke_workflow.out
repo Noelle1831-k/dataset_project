@@ -1,0 +1,11 @@
+OK REGISTER id=S1 count=1
+OK REGISTER id=S2 count=2
+OK UPDATE id=S1 flow=400 accidents=1 quality=90 rev=3
+ROUTE cost=106429 hops=2 path=ALPHA>BRAVO>CHARLIE
+MATCH n=2
+SEG id=S1 a=ALPHA b=BRAVO class=HWY length=1000 flow=400 acc=1 quality=90 time=63157
+SEG id=S2 a=BRAVO b=CHARLIE class=ART length=600 flow=0 acc=0 quality=70 time=42352
+OK ROLLBACK steps=1 depth=2 count=2 rev=2
+REPORT count=2 congested=0 total_length=1600 rev=2
+QUALITY mean_bp=8000 median=70 p90=70 spread=20
+FLOW mean=0 max=0 min=0 accidents=0

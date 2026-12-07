@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p108_scheduleplus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two adds, a greedy plan, one inspect and a rollup."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete, remove, plan and undo one step."
+    },
+    {
+      "id": "03_func_add_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_inspect.in",
+      "out_file": "cases/03_func_add_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five adds with default and explicit tags, then lookups."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field plus the three status transitions."
+    },
+    {
+      "id": "05_func_remove_counts",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_counts.in",
+      "out_file": "cases/05_func_remove_counts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removals shift plan packing and remaining counts."
+    },
+    {
+      "id": "06_func_plan_packing",
+      "tag": "functional",
+      "in_file": "cases/06_func_plan_packing.in",
+      "out_file": "cases/06_func_plan_packing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority ordering, cursor gaps, a late start and a done exclusion."
+    },
+    {
+      "id": "07_func_filter_numeric",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_numeric.in",
+      "out_file": "cases/07_func_filter_numeric.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Numeric predicates across eq/ne/lt/le/gt/ge."
+    },
+    {
+      "id": "08_func_filter_text",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_text.in",
+      "out_file": "cases/08_func_filter_text.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status, tag and title predicates over mixed states."
+    },
+    {
+      "id": "09_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_stats.in",
+      "out_file": "cases/09_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even and odd medians, percentile index and outlier detection."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained undos, replay after truncation and a range error."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every query against an empty registry."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary sweeps on pri, dur, start and progress."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed extremes, zero bounds and oversized integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identity tie-breaking on pri, dur and id plus a single-row state."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Immediate QUIT ignores every trailing command."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and padded lines with alternating branches each iteration."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed frames, duplicate keys, unknown key/command, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing and range errors interleaved with valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic commands over a forty-id pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty interleaved create/update/remove/rollback/query cycles."
+    }
+  ]
+}

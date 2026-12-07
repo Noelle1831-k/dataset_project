@@ -1,0 +1,12 @@
+OK REGISTER id=gw kind=gateway score=700 status=active
+OK REGISTER id=hub1 kind=hub score=880 status=active
+OK SCAN id=hub1 severity=4 risk=40 status=active alert=1
+OK SCAN id=gw severity=3 risk=30 status=active alert=0
+OK UPDATE id=gw score=650 status=offline
+OK FILTER count=1
+DEV id=hub1 kind=hub score=880 status=active risk=40 scans=1
+OK REPORT count=2 mode=leaderboard
+RANK pos=1 id=hub1 score=880 risk=40 status=active
+RANK pos=2 id=gw score=650 risk=30 status=offline
+OK ROLLBACK steps=2 remaining=3 devices=2
+OK REPORT count=2 active=2 quarantined=0 offline=0 avg=790 median=790 p90=700 risk=40

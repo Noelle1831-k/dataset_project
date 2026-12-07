@@ -1,0 +1,23 @@
+OK ADD id=x1 from=A to=B mode=WALK minutes=6 km=1 cost=0 safety=90
+OK ADD id=x2 from=B to=C mode=BUS minutes=6 km=4 cost=80 safety=70
+OK ADD id=x3 from=A to=C mode=TAXI minutes=18 km=9 cost=500 safety=60
+OK UPDATE id=x3 from=A to=C mode=TAXI minutes=13 km=9 cost=500 safety=85
+OK PLAN from=A to=C minutes=12 km=5 cost=80 hops=2
+LEG 1 id=x1 from=A to=B mode=WALK minutes=6 km=1 cost=0 safety=90
+LEG 2 id=x2 from=B to=C mode=BUS minutes=6 km=4 cost=80 safety=70
+STATS count=2 total_minutes=12 total_km=5 total_cost=80 mean_minutes=6 median_minutes=6 p90_minutes=6 min_minutes=6 max_minutes=6
+OK REMOVE id=x1
+OK PLAN from=A to=C minutes=13 km=9 cost=500 hops=1
+LEG 1 id=x3 from=A to=C mode=TAXI minutes=13 km=9 cost=500 safety=85
+STATS count=1 total_minutes=13 total_km=9 total_cost=500 mean_minutes=13 median_minutes=13 p90_minutes=13 min_minutes=13 max_minutes=13
+OK ROLLBACK version=3 count=3
+OK UPDATE id=x2 from=B to=C mode=BUS minutes=6 km=5 cost=80 safety=70
+OK PLAN from=A to=C minutes=12 km=6 cost=80 hops=2
+LEG 1 id=x1 from=A to=B mode=WALK minutes=6 km=1 cost=0 safety=90
+LEG 2 id=x2 from=B to=C mode=BUS minutes=6 km=5 cost=80 safety=70
+STATS count=2 total_minutes=12 total_km=6 total_cost=80 mean_minutes=6 median_minutes=6 p90_minutes=6 min_minutes=6 max_minutes=6
+OK FILTER matched=3 shown=2
+ROUTE id=x1 from=A to=B mode=WALK minutes=6 km=1 cost=0 safety=90
+ROUTE id=x2 from=B to=C mode=BUS minutes=6 km=5 cost=80 safety=70
+STATS count=2 total_minutes=12 total_km=6 total_cost=80 mean_minutes=6 median_minutes=6 p90_minutes=6 min_minutes=6 max_minutes=6
+OK EXIT

@@ -1,0 +1,14 @@
+OK ADD id=rd from=A to=D mode=BUS minutes=20 km=5 cost=100 safety=80
+OK ADD id=r2 from=A to=B mode=WALK minutes=10 km=1 cost=0 safety=90
+OK ADD id=r3 from=B to=D mode=WALK minutes=10 km=1 cost=0 safety=90
+OK ADD id=r1 from=A to=C mode=WALK minutes=10 km=2 cost=0 safety=90
+OK ADD id=r4 from=C to=D mode=WALK minutes=10 km=2 cost=0 safety=90
+OK PLAN from=A to=D minutes=20 km=5 cost=100 hops=1
+LEG 1 id=rd from=A to=D mode=BUS minutes=20 km=5 cost=100 safety=80
+STATS count=1 total_minutes=20 total_km=5 total_cost=100 mean_minutes=20 median_minutes=20 p90_minutes=20 min_minutes=20 max_minutes=20
+OK PLAN from=A to=D minutes=20 km=4 cost=0 hops=2
+LEG 1 id=r1 from=A to=C mode=WALK minutes=10 km=2 cost=0 safety=90
+LEG 2 id=r4 from=C to=D mode=WALK minutes=10 km=2 cost=0 safety=90
+STATS count=2 total_minutes=20 total_km=4 total_cost=0 mean_minutes=10 median_minutes=10 p90_minutes=10 min_minutes=10 max_minutes=10
+ERR NO_ROUTE
+OK EXIT

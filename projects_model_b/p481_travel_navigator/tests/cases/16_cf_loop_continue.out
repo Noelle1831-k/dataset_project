@@ -1,0 +1,18 @@
+OK ADD id=c1 from=A to=B mode=BUS minutes=9 km=4 cost=90 safety=80
+ERR COMMAND
+ERR ARG
+OK FILTER matched=1 shown=1
+ROUTE id=c1 from=A to=B mode=BUS minutes=9 km=4 cost=90 safety=80
+STATS count=1 total_minutes=9 total_km=4 total_cost=90 mean_minutes=9 median_minutes=9 p90_minutes=9 min_minutes=9 max_minutes=9
+OK ADD id=c2 from=B to=C mode=WALK minutes=7 km=1 cost=0 safety=95
+ERR BOUNDS
+OK UPDATE id=c1 from=A to=B mode=BUS minutes=10 km=4 cost=90 safety=80
+OK PLAN from=A to=C minutes=17 km=5 cost=90 hops=2
+LEG 1 id=c1 from=A to=B mode=BUS minutes=10 km=4 cost=90 safety=80
+LEG 2 id=c2 from=B to=C mode=WALK minutes=7 km=1 cost=0 safety=95
+STATS count=2 total_minutes=17 total_km=5 total_cost=90 mean_minutes=8 median_minutes=8 p90_minutes=10 min_minutes=7 max_minutes=10
+OK FILTER matched=2 shown=2
+ROUTE id=c1 from=A to=B mode=BUS minutes=10 km=4 cost=90 safety=80
+ROUTE id=c2 from=B to=C mode=WALK minutes=7 km=1 cost=0 safety=95
+STATS count=2 total_minutes=17 total_km=5 total_cost=90 mean_minutes=8 median_minutes=8 p90_minutes=10 min_minutes=7 max_minutes=10
+OK EXIT

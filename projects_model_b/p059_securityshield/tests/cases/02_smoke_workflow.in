@@ -1,0 +1,10 @@
+REGISTER gw gateway 700
+REGISTER hub1 hub 880
+SCAN hub1 4
+SCAN gw 3
+UPDATE gw 650 offline
+FILTER status=active sort=score order=desc limit=2
+REPORT mode=leaderboard top=3
+ROLLBACK 2
+REPORT
+QUIT

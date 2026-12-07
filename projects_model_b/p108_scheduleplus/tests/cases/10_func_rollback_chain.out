@@ -1,0 +1,15 @@
+OK ADD b1 pending
+OK ADD b2 pending
+OK ADD b3 pending
+OK UPDATE b1 done
+OK REMOVE b2 2
+ROLLBACK n=2 tasks=3
+TASK id=b1 title=a dur=10 pri=10 start=0 progress=0 tag=general status=pending
+TASK id=b2 title=b dur=10 pri=20 start=10 progress=0 tag=general status=pending
+OK ADD b4 pending
+ROLLBACK n=3 tasks=1
+REPORT count=1 done=0 active=0 pending=1
+PRI mean=10 median=10 p90=10
+DUR mean=10 median=10 p90=10 outliers=0
+UTIL planned=10 span=10 rate=10000
+ERR RANGE

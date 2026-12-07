@@ -1,0 +1,11 @@
+ADD id=alpha from=A to=B mode=BUS minutes=25 km=12 cost=300 safety=70
+ADD id=beta from=B to=C mode=METRO minutes=15 km=8 cost=250 safety=90
+ADD id=gamma from=A to=C mode=TAXI minutes=40 km=20 cost=900 safety=55
+UPDATE id=alpha minutes=20 km=10 cost=280 safety=75 mode=BIKE
+FILTER sort=minutes
+REMOVE id=beta
+FILTER sort=id
+PLAN from=A to=C
+ROLLBACK version=3
+FILTER sort=minutes
+EXIT

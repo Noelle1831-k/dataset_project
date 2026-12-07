@@ -1,0 +1,447 @@
+OK ADD c00 pending
+OK UPDATE c00 pending
+FILTER 0
+ERR NOT_FOUND
+ROLLBACK n=1 tasks=1
+PLAN 1 1 10000
+SLOT c00 0 1
+REPORT count=1 done=0 active=0 pending=1
+PRI mean=10 median=10 p90=10
+DUR mean=1 median=1 p90=1 outliers=0
+UTIL planned=1 span=1 rate=10000
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 1
+ROW c00 pending 10 1
+OK ADD c02 pending
+OK UPDATE c02 active
+FILTER 1
+ROW c00 pending 10 1
+OK ADD c03 pending
+OK UPDATE c03 active
+FILTER 1
+ROW c00 pending 10 1
+ERR NOT_FOUND
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 0
+OK ADD c05 pending
+OK UPDATE c05 active
+FILTER 0
+ROLLBACK n=1 tasks=6
+OK ADD c06 pending
+OK UPDATE c06 active
+FILTER 2
+ROW c05 pending 15 6
+ROW c00 pending 10 1
+OK REMOVE c01 6
+OK ADD c07 pending
+OK UPDATE c07 active
+FILTER 0
+PLAN 7 55 6181
+SLOT c07 21 29
+SLOT c06 29 36
+SLOT c05 36 42
+SLOT c04 42 47
+SLOT c03 47 51
+SLOT c02 51 54
+SLOT c00 54 55
+REPORT count=7 done=0 active=5 pending=2
+PRI mean=13 median=14 p90=17
+DUR mean=4 median=5 p90=8 outliers=0
+UTIL planned=34 span=29 rate=11724
+OK ADD c08 pending
+OK UPDATE c08 active
+FILTER 6
+ROW c08 active 18 9
+ROW c07 active 17 8
+ROW c06 active 16 7
+ROW c04 active 14 5
+ROW c03 active 13 4
+ROW c02 active 12 3
+ERR DUP_ID
+OK UPDATE c00 active
+FILTER 1
+ROW c05 pending 15 6
+OK REMOVE c04 7
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 0
+ROLLBACK n=2 tasks=7
+ERR DUP_ID
+OK UPDATE c02 active
+FILTER 6
+ROW c08 active 18 9
+ROW c07 active 17 8
+ROW c06 active 16 7
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c03 active
+FILTER 6
+ROW c08 active 18 9
+ROW c07 active 17 8
+ROW c06 active 16 7
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+OK REMOVE c07 6
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 6
+ROW c04 active 23 14
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c05 active
+FILTER 0
+PLAN 7 83 5301
+SLOT c04 39 53
+SLOT c08 53 62
+SLOT c06 62 69
+SLOT c05 69 75
+SLOT c03 75 79
+SLOT c02 79 82
+SLOT c00 82 83
+REPORT count=7 done=0 active=7 pending=0
+PRI mean=15 median=15 p90=23
+DUR mean=6 median=6 p90=14 outliers=1
+UTIL planned=44 span=53 rate=8301
+ERR DUP_ID
+OK UPDATE c06 active
+FILTER 0
+ERR NOT_FOUND
+ROLLBACK n=1 tasks=7
+OK ADD c07 pending
+OK UPDATE c07 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c08 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c00 active
+FILTER 0
+OK REMOVE c04 7
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 8
+ROW c01 active 29 20
+ROW c07 active 26 17
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c02 active
+FILTER 8
+ROW c01 active 29 20
+ROW c07 active 26 17
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ROLLBACK n=3 tasks=7
+ERR DUP_ID
+OK UPDATE c03 active
+FILTER 0
+OK REMOVE c07 6
+PLAN 6 54 5555
+SLOT c08 24 33
+SLOT c06 33 40
+SLOT c05 40 46
+SLOT c03 46 50
+SLOT c02 50 53
+SLOT c00 53 54
+REPORT count=6 done=0 active=6 pending=0
+PRI mean=14 median=14 p90=18
+DUR mean=5 median=5 p90=9 outliers=0
+UTIL planned=30 span=33 rate=9090
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 7
+ROW c04 active 32 23
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c05 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c06 active
+FILTER 0
+ERR NOT_FOUND
+OK ADD c07 pending
+OK UPDATE c07 active
+FILTER 8
+ROW c07 active 35 26
+ROW c04 active 32 23
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ROLLBACK n=3 tasks=7
+ERR DUP_ID
+OK UPDATE c08 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c00 active
+FILTER 0
+OK REMOVE c04 6
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 7
+ROW c01 active 38 29
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+PLAN 7 143 4125
+SLOT c01 84 113
+SLOT c08 113 122
+SLOT c06 122 129
+SLOT c05 129 135
+SLOT c03 135 139
+SLOT c02 139 142
+SLOT c00 142 143
+REPORT count=7 done=0 active=7 pending=0
+PRI mean=17 median=15 p90=38
+DUR mean=8 median=6 p90=29 outliers=1
+UTIL planned=59 span=113 rate=5221
+ERR DUP_ID
+OK UPDATE c02 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c03 active
+FILTER 0
+ERR NOT_FOUND
+ROLLBACK n=3 tasks=7
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 7
+ROW c04 active 41 32
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c05 active
+FILTER 7
+ROW c04 active 41 32
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c06 active
+FILTER 1
+ROW c01 pending 38 29
+OK REMOVE c01 7
+OK ADD c07 pending
+OK UPDATE c07 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c08 active
+FILTER 0
+ROLLBACK n=1 tasks=8
+PLAN 8 199 4874
+SLOT c07 102 137
+SLOT c04 137 169
+SLOT c08 169 178
+SLOT c06 178 185
+SLOT c05 185 191
+SLOT c03 191 195
+SLOT c02 195 198
+SLOT c00 198 199
+REPORT count=8 done=0 active=8 pending=0
+PRI mean=21 median=15 p90=44
+DUR mean=12 median=6 p90=35 outliers=2
+UTIL planned=97 span=137 rate=7080
+ERR DUP_ID
+OK UPDATE c00 active
+FILTER 8
+ROW c07 active 44 35
+ROW c04 active 41 32
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+OK REMOVE c04 7
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c02 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c03 active
+FILTER 0
+OK REMOVE c07 7
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 0
+ROLLBACK n=3 tasks=8
+ERR DUP_ID
+OK UPDATE c05 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c06 active
+FILTER 8
+ROW c01 active 47 38
+ROW c07 active 44 35
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+OK REMOVE c01 7
+PLAN 7 167 3892
+SLOT c07 102 137
+SLOT c08 137 146
+SLOT c06 146 153
+SLOT c05 153 159
+SLOT c03 159 163
+SLOT c02 163 166
+SLOT c00 166 167
+REPORT count=7 done=0 active=7 pending=0
+PRI mean=18 median=15 p90=44
+DUR mean=9 median=6 p90=35 outliers=1
+UTIL planned=65 span=137 rate=4744
+ERR DUP_ID
+OK UPDATE c07 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c08 active
+FILTER 7
+ROW c07 active 44 35
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c00 active
+FILTER 7
+ROW c07 active 44 35
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR NOT_FOUND
+ROLLBACK n=3 tasks=7
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 8
+ROW c01 active 56 7
+ROW c07 active 44 35
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+ERR DUP_ID
+OK UPDATE c02 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c03 active
+FILTER 0
+OK REMOVE c07 7
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 0
+PLAN 8 194 2422
+SLOT c04 147 157
+SLOT c01 157 164
+SLOT c08 164 173
+SLOT c06 173 180
+SLOT c05 180 186
+SLOT c03 186 190
+SLOT c02 190 193
+SLOT c00 193 194
+REPORT count=8 done=0 active=8 pending=0
+PRI mean=24 median=15 p90=59
+DUR mean=5 median=6 p90=10 outliers=0
+UTIL planned=47 span=157 rate=2993
+ERR DUP_ID
+OK UPDATE c05 active
+FILTER 0
+ROLLBACK n=2 tasks=8
+ERR DUP_ID
+OK UPDATE c06 active
+FILTER 0
+OK REMOVE c01 7
+OK ADD c07 pending
+OK UPDATE c07 active
+FILTER 1
+ROW c04 pending 59 10
+ERR DUP_ID
+OK UPDATE c08 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c00 active
+FILTER 0
+OK REMOVE c04 7
+OK ADD c01 pending
+OK UPDATE c01 active
+FILTER 0
+ROLLBACK n=1 tasks=8
+ERR DUP_ID
+OK UPDATE c02 active
+FILTER 1
+ROW c01 pending 65 16
+PLAN 8 224 2633
+SLOT c01 165 181
+SLOT c07 181 194
+SLOT c08 194 203
+SLOT c06 203 210
+SLOT c05 210 216
+SLOT c03 216 220
+SLOT c02 220 223
+SLOT c00 223 224
+REPORT count=8 done=0 active=7 pending=1
+PRI mean=26 median=15 p90=65
+DUR mean=7 median=6 p90=16 outliers=1
+UTIL planned=59 span=181 rate=3259
+ERR DUP_ID
+OK UPDATE c03 active
+FILTER 7
+ROW c07 active 62 13
+ROW c08 active 18 9
+ROW c06 active 16 7
+ROW c05 active 15 6
+ROW c03 active 13 4
+ROW c02 active 12 3
+ROW c00 active 10 1
+OK REMOVE c07 7
+OK ADD c04 pending
+OK UPDATE c04 active
+FILTER 0
+ERR DUP_ID
+OK UPDATE c05 active
+FILTER 1
+ROW c01 pending 65 16

@@ -1,0 +1,17 @@
+OK ADD id=r1 from=A to=B mode=BUS minutes=10 km=5 cost=100 safety=80
+OK UPDATE id=r1 from=A to=B mode=BUS minutes=13 km=5 cost=100 safety=80
+OK REMOVE id=r1
+OK ADD id=r1 from=A to=C mode=METRO minutes=7 km=3 cost=120 safety=90
+OK UPDATE id=r1 from=A to=C mode=METRO minutes=7 km=3 cost=120 safety=95
+OK REMOVE id=r1
+OK ROLLBACK version=2 count=1
+OK FILTER matched=1 shown=1
+ROUTE id=r1 from=A to=B mode=BUS minutes=13 km=5 cost=100 safety=80
+STATS count=1 total_minutes=13 total_km=5 total_cost=100 mean_minutes=13 median_minutes=13 p90_minutes=13 min_minutes=13 max_minutes=13
+ERR VERSION
+OK FILTER matched=1 shown=1
+ROUTE id=r1 from=A to=B mode=BUS minutes=13 km=5 cost=100 safety=80
+STATS count=1 total_minutes=13 total_km=5 total_cost=100 mean_minutes=13 median_minutes=13 p90_minutes=13 min_minutes=13 max_minutes=13
+ERR VERSION
+OK UPDATE id=r1 from=A to=B mode=BUS minutes=13 km=5 cost=99 safety=80
+OK EXIT

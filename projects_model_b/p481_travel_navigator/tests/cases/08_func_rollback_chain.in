@@ -1,0 +1,13 @@
+ADD id=a from=A to=B mode=BUS minutes=10 km=4 cost=100 safety=80
+ADD id=b from=B to=C mode=METRO minutes=8 km=3 cost=90 safety=88
+UPDATE id=a minutes=12
+REMOVE id=b
+ADD id=c from=C to=D mode=WALK minutes=9 km=1 cost=0 safety=97
+ROLLBACK version=0
+FILTER sort=id
+ROLLBACK version=3
+FILTER sort=id
+ADD id=d from=D to=E mode=BIKE minutes=14 km=3 cost=0 safety=92
+ROLLBACK version=4
+FILTER sort=minutes
+EXIT

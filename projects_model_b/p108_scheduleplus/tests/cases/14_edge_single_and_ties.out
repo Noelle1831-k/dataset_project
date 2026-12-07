@@ -1,0 +1,21 @@
+OK ADD q3 pending
+OK ADD q1 pending
+OK ADD q2 pending
+OK ADD q4 pending
+OK ADD q5 pending
+PLAN 5 85 10000
+SLOT q5 0 20
+SLOT q4 20 25
+SLOT q1 25 45
+SLOT q2 45 65
+SLOT q3 65 85
+FILTER 4
+ROW q4 pending 50 5
+ROW q1 pending 50 20
+ROW q2 pending 50 20
+ROW q3 pending 50 20
+OK REMOVE q5 4
+REPORT count=4 done=0 active=0 pending=4
+PRI mean=50 median=50 p90=50
+DUR mean=16 median=20 p90=20 outliers=0
+UTIL planned=65 span=60 rate=10833

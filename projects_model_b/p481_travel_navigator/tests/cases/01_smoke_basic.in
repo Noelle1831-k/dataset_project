@@ -1,0 +1,7 @@
+ADD id=r1 from=Airport to=Hotel mode=TAXI minutes=18 km=9 cost=1200 safety=88
+ADD id=r2 from=Hotel to=Museum mode=WALK minutes=12 km=1 cost=0 safety=95
+PLAN from=Airport to=Museum
+FILTER sort=minutes limit=1
+ROLLBACK version=1
+FILTER sort=id
+EXIT

@@ -1,0 +1,15 @@
+   
+	
+FILTER
+BOGUS
+REGISTER id=W1 a=A b=B class=HWY length=10
+INSPECT id=W1
+REGISTER id=W2 a=B b=C class=ART length=10
+INSPECT id=W2
+FILTER sort=ID order=DESC limit=1
+UPDATE id=W2 flow=800
+REPORT
+FILTER class=LOC
+REMOVE id=W1
+FILTER
+exit

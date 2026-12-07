@@ -1,0 +1,10 @@
+ADD id=f1 from=A to=B mode=METRO minutes=9 km=4 cost=100 safety=90
+ADD id=f2 from=B to=C mode=BUS minutes=22 km=11 cost=260 safety=65
+ADD id=f3 from=A to=C mode=TAXI minutes=18 km=13 cost=700 safety=82
+ADD id=f4 from=C to=D mode=WALK minutes=35 km=3 cost=0 safety=98
+ADD id=f5 from=A to=D mode=BUS minutes=28 km=16 cost=300 safety=76
+FILTER mode=METRO
+FILTER max_minutes=18
+FILTER min_safety=80
+FILTER mode=BUS min_safety=70 max_minutes=30 sort=cost
+EXIT

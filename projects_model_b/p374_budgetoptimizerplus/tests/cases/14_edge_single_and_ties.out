@@ -1,0 +1,13 @@
+OK REGISTER id=one name=One
+REPORT id=one income=12345 spent=0 remaining=12345 target=4114 util=0 mean=0 median=0 p95=0 over=0 status=HEALTHY
+OK REGISTER id=x2 name=Two
+OK REGISTER id=x1 name=OneTie
+OK BUDGET id=x1 category=Z limit=5000
+OK BUDGET id=x2 category=Z limit=5000
+OK SPEND id=x1 category=Z spent=5000 limit=5000 state=WARN
+OK SPEND id=x2 category=Z spent=5000 limit=5000 state=WARN
+TOP count=1 requested=1 category=ALL
+RANK pos=1 id=x1 spent=5000
+FILTER count=2 category=Z
+ITEM id=x2 name=Two spent=5000 limit=5000
+ITEM id=x1 name=OneTie spent=5000 limit=5000

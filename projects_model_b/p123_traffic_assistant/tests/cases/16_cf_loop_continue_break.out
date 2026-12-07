@@ -1,0 +1,16 @@
+MATCH n=0
+ERR SYNTAX
+OK REGISTER id=W1 count=1
+SEG id=W1 a=A b=B class=HWY length=10 flow=0 acc=0 quality=100 time=360
+OK REGISTER id=W2 count=2
+SEG id=W2 a=B b=C class=ART length=10 flow=0 acc=0 quality=100 time=600
+MATCH n=2
+SEG id=W2 a=B b=C class=ART length=10 flow=0 acc=0 quality=100 time=600
+OK UPDATE id=W2 flow=800 accidents=0 quality=100 rev=3
+REPORT count=2 congested=1 total_length=20 rev=3
+QUALITY mean_bp=10000 median=100 p90=100 spread=0
+FLOW mean=400 max=800 min=0 accidents=0
+MATCH n=0
+OK REMOVE id=W1 count=1 rev=4
+MATCH n=1
+SEG id=W2 a=B b=C class=ART length=10 flow=800 acc=0 quality=100 time=3000

@@ -1,0 +1,12 @@
+ADD id=x1 from=A to=B mode=WALK minutes=6 km=1 cost=0 safety=90
+ADD id=x2 from=B to=C mode=BUS minutes=6 km=4 cost=80 safety=70
+ADD id=x3 from=A to=C mode=TAXI minutes=18 km=9 cost=500 safety=60
+UPDATE id=x3 minutes=13 safety=85
+PLAN from=A to=C
+REMOVE id=x1
+PLAN from=A to=C
+ROLLBACK version=3
+UPDATE id=x2 km=5
+PLAN from=A to=C
+FILTER sort=cost limit=2
+EXIT

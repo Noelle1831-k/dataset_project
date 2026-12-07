@@ -1,0 +1,14 @@
+OK ADD id=r1 from=Airport to=Hotel mode=TAXI minutes=18 km=9 cost=1200 safety=88
+OK ADD id=r2 from=Hotel to=Museum mode=WALK minutes=12 km=1 cost=0 safety=95
+OK PLAN from=Airport to=Museum minutes=30 km=10 cost=1200 hops=2
+LEG 1 id=r1 from=Airport to=Hotel mode=TAXI minutes=18 km=9 cost=1200 safety=88
+LEG 2 id=r2 from=Hotel to=Museum mode=WALK minutes=12 km=1 cost=0 safety=95
+STATS count=2 total_minutes=30 total_km=10 total_cost=1200 mean_minutes=15 median_minutes=15 p90_minutes=18 min_minutes=12 max_minutes=18
+OK FILTER matched=2 shown=1
+ROUTE id=r2 from=Hotel to=Museum mode=WALK minutes=12 km=1 cost=0 safety=95
+STATS count=1 total_minutes=12 total_km=1 total_cost=0 mean_minutes=12 median_minutes=12 p90_minutes=12 min_minutes=12 max_minutes=12
+OK ROLLBACK version=1 count=1
+OK FILTER matched=1 shown=1
+ROUTE id=r1 from=Airport to=Hotel mode=TAXI minutes=18 km=9 cost=1200 safety=88
+STATS count=1 total_minutes=18 total_km=9 total_cost=1200 mean_minutes=18 median_minutes=18 p90_minutes=18 min_minutes=18 max_minutes=18
+OK EXIT

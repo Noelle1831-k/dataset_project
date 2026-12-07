@@ -1,0 +1,10 @@
+OK REGISTER id=door kind=sensor score=640 status=active
+OK REGISTER id=cctv kind=camera score=910 status=active
+OK SCAN id=door severity=1 risk=10 status=active alert=0
+OK SCAN id=door severity=5 risk=60 status=quarantined alert=1
+OK SCAN id=cctv severity=4 risk=40 status=active alert=1
+OK REMOVE id=cctv remaining=1
+OK REPORT count=1 active=0 quarantined=1 offline=0 avg=640 median=640 p90=640 risk=60
+OK ROLLBACK steps=1 remaining=5 devices=2
+OK FILTER count=1
+DEV id=door kind=sensor score=640 status=quarantined risk=60 scans=2

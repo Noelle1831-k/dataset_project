@@ -1,0 +1,16 @@
+ADD id=d1 title=a dur=10 pri=10 start=0
+ADD id=d1 title=b dur=10 pri=10 start=0
+UPDATE id=missing progress=10
+REMOVE id=missing
+INSPECT id=missing
+ROLLBACK n=5
+ADD id=d2 title=b dur=10 pri=10 start=0
+UPDATE id=d2 dur=0
+UPDATE id=d2 pri=200
+UPDATE id=d2 start=10081
+UPDATE id=d2 tag=
+REMOVE id=d1
+ROLLBACK n=1
+INSPECT id=d1
+REPORT
+EXIT

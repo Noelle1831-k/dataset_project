@@ -1,0 +1,20 @@
+OK REGISTER id=J1 count=1
+OK REGISTER id=J2 count=2
+OK UPDATE id=J1 flow=700 accidents=0 quality=50 rev=3
+REPORT count=2 congested=1 total_length=1000 rev=3
+QUALITY mean_bp=5500 median=50 p90=50 spread=10
+FLOW mean=350 max=700 min=0 accidents=0
+OK ROLLBACK steps=1 depth=2 count=2 rev=2
+REPORT count=2 congested=0 total_length=1000 rev=2
+QUALITY mean_bp=5500 median=50 p90=50 spread=10
+FLOW mean=0 max=0 min=0 accidents=0
+OK ROLLBACK steps=1 depth=1 count=1 rev=1
+REPORT count=1 congested=0 total_length=500 rev=1
+QUALITY mean_bp=5000 median=50 p90=50 spread=0
+FLOW mean=0 max=0 min=0 accidents=0
+ERR EMPTY
+REPORT count=1 congested=0 total_length=500 rev=1
+QUALITY mean_bp=5000 median=50 p90=50 spread=0
+FLOW mean=0 max=0 min=0 accidents=0
+OK ROLLBACK steps=1 depth=0 count=0 rev=0
+ERR NOROUTE

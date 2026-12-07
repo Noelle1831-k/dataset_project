@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p059_securityshield",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, update, scan, filter and summary"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-command workflow with rollback and quit"
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "registration and status mutation"
+    },
+    {
+      "id": "04_func_remove_scan",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_scan.in",
+      "out_file": "cases/04_func_remove_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scan accumulation, removal and restore"
+    },
+    {
+      "id": "05_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_predicates.in",
+      "out_file": "cases/05_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "class, status, and score predicates"
+    },
+    {
+      "id": "06_func_filter_sort_limit",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort_limit.in",
+      "out_file": "cases/06_func_filter_sort_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every sort key, order and limit"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested rollback chains and replay"
+    },
+    {
+      "id": "08_func_report_summary",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_summary.in",
+      "out_file": "cases/08_func_report_summary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean, median and p90 over four scores"
+    },
+    {
+      "id": "09_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_ties.in",
+      "out_file": "cases/09_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "risk and score ties break by id"
+    },
+    {
+      "id": "10_func_scans_policy",
+      "tag": "functional",
+      "in_file": "cases/10_func_scans_policy.in",
+      "out_file": "cases/10_func_scans_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "severity alerts and automatic quarantine"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty registry queries and unavailable rollback"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact score and risk boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and oversized values"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entity ranking and percentile"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the input loop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and error guards continue"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed command families and recoveries"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate, missing id and rollback errors recover"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "hundreds of entities and interleaved queries"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "interleaved create, update, remove, rollback and report cycles"
+    }
+  ]
+}

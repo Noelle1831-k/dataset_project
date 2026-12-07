@@ -1,0 +1,15 @@
+REGISTER id=A1 a=X b=Y class=HWY length=100
+REGISTER id=A2 a=X b=Y
+REGISTER id=A3 a=X b=Y class=HWY length=100 length=200
+REGISTER id=A4 a=X b=Y class=HWY length=abc
+UPDATE id=A1 flow=0x10
+UPDATE id=A1 flow=10 flow=20
+UPDATE id=A1 sprocket=3
+INSPECT id=A1 extra=1
+FILTER sort=WEIGHT
+FILTER order=UP
+FILTER limit=101
+route from=X to=Y pref=SCENIC
+REPORT verbose=1
+INSPECT id=A1
+EXIT

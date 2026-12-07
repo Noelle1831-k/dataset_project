@@ -1,0 +1,10 @@
+ADD id=min from=A to=B mode=WALK minutes=1 km=1 cost=0 safety=0
+ADD id=max from=A to=C mode=BUS minutes=1440 km=10000 cost=100000 safety=100
+ADD id=over from=A to=D mode=TAXI minutes=1441 km=1 cost=0 safety=50
+ADD id=badkm from=A to=E mode=TAXI minutes=10 km=10001 cost=0 safety=50
+ADD id=badSafety from=A to=F mode=TAXI minutes=10 km=1 cost=0 safety=101
+FILTER max_minutes=1 min_safety=0
+FILTER max_minutes=1440 min_safety=100
+FILTER limit=100 sort=id
+PLAN from=A to=C
+EXIT

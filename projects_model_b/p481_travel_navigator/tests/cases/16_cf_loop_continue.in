@@ -1,0 +1,13 @@
+
+ADD id=c1 from=A to=B mode=BUS minutes=9 km=4 cost=90 safety=80
+   
+NOPE
+ADD id=c1 from=A
+FILTER sort=minutes
+ADD id=c2 from=B to=C mode=WALK minutes=7 km=1 cost=0 safety=95
+UPDATE id=c1 minutes=0
+UPDATE id=c1 minutes=10
+
+PLAN from=A to=C
+FILTER limit=2 sort=safety
+EXIT

@@ -1,0 +1,12 @@
+OK REGISTER id=a kind=sensor score=400 status=active
+OK REGISTER id=b kind=gateway score=500 status=active
+OK SCAN id=a severity=3 risk=30 status=active alert=0
+OK UPDATE id=b score=700 status=active
+OK REMOVE id=b remaining=1
+OK ROLLBACK steps=2 remaining=3 devices=2
+OK FILTER count=2
+DEV id=a kind=sensor score=400 status=active risk=30 scans=1
+DEV id=b kind=gateway score=500 status=active risk=0 scans=0
+OK REPORT count=2 active=2 quarantined=0 offline=0 avg=450 median=450 p90=400 risk=30
+OK ROLLBACK steps=3 remaining=0 devices=0
+OK REPORT count=0 active=0 quarantined=0 offline=0 avg=0 median=0 p90=0 risk=0

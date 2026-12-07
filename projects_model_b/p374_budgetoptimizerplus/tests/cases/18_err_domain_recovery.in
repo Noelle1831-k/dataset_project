@@ -1,0 +1,12 @@
+REGISTER id=a name=A income=50000 savings=100
+REGISTER id=a name=Duplicate income=1 savings=0
+BUDGET id=missing category=food limit=1000
+BUDGET id=a category=food limit=1000
+SPEND id=a category=rent amount=10
+SPEND id=a category=food amount=999
+ROLLBACK id=a steps=99
+ROLLBACK id=a steps=1
+REPORT id=missing
+REPORT id=a
+FILTER category=food min=0 max=999 sort=spent
+EXIT

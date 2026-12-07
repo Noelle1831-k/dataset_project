@@ -1,0 +1,137 @@
+REGISTER id=C000 a=X0 b=X1 class=HWY length=1568 quality=38
+ROUTE from=X1 to=X3 pref=BALANCED
+FILTER sort=QUALITY order=ASC limit=3
+REGISTER id=C001 a=X1 b=X4 class=HWY length=976 quality=72
+UPDATE id=C001 flow=660 accidents=0 quality=73
+ROUTE from=X1 to=X5 pref=BALANCED
+REGISTER id=C002 a=X2 b=X0 class=HWY length=170 quality=60
+REMOVE id=C002
+ROUTE from=X4 to=X6 pref=FASTEST
+FILTER sort=FLOW order=ASC limit=3
+REGISTER id=C003 a=X3 b=X3 class=ART length=1204 quality=73
+ROLLBACK steps=1
+ROUTE from=X5 to=X6 pref=BALANCED
+REGISTER id=C004 a=X4 b=X6 class=LOC length=1548 quality=48
+UPDATE id=C004 flow=610 accidents=2 quality=3
+ROUTE from=X1 to=X2 pref=SAFEST
+FILTER sort=FLOW order=DESC limit=1
+REGISTER id=C005 a=X5 b=X2 class=HWY length=813 quality=100
+ROUTE from=X4 to=X5 pref=SAFEST
+REGISTER id=C006 a=X6 b=X5 class=ART length=1684 quality=92
+ROUTE from=X1 to=X2 pref=FASTEST
+FILTER sort=FLOW order=ASC limit=1
+REPORT
+REGISTER id=C007 a=X0 b=X1 class=LOC length=1450 quality=84
+UPDATE id=C007 flow=624 accidents=3 quality=43
+REMOVE id=C004
+ROLLBACK steps=1
+ROUTE from=X4 to=X6 pref=SAFEST
+REGISTER id=C008 a=X1 b=X4 class=HWY length=394 quality=74
+ROUTE from=X1 to=X2 pref=FASTEST
+FILTER sort=ID order=ASC limit=3
+REGISTER id=C009 a=X2 b=X0 class=LOC length=989 quality=48
+ROUTE from=X6 to=X4 pref=BALANCED
+REGISTER id=C010 a=X3 b=X3 class=LOC length=475 quality=46
+UPDATE id=C010 flow=934 accidents=3 quality=52
+ROUTE from=X3 to=X0 pref=BALANCED
+FILTER sort=ID order=DESC limit=5
+REGISTER id=C011 a=X4 b=X6 class=ART length=868 quality=14
+ROLLBACK steps=2
+ROUTE from=X5 to=X4 pref=SAFEST
+REGISTER id=C012 a=X5 b=X2 class=LOC length=137 quality=80
+REMOVE id=C000
+ROUTE from=X3 to=X2 pref=FASTEST
+FILTER sort=QUALITY order=ASC limit=3
+REGISTER id=C013 a=X6 b=X5 class=HWY length=1502 quality=13
+UPDATE id=C013 flow=897 accidents=6 quality=99
+ROUTE from=X0 to=X1 pref=FASTEST
+REPORT
+REGISTER id=C014 a=X0 b=X1 class=HWY length=653 quality=44
+ROUTE from=X1 to=X6 pref=BALANCED
+FILTER sort=FLOW order=DESC limit=1
+REGISTER id=C015 a=X1 b=X4 class=HWY length=695 quality=20
+ROLLBACK steps=1
+ROUTE from=X3 to=X6 pref=FASTEST
+REGISTER id=C016 a=X2 b=X0 class=HWY length=1928 quality=64
+UPDATE id=C016 flow=729 accidents=3 quality=92
+ROUTE from=X6 to=X1 pref=SAFEST
+FILTER sort=FLOW order=ASC limit=5
+REGISTER id=C017 a=X3 b=X3 class=ART length=761 quality=72
+REMOVE id=C006
+ROUTE from=X5 to=X3 pref=SAFEST
+REGISTER id=C018 a=X4 b=X6 class=ART length=1344 quality=63
+ROUTE from=X3 to=X0 pref=SAFEST
+FILTER sort=ID order=ASC limit=3
+REGISTER id=C019 a=X5 b=X2 class=HWY length=1955 quality=35
+UPDATE id=C019 flow=660 accidents=2 quality=34
+ROLLBACK steps=2
+ROUTE from=X0 to=X0 pref=SAFEST
+REGISTER id=C020 a=X6 b=X5 class=ART length=804 quality=48
+ROUTE from=X0 to=X2 pref=FASTEST
+FILTER sort=ID order=ASC limit=1
+REPORT
+REGISTER id=C021 a=X0 b=X1 class=HWY length=1709 quality=93
+ROUTE from=X3 to=X3 pref=SAFEST
+REGISTER id=C022 a=X1 b=X4 class=LOC length=1501 quality=2
+UPDATE id=C022 flow=619 accidents=7 quality=71
+REMOVE id=C015
+ROUTE from=X2 to=X6 pref=BALANCED
+FILTER sort=ID order=DESC limit=4
+REGISTER id=C023 a=X2 b=X0 class=HWY length=1761 quality=18
+ROLLBACK steps=2
+ROUTE from=X5 to=X2 pref=FASTEST
+REGISTER id=C024 a=X3 b=X3 class=HWY length=1914 quality=78
+ROUTE from=X5 to=X0 pref=FASTEST
+FILTER sort=FLOW order=ASC limit=5
+REGISTER id=C025 a=X4 b=X6 class=ART length=795 quality=10
+UPDATE id=C025 flow=980 accidents=3 quality=2
+ROUTE from=X2 to=X3 pref=SAFEST
+REGISTER id=C026 a=X5 b=X2 class=HWY length=1847 quality=79
+ROUTE from=X2 to=X3 pref=SAFEST
+FILTER sort=ID order=DESC limit=1
+REGISTER id=C027 a=X6 b=X5 class=LOC length=436 quality=34
+REMOVE id=C003
+ROLLBACK steps=3
+ROUTE from=X2 to=X5 pref=BALANCED
+REPORT
+REGISTER id=C028 a=X0 b=X1 class=ART length=237 quality=57
+UPDATE id=C028 flow=919 accidents=8 quality=0
+ROUTE from=X3 to=X1 pref=SAFEST
+FILTER sort=FLOW order=DESC limit=3
+REGISTER id=C029 a=X1 b=X4 class=ART length=1271 quality=5
+ROUTE from=X2 to=X1 pref=SAFEST
+REGISTER id=C030 a=X2 b=X0 class=ART length=1874 quality=24
+ROUTE from=X6 to=X4 pref=SAFEST
+FILTER sort=QUALITY order=ASC limit=5
+REGISTER id=C031 a=X3 b=X3 class=HWY length=1008 quality=98
+UPDATE id=C031 flow=821 accidents=0 quality=67
+ROLLBACK steps=2
+ROUTE from=X0 to=X0 pref=BALANCED
+REGISTER id=C032 a=X4 b=X6 class=LOC length=1227 quality=81
+REMOVE id=C025
+ROUTE from=X2 to=X0 pref=SAFEST
+FILTER sort=FLOW order=ASC limit=1
+REGISTER id=C033 a=X5 b=X2 class=ART length=1963 quality=72
+ROUTE from=X2 to=X4 pref=BALANCED
+REGISTER id=C034 a=X6 b=X5 class=HWY length=1102 quality=33
+UPDATE id=C034 flow=949 accidents=3 quality=43
+ROUTE from=X1 to=X4 pref=FASTEST
+FILTER sort=QUALITY order=DESC limit=3
+REPORT
+REGISTER id=C035 a=X0 b=X1 class=HWY length=998 quality=90
+ROLLBACK steps=2
+ROUTE from=X6 to=X4 pref=BALANCED
+REGISTER id=C036 a=X1 b=X4 class=ART length=1922 quality=96
+ROUTE from=X6 to=X5 pref=BALANCED
+FILTER sort=ID order=DESC limit=3
+REGISTER id=C037 a=X2 b=X0 class=LOC length=1074 quality=84
+UPDATE id=C037 flow=769 accidents=6 quality=76
+REMOVE id=C029
+ROUTE from=X4 to=X6 pref=FASTEST
+REGISTER id=C038 a=X3 b=X3 class=LOC length=306 quality=32
+ROUTE from=X4 to=X1 pref=BALANCED
+FILTER sort=ID order=DESC limit=5
+REGISTER id=C039 a=X4 b=X6 class=HWY length=971 quality=81
+ROLLBACK steps=2
+ROUTE from=X0 to=X2 pref=FASTEST
+EXIT

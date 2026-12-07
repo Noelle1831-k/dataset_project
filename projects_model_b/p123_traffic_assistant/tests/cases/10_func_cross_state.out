@@ -1,0 +1,12 @@
+OK REGISTER id=X1 count=1
+OK UPDATE id=X1 flow=0 accidents=2 quality=80 rev=2
+ROUTE cost=28640 hops=1 path=A>B
+OK REMOVE id=X1 count=0 rev=3
+ERR NOROUTE
+OK REGISTER id=X1 count=1
+ROUTE cost=93333 hops=1 path=A>B
+OK ROLLBACK steps=3 depth=1 count=1 rev=1
+SEG id=X1 a=A b=B class=HWY length=700 flow=0 acc=0 quality=80 time=28000
+REPORT count=1 congested=0 total_length=700 rev=1
+QUALITY mean_bp=8000 median=80 p90=80 spread=0
+FLOW mean=0 max=0 min=0 accidents=0

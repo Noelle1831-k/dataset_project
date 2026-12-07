@@ -1,0 +1,19 @@
+OK REGISTER id=T1 count=1
+OK REGISTER id=T2 count=2
+OK REGISTER id=T3 count=3
+OK UPDATE id=T1 flow=699 accidents=0 quality=0 rev=4
+OK UPDATE id=T2 flow=700 accidents=0 quality=50 rev=5
+OK UPDATE id=T3 flow=701 accidents=0 quality=100 rev=6
+REPORT count=3 congested=2 total_length=3000 rev=6
+QUALITY mean_bp=5000 median=50 p90=50 spread=100
+FLOW mean=700 max=701 min=699 accidents=0
+MATCH n=2
+SEG id=T1 a=A b=B class=HWY length=1000 flow=699 acc=0 quality=0 time=240000
+SEG id=T2 a=B b=C class=ART length=1000 flow=700 acc=0 quality=50 time=276923
+MATCH n=1
+SEG id=T3 a=C b=D class=LOC length=1000 flow=701 acc=0 quality=100 time=400000
+MATCH n=3
+ERR RANGE
+ERR EMPTY
+OK ROLLBACK steps=6 depth=0 count=0 rev=0
+ERR EMPTY

@@ -1,0 +1,21 @@
+OK ADD id=r1 from=A to=B mode=BUS minutes=10 km=2 cost=100 safety=80
+ERR DUPLICATE
+ERR MODE
+ERR NOT_FOUND
+ERR FIELD
+ERR NOT_FOUND
+ERR VERSION
+OK FILTER matched=1 shown=1
+ROUTE id=r1 from=A to=B mode=BUS minutes=10 km=2 cost=100 safety=80
+STATS count=1 total_minutes=10 total_km=2 total_cost=100 mean_minutes=10 median_minutes=10 p90_minutes=10 min_minutes=10 max_minutes=10
+OK PLAN from=A to=B minutes=10 km=2 cost=100 hops=1
+LEG 1 id=r1 from=A to=B mode=BUS minutes=10 km=2 cost=100 safety=80
+STATS count=1 total_minutes=10 total_km=2 total_cost=100 mean_minutes=10 median_minutes=10 p90_minutes=10 min_minutes=10 max_minutes=10
+OK ADD id=r2 from=B to=C mode=METRO minutes=6 km=2 cost=80 safety=88
+OK ROLLBACK version=1 count=1
+OK ADD id=r3 from=C to=D mode=BIKE minutes=12 km=3 cost=0 safety=92
+OK FILTER matched=2 shown=2
+ROUTE id=r1 from=A to=B mode=BUS minutes=10 km=2 cost=100 safety=80
+ROUTE id=r3 from=C to=D mode=BIKE minutes=12 km=3 cost=0 safety=92
+STATS count=2 total_minutes=22 total_km=5 total_cost=100 mean_minutes=11 median_minutes=11 p90_minutes=12 min_minutes=10 max_minutes=12
+OK EXIT

@@ -1,0 +1,16 @@
+ADD id=z1 title=zero dur=0 pri=0 start=0
+ADD id=z2 title=neg dur=-5 pri=50 start=0
+ADD id=z3 title=negpri dur=5 pri=-1 start=0
+ADD id=z4 title=negstart dur=5 pri=50 start=-1
+ADD id=z5 title=bigdur dur=601 pri=50 start=0
+ADD id=z6 title=bigpri dur=5 pri=101 start=0
+ADD id=z7 title=huge dur=5 pri=50 start=99999999999999999999
+ADD id=z8 title=plus dur=+7 pri=+50 start=+3
+INSPECT id=z8
+UPDATE id=z8 progress=101
+UPDATE id=z8 progress=-1
+UPDATE id=z8 progress=100
+ROLLBACK n=0
+ROLLBACK n=-2
+REPORT
+EXIT

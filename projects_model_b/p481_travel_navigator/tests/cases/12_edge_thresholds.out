@@ -1,0 +1,19 @@
+OK ADD id=min from=A to=B mode=WALK minutes=1 km=1 cost=0 safety=0
+OK ADD id=max from=A to=C mode=BUS minutes=1440 km=10000 cost=100000 safety=100
+ERR BOUNDS
+ERR BOUNDS
+ERR BOUNDS
+OK FILTER matched=1 shown=1
+ROUTE id=min from=A to=B mode=WALK minutes=1 km=1 cost=0 safety=0
+STATS count=1 total_minutes=1 total_km=1 total_cost=0 mean_minutes=1 median_minutes=1 p90_minutes=1 min_minutes=1 max_minutes=1
+OK FILTER matched=1 shown=1
+ROUTE id=max from=A to=C mode=BUS minutes=1440 km=10000 cost=100000 safety=100
+STATS count=1 total_minutes=1440 total_km=10000 total_cost=100000 mean_minutes=1440 median_minutes=1440 p90_minutes=1440 min_minutes=1440 max_minutes=1440
+OK FILTER matched=2 shown=2
+ROUTE id=max from=A to=C mode=BUS minutes=1440 km=10000 cost=100000 safety=100
+ROUTE id=min from=A to=B mode=WALK minutes=1 km=1 cost=0 safety=0
+STATS count=2 total_minutes=1441 total_km=10001 total_cost=100000 mean_minutes=720 median_minutes=720 p90_minutes=1440 min_minutes=1 max_minutes=1440
+OK PLAN from=A to=C minutes=1440 km=10000 cost=100000 hops=1
+LEG 1 id=max from=A to=C mode=BUS minutes=1440 km=10000 cost=100000 safety=100
+STATS count=1 total_minutes=1440 total_km=10000 total_cost=100000 mean_minutes=1440 median_minutes=1440 p90_minutes=1440 min_minutes=1440 max_minutes=1440
+OK EXIT

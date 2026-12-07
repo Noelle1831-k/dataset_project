@@ -1,0 +1,19 @@
+OK REGISTER id=a kind=camera score=100 status=active
+OK REGISTER id=b kind=sensor score=500 status=active
+OK REGISTER id=c kind=gateway score=900 status=active
+OK REGISTER id=d kind=hub score=300 status=active
+OK REGISTER id=e kind=thermostat score=700 status=active
+OK UPDATE id=b score=500 status=offline
+OK UPDATE id=c score=900 status=quarantined
+OK FILTER count=1
+DEV id=b kind=sensor score=500 status=offline risk=0 scans=0
+OK FILTER count=3
+DEV id=a kind=camera score=100 status=active risk=0 scans=0
+DEV id=d kind=hub score=300 status=active risk=0 scans=0
+DEV id=e kind=thermostat score=700 status=active risk=0 scans=0
+OK FILTER count=3
+DEV id=b kind=sensor score=500 status=offline risk=0 scans=0
+DEV id=d kind=hub score=300 status=active risk=0 scans=0
+DEV id=e kind=thermostat score=700 status=active risk=0 scans=0
+OK FILTER count=1
+DEV id=a kind=camera score=100 status=active risk=0 scans=0

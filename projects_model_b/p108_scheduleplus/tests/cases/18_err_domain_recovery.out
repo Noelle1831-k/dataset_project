@@ -1,0 +1,18 @@
+OK ADD d1 pending
+ERR DUP_ID
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR RANGE
+OK ADD d2 pending
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+ERR SYNTAX
+OK REMOVE d1 1
+ROLLBACK n=1 tasks=2
+TASK id=d1 title=a dur=10 pri=10 start=0 progress=0 tag=general status=pending
+REPORT count=2 done=0 active=0 pending=2
+PRI mean=10 median=10 p90=10
+DUR mean=10 median=10 p90=10 outliers=0
+UTIL planned=20 span=10 rate=20000

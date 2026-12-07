@@ -1,0 +1,11 @@
+OK REGISTER id=e name=Edge
+OK BUDGET id=e category=X limit=10000
+OK SPEND id=e category=X spent=8999 limit=10000 state=OK
+OK SPEND id=e category=X spent=9000 limit=10000 state=WARN
+OK SPEND id=e category=X spent=10000 limit=10000 state=WARN
+OK SPEND id=e category=X spent=10001 limit=10000 state=OVER
+OK BUDGET id=e category=ZERO limit=0
+OK SPEND id=e category=ZERO spent=1 limit=0 state=OVER
+FILTER count=1 category=X
+ITEM id=e name=Edge spent=10001 limit=10000
+REPORT id=e income=100000 spent=10002 remaining=89998 target=0 util=10002 mean=5001 median=1 p95=1 over=2 status=HEALTHY

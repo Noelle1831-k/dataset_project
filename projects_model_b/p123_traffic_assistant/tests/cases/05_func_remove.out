@@ -1,0 +1,13 @@
+OK REGISTER id=R1 count=1
+OK REGISTER id=R2 count=2
+OK REGISTER id=R3 count=3
+OK REMOVE id=R2 count=2 rev=4
+ERR NOTFOUND
+REPORT count=2 congested=0 total_length=600 rev=4
+QUALITY mean_bp=7000 median=60 p90=60 spread=20
+FLOW mean=0 max=0 min=0 accidents=0
+OK REGISTER id=R2 count=3
+MATCH n=3
+SEG id=R1 a=A b=B class=HWY length=300 flow=0 acc=0 quality=60 time=13500
+SEG id=R2 a=B b=C class=ART length=300 flow=0 acc=0 quality=70 time=21176
+SEG id=R3 a=C b=D class=LOC length=300 flow=0 acc=0 quality=80 time=40000

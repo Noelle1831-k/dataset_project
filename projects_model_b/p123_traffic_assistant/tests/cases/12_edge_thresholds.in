@@ -1,0 +1,15 @@
+REGISTER id=T1 a=A b=B class=HWY length=1000 quality=0
+REGISTER id=T2 a=B b=C class=ART length=1000 quality=50
+REGISTER id=T3 a=C b=D class=LOC length=1000 quality=100
+UPDATE id=T1 flow=699
+UPDATE id=T2 flow=700
+UPDATE id=T3 flow=701
+REPORT
+FILTER max_flow=700
+FILTER min_quality=100
+FILTER min_quality=0 max_flow=701 limit=0
+ROLLBACK steps=0
+ROLLBACK steps=50
+ROLLBACK steps=6
+REPORT
+EXIT

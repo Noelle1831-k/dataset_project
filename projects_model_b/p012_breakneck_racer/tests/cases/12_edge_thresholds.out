@@ -1,0 +1,27 @@
+OK REGISTER car=floor
+OK REGISTER car=ceiling
+OK TUNE car=floor speed=140 grip=50 damage=0 tune=1 alert=clear
+OK TUNE car=ceiling speed=360 grip=100 damage=0 tune=1 alert=overspeed
+OK TUNE car=ceiling speed=400 grip=100 damage=0 tune=2 alert=overspeed
+ERR RANGE
+OK TUNE car=floor speed=140 grip=10 damage=0 tune=2 alert=unstable
+OK RACE car=ceiling track=edge mode=steady points=1410 ticks=2589 damage=6 total=1410 status=FINISH alert=overspeed
+OK REGISTER car=crash
+OK RACE car=crash track=edge mode=push points=298 ticks=3699 damage=21 total=298 status=FINISH alert=unstable
+OK RACE car=crash track=edge mode=push points=298 ticks=3699 damage=21 total=596 status=FINISH alert=unstable
+OK RACE car=crash track=edge mode=push points=298 ticks=3699 damage=21 total=894 status=FINISH alert=unstable
+OK RACE car=crash track=edge mode=push points=298 ticks=3699 damage=21 total=1192 status=FINISH alert=critical
+OK RACE car=crash track=edge mode=push points=0 ticks=3699 damage=21 total=1192 status=DNF alert=retired
+OK FILTER count=1
+CAR car=crash points=1192 best=298 races=5 damage=100 tune=0
+OK TUNE car=crash speed=100 grip=10 damage=60 tune=1 alert=unstable
+OK FILTER count=3
+CAR car=ceiling points=1410 best=1410 races=1 damage=6 tune=2
+CAR car=crash points=1192 best=298 races=5 damage=60 tune=1
+CAR car=floor points=0 best=0 races=0 damage=0 tune=2
+OK LEADERBOARD count=3
+RANK pos=1 car=ceiling points=1410 best=1410 races=1
+RANK pos=2 car=crash points=1192 best=298 races=5
+RANK pos=3 car=floor points=0 best=0 races=0
+SUMMARY cars=3 total=2602 mean=867 median=1192 races=6
+BYE

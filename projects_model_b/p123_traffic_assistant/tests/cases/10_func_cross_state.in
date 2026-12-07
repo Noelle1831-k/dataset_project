@@ -1,0 +1,11 @@
+REGISTER id=X1 a=A b=B class=HWY length=700 quality=80
+UPDATE id=X1 accidents=2
+ROUTE from=A to=B pref=BALANCED
+REMOVE id=X1
+ROUTE from=A to=B pref=BALANCED
+REGISTER id=X1 a=A b=B class=LOC length=700 quality=80
+ROUTE from=A to=B pref=FASTEST
+ROLLBACK steps=3
+INSPECT id=X1
+REPORT
+EXIT

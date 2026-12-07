@@ -1,0 +1,15 @@
+ERR NOTFOUND
+OK REGISTER id=G1 count=1
+ERR DUP
+OK UPDATE id=G1 flow=700 accidents=0 quality=60 rev=2
+ERR NOTFOUND
+ERR EMPTY
+ERR NOROUTE
+ROUTE cost=60000 hops=1 path=A>B
+OK UPDATE id=G1 flow=1000 accidents=100 quality=0 rev=3
+SEG id=G1 a=A b=B class=HWY length=400 flow=1000 acc=100 quality=0 time=288000
+OK ROLLBACK steps=2 depth=1 count=1 rev=1
+SEG id=G1 a=A b=B class=HWY length=400 flow=0 acc=0 quality=60 time=18000
+REPORT count=1 congested=0 total_length=400 rev=1
+QUALITY mean_bp=6000 median=60 p90=60 spread=0
+FLOW mean=0 max=0 min=0 accidents=0

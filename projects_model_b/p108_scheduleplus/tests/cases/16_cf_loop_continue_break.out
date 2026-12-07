@@ -1,0 +1,29 @@
+OK ADD k1 pending
+OK ADD k2 pending
+OK UPDATE k1 pending
+OK UPDATE k1 done
+OK UPDATE k1 active
+FILTER 0
+FILTER 2
+ROW k2 pending 20 10
+ROW k1 active 10 10
+OK UPDATE k2 done
+FILTER 1
+ROW k2 done 20 10
+FILTER 1
+ROW k2 done 20 10
+PLAN 1 10 10000
+SLOT k1 0 10
+OK UPDATE k1 pending
+PLAN 1 10 10000
+SLOT k1 0 10
+REPORT count=2 done=1 active=0 pending=1
+PRI mean=15 median=15 p90=20
+DUR mean=10 median=10 p90=10 outliers=0
+UTIL planned=20 span=20 rate=10000
+OK UPDATE k1 done
+PLAN 0 0 0
+REPORT count=2 done=2 active=0 pending=0
+PRI mean=15 median=15 p90=20
+DUR mean=10 median=10 p90=10 outliers=0
+UTIL planned=20 span=20 rate=10000

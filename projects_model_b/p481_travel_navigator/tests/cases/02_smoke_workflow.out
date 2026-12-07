@@ -1,0 +1,16 @@
+OK ADD id=m1 from=Market to=Harbor mode=BUS minutes=30 km=14 cost=400 safety=72
+OK ADD id=m2 from=Harbor to=Lighthouse mode=METRO minutes=11 km=6 cost=180 safety=91
+OK UPDATE id=m2 from=Harbor to=Lighthouse mode=METRO minutes=9 km=6 cost=150 safety=91
+OK REMOVE id=m1
+OK PLAN from=Harbor to=Lighthouse minutes=9 km=6 cost=150 hops=1
+LEG 1 id=m2 from=Harbor to=Lighthouse mode=METRO minutes=9 km=6 cost=150 safety=91
+STATS count=1 total_minutes=9 total_km=6 total_cost=150 mean_minutes=9 median_minutes=9 p90_minutes=9 min_minutes=9 max_minutes=9
+OK FILTER matched=1 shown=1
+ROUTE id=m2 from=Harbor to=Lighthouse mode=METRO minutes=9 km=6 cost=150 safety=91
+STATS count=1 total_minutes=9 total_km=6 total_cost=150 mean_minutes=9 median_minutes=9 p90_minutes=9 min_minutes=9 max_minutes=9
+OK ROLLBACK version=2 count=2
+OK FILTER matched=2 shown=2
+ROUTE id=m1 from=Market to=Harbor mode=BUS minutes=30 km=14 cost=400 safety=72
+ROUTE id=m2 from=Harbor to=Lighthouse mode=METRO minutes=11 km=6 cost=180 safety=91
+STATS count=2 total_minutes=41 total_km=20 total_cost=580 mean_minutes=20 median_minutes=20 p90_minutes=30 min_minutes=11 max_minutes=30
+OK EXIT

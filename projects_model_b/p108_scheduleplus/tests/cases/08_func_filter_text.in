@@ -1,0 +1,12 @@
+ADD id=s1 title=alpha dur=10 pri=10 start=0 tag=ops
+ADD id=s2 title=beta dur=10 pri=20 start=10 tag=study
+ADD id=s3 title=gamma dur=10 pri=30 start=20 tag=ops
+UPDATE id=s2 progress=45
+UPDATE id=s3 progress=100
+FILTER key=status op=eq val=pending
+FILTER key=status op=eq val=active
+FILTER key=status op=eq val=done
+FILTER key=tag op=ne val=ops
+FILTER key=title op=eq val=beta
+FILTER key=title op=ge val=beta
+EXIT

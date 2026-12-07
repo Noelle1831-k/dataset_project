@@ -1,0 +1,19 @@
+OK REGISTER id=a kind=sensor score=700 status=active
+OK REGISTER id=b kind=gateway score=700 status=active
+OK REGISTER id=c kind=camera score=700 status=active
+OK REGISTER id=d kind=hub score=700 status=active
+OK SCAN id=a severity=1 risk=10 status=active alert=0
+OK SCAN id=a severity=3 risk=40 status=active alert=0
+OK SCAN id=a severity=5 risk=90 status=quarantined alert=1
+OK UPDATE id=b score=700 status=offline
+OK SCAN id=b severity=5 risk=50 status=offline alert=1
+OK UPDATE id=c score=700 status=quarantined
+OK SCAN id=c severity=1 risk=10 status=quarantined alert=0
+OK SCAN id=d severity=2 risk=20 status=active alert=0
+OK SCAN id=d severity=2 risk=40 status=active alert=0
+OK SCAN id=d severity=2 risk=60 status=quarantined alert=1
+OK REPORT count=4 mode=leaderboard
+RANK pos=1 id=a score=700 risk=90 status=quarantined
+RANK pos=2 id=d score=700 risk=60 status=quarantined
+RANK pos=3 id=b score=700 risk=50 status=offline
+RANK pos=4 id=c score=700 risk=10 status=quarantined

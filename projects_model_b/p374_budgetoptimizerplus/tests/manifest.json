@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p374_budgetoptimizerplus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, budget, spend and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-profile workflow with filter and ranking."
+    },
+    {
+      "id": "03_func_register_budget",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_budget.in",
+      "out_file": "cases/03_func_register_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration, envelope creation and per-profile reports."
+    },
+    {
+      "id": "04_func_thresholds",
+      "tag": "functional",
+      "in_file": "cases/04_func_thresholds.in",
+      "out_file": "cases/04_func_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise OK, WARN, exact-limit and OVER states."
+    },
+    {
+      "id": "05_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/05_func_rollback.in",
+      "out_file": "cases/05_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Journal replay across budget and spend mutations."
+    },
+    {
+      "id": "06_func_filter_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_ties.in",
+      "out_file": "cases/06_func_filter_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key sorting and ascending-id tie breaks."
+    },
+    {
+      "id": "07_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_ranges.in",
+      "out_file": "cases/07_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range predicates with name and id ordering."
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor mean, median and nearest-rank p95 rollups."
+    },
+    {
+      "id": "09_func_top",
+      "tag": "functional",
+      "in_file": "cases/09_func_top.in",
+      "out_file": "cases/09_func_top.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overall and category leaderboards with K truncation."
+    },
+    {
+      "id": "10_func_budget_revision",
+      "tag": "functional",
+      "in_file": "cases/10_func_budget_revision.in",
+      "out_file": "cases/10_func_budget_revision.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Envelope revisions, overspend and cross-command recovery."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and clean termination with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact comparison sweeps at zero, limit and 9000 bps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum income, zero limits and negative rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-profile report plus exact tie behavior."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive early termination stops all later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continuation, rejection recovery and mixed command case."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type, range, domain and command failures."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Failures are isolated and each valid recovery is applied."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Deterministic 572-command mixed workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved create, revise, spend, rollback and query churn."
+    }
+  ]
+}

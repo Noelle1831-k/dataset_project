@@ -1,0 +1,18 @@
+OK ADD r1 pending
+OK ADD r2 pending
+OK ADD r3 pending
+OK REMOVE r2 2
+PLAN 2 120 5000
+SLOT r3 60 100
+SLOT r1 100 120
+OK REMOVE r1 1
+REPORT count=1 done=0 active=0 pending=1
+PRI mean=60 median=60 p90=60
+DUR mean=40 median=40 p90=40 outliers=0
+UTIL planned=40 span=40 rate=10000
+OK REMOVE r3 0
+PLAN 0 0 0
+REPORT count=0 done=0 active=0 pending=0
+PRI mean=0 median=0 p90=0
+DUR mean=0 median=0 p90=0 outliers=0
+UTIL planned=0 span=0 rate=0

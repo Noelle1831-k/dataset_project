@@ -1,0 +1,20 @@
+OK REGISTER id=low kind=sensor score=0 status=active
+OK REGISTER id=high kind=camera score=1000 status=active
+OK REGISTER id=mid kind=hub score=500 status=active
+OK SCAN id=mid severity=1 risk=10 status=active alert=0
+OK SCAN id=mid severity=1 risk=20 status=active alert=0
+OK SCAN id=mid severity=1 risk=30 status=active alert=0
+OK SCAN id=mid severity=1 risk=40 status=active alert=0
+OK SCAN id=mid severity=1 risk=50 status=active alert=0
+OK SCAN id=mid severity=1 risk=60 status=quarantined alert=1
+OK SCAN id=high severity=4 risk=40 status=active alert=1
+OK SCAN id=high severity=1 risk=50 status=active alert=0
+OK SCAN id=high severity=1 risk=60 status=quarantined alert=1
+OK FILTER count=1
+DEV id=low kind=sensor score=0 status=active risk=0 scans=0
+OK FILTER count=2
+DEV id=high kind=camera score=1000 status=quarantined risk=60 scans=3
+OK FILTER count=1
+DEV id=high kind=camera score=1000 status=quarantined risk=60 scans=3
+ERR BAD_OPTION
+OK ROLLBACK steps=1 remaining=11 devices=3

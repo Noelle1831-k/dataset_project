@@ -1,0 +1,11 @@
+OK REGISTER id=r name=Roll
+OK BUDGET id=r category=A limit=10000
+OK BUDGET id=r category=B limit=20000
+OK SPEND id=r category=A spent=3000 limit=10000 state=OK
+OK SPEND id=r category=A spent=7000 limit=10000 state=OK
+OK SPEND id=r category=B spent=5000 limit=20000 state=OK
+OK ROLLBACK id=r steps=2 spent=3000 remaining=3
+REPORT id=r income=300000 spent=3000 remaining=297000 target=15000 util=1000 mean=1500 median=0 p95=0 over=0 status=HEALTHY
+OK ROLLBACK id=r steps=1 spent=0 remaining=2
+FILTER count=1 category=A
+ITEM id=r name=Roll spent=0 limit=10000

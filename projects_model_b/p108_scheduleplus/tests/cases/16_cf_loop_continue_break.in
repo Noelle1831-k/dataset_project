@@ -1,0 +1,20 @@
+  ADD id=k1 title=pad dur=10 pri=10 start=0  
+
+ADD id=k2 title=pad2 dur=10 pri=20 start=10
+	
+UPDATE id=k1 progress=0
+UPDATE id=k1 progress=100
+UPDATE id=k1 progress=50
+FILTER key=status op=eq val=done
+FILTER key=status op=ne val=done
+UPDATE id=k2 progress=100
+FILTER key=status op=eq val=done
+FILTER key=pri op=ge val=15
+PLAN
+UPDATE id=k1 progress=0
+PLAN
+REPORT
+UPDATE id=k1 progress=100
+PLAN
+REPORT
+EXIT

@@ -1,0 +1,22 @@
+OK ADD e1 pending
+OK ADD e2 pending
+TASK id=e1 title=min dur=1 pri=0 start=0 progress=0 tag=general status=pending
+TASK id=e2 title=max dur=600 pri=100 start=10080 progress=0 tag=general status=pending
+FILTER 1
+ROW e1 pending 0 1
+FILTER 1
+ROW e1 pending 0 1
+FILTER 1
+ROW e2 pending 100 600
+FILTER 1
+ROW e2 pending 100 600
+OK UPDATE e1 active
+TASK id=e1 title=min dur=1 pri=0 start=0 progress=99 tag=general status=active
+OK UPDATE e1 done
+TASK id=e1 title=min dur=1 pri=0 start=0 progress=100 tag=general status=done
+PLAN 1 10680 561
+SLOT e2 10080 10680
+REPORT count=2 done=1 active=0 pending=1
+PRI mean=50 median=50 p90=100
+DUR mean=300 median=300 p90=600 outliers=0
+UTIL planned=601 span=10680 rate=562

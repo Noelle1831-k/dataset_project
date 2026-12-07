@@ -1,0 +1,24 @@
+OK ADD id=alpha from=A to=B mode=BUS minutes=25 km=12 cost=300 safety=70
+OK ADD id=beta from=B to=C mode=METRO minutes=15 km=8 cost=250 safety=90
+OK ADD id=gamma from=A to=C mode=TAXI minutes=40 km=20 cost=900 safety=55
+OK UPDATE id=alpha from=A to=B mode=BIKE minutes=20 km=10 cost=280 safety=75
+OK FILTER matched=3 shown=3
+ROUTE id=beta from=B to=C mode=METRO minutes=15 km=8 cost=250 safety=90
+ROUTE id=alpha from=A to=B mode=BIKE minutes=20 km=10 cost=280 safety=75
+ROUTE id=gamma from=A to=C mode=TAXI minutes=40 km=20 cost=900 safety=55
+STATS count=3 total_minutes=75 total_km=38 total_cost=1430 mean_minutes=25 median_minutes=20 p90_minutes=40 min_minutes=15 max_minutes=40
+OK REMOVE id=beta
+OK FILTER matched=2 shown=2
+ROUTE id=alpha from=A to=B mode=BIKE minutes=20 km=10 cost=280 safety=75
+ROUTE id=gamma from=A to=C mode=TAXI minutes=40 km=20 cost=900 safety=55
+STATS count=2 total_minutes=60 total_km=30 total_cost=1180 mean_minutes=30 median_minutes=30 p90_minutes=40 min_minutes=20 max_minutes=40
+OK PLAN from=A to=C minutes=40 km=20 cost=900 hops=1
+LEG 1 id=gamma from=A to=C mode=TAXI minutes=40 km=20 cost=900 safety=55
+STATS count=1 total_minutes=40 total_km=20 total_cost=900 mean_minutes=40 median_minutes=40 p90_minutes=40 min_minutes=40 max_minutes=40
+OK ROLLBACK version=3 count=3
+OK FILTER matched=3 shown=3
+ROUTE id=beta from=B to=C mode=METRO minutes=15 km=8 cost=250 safety=90
+ROUTE id=alpha from=A to=B mode=BUS minutes=25 km=12 cost=300 safety=70
+ROUTE id=gamma from=A to=C mode=TAXI minutes=40 km=20 cost=900 safety=55
+STATS count=3 total_minutes=80 total_km=40 total_cost=1450 mean_minutes=26 median_minutes=25 p90_minutes=40 min_minutes=15 max_minutes=40
+OK EXIT

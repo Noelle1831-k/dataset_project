@@ -1,0 +1,9 @@
+ADD id=m1 from=Market to=Harbor mode=BUS minutes=30 km=14 cost=400 safety=72
+ADD id=m2 from=Harbor to=Lighthouse mode=METRO minutes=11 km=6 cost=180 safety=91
+UPDATE id=m2 minutes=9 cost=150
+REMOVE id=m1
+PLAN from=Harbor to=Lighthouse
+FILTER min_safety=80 sort=cost
+ROLLBACK version=2
+FILTER sort=id
+EXIT
