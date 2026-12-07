@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p292_music_beatmaker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Configure transport, add two hits, query and rank them."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A short end-to-end edit with update, delete and undo."
+    },
+    {
+      "id": "03_func_all_commands",
+      "tag": "functional",
+      "in_file": "cases/03_func_all_commands.in",
+      "out_file": "cases/03_func_all_commands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command exercised in a single stateful session."
+    },
+    {
+      "id": "04_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_query_filters.in",
+      "out_file": "cases/04_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sound filters, inclusive ranges, empty matches and multi-key ordering."
+    },
+    {
+      "id": "05_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_ties.in",
+      "out_file": "cases/05_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K truncation, shared scores and deterministic id tie-breaking."
+    },
+    {
+      "id": "06_func_undo_add",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_add.in",
+      "out_file": "cases/06_func_undo_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reverse four ADD transitions and then exhaust the undo stack."
+    },
+    {
+      "id": "07_func_undo_set_del",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_set_del.in",
+      "out_file": "cases/07_func_undo_set_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo DEL and a chain of field updates, restoring old snapshots."
+    },
+    {
+      "id": "08_func_config_recalc",
+      "tag": "functional",
+      "in_file": "cases/08_func_config_recalc.in",
+      "out_file": "cases/08_func_config_recalc.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Transport changes alter ranking scores but not stored hits or stats."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Id reuse, re-add after delete and cross-command state transitions."
+    },
+    {
+      "id": "10_func_lifo_mixed",
+      "tag": "functional",
+      "in_file": "cases/10_func_lifo_mixed.in",
+      "out_file": "cases/10_func_lifo_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Strict LIFO replay across ADD, SET, DEL and repeated ids."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input with an explicit exit."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum and maximum boundaries plus just-outside errors."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty statistics, zero/negative values and extreme range violations."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single hit, equal ranking scores and odd/even median behavior."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early QUIT stops the loop; later commands must never execute."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors interleaved with valid commands, exercising continue/break flows."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, numeric syntax, field names and unknown commands, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are non-fatal and valid recovery keeps state consistent."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic mixed operations over a saturated id pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred-plus interleaved add/update/delete/undo/query transitions."
+    }
+  ]
+}

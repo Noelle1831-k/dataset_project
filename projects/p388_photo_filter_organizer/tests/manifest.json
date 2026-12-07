@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p388_photo_filter_organizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic import, lookup, filtered listing, and aggregate report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add-update-rank-batch-undo workflow"
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every mutable field, delete, and rollback of delete"
+    },
+    {
+      "id": "04_func_search_matrix",
+      "tag": "functional",
+      "in_file": "cases/04_func_search_matrix.in",
+      "out_file": "cases/04_func_search_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "category, tag, and inclusive strength-range combinations"
+    },
+    {
+      "id": "05_func_ranking_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/05_func_ranking_tiebreak.in",
+      "out_file": "cases/05_func_ranking_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score ordering with duplicate-score id tie-breaks and category scoping"
+    },
+    {
+      "id": "06_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/06_func_stats_aggregates.in",
+      "out_file": "cases/06_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "odd median, empty subset, favorites, tags, and tie-broken top category"
+    },
+    {
+      "id": "07_func_batch_clamp_undo",
+      "tag": "functional",
+      "in_file": "cases/07_func_batch_clamp_undo.in",
+      "out_file": "cases/07_func_batch_clamp_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "clamped positive/negative batch edits and multi-level replay"
+    },
+    {
+      "id": "08_func_update_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_update_rollback_chain.in",
+      "out_file": "cases/08_func_update_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained field updates restored in exact inverse order"
+    },
+    {
+      "id": "09_func_cross_command_visibility",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command_visibility.in",
+      "out_file": "cases/09_func_cross_command_visibility.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete and re-add visibility across list, stats, and rank"
+    },
+    {
+      "id": "10_func_rank_topk_limit",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_topk_limit.in",
+      "out_file": "cases/10_func_rank_topk_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-k truncation, oversized k, and empty category ranking"
+    },
+    {
+      "id": "11_func_history_depth",
+      "tag": "functional",
+      "in_file": "cases/11_func_history_depth.in",
+      "out_file": "cases/11_func_history_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bounded 64-snapshot undo stack drops the oldest record"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin produces no output"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact 0/100 boundaries and both clamp directions"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative, and maximum-strength extremes"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-record reports and equal-score tie ordering"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line skip followed by immediate quit and ignored trailing input"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty-selection continue path, wildcard batch, and repeated undo"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command, arity, numeric syntax, field, and range diagnostics"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing ids, duplicate id, no-op batch, then valid recovery"
+    },
+    {
+      "id": "20_err_capacity_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_capacity_recovery.in",
+      "out_file": "cases/20_err_capacity_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "capacity rejection followed by delete and successful refill"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands over a 120-filter catalog"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create/update/delete/undo/query churn"
+    }
+  ]
+}

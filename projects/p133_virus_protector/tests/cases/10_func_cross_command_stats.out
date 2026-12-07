@@ -1,0 +1,17 @@
+OK SCAN a
+OK SCAN b
+OK SCAN c
+OK ISOLATE a
+OK PURGE b
+OK UPDATE c 2 900
+AUDIT 3
+THREAT 1 b Beta 5 300 REMOVED
+THREAT 2 a Alpha 3 120 QUARANTINED
+THREAT 3 c Gamma 2 900 DETECTED
+STATS total=3 active=2 detected=1 quarantined=1 removed=1 bytes=1020 mean=2 median=2 max=3 risk=5001020
+OK UNDO 3
+AUDIT 3
+THREAT 1 b Beta 5 300 DETECTED
+THREAT 2 c Gamma 4 80 DETECTED
+THREAT 3 a Alpha 3 120 DETECTED
+STATS total=3 active=3 detected=3 quarantined=0 removed=0 bytes=500 mean=4 median=4 max=5 risk=12000500

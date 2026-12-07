@@ -1,0 +1,25 @@
+OK ADD t01 1
+OK ADD t02 2
+ERR ARG
+ERR ARG
+OK ADD t05 3
+ERR ARG
+GET t02 net py 1000000 10000 max chars max score
+TOPK 3
+R1 t02 10000 1000000
+R2 t01 0 0
+R3 t05 0 0
+ERR ARG
+WRAP 4
+L1 zero
+L2 chars
+L3 zero
+L4 score
+WRAP 1
+L1 max chars max score
+ERR ARG
+ERR ARG
+OK ADD abcdefghijkl 4
+ERR ARG
+ERR ARG
+ERR ARG

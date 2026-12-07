@@ -1,0 +1,16 @@
+OK INIT hp=60 atk=12 def=2 potions=1
+OK ROOM ADD a
+OK ROOM ADD b
+OK ROOM ADD c
+OK ROOM LINK a b
+OK ROOM LINK a c
+ERR LINK_EXISTS
+ERR SELF_LINK
+ROOM a depth=1 ehp=0/0 eatk=0 gold=5 key=0 hidden=0 cleared=1 links=2:b,c
+ERR NO_LINK
+OK MOVE a gold=5 keys=0 hp=60
+OK MOVE c gold=12 keys=0 hp=60
+ROOM c depth=1 ehp=0/0 eatk=0 gold=0 key=0 hidden=0 cleared=1 links=1:a
+OK MOVE a gold=12 keys=0 hp=60
+OK MOVE c gold=12 keys=0 hp=60
+STATE hp=60/60 atk=12 def=2 gold=12 keys=0 potions=1 room=c alive=1 undoable=9

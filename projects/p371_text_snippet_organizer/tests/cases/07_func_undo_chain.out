@@ -1,0 +1,17 @@
+OK ADD h1 1
+OK ADD h2 2
+OK ADD h3 3
+OK UPD h1 4400
+OK RETAG h2 fresh
+OK DEL h3 2
+OK UNDO DEL h3 3
+GET h3 ui js 90 6000 third draft
+OK UNDO RETAG h2
+GET h2 db sql 60 5000 second draft
+OK UNDO UPD h1
+GET h1 net py 30 4000 first draft
+OK UNDO ADD 2
+OK UNDO ADD 1
+OK UNDO ADD 0
+ERR NOHIST
+STATS 0 0 0 0 0 0

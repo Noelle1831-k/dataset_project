@@ -1,0 +1,15 @@
+OK INIT hp=50 atk=12 def=3 potions=0
+OK ROOM ADD entry
+OK ROOM ADD secret
+OK ROOM ADD boss
+OK ROOM LINK entry secret
+OK ROOM LINK secret boss
+OK MOVE entry gold=25 keys=1 hp=50
+STATE hp=50/50 atk=12 def=3 gold=25 keys=1 potions=0 room=entry alive=1 undoable=6
+OK MOVE secret gold=85 keys=1 hp=50
+STATE hp=50/50 atk=12 def=3 gold=85 keys=1 potions=0 room=secret alive=1 undoable=7
+ROOM secret depth=2 ehp=0/0 eatk=0 gold=0 key=0 hidden=1 cleared=1 links=2:boss,entry
+OK MOVE boss gold=85 keys=1 hp=50
+OK FIGHT LOSE rounds=5 hp=0
+STATE hp=0/50 atk=12 def=3 gold=85 keys=1 potions=0 room=boss alive=0 undoable=9
+STATS rooms=3 cleared=2 hidden=1 keysleft=1 goldleft=200 ehpsum=20 avgehp=6 maxdepth=3 meddepth=2 best=boss:591 total=597 herogold=85

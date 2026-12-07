@@ -1,0 +1,16 @@
+ADD 41 api auth crit 1000 a
+ADD 42 api auth low 1001 b
+TAG 42 slow
+ADD 43 web render high 1002 c
+RESOLVE 43
+ADD 44 web render med 1003 d
+TAG 44 slow
+ADD 45 db index crit 1004 e
+RESOLVE 45
+QUERY api * * *
+QUERY * crit * *
+QUERY * * open *
+QUERY * * resolved *
+QUERY * * * slow
+QUERY web * * bad!
+QUERY nope * * *

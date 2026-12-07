@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p371_text_snippet_organizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal add, point read, single-row ranking and aggregate stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end add, retag, update, search, delete and undo recovery."
+    },
+    {
+      "id": "03_func_add_get",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_get.in",
+      "out_file": "cases/03_func_add_get.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ADD validation including duplicate id rejection and GET projection of every field."
+    },
+    {
+      "id": "04_func_update_del",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_del.in",
+      "out_file": "cases/04_func_update_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "UPD replaces chars/score/desc; DEL removes rows; missing ids are rejected."
+    },
+    {
+      "id": "05_func_topk_rank",
+      "tag": "functional",
+      "in_file": "cases/05_func_topk_rank.in",
+      "out_file": "cases/05_func_topk_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking by score desc, chars asc, id asc with k clipping and bad k."
+    },
+    {
+      "id": "06_func_search",
+      "tag": "functional",
+      "in_file": "cases/06_func_search.in",
+      "out_file": "cases/06_func_search.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Substring search over descriptions, multi-word needle, case sensitivity, no hits."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO replay of DEL, RETAG, UPD and ADD followed by NOHIST exhaustion."
+    },
+    {
+      "id": "08_func_retag_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_retag_stats.in",
+      "out_file": "cases/08_func_retag_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Retag moves rows between tag groups and reshapes odd/even medians."
+    },
+    {
+      "id": "09_func_wrap_render",
+      "tag": "functional",
+      "in_file": "cases/09_func_wrap_render.in",
+      "out_file": "cases/09_func_wrap_render.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy word wrap at widths 1, 5, 12 and 200 plus argument guards."
+    },
+    {
+      "id": "10_func_capacity_limit",
+      "tag": "functional",
+      "in_file": "cases/10_func_capacity_limit.in",
+      "out_file": "cases/10_func_capacity_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity 64 enforced, ERR FULL on overflow, refill after delete."
+    },
+    {
+      "id": "11_func_cross_commands",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_commands.in",
+      "out_file": "cases/11_func_cross_commands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved CRUD, search, ranking, stats, retag and wrap share one state."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exit code 0."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds for chars, score, k, width, id, tag and lang."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero accepted, negative metrics rejected, plus signs parsed."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row pools, identical scores and full tie-break ordering."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates mid-stream after a rejected command; later lines ignored."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo stack shift loop drops the oldest entry; 70 pops exhaust it."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command rejects wrong arity or unknown verbs without dying."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors (missing id, bad range, duplicate) followed by valid recovery."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands across 90 ids and 6 tags."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "520 interleaved add/update/delete/undo/query/stat commands."
+    },
+    {
+      "id": "22_func_history_overflow",
+      "tag": "functional",
+      "in_file": "cases/22_func_history_overflow.in",
+      "out_file": "cases/22_func_history_overflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "History cap of 64 keeps only the newest mutations for replay."
+    }
+  ]
+}

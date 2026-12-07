@@ -1,0 +1,15 @@
+OK SCAN a
+OK SCAN b
+OK ISOLATE a
+OK PURGE a
+OK ISOLATE b
+OK PURGE b
+AUDIT 2
+THREAT 1 b Second 5 20 REMOVED
+THREAT 2 a First 3 10 REMOVED
+STATS total=2 active=0 detected=0 quarantined=0 removed=2 bytes=0 mean=0 median=0 max=0 risk=0
+OK UNDO 4
+AUDIT 2
+THREAT 1 b Second 5 20 DETECTED
+THREAT 2 a First 3 10 DETECTED
+STATS total=2 active=2 detected=2 quarantined=0 removed=0 bytes=30 mean=4 median=3 max=5 risk=8000030

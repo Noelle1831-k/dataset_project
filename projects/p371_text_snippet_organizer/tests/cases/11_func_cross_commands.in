@@ -1,0 +1,14 @@
+ADD x1 net py 70 5000 tcp keepalive tuning
+ADD x2 net py 15 8000 dns cache probe
+ADD x3 db sql 33 5000 vacuum schedule
+UPD x3 35 5200 vacuum schedule weekly
+SEARCH cache
+TOP 2 net
+STATS net
+RETAG x1 infra
+STATS infra
+DEL x2
+TOP 3 *
+UNDO
+GET x2
+WRAP x3 10

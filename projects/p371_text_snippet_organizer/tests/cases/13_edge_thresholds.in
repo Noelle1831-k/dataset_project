@@ -1,0 +1,17 @@
+ADD t01 net py 0 0 zero chars zero score
+ADD t02 net py 1000000 10000 max chars max score
+ADD t03 net py 1000001 5000 too many chars
+ADD t04 net py 10 10001 score clue
+ADD t05 net py 0 0 signed zero chars
+ADD t06 net py -5 100 negative chars
+GET t02
+TOP 100 *
+TOP 101 *
+WRAP t01 1
+WRAP t02 200
+WRAP t02 0
+WRAP t02 201
+ADD abcdefghijkl abcdefghij abcdef 5 5 long names ok
+ADD abcdefghijklm net py 5 5 id too long
+ADD n2 abcdefghijk py 5 5 tag too long
+ADD n3 net python3 5 5 lang too long

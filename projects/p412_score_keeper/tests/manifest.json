@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p412_score_keeper",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, one score, two queries and state"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full happy path with rename, three events, rank and stats"
+    },
+    {
+      "id": "03_func_init_team",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_team.in",
+      "out_file": "cases/03_func_init_team.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "case-insensitive team rename and score lookup"
+    },
+    {
+      "id": "04_func_score_flow",
+      "tag": "functional",
+      "in_file": "cases/04_func_score_flow.in",
+      "out_file": "cases/04_func_score_flow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating scoring accumulates both totals"
+    },
+    {
+      "id": "05_func_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo.in",
+      "out_file": "cases/05_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "undo drains the log then keeps reporting zeros"
+    },
+    {
+      "id": "06_func_query_variants",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_variants.in",
+      "out_file": "cases/06_func_query_variants.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "range scans include and exclude boundary ticks"
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tie on score and events falls back to name order"
+    },
+    {
+      "id": "08_func_stats_buckets",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_buckets.in",
+      "out_file": "cases/08_func_stats_buckets.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean, lower median, max and ascending buckets"
+    },
+    {
+      "id": "09_func_state_clock",
+      "tag": "functional",
+      "in_file": "cases/09_func_state_clock.in",
+      "out_file": "cases/09_func_state_clock.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "clock reports last surviving tick after undo"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command agreement after partial rollback"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank and whitespace-only lines"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact bounds accepted, one past bounds rejected"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero points, negative rejects, signed plus token and 16-char names"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero-score single events and name tie-breaks"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses reject before mutating, then recover"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "sparse range windows exercise skip/continue logic"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, arity and unknown verb errors then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors leave state intact and valid commands still apply"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic scoring, query and rollback commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "180 churn steps mixing score, undo and queries"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+OK ADD m1
+OK SET m1 vel 110
+OK ADD m2
+OK DEL m1
+OK UNDO DEL m1
+OK UNDO ADD m2
+Q 1
+H m1 kick 0 110
+ERR NOTFOUND
+OK UNDO SET m1
+ERR NOTFOUND
+OK UNDO ADD m1
+OK ADD m3
+OK UNDO ADD m3
+S hits=0 sounds=0 steps=0 total_vel=0 mean_vel=0 median_vel=0 min_step=-1 max_step=-1 density_bp=0
+ERR EMPTY
+Q 0
