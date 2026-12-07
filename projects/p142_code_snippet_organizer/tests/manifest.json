@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p142_code_snippet_organizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic add, search, use, and aggregate."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Workflow with mutation, undo, and ranking."
+    },
+    {
+      "id": "03_func_catalog_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_lifecycle.in",
+      "out_file": "cases/03_func_catalog_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full catalog lifecycle and state continuity."
+    },
+    {
+      "id": "04_func_tag_replacement",
+      "tag": "functional",
+      "in_file": "cases/04_func_tag_replacement.in",
+      "out_file": "cases/04_func_tag_replacement.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag replacement, empty tags, and unique tag counts."
+    },
+    {
+      "id": "05_func_usage_rank",
+      "tag": "functional",
+      "in_file": "cases/05_func_usage_rank.in",
+      "out_file": "cases/05_func_usage_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Usage increments drive relevance rank."
+    },
+    {
+      "id": "06_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_undo.in",
+      "out_file": "cases/06_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete and replay across multiple snapshots."
+    },
+    {
+      "id": "07_func_search_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_search_filters.in",
+      "out_file": "cases/07_func_search_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Language, tag, and inclusive size filter combinations."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Relevance ties resolve by size and id; k truncates."
+    },
+    {
+      "id": "09_func_stats_integer",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_integer.in",
+      "out_file": "cases/09_func_stats_integer.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer average, lower median, and distinct counts."
+    },
+    {
+      "id": "10_func_cross_history",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_history.in",
+      "out_file": "cases/10_func_cross_history.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations and repeated inverse replay."
+    },
+    {
+      "id": "11_func_empty_reset",
+      "tag": "functional",
+      "in_file": "cases/11_func_empty_reset.in",
+      "out_file": "cases/11_func_empty_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty catalog responses and first insertion boundary."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum legal sizes and inclusive bounds."
+    },
+    {
+      "id": "14_edge_zero_negatives",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_negatives.in",
+      "out_file": "cases/14_edge_zero_negatives.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject zero, negative, and over-limit numerics then recover."
+    },
+    {
+      "id": "15_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_ties.in",
+      "out_file": "cases/15_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-item catalog and exact-boundary ties."
+    },
+    {
+      "id": "16_edge_history_bound",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_history_bound.in",
+      "out_file": "cases/16_edge_history_bound.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty-five uses exceed the 64-frame history limit."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses return before mutation and QUIT stops input."
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter continues, rank limit break, and alternating matches."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, type, arity, and selector errors before recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exists, missing, range, and k errors followed by recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred twenty-six commands over a 520-item catalog."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred and two interleaved CRUD, undo, query, and rank commands."
+    }
+  ]
+}

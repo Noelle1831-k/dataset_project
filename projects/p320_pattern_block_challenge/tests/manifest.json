@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p320_pattern_block_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization, one placement, board/piece/top queries and quit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two distinct polyominoes, hint search, undo and aggregate report."
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All five shape families, scaled sizes and inventory removal."
+    },
+    {
+      "id": "04_func_place_move",
+      "tag": "functional",
+      "in_file": "cases/04_func_place_move.in",
+      "out_file": "cases/04_func_place_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Placement update, self-overlap avoidance and double rollback."
+    },
+    {
+      "id": "05_func_overlap_bounds",
+      "tag": "functional",
+      "in_file": "cases/05_func_overlap_bounds.in",
+      "out_file": "cases/05_func_overlap_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overlap rejection, edge bounds and recovery of prior placements."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO replay across add, place and remove plus over-deep undo."
+    },
+    {
+      "id": "07_func_query_board",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_board.in",
+      "out_file": "cases/07_func_query_board.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Board rendering plus mixed rotations and free-space inspection."
+    },
+    {
+      "id": "08_func_rank_top",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_top.in",
+      "out_file": "cases/08_func_rank_top.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Coverage-descending ranking with lexicographic tie breaks and K clipping."
+    },
+    {
+      "id": "09_func_free_components",
+      "tag": "functional",
+      "in_file": "cases/09_func_free_components.in",
+      "out_file": "cases/09_func_free_components.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four-neighbour BFS with multiple free components and largest area."
+    },
+    {
+      "id": "10_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_median.in",
+      "out_file": "cases/10_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer fill basis points, mean hundredths and lower median counts."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input must be silent success."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum/maximum dimensions, edge origins and size-five scaling."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and extreme values followed by a valid recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-cell board and equal-score ranking ties resolved by identifier."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard-clause recovery followed by an early EOF-style quit exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating successes and skips exercise scan, continue and short-circuit paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, token counts, integer syntax and query arity."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, absent, bounds, overlap and delete errors followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "501-command full-board scale test with ranking, stats and hint scans."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "599 deterministic interleaved add/place/remove/undo/query operations."
+    }
+  ]
+}

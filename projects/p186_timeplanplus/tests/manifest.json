@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p186_timeplanplus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two task adds, one log, ranking and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, log, plan, update, undo and redo round trip."
+    },
+    {
+      "id": "03_func_crud_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_lifecycle.in",
+      "out_file": "cases/03_func_crud_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete, re-add, log and delete again."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every update field plus duration/done constraints."
+    },
+    {
+      "id": "05_func_plan_packing",
+      "tag": "functional",
+      "in_file": "cases/05_func_plan_packing.in",
+      "out_file": "cases/05_func_plan_packing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy padding across priority and deadline ordering."
+    },
+    {
+      "id": "06_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking_ties.in",
+      "out_file": "cases/06_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ratio ties resolved by cross-multiplication then id."
+    },
+    {
+      "id": "07_func_undo_redo",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_redo.in",
+      "out_file": "cases/07_func_undo_redo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo drains the stack, redo replays snapshots."
+    },
+    {
+      "id": "08_func_habit_streaks",
+      "tag": "functional",
+      "in_file": "cases/08_func_habit_streaks.in",
+      "out_file": "cases/08_func_habit_streaks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Streak growth, reset on negative deltas, floor at zero."
+    },
+    {
+      "id": "09_func_stats_integer",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_integer.in",
+      "out_file": "cases/09_func_stats_integer.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, median and percent for odd counts."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores state consumed by plan, top and stats."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin produce no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary values for prio, deadline, dur and budget."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative tokens across every command."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single task history then three identical tied tasks."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT with arguments recovers; bare QUIT exits immediately."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and invalid lines never stop the command loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every arity, token and identifier error code."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "21_func_plan_mixed",
+      "tag": "functional",
+      "in_file": "cases/21_func_plan_mixed.in",
+      "out_file": "cases/21_func_plan_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Plans with finished, tiny and over-budget candidates."
+    },
+    {
+      "id": "22_edge_habit_floor",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_habit_floor.in",
+      "out_file": "cases/22_edge_habit_floor.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Habit counts clamp at zero while best streak is retained."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "720 deterministic mixed commands over an 80-id pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "640 interleaved add/del/log/undo/redo/query commands."
+    }
+  ]
+}

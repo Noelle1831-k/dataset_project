@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p217_project_planner_lite",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal INIT, ADD, LOG, REPORT workflow."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-task workflow with completion, day advance, ranking and undo."
+    },
+    {
+      "id": "03_func_add_log",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_log.in",
+      "out_file": "cases/03_func_add_log.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Incremental logging, completion, stats and undo."
+    },
+    {
+      "id": "04_func_delete_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_delete_undo.in",
+      "out_file": "cases/04_func_delete_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deletion, restoration, and post-undo update behavior."
+    },
+    {
+      "id": "05_func_day_overdue",
+      "tag": "functional",
+      "in_file": "cases/05_func_day_overdue.in",
+      "out_file": "cases/05_func_day_overdue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deadline transitions, due filtering, ranking and undo of day."
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority ranking with deadline and id tie-breaks."
+    },
+    {
+      "id": "07_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_filters.in",
+      "out_file": "cases/07_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Open, overdue, due and single-task report filters."
+    },
+    {
+      "id": "08_func_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats.in",
+      "out_file": "cases/08_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Portfolio aggregation and mixed task statuses."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State carried across commands then reset by INIT."
+    },
+    {
+      "id": "10_func_history_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_history_chain.in",
+      "out_file": "cases/10_func_history_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A deep chain of undos replaying complete snapshots."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin exits cleanly with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact deadline, completion, due and comparison boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero day, extreme day and effort values, and completion."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-task reports, zero top limit, and undo."
+    },
+    {
+      "id": "15_edge_capacity",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_capacity.in",
+      "out_file": "cases/15_edge_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Task capacity boundary followed by deletion and replacement."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early validation exits, pre-INIT rejection and bad QUIT."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line skips and alternating valid/invalid commands."
+    },
+    {
+      "id": "18_cf_alternating_guards",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating_guards.in",
+      "out_file": "cases/18_cf_alternating_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compound status guards with day, completion and undo transitions."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, unknown commands and invalid quits, then recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative/zero domain errors and overflow logs followed by valid work."
+    },
+    {
+      "id": "21_err_multi_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_multi_recovery.in",
+      "out_file": "cases/21_err_multi_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids, empty history, bad limits, then successful recovery."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven hundred deterministic mixed commands at scale."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/log/delete/undo/report churn over many turns."
+    },
+    {
+      "id": "24_func_undo_replay",
+      "tag": "functional",
+      "in_file": "cases/24_func_undo_replay.in",
+      "out_file": "cases/24_func_undo_replay.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replay across completion, days, stats and deletion."
+    }
+  ]
+}
