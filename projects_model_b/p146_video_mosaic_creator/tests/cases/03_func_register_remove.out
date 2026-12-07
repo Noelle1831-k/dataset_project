@@ -1,0 +1,17 @@
+OK REGISTER id=k1 clips=1
+OK REGISTER id=k2 clips=2
+OK REGISTER id=k3 clips=3
+ALERT HIGH_MOTION id=k3 motion=980 band=high
+OK REGISTER id=k4 clips=4
+OK GRID rows=2 cols=2 cells=4 filled=0 dropped=0
+OK LAYER cell=0 id=k1 filled=1 moved=0
+OK LAYER cell=2 id=k2 filled=2 moved=0
+OK REMOVE id=k2 clips=3 cells=1
+FILTER min_motion=0 tag=* matched=3
+MATCH id=k3 dur=2600 motion=980 tag=fast cell=-
+MATCH id=k4 dur=4000 motion=300 tag=night cell=-
+MATCH id=k1 dur=800 motion=120 tag=calm cell=0
+OK REMOVE id=k4 clips=2 cells=1
+FILTER min_motion=0 tag=* matched=2
+MATCH id=k3 dur=2600 motion=980 tag=fast cell=-
+MATCH id=k1 dur=800 motion=120 tag=calm cell=0

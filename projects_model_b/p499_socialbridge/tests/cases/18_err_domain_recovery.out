@@ -1,0 +1,21 @@
+OK REGISTER id=s1 role=student yoe=0 capacity=0
+OK REGISTER id=s2 role=student yoe=0 capacity=0
+OK REGISTER id=m1 role=pro yoe=5 capacity=1
+ERR BAD_ARG
+ERR BAD_ARG
+OK REQUEST rid=R1 status=pending mentor=m1 mentee=s1
+OK RESOLVE rid=R1 status=accepted mentor=m1 mentee=s1
+ERR CAPACITY
+ERR STATE
+ERR NOTFOUND
+ERR NOTFOUND
+OK REMOVE id=s2 requests=0
+ERR NOTFOUND
+ERR BAD_ARG
+OK REGISTER id=s3 role=student yoe=0 capacity=0
+ERR CAPACITY
+ERR NOTFOUND
+REPORT users=3 active=3 students=2 pros=1
+REQUESTS total=1 pending=0 accepted=1 declined=0 accept_bp=10000
+YOE count=1 avg_bp=500 median=5 p90=5 max=5
+FIELDS distinct=1 top=AI:1

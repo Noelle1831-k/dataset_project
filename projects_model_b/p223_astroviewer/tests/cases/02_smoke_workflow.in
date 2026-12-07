@@ -1,0 +1,14 @@
+REGISTER id=A1 name=Andromeda kind=GALAXY ra=1010 dec=4100 mag=35
+REGISTER id=A2 name=Betelgeuse kind=STAR ra=8880 dec=740 mag=-5
+REGISTER id=A3 name=Mars kind=PLANET ra=4500 dec=-1000 mag=-21
+REGISTER id=A4 name=OrionNeb kind=NEBULA ra=8370 dec=-530 mag=40
+REGISTER id=A5 name=Pleiades kind=CLUSTER ra=5670 dec=2400 mag=18
+UPDATE id=A2 field=mag value=12
+REMOVE id=A5
+FILTER sort=id
+TOP n=3 metric=dim
+REPORT
+ROLLBACK n=2
+REPORT
+TOP n=2 metric=north
+EXIT

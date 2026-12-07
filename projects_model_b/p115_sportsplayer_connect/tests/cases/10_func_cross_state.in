@@ -1,0 +1,11 @@
+REGISTER 80 alice soccer 5 10
+REGISTER 81 bob soccer 5 10
+MATCH 80
+UPDATE 81 sport=running
+FILTER sport=soccer
+MATCH 80
+ROLLBACK 1
+FILTER sport=soccer
+UPDATE 80 avail=11
+STATS
+EXIT

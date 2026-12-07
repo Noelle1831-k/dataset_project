@@ -1,0 +1,16 @@
+OK REGISTER id=intro clips=1
+OK REGISTER id=drone clips=2
+OK REGISTER id=burst clips=3
+ALERT HIGH_MOTION id=burst motion=940 band=high
+OK GRID rows=2 cols=2 cells=4 filled=0 dropped=0
+OK LAYER cell=0 id=intro filled=1 moved=0
+OK LAYER cell=1 id=drone filled=2 moved=0
+OK LAYER cell=3 id=burst filled=3 moved=0
+FILTER min_motion=0 tag=* matched=3
+MATCH id=burst dur=900 motion=940 tag=fast cell=3
+MATCH id=drone dur=1800 motion=610 tag=travel cell=1
+MATCH id=intro dur=2400 motion=320 tag=calm cell=0
+RENDER speed_bp=10000 cells=3/4 loop_ms=2400 total_ms=5100 mean_ms=1700 median_ms=1800 p90_ms=2400 outliers=0 util_bp=7500
+TOP rank=1 id=burst motion=940 eff_ms=900
+TOP rank=2 id=drone motion=610 eff_ms=1800
+TOP rank=3 id=intro motion=320 eff_ms=2400

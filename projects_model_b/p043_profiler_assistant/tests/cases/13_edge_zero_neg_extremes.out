@@ -1,0 +1,15 @@
+OK REGISTER id=zero
+OK REGISTER id=max
+ALERT id=max hotspot=7300000
+OK REPORT id=max
+PROFILE id=max cpu=1000000 mem=1000000 io=1000000 calls=100000 total=3000000 hotspot=7300000
+POSITION id=max rank=1 of=2
+OK FILTER count=2 shown=2
+ROW id=max cpu=1000000 mem=1000000 io=1000000 calls=100000
+ROW id=zero cpu=0 mem=0 io=0 calls=1
+OK UPDATE id=max cpu=1000000
+ALERT id=max hotspot=7300000
+OK ROLLBACK undone=1 remaining=2
+OK REPORT id=max
+PROFILE id=max cpu=1000000 mem=1000000 io=1000000 calls=100000 total=3000000 hotspot=7300000
+POSITION id=max rank=1 of=2

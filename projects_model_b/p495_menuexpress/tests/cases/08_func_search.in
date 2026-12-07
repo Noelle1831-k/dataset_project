@@ -1,0 +1,18 @@
+REGISTER r=s1 name=S1 fee=100 min=500 eta=12
+REGISTER r=s2 name=S2 fee=500 min=500 eta=28
+ADD_DISH r=s1 d=s11 name=A price=600 prep=3
+ADD_DISH r=s1 d=s12 name=B price=800 prep=8
+ADD_DISH r=s2 d=s21 name=C price=700 prep=1
+ADD_DISH r=s2 d=s22 name=D price=900 prep=6
+BUILD m=q1 r=s1 dishes=s11 mode=delivery
+BUILD m=q2 r=s1 dishes=s12,s11 mode=pickup
+BUILD m=q3 r=s2 dishes=s21,s22 mode=delivery
+BUILD m=q4 r=s2 dishes=s21 mode=delivery
+UPDATE m=q2 status=SCHEDULED slot=10
+UPDATE m=q4 status=SCHEDULED slot=20
+UPDATE m=q4 status=CONFIRMED
+SEARCH mode=delivery sort=total limit=2
+SEARCH min_total=800 max_total=1400 sort=eta limit=5
+SEARCH r=s1 status=DRAFT sort=id
+SEARCH status=CONFIRMED limit=1
+EXIT

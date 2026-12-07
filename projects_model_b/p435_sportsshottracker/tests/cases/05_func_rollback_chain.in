@@ -1,0 +1,13 @@
+REGISTER id=r1 name=rita sport=basketball
+LOG shot=1 athlete=r1 type=lateral dist=400 outcome=made
+LOG shot=2 athlete=r1 type=free dist=80 outcome=missed
+LOG shot=3 athlete=r1 type=three dist=700 outcome=made
+ROLLBACK steps=2
+REPORT athlete=r1
+ROLLBACK steps=2
+REPORT athlete=r1
+REGISTER id=r2 name=rod sport=soccer
+LOG shot=4 athlete=r2 type=penalty dist=1100 outcome=made
+ROLLBACK steps=3
+LEADERBOARD metric=volume top=5
+EXIT

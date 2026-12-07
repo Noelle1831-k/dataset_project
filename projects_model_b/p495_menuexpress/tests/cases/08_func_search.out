@@ -1,0 +1,23 @@
+OK REGISTER r=s1 fee_cents=100 min_cents=500 eta_min=12
+OK REGISTER r=s2 fee_cents=500 min_cents=500 eta_min=28
+OK ADD_DISH r=s1 d=s11 price_cents=600 prep_min=3 dish_count=1
+OK ADD_DISH r=s1 d=s12 price_cents=800 prep_min=8 dish_count=2
+OK ADD_DISH r=s2 d=s21 price_cents=700 prep_min=1 dish_count=1
+OK ADD_DISH r=s2 d=s22 price_cents=900 prep_min=6 dish_count=2
+OK BUILD m=q1 subtotal_cents=600 fee_cents=100 total_cents=700 eta_min=25 status=DRAFT
+OK BUILD m=q2 subtotal_cents=1400 fee_cents=0 total_cents=1400 eta_min=20 status=DRAFT
+OK BUILD m=q3 subtotal_cents=1600 fee_cents=500 total_cents=2100 eta_min=44 status=DRAFT
+OK BUILD m=q4 subtotal_cents=700 fee_cents=500 total_cents=1200 eta_min=39 status=DRAFT
+OK UPDATE m=q2 status=SCHEDULED slot=10 eta_min=20 total_cents=1400
+OK UPDATE m=q4 status=SCHEDULED slot=20 eta_min=39 total_cents=1200
+OK UPDATE m=q4 status=CONFIRMED slot=-1 eta_min=39 total_cents=1200
+OK SEARCH matched=3 shown=2
+ROW m=q1 r=s1 total_cents=700 eta_min=25 status=DRAFT
+ROW m=q4 r=s2 total_cents=1200 eta_min=39 status=CONFIRMED
+OK SEARCH matched=2 shown=2
+ROW m=q2 r=s1 total_cents=1400 eta_min=20 status=SCHEDULED
+ROW m=q4 r=s2 total_cents=1200 eta_min=39 status=CONFIRMED
+OK SEARCH matched=1 shown=1
+ROW m=q1 r=s1 total_cents=700 eta_min=25 status=DRAFT
+OK SEARCH matched=1 shown=1
+ROW m=q4 r=s2 total_cents=1200 eta_min=39 status=CONFIRMED

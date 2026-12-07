@@ -1,0 +1,67 @@
+ADD id=C000 name=part0 cat=churn qty=1 cents=50 priority=0
+REPORT
+ADD id=C001 name=part1 cat=churn qty=2 cents=51 priority=1
+ADD id=C002 name=part2 cat=churn qty=3 cents=52 priority=2
+ADD id=C003 name=part3 cat=churn qty=4 cents=53 priority=3
+ADD id=C004 name=part4 cat=churn qty=5 cents=54 priority=4
+ADD id=C005 name=part5 cat=churn qty=1 cents=55 priority=5
+ADD id=C006 name=part6 cat=churn qty=2 cents=56 priority=6
+ADD id=C007 name=part7 cat=churn qty=3 cents=57 priority=7
+REPORT
+ADD id=C008 name=part8 cat=churn qty=4 cents=58 priority=8
+ADD id=C009 name=part9 cat=churn qty=5 cents=59 priority=9
+ADD id=C010 name=part10 cat=churn qty=1 cents=60 priority=10
+ADD id=C011 name=part11 cat=churn qty=2 cents=61 priority=11
+ROLLBACK steps=1
+PLAN budget=61
+FILTER cat=churn minp=14
+REPORT
+REMOVE id=C003
+UPDATE id=C004 qty=1 priority=11
+ROLLBACK steps=3
+PLAN budget=546
+FILTER cat=churn minp=19
+REMOVE id=C008
+UPDATE id=C009 qty=4 priority=46
+REPORT
+ROLLBACK steps=2
+PLAN budget=1031
+FILTER cat=churn minp=24
+REMOVE id=C001
+UPDATE id=C002 qty=7 priority=81
+ROLLBACK steps=1
+PLAN budget=316
+REPORT
+FILTER cat=churn minp=29
+REMOVE id=C006
+UPDATE id=C007 qty=10 priority=15
+ROLLBACK steps=3
+PLAN budget=801
+FILTER cat=churn minp=34
+REMOVE id=C011
+REPORT
+UPDATE id=C000 qty=1 priority=50
+ROLLBACK steps=2
+PLAN budget=86
+FILTER cat=churn minp=39
+REMOVE id=C004
+UPDATE id=C005 qty=4 priority=85
+ROLLBACK steps=1
+REPORT
+PLAN budget=571
+FILTER cat=churn minp=44
+REMOVE id=C009
+UPDATE id=C010 qty=7 priority=19
+ROLLBACK steps=3
+PLAN budget=1056
+FILTER cat=churn minp=49
+REPORT
+REMOVE id=C002
+UPDATE id=C003 qty=10 priority=54
+ROLLBACK steps=2
+PLAN budget=341
+FILTER cat=churn minp=4
+ROLLBACK steps=8
+REPORT
+FILTER
+QUIT

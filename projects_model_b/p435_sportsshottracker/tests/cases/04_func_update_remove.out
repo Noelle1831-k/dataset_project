@@ -1,0 +1,14 @@
+OK REGISTER id=u1 name=uma sport=hockey
+OK LOG shot=1 athlete=u1 dist=300 outcome=missed
+OK LOG shot=2 athlete=u1 dist=810 outcome=made
+OK LOG shot=3 athlete=u1 dist=150 outcome=made
+OK UPDATE shot=1 dist=300 outcome=made
+OK UPDATE shot=2 dist=900 outcome=made
+OK UPDATE shot=2 dist=950 outcome=missed
+ERR NO_SHOT
+OK UPDATE shot=3 dist=0 outcome=made
+OK REMOVE shot=1 athlete=u1
+REPORT athlete=u1 sport=hockey attempts=2 made=1 missed=1 acc_bps=5000 avg=475 median=0 p90=0 hot=rim alert=none
+OK REMOVE shot=2 athlete=u1
+OK ROLLBACK steps=2 shots=3 athletes=1
+REPORT athlete=u1 sport=hockey attempts=3 made=2 missed=1 acc_bps=6666 avg=416 median=300 p90=300 hot=rim alert=none

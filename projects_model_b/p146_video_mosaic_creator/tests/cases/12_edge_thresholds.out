@@ -1,0 +1,21 @@
+OK REGISTER id=lo clips=1
+OK REGISTER id=hi clips=2
+ALERT HIGH_MOTION id=hi motion=1000 band=high
+OK REGISTER id=al clips=3
+OK REGISTER id=am clips=4
+ALERT HIGH_MOTION id=am motion=900 band=high
+OK GRID rows=12 cols=12 cells=144 filled=0 dropped=0
+OK LAYER cell=0 id=lo filled=1 moved=0
+OK LAYER cell=143 id=hi filled=2 moved=0
+ERR RANGE
+RENDER speed_bp=100 cells=2/144 loop_ms=6000000 total_ms=6010000 mean_ms=3005000 median_ms=10000 p90_ms=6000000 outliers=1 util_bp=138
+TOP rank=1 id=hi motion=1000 eff_ms=6000000
+TOP rank=2 id=lo motion=0 eff_ms=10000
+RENDER speed_bp=40000 cells=2/144 loop_ms=15000 total_ms=15025 mean_ms=7512 median_ms=25 p90_ms=15000 outliers=1 util_bp=138
+TOP rank=1 id=hi motion=1000 eff_ms=15000
+TOP rank=2 id=lo motion=0 eff_ms=25
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE

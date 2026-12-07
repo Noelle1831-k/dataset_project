@@ -1,0 +1,16 @@
+REGISTER r=u name=Up fee=400 min=100 eta=20
+ADD_DISH r=u d=u1 name=A price=600 prep=5
+ADD_DISH r=u d=u2 name=B price=400 prep=7
+BUILD m=u1 r=u dishes=u1,u2 mode=delivery
+UPDATE m=u1 status=SCHEDULED slot=0
+UPDATE m=u1 status=SCHEDULED slot=10
+UPDATE m=u1 status=CONFIRMED slot=5
+UPDATE m=u1 status=CONFIRMED
+UPDATE m=u1 status=CANCELLED
+UPDATE m=u1 status=SCHEDULED slot=2
+BUILD m=u2 r=u dishes=u1 mode=pickup
+UPDATE m=u2 status=CONFIRMED
+UPDATE m=u2 status=CANCELLED
+REPORT
+SEARCH status=CANCELLED sort=id
+EXIT

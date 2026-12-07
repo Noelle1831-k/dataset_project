@@ -1,0 +1,11 @@
+UPDATE id=ghost field=cpu value=1
+REGISTER id=ok cpu=10 mem=10 io=10 calls=10
+REGISTER id=ok cpu=1 mem=1 io=1 calls=1
+REMOVE id=ghost
+ROLLBACK steps=0
+REPORT id=ghost
+UPDATE id=ok field=mem value=99
+ROLLBACK
+REPORT id=ok
+ROllback steps=1
+EXIT

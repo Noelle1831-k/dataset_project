@@ -1,0 +1,9 @@
+REGISTER r=pick name=Pick fee=900 min=1000 eta=15
+ADD_DISH r=pick d=p1 name=P1 price=500 prep=2
+ADD_DISH r=pick d=p2 name=P2 price=600 prep=9
+BUILD m=p1 r=pick dishes=p1,p2 mode=pickup
+BUILD m=p2 r=pick dishes=p1 mode=delivery
+BUILD m=p3 r=pick dishes=p2 mode=pickup
+SEARCH mode=pickup sort=eta
+REPORT
+EXIT

@@ -1,0 +1,18 @@
+ROLLBACK steps=1
+REGISTER id=e1 name=eve sport=basketball
+REGISTER id=e1 name=eve2 sport=hockey
+ROLLBACK steps=2
+LOG shot=1 athlete=e1 type=two dist=100 outcome=made
+LOG shot=5 athlete=ghost type=two dist=100 outcome=made
+LOG shot=1 athlete=e1 type=two dist=100 outcome=made
+UPDATE shot=9 outcome=made
+UPDATE shot=1
+REMOVE shot=9
+REPORT athlete=e1
+LOG shot=2 athlete=e1 type=three dist=700 outcome=missed
+UPDATE shot=2 outcome=made dist=710
+REMOVE shot=1
+ROLLBACK steps=3
+REPORT athlete=e1
+LEADERBOARD metric=acc top=2
+EXIT

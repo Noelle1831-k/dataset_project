@@ -1,0 +1,27 @@
+OK REGISTER id=C1 count=1
+OK REGISTER id=C2 count=2
+OK REGISTER id=C3 count=3
+OK UPDATE id=C2 field=mag value=10
+OK UPDATE id=C2 field=mag value=20
+OK REMOVE id=C3 count=2
+OK ROLLBACK reverted=1 count=3
+OK FILTER matched=3 shown=3
+ROW id=C1 name=Ceres kind=PLANET ra=100 dec=0 mag=0
+ROW id=C2 name=Ceto kind=STAR ra=200 dec=0 mag=20
+ROW id=C3 name=Caelum kind=GALAXY ra=300 dec=0 mag=200
+END FILTER
+OK ROLLBACK reverted=2 count=3
+OK FILTER matched=3 shown=3
+ROW id=C1 name=Ceres kind=PLANET ra=100 dec=0 mag=0
+ROW id=C2 name=Ceto kind=STAR ra=200 dec=0 mag=100
+ROW id=C3 name=Caelum kind=GALAXY ra=300 dec=0 mag=200
+END FILTER
+ERR ROLLBACK
+OK REPORT total=3 stars=1 planets=1 galaxies=1 nebulas=0 clusters=0
+STAT mag_mean_x100=10000 mag_median_x10=100 p90_x10=200 visible=1 faint=2 outliers=0
+END REPORT
+OK TOP n=3 shown=3
+RANK pos=1 id=C1 mag=0
+RANK pos=2 id=C2 mag=100
+RANK pos=3 id=C3 mag=200
+END TOP

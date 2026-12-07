@@ -1,0 +1,11 @@
+REGISTER id=G1 name=Guard kind=STAR ra=100 dec=100 mag=100
+UPDATE id=NOPE field=mag value=1
+UPDATE id=G1 field=bogus value=1
+UPDATE id=NOPE field=bogus value=1
+FILTER limit=9999 sort=bogus
+FILTER limit=9999 sort=bogus
+TOP n=5 metric=bright
+FILTER kind=BOGUS
+REGISTER id=G2 name=Guard2 kind=STAR ra=1 dec=1 mag=1
+ROLLBACK n=99
+EXIT

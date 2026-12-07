@@ -1,0 +1,13 @@
+REGISTER r=z name=Z fee=0 min=0 eta=1
+ADD_DISH r=z d=z1 name=One price=1 prep=0
+BUILD m=z1 r=z dishes=z1 mode=pickup
+UPDATE m=z1 status=SCHEDULED slot=0
+UPDATE m=z1 status=CONFIRMED
+REGISTER r=n name=N fee=-1 min=0 eta=1
+ADD_DISH r=z d=z2 name=Two price=0 prep=0
+ADD_DISH r=z d=z3 name=Three price=100001 prep=0
+ADD_DISH r=z d=z4 name=Four price=1 prep=121
+SEARCH min_total=0 max_total=1 sort=id
+SEARCH min_total=-1
+REPORT
+EXIT

@@ -1,0 +1,9 @@
+OK ADD id=X1 size=1
+OK ADD id=X2 size=2
+PLAN count=1 spend=80 value=20 ids=X1
+OK UPDATE id=X1 size=2
+OK REMOVE id=X2 size=1
+ROLLBACK steps=2 size=2
+FILTER count=1 spend=500 value=15
+ITEM id=X2 cat=party qty=1 cents=500 priority=15
+REPORT items=2 qty=3 spend=580 value=35 avgp=12 medp=10 top=X1,X2

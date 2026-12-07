@@ -1,0 +1,20 @@
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REGISTER r=rec fee_cents=50 min_cents=100 eta_min=10
+ERR CONFLICT
+OK ADD_DISH r=rec d=d1 price_cents=90 prep_min=3 dish_count=1
+ERR CONFLICT
+ERR MIN_ORDER
+ERR MIN_ORDER
+OK ADD_DISH r=rec d=d2 price_cents=100 prep_min=2 dish_count=2
+OK BUILD m=e3 subtotal_cents=190 fee_cents=0 total_cents=190 eta_min=13 status=DRAFT
+ERR STATE
+OK UPDATE m=e3 status=SCHEDULED slot=5 eta_min=13 total_cents=190
+ERR STATE
+OK UPDATE m=e3 status=CONFIRMED slot=-1 eta_min=13 total_cents=190
+OK ROLLBACK applied=6 seq=6
+ERR EMPTY
+OK SEARCH matched=0 shown=0
+OK REPORT restaurants=0 dishes=0 menus=0 active=0 confirmed=0 revenue_cents=0 mean_total_cents=0 median_total_cents=0 p90_eta_min=0
+TOP r=- revenue_cents=0

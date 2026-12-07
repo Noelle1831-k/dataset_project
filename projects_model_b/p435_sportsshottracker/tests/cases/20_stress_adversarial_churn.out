@@ -1,0 +1,320 @@
+OK REGISTER id=k1 name=k1 sport=hockey
+OK REGISTER id=k2 name=k2 sport=soccer
+OK REGISTER id=k3 name=k3 sport=basketball
+OK REGISTER id=k4 name=k4 sport=hockey
+OK LOG shot=1 athlete=k3 dist=466 outcome=made
+ERR RANGE
+ERR NO_SHOT
+OK LOG shot=2 athlete=k4 dist=461 outcome=made
+OK LOG shot=3 athlete=k3 dist=841 outcome=missed
+OK ROLLBACK steps=1 shots=2 athletes=4
+OK LOG shot=4 athlete=k2 dist=966 outcome=made
+OK LOG shot=5 athlete=k3 dist=115 outcome=missed
+ERR NO_SHOT
+OK LOG shot=6 athlete=k1 dist=930 outcome=missed
+OK UPDATE shot=1 dist=466 outcome=missed
+OK LOG shot=7 athlete=k2 dist=443 outcome=missed
+OK LOG shot=8 athlete=k2 dist=666 outcome=missed
+OK LOG shot=9 athlete=k1 dist=366 outcome=missed
+OK UPDATE shot=7 dist=443 outcome=made
+OK UPDATE shot=1 dist=90 outcome=missed
+OK LOG shot=10 athlete=k2 dist=987 outcome=missed
+OK LOG shot=11 athlete=k3 dist=638 outcome=made
+OK LOG shot=12 athlete=k2 dist=605 outcome=made
+OK LOG shot=13 athlete=k3 dist=121 outcome=made
+OK LOG shot=14 athlete=k1 dist=820 outcome=missed
+LEADERBOARD metric=acc entries=4
+RANK 1 id=k4 name=k4 sport=hockey attempts=1 made=1 acc_bps=10000
+RANK 2 id=k2 name=k2 sport=soccer attempts=5 made=3 acc_bps=6000
+RANK 3 id=k3 name=k3 sport=basketball attempts=4 made=2 acc_bps=5000
+RANK 4 id=k1 name=k1 sport=hockey attempts=3 made=0 acc_bps=0
+OK LOG shot=15 athlete=k3 dist=236 outcome=missed
+ERR RANGE
+ERR NO_SHOT
+OK LOG shot=16 athlete=k2 dist=406 outcome=made
+OK LOG shot=17 athlete=k2 dist=316 outcome=made
+OK UPDATE shot=10 dist=127 outcome=missed
+OK LOG shot=18 athlete=k2 dist=121 outcome=missed
+OK ROLLBACK steps=1 shots=16 athletes=4
+OK LOG shot=19 athlete=k1 dist=85 outcome=made
+OK LOG shot=20 athlete=k1 dist=953 outcome=missed
+OK LOG shot=21 athlete=k2 dist=786 outcome=made
+OK LOG shot=22 athlete=k4 dist=801 outcome=missed
+OK LOG shot=23 athlete=k1 dist=59 outcome=made
+OK LOG shot=24 athlete=k3 dist=6 outcome=missed
+OK ROLLBACK steps=1 shots=21 athletes=4
+LEADERBOARD metric=volume entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=8 made=6 acc_bps=7500
+RANK 2 id=k1 name=k1 sport=hockey attempts=6 made=2 acc_bps=3333
+RANK 3 id=k3 name=k3 sport=basketball attempts=5 made=2 acc_bps=4000
+RANK 4 id=k4 name=k4 sport=hockey attempts=2 made=1 acc_bps=5000
+OK LOG shot=25 athlete=k2 dist=127 outcome=made
+OK UPDATE shot=5 dist=115 outcome=made
+OK REMOVE shot=12 athlete=k2
+OK LOG shot=26 athlete=k3 dist=207 outcome=made
+OK ROLLBACK steps=3 shots=22 athletes=4
+OK LOG shot=27 athlete=k3 dist=419 outcome=missed
+OK REMOVE shot=19 athlete=k1
+ERR RANGE
+ERR NO_SHOT
+OK LOG shot=28 athlete=k2 dist=743 outcome=made
+OK LOG shot=29 athlete=k2 dist=568 outcome=made
+OK LOG shot=30 athlete=k3 dist=467 outcome=missed
+OK LOG shot=31 athlete=k3 dist=438 outcome=made
+OK LOG shot=32 athlete=k2 dist=35 outcome=missed
+OK UPDATE shot=20 dist=751 outcome=missed
+OK LOG shot=33 athlete=k4 dist=584 outcome=made
+REPORT athlete=k4 sport=hockey attempts=3 made=2 missed=1 acc_bps=6666 avg=615 median=584 p90=584 hot=long alert=none
+OK LOG shot=34 athlete=k1 dist=314 outcome=missed
+OK UPDATE shot=5 dist=984 outcome=missed
+OK LOG shot=35 athlete=k3 dist=792 outcome=made
+OK LOG shot=36 athlete=k1 dist=649 outcome=made
+OK ROLLBACK steps=1 shots=30 athletes=4
+OK LOG shot=37 athlete=k4 dist=582 outcome=missed
+OK LOG shot=38 athlete=k2 dist=244 outcome=missed
+OK LOG shot=39 athlete=k2 dist=322 outcome=missed
+OK LOG shot=40 athlete=k2 dist=668 outcome=made
+OK LOG shot=41 athlete=k4 dist=998 outcome=made
+OK LOG shot=42 athlete=k4 dist=114 outcome=missed
+REPORT athlete=k4 sport=hockey attempts=5 made=3 missed=2 acc_bps=6000 avg=685 median=584 p90=801 hot=long alert=none
+ERR RANGE
+ERR NO_SHOT
+OK LOG shot=43 athlete=k1 dist=349 outcome=made
+ERR NO_SHOT
+OK LOG shot=44 athlete=k4 dist=994 outcome=made
+OK LOG shot=45 athlete=k1 dist=359 outcome=made
+OK REMOVE shot=8 athlete=k2
+OK LOG shot=46 athlete=k3 dist=16 outcome=missed
+LEADERBOARD metric=acc entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=14 made=10 acc_bps=7142
+RANK 2 id=k4 name=k4 sport=hockey attempts=7 made=4 acc_bps=5714
+RANK 3 id=k3 name=k3 sport=basketball attempts=10 made=4 acc_bps=4000
+RANK 4 id=k1 name=k1 sport=hockey attempts=8 made=3 acc_bps=3750
+OK LOG shot=47 athlete=k2 dist=461 outcome=made
+OK REMOVE shot=25 athlete=k2
+OK REMOVE shot=31 athlete=k3
+OK LOG shot=48 athlete=k3 dist=978 outcome=missed
+OK LOG shot=49 athlete=k1 dist=12 outcome=made
+OK LOG shot=50 athlete=k2 dist=863 outcome=made
+OK LOG shot=51 athlete=k3 dist=57 outcome=made
+OK LOG shot=52 athlete=k4 dist=386 outcome=made
+OK LOG shot=53 athlete=k2 dist=612 outcome=made
+OK LOG shot=54 athlete=k2 dist=399 outcome=missed
+OK ROLLBACK steps=1 shots=44 athletes=4
+OK ROLLBACK steps=3 shots=41 athletes=4
+OK ROLLBACK steps=2 shots=39 athletes=4
+ERR RANGE
+ERR NO_SHOT
+OK UPDATE shot=32 dist=35 outcome=made
+OK LOG shot=55 athlete=k3 dist=88 outcome=made
+OK REMOVE shot=5 athlete=k3
+OK UPDATE shot=47 dist=461 outcome=missed
+OK LOG shot=56 athlete=k2 dist=383 outcome=missed
+OK LOG shot=57 athlete=k1 dist=331 outcome=missed
+OK LOG shot=58 athlete=k1 dist=94 outcome=made
+OK LOG shot=59 athlete=k1 dist=382 outcome=missed
+OK LOG shot=60 athlete=k4 dist=810 outcome=made
+OK UPDATE shot=23 dist=59 outcome=missed
+OK LOG shot=61 athlete=k1 dist=208 outcome=missed
+OK LOG shot=62 athlete=k2 dist=871 outcome=missed
+OK LOG shot=63 athlete=k1 dist=927 outcome=made
+OK LOG shot=64 athlete=k4 dist=538 outcome=missed
+OK LOG shot=65 athlete=k1 dist=563 outcome=missed
+OK LOG shot=66 athlete=k4 dist=39 outcome=missed
+OK REMOVE shot=41 athlete=k4
+OK UPDATE shot=39 dist=322 outcome=made
+OK LOG shot=67 athlete=k2 dist=156 outcome=missed
+OK UPDATE shot=10 dist=127 outcome=missed
+ERR RANGE
+ERR NO_SHOT
+OK UPDATE shot=65 dist=548 outcome=missed
+ERR NO_SHOT
+OK LOG shot=68 athlete=k2 dist=103 outcome=missed
+OK REMOVE shot=43 athlete=k1
+LEADERBOARD metric=made entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=18 made=11 acc_bps=6111
+RANK 2 id=k3 name=k3 sport=basketball attempts=10 made=4 acc_bps=4000
+RANK 3 id=k4 name=k4 sport=hockey attempts=9 made=4 acc_bps=4444
+RANK 4 id=k1 name=k1 sport=hockey attempts=13 made=3 acc_bps=2307
+OK LOG shot=69 athlete=k4 dist=64 outcome=missed
+OK LOG shot=70 athlete=k2 dist=589 outcome=made
+OK LOG shot=71 athlete=k4 dist=133 outcome=missed
+REPORT athlete=k1 sport=hockey attempts=11 made=2 missed=9 acc_bps=1818 avg=539 median=382 p90=927 hot=mid alert=COLD
+OK REMOVE shot=29 athlete=k2
+OK ROLLBACK steps=3 shots=51 athletes=4
+OK REMOVE shot=60 athlete=k4
+OK LOG shot=72 athlete=k4 dist=919 outcome=missed
+OK LOG shot=73 athlete=k4 dist=781 outcome=made
+OK LOG shot=74 athlete=k1 dist=818 outcome=missed
+OK ROLLBACK steps=3 shots=50 athletes=4
+REPORT athlete=k3 sport=basketball attempts=5 made=2 missed=3 acc_bps=4000 avg=658 median=638 p90=792 hot=deep alert=none
+LEADERBOARD metric=volume entries=3
+RANK 1 id=k2 name=k2 sport=soccer attempts=18 made=11 acc_bps=6111
+RANK 2 id=k1 name=k1 sport=hockey attempts=13 made=3 acc_bps=2307
+RANK 3 id=k3 name=k3 sport=basketball attempts=10 made=4 acc_bps=4000
+LEADERBOARD metric=acc entries=2
+RANK 1 id=k2 name=k2 sport=soccer attempts=18 made=11 acc_bps=6111
+RANK 2 id=k3 name=k3 sport=basketball attempts=10 made=4 acc_bps=4000
+OK UPDATE shot=42 dist=114 outcome=made
+ERR RANGE
+ERR NO_SHOT
+REPORT athlete=k1 sport=hockey attempts=11 made=2 missed=9 acc_bps=1818 avg=539 median=382 p90=927 hot=mid alert=COLD
+OK LOG shot=75 athlete=k4 dist=291 outcome=made
+LEADERBOARD metric=volume entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=18 made=11 acc_bps=6111
+RANK 2 id=k1 name=k1 sport=hockey attempts=13 made=3 acc_bps=2307
+RANK 3 id=k3 name=k3 sport=basketball attempts=10 made=4 acc_bps=4000
+RANK 4 id=k4 name=k4 sport=hockey attempts=10 made=5 acc_bps=5000
+OK LOG shot=76 athlete=k1 dist=522 outcome=missed
+OK LOG shot=77 athlete=k4 dist=257 outcome=missed
+OK LOG shot=78 athlete=k1 dist=660 outcome=made
+OK ROLLBACK steps=3 shots=51 athletes=4
+OK LOG shot=79 athlete=k2 dist=817 outcome=missed
+OK LOG shot=80 athlete=k4 dist=99 outcome=made
+OK LOG shot=81 athlete=k2 dist=233 outcome=made
+OK LOG shot=82 athlete=k4 dist=742 outcome=missed
+OK LOG shot=83 athlete=k4 dist=570 outcome=made
+OK REMOVE shot=79 athlete=k2
+LEADERBOARD metric=made entries=1
+RANK 1 id=k2 name=k2 sport=soccer attempts=19 made=12 acc_bps=6315
+REPORT athlete=k3 sport=basketball attempts=5 made=2 missed=3 acc_bps=4000 avg=658 median=638 p90=792 hot=deep alert=none
+OK LOG shot=84 athlete=k2 dist=880 outcome=missed
+OK LOG shot=85 athlete=k3 dist=548 outcome=missed
+OK LOG shot=86 athlete=k4 dist=135 outcome=missed
+OK LOG shot=87 athlete=k4 dist=221 outcome=missed
+OK ROLLBACK steps=2 shots=57 athletes=4
+ERR RANGE
+ERR NO_SHOT
+OK LOG shot=88 athlete=k3 dist=880 outcome=made
+OK LOG shot=89 athlete=k3 dist=773 outcome=made
+OK LOG shot=90 athlete=k2 dist=745 outcome=made
+OK UPDATE shot=56 dist=23 outcome=missed
+OK ROLLBACK steps=3 shots=58 athletes=4
+REPORT athlete=k4 sport=hockey attempts=8 made=4 missed=4 acc_bps=5000 avg=659 median=582 p90=801 hot=long alert=none
+LEADERBOARD metric=volume entries=2
+RANK 1 id=k2 name=k2 sport=soccer attempts=20 made=12 acc_bps=6000
+RANK 2 id=k1 name=k1 sport=hockey attempts=13 made=3 acc_bps=2307
+OK LOG shot=91 athlete=k3 dist=36 outcome=made
+OK LOG shot=92 athlete=k2 dist=56 outcome=missed
+OK UPDATE shot=13 dist=121 outcome=made
+OK ROLLBACK steps=3 shots=58 athletes=4
+REPORT athlete=k1 sport=hockey attempts=11 made=2 missed=9 acc_bps=1818 avg=539 median=382 p90=927 hot=mid alert=COLD
+OK ROLLBACK steps=2 shots=56 athletes=4
+OK LOG shot=93 athlete=k3 dist=759 outcome=made
+OK LOG shot=94 athlete=k3 dist=297 outcome=missed
+OK LOG shot=95 athlete=k2 dist=254 outcome=made
+OK LOG shot=96 athlete=k1 dist=179 outcome=made
+LEADERBOARD metric=acc entries=2
+RANK 1 id=k2 name=k2 sport=soccer attempts=21 made=13 acc_bps=6190
+RANK 2 id=k4 name=k4 sport=hockey attempts=13 made=7 acc_bps=5384
+OK ROLLBACK steps=2 shots=58 athletes=4
+OK LOG shot=97 athlete=k2 dist=866 outcome=missed
+ERR RANGE
+ERR NO_SHOT
+OK REMOVE shot=13 athlete=k3
+REPORT athlete=k2 sport=soccer attempts=16 made=10 missed=6 acc_bps=6250 avg=595 median=568 p90=871 hot=deep alert=none
+OK LOG shot=98 athlete=k1 dist=714 outcome=made
+OK LOG shot=99 athlete=k3 dist=324 outcome=missed
+OK UPDATE shot=81 dist=233 outcome=missed
+OK LOG shot=100 athlete=k3 dist=231 outcome=missed
+OK LOG shot=101 athlete=k4 dist=853 outcome=missed
+REPORT athlete=k4 sport=hockey attempts=9 made=4 missed=5 acc_bps=4444 avg=680 median=584 p90=853 hot=long alert=none
+REPORT athlete=k3 sport=basketball attempts=8 made=3 missed=5 acc_bps=3750 avg=584 median=467 p90=792 hot=deep alert=COLD
+OK LOG shot=102 athlete=k2 dist=574 outcome=made
+OK UPDATE shot=62 dist=424 outcome=missed
+LEADERBOARD metric=acc entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=22 made=12 acc_bps=5454
+RANK 2 id=k4 name=k4 sport=hockey attempts=14 made=7 acc_bps=5000
+RANK 3 id=k3 name=k3 sport=basketball attempts=13 made=4 acc_bps=3076
+RANK 4 id=k1 name=k1 sport=hockey attempts=14 made=4 acc_bps=2857
+OK LOG shot=103 athlete=k1 dist=981 outcome=made
+OK LOG shot=104 athlete=k2 dist=336 outcome=missed
+OK LOG shot=105 athlete=k4 dist=447 outcome=made
+OK LOG shot=106 athlete=k4 dist=734 outcome=made
+OK LOG shot=107 athlete=k4 dist=824 outcome=missed
+REPORT athlete=k3 sport=basketball attempts=7 made=3 missed=4 acc_bps=4285 avg=625 median=638 p90=792 hot=deep alert=COLD
+OK LOG shot=108 athlete=k4 dist=289 outcome=missed
+OK REMOVE shot=69 athlete=k4
+ERR RANGE
+ERR NO_SHOT
+LEADERBOARD metric=volume entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=23 made=12 acc_bps=5217
+RANK 2 id=k4 name=k4 sport=hockey attempts=17 made=9 acc_bps=5294
+RANK 3 id=k1 name=k1 sport=hockey attempts=15 made=5 acc_bps=3333
+RANK 4 id=k3 name=k3 sport=basketball attempts=13 made=4 acc_bps=3076
+OK LOG shot=109 athlete=k4 dist=660 outcome=made
+OK LOG shot=110 athlete=k4 dist=513 outcome=missed
+OK UPDATE shot=80 dist=286 outcome=made
+OK LOG shot=111 athlete=k4 dist=362 outcome=made
+OK ROLLBACK steps=3 shots=69 athletes=4
+OK LOG shot=112 athlete=k3 dist=130 outcome=made
+OK UPDATE shot=45 dist=359 outcome=made
+REPORT athlete=k2 sport=soccer attempts=18 made=11 missed=7 acc_bps=6111 avg=555 median=461 p90=866 hot=deep alert=none
+OK LOG shot=113 athlete=k3 dist=932 outcome=made
+OK REMOVE shot=109 athlete=k4
+OK LOG shot=114 athlete=k1 dist=630 outcome=made
+OK UPDATE shot=114 dist=630 outcome=missed
+REPORT athlete=k2 sport=soccer attempts=23 made=12 missed=11 acc_bps=5217 avg=462 median=424 p90=786 hot=deep alert=none
+OK UPDATE shot=4 dist=966 outcome=missed
+OK LOG shot=115 athlete=k2 dist=282 outcome=made
+OK LOG shot=116 athlete=k3 dist=990 outcome=made
+OK REMOVE shot=28 athlete=k2
+ERR NO_SHOT
+OK LOG shot=117 athlete=k1 dist=240 outcome=made
+ERR RANGE
+ERR NO_SHOT
+ERR NO_SHOT
+OK REMOVE shot=106 athlete=k4
+REPORT athlete=k4 sport=hockey attempts=13 made=6 missed=7 acc_bps=4615 avg=613 median=582 p90=824 hot=long alert=none
+OK REMOVE shot=37 athlete=k4
+OK LOG shot=118 athlete=k1 dist=649 outcome=missed
+OK LOG shot=119 athlete=k3 dist=118 outcome=missed
+OK UPDATE shot=44 dist=387 outcome=made
+OK ROLLBACK steps=2 shots=72 athletes=4
+OK LOG shot=120 athlete=k2 dist=951 outcome=made
+ERR NO_SHOT
+ERR NO_SHOT
+OK LOG shot=121 athlete=k3 dist=914 outcome=missed
+OK LOG shot=122 athlete=k3 dist=150 outcome=made
+ERR NO_SHOT
+OK LOG shot=123 athlete=k1 dist=16 outcome=missed
+OK LOG shot=124 athlete=k1 dist=990 outcome=made
+LEADERBOARD metric=made entries=4
+RANK 1 id=k2 name=k2 sport=soccer attempts=24 made=12 acc_bps=5000
+RANK 2 id=k3 name=k3 sport=basketball attempts=18 made=8 acc_bps=4444
+RANK 3 id=k4 name=k4 sport=hockey attempts=15 made=8 acc_bps=5333
+RANK 4 id=k1 name=k1 sport=hockey attempts=20 made=7 acc_bps=3500
+OK LOG shot=125 athlete=k2 dist=688 outcome=made
+OK LOG shot=126 athlete=k2 dist=431 outcome=made
+OK ROLLBACK steps=3 shots=76 athletes=4
+ERR RANGE
+ERR NO_SHOT
+ERR NO_SHOT
+OK LOG shot=127 athlete=k1 dist=696 outcome=made
+OK UPDATE shot=55 dist=88 outcome=missed
+OK UPDATE shot=80 dist=99 outcome=missed
+OK LOG shot=128 athlete=k4 dist=109 outcome=made
+OK LOG shot=129 athlete=k4 dist=759 outcome=made
+OK LOG shot=130 athlete=k3 dist=725 outcome=missed
+LEADERBOARD metric=acc entries=4
+RANK 1 id=k4 name=k4 sport=hockey attempts=17 made=9 acc_bps=5294
+RANK 2 id=k2 name=k2 sport=soccer attempts=24 made=12 acc_bps=5000
+RANK 3 id=k3 name=k3 sport=basketball attempts=19 made=7 acc_bps=3684
+RANK 4 id=k1 name=k1 sport=hockey attempts=20 made=7 acc_bps=3500
+REPORT athlete=k4 sport=hockey attempts=17 made=9 missed=8 acc_bps=5294 avg=500 median=538 p90=824 hot=long alert=none
+OK ROLLBACK steps=1 shots=79 athletes=4
+OK LOG shot=131 athlete=k3 dist=323 outcome=made
+OK LOG shot=132 athlete=k1 dist=721 outcome=missed
+OK ROLLBACK steps=1 shots=80 athletes=4
+OK LOG shot=133 athlete=k4 dist=797 outcome=missed
+OK ROLLBACK steps=1 shots=80 athletes=4
+OK REMOVE shot=30 athlete=k3
+REPORT athlete=k1 sport=hockey attempts=16 made=6 missed=10 acc_bps=3750 avg=602 median=630 p90=927 hot=deep alert=none
+OK LOG shot=134 athlete=k4 dist=269 outcome=missed
+OK ROLLBACK steps=1 shots=79 athletes=4
+REPORT athlete=k1 sport=hockey attempts=20 made=7 missed=13 acc_bps=3500 avg=500 median=382 p90=927 hot=deep alert=none
+LEADERBOARD metric=acc entries=4
+RANK 1 id=k4 name=k4 sport=hockey attempts=17 made=9 acc_bps=5294
+RANK 2 id=k2 name=k2 sport=soccer attempts=24 made=12 acc_bps=5000
+RANK 3 id=k3 name=k3 sport=basketball attempts=18 made=8 acc_bps=4444
+RANK 4 id=k1 name=k1 sport=hockey attempts=20 made=7 acc_bps=3500

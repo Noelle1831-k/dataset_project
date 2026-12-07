@@ -1,0 +1,29 @@
+OK REGISTER id=A1 count=1
+OK REGISTER id=A2 count=2
+OK REGISTER id=A3 count=3
+OK REGISTER id=A4 count=4
+OK REGISTER id=A5 count=5
+OK UPDATE id=A2 field=mag value=12
+OK REMOVE id=A5 count=4
+OK FILTER matched=4 shown=4
+ROW id=A1 name=Andromeda kind=GALAXY ra=1010 dec=4100 mag=35
+ROW id=A2 name=Betelgeuse kind=STAR ra=8880 dec=740 mag=12
+ROW id=A3 name=Mars kind=PLANET ra=4500 dec=-1000 mag=-21
+ROW id=A4 name=OrionNeb kind=NEBULA ra=8370 dec=-530 mag=40
+END FILTER
+OK TOP n=3 shown=3
+RANK pos=1 id=A4 mag=40
+RANK pos=2 id=A1 mag=35
+RANK pos=3 id=A2 mag=12
+END TOP
+OK REPORT total=4 stars=1 planets=1 galaxies=1 nebulas=1 clusters=0
+STAT mag_mean_x100=1650 mag_median_x10=23 p90_x10=40 visible=4 faint=0 outliers=0
+END REPORT
+OK ROLLBACK reverted=2 count=5
+OK REPORT total=5 stars=1 planets=1 galaxies=1 nebulas=1 clusters=1
+STAT mag_mean_x100=1340 mag_median_x10=18 p90_x10=40 visible=5 faint=0 outliers=0
+END REPORT
+OK TOP n=2 shown=2
+RANK pos=1 id=A1 mag=35
+RANK pos=2 id=A5 mag=18
+END TOP

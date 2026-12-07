@@ -1,0 +1,19 @@
+OK REGISTER id=s1 name=solo sport=hockey
+OK LOG shot=42 athlete=s1 dist=333 outcome=made
+REPORT athlete=s1 sport=hockey attempts=1 made=1 missed=0 acc_bps=10000 avg=333 median=333 p90=333 hot=mid alert=none
+REPORT athlete=s1 sport=hockey attempts=0 made=0 missed=0 acc_bps=0 avg=0 median=0 p90=0 hot=none alert=none
+LEADERBOARD metric=acc entries=1
+RANK 1 id=s1 name=solo sport=hockey attempts=1 made=1 acc_bps=10000
+LEADERBOARD metric=volume entries=1
+RANK 1 id=s1 name=solo sport=hockey attempts=1 made=1 acc_bps=10000
+OK REGISTER id=s2 name=second sport=hockey
+OK LOG shot=43 athlete=s2 dist=333 outcome=missed
+LEADERBOARD metric=made entries=2
+RANK 1 id=s1 name=solo sport=hockey attempts=1 made=1 acc_bps=10000
+RANK 2 id=s2 name=second sport=hockey attempts=1 made=0 acc_bps=0
+LEADERBOARD metric=volume entries=2
+RANK 1 id=s1 name=solo sport=hockey attempts=1 made=1 acc_bps=10000
+RANK 2 id=s2 name=second sport=hockey attempts=1 made=0 acc_bps=0
+LEADERBOARD metric=acc entries=2
+RANK 1 id=s1 name=solo sport=hockey attempts=1 made=1 acc_bps=10000
+RANK 2 id=s2 name=second sport=hockey attempts=1 made=0 acc_bps=0

@@ -1,0 +1,11 @@
+OK ADD id=R1 size=1
+OK ADD id=R2 size=2
+OK ADD id=R3 size=3
+OK REMOVE id=R2 size=2
+FILTER count=1 spend=800 value=100
+ITEM id=R1 cat=grocery qty=2 cents=400 priority=50
+FILTER count=2 spend=1400 value=400
+ITEM id=R3 cat=garden qty=5 cents=120 priority=60
+ITEM id=R1 cat=grocery qty=2 cents=400 priority=50
+ROLLBACK steps=1 size=3
+REPORT items=3 qty=8 spend=1700 value=420 avgp=43 medp=50 top=R3,R1,R2

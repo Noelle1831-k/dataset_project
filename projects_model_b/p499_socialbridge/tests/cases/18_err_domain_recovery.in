@@ -1,0 +1,19 @@
+REGISTER id=s1 name=Ada role=student field=AI city=SF
+REGISTER id=s2 name=Bo role=student field=AI city=SF
+REGISTER id=m1 name=Grace role=pro field=AI city=SF yoe=5 capacity=1
+MENTOR action=request mentor=s1 mentee=s2
+MENTOR action=request mentor=m1 mentee=m1
+MENTOR action=request mentor=m1 mentee=s1
+MENTOR action=accept req=R1
+MENTOR action=request mentor=m1 mentee=s2
+MENTOR action=accept req=R1
+MENTOR action=accept req=R2
+MENTOR action=accept req=R9
+REMOVE id=s2
+MENTOR action=request mentor=m1 mentee=s2
+UPDATE id=s1 yoe=3
+REGISTER id=s3 name=Cy role=student field=AI city=SF
+MENTOR action=request mentor=m1 mentee=s3
+MENTOR action=accept req=R2
+REPORT
+EXIT

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p270_survival_showdown",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, spawn one enemy, inspect state and summary."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full kill, retaliation, supply purchase and summary flow."
+    },
+    {
+      "id": "03_func_spawn_engage",
+      "tag": "functional",
+      "in_file": "cases/03_func_spawn_engage.in",
+      "out_file": "cases/03_func_spawn_engage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three enemy kinds, all weapon shapes and a range rejection."
+    },
+    {
+      "id": "04_func_supply_economy",
+      "tag": "functional",
+      "in_file": "cases/04_func_supply_economy.in",
+      "out_file": "cases/04_func_supply_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score earnings gate medkit, ammo and armor purchases."
+    },
+    {
+      "id": "05_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_rollback_chain.in",
+      "out_file": "cases/05_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep rollback, journal truncation and repeated range checks."
+    },
+    {
+      "id": "06_func_filter_kind",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_kind.in",
+      "out_file": "cases/06_func_filter_kind.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kind predicates and down-state filtering after a kill."
+    },
+    {
+      "id": "07_func_filter_sort_desc",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_sort_desc.in",
+      "out_file": "cases/07_func_filter_sort_desc.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Primary hp sorting with id-ascending tie resolution."
+    },
+    {
+      "id": "08_func_filter_sectors",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_sectors.in",
+      "out_file": "cases/08_func_filter_sectors.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sector scans, top-K limits and sector ordering."
+    },
+    {
+      "id": "09_func_summary_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_summary_stats.in",
+      "out_file": "cases/09_func_summary_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, upper median, p90 and threat leader."
+    },
+    {
+      "id": "10_func_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/10_func_lifecycle.in",
+      "out_file": "cases/10_func_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lethal retaliation, dead-state guards and rollback revival."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and comments only; EOF terminates with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact caps, max stats, boundary powers and step limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero ammo, signed values, oversized integers and minimum hp."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entity statistics plus tied primary sort keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init guards, argument-bearing EXIT and QUIT stop."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank/comment skips, malformed guards and recovery flow."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing args, duplicates, types and unknown words."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain rejections followed by successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic interleaved commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recurring spawn/engage/rollback/query churn cycles."
+    }
+  ]
+}

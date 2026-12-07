@@ -1,0 +1,19 @@
+OK REGISTER id=s1 role=student yoe=0 capacity=0
+OK REGISTER id=s2 role=student yoe=0 capacity=0
+OK REGISTER id=s3 role=student yoe=0 capacity=0
+OK REGISTER id=m1 role=pro yoe=12 capacity=2
+OK REGISTER id=m2 role=pro yoe=12 capacity=1
+OK REGISTER id=m3 role=pro yoe=5 capacity=3
+OK REQUEST rid=R1 status=pending mentor=m1 mentee=s1
+OK REQUEST rid=R2 status=pending mentor=m1 mentee=s2
+OK RESOLVE rid=R1 status=accepted mentor=m1 mentee=s1
+OK REQUEST rid=R3 status=pending mentor=m2 mentee=s3
+OK RESOLVE rid=R2 status=accepted mentor=m1 mentee=s2
+ERR EXISTS
+ROW id=m1 name=Grace role=pro field=AI city=SF yoe=12 capacity=2 accepted=2 declined=0 score=1230
+ROW id=m2 name=Alan role=pro field=AI city=SF yoe=12 capacity=1 accepted=0 declined=0 score=1210
+SUMMARY matched=2 returned=2 avgscore_bp=122000 median_yoe=12 p90_yoe=12
+REPORT users=6 active=6 students=3 pros=3
+REQUESTS total=3 pending=1 accepted=2 declined=0 accept_bp=10000
+YOE count=3 avg_bp=966 median=12 p90=12 max=12
+FIELDS distinct=2 top=AI:2

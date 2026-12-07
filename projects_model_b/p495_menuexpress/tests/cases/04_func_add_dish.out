@@ -1,0 +1,10 @@
+OK REGISTER r=one fee_cents=100 min_cents=500 eta_min=20
+OK REGISTER r=two fee_cents=200 min_cents=500 eta_min=30
+OK ADD_DISH r=one d=x price_cents=100 prep_min=0 dish_count=1
+OK ADD_DISH r=one d=y price_cents=100000 prep_min=120 dish_count=2
+ERR CONFLICT
+ERR NOT_FOUND
+ERR ARG
+OK REPORT restaurants=2 dishes=2 menus=0 active=0 confirmed=0 revenue_cents=0 mean_total_cents=0 median_total_cents=0 p90_eta_min=0
+TOP r=- revenue_cents=0
+OK SEARCH matched=0 shown=0

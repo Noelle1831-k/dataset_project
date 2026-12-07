@@ -1,0 +1,10 @@
+REGISTER id=ana name=ana sport=hockey
+LOG shot=10 athlete=ana type=lateral dist=450 outcome=made
+LOG shot=11 athlete=ana type=free dist=220 outcome=missed
+UPDATE shot=11 outcome=made
+REPORT athlete=ana
+REMOVE shot=10
+ROLLBACK steps=1
+REPORT athlete=ana
+LEADERBOARD metric=made top=1
+EXIT

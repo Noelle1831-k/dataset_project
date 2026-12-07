@@ -1,0 +1,20 @@
+BUILD m=e1 r=none dishes=d1 mode=delivery
+UPDATE m=e1 status=SCHEDULED slot=1
+ADD_DISH r=none d=d1 name=D price=10 prep=1
+REGISTER r=rec name=Rec fee=50 min=100 eta=10
+REGISTER r=rec name=Rec2 fee=1 min=1 eta=1
+ADD_DISH r=rec d=d1 name=A price=90 prep=3
+ADD_DISH r=rec d=d1 name=Dup price=1 prep=1
+BUILD m=e1 r=rec dishes=d1 mode=delivery
+BUILD m=e2 r=rec dishes=d1 mode=pickup
+ADD_DISH r=rec d=d2 name=B price=100 prep=2
+BUILD m=e3 r=rec dishes=d1,d2 mode=pickup
+UPDATE m=e3 status=CONFIRMED
+UPDATE m=e3 status=SCHEDULED slot=5
+UPDATE m=e3 status=SCHEDULED slot=6
+UPDATE m=e3 status=CONFIRMED
+ROLLBACK n=10
+ROLLBACK n=1
+SEARCH
+REPORT
+EXIT

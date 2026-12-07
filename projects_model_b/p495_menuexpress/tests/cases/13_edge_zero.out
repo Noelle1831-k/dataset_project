@@ -1,0 +1,14 @@
+OK REGISTER r=z fee_cents=0 min_cents=0 eta_min=1
+OK ADD_DISH r=z d=z1 price_cents=1 prep_min=0 dish_count=1
+OK BUILD m=z1 subtotal_cents=1 fee_cents=0 total_cents=1 eta_min=1 status=DRAFT
+OK UPDATE m=z1 status=SCHEDULED slot=0 eta_min=1 total_cents=1
+OK UPDATE m=z1 status=CONFIRMED slot=-1 eta_min=1 total_cents=1
+ERR ARG
+ERR ARG
+ERR ARG
+ERR ARG
+OK SEARCH matched=1 shown=1
+ROW m=z1 r=z total_cents=1 eta_min=1 status=CONFIRMED
+ERR ARG
+OK REPORT restaurants=1 dishes=1 menus=1 active=0 confirmed=1 revenue_cents=1 mean_total_cents=1 median_total_cents=1 p90_eta_min=1
+TOP r=z revenue_cents=1

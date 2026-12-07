@@ -1,0 +1,10 @@
+OK REGISTER r=pick fee_cents=900 min_cents=1000 eta_min=15
+OK ADD_DISH r=pick d=p1 price_cents=500 prep_min=2 dish_count=1
+OK ADD_DISH r=pick d=p2 price_cents=600 prep_min=9 dish_count=2
+OK BUILD m=p1 subtotal_cents=1100 fee_cents=0 total_cents=1100 eta_min=24 status=DRAFT
+ERR MIN_ORDER
+ERR MIN_ORDER
+OK SEARCH matched=1 shown=1
+ROW m=p1 r=pick total_cents=1100 eta_min=24 status=DRAFT
+OK REPORT restaurants=1 dishes=2 menus=1 active=1 confirmed=0 revenue_cents=0 mean_total_cents=0 median_total_cents=0 p90_eta_min=0
+TOP r=- revenue_cents=0

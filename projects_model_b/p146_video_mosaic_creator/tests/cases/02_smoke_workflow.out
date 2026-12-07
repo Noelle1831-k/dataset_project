@@ -1,0 +1,14 @@
+OK REGISTER id=a1 clips=1
+OK REGISTER id=b2 clips=2
+OK GRID rows=1 cols=2 cells=2 filled=0 dropped=0
+OK LAYER cell=0 id=a1 filled=1 moved=0
+OK LAYER cell=1 id=b2 filled=2 moved=0
+RENDER speed_bp=15000 cells=2/2 loop_ms=2000 total_ms=3466 mean_ms=1733 median_ms=1466 p90_ms=2000 outliers=0 util_bp=10000
+TOP rank=1 id=b2 motion=880 eff_ms=1466
+TOP rank=2 id=a1 motion=500 eff_ms=2000
+OK REMOVE id=b2 clips=1 cells=1
+FILTER min_motion=0 tag=* matched=1
+MATCH id=a1 dur=3000 motion=500 tag=calm cell=0
+OK ROLLBACK steps=1 depth=5 clips=2 cells=2
+FILTER min_motion=600 tag=* matched=1
+MATCH id=b2 dur=2200 motion=880 tag=fast cell=1

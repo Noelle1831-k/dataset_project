@@ -1,0 +1,16 @@
+OK GRID rows=2 cols=2 cells=4 filled=0 dropped=0
+OK REGISTER id=ra clips=1
+OK REGISTER id=rb clips=2
+OK REGISTER id=rc clips=3
+OK LAYER cell=0 id=ra filled=1 moved=0
+OK LAYER cell=0 id=rb filled=1 moved=0
+OK LAYER cell=3 id=ra filled=2 moved=0
+OK LAYER cell=1 id=ra filled=2 moved=1
+OK LAYER cell=1 id=ra filled=2 moved=0
+FILTER min_motion=0 tag=* matched=3
+MATCH id=rc dur=3600 motion=780 tag=night cell=-
+MATCH id=rb dur=2400 motion=520 tag=travel cell=0
+MATCH id=ra dur=1200 motion=260 tag=calm cell=1
+RENDER speed_bp=10000 cells=2/4 loop_ms=2400 total_ms=3600 mean_ms=1800 median_ms=1200 p90_ms=2400 outliers=0 util_bp=5000
+TOP rank=1 id=rb motion=520 eff_ms=2400
+TOP rank=2 id=ra motion=260 eff_ms=1200

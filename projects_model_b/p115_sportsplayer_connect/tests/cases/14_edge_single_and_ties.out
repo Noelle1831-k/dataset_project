@@ -1,0 +1,14 @@
+OK REGISTER 100 alice tennis 5 10
+ERR EMPTY
+STATS athletes=1 sports=1 matches=0
+METRIC avg_skill_bp=500 median_skill=5 p90_skill=5 outliers=0
+LEADER id=100 matches=0 skill=5
+SPORT tennis 1
+OK REGISTER 101 bob tennis 5 10
+OK REGISTER 102 cara tennis 5 10
+MATCH 100 101 avail_gap=0 skill_gap=0 score=1000
+MATCH 101 100 avail_gap=0 skill_gap=0 score=1000
+FILTER 3
+ROW 100 alice tennis 5 10 2
+ROW 101 bob tennis 5 10 2
+ROW 102 cara tennis 5 10 0

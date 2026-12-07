@@ -1,0 +1,17 @@
+REGISTER id=x1 name=xena sport=basketball
+REGISTER id=x2 name=xavi sport=soccer
+LOG shot=1 athlete=x1 type=two dist=220 outcome=made
+LOG shot=2 athlete=x1 type=three dist=750 outcome=missed
+LOG shot=3 athlete=x2 type=penalty dist=1200 outcome=made
+UPDATE shot=2 outcome=made dist=760
+LEADERBOARD metric=acc top=2
+REMOVE shot=1
+ROLLBACK steps=2
+REPORT athlete=x1
+REPORT athlete=x2
+UPDATE shot=2 outcome=missed
+LEADERBOARD metric=made top=3
+REMOVE shot=3
+ROLLBACK steps=1
+REPORT athlete=x2 min_dist=1000
+EXIT

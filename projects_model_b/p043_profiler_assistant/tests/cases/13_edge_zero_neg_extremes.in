@@ -1,0 +1,7 @@
+REGISTER id=zero cpu=0 mem=0 io=0 calls=1
+REGISTER id=max cpu=1000000 mem=1000000 io=1000000 calls=100000
+REPORT id=max
+FILTER field=cpu min=0 max=1000000
+UPDATE id=max field=cpu value=1000000
+ROLLBACK
+REPORT id=max

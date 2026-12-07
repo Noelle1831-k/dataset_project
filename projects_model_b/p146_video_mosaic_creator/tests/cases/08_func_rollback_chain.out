@@ -1,0 +1,17 @@
+OK REGISTER id=u1 clips=1
+OK REGISTER id=u2 clips=2
+OK GRID rows=2 cols=2 cells=4 filled=0 dropped=0
+OK LAYER cell=0 id=u1 filled=1 moved=0
+OK LAYER cell=1 id=u2 filled=2 moved=0
+FILTER min_motion=0 tag=* matched=2
+MATCH id=u2 dur=2000 motion=200 tag=travel cell=1
+MATCH id=u1 dur=1000 motion=100 tag=calm cell=0
+OK ROLLBACK steps=1 depth=4 clips=2 cells=1
+FILTER min_motion=0 tag=* matched=2
+MATCH id=u2 dur=2000 motion=200 tag=travel cell=-
+MATCH id=u1 dur=1000 motion=100 tag=calm cell=0
+OK ROLLBACK steps=2 depth=2 clips=2 cells=0
+ERR EMPTY
+ERR EMPTY
+OK ROLLBACK steps=2 depth=0 clips=0 cells=0
+EMPTY FILTER min_motion=0 tag=* matched=0

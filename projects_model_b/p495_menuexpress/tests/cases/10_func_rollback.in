@@ -1,0 +1,17 @@
+REGISTER r=rb name=Rb fee=100 min=100 eta=10
+ADD_DISH r=rb d=r1 name=A price=500 prep=3
+ADD_DISH r=rb d=r2 name=B price=600 prep=4
+BUILD m=rm r=rb dishes=r1,r2 mode=delivery
+UPDATE m=rm status=SCHEDULED slot=15
+UPDATE m=rm status=CONFIRMED
+ROLLBACK n=1
+SEARCH status=SCHEDULED
+ROLLBACK n=2
+SEARCH
+BUILD m=rm r=rb dishes=r1,r2 mode=pickup
+UPDATE m=rm status=SCHEDULED slot=7
+UPDATE m=rm status=CONFIRMED
+ROLLBACK n=4
+BUILD m=rm2 r=rb dishes=r1 mode=pickup
+REPORT
+EXIT

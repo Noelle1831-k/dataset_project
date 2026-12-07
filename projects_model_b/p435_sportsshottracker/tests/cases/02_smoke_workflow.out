@@ -1,0 +1,10 @@
+OK REGISTER id=ana name=ana sport=hockey
+OK LOG shot=10 athlete=ana dist=450 outcome=made
+OK LOG shot=11 athlete=ana dist=220 outcome=missed
+OK UPDATE shot=11 dist=220 outcome=made
+REPORT athlete=ana sport=hockey attempts=2 made=2 missed=0 acc_bps=10000 avg=335 median=220 p90=220 hot=short alert=none
+OK REMOVE shot=10 athlete=ana
+OK ROLLBACK steps=1 shots=2 athletes=1
+REPORT athlete=ana sport=hockey attempts=2 made=2 missed=0 acc_bps=10000 avg=335 median=220 p90=220 hot=short alert=none
+LEADERBOARD metric=made entries=1
+RANK 1 id=ana name=ana sport=hockey attempts=2 made=2 acc_bps=10000

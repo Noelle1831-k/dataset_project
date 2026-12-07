@@ -1,0 +1,18 @@
+REGISTER r=ra name=Ra fee=100 min=100 eta=20
+REGISTER r=rb name=Rb fee=500 min=100 eta=30
+ADD_DISH r=ra d=aa name=A price=1000 prep=10
+ADD_DISH r=rb d=bb name=B price=1000 prep=5
+BUILD m=m1 r=ra dishes=aa mode=delivery
+BUILD m=m2 r=ra dishes=aa mode=pickup
+BUILD m=m3 r=rb dishes=bb mode=delivery
+BUILD m=m4 r=rb dishes=bb mode=delivery
+BUILD m=m5 r=ra dishes=aa mode=pickup
+UPDATE m=m1 status=SCHEDULED slot=3
+UPDATE m=m1 status=CONFIRMED
+UPDATE m=m2 status=SCHEDULED slot=4
+UPDATE m=m2 status=CONFIRMED
+UPDATE m=m3 status=SCHEDULED slot=5
+UPDATE m=m3 status=CONFIRMED
+UPDATE m=m4 status=CANCELLED
+REPORT
+EXIT

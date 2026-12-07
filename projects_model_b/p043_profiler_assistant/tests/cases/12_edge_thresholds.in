@@ -1,0 +1,10 @@
+REGISTER id=a cpu=10 mem=1 io=1 calls=1
+REGISTER id=b cpu=20 mem=2 io=2 calls=2
+REGISTER id=c cpu=9 mem=3 io=3 calls=3
+REGISTER id=d cpu=21 mem=4 io=4 calls=4
+FILTER field=cpu min=10 max=20
+FILTER field=cpu min=10 max=10
+UPDATE id=c field=cpu value=10
+FILTER field=cpu min=10 max=20 sort=id
+ROLLBACK
+FILTER field=cpu min=10 max=10

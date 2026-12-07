@@ -1,0 +1,8 @@
+REGISTER id=svc_a cpu=40 mem=12 io=5 calls=2
+REGISTER id=svc_b cpu=90 mem=35 io=9 calls=6
+UPDATE id=svc_a field=cpu value=64
+FILTER field=cpu min=50 max=100 sort=id
+REPORT
+ROLLBACK steps=1
+REPORT id=svc_a
+QUIT

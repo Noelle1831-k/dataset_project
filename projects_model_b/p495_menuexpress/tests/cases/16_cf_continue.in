@@ -1,0 +1,11 @@
+REGISTER R=Case name=Case fee=10 min=10 eta=10
+
+ADD_DISH r=Case d=c name=C price=10 prep=0
+BOGUS
+REGISTER r=Case name=Again fee=10 min=10 eta=10
+BUILD m=c r=Case dishes=c mode=pickup
+UPDATE m=c status=SCHEDULED slot=2
+UPDATE m=c status=SCHEDULED slot=3
+REPORT
+SEARCH sort=ETA
+exit

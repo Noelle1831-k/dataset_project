@@ -1,0 +1,20 @@
+OK GRID rows=1 cols=3 cells=3 filled=0 dropped=0
+OK REGISTER id=m1 clips=1
+OK REGISTER id=m2 clips=2
+OK REGISTER id=m3 clips=3
+OK LAYER cell=0 id=m1 filled=1 moved=0
+OK LAYER cell=1 id=m2 filled=2 moved=0
+OK LAYER cell=2 id=m3 filled=3 moved=0
+OK REMOVE id=m2 clips=2 cells=2
+OK GRID rows=3 cols=3 cells=9 filled=2 dropped=0
+OK LAYER cell=8 id=m1 filled=2 moved=1
+FILTER min_motion=0 tag=* matched=2
+MATCH id=m1 dur=500 motion=300 tag=calm cell=8
+MATCH id=m3 dur=900 motion=100 tag=calm cell=2
+OK GRID rows=1 cols=1 cells=1 filled=0 dropped=2
+FILTER min_motion=0 tag=* matched=2
+MATCH id=m1 dur=500 motion=300 tag=calm cell=-
+MATCH id=m3 dur=900 motion=100 tag=calm cell=-
+OK LAYER cell=0 id=m3 filled=1 moved=0
+RENDER speed_bp=20000 cells=1/1 loop_ms=450 total_ms=450 mean_ms=450 median_ms=450 p90_ms=450 outliers=0 util_bp=10000
+TOP rank=1 id=m3 motion=100 eff_ms=450

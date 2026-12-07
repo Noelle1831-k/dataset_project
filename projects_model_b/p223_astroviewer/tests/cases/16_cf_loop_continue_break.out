@@ -1,0 +1,29 @@
+OK REGISTER id=K1 count=1
+OK REGISTER id=K2 count=2
+OK REGISTER id=K3 count=3
+OK REGISTER id=K4 count=4
+OK REGISTER id=K5 count=5
+OK REGISTER id=K6 count=6
+OK FILTER matched=3 shown=3
+ROW id=K3 name=Loop3 kind=STAR ra=30 dec=30 mag=30
+ROW id=K5 name=Loop5 kind=STAR ra=50 dec=50 mag=50
+ROW id=K6 name=Loop6 kind=STAR ra=60 dec=60 mag=60
+END FILTER
+OK FILTER matched=6 shown=2
+ROW id=K1 name=Loop1 kind=STAR ra=10 dec=10 mag=10
+ROW id=K2 name=Loop2 kind=GALAXY ra=20 dec=20 mag=20
+END FILTER
+OK FILTER matched=4 shown=1
+ROW id=K1 name=Loop1 kind=STAR ra=10 dec=10 mag=10
+END FILTER
+OK ROLLBACK reverted=2 count=4
+OK FILTER matched=4 shown=4
+ROW id=K1 name=Loop1 kind=STAR ra=10 dec=10 mag=10
+ROW id=K2 name=Loop2 kind=GALAXY ra=20 dec=20 mag=20
+ROW id=K3 name=Loop3 kind=STAR ra=30 dec=30 mag=30
+ROW id=K4 name=Loop4 kind=NEBULA ra=40 dec=40 mag=40
+END FILTER
+OK ROLLBACK reverted=2 count=2
+OK ROLLBACK reverted=2 count=0
+OK FILTER matched=0 shown=0
+END FILTER

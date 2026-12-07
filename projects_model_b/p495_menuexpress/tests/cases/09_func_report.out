@@ -1,0 +1,18 @@
+OK REGISTER r=ra fee_cents=100 min_cents=100 eta_min=20
+OK REGISTER r=rb fee_cents=500 min_cents=100 eta_min=30
+OK ADD_DISH r=ra d=aa price_cents=1000 prep_min=10 dish_count=1
+OK ADD_DISH r=rb d=bb price_cents=1000 prep_min=5 dish_count=1
+OK BUILD m=m1 subtotal_cents=1000 fee_cents=100 total_cents=1100 eta_min=40 status=DRAFT
+OK BUILD m=m2 subtotal_cents=1000 fee_cents=0 total_cents=1000 eta_min=30 status=DRAFT
+OK BUILD m=m3 subtotal_cents=1000 fee_cents=500 total_cents=1500 eta_min=45 status=DRAFT
+OK BUILD m=m4 subtotal_cents=1000 fee_cents=500 total_cents=1500 eta_min=45 status=DRAFT
+OK BUILD m=m5 subtotal_cents=1000 fee_cents=0 total_cents=1000 eta_min=30 status=DRAFT
+OK UPDATE m=m1 status=SCHEDULED slot=3 eta_min=40 total_cents=1100
+OK UPDATE m=m1 status=CONFIRMED slot=-1 eta_min=40 total_cents=1100
+OK UPDATE m=m2 status=SCHEDULED slot=4 eta_min=30 total_cents=1000
+OK UPDATE m=m2 status=CONFIRMED slot=-1 eta_min=30 total_cents=1000
+OK UPDATE m=m3 status=SCHEDULED slot=5 eta_min=45 total_cents=1500
+OK UPDATE m=m3 status=CONFIRMED slot=-1 eta_min=45 total_cents=1500
+OK UPDATE m=m4 status=CANCELLED slot=-1 eta_min=45 total_cents=1500
+OK REPORT restaurants=2 dishes=2 menus=5 active=1 confirmed=3 revenue_cents=3600 mean_total_cents=1200 median_total_cents=1100 p90_eta_min=45
+TOP r=ra revenue_cents=2100

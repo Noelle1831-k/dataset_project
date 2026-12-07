@@ -1,0 +1,52 @@
+OK REGISTER id=t1 name=t1 sport=basketball
+OK LOG shot=1 athlete=t1 dist=100 outcome=made
+OK LOG shot=2 athlete=t1 dist=200 outcome=missed
+OK LOG shot=3 athlete=t1 dist=300 outcome=missed
+OK LOG shot=4 athlete=t1 dist=400 outcome=missed
+OK LOG shot=5 athlete=t1 dist=500 outcome=made
+REPORT athlete=t1 sport=basketball attempts=5 made=2 missed=3 acc_bps=4000 avg=300 median=300 p90=400 hot=rim alert=none
+OK REGISTER id=t2 name=t2 sport=hockey
+OK LOG shot=6 athlete=t2 dist=600 outcome=made
+OK LOG shot=7 athlete=t2 dist=700 outcome=missed
+OK LOG shot=8 athlete=t2 dist=800 outcome=missed
+OK LOG shot=9 athlete=t2 dist=900 outcome=missed
+OK LOG shot=10 athlete=t2 dist=1000 outcome=missed
+REPORT athlete=t2 sport=hockey attempts=5 made=1 missed=4 acc_bps=2000 avg=800 median=800 p90=900 hot=deep alert=COLD
+OK REGISTER id=t3 name=t3 sport=soccer
+OK LOG shot=11 athlete=t3 dist=150 outcome=made
+OK LOG shot=12 athlete=t3 dist=150 outcome=made
+OK LOG shot=13 athlete=t3 dist=150 outcome=made
+OK LOG shot=14 athlete=t3 dist=150 outcome=made
+OK LOG shot=15 athlete=t3 dist=150 outcome=made
+REPORT athlete=t3 sport=soccer attempts=5 made=5 missed=0 acc_bps=10000 avg=150 median=150 p90=150 hot=short alert=HOT_STREAK
+OK REGISTER id=t4 name=t4 sport=basketball
+OK LOG shot=16 athlete=t4 dist=600 outcome=missed
+OK LOG shot=17 athlete=t4 dist=600 outcome=missed
+OK LOG shot=18 athlete=t4 dist=600 outcome=missed
+OK LOG shot=19 athlete=t4 dist=600 outcome=missed
+REPORT athlete=t4 sport=basketball attempts=4 made=0 missed=4 acc_bps=0 avg=600 median=600 p90=600 hot=none alert=none
+OK REGISTER id=t5 name=t5 sport=hockey
+OK LOG shot=20 athlete=t5 dist=200 outcome=made
+OK LOG shot=21 athlete=t5 dist=200 outcome=made
+OK LOG shot=22 athlete=t5 dist=200 outcome=made
+OK LOG shot=23 athlete=t5 dist=200 outcome=missed
+OK LOG shot=24 athlete=t5 dist=200 outcome=missed
+OK LOG shot=25 athlete=t5 dist=200 outcome=missed
+OK LOG shot=26 athlete=t5 dist=200 outcome=missed
+OK LOG shot=27 athlete=t5 dist=200 outcome=missed
+REPORT athlete=t5 sport=hockey attempts=8 made=3 missed=5 acc_bps=3750 avg=200 median=200 p90=200 hot=short alert=none
+OK REGISTER id=t6 name=t6 sport=basketball
+REPORT athlete=t6 sport=basketball attempts=0 made=0 missed=0 acc_bps=0 avg=0 median=0 p90=0 hot=none alert=none
+REPORT athlete=t6 sport=basketball attempts=0 made=0 missed=0 acc_bps=0 avg=0 median=0 p90=0 hot=none alert=none
+OK LOG shot=30 athlete=t6 dist=149 outcome=made
+OK LOG shot=31 athlete=t6 dist=150 outcome=made
+OK LOG shot=32 athlete=t6 dist=599 outcome=made
+OK LOG shot=33 athlete=t6 dist=600 outcome=made
+REPORT athlete=t6 sport=basketball attempts=4 made=4 missed=0 acc_bps=10000 avg=374 median=150 p90=599 hot=rim alert=none
+REPORT athlete=t6 sport=basketball attempts=1 made=1 missed=0 acc_bps=10000 avg=150 median=150 p90=150 hot=short alert=none
+REPORT athlete=t6 sport=basketball attempts=2 made=2 missed=0 acc_bps=10000 avg=599 median=599 p90=599 hot=long alert=none
+REPORT athlete=t6 sport=basketball attempts=1 made=1 missed=0 acc_bps=10000 avg=149 median=149 p90=149 hot=rim alert=none
+LEADERBOARD metric=acc entries=3
+RANK 1 id=t3 name=t3 sport=soccer attempts=5 made=5 acc_bps=10000
+RANK 2 id=t6 name=t6 sport=basketball attempts=4 made=4 acc_bps=10000
+RANK 3 id=t1 name=t1 sport=basketball attempts=5 made=2 acc_bps=4000

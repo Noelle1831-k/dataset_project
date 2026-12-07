@@ -1,0 +1,18 @@
+ERR ROLLBACK_EMPTY
+OK REGISTER id=e1 name=eve sport=basketball
+ERR DUP_ID
+ERR ROLLBACK_RANGE
+OK LOG shot=1 athlete=e1 dist=100 outcome=made
+ERR NO_ATHLETE
+ERR DUP_SHOT
+ERR NO_SHOT
+ERR BAD_ARG
+ERR NO_SHOT
+REPORT athlete=e1 sport=basketball attempts=1 made=1 missed=0 acc_bps=10000 avg=100 median=100 p90=100 hot=rim alert=none
+OK LOG shot=2 athlete=e1 dist=700 outcome=missed
+OK UPDATE shot=2 dist=710 outcome=made
+OK REMOVE shot=1 athlete=e1
+OK ROLLBACK steps=3 shots=1 athletes=1
+REPORT athlete=e1 sport=basketball attempts=1 made=1 missed=0 acc_bps=10000 avg=100 median=100 p90=100 hot=rim alert=none
+LEADERBOARD metric=acc entries=1
+RANK 1 id=e1 name=eve sport=basketball attempts=1 made=1 acc_bps=10000

@@ -1,0 +1,11 @@
+BOGUS id=x
+REGISTER id=a cpu=1 mem=2 io=3 calls=4 extra=5
+REGISTER id=a cpu=1 cpu=2 mem=3 io=4 calls=5
+REGISTER id= cpu=1 mem=2 io=3 calls=4
+UPDATE id=x field=cpu value=-1
+UPDATE id=x field=cpu
+FILTER field=cpu min=5 max=2
+FILTER field=bogus min=0 max=10
+LEADERBOARD metric=total top=0
+ROLLBACK steps=-1
+EXIT

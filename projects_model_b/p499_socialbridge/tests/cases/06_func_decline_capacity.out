@@ -1,0 +1,19 @@
+OK REGISTER id=s1 role=student yoe=0 capacity=0
+OK REGISTER id=s2 role=student yoe=0 capacity=0
+OK REGISTER id=s3 role=student yoe=0 capacity=0
+OK REGISTER id=m1 role=pro yoe=12 capacity=2
+OK REGISTER id=m2 role=pro yoe=12 capacity=1
+OK REGISTER id=m3 role=pro yoe=5 capacity=3
+OK REQUEST rid=R1 status=pending mentor=m2 mentee=s1
+OK RESOLVE rid=R1 status=accepted mentor=m2 mentee=s1
+ERR CAPACITY
+OK REQUEST rid=R2 status=pending mentor=m3 mentee=s1
+OK RESOLVE rid=R2 status=declined mentor=m3 mentee=s1
+ERR STATE
+ERR NOTFOUND
+REPORT users=6 active=6 students=3 pros=3
+REQUESTS total=2 pending=0 accepted=1 declined=1 accept_bp=5000
+YOE count=3 avg_bp=966 median=12 p90=12 max=12
+FIELDS distinct=2 top=AI:2
+ROW id=m3 name=Lin role=pro field=Data city=NY yoe=5 capacity=3 accepted=0 declined=1 score=528
+SUMMARY matched=1 returned=1 avgscore_bp=52800 median_yoe=5 p90_yoe=5

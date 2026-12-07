@@ -1,0 +1,16 @@
+OK REGISTER r=tie fee_cents=0 min_cents=0 eta_min=10
+OK ADD_DISH r=tie d=only price_cents=1000 prep_min=5 dish_count=1
+OK BUILD m=aa subtotal_cents=1000 fee_cents=0 total_cents=1000 eta_min=25 status=DRAFT
+OK BUILD m=bb subtotal_cents=1000 fee_cents=0 total_cents=1000 eta_min=25 status=DRAFT
+OK BUILD m=cc subtotal_cents=1000 fee_cents=0 total_cents=1000 eta_min=25 status=DRAFT
+OK SEARCH matched=3 shown=1
+ROW m=aa r=tie total_cents=1000 eta_min=25 status=DRAFT
+OK SEARCH matched=3 shown=2
+ROW m=aa r=tie total_cents=1000 eta_min=25 status=DRAFT
+ROW m=bb r=tie total_cents=1000 eta_min=25 status=DRAFT
+OK SEARCH matched=3 shown=3
+ROW m=aa r=tie total_cents=1000 eta_min=25 status=DRAFT
+ROW m=bb r=tie total_cents=1000 eta_min=25 status=DRAFT
+ROW m=cc r=tie total_cents=1000 eta_min=25 status=DRAFT
+OK REPORT restaurants=1 dishes=1 menus=3 active=3 confirmed=0 revenue_cents=0 mean_total_cents=0 median_total_cents=0 p90_eta_min=0
+TOP r=- revenue_cents=0

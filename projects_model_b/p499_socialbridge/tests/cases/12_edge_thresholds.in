@@ -1,0 +1,14 @@
+REGISTER id=m0 name=Zero role=pro field=AI city=SF yoe=0 capacity=0
+REGISTER id=m60 name=Max role=pro field=AI city=SF yoe=60 capacity=10
+REGISTER id=s1 name=Ada role=student field=AI city=SF yoe=0 capacity=0
+SEARCH role=pro minyoe=0 top=1
+SEARCH role=pro minyoe=60 top=20
+MENTOR action=request mentor=m0 mentee=s1
+MENTOR action=accept req=R1
+ROLLBACK steps=5
+REPORT
+SEARCH role=pro minyoe=61 top=20
+SEARCH role=pro top=21
+MENTOR action=request mentor=m60 mentee=s1
+MENTOR action=accept req=R1
+EXIT

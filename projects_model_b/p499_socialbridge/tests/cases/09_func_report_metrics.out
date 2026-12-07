@@ -1,0 +1,17 @@
+OK REGISTER id=s1 role=student yoe=0 capacity=0
+OK REGISTER id=s2 role=student yoe=0 capacity=0
+OK REGISTER id=s3 role=student yoe=0 capacity=0
+OK REGISTER id=m1 role=pro yoe=1 capacity=3
+OK REGISTER id=m2 role=pro yoe=2 capacity=2
+OK REGISTER id=m3 role=pro yoe=8 capacity=1
+OK REGISTER id=m4 role=pro yoe=9 capacity=3
+OK REQUEST rid=R1 status=pending mentor=m1 mentee=s1
+OK REQUEST rid=R2 status=pending mentor=m1 mentee=s2
+OK RESOLVE rid=R1 status=accepted mentor=m1 mentee=s1
+OK RESOLVE rid=R2 status=declined mentor=m1 mentee=s2
+OK REQUEST rid=R3 status=pending mentor=m3 mentee=s3
+OK RESOLVE rid=R3 status=accepted mentor=m3 mentee=s3
+REPORT users=7 active=7 students=3 pros=4
+REQUESTS total=3 pending=0 accepted=2 declined=1 accept_bp=6666
+YOE count=4 avg_bp=500 median=5 p90=9 max=9
+FIELDS distinct=2 top=AI:3

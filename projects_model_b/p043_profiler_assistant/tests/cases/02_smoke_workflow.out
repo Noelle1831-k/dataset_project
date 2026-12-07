@@ -1,0 +1,13 @@
+OK REGISTER id=svc_a
+OK REGISTER id=svc_b
+OK UPDATE id=svc_a cpu=64
+OK FILTER count=2 shown=2
+ROW id=svc_a cpu=64 mem=12 io=5 calls=2
+ROW id=svc_b cpu=90 mem=35 io=9 calls=6
+OK REPORT count=2
+SUMMARY cpu_mean=77 cpu_median=77 cpu_p90=90 mem_mean=24 mem_median=23 mem_p90=35 io_mean=7 io_median=7 io_p90=9 calls_mean=4 calls_median=4 calls_p90=6 outliers=0
+OK ROLLBACK undone=1 remaining=2
+OK REPORT id=svc_a
+PROFILE id=svc_a cpu=40 mem=12 io=5 calls=2 total=57 hotspot=195
+POSITION id=svc_a rank=2 of=2
+OK EXIT

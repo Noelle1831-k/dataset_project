@@ -1,0 +1,28 @@
+OK GRID rows=2 cols=3 cells=6 filled=0 dropped=0
+OK REGISTER id=z9 clips=1
+OK REGISTER id=a1 clips=2
+OK REGISTER id=m5 clips=3
+OK REGISTER id=b2 clips=4
+ALERT HIGH_MOTION id=b2 motion=900 band=high
+OK REGISTER id=c3 clips=5
+OK REGISTER id=d4 clips=6
+OK LAYER cell=0 id=z9 filled=1 moved=0
+OK LAYER cell=1 id=a1 filled=2 moved=0
+OK LAYER cell=2 id=m5 filled=3 moved=0
+OK LAYER cell=3 id=b2 filled=4 moved=0
+OK LAYER cell=4 id=c3 filled=5 moved=0
+OK LAYER cell=5 id=d4 filled=6 moved=0
+RENDER speed_bp=25000 cells=6/6 loop_ms=2000 total_ms=6800 mean_ms=1133 median_ms=800 p90_ms=2000 outliers=1 util_bp=10000
+TOP rank=1 id=b2 motion=900 eff_ms=1600
+TOP rank=2 id=d4 motion=600 eff_ms=2000
+TOP rank=3 id=a1 motion=600 eff_ms=800
+RENDER speed_bp=10000 cells=6/6 loop_ms=5000 total_ms=17000 mean_ms=2833 median_ms=2000 p90_ms=5000 outliers=1 util_bp=10000
+TOP rank=1 id=b2 motion=900 eff_ms=4000
+TOP rank=2 id=d4 motion=600 eff_ms=5000
+TOP rank=3 id=a1 motion=600 eff_ms=2000
+FILTER min_motion=600 tag=* matched=5
+MATCH id=b2 dur=4000 motion=900 tag=fast cell=3
+MATCH id=d4 dur=5000 motion=600 tag=calm cell=5
+MATCH id=a1 dur=2000 motion=600 tag=calm cell=1
+MATCH id=z9 dur=2000 motion=600 tag=calm cell=0
+MATCH id=m5 dur=1000 motion=600 tag=travel cell=2

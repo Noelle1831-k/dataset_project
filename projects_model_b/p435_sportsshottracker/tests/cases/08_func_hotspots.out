@@ -1,0 +1,18 @@
+OK REGISTER id=h1 name=hal sport=basketball
+OK LOG shot=1 athlete=h1 dist=100 outcome=made
+OK LOG shot=2 athlete=h1 dist=140 outcome=made
+OK LOG shot=3 athlete=h1 dist=260 outcome=made
+OK LOG shot=4 athlete=h1 dist=280 outcome=made
+OK LOG shot=5 athlete=h1 dist=450 outcome=made
+OK LOG shot=6 athlete=h1 dist=500 outcome=missed
+OK LOG shot=7 athlete=h1 dist=610 outcome=made
+OK LOG shot=8 athlete=h1 dist=640 outcome=made
+REPORT athlete=h1 sport=basketball attempts=8 made=7 missed=1 acc_bps=8750 avg=372 median=280 p90=610 hot=rim alert=none
+OK REGISTER id=h2 name=hop sport=hockey
+OK LOG shot=9 athlete=h2 dist=30 outcome=missed
+OK LOG shot=10 athlete=h2 dist=500 outcome=missed
+REPORT athlete=h2 sport=hockey attempts=2 made=0 missed=2 acc_bps=0 avg=265 median=30 p90=30 hot=none alert=none
+REPORT athlete=h2 sport=hockey attempts=0 made=0 missed=0 acc_bps=0 avg=0 median=0 p90=0 hot=none alert=none
+LEADERBOARD metric=acc entries=2
+RANK 1 id=h1 name=hal sport=basketball attempts=8 made=7 acc_bps=8750
+RANK 2 id=h2 name=hop sport=hockey attempts=2 made=0 acc_bps=0

@@ -1,0 +1,12 @@
+REGISTER r=alpha name=Alpha fee=300 min=1000 eta=18
+ADD_DISH r=alpha d=a1 name=Stew price=1200 prep=15
+ADD_DISH r=alpha d=a2 name=Bread price=200 prep=2
+BUILD m=a1 r=alpha dishes=a1,a2 mode=delivery
+UPDATE m=a1 status=SCHEDULED slot=30
+UPDATE m=a1 status=CONFIRMED
+REPORT
+SEARCH sort=eta limit=2
+ROLLBACK n=2
+SEARCH status=CONFIRMED
+REPORT
+EXIT

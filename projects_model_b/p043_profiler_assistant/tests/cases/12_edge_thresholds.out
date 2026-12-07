@@ -1,0 +1,17 @@
+OK REGISTER id=a
+OK REGISTER id=b
+OK REGISTER id=c
+OK REGISTER id=d
+OK FILTER count=2 shown=2
+ROW id=a cpu=10 mem=1 io=1 calls=1
+ROW id=b cpu=20 mem=2 io=2 calls=2
+OK FILTER count=1 shown=1
+ROW id=a cpu=10 mem=1 io=1 calls=1
+OK UPDATE id=c cpu=10
+OK FILTER count=3 shown=3
+ROW id=a cpu=10 mem=1 io=1 calls=1
+ROW id=b cpu=20 mem=2 io=2 calls=2
+ROW id=c cpu=10 mem=3 io=3 calls=3
+OK ROLLBACK undone=1 remaining=4
+OK FILTER count=1 shown=1
+ROW id=a cpu=10 mem=1 io=1 calls=1

@@ -1,0 +1,13 @@
+REGISTER r=t name=T fee=100000 min=1000 eta=240
+ADD_DISH r=t d=t1 name=One price=1000 prep=120
+ADD_DISH r=t d=t2 name=Two price=999 prep=0
+BUILD m=t1 r=t dishes=t1 mode=delivery
+BUILD m=t2 r=t dishes=t2 mode=delivery
+UPDATE m=t1 status=SCHEDULED slot=1440
+UPDATE m=t1 status=SCHEDULED slot=1441
+UPDATE m=t1 status=CONFIRMED
+SEARCH min_total=101000 max_total=101000
+SEARCH limit=0
+SEARCH limit=50
+REPORT
+EXIT

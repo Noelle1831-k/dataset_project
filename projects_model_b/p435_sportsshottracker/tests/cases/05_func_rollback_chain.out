@@ -1,0 +1,13 @@
+OK REGISTER id=r1 name=rita sport=basketball
+OK LOG shot=1 athlete=r1 dist=400 outcome=made
+OK LOG shot=2 athlete=r1 dist=80 outcome=missed
+OK LOG shot=3 athlete=r1 dist=700 outcome=made
+OK ROLLBACK steps=2 shots=1 athletes=1
+REPORT athlete=r1 sport=basketball attempts=1 made=1 missed=0 acc_bps=10000 avg=400 median=400 p90=400 hot=mid alert=none
+OK ROLLBACK steps=2 shots=0 athletes=0
+ERR NO_ATHLETE
+OK REGISTER id=r2 name=rod sport=soccer
+OK LOG shot=4 athlete=r2 dist=1100 outcome=made
+ERR ROLLBACK_RANGE
+LEADERBOARD metric=volume entries=1
+RANK 1 id=r2 name=rod sport=soccer attempts=1 made=1 acc_bps=10000

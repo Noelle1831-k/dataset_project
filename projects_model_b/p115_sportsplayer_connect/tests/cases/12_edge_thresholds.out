@@ -1,0 +1,18 @@
+OK REGISTER 90 alice running 1 1
+OK REGISTER 91 bob running 10 40
+OK REGISTER 92 cara running 5 40
+FILTER 1
+ROW 90 alice running 1 1 0
+FILTER 1
+ROW 91 bob running 10 40 0
+FILTER 2
+ROW 91 bob running 10 40 0
+ROW 92 cara running 5 40 0
+OK UPDATE 90 skill=10
+FILTER 2
+ROW 90 alice running 10 1 0
+ROW 91 bob running 10 40 0
+OK UPDATE 91 avail=1
+FILTER 2
+ROW 90 alice running 10 1 0
+ROW 91 bob running 10 1 0

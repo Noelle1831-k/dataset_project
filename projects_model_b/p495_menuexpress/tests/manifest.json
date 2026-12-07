@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p495_menuexpress",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, add dishes, build, and inspect a menu."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Schedule, confirm, search, and roll back."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Restaurant bounds and duplicate handling."
+    },
+    {
+      "id": "04_func_add_dish",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_dish.in",
+      "out_file": "cases/04_func_add_dish.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dish creation, ownership, and conflicts."
+    },
+    {
+      "id": "05_func_build_delivery",
+      "tag": "functional",
+      "in_file": "cases/05_func_build_delivery.in",
+      "out_file": "cases/05_func_build_delivery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delivery fee, maximum prep, and ETA."
+    },
+    {
+      "id": "06_func_build_pickup",
+      "tag": "functional",
+      "in_file": "cases/06_func_build_pickup.in",
+      "out_file": "cases/06_func_build_pickup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pickup waives the fee and travel time."
+    },
+    {
+      "id": "07_func_update",
+      "tag": "functional",
+      "in_file": "cases/07_func_update.in",
+      "out_file": "cases/07_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status transitions and slot policy."
+    },
+    {
+      "id": "08_func_search",
+      "tag": "functional",
+      "in_file": "cases/08_func_search.in",
+      "out_file": "cases/08_func_search.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate combinations, sorting, and limit."
+    },
+    {
+      "id": "09_func_report",
+      "tag": "functional",
+      "in_file": "cases/09_func_report.in",
+      "out_file": "cases/09_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Confirmed revenue, median, p90, and top tie-break."
+    },
+    {
+      "id": "10_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback.in",
+      "out_file": "cases/10_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback chains, undo updates, and reuse ids."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries, rollback, and blank lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum, slot, and fee boundaries."
+    },
+    {
+      "id": "13_edge_zero",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero.in",
+      "out_file": "cases/13_edge_zero.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero values, negative signs, and upper extremes."
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical totals and ETAs use id tie-breakers."
+    },
+    {
+      "id": "15_cf_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_exit.in",
+      "out_file": "cases/15_cf_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits later commands."
+    },
+    {
+      "id": "16_cf_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_continue.in",
+      "out_file": "cases/16_cf_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and errors continue to later commands."
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, schema, and argument errors recover."
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred varied commands at scale."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved build/update/search/rollback churn."
+    }
+  ]
+}

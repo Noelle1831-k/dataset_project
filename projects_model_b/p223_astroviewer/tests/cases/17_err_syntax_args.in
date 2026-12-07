@@ -1,0 +1,15 @@
+REGISTER id=Q1 name=Quiet kind=STAR ra=10 dec=10 mag=10
+REGISTER id=Q2 name=Half kind=STAR ra=1 dec=1
+REGISTER id=Q3 name=Extra kind=STAR ra=1 dec=1 mag=1 extra=9
+REGISTER id=Q4 name=Alpha kind=STAR ra=1 dec=1 mag=abc
+UPDATE id=Q1 field=mag value=1.5
+UPDATE id=Q1 field=mag
+FROBNICATE x=1
+FILTER maglo=10 maghi=5
+TOP n=1
+
+REGISTER id=Q5 name=Recover kind=PLANET ra=20 dec=20 mag=20
+FILTER sort=id
+REPORT
+TOP n=2 metric=bright
+EXIT

@@ -1,0 +1,18 @@
+OK REGISTER r=rb fee_cents=100 min_cents=100 eta_min=10
+OK ADD_DISH r=rb d=r1 price_cents=500 prep_min=3 dish_count=1
+OK ADD_DISH r=rb d=r2 price_cents=600 prep_min=4 dish_count=2
+OK BUILD m=rm subtotal_cents=1100 fee_cents=100 total_cents=1200 eta_min=24 status=DRAFT
+OK UPDATE m=rm status=SCHEDULED slot=15 eta_min=24 total_cents=1200
+OK UPDATE m=rm status=CONFIRMED slot=-1 eta_min=24 total_cents=1200
+OK ROLLBACK applied=1 seq=6
+OK SEARCH matched=1 shown=1
+ROW m=rm r=rb total_cents=1200 eta_min=24 status=SCHEDULED
+OK ROLLBACK applied=2 seq=6
+OK SEARCH matched=0 shown=0
+OK BUILD m=rm subtotal_cents=1100 fee_cents=0 total_cents=1100 eta_min=14 status=DRAFT
+OK UPDATE m=rm status=SCHEDULED slot=7 eta_min=14 total_cents=1100
+OK UPDATE m=rm status=CONFIRMED slot=-1 eta_min=14 total_cents=1100
+OK ROLLBACK applied=4 seq=9
+OK BUILD m=rm2 subtotal_cents=500 fee_cents=0 total_cents=500 eta_min=13 status=DRAFT
+OK REPORT restaurants=1 dishes=1 menus=1 active=1 confirmed=0 revenue_cents=0 mean_total_cents=0 median_total_cents=0 p90_eta_min=0
+TOP r=- revenue_cents=0

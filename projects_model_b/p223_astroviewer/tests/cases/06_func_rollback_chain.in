@@ -1,0 +1,14 @@
+REGISTER id=C1 name=Ceres kind=PLANET ra=100 dec=0 mag=0
+REGISTER id=C2 name=Ceto kind=STAR ra=200 dec=0 mag=100
+REGISTER id=C3 name=Caelum kind=GALAXY ra=300 dec=0 mag=200
+UPDATE id=C2 field=mag value=10
+UPDATE id=C2 field=mag value=20
+REMOVE id=C3
+ROLLBACK n=1
+FILTER sort=id
+ROLLBACK n=2
+FILTER sort=id
+ROLLBACK n=4
+REPORT
+TOP n=3 metric=south
+EXIT

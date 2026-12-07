@@ -1,0 +1,20 @@
+OK REGISTER id=x1 name=xena sport=basketball
+OK REGISTER id=x2 name=xavi sport=soccer
+OK LOG shot=1 athlete=x1 dist=220 outcome=made
+OK LOG shot=2 athlete=x1 dist=750 outcome=missed
+OK LOG shot=3 athlete=x2 dist=1200 outcome=made
+OK UPDATE shot=2 dist=760 outcome=made
+LEADERBOARD metric=acc entries=2
+RANK 1 id=x1 name=xena sport=basketball attempts=2 made=2 acc_bps=10000
+RANK 2 id=x2 name=xavi sport=soccer attempts=1 made=1 acc_bps=10000
+OK REMOVE shot=1 athlete=x1
+OK ROLLBACK steps=2 shots=3 athletes=2
+REPORT athlete=x1 sport=basketball attempts=2 made=1 missed=1 acc_bps=5000 avg=485 median=220 p90=220 hot=short alert=none
+REPORT athlete=x2 sport=soccer attempts=1 made=1 missed=0 acc_bps=10000 avg=1200 median=1200 p90=1200 hot=deep alert=none
+OK UPDATE shot=2 dist=750 outcome=missed
+LEADERBOARD metric=made entries=2
+RANK 1 id=x1 name=xena sport=basketball attempts=2 made=1 acc_bps=5000
+RANK 2 id=x2 name=xavi sport=soccer attempts=1 made=1 acc_bps=10000
+OK REMOVE shot=3 athlete=x2
+OK ROLLBACK steps=1 shots=3 athletes=2
+REPORT athlete=x2 sport=soccer attempts=1 made=1 missed=0 acc_bps=10000 avg=1200 median=1200 p90=1200 hot=deep alert=none

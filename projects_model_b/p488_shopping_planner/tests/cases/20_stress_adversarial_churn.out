@@ -1,0 +1,69 @@
+OK ADD id=C000 size=1
+REPORT items=1 qty=1 spend=50 value=0 avgp=0 medp=0 top=C000
+OK ADD id=C001 size=2
+OK ADD id=C002 size=3
+OK ADD id=C003 size=4
+OK ADD id=C004 size=5
+OK ADD id=C005 size=6
+OK ADD id=C006 size=7
+OK ADD id=C007 size=8
+REPORT items=8 qty=21 spend=1128 value=78 avgp=3 medp=3 top=C007,C004,C003
+OK ADD id=C008 size=9
+OK ADD id=C009 size=10
+OK ADD id=C010 size=11
+OK ADD id=C011 size=12
+ROLLBACK steps=1 size=11
+PLAN count=1 spend=60 value=10 ids=C010
+FILTER count=0 spend=0 value=0
+REPORT items=11 qty=31 spend=1715 value=165 avgp=5 medp=5 top=C009,C008,C007
+OK REMOVE id=C003 size=10
+OK UPDATE id=C004 size=10
+ROLLBACK steps=3 size=10
+PLAN count=2 spend=527 value=77 ids=C009,C008
+FILTER count=0 spend=0 value=0
+OK REMOVE id=C008 size=9
+OK UPDATE id=C009 size=9
+REPORT items=9 qty=25 spend=1364 value=262 avgp=8 medp=4 top=C009,C007,C004
+ROLLBACK steps=2 size=10
+PLAN count=6 spend=1021 value=121 ids=C009,C008,C007,C006,C005,C002
+FILTER count=0 spend=0 value=0
+OK REMOVE id=C001 size=9
+OK UPDATE id=C002 size=9
+ROLLBACK steps=1 size=11
+PLAN count=1 spend=295 value=45 ids=C009
+REPORT items=9 qty=28 spend=1553 value=153 avgp=4 medp=5 top=C009,C008,C007
+FILTER count=0 spend=0 value=0
+OK REMOVE id=C006 size=8
+OK UPDATE id=C007 size=8
+ROLLBACK steps=3 size=10
+PLAN count=4 spend=753 value=103 ids=C009,C008,C007,C005
+FILTER count=0 spend=0 value=0
+ERR NOT_FOUND
+REPORT items=10 qty=30 spend=1655 value=155 avgp=4 medp=4 top=C009,C008,C007
+OK UPDATE id=C000 size=10
+ROLLBACK steps=2 size=9
+PLAN count=1 spend=55 value=5 ids=C005
+FILTER count=0 spend=0 value=0
+OK REMOVE id=C004 size=8
+OK UPDATE id=C005 size=8
+ROLLBACK steps=1 size=10
+REPORT items=8 qty=20 spend=1090 value=90 avgp=4 medp=3 top=C008,C007,C003
+PLAN count=4 spend=570 value=70 ids=C008,C007,C006,C005
+FILTER count=0 spend=0 value=0
+ERR NOT_FOUND
+ERR NOT_FOUND
+ROLLBACK steps=3 size=7
+PLAN count=7 spend=957 value=57 ids=C006,C005,C004,C003,C002,C001,C000
+FILTER count=0 spend=0 value=0
+REPORT items=7 qty=18 spend=957 value=57 avgp=3 medp=3 top=C004,C003,C006
+OK REMOVE id=C002 size=6
+OK UPDATE id=C003 size=6
+ROLLBACK steps=2 size=7
+PLAN count=3 spend=323 value=23 ids=C006,C005,C002
+FILTER count=3 spend=437 value=37
+ITEM id=C006 cat=churn qty=2 cents=56 priority=6
+ITEM id=C005 cat=churn qty=1 cents=55 priority=5
+ITEM id=C004 cat=churn qty=5 cents=54 priority=4
+ROLLBACK steps=7 size=0
+REPORT items=0 qty=0 spend=0 value=0 avgp=0 medp=0 top=-
+FILTER count=0 spend=0 value=0

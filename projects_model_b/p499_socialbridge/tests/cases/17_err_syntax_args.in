@@ -1,0 +1,17 @@
+REGISTER id=s1 name=Ada role=student field=AI city=SF
+REGISTER id=s2 name=Bo role=student field=AI city=SF
+REGISTER id=s3 name=Cy role=student field=AI city=SF
+REGISTER id=s2 name=Duplicate role=student field=AI city=SF
+REGISTER id=s4 name=Bad role=intern field=AI city=SF
+REGISTER id=s5 name=Bad role=student field=AI city=SF yoe=2
+REGISTER id=s6 name=Extra role=student field=AI city=SF color=red
+REGISTER id=s7 name=Missing
+SEARCH role=pro extra=1
+REPORT extra=1
+MENTOR action=request mentor=s1 mentee=s2
+MENTOR action=request mentor=m1 mentee=s1
+MENTOR action=fly req=R1
+UPDATE id=s1
+EXIT broken=
+ROLLBACK
+EXIT

@@ -1,0 +1,15 @@
+REGISTER id=u1 name=uma sport=hockey
+LOG shot=1 athlete=u1 type=two dist=300 outcome=missed
+LOG shot=2 athlete=u1 type=three dist=810 outcome=made
+LOG shot=3 athlete=u1 type=free dist=150 outcome=made
+UPDATE shot=1 outcome=made
+UPDATE shot=2 dist=900
+UPDATE shot=2 dist=950 outcome=missed
+UPDATE shot=9 outcome=made
+UPDATE shot=3 dist=0
+REMOVE shot=1
+REPORT athlete=u1
+REMOVE shot=2
+ROLLBACK steps=2
+REPORT athlete=u1
+EXIT
