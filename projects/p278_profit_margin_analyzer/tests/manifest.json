@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p278_profit_margin_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic CRUD, listing, ranking, aggregate report, and undo."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full add-update-rank-report-delete-undo workflow."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stateful add, update, and delete transitions."
+    },
+    {
+      "id": "04_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/04_func_list_filter.in",
+      "out_file": "cases/04_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category filtering and empty filtered listings."
+    },
+    {
+      "id": "05_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_ties.in",
+      "out_file": "cases/05_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Margin ties broken by profit then ascending id."
+    },
+    {
+      "id": "06_func_report_aggregate",
+      "tag": "functional",
+      "in_file": "cases/06_func_report_aggregate.in",
+      "out_file": "cases/06_func_report_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted aggregate margin, averages, best and worst."
+    },
+    {
+      "id": "07_func_undo_update",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_update.in",
+      "out_file": "cases/07_func_undo_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo restores the exact pre-update snapshot."
+    },
+    {
+      "id": "08_func_undo_delete_add",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_delete_add.in",
+      "out_file": "cases/08_func_undo_delete_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete undo, duplicate rejection, and LIFO unwinding."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state, category rank, and report changes."
+    },
+    {
+      "id": "10_func_negative_margin",
+      "tag": "functional",
+      "in_file": "cases/10_func_negative_margin.in",
+      "out_file": "cases/10_func_negative_margin.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative margins use truncation toward zero."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality, unit revenue, and ranked limit thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, and maximum integer boundaries."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single item, tie limits, zero/negative k, and empty reports."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops processing immediately despite trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, repeated failures, and recovery loops."
+    },
+    {
+      "id": "17_cf_short_circuit",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_short_circuit.in",
+      "out_file": "cases/17_cf_short_circuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating validation branches and filtered queries."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax, argument types, and unknown commands."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicates and missing ids rejected, then valid recovery."
+    },
+    {
+      "id": "20_err_undo_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_undo_recovery.in",
+      "out_file": "cases/20_err_undo_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty/over-deep undo stack followed by state recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 600-command mixed workload."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adversarial add/update/delete/undo churn with duplicate pressure."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p443_expense_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single add and list round-trip"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget, rank and report across two categories"
+    },
+    {
+      "id": "03_func_crud_cycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_cycle.in",
+      "out_file": "cases/03_func_crud_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, update, delete with total recomputation"
+    },
+    {
+      "id": "04_func_budget_thresholds",
+      "tag": "functional",
+      "in_file": "cases/04_func_budget_thresholds.in",
+      "out_file": "cases/04_func_budget_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Budget deltas at exact and near limits"
+    },
+    {
+      "id": "05_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_ties.in",
+      "out_file": "cases/05_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-spend ties broken by category name"
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo replays add, update, delete and budget inverses"
+    },
+    {
+      "id": "07_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/07_func_cross_state.in",
+      "out_file": "cases/07_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category budgets survive deletes and reports"
+    },
+    {
+      "id": "08_func_multi_category",
+      "tag": "functional",
+      "in_file": "cases/08_func_multi_category.in",
+      "out_file": "cases/08_func_multi_category.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregation across five categories"
+    },
+    {
+      "id": "09_func_undo_empty",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_empty.in",
+      "out_file": "cases/09_func_undo_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo on an empty stack stays stable"
+    },
+    {
+      "id": "10_func_day_values",
+      "tag": "functional",
+      "in_file": "cases/10_func_day_values.in",
+      "out_file": "cases/10_func_day_values.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Days spread across the month"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality sweeps across spend and budget"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero budgets, negative and oversized numbers"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record and full tie ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and short-circuit validation"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop filtering with continue and quit short-circuit"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, types and unknown commands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hundreds of deterministic ledger operations"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved churn with undo and queries"
+    }
+  ]
+}

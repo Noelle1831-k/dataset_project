@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p130_galactic_defender",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization, two deployments and every basic query shape."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Move, failed engagement, rollback and a successful combat workflow."
+    },
+    {
+      "id": "03_func_deploy_read",
+      "tag": "functional",
+      "in_file": "cases/03_func_deploy_read.in",
+      "out_file": "cases/03_func_deploy_read.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deployment records, entity lookup, planet scans and ranked listing."
+    },
+    {
+      "id": "04_func_ring_travel",
+      "tag": "functional",
+      "in_file": "cases/04_func_ring_travel.in",
+      "out_file": "cases/04_func_ring_travel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Clockwise and counter-clockwise ring travel with fuel deductions."
+    },
+    {
+      "id": "05_func_combat_damage",
+      "tag": "functional",
+      "in_file": "cases/05_func_combat_damage.in",
+      "out_file": "cases/05_func_combat_damage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated combat, local planet defense and target hull depletion."
+    },
+    {
+      "id": "06_func_destroy_kills",
+      "tag": "functional",
+      "in_file": "cases/06_func_destroy_kills.in",
+      "out_file": "cases/06_func_destroy_kills.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lethal strike, destruction flag, kill credit and dead-target guard."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step snapshot rollback across travel and combat mutations."
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking by kills, attack, hull and ascending ID with exact ties."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Totals, floor mean, odd median, best planet and post-combat sums."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state, undo restoration and initialization reset."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin exits zero without output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact fuel cost, one-unit shortfall, lethal hull and query bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-planet ring, zero fuel, negative tokens and minimum values."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single planet, four-way tie, ID tie-break and kill-count reranking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init guards, invalid early returns, self guard and clean exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sorted scans, ranking loops, alternating combat and rollback loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed shapes, strict integers, signed values and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, planet, self, death and history errors followed by valid work."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty deployments and 600 mixed deterministic operations at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved adds, moves, combat, undo, queries and duplicate deploys."
+    }
+  ]
+}
