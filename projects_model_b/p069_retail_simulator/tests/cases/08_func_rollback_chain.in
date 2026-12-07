@@ -1,0 +1,12 @@
+INIT capital=600000 reputation=1000
+OPEN sku=R1 price=500 cost=300 stock=20
+STEP ticks=2
+OPEN sku=R2 price=700 cost=400 stock=10
+UPDATE sku=R1 price=450 stock=30
+REPORT top=2
+ROLLBACK steps=2
+REPORT top=2
+STEP ticks=1
+ROLLBACK
+FILTER sort=sku
+EXIT

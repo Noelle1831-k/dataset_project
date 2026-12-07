@@ -1,0 +1,13 @@
+REGISTER id=d1 src=/a dest=nas freq=daily size=5 priority=5
+REGISTER id=d1 src=/b dest=nas freq=daily size=6 priority=6
+RUN id=d1 result=maybe bytes=0
+UPDATE id=d1 field=dest value=
+UPDATE id=zz field=priority value=3
+RUN id=d1 result=ok bytes=100
+RUN id=d1 result=fail bytes=0
+RUN id=d1 result=fail bytes=0
+INSPECT id=d1
+ROLLBACK steps=2
+INSPECT id=d1
+REPORT
+EXIT

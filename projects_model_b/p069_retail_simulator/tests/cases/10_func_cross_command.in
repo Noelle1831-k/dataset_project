@@ -1,0 +1,13 @@
+INIT capital=1000000 reputation=4500
+OPEN sku=TV price=40000 cost=30000 stock=5
+OPEN sku=CABLE price=2000 cost=900 stock=25
+STEP ticks=2
+UPDATE sku=TV price=38000 stock=7
+FILTER min_stock=5 sort=margin
+STEP ticks=1
+REPORT top=2
+ROLLBACK steps=2
+STEP ticks=1
+FILTER sort=sold
+REPORT top=1
+EXIT

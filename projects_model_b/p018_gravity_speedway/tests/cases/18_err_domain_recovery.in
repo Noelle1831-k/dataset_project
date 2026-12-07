@@ -1,0 +1,13 @@
+REGISTER id=dup craft=VECTOR accel=10 handling=10
+REGISTER id=dup craft=PHOTON accel=10 handling=10
+RUN id=ghost throttle=2 steer=0
+RUN id=dup throttle=10 steer=0
+RUN id=dup throttle=10 steer=0
+ROLLBACK n=9
+TUNE id=ghost accel=4
+FILTER craft=PHOTON
+ROLLBACK n=1
+FILTER
+RUN id=ghost throttle=1 steer=0
+LEADERBOARD stats=1
+EXIT

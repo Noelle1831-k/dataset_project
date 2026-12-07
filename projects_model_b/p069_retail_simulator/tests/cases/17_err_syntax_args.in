@@ -1,0 +1,19 @@
+INIT capital=100000 reputation=500 extra=1
+INIT capital=100000
+OPEN sku=A1 price=100 cost=50 stock=5
+OPEN sku=A1 price=100 cost=50 stock=5
+OPEN sku=A1 price=abc cost=50 stock=5
+OPEN sku=A1 price=0 cost=50 stock=5
+OPEN sku=A1 price=100 cost=50 stock=5
+UPDATE sku=A1
+UPDATE sku=A1 price=200 unknown=1
+STEP ticks=-1
+ROLLBACK steps=0
+ROLLBACK steps=9
+FILTER sort=unknown
+FILTER min_price=10 max_price=5
+FILTER limit=0
+FILTER bad_key=1
+REPORT top=11
+REPORT
+EXIT

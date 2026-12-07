@@ -1,0 +1,16 @@
+OK ADDED R1
+ERR BAD_ID
+OK ADDED R2
+OK FILTER count=0
+OK FILTER count=2
+ROAD R1 A B 3 0 60
+ROAD R2 B C 30 0 60
+OK UPDATED R1 distance=3 traffic=99 quality=60
+OK ADDED R3
+OK ROUTE A C time cost=3597 distance=33 hops=2 path=A>B>C
+OK UPDATED R1 distance=3 traffic=99 quality=10
+OK ROUTE A C quality cost=1503 distance=33 hops=2 path=A>B>C
+OK REMOVED R3
+OK ROLLBACK 1 roads=3
+OK ROUTE A D distance cost=35 distance=35 hops=3 path=A>B>C>D
+OK REPORT roads=3 nodes=4 distance=35 avg_quality=43 median_traffic=0 p90_traffic=99 top=R2

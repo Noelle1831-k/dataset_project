@@ -1,0 +1,11 @@
+REGISTER id=c1 src=/home dest=nas freq=daily size=11 priority=11
+REGISTER id=c2 src=/home/z dest=nas freq=weekly size=22 priority=22
+UPDATE id=c1 field=priority value=99
+REMOVE id=c2
+ROLLBACK steps=1
+INSPECT id=c2
+ROLLBACK steps=2
+FILTER freq=daily
+REPORT
+ROLLBACK steps=4
+EXIT

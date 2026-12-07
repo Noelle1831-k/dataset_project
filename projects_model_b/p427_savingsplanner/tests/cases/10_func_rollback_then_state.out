@@ -1,0 +1,12 @@
+OK INCOME id=t1 amount=100000 total_income=100000 net=100000
+OK EXPENSE id=t2 amount=40000 total_expense=40000 net=60000
+OK GOAL id=g1 target=200000 due=30 status=IDLE
+OK FUND id=g1 amount=50000 funded=50000 progress_bp=2500 status=ACTIVE
+OK FUND id=g1 amount=25000 funded=75000 progress_bp=3750 status=ACTIVE
+ROLLBACK n=1 restored=1 goals=1 net=60000
+OK FUND id=g1 amount=75000 funded=125000 progress_bp=6250 status=ACTIVE
+ALERT THRESHOLD id=g1 bp=5000
+SUMMARY goals=1 target=200000 funded=125000 gap=75000 progress_bp=6250 mean_bp=6250 median_bp=6250 complete=0 net=60000 income=100000 expense=40000 top_expense=rent top_expense_amount=40000
+ROLLBACK n=3 restored=3 goals=0 net=60000
+OK INCOME id=t3 amount=12345 total_income=112345 net=72345
+SUMMARY goals=0 target=0 funded=0 gap=0 progress_bp=0 mean_bp=0 median_bp=0 complete=0 net=72345 income=112345 expense=40000 top_expense=rent top_expense_amount=40000

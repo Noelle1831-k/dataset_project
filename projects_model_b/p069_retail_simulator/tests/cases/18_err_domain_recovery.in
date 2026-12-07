@@ -1,0 +1,17 @@
+FILTER
+OPEN sku=X price=100 cost=50 stock=5
+STEP ticks=1
+REPORT
+NOPE key=1
+INIT capital=1000 reputation=100
+OPEN sku=X price=100 cost=50 stock=5
+OPEN sku=X price=100 cost=50 stock=5
+OPEN sku=Y price=100 cost=50 stock=100
+UPDATE sku=Z price=100
+UPDATE sku=X stock=100
+STEP ticks=2
+ROLLBACK steps=3
+ROLLBACK
+FILTER sort=sku
+REPORT top=1
+EXIT

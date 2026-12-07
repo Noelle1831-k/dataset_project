@@ -1,0 +1,24 @@
+OK GOAL id=fA target=10000 due=1 status=IDLE
+OK GOAL id=fB target=10000 due=2 status=IDLE
+OK GOAL id=fC target=10000 due=3 status=IDLE
+OK GOAL id=fD target=10000 due=4 status=IDLE
+OK FUND id=fA amount=10000 funded=10000 progress_bp=10000 status=COMPLETE
+ALERT THRESHOLD id=fA bp=5000
+ALERT THRESHOLD id=fA bp=9000
+OK FUND id=fB amount=1 funded=1 progress_bp=1 status=ACTIVE
+OK FUND id=fC amount=6000 funded=6000 progress_bp=6000 status=ACTIVE
+ALERT THRESHOLD id=fC bp=5000
+OK FUND id=fD amount=9000 funded=9000 progress_bp=9000 status=ACTIVE
+ALERT THRESHOLD id=fD bp=5000
+ALERT THRESHOLD id=fD bp=9000
+LEADERBOARD sort=progress top=2 count=3
+RANK 1 id=fD progress_bp=9000 gap=1000 due=4
+RANK 2 id=fC progress_bp=6000 gap=4000 due=3
+LEADERBOARD sort=progress top=9 count=3
+RANK 1 id=fA progress_bp=10000 gap=0 due=1
+RANK 2 id=fD progress_bp=9000 gap=1000 due=4
+RANK 3 id=fC progress_bp=6000 gap=4000 due=3
+LEADERBOARD sort=progress top=99 count=1
+RANK 1 id=fA progress_bp=10000 gap=0 due=1
+LEADERBOARD sort=gap top=4 count=1
+RANK 1 id=fA progress_bp=10000 gap=0 due=1

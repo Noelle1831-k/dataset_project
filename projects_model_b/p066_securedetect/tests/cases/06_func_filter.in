@@ -1,0 +1,15 @@
+REGISTER id=T-A category=MALWARE severity=5 confidence=4000 source=gateway status=OPEN
+REGISTER id=T-B category=PHISH severity=4 confidence=3500 source=dns status=MITIGATED
+REGISTER id=T-C category=INTRUSION severity=3 confidence=10000 source=flow status=OPEN
+REGISTER id=T-D category=MALWARE severity=2 confidence=1000 source=endpoint status=IGNORED
+REGISTER id=T-E category=ANOMALY severity=5 confidence=4000 source=auth status=OPEN
+FILTER category=MALWARE
+FILTER status=OPEN
+FILTER severity=5
+FILTER source=gateway
+FILTER field=alert value=1
+FILTER min_score=10000 max_score=12000
+FILTER category=MALWARE status=OPEN min_score=12000
+FILTER field=status value=MITIGATED
+FILTER min_score=20000
+INSPECT id=T-D

@@ -1,0 +1,11 @@
+REGISTER id=m1 src=/a dest=nas freq=daily size=10 priority=10
+REGISTER id=m2 src=/b dest=cloud freq=weekly size=200 priority=20
+REGISTER id=m3 src=/c dest=nas freq=monthly size=500 priority=30
+REGISTER id=m4 src=/d dest=usb freq=daily size=900 priority=40
+FILTER dest=nas
+FILTER freq=daily min_size=50
+FILTER min_size=100 max_size=600
+FILTER status=READY max_size=100
+FILTER
+FILTER dest=cloud status=DEGRADED
+EXIT

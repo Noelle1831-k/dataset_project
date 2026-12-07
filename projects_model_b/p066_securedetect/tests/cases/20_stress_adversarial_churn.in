@@ -1,0 +1,124 @@
+REGISTER id=C-0 category=MALWARE severity=2 confidence=1000 source=gateway status=OPEN
+UPDATE id=C-0 field=confidence value=0
+FILTER category=MALWARE
+LEADERBOARD n=3 status=OPEN
+REPORT
+ROLLBACK steps=0
+REGISTER id=C-1 category=PHISH severity=3 confidence=1137 source=endpoint status=OPEN
+UPDATE id=C-1 field=confidence value=499
+FILTER category=PHISH
+LEADERBOARD n=3 status=OPEN
+REMOVE id=C-1
+INSPECT id=C-1
+ROLLBACK steps=2
+REGISTER id=C-2 category=INTRUSION severity=4 confidence=1274 source=dns status=OPEN
+UPDATE id=C-2 field=confidence value=998
+FILTER category=INTRUSION
+LEADERBOARD n=3 status=OPEN
+UPDATE id=C-2 field=status value=MITIGATED
+ROLLBACK steps=1
+INSPECT id=C-2
+REGISTER id=C-3 category=EXFIL severity=5 confidence=1411 source=flow status=OPEN
+UPDATE id=C-3 field=confidence value=1497
+FILTER category=EXFIL
+LEADERBOARD n=3 status=OPEN
+REPORT
+ROLLBACK steps=0
+REGISTER id=C-4 category=ANOMALY severity=2 confidence=1548 source=auth status=OPEN
+UPDATE id=C-4 field=confidence value=1996
+FILTER category=ANOMALY
+LEADERBOARD n=3 status=OPEN
+REMOVE id=C-4
+INSPECT id=C-4
+ROLLBACK steps=2
+REGISTER id=C-5 category=MALWARE severity=3 confidence=1685 source=gateway status=OPEN
+UPDATE id=C-5 field=confidence value=2495
+FILTER category=MALWARE
+LEADERBOARD n=3 status=OPEN
+UPDATE id=C-5 field=status value=MITIGATED
+ROLLBACK steps=1
+INSPECT id=C-5
+REGISTER id=C-6 category=PHISH severity=4 confidence=1822 source=endpoint status=OPEN
+UPDATE id=C-6 field=confidence value=2994
+FILTER category=PHISH
+LEADERBOARD n=3 status=OPEN
+REPORT
+ROLLBACK steps=0
+REGISTER id=C-7 category=INTRUSION severity=5 confidence=1959 source=dns status=OPEN
+UPDATE id=C-7 field=confidence value=3493
+FILTER category=INTRUSION
+LEADERBOARD n=3 status=OPEN
+REMOVE id=C-7
+INSPECT id=C-7
+ROLLBACK steps=2
+REGISTER id=C-8 category=EXFIL severity=2 confidence=2096 source=flow status=OPEN
+UPDATE id=C-8 field=confidence value=3992
+FILTER category=EXFIL
+LEADERBOARD n=3 status=OPEN
+UPDATE id=C-8 field=status value=MITIGATED
+ROLLBACK steps=1
+INSPECT id=C-8
+REGISTER id=C-9 category=ANOMALY severity=3 confidence=2233 source=auth status=OPEN
+UPDATE id=C-9 field=confidence value=4491
+FILTER category=ANOMALY
+LEADERBOARD n=3 status=OPEN
+REPORT
+ROLLBACK steps=0
+REGISTER id=C-10 category=MALWARE severity=4 confidence=2370 source=gateway status=OPEN
+UPDATE id=C-10 field=confidence value=4990
+FILTER category=MALWARE
+LEADERBOARD n=3 status=OPEN
+REMOVE id=C-10
+INSPECT id=C-10
+ROLLBACK steps=2
+REGISTER id=C-11 category=PHISH severity=5 confidence=2507 source=endpoint status=OPEN
+UPDATE id=C-11 field=confidence value=5489
+FILTER category=PHISH
+LEADERBOARD n=3 status=OPEN
+UPDATE id=C-11 field=status value=MITIGATED
+ROLLBACK steps=1
+INSPECT id=C-11
+REGISTER id=C-12 category=INTRUSION severity=2 confidence=2644 source=dns status=OPEN
+UPDATE id=C-12 field=confidence value=5988
+FILTER category=INTRUSION
+LEADERBOARD n=3 status=OPEN
+REPORT
+ROLLBACK steps=0
+REGISTER id=C-13 category=EXFIL severity=3 confidence=2781 source=flow status=OPEN
+UPDATE id=C-13 field=confidence value=6487
+FILTER category=EXFIL
+LEADERBOARD n=3 status=OPEN
+REMOVE id=C-13
+INSPECT id=C-13
+ROLLBACK steps=2
+REGISTER id=C-14 category=ANOMALY severity=4 confidence=2918 source=auth status=OPEN
+UPDATE id=C-14 field=confidence value=6986
+FILTER category=ANOMALY
+LEADERBOARD n=3 status=OPEN
+UPDATE id=C-14 field=status value=MITIGATED
+ROLLBACK steps=1
+INSPECT id=C-14
+REGISTER id=C-15 category=MALWARE severity=5 confidence=3055 source=gateway status=OPEN
+UPDATE id=C-15 field=confidence value=7485
+FILTER category=MALWARE
+LEADERBOARD n=3 status=OPEN
+REPORT
+ROLLBACK steps=0
+REGISTER id=C-16 category=PHISH severity=2 confidence=3192 source=endpoint status=OPEN
+UPDATE id=C-16 field=confidence value=7984
+FILTER category=PHISH
+LEADERBOARD n=3 status=OPEN
+REMOVE id=C-16
+INSPECT id=C-16
+ROLLBACK steps=2
+REGISTER id=C-17 category=INTRUSION severity=3 confidence=3329 source=dns status=OPEN
+UPDATE id=C-17 field=confidence value=8483
+FILTER category=INTRUSION
+LEADERBOARD n=3 status=OPEN
+UPDATE id=C-17 field=status value=MITIGATED
+ROLLBACK steps=1
+INSPECT id=C-17
+REPORT
+LEADERBOARD n=10
+FILTER status=OPEN
+EXIT

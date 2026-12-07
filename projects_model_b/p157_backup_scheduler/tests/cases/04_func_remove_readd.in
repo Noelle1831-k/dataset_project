@@ -1,0 +1,9 @@
+REGISTER id=k1 src=/etc dest=nas freq=daily size=10 priority=5
+REGISTER id=k2 src=/etc/x dest=nas freq=daily size=20 priority=6
+REMOVE id=k1
+FILTER dest=nas
+REGISTER id=k1 src=/etc dest=offsite freq=weekly size=30 priority=7
+FILTER dest=nas
+LEADERBOARD top=5
+REPORT
+EXIT

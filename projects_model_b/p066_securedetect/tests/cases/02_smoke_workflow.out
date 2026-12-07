@@ -1,0 +1,10 @@
+OK REGISTER id=A-1 score=6500 alert=0
+OK REGISTER id=A-2 score=12000 alert=1
+OK UPDATE id=A-1 field=severity score=12500
+COUNT 2
+ROW id=A-1 category=PHISH severity=5 confidence=5000 source=dns status=OPEN score=12500 alert=1
+ROW id=A-2 category=PHISH severity=4 confidence=8001 source=dns status=OPEN score=12000 alert=1
+LEADERBOARD 2
+RANK 1 id=A-1 score=12500
+RANK 2 id=A-2 score=12000
+REPORT total=2 open=2 mitigated=0 ignored=0 alerts=2 mean=12250 median=12000 p95=12500 max=12500 min=12000

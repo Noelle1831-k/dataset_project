@@ -1,0 +1,15 @@
+REGISTER id=L-1 category=MALWARE severity=1 confidence=1 source=a
+FILTER category=MALWARE
+FILTER category=PHISH
+FILTER min_score=0
+FILTER min_score=99999
+UPDATE id=L-1 field=status value=IGNORED
+FILTER status=IGNORED
+UPDATE id=L-1 field=status value=OPEN
+FILTER status=OPEN
+FILTER severity=1
+FILTER severity=5
+LEADERBOARD n=1
+LEADERBOARD n=2 status=OPEN
+REPORT
+QUIT

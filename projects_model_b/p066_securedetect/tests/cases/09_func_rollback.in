@@ -1,0 +1,12 @@
+REGISTER id=R-1 category=MALWARE severity=4 confidence=8000 source=gateway
+UPDATE id=R-1 field=severity value=5
+UPDATE id=R-1 field=status value=MITIGATED
+REMOVE id=R-1
+INSPECT id=R-1
+ROLLBACK steps=1
+INSPECT id=R-1
+ROLLBACK steps=2
+REPORT
+ROLLBACK steps=4
+ROLLBACK steps=0
+REPORT

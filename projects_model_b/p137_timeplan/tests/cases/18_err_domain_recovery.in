@@ -1,0 +1,14 @@
+PLAN id=ghost start=0 len=10
+LOG id=ghost minutes=5
+REMOVE id=ghost
+UPDATE id=ghost field=priority value=3
+REGISTER id=g1 title=guard priority=3 est=60 deadline=2
+REGISTER id=g1 title=dupe priority=1 est=1 deadline=1
+PLAN id=g1 start=0 len=70
+PLAN id=g1 start=0 len=60
+LOG id=g1 minutes=61
+PLAN id=g1 start=0 len=10
+REGISTER id=g2 title=neighbor priority=3 est=30 deadline=2
+PLAN id=g2 start=5 len=30
+ROLLBACK n=9
+REPORT

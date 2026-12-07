@@ -1,0 +1,16 @@
+OK INIT capital=500000 reputation=1200 tick=0 products=0
+OK OPEN sku=COLA price=250 cost=150 stock=80 capital=488000 equity=500000
+OK OPEN sku=CHIPS price=450 cost=300 stock=30 capital=479000 equity=500000
+OK UPDATE sku=COLA price=275 stock=90 capital=477500 equity=500000
+OK STEP tick=2 sold=16 revenue=5800 margin=2200 stockouts=0 reputation=1232 capital=483300
+FILTER matched=2 shown=2
+PRODUCT sku=CHIPS price=450 stock=22 sold=8 margin=1200
+PRODUCT sku=COLA price=275 stock=82 sold=8 margin=1000
+REPORT tick=2 products=2 capital=483300 inventory=18900 equity=502200 revenue=5800 margin=2200 sold=16 reputation=1232 history=4
+KPI avg_price=362 median_price=275 avg_stock=52 margin_bps=3793
+TOP rank=1 sku=CHIPS margin=1200 revenue=3600
+TOP rank=2 sku=COLA margin=1000 revenue=2200
+OK ROLLBACK steps=1 tick=0 products=2 capital=477500
+REPORT tick=0 products=2 capital=477500 inventory=22500 equity=500000 revenue=0 margin=0 sold=0 reputation=1200 history=3
+KPI avg_price=362 median_price=275 avg_stock=60 margin_bps=0
+TOP rank=1 sku=CHIPS margin=0 revenue=0

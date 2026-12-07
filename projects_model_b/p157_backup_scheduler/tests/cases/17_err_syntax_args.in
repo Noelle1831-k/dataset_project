@@ -1,0 +1,15 @@
+NOPE
+REGISTER id=a1 src=/a
+REGISTER id=a1 src=/a dest=nas freq=daily size=ten priority=5
+REGISTER id=a1 src=/a dest=nas freq=daily size=5 priority=5 extra=1
+REGISTER id==a1 src=/a dest=nas freq=daily size=5 priority=5
+RUN id=a1 result=ok
+FILTER freq=hourly
+FILTER status=BROKEN
+ROLLBACK steps=abc
+UPDATE id=a1 field=bogus value=1
+INSPECT id=ghost
+LEADERBOARD top=0
+REGISTER id=a1 src=/a dest=nas freq=daily size=5 priority=5
+REPORT
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=j1 title=base priority=2 est=60 deadline=2
+REGISTER id=j2 title=extra priority=4 est=30 deadline=1
+PLAN id=j1 start=100 len=60
+LOG id=j1 minutes=30
+UPDATE id=j2 field=priority value=5
+REMOVE id=j1
+ROLLBACK n=1
+FILTER
+ROLLBACK n=2
+FILTER
+ROLLBACK n=9
+REGISTER id=j3 title=recover priority=1 est=15 deadline=3
+ROLLBACK n=1
+REPORT

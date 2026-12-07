@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p427_savingsplanner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One income, one expense, one goal and a fund."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two goals, over-funding and a leaderboard."
+    },
+    {
+      "id": "03_func_income_expense",
+      "tag": "functional",
+      "in_file": "cases/03_func_income_expense.in",
+      "out_file": "cases/03_func_income_expense.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category rollups with an exact tie resolved by name."
+    },
+    {
+      "id": "04_func_goal_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/04_func_goal_lifecycle.in",
+      "out_file": "cases/04_func_goal_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A goal passes IDLE -> ACTIVE -> COMPLETE -> over-funded."
+    },
+    {
+      "id": "05_func_fund_alerts",
+      "tag": "functional",
+      "in_file": "cases/05_func_fund_alerts.in",
+      "out_file": "cases/05_func_fund_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threshold alerts fire once per crossing across two goals."
+    },
+    {
+      "id": "06_func_report_aggregate",
+      "tag": "functional",
+      "in_file": "cases/06_func_report_aggregate.in",
+      "out_file": "cases/06_func_report_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-sized median and mean over mixed progress goals."
+    },
+    {
+      "id": "07_func_leaderboard_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_sort.in",
+      "out_file": "cases/07_func_leaderboard_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every sort mode over one shared goal population."
+    },
+    {
+      "id": "08_func_leaderboard_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_filters.in",
+      "out_file": "cases/08_func_leaderboard_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status equality, basis-point floors and top truncation."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-step rollback removes a goal and its funding."
+    },
+    {
+      "id": "10_func_rollback_then_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_then_state.in",
+      "out_file": "cases/10_func_rollback_then_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed rollback depths then continued mutation."
+    },
+    {
+      "id": "21_func_median_even",
+      "tag": "functional",
+      "in_file": "cases/21_func_median_even.in",
+      "out_file": "cases/21_func_median_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six goals give an even median with floor averaging."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only lines are ignored."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact alert boundaries 4999/5000/5001 and 8999/9000/9001."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, overflowing and over-wide amounts are rejected."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical progress, gap and due values collapse onto id order."
+    },
+    {
+      "id": "22_edge_top_and_range",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_top_and_range.in",
+      "out_file": "cases/22_edge_top_and_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty populations, oversized top and saturated min_bp."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the loop and trailing commands never execute."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating errors and valid work prove continue-based recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verbs, missing keys, duplicate keys and surplus args."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NO_HISTORY, DUP_ID, NOT_FOUND and RANGE each followed by valid work."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty incomes, forty expenses, eighty goals and 240 funds."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/fund/report/rollback cycles across twelve ids."
+    }
+  ]
+}

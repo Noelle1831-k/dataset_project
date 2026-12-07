@@ -1,0 +1,20 @@
+OK REGISTER id=j1 priority=2 est=60 deadline=2
+OK REGISTER id=j2 priority=4 est=30 deadline=1
+OK PLAN id=j1 start=100 end=160 remaining=60
+OK LOG id=j1 spent=30 remaining=30 status=planned
+ERR ARG
+OK REMOVE id=j1
+OK ROLLBACK n=1 tasks=2
+COUNT 2
+TASK id=j1 title=base priority=2 est=60 spent=30 status=planned deadline=2 start=100 len=60
+TASK id=j2 title=extra priority=4 est=30 spent=0 status=open deadline=1 start=0 len=0
+OK ROLLBACK n=2 tasks=2
+COUNT 2
+TASK id=j1 title=base priority=2 est=60 spent=0 status=open deadline=2 start=0 len=0
+TASK id=j2 title=extra priority=4 est=30 spent=0 status=open deadline=1 start=0 len=0
+ERR RANGE
+OK REGISTER id=j3 priority=1 est=15 deadline=3
+OK ROLLBACK n=1 tasks=2
+REPORT count=2 done=0 planned=0 open=2
+REPORT total_est=90 total_spent=0 mean=0 median=0 util_bp=0 completion_bp=0
+REPORT top=j2 priority=4 spent=0

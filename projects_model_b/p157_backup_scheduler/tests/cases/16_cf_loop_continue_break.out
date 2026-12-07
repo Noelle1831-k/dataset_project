@@ -1,0 +1,16 @@
+OK REGISTERED id=g1 total=1
+OK RAN id=g1 result=fail status=DEGRADED runs=1 failures=1 bytes=0
+FILTER count=1
+JOB id=g1 freq=daily dest=nas size=12 status=DEGRADED priority=30
+OK RAN id=g1 result=fail status=DEGRADED runs=2 failures=2 bytes=0
+FILTER count=0
+OK RAN id=g1 result=fail status=SUSPENDED runs=3 failures=3 bytes=0
+INSPECT id=g1 src=/a dest=nas freq=daily size=12 priority=30 status=SUSPENDED runs=3 failures=3 bytes=0 score=3036
+OK UPDATED id=g1 field=priority value=100
+LEADERBOARD top=3
+RANK n=1 id=g1 score=10036
+REPORT jobs=1
+STATUS READY=0 DEGRADED=0 SUSPENDED=1
+BYTES total=12
+SIZE mean=12 median=12 p95=12 outliers=0
+JOURNAL depth=5 last=UPDATE

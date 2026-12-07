@@ -1,0 +1,13 @@
+REGISTER id=D-1 category=PHISH severity=2 confidence=3000 source=dns
+REGISTER id=D-1 category=MALWARE severity=5 confidence=9000 source=flow
+UPDATE id=D-1 field=status value=BROKEN
+UPDATE id=D-1 field=owner value=analyst
+UPDATE id=NOPE field=severity value=2
+REMOVE id=NOPE
+INSPECT id=NOPE
+UPDATE id=D-1 field=status value=MITIGATED
+INSPECT id=D-1
+FILTER field=category value=PHISH category=MALWARE
+ROLLBACK steps=1
+REPORT
+INSPECT id=D-1

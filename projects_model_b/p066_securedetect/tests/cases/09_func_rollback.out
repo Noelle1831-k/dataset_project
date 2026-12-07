@@ -1,0 +1,12 @@
+OK REGISTER id=R-1 score=12000 alert=1
+OK UPDATE id=R-1 field=severity score=14000
+OK UPDATE id=R-1 field=status score=14000
+OK REMOVE id=R-1 revision=4
+ERR NOT_FOUND
+OK ROLLBACK restored=1 revision=3
+RECORD id=R-1 category=MALWARE severity=5 confidence=8000 source=gateway status=MITIGATED score=14000 alert=1 revision=3
+OK ROLLBACK restored=2 revision=1
+REPORT total=1 open=1 mitigated=0 ignored=0 alerts=1 mean=12000 median=12000 p95=12000 max=12000 min=12000
+ERR ROLLBACK_RANGE
+OK ROLLBACK restored=0 revision=1
+REPORT total=1 open=1 mitigated=0 ignored=0 alerts=1 mean=12000 median=12000 p95=12000 max=12000 min=12000

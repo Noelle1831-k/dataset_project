@@ -1,0 +1,244 @@
+OK REGISTER id=C-0 score=4500 alert=0
+OK UPDATE id=C-0 field=confidence score=4000
+COUNT 1
+ROW id=C-0 category=MALWARE severity=2 confidence=0 source=gateway status=OPEN score=4000 alert=0
+LEADERBOARD 3
+RANK 1 id=C-0 score=4000
+REPORT total=1 open=1 mitigated=0 ignored=0 alerts=0 mean=4000 median=4000 p95=4000 max=4000 min=4000
+OK ROLLBACK restored=0 revision=2
+OK REGISTER id=C-1 score=6568 alert=0
+OK UPDATE id=C-1 field=confidence score=6249
+COUNT 1
+ROW id=C-1 category=PHISH severity=3 confidence=499 source=endpoint status=OPEN score=6249 alert=0
+LEADERBOARD 3
+RANK 1 id=C-1 score=6249
+RANK 2 id=C-0 score=4000
+OK REMOVE id=C-1 revision=5
+ERR NOT_FOUND
+OK ROLLBACK restored=2 revision=3
+OK REGISTER id=C-2 score=8637 alert=0
+OK UPDATE id=C-2 field=confidence score=8499
+COUNT 1
+ROW id=C-2 category=INTRUSION severity=4 confidence=998 source=dns status=OPEN score=8499 alert=0
+LEADERBOARD 3
+RANK 1 id=C-2 score=8499
+RANK 2 id=C-1 score=6568
+RANK 3 id=C-0 score=4000
+OK UPDATE id=C-2 field=status score=8499
+OK ROLLBACK restored=1 revision=5
+RECORD id=C-2 category=INTRUSION severity=4 confidence=998 source=dns status=OPEN score=8499 alert=0 revision=5
+OK REGISTER id=C-3 score=10705 alert=0
+OK UPDATE id=C-3 field=confidence score=10748
+COUNT 1
+ROW id=C-3 category=EXFIL severity=5 confidence=1497 source=flow status=OPEN score=10748 alert=0
+LEADERBOARD 3
+RANK 1 id=C-3 score=10748
+RANK 2 id=C-2 score=8499
+RANK 3 id=C-1 score=6568
+REPORT total=4 open=4 mitigated=0 ignored=0 alerts=0 mean=7453 median=6568 p95=10748 max=10748 min=4000
+OK ROLLBACK restored=0 revision=7
+OK REGISTER id=C-4 score=4774 alert=0
+OK UPDATE id=C-4 field=confidence score=4998
+COUNT 1
+ROW id=C-4 category=ANOMALY severity=2 confidence=1996 source=auth status=OPEN score=4998 alert=0
+LEADERBOARD 3
+RANK 1 id=C-3 score=10748
+RANK 2 id=C-2 score=8499
+RANK 3 id=C-1 score=6568
+OK REMOVE id=C-4 revision=10
+ERR NOT_FOUND
+OK ROLLBACK restored=2 revision=8
+OK REGISTER id=C-5 score=6842 alert=0
+OK UPDATE id=C-5 field=confidence score=7247
+COUNT 2
+ROW id=C-0 category=MALWARE severity=2 confidence=0 source=gateway status=OPEN score=4000 alert=0
+ROW id=C-5 category=MALWARE severity=3 confidence=2495 source=gateway status=OPEN score=7247 alert=0
+LEADERBOARD 3
+RANK 1 id=C-3 score=10748
+RANK 2 id=C-2 score=8499
+RANK 3 id=C-5 score=7247
+OK UPDATE id=C-5 field=status score=7247
+OK ROLLBACK restored=1 revision=10
+RECORD id=C-5 category=MALWARE severity=3 confidence=2495 source=gateway status=OPEN score=7247 alert=0 revision=10
+OK REGISTER id=C-6 score=8911 alert=0
+OK UPDATE id=C-6 field=confidence score=9497
+COUNT 2
+ROW id=C-1 category=PHISH severity=3 confidence=1137 source=endpoint status=OPEN score=6568 alert=0
+ROW id=C-6 category=PHISH severity=4 confidence=2994 source=endpoint status=OPEN score=9497 alert=0
+LEADERBOARD 3
+RANK 1 id=C-3 score=10748
+RANK 2 id=C-6 score=9497
+RANK 3 id=C-2 score=8499
+REPORT total=7 open=7 mitigated=0 ignored=0 alerts=0 mean=7333 median=7247 p95=10748 max=10748 min=4000
+OK ROLLBACK restored=0 revision=12
+OK REGISTER id=C-7 score=10979 alert=0
+OK UPDATE id=C-7 field=confidence score=11746
+COUNT 2
+ROW id=C-2 category=INTRUSION severity=4 confidence=998 source=dns status=OPEN score=8499 alert=0
+ROW id=C-7 category=INTRUSION severity=5 confidence=3493 source=dns status=OPEN score=11746 alert=0
+LEADERBOARD 3
+RANK 1 id=C-7 score=11746
+RANK 2 id=C-3 score=10748
+RANK 3 id=C-6 score=9497
+OK REMOVE id=C-7 revision=15
+ERR NOT_FOUND
+OK ROLLBACK restored=2 revision=13
+OK REGISTER id=C-8 score=5048 alert=0
+OK UPDATE id=C-8 field=confidence score=5996
+COUNT 2
+ROW id=C-3 category=EXFIL severity=5 confidence=1497 source=flow status=OPEN score=10748 alert=0
+ROW id=C-8 category=EXFIL severity=2 confidence=3992 source=flow status=OPEN score=5996 alert=0
+LEADERBOARD 3
+RANK 1 id=C-7 score=10979
+RANK 2 id=C-3 score=10748
+RANK 3 id=C-6 score=9497
+OK UPDATE id=C-8 field=status score=5996
+OK ROLLBACK restored=1 revision=15
+RECORD id=C-8 category=EXFIL severity=2 confidence=3992 source=flow status=OPEN score=5996 alert=0 revision=15
+OK REGISTER id=C-9 score=7116 alert=0
+OK UPDATE id=C-9 field=confidence score=8245
+COUNT 2
+ROW id=C-4 category=ANOMALY severity=2 confidence=1548 source=auth status=OPEN score=4774 alert=0
+ROW id=C-9 category=ANOMALY severity=3 confidence=4491 source=auth status=OPEN score=8245 alert=0
+LEADERBOARD 3
+RANK 1 id=C-7 score=10979
+RANK 2 id=C-3 score=10748
+RANK 3 id=C-6 score=9497
+REPORT total=10 open=10 mitigated=0 ignored=0 alerts=0 mean=7655 median=7247 p95=10979 max=10979 min=4000
+OK ROLLBACK restored=0 revision=17
+OK REGISTER id=C-10 score=9185 alert=0
+OK UPDATE id=C-10 field=confidence score=10495
+COUNT 3
+ROW id=C-0 category=MALWARE severity=2 confidence=0 source=gateway status=OPEN score=4000 alert=0
+ROW id=C-10 category=MALWARE severity=4 confidence=4990 source=gateway status=OPEN score=10495 alert=0
+ROW id=C-5 category=MALWARE severity=3 confidence=2495 source=gateway status=OPEN score=7247 alert=0
+LEADERBOARD 3
+RANK 1 id=C-7 score=10979
+RANK 2 id=C-3 score=10748
+RANK 3 id=C-10 score=10495
+OK REMOVE id=C-10 revision=20
+ERR NOT_FOUND
+OK ROLLBACK restored=2 revision=18
+OK REGISTER id=C-11 score=11253 alert=0
+OK UPDATE id=C-11 field=confidence score=12744
+COUNT 3
+ROW id=C-1 category=PHISH severity=3 confidence=1137 source=endpoint status=OPEN score=6568 alert=0
+ROW id=C-11 category=PHISH severity=5 confidence=5489 source=endpoint status=OPEN score=12744 alert=1
+ROW id=C-6 category=PHISH severity=4 confidence=2994 source=endpoint status=OPEN score=9497 alert=0
+LEADERBOARD 3
+RANK 1 id=C-11 score=12744
+RANK 2 id=C-7 score=10979
+RANK 3 id=C-3 score=10748
+OK UPDATE id=C-11 field=status score=12744
+OK ROLLBACK restored=1 revision=20
+RECORD id=C-11 category=PHISH severity=5 confidence=5489 source=endpoint status=OPEN score=12744 alert=1 revision=20
+OK REGISTER id=C-12 score=5322 alert=0
+OK UPDATE id=C-12 field=confidence score=6994
+COUNT 3
+ROW id=C-12 category=INTRUSION severity=2 confidence=5988 source=dns status=OPEN score=6994 alert=0
+ROW id=C-2 category=INTRUSION severity=4 confidence=998 source=dns status=OPEN score=8499 alert=0
+ROW id=C-7 category=INTRUSION severity=5 confidence=1959 source=dns status=OPEN score=10979 alert=0
+LEADERBOARD 3
+RANK 1 id=C-11 score=12744
+RANK 2 id=C-7 score=10979
+RANK 3 id=C-3 score=10748
+REPORT total=13 open=13 mitigated=0 ignored=0 alerts=1 mean=8113 median=8245 p95=12744 max=12744 min=4000
+OK ROLLBACK restored=0 revision=22
+OK REGISTER id=C-13 score=7390 alert=0
+OK UPDATE id=C-13 field=confidence score=9243
+COUNT 3
+ROW id=C-13 category=EXFIL severity=3 confidence=6487 source=flow status=OPEN score=9243 alert=0
+ROW id=C-3 category=EXFIL severity=5 confidence=1497 source=flow status=OPEN score=10748 alert=0
+ROW id=C-8 category=EXFIL severity=2 confidence=3992 source=flow status=OPEN score=5996 alert=0
+LEADERBOARD 3
+RANK 1 id=C-11 score=12744
+RANK 2 id=C-7 score=10979
+RANK 3 id=C-3 score=10748
+OK REMOVE id=C-13 revision=25
+ERR NOT_FOUND
+OK ROLLBACK restored=2 revision=23
+OK REGISTER id=C-14 score=9459 alert=0
+OK UPDATE id=C-14 field=confidence score=11493
+COUNT 3
+ROW id=C-14 category=ANOMALY severity=4 confidence=6986 source=auth status=OPEN score=11493 alert=0
+ROW id=C-4 category=ANOMALY severity=2 confidence=1548 source=auth status=OPEN score=4774 alert=0
+ROW id=C-9 category=ANOMALY severity=3 confidence=4491 source=auth status=OPEN score=8245 alert=0
+LEADERBOARD 3
+RANK 1 id=C-11 score=12744
+RANK 2 id=C-14 score=11493
+RANK 3 id=C-7 score=10979
+OK UPDATE id=C-14 field=status score=11493
+OK ROLLBACK restored=1 revision=25
+RECORD id=C-14 category=ANOMALY severity=4 confidence=6986 source=auth status=OPEN score=11493 alert=0 revision=25
+OK REGISTER id=C-15 score=11527 alert=0
+OK UPDATE id=C-15 field=confidence score=13742
+COUNT 4
+ROW id=C-0 category=MALWARE severity=2 confidence=0 source=gateway status=OPEN score=4000 alert=0
+ROW id=C-10 category=MALWARE severity=4 confidence=2370 source=gateway status=OPEN score=9185 alert=0
+ROW id=C-15 category=MALWARE severity=5 confidence=7485 source=gateway status=OPEN score=13742 alert=1
+ROW id=C-5 category=MALWARE severity=3 confidence=2495 source=gateway status=OPEN score=7247 alert=0
+LEADERBOARD 3
+RANK 1 id=C-15 score=13742
+RANK 2 id=C-11 score=12744
+RANK 3 id=C-14 score=11493
+REPORT total=16 open=16 mitigated=0 ignored=0 alerts=2 mean=8631 median=8245 p95=13742 max=13742 min=4000
+OK ROLLBACK restored=0 revision=27
+OK REGISTER id=C-16 score=5596 alert=0
+OK UPDATE id=C-16 field=confidence score=7992
+COUNT 4
+ROW id=C-1 category=PHISH severity=3 confidence=1137 source=endpoint status=OPEN score=6568 alert=0
+ROW id=C-11 category=PHISH severity=5 confidence=5489 source=endpoint status=OPEN score=12744 alert=1
+ROW id=C-16 category=PHISH severity=2 confidence=7984 source=endpoint status=OPEN score=7992 alert=0
+ROW id=C-6 category=PHISH severity=4 confidence=2994 source=endpoint status=OPEN score=9497 alert=0
+LEADERBOARD 3
+RANK 1 id=C-15 score=13742
+RANK 2 id=C-11 score=12744
+RANK 3 id=C-14 score=11493
+OK REMOVE id=C-16 revision=30
+ERR NOT_FOUND
+OK ROLLBACK restored=2 revision=28
+OK REGISTER id=C-17 score=7664 alert=0
+OK UPDATE id=C-17 field=confidence score=10241
+COUNT 4
+ROW id=C-12 category=INTRUSION severity=2 confidence=5988 source=dns status=OPEN score=6994 alert=0
+ROW id=C-17 category=INTRUSION severity=3 confidence=8483 source=dns status=OPEN score=10241 alert=0
+ROW id=C-2 category=INTRUSION severity=4 confidence=998 source=dns status=OPEN score=8499 alert=0
+ROW id=C-7 category=INTRUSION severity=5 confidence=1959 source=dns status=OPEN score=10979 alert=0
+LEADERBOARD 3
+RANK 1 id=C-15 score=13742
+RANK 2 id=C-11 score=12744
+RANK 3 id=C-14 score=11493
+OK UPDATE id=C-17 field=status score=10241
+OK ROLLBACK restored=1 revision=30
+RECORD id=C-17 category=INTRUSION severity=3 confidence=8483 source=dns status=OPEN score=10241 alert=0 revision=30
+REPORT total=18 open=18 mitigated=0 ignored=0 alerts=2 mean=8552 median=8245 p95=13742 max=13742 min=4000
+LEADERBOARD 10
+RANK 1 id=C-15 score=13742
+RANK 2 id=C-11 score=12744
+RANK 3 id=C-14 score=11493
+RANK 4 id=C-7 score=10979
+RANK 5 id=C-3 score=10748
+RANK 6 id=C-17 score=10241
+RANK 7 id=C-6 score=9497
+RANK 8 id=C-10 score=9185
+RANK 9 id=C-2 score=8499
+RANK 10 id=C-9 score=8245
+COUNT 18
+ROW id=C-0 category=MALWARE severity=2 confidence=0 source=gateway status=OPEN score=4000 alert=0
+ROW id=C-1 category=PHISH severity=3 confidence=1137 source=endpoint status=OPEN score=6568 alert=0
+ROW id=C-10 category=MALWARE severity=4 confidence=2370 source=gateway status=OPEN score=9185 alert=0
+ROW id=C-11 category=PHISH severity=5 confidence=5489 source=endpoint status=OPEN score=12744 alert=1
+ROW id=C-12 category=INTRUSION severity=2 confidence=5988 source=dns status=OPEN score=6994 alert=0
+ROW id=C-13 category=EXFIL severity=3 confidence=2781 source=flow status=OPEN score=7390 alert=0
+ROW id=C-14 category=ANOMALY severity=4 confidence=6986 source=auth status=OPEN score=11493 alert=0
+ROW id=C-15 category=MALWARE severity=5 confidence=7485 source=gateway status=OPEN score=13742 alert=1
+ROW id=C-16 category=PHISH severity=2 confidence=3192 source=endpoint status=OPEN score=5596 alert=0
+ROW id=C-17 category=INTRUSION severity=3 confidence=8483 source=dns status=OPEN score=10241 alert=0
+ROW id=C-2 category=INTRUSION severity=4 confidence=998 source=dns status=OPEN score=8499 alert=0
+ROW id=C-3 category=EXFIL severity=5 confidence=1497 source=flow status=OPEN score=10748 alert=0
+ROW id=C-4 category=ANOMALY severity=2 confidence=1548 source=auth status=OPEN score=4774 alert=0
+ROW id=C-5 category=MALWARE severity=3 confidence=2495 source=gateway status=OPEN score=7247 alert=0
+ROW id=C-6 category=PHISH severity=4 confidence=2994 source=endpoint status=OPEN score=9497 alert=0
+ROW id=C-7 category=INTRUSION severity=5 confidence=1959 source=dns status=OPEN score=10979 alert=0
+ROW id=C-8 category=EXFIL severity=2 confidence=3992 source=flow status=OPEN score=5996 alert=0
+ROW id=C-9 category=ANOMALY severity=3 confidence=4491 source=auth status=OPEN score=8245 alert=0

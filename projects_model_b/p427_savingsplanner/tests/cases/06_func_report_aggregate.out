@@ -1,0 +1,14 @@
+OK GOAL id=a target=100000 due=5 status=IDLE
+OK GOAL id=b target=200000 due=7 status=IDLE
+OK GOAL id=c target=400000 due=9 status=IDLE
+OK GOAL id=d target=500000 due=11 status=IDLE
+OK FUND id=a amount=100000 funded=100000 progress_bp=10000 status=COMPLETE
+ALERT THRESHOLD id=a bp=5000
+ALERT THRESHOLD id=a bp=9000
+OK FUND id=b amount=50000 funded=50000 progress_bp=2500 status=ACTIVE
+OK FUND id=c amount=100000 funded=100000 progress_bp=2500 status=ACTIVE
+OK FUND id=d amount=500000 funded=500000 progress_bp=10000 status=COMPLETE
+ALERT THRESHOLD id=d bp=5000
+ALERT THRESHOLD id=d bp=9000
+SUMMARY goals=4 target=1200000 funded=750000 gap=450000 progress_bp=6250 mean_bp=6250 median_bp=6250 complete=2 net=0 income=0 expense=0 top_expense=none top_expense_amount=0
+REPORT id=b target=200000 funded=50000 gap=150000 progress_bp=2500 status=ACTIVE due=7

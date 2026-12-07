@@ -1,0 +1,10 @@
+OK GOAL id=g_rent target=1200000 due=30 status=IDLE
+OK GOAL id=g_trip target=800000 due=180 status=IDLE
+OK FUND id=g_rent amount=400000 funded=400000 progress_bp=3333 status=ACTIVE
+OK FUND id=g_trip amount=800000 funded=800000 progress_bp=10000 status=COMPLETE
+ALERT THRESHOLD id=g_trip bp=5000
+ALERT THRESHOLD id=g_trip bp=9000
+LEADERBOARD sort=progress top=2 count=2
+RANK 1 id=g_trip progress_bp=10000 gap=0 due=180
+RANK 2 id=g_rent progress_bp=3333 gap=800000 due=30
+SUMMARY goals=2 target=2000000 funded=1200000 gap=800000 progress_bp=6000 mean_bp=6666 median_bp=6666 complete=1 net=0 income=0 expense=0 top_expense=none top_expense_amount=0

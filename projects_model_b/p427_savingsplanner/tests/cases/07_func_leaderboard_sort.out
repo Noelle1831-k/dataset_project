@@ -1,0 +1,26 @@
+OK GOAL id=gA target=100000 due=40 status=IDLE
+OK GOAL id=gB target=400000 due=10 status=IDLE
+OK GOAL id=gC target=200000 due=70 status=IDLE
+OK FUND id=gA amount=25000 funded=25000 progress_bp=2500 status=ACTIVE
+OK FUND id=gB amount=380000 funded=380000 progress_bp=9500 status=ACTIVE
+ALERT THRESHOLD id=gB bp=5000
+ALERT THRESHOLD id=gB bp=9000
+OK FUND id=gC amount=200000 funded=200000 progress_bp=10000 status=COMPLETE
+ALERT THRESHOLD id=gC bp=5000
+ALERT THRESHOLD id=gC bp=9000
+LEADERBOARD sort=progress top=3 count=3
+RANK 1 id=gC progress_bp=10000 gap=0 due=70
+RANK 2 id=gB progress_bp=9500 gap=20000 due=10
+RANK 3 id=gA progress_bp=2500 gap=75000 due=40
+LEADERBOARD sort=gap top=3 count=3
+RANK 1 id=gC progress_bp=10000 gap=0 due=70
+RANK 2 id=gB progress_bp=9500 gap=20000 due=10
+RANK 3 id=gA progress_bp=2500 gap=75000 due=40
+LEADERBOARD sort=due top=3 count=3
+RANK 1 id=gB progress_bp=9500 gap=20000 due=10
+RANK 2 id=gA progress_bp=2500 gap=75000 due=40
+RANK 3 id=gC progress_bp=10000 gap=0 due=70
+LEADERBOARD sort=id top=3 count=3
+RANK 1 id=gA progress_bp=2500 gap=75000 due=40
+RANK 2 id=gB progress_bp=9500 gap=20000 due=10
+RANK 3 id=gC progress_bp=10000 gap=0 due=70

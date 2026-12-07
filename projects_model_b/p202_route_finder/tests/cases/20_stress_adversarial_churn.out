@@ -1,0 +1,510 @@
+OK ADDED C00
+OK ADDED C01
+OK ADDED C02
+OK UPDATED C00 distance=5 traffic=0 quality=70
+ERR NO_ROUTE
+OK FILTER count=1
+ROAD C01 B C 8 20 80
+OK REMOVED C01
+OK ROLLBACK 1 roads=3
+OK INSPECT C02 from=N00 to=N01 distance=2 traffic=0 quality=40
+OK REPORT roads=3 nodes=5 distance=15 avg_quality=63 median_traffic=0 p90_traffic=20 top=C01
+OK ADDED C03
+OK UPDATED C01 distance=8 traffic=11 quality=80
+ERR NO_ROUTE
+OK FILTER count=2
+ROAD C01 B C 8 11 80
+ROAD C00 A B 5 0 70
+OK REMOVED C02
+OK ROLLBACK 2 roads=4
+OK INSPECT C03 from=N01 to=N02 distance=3 traffic=1 quality=41
+OK ADDED C04
+OK UPDATED C00 distance=5 traffic=22 quality=70
+ERR NO_ROUTE
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 22 70
+ROAD C04 N02 N03 4 2 42
+OK REMOVED C01
+OK ROLLBACK 1 roads=5
+OK INSPECT C04 from=N02 to=N03 distance=4 traffic=2 quality=42
+OK ADDED C05
+OK UPDATED C01 distance=8 traffic=33 quality=80
+ERR NO_ROUTE
+OK FILTER count=3
+ROAD C01 B C 8 33 80
+ROAD C00 A B 5 22 70
+ROAD C05 N03 N04 5 3 43
+OK REMOVED C02
+OK ROLLBACK 2 roads=6
+OK INSPECT C05 from=N03 to=N04 distance=5 traffic=3 quality=43
+OK ADDED C06
+OK UPDATED C00 distance=5 traffic=44 quality=70
+ERR NO_ROUTE
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 44 70
+ROAD C06 N04 N05 6 4 44
+OK REMOVED C00
+OK ROLLBACK 1 roads=7
+OK INSPECT C06 from=N04 to=N05 distance=6 traffic=4 quality=44
+OK ADDED C07
+OK UPDATED C01 distance=8 traffic=55 quality=80
+ERR NO_ROUTE
+OK FILTER count=3
+ROAD C01 B C 8 55 80
+ROAD C00 A B 5 44 70
+ROAD C07 N05 N06 7 5 45
+OK REMOVED C01
+OK ROLLBACK 2 roads=8
+OK INSPECT C07 from=N05 to=N06 distance=7 traffic=5 quality=45
+OK REPORT roads=8 nodes=10 distance=40 avg_quality=50 median_traffic=3 p90_traffic=44 top=C01
+OK ADDED C08
+OK UPDATED C00 distance=5 traffic=66 quality=70
+OK ROUTE N06 N02 distance cost=13 distance=13 hops=3 path=N06>N00>N01>N02
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 66 70
+ROAD C08 N06 N00 8 6 46
+OK REMOVED C01
+OK ROLLBACK 1 roads=9
+OK INSPECT C08 from=N06 to=N00 distance=8 traffic=6 quality=46
+OK ADDED C09
+OK UPDATED C01 distance=8 traffic=77 quality=80
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=3
+ROAD C01 B C 8 77 80
+ROAD C00 A B 5 66 70
+ROAD C09 N00 N01 9 7 47
+OK REMOVED C00
+OK ROLLBACK 2 roads=10
+OK INSPECT C09 from=N00 to=N01 distance=9 traffic=7 quality=47
+OK ADDED C10
+OK UPDATED C00 distance=5 traffic=88 quality=70
+OK ROUTE N01 N04 distance cost=12 distance=12 hops=3 path=N01>N02>N03>N04
+OK FILTER count=1
+ROAD C01 B C 8 20 80
+OK REMOVED C06
+OK ROLLBACK 1 roads=11
+OK INSPECT C10 from=N01 to=N02 distance=10 traffic=8 quality=48
+OK ADDED C11
+OK UPDATED C01 distance=8 traffic=99 quality=80
+OK ROUTE N02 N05 distance cost=15 distance=15 hops=3 path=N02>N03>N04>N05
+OK FILTER count=2
+ROAD C01 B C 8 99 80
+ROAD C00 A B 5 88 70
+OK REMOVED C06
+OK ROLLBACK 2 roads=12
+OK INSPECT C11 from=N02 to=N03 distance=11 traffic=9 quality=49
+OK ADDED C12
+OK UPDATED C00 distance=5 traffic=9 quality=70
+OK ROUTE N03 N06 distance cost=18 distance=18 hops=3 path=N03>N04>N05>N06
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 9 70
+ROAD C12 N03 N04 12 10 50
+OK REMOVED C00
+OK ROLLBACK 1 roads=13
+OK INSPECT C12 from=N03 to=N04 distance=12 traffic=10 quality=50
+OK REPORT roads=13 nodes=10 distance=90 avg_quality=49 median_traffic=6 p90_traffic=10 top=C01
+OK ADDED C13
+OK UPDATED C01 distance=8 traffic=20 quality=80
+OK ROUTE N04 N00 distance cost=21 distance=21 hops=3 path=N04>N05>N06>N00
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 9 70
+ROAD C13 N04 N05 13 11 51
+OK REMOVED C00
+OK ROLLBACK 2 roads=14
+OK INSPECT C13 from=N04 to=N05 distance=13 traffic=11 quality=51
+OK ADDED C14
+OK UPDATED C00 distance=5 traffic=31 quality=70
+OK ROUTE N05 N01 distance cost=17 distance=17 hops=3 path=N05>N06>N00>N01
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 31 70
+ROAD C14 N05 N06 14 12 52
+OK REMOVED C01
+OK ROLLBACK 1 roads=15
+OK INSPECT C14 from=N05 to=N06 distance=14 traffic=12 quality=52
+OK ADDED C15
+OK UPDATED C01 distance=8 traffic=42 quality=80
+OK ROUTE N06 N02 distance cost=13 distance=13 hops=3 path=N06>N00>N01>N02
+OK FILTER count=3
+ROAD C01 B C 8 42 80
+ROAD C00 A B 5 31 70
+ROAD C15 N06 N00 15 13 53
+OK REMOVED C02
+OK ROLLBACK 2 roads=16
+OK INSPECT C15 from=N06 to=N00 distance=15 traffic=13 quality=53
+OK ADDED C16
+OK UPDATED C00 distance=5 traffic=53 quality=70
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 53 70
+ROAD C16 N00 N01 16 14 54
+OK REMOVED C11
+OK ROLLBACK 1 roads=17
+OK INSPECT C16 from=N00 to=N01 distance=16 traffic=14 quality=54
+OK ADDED C17
+OK UPDATED C01 distance=8 traffic=64 quality=80
+OK ROUTE N01 N04 distance cost=12 distance=12 hops=3 path=N01>N02>N03>N04
+OK FILTER count=3
+ROAD C01 B C 8 64 80
+ROAD C00 A B 5 53 70
+ROAD C17 N01 N02 17 15 55
+OK REMOVED C12
+OK ROLLBACK 2 roads=18
+OK INSPECT C17 from=N01 to=N02 distance=17 traffic=15 quality=55
+OK REPORT roads=18 nodes=10 distance=165 avg_quality=50 median_traffic=8 p90_traffic=20 top=C01
+OK ADDED C18
+OK UPDATED C00 distance=5 traffic=75 quality=70
+OK ROUTE N02 N05 distance cost=15 distance=15 hops=3 path=N02>N03>N04>N05
+OK FILTER count=1
+ROAD C01 B C 8 20 80
+OK REMOVED C06
+OK ROLLBACK 1 roads=19
+OK INSPECT C18 from=N02 to=N03 distance=18 traffic=16 quality=56
+OK ADDED C19
+OK UPDATED C01 distance=8 traffic=86 quality=80
+OK ROUTE N03 N06 distance cost=18 distance=18 hops=3 path=N03>N04>N05>N06
+OK FILTER count=2
+ROAD C01 B C 8 86 80
+ROAD C00 A B 5 75 70
+OK REMOVED C09
+OK ROLLBACK 2 roads=20
+OK INSPECT C19 from=N03 to=N04 distance=19 traffic=17 quality=57
+OK ADDED C20
+OK UPDATED C00 distance=5 traffic=97 quality=70
+OK ROUTE N04 N00 distance cost=21 distance=21 hops=3 path=N04>N05>N06>N00
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 97 70
+ROAD C20 N04 N05 20 18 58
+OK REMOVED C07
+OK ROLLBACK 1 roads=21
+OK INSPECT C20 from=N04 to=N05 distance=20 traffic=18 quality=58
+OK ADDED C21
+OK UPDATED C01 distance=8 traffic=7 quality=80
+OK ROUTE N05 N01 distance cost=12 distance=12 hops=3 path=N05>N06>N00>N01
+OK FILTER count=3
+ROAD C01 B C 8 7 80
+ROAD C00 A B 5 97 70
+ROAD C21 N05 N06 2 19 59
+OK REMOVED C16
+OK ROLLBACK 2 roads=22
+OK INSPECT C21 from=N05 to=N06 distance=2 traffic=19 quality=59
+OK ADDED C22
+OK UPDATED C00 distance=5 traffic=18 quality=70
+OK ROUTE N06 N02 distance cost=8 distance=8 hops=3 path=N06>N00>N01>N02
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 18 70
+ROAD C22 N06 N00 3 20 60
+OK REMOVED C03
+OK ROLLBACK 1 roads=23
+OK INSPECT C22 from=N06 to=N00 distance=3 traffic=20 quality=60
+OK REPORT roads=23 nodes=10 distance=227 avg_quality=52 median_traffic=11 p90_traffic=19 top=C01
+OK ADDED C23
+OK UPDATED C01 distance=8 traffic=29 quality=80
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=3
+ROAD C01 B C 8 29 80
+ROAD C00 A B 5 18 70
+ROAD C23 N00 N01 4 21 61
+OK REMOVED C02
+OK ROLLBACK 2 roads=24
+OK INSPECT C23 from=N00 to=N01 distance=4 traffic=21 quality=61
+OK ADDED C24
+OK UPDATED C00 distance=5 traffic=40 quality=70
+OK ROUTE N01 N04 distance cost=12 distance=12 hops=3 path=N01>N02>N03>N04
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 40 70
+ROAD C24 N01 N02 5 22 62
+OK REMOVED C22
+OK ROLLBACK 1 roads=25
+OK INSPECT C24 from=N01 to=N02 distance=5 traffic=22 quality=62
+OK ADDED C25
+OK UPDATED C01 distance=8 traffic=51 quality=80
+OK ROUTE N02 N05 distance cost=15 distance=15 hops=3 path=N02>N03>N04>N05
+OK FILTER count=3
+ROAD C01 B C 8 51 80
+ROAD C00 A B 5 40 70
+ROAD C25 N02 N03 6 23 63
+OK REMOVED C20
+OK ROLLBACK 2 roads=26
+OK INSPECT C25 from=N02 to=N03 distance=6 traffic=23 quality=63
+OK ADDED C26
+OK UPDATED C00 distance=5 traffic=62 quality=70
+OK ROUTE N03 N06 distance cost=13 distance=13 hops=3 path=N03>N04>N05>N06
+OK FILTER count=1
+ROAD C01 B C 8 20 80
+OK REMOVED C21
+OK ROLLBACK 1 roads=27
+OK INSPECT C26 from=N03 to=N04 distance=7 traffic=24 quality=64
+OK ADDED C27
+OK UPDATED C01 distance=8 traffic=73 quality=80
+OK ROUTE N04 N00 distance cost=11 distance=11 hops=3 path=N04>N05>N06>N00
+OK FILTER count=2
+ROAD C01 B C 8 73 80
+ROAD C00 A B 5 62 70
+OK REMOVED C16
+OK ROLLBACK 2 roads=28
+OK INSPECT C27 from=N04 to=N05 distance=8 traffic=25 quality=65
+OK REPORT roads=28 nodes=10 distance=257 avg_quality=54 median_traffic=13 p90_traffic=24 top=C01
+OK ADDED C28
+OK UPDATED C00 distance=5 traffic=84 quality=70
+OK ROUTE N05 N01 distance cost=7 distance=7 hops=3 path=N05>N06>N00>N01
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 84 70
+ROAD C28 N05 N06 9 26 66
+OK REMOVED C25
+OK ROLLBACK 1 roads=29
+OK INSPECT C28 from=N05 to=N06 distance=9 traffic=26 quality=66
+OK ADDED C29
+OK UPDATED C01 distance=8 traffic=95 quality=80
+OK ROUTE N06 N02 distance cost=8 distance=8 hops=3 path=N06>N00>N01>N02
+OK FILTER count=3
+ROAD C01 B C 8 95 80
+ROAD C00 A B 5 84 70
+ROAD C29 N06 N00 10 27 67
+OK REMOVED C06
+OK ROLLBACK 2 roads=30
+OK INSPECT C29 from=N06 to=N00 distance=10 traffic=27 quality=67
+OK ADDED C30
+OK UPDATED C00 distance=5 traffic=5 quality=70
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 5 70
+ROAD C30 N00 N01 11 28 68
+OK REMOVED C14
+OK ROLLBACK 1 roads=31
+OK INSPECT C30 from=N00 to=N01 distance=11 traffic=28 quality=68
+OK ADDED C31
+OK UPDATED C01 distance=8 traffic=16 quality=80
+OK ROUTE N01 N04 distance cost=12 distance=12 hops=3 path=N01>N02>N03>N04
+OK FILTER count=3
+ROAD C01 B C 8 16 80
+ROAD C00 A B 5 5 70
+ROAD C31 N01 N02 12 29 69
+OK REMOVED C27
+OK ROLLBACK 2 roads=32
+OK INSPECT C31 from=N01 to=N02 distance=12 traffic=29 quality=69
+OK ADDED C32
+OK UPDATED C00 distance=5 traffic=27 quality=70
+OK ROUTE N02 N05 distance cost=15 distance=15 hops=3 path=N02>N03>N04>N05
+OK FILTER count=3
+ROAD C01 B C 8 20 80
+ROAD C00 A B 5 27 70
+ROAD C32 N02 N03 13 30 70
+OK REMOVED C11
+OK ROLLBACK 1 roads=33
+OK INSPECT C32 from=N02 to=N03 distance=13 traffic=30 quality=70
+OK REPORT roads=33 nodes=10 distance=312 avg_quality=56 median_traffic=16 p90_traffic=27 top=C01
+OK ADDED C33
+OK UPDATED C01 distance=8 traffic=38 quality=80
+OK ROUTE N03 N06 distance cost=13 distance=13 hops=3 path=N03>N04>N05>N06
+OK FILTER count=2
+ROAD C01 B C 8 38 80
+ROAD C33 N03 N04 14 31 71
+OK REMOVED C01
+OK ROLLBACK 2 roads=34
+OK INSPECT C33 from=N03 to=N04 distance=14 traffic=31 quality=71
+OK ADDED C34
+OK UPDATED C00 distance=5 traffic=49 quality=70
+OK ROUTE N04 N00 distance cost=11 distance=11 hops=3 path=N04>N05>N06>N00
+OK FILTER count=1
+ROAD C01 B C 8 20 80
+OK REMOVED C01
+OK ROLLBACK 1 roads=35
+OK INSPECT C34 from=N04 to=N05 distance=15 traffic=32 quality=72
+OK ADDED C35
+OK UPDATED C01 distance=8 traffic=60 quality=80
+OK ROUTE N05 N01 distance cost=7 distance=7 hops=3 path=N05>N06>N00>N01
+OK FILTER count=2
+ROAD C01 B C 8 60 80
+ROAD C35 N05 N06 16 33 73
+OK REMOVED C30
+OK ROLLBACK 2 roads=36
+OK INSPECT C35 from=N05 to=N06 distance=16 traffic=33 quality=73
+OK ADDED C36
+OK UPDATED C00 distance=5 traffic=71 quality=70
+OK ROUTE N06 N02 distance cost=8 distance=8 hops=3 path=N06>N00>N01>N02
+OK FILTER count=2
+ROAD C01 B C 8 20 80
+ROAD C36 N06 N00 17 34 74
+OK REMOVED C11
+OK ROLLBACK 1 roads=37
+OK INSPECT C36 from=N06 to=N00 distance=17 traffic=34 quality=74
+OK ADDED C37
+OK UPDATED C01 distance=8 traffic=82 quality=80
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=2
+ROAD C01 B C 8 82 80
+ROAD C37 N00 N01 18 35 75
+OK REMOVED C32
+OK ROLLBACK 2 roads=38
+OK INSPECT C37 from=N00 to=N01 distance=18 traffic=35 quality=75
+OK REPORT roads=38 nodes=10 distance=392 avg_quality=58 median_traffic=18 p90_traffic=33 top=C01
+OK ADDED C38
+OK UPDATED C00 distance=5 traffic=93 quality=70
+OK ROUTE N01 N04 distance cost=12 distance=12 hops=3 path=N01>N02>N03>N04
+OK FILTER count=2
+ROAD C01 B C 8 20 80
+ROAD C38 N01 N02 19 36 76
+OK REMOVED C35
+OK ROLLBACK 1 roads=39
+OK INSPECT C38 from=N01 to=N02 distance=19 traffic=36 quality=76
+OK ADDED C39
+OK UPDATED C01 distance=8 traffic=3 quality=80
+OK ROUTE N02 N05 distance cost=15 distance=15 hops=3 path=N02>N03>N04>N05
+OK FILTER count=2
+ROAD C01 B C 8 3 80
+ROAD C39 N02 N03 20 37 77
+OK REMOVED C09
+OK ROLLBACK 2 roads=40
+OK INSPECT C39 from=N02 to=N03 distance=20 traffic=37 quality=77
+OK ADDED C40
+OK UPDATED C00 distance=5 traffic=14 quality=70
+OK ROUTE N03 N06 distance cost=10 distance=10 hops=3 path=N03>N04>N05>N06
+OK FILTER count=2
+ROAD C01 B C 8 20 80
+ROAD C40 N03 N04 2 38 78
+OK REMOVED C34
+OK ROLLBACK 1 roads=41
+OK INSPECT C40 from=N03 to=N04 distance=2 traffic=38 quality=78
+OK ADDED C41
+OK UPDATED C01 distance=8 traffic=25 quality=80
+OK ROUTE N04 N00 distance cost=8 distance=8 hops=3 path=N04>N05>N06>N00
+OK FILTER count=2
+ROAD C01 B C 8 25 80
+ROAD C41 N04 N05 3 39 79
+OK REMOVED C37
+OK ROLLBACK 2 roads=42
+OK INSPECT C41 from=N04 to=N05 distance=3 traffic=39 quality=79
+OK ADDED C42
+OK UPDATED C00 distance=5 traffic=36 quality=70
+OK ROUTE N05 N01 distance cost=7 distance=7 hops=3 path=N05>N06>N00>N01
+OK FILTER count=1
+ROAD C01 B C 8 20 80
+OK REMOVED C26
+OK ROLLBACK 1 roads=43
+OK INSPECT C42 from=N05 to=N06 distance=4 traffic=40 quality=80
+OK REPORT roads=43 nodes=10 distance=440 avg_quality=60 median_traffic=20 p90_traffic=36 top=C01
+OK ADDED C43
+OK UPDATED C01 distance=8 traffic=47 quality=80
+OK ROUTE N06 N02 distance cost=8 distance=8 hops=3 path=N06>N00>N01>N02
+OK FILTER count=1
+ROAD C43 N06 N00 5 41 81
+OK REMOVED C24
+OK ROLLBACK 2 roads=44
+OK INSPECT C43 from=N06 to=N00 distance=5 traffic=41 quality=81
+OK ADDED C44
+OK UPDATED C00 distance=5 traffic=58 quality=70
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=1
+ROAD C44 N00 N01 6 42 82
+OK REMOVED C04
+OK ROLLBACK 1 roads=45
+OK INSPECT C44 from=N00 to=N01 distance=6 traffic=42 quality=82
+OK ADDED C45
+OK UPDATED C01 distance=8 traffic=69 quality=80
+OK ROUTE N01 N04 distance cost=9 distance=9 hops=3 path=N01>N02>N03>N04
+OK FILTER count=1
+ROAD C45 N01 N02 7 43 83
+OK REMOVED C05
+OK ROLLBACK 2 roads=46
+OK INSPECT C45 from=N01 to=N02 distance=7 traffic=43 quality=83
+OK ADDED C46
+OK UPDATED C00 distance=5 traffic=80 quality=70
+OK ROUTE N02 N05 distance cost=9 distance=9 hops=3 path=N02>N03>N04>N05
+OK FILTER count=1
+ROAD C46 N02 N03 8 44 84
+OK REMOVED C25
+OK ROLLBACK 1 roads=47
+OK INSPECT C46 from=N02 to=N03 distance=8 traffic=44 quality=84
+OK ADDED C47
+OK UPDATED C01 distance=8 traffic=91 quality=80
+OK ROUTE N03 N06 distance cost=7 distance=7 hops=3 path=N03>N04>N05>N06
+OK FILTER count=1
+ROAD C47 N03 N04 9 45 85
+OK REMOVED C07
+OK ROLLBACK 2 roads=48
+OK INSPECT C47 from=N03 to=N04 distance=9 traffic=45 quality=85
+OK REPORT roads=48 nodes=10 distance=475 avg_quality=63 median_traffic=22 p90_traffic=42 top=C47
+OK ADDED C48
+OK UPDATED C00 distance=5 traffic=1 quality=70
+OK ROUTE N04 N00 distance cost=8 distance=8 hops=3 path=N04>N05>N06>N00
+OK FILTER count=1
+ROAD C48 N04 N05 10 46 86
+OK REMOVED C46
+OK ROLLBACK 1 roads=49
+OK INSPECT C48 from=N04 to=N05 distance=10 traffic=46 quality=86
+OK ADDED C49
+OK UPDATED C01 distance=8 traffic=12 quality=80
+OK ROUTE N05 N01 distance cost=7 distance=7 hops=3 path=N05>N06>N00>N01
+OK FILTER count=1
+ROAD C49 N05 N06 11 47 87
+OK REMOVED C09
+OK ROLLBACK 2 roads=50
+OK INSPECT C49 from=N05 to=N06 distance=11 traffic=47 quality=87
+OK ADDED C50
+OK UPDATED C00 distance=5 traffic=23 quality=70
+OK ROUTE N06 N02 distance cost=8 distance=8 hops=3 path=N06>N00>N01>N02
+OK FILTER count=1
+ROAD C50 N06 N00 12 48 88
+OK REMOVED C11
+OK ROLLBACK 1 roads=51
+OK INSPECT C50 from=N06 to=N00 distance=12 traffic=48 quality=88
+OK ADDED C51
+OK UPDATED C01 distance=8 traffic=34 quality=80
+OK ROUTE N00 N03 distance cost=9 distance=9 hops=3 path=N00>N01>N02>N03
+OK FILTER count=1
+ROAD C51 N00 N01 13 49 89
+OK REMOVED C12
+OK ROLLBACK 2 roads=52
+OK INSPECT C51 from=N00 to=N01 distance=13 traffic=49 quality=89
+OK ROUTE N05 N05 quality cost=0 distance=0 hops=0 path=N05
+OK ROUTE N03 N02 quality cost=536 distance=25 hops=6 path=N03>N04>N05>N06>N00>N01>N02
+OK ROUTE N01 N01 quality cost=0 distance=0 hops=0 path=N01
+OK ROUTE N03 N00 quality cost=296 distance=12 hops=4 path=N03>N04>N05>N06>N00
+OK ROUTE N02 N01 quality cost=546 distance=26 hops=6 path=N02>N03>N04>N05>N06>N00>N01
+OK ROUTE N03 N00 quality cost=296 distance=12 hops=4 path=N03>N04>N05>N06>N00
+OK ROUTE N01 N00 quality cost=558 distance=27 hops=6 path=N01>N02>N03>N04>N05>N06>N00
+OK ROUTE N04 N03 quality cost=626 distance=31 hops=6 path=N04>N05>N06>N00>N01>N02>N03
+OK ROUTE N03 N03 quality cost=0 distance=0 hops=0 path=N03
+OK ROUTE N00 N02 quality cost=240 distance=13 hops=2 path=N00>N01>N02
+OK ROUTE N05 N05 quality cost=0 distance=0 hops=0 path=N05
+OK ROUTE N00 N03 quality cost=376 distance=21 hops=3 path=N00>N01>N02>N03
+OK ROUTE N00 N02 quality cost=240 distance=13 hops=2 path=N00>N01>N02
+OK ROUTE N03 N02 quality cost=536 distance=25 hops=6 path=N03>N04>N05>N06>N00>N01>N02
+OK ROUTE N00 N06 quality cost=572 distance=28 hops=6 path=N00>N01>N02>N03>N04>N05>N06
+OK ROUTE N04 N03 quality cost=626 distance=31 hops=6 path=N04>N05>N06>N00>N01>N02>N03
+OK ROUTE N01 N00 quality cost=558 distance=27 hops=6 path=N01>N02>N03>N04>N05>N06>N00
+OK ROUTE N06 N06 quality cost=0 distance=0 hops=0 path=N06
+OK ROUTE N04 N00 quality cost=250 distance=10 hops=3 path=N04>N05>N06>N00
+OK ROUTE N06 N02 quality cost=340 distance=18 hops=3 path=N06>N00>N01>N02
+OK ROUTE N03 N03 quality cost=0 distance=0 hops=0 path=N03
+OK ROUTE N03 N05 quality cost=112 distance=5 hops=2 path=N03>N04>N05
+OK ROUTE N03 N01 quality cost=410 distance=18 hops=5 path=N03>N04>N05>N06>N00>N01
+OK ROUTE N01 N06 quality cost=458 distance=22 hops=5 path=N01>N02>N03>N04>N05>N06
+OK ROUTE N01 N06 quality cost=458 distance=22 hops=5 path=N01>N02>N03>N04>N05>N06
+OK ROUTE N01 N00 quality cost=558 distance=27 hops=6 path=N01>N02>N03>N04>N05>N06>N00
+OK ROUTE N06 N04 quality cost=522 distance=28 hops=5 path=N06>N00>N01>N02>N03>N04
+OK ROUTE N04 N02 quality cost=490 distance=23 hops=5 path=N04>N05>N06>N00>N01>N02
+OK ROUTE N00 N02 quality cost=240 distance=13 hops=2 path=N00>N01>N02
+OK ROUTE N00 N04 quality cost=422 distance=23 hops=4 path=N00>N01>N02>N03>N04
+OK ROUTE N03 N06 quality cost=196 distance=7 hops=3 path=N03>N04>N05>N06
+OK ROUTE N05 N03 quality cost=560 distance=28 hops=5 path=N05>N06>N00>N01>N02>N03
+OK ROUTE N04 N03 quality cost=626 distance=31 hops=6 path=N04>N05>N06>N00>N01>N02>N03
+OK ROUTE N04 N04 quality cost=0 distance=0 hops=0 path=N04
+OK ROUTE N02 N00 quality cost=432 distance=20 hops=5 path=N02>N03>N04>N05>N06>N00
+OK ROUTE N02 N06 quality cost=332 distance=15 hops=4 path=N02>N03>N04>N05>N06
+OK ROUTE N03 N06 quality cost=196 distance=7 hops=3 path=N03>N04>N05>N06
+OK ROUTE N05 N06 quality cost=84 distance=2 hops=1 path=N05>N06
+OK ROUTE N00 N04 quality cost=422 distance=23 hops=4 path=N00>N01>N02>N03>N04
+OK ROUTE N03 N04 quality cost=46 distance=2 hops=1 path=N03>N04

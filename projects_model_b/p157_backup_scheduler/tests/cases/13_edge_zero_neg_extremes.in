@@ -1,0 +1,12 @@
+REGISTER id=z1 src=/a dest=nas freq=daily size=-1 priority=5
+REGISTER id=z2 src=/b dest=nas freq=daily size=5 priority=-1
+REGISTER id=z3 src=/c dest=nas freq=daily size=1000001 priority=5
+REGISTER id=z4 src=/d dest=nas freq=daily size=5 priority=101
+REGISTER id=z5 src=/e dest=nas freq=daily size=0 priority=0
+UPDATE id=z5 field=size value=-5
+RUN id=z5 result=ok bytes=9999999999
+RUN id=z5 result=ok bytes=0
+ROLLBACK steps=0
+ROLLBACK steps=-3
+REPORT
+EXIT

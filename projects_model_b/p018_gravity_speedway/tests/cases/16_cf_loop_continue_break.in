@@ -1,0 +1,14 @@
+
+FILTER craft=WARP
+ROLLBACK n=0
+RUN id=missing throttle=4 steer=0
+LEADERBOARD limit=0
+REGISTER id=rc craft=VECTOR accel=7 handling=7
+TUNE id=rc accel=0
+TUNE id=rc handling=20
+RUN id=rc throttle=6 steer=5
+FILTER status=ACTIVE
+TUNE id=rc accel=2
+RUN id=rc throttle=1 steer=-1
+LEADERBOARD stats=1
+QUIT

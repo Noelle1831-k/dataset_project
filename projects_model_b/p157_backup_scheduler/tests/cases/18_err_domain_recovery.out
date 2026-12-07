@@ -1,0 +1,16 @@
+OK REGISTERED id=d1 total=1
+ERR DUP_ID
+ERR BAD_RESULT
+ERR SYNTAX
+ERR NOT_FOUND
+OK RAN id=d1 result=ok status=READY runs=1 failures=0 bytes=100
+OK RAN id=d1 result=fail status=DEGRADED runs=2 failures=1 bytes=100
+OK RAN id=d1 result=fail status=DEGRADED runs=3 failures=2 bytes=100
+INSPECT id=d1 src=/a dest=nas freq=daily size=5 priority=5 status=DEGRADED runs=3 failures=2 bytes=100 score=515
+OK ROLLBACK steps=2 restored=1
+INSPECT id=d1 src=/a dest=nas freq=daily size=5 priority=5 status=READY runs=1 failures=0 bytes=100 score=515
+REPORT jobs=1
+STATUS READY=1 DEGRADED=0 SUSPENDED=0
+BYTES total=5
+SIZE mean=5 median=5 p95=5 outliers=0
+JOURNAL depth=2 last=RUN

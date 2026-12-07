@@ -1,0 +1,12 @@
+REGISTER id=e0 src=/a dest=nas freq=daily size=0 priority=0
+REGISTER id=e100 src=/b dest=nas freq=daily size=1000000 priority=100
+RUN id=e0 result=fail bytes=0
+RUN id=e0 result=fail bytes=0
+RUN id=e0 result=fail bytes=0
+RUN id=e0 result=ok bytes=0
+FILTER min_size=0 max_size=0
+FILTER min_size=1000000 max_size=1000000
+FILTER min_size=10 max_size=5
+LEADERBOARD top=50
+LEADERBOARD top=51
+EXIT

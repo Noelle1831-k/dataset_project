@@ -1,0 +1,17 @@
+OK INIT capital=600000 reputation=1000 tick=0 products=0
+OK OPEN sku=R1 price=500 cost=300 stock=20 capital=594000 equity=600000
+OK STEP tick=2 sold=8 revenue=4000 margin=1600 stockouts=0 reputation=1016 capital=598000
+OK OPEN sku=R2 price=700 cost=400 stock=10 capital=594000 equity=601600
+OK UPDATE sku=R1 price=450 stock=30 capital=588600 equity=601600
+REPORT tick=2 products=2 capital=588600 inventory=13000 equity=601600 revenue=4000 margin=1600 sold=8 reputation=1016 history=4
+KPI avg_price=575 median_price=450 avg_stock=20 margin_bps=4000
+TOP rank=1 sku=R1 margin=1600 revenue=4000
+TOP rank=2 sku=R2 margin=0 revenue=0
+OK ROLLBACK steps=2 tick=2 products=1 capital=598000
+REPORT tick=2 products=1 capital=598000 inventory=3600 equity=601600 revenue=4000 margin=1600 sold=8 reputation=1016 history=2
+KPI avg_price=500 median_price=500 avg_stock=12 margin_bps=4000
+TOP rank=1 sku=R1 margin=1600 revenue=4000
+OK STEP tick=3 sold=4 revenue=2000 margin=800 stockouts=0 reputation=1024 capital=600000
+OK ROLLBACK steps=1 tick=2 products=1 capital=598000
+FILTER matched=1 shown=1
+PRODUCT sku=R1 price=500 stock=12 sold=8 margin=1600

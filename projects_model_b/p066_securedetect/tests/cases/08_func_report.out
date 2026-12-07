@@ -1,0 +1,13 @@
+OK REGISTER id=T-A score=12000 alert=1
+OK REGISTER id=T-B score=9750 alert=0
+OK REGISTER id=T-C score=11000 alert=0
+OK REGISTER id=T-D score=4500 alert=0
+OK REGISTER id=T-E score=12000 alert=1
+OK UPDATE id=T-B field=status score=9750
+OK UPDATE id=T-C field=confidence score=9500
+OK REMOVE id=T-D revision=8
+REPORT total=4 open=3 mitigated=0 ignored=1 alerts=2 mean=10812 median=9750 p95=12000 max=12000 min=9500
+OK ROLLBACK restored=2 revision=6
+REPORT total=5 open=3 mitigated=0 ignored=2 alerts=2 mean=9850 median=11000 p95=12000 max=12000 min=4500
+OK ROLLBACK restored=3 revision=3
+REPORT total=3 open=2 mitigated=1 ignored=0 alerts=1 mean=10916 median=11000 p95=12000 max=12000 min=9750

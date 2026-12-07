@@ -1,0 +1,21 @@
+OK INIT capital=1000000 reputation=4500 tick=0 products=0
+OK OPEN sku=TV price=40000 cost=30000 stock=5 capital=850000 equity=1000000
+OK OPEN sku=CABLE price=2000 cost=900 stock=25 capital=827500 equity=1000000
+OK STEP tick=2 sold=25 revenue=240000 margin=72000 stockouts=2 reputation=4310 capital=1067500
+OK UPDATE sku=TV price=38000 stock=7 capital=857500 equity=1072000
+FILTER matched=2 shown=2
+PRODUCT sku=TV price=38000 stock=7 sold=5 margin=50000
+PRODUCT sku=CABLE price=2000 stock=5 sold=20 margin=22000
+OK STEP tick=3 sold=12 revenue=276000 margin=61500 stockouts=2 reputation=4094 capital=1133500
+REPORT tick=3 products=2 capital=1133500 inventory=0 equity=1133500 revenue=516000 margin=133500 sold=37 reputation=4094 history=5
+KPI avg_price=20000 median_price=2000 avg_stock=0 margin_bps=2587
+TOP rank=1 sku=TV margin=106000 revenue=466000
+TOP rank=2 sku=CABLE margin=27500 revenue=50000
+OK ROLLBACK steps=2 tick=2 products=2 capital=1067500
+OK STEP tick=3 sold=5 revenue=10000 margin=5500 stockouts=2 reputation=4080 capital=1077500
+FILTER matched=2 shown=2
+PRODUCT sku=CABLE price=2000 stock=0 sold=25 margin=27500
+PRODUCT sku=TV price=40000 stock=0 sold=5 margin=50000
+REPORT tick=3 products=2 capital=1077500 inventory=0 equity=1077500 revenue=250000 margin=77500 sold=30 reputation=4080 history=4
+KPI avg_price=21000 median_price=2000 avg_stock=0 margin_bps=3100
+TOP rank=1 sku=TV margin=50000 revenue=200000

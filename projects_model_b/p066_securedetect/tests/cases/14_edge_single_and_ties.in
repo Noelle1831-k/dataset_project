@@ -1,0 +1,11 @@
+REGISTER id=SINGLE category=PHISH severity=2 confidence=0 source=one
+INSPECT id=SINGLE
+LEADERBOARD n=1
+ROLLBACK steps=1
+REPORT
+INSPECT id=SINGLE
+REGISTER id=TIE-B category=PHISH severity=4 confidence=4000 source=two
+REGISTER id=TIE-A category=PHISH severity=4 confidence=4000 source=two
+REGISTER id=TIE-B category=INTRUSION severity=1 confidence=0 source=dup
+LEADERBOARD n=9
+FILTER min_score=10000

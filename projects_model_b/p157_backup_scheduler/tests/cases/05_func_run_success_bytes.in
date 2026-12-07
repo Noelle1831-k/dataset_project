@@ -1,0 +1,9 @@
+REGISTER id=r1 src=/srv/db dest=cloud freq=daily size=500 priority=80
+RUN id=r1 result=ok bytes=100
+RUN id=r1 result=ok bytes=250
+RUN id=r1 result=ok bytes=50
+INSPECT id=r1
+RUN id=r1 result=fail bytes=999
+RUN id=r1 result=ok bytes=7
+INSPECT id=r1
+EXIT

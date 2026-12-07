@@ -1,0 +1,10 @@
+REGISTER id=Z-0 category=EXFIL severity=1 confidence=0 source=zero
+REGISTER id=Z-MAX category=EXFIL severity=5 confidence=10000 source=max
+UPDATE id=Z-0 field=severity value=0
+UPDATE id=Z-0 field=confidence value=-1
+UPDATE id=Z-MAX field=confidence value=10001
+FILTER min_score=-1
+FILTER max_score=99999
+INSPECT id=Z-MAX
+REPORT
+ROLLBACK steps=-1

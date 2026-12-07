@@ -1,0 +1,15 @@
+OK GOAL id=g1 target=10000 due=10 status=IDLE
+OK GOAL id=g2 target=100000 due=20 status=IDLE
+OK FUND id=g1 amount=4999 funded=4999 progress_bp=4999 status=ACTIVE
+OK FUND id=g1 amount=1 funded=5000 progress_bp=5000 status=ACTIVE
+ALERT THRESHOLD id=g1 bp=5000
+OK FUND id=g1 amount=1 funded=5001 progress_bp=5001 status=ACTIVE
+OK FUND id=g1 amount=3999 funded=9000 progress_bp=9000 status=ACTIVE
+ALERT THRESHOLD id=g1 bp=9000
+OK FUND id=g2 amount=50000 funded=50000 progress_bp=5000 status=ACTIVE
+ALERT THRESHOLD id=g2 bp=5000
+OK FUND id=g2 amount=90000 funded=140000 progress_bp=10000 status=COMPLETE
+ALERT THRESHOLD id=g2 bp=9000
+LEADERBOARD sort=progress top=3 count=2
+RANK 1 id=g2 progress_bp=10000 gap=0 due=20
+RANK 2 id=g1 progress_bp=9000 gap=1000 due=10

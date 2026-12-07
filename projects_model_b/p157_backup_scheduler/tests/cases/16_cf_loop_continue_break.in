@@ -1,0 +1,11 @@
+REGISTER id=g1 src=/a dest=nas freq=daily size=12 priority=30
+RUN id=g1 result=fail bytes=1
+FILTER freq=daily min_size=0
+RUN id=g1 result=fail bytes=1
+FILTER freq=weekly
+RUN id=g1 result=fail bytes=1
+INSPECT id=g1
+UPDATE id=g1 field=priority value=100
+LEADERBOARD top=3
+REPORT
+EXIT
