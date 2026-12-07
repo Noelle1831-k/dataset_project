@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p305_language_phrasebook_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one book, add and drill a phrase, then rank it."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise create, add, update, quiz, rollback and removal together."
+    },
+    {
+      "id": "03_func_register_scan",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_scan.in",
+      "out_file": "cases/03_func_register_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration and multi-key scans across three proficiency levels."
+    },
+    {
+      "id": "04_func_add_pids",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_pids.in",
+      "out_file": "cases/04_func_add_pids.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Phrase ids increase and category filtering selects whole books."
+    },
+    {
+      "id": "05_func_update_modes",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_modes.in",
+      "out_file": "cases/05_func_update_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field-selective updates, an empty update and an out-of-range update."
+    },
+    {
+      "id": "06_func_quiz_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_quiz_ranking.in",
+      "out_file": "cases/06_func_quiz_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Correct/attempt ratios drive descending mastery and tie breaks."
+    },
+    {
+      "id": "07_func_filters_topk",
+      "tag": "functional",
+      "in_file": "cases/07_func_filters_topk.in",
+      "out_file": "cases/07_func_filters_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category plus level filtering and top-k truncation."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A three-entry rollback chain followed by a fresh mutation."
+    },
+    {
+      "id": "09_func_remove_restore",
+      "tag": "functional",
+      "in_file": "cases/09_func_remove_restore.in",
+      "out_file": "cases/09_func_remove_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Phrase and whole-book deletion are both undone by snapshots."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state where removal does not recycle phrase ids."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are ignored and empty aggregates remain zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact level and top bounds plus an over-deep rollback."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and just-over-boundary numeric arguments."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical scores fall back to ascending book id with an even median."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed exit lines are rejected while clean EXIT and QUIT stop the loop."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard rejects continue to later alternatives before a clean exit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, malformed tokens and missing or typed arguments recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, empty and over-deep domain failures recover cleanly."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic mixed mutations and leaderboard scans."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, drill, remove and rollback cycles with scans."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+
+REGISTER id=l1 topic=loop source=a score=10 quality=10 freshness=10
+FILTER topic=loop
+UPDATE id=l1 score=notint
+UPDATE id=l1 score=20
+FILTER min_score=20
+PREF user=lu topic=loop weight=50
+RECOMMEND user=lu limit=2
+INSPECT id=missing
+REPORT
+QUIT
+REPORT

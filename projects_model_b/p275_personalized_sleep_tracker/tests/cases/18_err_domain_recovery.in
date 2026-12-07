@@ -1,0 +1,15 @@
+REGISTER user=one bed=2300 wake=0700 goal=480
+REGISTER user=one bed=2200 wake=0600 goal=450
+LOG user=one date=20250101 quality=101 caffeine=2 exercise=5
+LOG user=missing date=20250101 quality=80 caffeine=2 exercise=5
+UPDATE user=one field=goal goal=500
+UPDATE user=missing goal=500
+ROLLBACK steps=0
+ROLLBACK steps=9
+LOG user=one date=20250101 quality=80 caffeine=2 exercise=5
+UPDATE user=one goal=450
+ROLLBACK steps=1
+QUERY user=one
+REGISTER user=two bed=0100 wake=0900 goal=480
+REPORT scope=all
+EXIT

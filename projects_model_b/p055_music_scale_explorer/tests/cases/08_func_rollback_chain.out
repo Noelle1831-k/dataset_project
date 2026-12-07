@@ -1,0 +1,15 @@
+OK DEFINE id=a rev=1 count=1
+OK DEFINE id=b rev=2 count=2
+OK DEFINE id=c rev=3 count=3
+OK UPDATE id=a rev=4
+OK REMOVE id=b rev=5 count=2
+OK ROLLBACK steps=1 rev=4 count=3 history=4
+OK FILTER matched=3 returned=3
+ITEM id=a name=alpha root=0 rating=950 degrees=7 span=12
+ITEM id=b name=beta root=1 rating=500 degrees=7 span=12
+ITEM id=c name=gamma root=2 rating=500 degrees=5 span=12
+OK ROLLBACK steps=2 rev=2 count=2 history=2
+OK REPORT count=2 total_rating=1000 avg_bp=5000000 median=500 p90=500 top=a unique_min=7 unique_max=7
+OK DEFINE id=d rev=3 count=3
+ERR RANGE
+OK REPORT count=3 total_rating=1700 avg_bp=5666666 median=500 p90=500 top=d unique_min=3 unique_max=7

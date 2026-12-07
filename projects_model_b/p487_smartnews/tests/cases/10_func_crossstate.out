@@ -1,0 +1,18 @@
+OK PREF user=carol topic=culture weight=60
+OK PREF user=carol topic=tech weight=40
+OK REGISTER id=c1 articles=1
+OK REGISTER id=c2 articles=2
+OK UPDATE id=c1
+RECOMMEND count=1
+RANK rank=1 id=c1 relevance=360
+FILTER count=2
+ITEM id=c2 topic=tech source=byte score=85 quality=35 freshness=55 status=live
+ITEM id=c1 topic=culture source=stage score=75 quality=65 freshness=100 status=live
+OK ROLLBACK restored=1 remaining=4 articles=2 prefs=2
+RECOMMEND count=2
+RANK rank=1 id=c1 relevance=305
+RANK rank=2 id=c2 relevance=294
+REPORT articles=2 live=2 muted=0 users=1 prefs=2
+QUALITY avg_bp=5000 median_bp=500000 min=35 max=65
+TOP_ARTICLE id=c2
+TOPIC name=culture count=1

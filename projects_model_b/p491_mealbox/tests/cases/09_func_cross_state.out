@@ -1,0 +1,16 @@
+OK ITEM I1 restaurant=R1 price=2500 prep=25 slots=3
+OK ITEM I2 restaurant=R2 price=500 prep=8 slots=120
+OK ITEM I3 restaurant=R1 price=1800 prep=40 slots=127
+OK REGISTERED U1 plan=PLUS capacity=4 budget=12000 zip=70001
+OK REGISTERED U2 plan=BASIC capacity=2 budget=6000 zip=10000
+OK SELECT U1 item=I1 qty=1 meals=1/4 subtotal=2500/12000
+OK SELECT U1 item=I3 qty=1 meals=2/4 subtotal=4300/12000
+OK SELECT U2 item=I2 qty=2 meals=2/2 subtotal=1000/6000
+OK SCHEDULE U1 day=5 window=1 fee=299 total=4599 subtotal=4300
+TOP 1|R1|qty=2|revenue=4300
+TOP 2|R2|qty=2|revenue=1000
+STATS items=3 qty=4 revenue=5300 avg_price=1600 median_price=1800
+OK CANCEL U1 item=I3 qty=0 meals=1/4 subtotal=2500/12000
+TOP 1|R2|qty=2|revenue=1000
+TOP 2|R1|qty=1|revenue=2500
+STATS items=3 qty=3 revenue=3500 avg_price=1600 median_price=1800

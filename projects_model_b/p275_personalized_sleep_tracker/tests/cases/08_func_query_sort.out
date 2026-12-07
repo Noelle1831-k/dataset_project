@@ -1,0 +1,17 @@
+OK REGISTER user=aa
+OK REGISTER user=bb
+OK REGISTER user=cc
+OK LOG user=aa quality=60 score=87
+OK LOG user=bb quality=80 score=88
+OK LOG user=cc quality=70 score=72
+QUERY count=3
+RANK 1 user=aa score=87 quality=60 duration=480
+RANK 2 user=bb score=88 quality=80 duration=480
+RANK 3 user=cc score=72 quality=70 duration=480
+QUERY count=2
+RANK 1 user=bb score=88 quality=80 duration=480
+RANK 2 user=cc score=72 quality=70 duration=480
+QUERY count=3
+RANK 1 user=cc score=72 quality=70 duration=480
+RANK 2 user=bb score=88 quality=80 duration=480
+RANK 3 user=aa score=87 quality=60 duration=480

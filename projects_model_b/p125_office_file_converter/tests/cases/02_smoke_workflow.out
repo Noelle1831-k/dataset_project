@@ -1,0 +1,9 @@
+OK REGISTER id=j1
+OK REGISTER id=j2
+OK UPDATE id=j1 changes=1
+OK CONVERT id=j2 score=1000 status=converted
+OK ROLLBACK steps=1 records=2
+REC id=j1 kind=slide src=pptx dst=pdf size=800 priority=1 status=queued score=0 attempts=0
+REC id=j2 kind=image src=png dst=jpg size=15 priority=5 status=queued score=0 attempts=0
+OK FILTER n=2
+METRICS total=2 queued=2 converted=0 failed=0 total_kb=815 mean_kb=407 median_kb=407 p90_kb=800 max_kb=800 avg_score=0 outlier_kb=0 top_kind=image journal=3

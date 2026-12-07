@@ -1,0 +1,10 @@
+OK REGISTER user=zero
+OK LOG user=zero quality=0 score=30
+OK REGISTER user=neg
+OK LOG user=neg quality=100 score=54
+USER user=zero bed=1200 wake=1200 goal=240 logs=1 score=30 duration=0 quality=0 caffeine=0 exercise=0 advice=ADJUST_DURATION
+USER user=neg bed=0001 wake=0000 goal=720 logs=1 score=54 duration=1439 quality=100 caffeine=10 exercise=10 advice=ADJUST_DURATION
+QUERY count=2
+RANK 1 user=zero score=30 quality=0 duration=0
+RANK 2 user=neg score=54 quality=100 duration=1439
+REPORT users=2 logs=2 mean=42 median=42 p90=30 outliers=0

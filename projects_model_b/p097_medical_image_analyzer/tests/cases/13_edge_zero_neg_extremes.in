@@ -1,0 +1,16 @@
+REGISTER id=Z0 modality=US region=PELVIS quality=0
+FIND id=Z0 type=CALC size=1 confidence=0
+ANALYZE id=Z0
+INSPECT id=Z0
+REGISTER id=Z1 modality=CT region=CHEST quality=100
+FIND id=Z1 type=MASS size=200 confidence=10000
+FIND id=Z1 type=NODULE size=100 confidence=10000
+ANALYZE id=Z1
+REPORT id=Z1
+REGISTER id=Z2 modality=XR region=SPINE quality=-1
+FIND id=Z2 type=FRACTURE size=0 confidence=1
+FIND id=Z2 type=FRACTURE size=201 confidence=1
+FIND id=Z2 type=FRACTURE size=1 confidence=10001
+INSPECT id=Z2
+LEADERBOARD top=2
+EXIT

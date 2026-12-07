@@ -1,0 +1,13 @@
+OK REGISTER id=S2
+OK REGISTER id=S3
+OK FIND id=S2 lesions=1 score=1144 grade=HIGH
+OK FIND id=S3 lesions=1 score=690 grade=MODERATE
+OK ANALYZE id=S3 lesions=1 score=690 grade=MODERATE alerts=LOW_QUALITY
+OK FILTER count=1
+STUDY id=S2 modality=MR region=CHEST quality=90 score=1144 grade=HIGH status=REGISTERED
+OK LEADERBOARD count=2
+RANK n=1 id=S2 modality=MR score=1144 grade=HIGH
+RANK n=2 id=S3 modality=XR score=690 grade=MODERATE
+OK ROLLBACK steps=2 depth=3
+OK INSPECT id=S2 modality=MR region=CHEST quality=90 status=REGISTERED lesions=1 score=1144 grade=HIGH alerts=NONE
+FINDING n=1 type=MASS size=30 confidence=8800 points=1144

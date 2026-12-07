@@ -1,0 +1,23 @@
+OK REGISTER id=C1
+OK FIND id=C1 lesions=1 score=985 grade=HIGH
+OK ANALYZE id=C1 lesions=1 score=985 grade=HIGH alerts=NONE
+BEGIN_REPORT id=C1 modality=MR region=HEAD quality=84
+FINDING n=1 type=MASS size=35 confidence=7300 points=985
+SUMMARY lesions=1 score=985 grade=HIGH alerts=NONE
+END_REPORT id=C1 status=ANALYZED
+OK FIND id=C1 lesions=2 score=1218 grade=HIGH
+ERR STATE
+OK REMOVE id=C1 remaining=0
+OK ROLLBACK steps=2 depth=3
+BEGIN_REPORT id=C1 modality=MR region=HEAD quality=84
+FINDING n=1 type=MASS size=35 confidence=7300 points=985
+SUMMARY lesions=1 score=985 grade=HIGH alerts=NONE
+END_REPORT id=C1 status=ANALYZED
+OK ANALYZE id=C1 lesions=1 score=985 grade=HIGH alerts=NONE
+BEGIN_REPORT id=C1 modality=MR region=HEAD quality=84
+FINDING n=1 type=MASS size=35 confidence=7300 points=985
+SUMMARY lesions=1 score=985 grade=HIGH alerts=NONE
+END_REPORT id=C1 status=ANALYZED
+OK REMOVE id=C1 remaining=0
+OK FILTER count=0
+ERR EMPTY

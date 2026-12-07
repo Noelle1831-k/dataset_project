@@ -1,0 +1,13 @@
+OK REGISTER user=t1
+OK REGISTER user=t2
+OK REGISTER user=t3
+OK LOG user=t3 quality=80 score=94
+OK LOG user=t2 quality=80 score=94
+OK LOG user=t1 quality=80 score=94
+QUERY count=3
+RANK 1 user=t1 score=94 quality=80 duration=480
+RANK 2 user=t2 score=94 quality=80 duration=480
+RANK 3 user=t3 score=94 quality=80 duration=480
+QUERY count=1
+RANK 1 user=t1 score=94 quality=80 duration=480
+REPORT users=3 logs=3 mean=94 median=94 p90=94 outliers=0

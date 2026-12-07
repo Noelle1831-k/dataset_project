@@ -1,0 +1,18 @@
+OK ADD id=d1 total=1
+ERR DUP
+ERR NOTFOUND
+OK PROFILE uid=u1 level=2 goal=cardio budget=30
+OK GEN rid=r1 uid=u1 entries=1 minutes=10 load=20 focus=legs
+ERR DUP
+ERR NOPROFILE
+ERR NOTFOUND
+ERR NOPROFILE
+ERR RANGE
+OK FILTER count=1
+EX d1 D1 legs 10 2 none
+OK LOG uid=u1 rid=r1 score=450 total=1
+OK REPORT uid=u1 logs=1 minutes=15 avg=450 median=450 best=450 adherence=50 focus=legs
+OK ROLLBACK restored=1 depth=3
+OK REPORT uid=u1 logs=0 minutes=0 avg=0 median=0 best=0 adherence=0 focus=legs
+OK ADD id=d2 total=2
+OK LEADERBOARD count=0

@@ -1,0 +1,22 @@
+OK DEFINE id=a rev=1 count=1
+OK DEFINE id=b rev=2 count=2
+OK DEFINE id=c rev=3 count=3
+OK DEFINE id=d rev=4 count=4
+OK FILTER matched=3 returned=3
+ITEM id=c name=gamma root=2 rating=800 degrees=12 span=12
+ITEM id=d name=delta root=3 rating=600 degrees=4 span=14
+ITEM id=b name=beta root=1 rating=400 degrees=7 span=12
+OK UPDATE id=a rev=5
+OK REMOVE id=c rev=6 count=3
+OK FILTER matched=3 returned=3
+ITEM id=a name=alpha root=0 rating=999 degrees=3 span=12
+ITEM id=d name=delta root=3 rating=600 degrees=4 span=14
+ITEM id=b name=beta root=1 rating=400 degrees=7 span=12
+OK REPORT count=3 total_rating=1999 avg_bp=6663333 median=600 p90=600 top=a unique_min=3 unique_max=7
+OK ROLLBACK steps=2 rev=4 count=4 history=4
+OK FILTER matched=4 returned=4
+ITEM id=a name=alpha root=0 rating=100 degrees=3 span=12
+ITEM id=b name=beta root=1 rating=400 degrees=7 span=12
+ITEM id=c name=gamma root=2 rating=800 degrees=12 span=12
+ITEM id=d name=delta root=3 rating=600 degrees=4 span=14
+OK REPORT count=4 total_rating=1900 avg_bp=4750000 median=600 p90=600 top=c unique_min=3 unique_max=12

@@ -1,0 +1,9 @@
+OK DEFINE id=major rev=1 count=1
+OK DEFINE id=minor rev=2 count=2
+OK FILTER matched=2 returned=2
+ITEM id=major name=major root=0 rating=800 degrees=7 span=12
+ITEM id=minor name=minor root=0 rating=650 degrees=7 span=12
+OK UPDATE id=minor rev=3
+OK REPORT count=2 total_rating=1700 avg_bp=8500000 median=900 p90=800 top=minor unique_min=7 unique_max=7
+OK ROLLBACK steps=1 rev=2 count=2 history=2
+OK SCALE id=minor name=minor root=0 rating=650 degrees=7 span=12 unique=7 pattern=2,1,2,2,1,2,2 pitches=0,2,3,5,7,8,10

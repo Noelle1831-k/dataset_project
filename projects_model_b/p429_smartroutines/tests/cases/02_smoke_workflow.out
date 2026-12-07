@@ -1,0 +1,19 @@
+OK ADD id=w_row total=1
+OK ADD id=w_run total=2
+OK ADD id=w_bench total=3
+OK PROFILE uid=u1 level=2 goal=cardio budget=40
+OK PROFILE uid=u2 level=3 goal=strength budget=30
+OK UPDATE id=w_run minutes=30 intensity=5
+OK GEN rid=r1 uid=u1 entries=1 minutes=15 load=45 focus=back
+ERR NOEXERCISE
+OK LOG uid=u1 rid=r1 score=266 total=1
+ERR NOTFOUND
+OK LOG uid=u1 rid=r1 score=800 total=2
+OK REPORT uid=u1 logs=2 minutes=60 avg=533 median=533 best=800 adherence=75 focus=back
+OK REPORT uid=u2 logs=0 minutes=0 avg=0 median=0 best=0 adherence=0 focus=none
+OK LEADERBOARD count=1
+LB 1 u1 score=1066 minutes=60 logs=2
+OK ROLLBACK restored=2 depth=7
+OK REPORT uid=u1 logs=0 minutes=0 avg=0 median=0 best=0 adherence=0 focus=back
+OK FILTER count=1
+EX w_run Run cardio 30 5 none

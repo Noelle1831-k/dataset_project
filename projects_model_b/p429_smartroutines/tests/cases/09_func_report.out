@@ -1,0 +1,18 @@
+OK ADD id=m1 total=1
+OK ADD id=m2 total=2
+OK PROFILE uid=u1 level=2 goal=strength budget=100
+OK PROFILE uid=u2 level=4 goal=cardio budget=200
+OK GEN rid=r1 uid=u1 entries=2 minutes=20 load=50 focus=core
+OK GEN rid=r2 uid=u2 entries=2 minutes=20 load=50 focus=core
+OK LOG uid=u1 rid=r1 score=100 total=1
+OK LOG uid=u1 rid=r1 score=300 total=2
+OK LOG uid=u1 rid=r1 score=600 total=3
+OK LOG uid=u1 rid=r1 score=1000 total=4
+OK REPORT uid=u1 logs=4 minutes=100 avg=500 median=450 best=1000 adherence=25 focus=core
+OK LOG uid=u2 rid=r2 score=300 total=5
+OK LOG uid=u2 rid=r2 score=600 total=6
+OK LOG uid=u2 rid=r2 score=900 total=7
+OK REPORT uid=u2 logs=3 minutes=180 avg=600 median=600 best=900 adherence=30 focus=core
+OK LEADERBOARD count=2
+LB 1 u1 score=2000 minutes=100 logs=4
+LB 2 u2 score=1800 minutes=180 logs=3

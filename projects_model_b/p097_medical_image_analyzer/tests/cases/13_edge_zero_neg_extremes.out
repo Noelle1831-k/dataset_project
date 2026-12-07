@@ -1,0 +1,22 @@
+OK REGISTER id=Z0
+OK FIND id=Z0 lesions=1 score=0 grade=NORMAL
+OK ANALYZE id=Z0 lesions=1 score=0 grade=NORMAL alerts=LOW_QUALITY
+OK INSPECT id=Z0 modality=US region=PELVIS quality=0 status=ANALYZED lesions=1 score=0 grade=NORMAL alerts=LOW_QUALITY
+FINDING n=1 type=CALC size=1 confidence=0 points=0
+OK REGISTER id=Z1
+OK FIND id=Z1 lesions=1 score=2000 grade=CRITICAL
+OK FIND id=Z1 lesions=2 score=4000 grade=CRITICAL
+OK ANALYZE id=Z1 lesions=2 score=4000 grade=CRITICAL alerts=PRIORITY|HIGH_BURDEN|CRITICAL
+BEGIN_REPORT id=Z1 modality=CT region=CHEST quality=100
+FINDING n=1 type=MASS size=200 confidence=10000 points=2000
+FINDING n=2 type=NODULE size=100 confidence=10000 points=2000
+SUMMARY lesions=2 score=4000 grade=CRITICAL alerts=PRIORITY|HIGH_BURDEN|CRITICAL
+END_REPORT id=Z1 status=ANALYZED
+ERR ARG
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR NOT_FOUND
+OK LEADERBOARD count=2
+RANK n=1 id=Z1 modality=CT score=4000 grade=CRITICAL
+RANK n=2 id=Z0 modality=US score=0 grade=NORMAL

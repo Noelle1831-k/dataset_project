@@ -1,0 +1,16 @@
+REGISTER id=A1 modality=CT region=CHEST quality=88
+REGISTER id=A2 modality=CT region=CHEST quality=51
+REGISTER id=A3 modality=MR region=CHEST quality=77
+REGISTER id=A4 modality=CT region=HEAD quality=92
+FIND id=A1 type=NODULE size=20 confidence=6000
+FIND id=A2 type=MASS size=80 confidence=4000
+FIND id=A3 type=OPACITY size=30 confidence=9000
+FIND id=A4 type=CALC size=4 confidence=3000
+ANALYZE id=A1
+ANALYZE id=A2
+ANALYZE id=A3
+FILTER modality=CT region=CHEST
+FILTER modality=CT region=CHEST status=ANALYZED
+FILTER minScore=500 maxScore=1500
+FILTER modality=US
+EXIT

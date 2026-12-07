@@ -1,0 +1,13 @@
+REGISTER id=t0 topic=edge source=s score=0 quality=0 freshness=0
+REGISTER id=t50 topic=edge source=s score=50 quality=50 freshness=50
+REGISTER id=t100 topic=edge source=s score=100 quality=100 freshness=100
+PREF user=edgeuser topic=edge weight=0
+RECOMMEND user=edgeuser limit=1
+FILTER min_score=50
+FILTER min_score=100
+FILTER min_score=0
+UPDATE id=t0 score=100 quality=0 freshness=100
+UPDATE id=t100 score=101
+UPDATE id=t100 quality=-1
+ROLLBACK n=64
+EXIT

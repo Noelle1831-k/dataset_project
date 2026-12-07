@@ -1,0 +1,10 @@
+REGISTER id=S2 modality=MR region=CHEST quality=90
+REGISTER id=S3 modality=XR region=SPINE quality=40
+FIND id=S2 type=MASS size=30 confidence=8800
+FIND id=S3 type=FRACTURE size=15 confidence=6000
+ANALYZE id=S3
+FILTER modality=MR
+LEADERBOARD top=3
+ROLLBACK steps=2
+INSPECT id=S2
+EXIT

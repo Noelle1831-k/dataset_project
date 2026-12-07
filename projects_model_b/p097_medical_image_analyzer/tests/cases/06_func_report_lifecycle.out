@@ -1,0 +1,23 @@
+OK REGISTER id=R1
+ERR STATE
+OK FIND id=R1 lesions=1 score=512 grade=MODERATE
+ERR STATE
+OK ANALYZE id=R1 lesions=1 score=512 grade=MODERATE alerts=NONE
+BEGIN_REPORT id=R1 modality=CT region=PELVIS quality=70
+FINDING n=1 type=OPACITY size=22 confidence=4200 points=512
+SUMMARY lesions=1 score=512 grade=MODERATE alerts=NONE
+END_REPORT id=R1 status=ANALYZED
+OK FIND id=R1 lesions=2 score=1067 grade=HIGH
+ERR STATE
+OK ANALYZE id=R1 lesions=2 score=1067 grade=HIGH alerts=NONE
+BEGIN_REPORT id=R1 modality=CT region=PELVIS quality=70
+FINDING n=1 type=OPACITY size=22 confidence=4200 points=512
+FINDING n=2 type=NODULE size=9 confidence=5100 points=555
+SUMMARY lesions=2 score=1067 grade=HIGH alerts=NONE
+END_REPORT id=R1 status=ANALYZED
+OK REMOVE id=R1 remaining=0
+ERR NOT_FOUND
+OK ROLLBACK steps=1 depth=5
+OK INSPECT id=R1 modality=CT region=PELVIS quality=70 status=ANALYZED lesions=2 score=1067 grade=HIGH alerts=NONE
+FINDING n=1 type=OPACITY size=22 confidence=4200 points=512
+FINDING n=2 type=NODULE size=9 confidence=5100 points=555

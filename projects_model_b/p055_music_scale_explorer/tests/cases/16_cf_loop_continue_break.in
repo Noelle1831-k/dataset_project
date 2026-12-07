@@ -1,0 +1,17 @@
+DEFINE id=a name=alpha root=0 pattern=2,2,1,2,2,2,1 rating=100
+DEFINE id=b name=beta root=1 pattern=2,1,2,2,1,2,2 rating=200
+DEFINE id=c name=chroma root=2 pattern=1,1,1,1,1,1,1,1,1,1,1,1 rating=300
+DEFINE id=d name=delta root=3 pattern=4,3,5,2 rating=400
+FILTER root=9
+FILTER min_deg=12 max_deg=12 sort=rating desc=1
+FILTER max_deg=4 limit=1
+FILTER min_rating=150 max_rating=350 sort=id desc=1
+UPDATE id=b rating=900
+ROLLBACK
+FILTER min_rating=800
+ROLLBACK
+FILTER min_rating=800
+ROLLBACK
+REPORT
+FILTER limit=2 sort=name
+EXIT

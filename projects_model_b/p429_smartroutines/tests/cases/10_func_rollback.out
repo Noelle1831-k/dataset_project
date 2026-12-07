@@ -1,0 +1,16 @@
+OK ADD id=b1 total=1
+OK ADD id=b2 total=2
+OK PROFILE uid=u1 level=3 goal=strength budget=40
+OK GEN rid=r1 uid=u1 entries=2 minutes=18 load=44 focus=arms
+OK LOG uid=u1 rid=r1 score=333 total=1
+OK REPORT uid=u1 logs=1 minutes=20 avg=333 median=333 best=333 adherence=50 focus=arms
+OK ROLLBACK restored=2 depth=3
+OK REPORT uid=u1 logs=0 minutes=0 avg=0 median=0 best=0 adherence=0 focus=none
+OK GEN rid=r2 uid=u1 entries=2 minutes=18 load=44 focus=arms
+OK ROLLBACK restored=1 depth=3
+OK FILTER count=1
+EX b1 B1 legs 10 2 none
+ERR RANGE
+OK FILTER count=1
+EX b1 B1 legs 10 2 none
+OK REPORT uid=u1 logs=0 minutes=0 avg=0 median=0 best=0 adherence=0 focus=none

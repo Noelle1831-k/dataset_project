@@ -1,0 +1,14 @@
+OK REGISTER id=lo
+OK REGISTER id=hi
+OK CONVERT id=lo score=820 status=converted
+OK CONVERT id=hi score=900 status=converted
+REC id=lo kind=doc src=docx dst=pdf size=1 priority=0 status=converted score=820 attempts=1
+OK FILTER n=1
+REC id=hi kind=image src=png dst=jpg size=1000000 priority=5 status=converted score=900 attempts=1
+OK FILTER n=1
+OK FILTER n=0
+REC id=hi kind=image src=png dst=jpg size=1000000 priority=5 status=converted score=900 attempts=1
+REC id=lo kind=doc src=docx dst=pdf size=1 priority=0 status=converted score=820 attempts=1
+OK FILTER n=2
+ERR BAD_VALUE
+OK UPDATE id=lo changes=1

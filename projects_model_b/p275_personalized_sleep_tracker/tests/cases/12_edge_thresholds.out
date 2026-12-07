@@ -1,0 +1,11 @@
+OK REGISTER user=lo
+OK REGISTER user=hi
+OK LOG user=lo quality=0 score=30
+OK LOG user=hi quality=100 score=54
+OK UPDATE user=lo goal=240
+OK UPDATE user=hi goal=719
+QUERY count=2
+RANK 1 user=hi score=54 quality=100 duration=1
+RANK 2 user=lo score=30 quality=0 duration=0
+REPORT user=lo score=30 duration=0 quality=0 advice=ADJUST_DURATION
+REPORT user=hi score=54 duration=1 quality=100 advice=ADJUST_DURATION

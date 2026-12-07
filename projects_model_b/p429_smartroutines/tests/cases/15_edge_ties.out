@@ -1,0 +1,21 @@
+OK ADD id=s1 total=1
+OK PROFILE uid=u1 level=1 goal=strength budget=10
+OK PROFILE uid=u2 level=1 goal=strength budget=10
+OK PROFILE uid=u3 level=1 goal=strength budget=20
+OK GEN rid=ra uid=u1 entries=1 minutes=10 load=20 focus=legs
+OK GEN rid=rb uid=u2 entries=1 minutes=10 load=20 focus=legs
+OK GEN rid=rc uid=u3 entries=1 minutes=10 load=20 focus=legs
+OK LOG uid=u1 rid=ra score=200 total=1
+OK LOG uid=u2 rid=rb score=200 total=2
+OK LOG uid=u3 rid=rc score=200 total=3
+OK LOG uid=u3 rid=rc score=200 total=4
+OK LEADERBOARD count=3
+LB 1 u3 score=400 minutes=20 logs=2
+LB 2 u1 score=200 minutes=10 logs=1
+LB 3 u2 score=200 minutes=10 logs=1
+OK FILTER count=1
+EX s1 S1 legs 10 2 none
+OK REPORT uid=u1 logs=1 minutes=10 avg=200 median=200 best=200 adherence=100 focus=legs
+OK REPORT uid=u3 logs=2 minutes=20 avg=200 median=200 best=200 adherence=50 focus=legs
+OK ROLLBACK restored=6 depth=5
+OK LEADERBOARD count=0

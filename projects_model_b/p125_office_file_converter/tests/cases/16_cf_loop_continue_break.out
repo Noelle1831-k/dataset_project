@@ -1,0 +1,11 @@
+OK REGISTER id=a
+OK REGISTER id=b
+ERR BAD_SYNTAX
+REC id=a kind=doc src=docx dst=pdf size=50 priority=0 status=queued score=0 attempts=0
+OK FILTER n=1
+REC id=a kind=doc src=docx dst=pdf size=50 priority=0 status=queued score=0 attempts=0
+REC id=b kind=image src=png dst=jpg size=60 priority=0 status=queued score=0 attempts=0
+OK FILTER n=2
+OK ROLLBACK steps=1 records=1
+REC id=a kind=doc src=docx dst=pdf size=50 priority=0 status=queued score=0 attempts=0
+OK FILTER n=1

@@ -1,0 +1,19 @@
+ROLLBACK
+PREF user=u topic=t weight=10
+RECOMMEND user=u
+REMOVE id=ghost
+REGISTER id=dup topic=tech source=wire score=40 quality=50 freshness=60
+REGISTER id=dup topic=tech source=wire score=40 quality=50 freshness=60
+UPDATE id=ghost score=1
+UPDATE id=dup
+UPDATE id=dup status=hidden
+FILTER status=archived
+INSPECT id=dup
+RECOMMEND user=none
+UPDATE id=dup score=88
+PREF user=u topic=tech weight=70
+RECOMMEND user=u limit=2
+REPORT
+ROLLBACK n=1
+INSPECT id=dup
+EXIT

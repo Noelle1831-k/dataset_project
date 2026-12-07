@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p491_mealbox",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, catalog one kit, select it and rank."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two subscribers share a catalog through schedule and rollback."
+    },
+    {
+      "id": "03_func_register_catalog",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_catalog.in",
+      "out_file": "cases/03_func_register_catalog.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All plan tiers, zip bounds and catalog fields."
+    },
+    {
+      "id": "04_func_basket_replace",
+      "tag": "functional",
+      "in_file": "cases/04_func_basket_replace.in",
+      "out_file": "cases/04_func_basket_replace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Replacing quantities recalculates totals; rejected growth is atomic."
+    },
+    {
+      "id": "05_func_cancel_recalc",
+      "tag": "functional",
+      "in_file": "cases/05_func_cancel_recalc.in",
+      "out_file": "cases/05_func_cancel_recalc.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cancellation updates basket, index counters and rankings."
+    },
+    {
+      "id": "06_func_schedule_fees",
+      "tag": "functional",
+      "in_file": "cases/06_func_schedule_fees.in",
+      "out_file": "cases/06_func_schedule_fees.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Plan-specific delivery fees and schedule totals."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-key ranking resolves equal units and equal revenue."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two snapshots unwind selection and cancellation in order."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Catalog, baskets, schedules and rankings across two users."
+    },
+    {
+      "id": "10_func_plan_capacity",
+      "tag": "functional",
+      "in_file": "cases/10_func_plan_capacity.in",
+      "out_file": "cases/10_func_plan_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "BASIC and FAMILY capacity ceilings with valid recovery."
+    },
+    {
+      "id": "11_func_budget_guard",
+      "tag": "functional",
+      "in_file": "cases/11_func_budget_guard.in",
+      "out_file": "cases/11_func_budget_guard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact budget acceptance and one-cent-over rejection."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank records and immediate exit produce no protocol output."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact capacity, budget, mask, zip, day, window and K edges."
+    },
+    {
+      "id": "14_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_extremes.in",
+      "out_file": "cases/14_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, zero and just-outside numeric limits stay recoverable."
+    },
+    {
+      "id": "15_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_ties.in",
+      "out_file": "cases/15_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single score entry, zero sales and a canonical two-way tie."
+    },
+    {
+      "id": "16_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exit.in",
+      "out_file": "cases/16_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop; trailing commands never execute."
+    },
+    {
+      "id": "17_cf_guarded_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guarded_recovery.in",
+      "out_file": "cases/17_cf_guarded_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses reject bad records, then a valid stream proceeds."
+    },
+    {
+      "id": "18_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating.in",
+      "out_file": "cases/18_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating invalid/valid branches exercise if/else routing."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands, arities and token types yield stable codes."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing and policy errors are followed by valid recovery."
+    },
+    {
+      "id": "21_err_rollback_exhausted",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_rollback_exhausted.in",
+      "out_file": "cases/21_err_rollback_exhausted.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo stack exhaustion and repeated recovery retain consistent state."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic catalog, basket and ranking operations."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twelve subscription churn cycles with interleaved undo and queries."
+    }
+  ]
+}

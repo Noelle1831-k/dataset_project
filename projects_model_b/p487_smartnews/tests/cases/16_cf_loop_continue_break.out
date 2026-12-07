@@ -1,0 +1,15 @@
+OK REGISTER id=l1 articles=1
+FILTER count=1
+ITEM id=l1 topic=loop source=a score=10 quality=10 freshness=10 status=live
+ERR ARG
+OK UPDATE id=l1
+FILTER count=1
+ITEM id=l1 topic=loop source=a score=20 quality=10 freshness=10 status=live
+OK PREF user=lu topic=loop weight=50
+RECOMMEND count=1
+RANK rank=1 id=l1 relevance=70
+ERR NOT_FOUND
+REPORT articles=1 live=1 muted=0 users=1 prefs=1
+QUALITY avg_bp=1000 median_bp=1000 min=10 max=10
+TOP_ARTICLE id=l1
+TOPIC name=loop count=1

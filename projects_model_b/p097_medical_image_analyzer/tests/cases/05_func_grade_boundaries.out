@@ -1,0 +1,32 @@
+OK REGISTER id=B0
+OK REGISTER id=B1
+OK FIND id=B1 lesions=1 score=250 grade=LOW
+OK REGISTER id=B2
+OK FIND id=B2 lesions=1 score=251 grade=MODERATE
+OK REGISTER id=B3
+OK FIND id=B3 lesions=1 score=750 grade=MODERATE
+OK REGISTER id=B4
+OK FIND id=B4 lesions=1 score=751 grade=HIGH
+OK REGISTER id=B5
+OK FIND id=B5 lesions=1 score=1500 grade=HIGH
+OK REGISTER id=B6
+OK FIND id=B6 lesions=1 score=1501 grade=CRITICAL
+OK ANALYZE id=B0 lesions=0 score=0 grade=NORMAL alerts=LOW_QUALITY
+OK ANALYZE id=B1 lesions=1 score=250 grade=LOW alerts=NONE
+OK ANALYZE id=B2 lesions=1 score=251 grade=MODERATE alerts=NONE
+OK ANALYZE id=B3 lesions=1 score=750 grade=MODERATE alerts=NONE
+OK ANALYZE id=B4 lesions=1 score=751 grade=HIGH alerts=NONE
+OK ANALYZE id=B5 lesions=1 score=1500 grade=HIGH alerts=HIGH_BURDEN
+OK ANALYZE id=B6 lesions=1 score=1501 grade=CRITICAL alerts=HIGH_BURDEN|CRITICAL
+OK FILTER count=3
+STUDY id=B3 modality=MR region=HEAD quality=80 score=750 grade=MODERATE status=ANALYZED
+STUDY id=B2 modality=MR region=HEAD quality=80 score=251 grade=MODERATE status=ANALYZED
+STUDY id=B1 modality=MR region=HEAD quality=80 score=250 grade=LOW status=ANALYZED
+OK LEADERBOARD count=7
+RANK n=1 id=B6 modality=MR score=1501 grade=CRITICAL
+RANK n=2 id=B5 modality=MR score=1500 grade=HIGH
+RANK n=3 id=B4 modality=MR score=751 grade=HIGH
+RANK n=4 id=B3 modality=MR score=750 grade=MODERATE
+RANK n=5 id=B2 modality=MR score=251 grade=MODERATE
+RANK n=6 id=B1 modality=MR score=250 grade=LOW
+RANK n=7 id=B0 modality=CT score=0 grade=NORMAL

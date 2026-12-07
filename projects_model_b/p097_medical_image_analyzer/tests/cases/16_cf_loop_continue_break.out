@@ -1,0 +1,18 @@
+ERR SYNTAX
+OK REGISTER id=L1
+OK FIND id=L1 lesions=1 score=566 grade=MODERATE
+OK FILTER count=1
+STUDY id=L1 modality=XR region=CHEST quality=72 score=566 grade=MODERATE status=REGISTERED
+ERR NOT_FOUND
+OK ANALYZE id=L1 lesions=1 score=566 grade=MODERATE alerts=NONE
+BEGIN_REPORT id=L1 modality=XR region=CHEST quality=72
+FINDING n=1 type=OPACITY size=18 confidence=4800 points=566
+SUMMARY lesions=1 score=566 grade=MODERATE alerts=NONE
+END_REPORT id=L1 status=ANALYZED
+OK REMOVE id=L1 remaining=0
+ERR NOT_FOUND
+OK ROLLBACK steps=3 depth=1
+OK FILTER count=1
+STUDY id=L1 modality=XR region=CHEST quality=72 score=0 grade=NORMAL status=REGISTERED
+OK LEADERBOARD count=1
+RANK n=1 id=L1 modality=XR score=0 grade=NORMAL

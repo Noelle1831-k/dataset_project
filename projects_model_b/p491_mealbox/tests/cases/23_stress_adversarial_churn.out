@@ -1,0 +1,468 @@
+OK ITEM I01 restaurant=R01 price=1200 prep=10 slots=127
+OK ITEM I02 restaurant=R02 price=700 prep=15 slots=63
+OK REGISTERED U01 plan=PLUS capacity=4 budget=12000 zip=12333
+OK SELECT U01 item=I02 qty=1 meals=1/4 subtotal=700/12000
+ERR EMPTY
+OK SCHEDULE U01 day=2 window=2 fee=299 total=999 subtotal=700
+OK ROLLBACK U01 version=2 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R02|qty=1|revenue=700
+STATS items=2 qty=1 revenue=700 avg_price=950 median_price=950
+OK CANCEL U01 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U01 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK SELECT U01 item=I02 qty=2 meals=3/4 subtotal=2600/12000
+OK CANCEL U01 item=I01 qty=0 meals=2/4 subtotal=1400/12000
+OK SCHEDULE U01 day=2 window=1 fee=299 total=1699 subtotal=1400
+OK ROLLBACK U01 version=6 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R02|qty=2|revenue=1400
+STATS items=2 qty=2 revenue=1400 avg_price=950 median_price=950
+OK CANCEL U01 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U01 item=I01 qty=2 meals=2/4 subtotal=2400/12000
+OK SELECT U01 item=I02 qty=1 meals=3/4 subtotal=3100/12000
+OK CANCEL U01 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK SCHEDULE U01 day=2 window=0 fee=299 total=999 subtotal=700
+OK ROLLBACK U01 version=10 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R02|qty=1|revenue=700
+STATS items=2 qty=1 revenue=700 avg_price=950 median_price=950
+OK CANCEL U01 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U01 item=I01 qty=3 meals=3/4 subtotal=3600/12000
+ERR LIMIT
+OK CANCEL U01 item=I01 qty=0 meals=0/4 subtotal=0/12000
+OK SCHEDULE U01 day=2 window=3 fee=299 total=299 subtotal=0
+OK ROLLBACK U01 version=13 meals=0 subtotal=0 day=-1 window=-1
+ERR EMPTY
+ERR EMPTY
+OK SELECT U01 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK ROLLBACK U01 version=13 meals=0 subtotal=0 day=-1 window=-1
+ERR EMPTY
+OK REGISTERED U02 plan=FAMILY capacity=6 budget=18000 zip=12666
+ERR EMPTY
+OK SCHEDULE U02 day=1 window=1 fee=0 total=0 subtotal=0
+OK ROLLBACK U02 version=1 meals=0 subtotal=0 day=-1 window=-1
+ERR EMPTY
+ERR EMPTY
+OK SELECT U02 item=I01 qty=3 meals=3/6 subtotal=3600/18000
+OK SELECT U02 item=I02 qty=1 meals=4/6 subtotal=4300/18000
+OK CANCEL U02 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U02 day=1 window=0 fee=0 total=700 subtotal=700
+OK ROLLBACK U02 version=4 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R02|qty=1|revenue=700
+STATS items=2 qty=1 revenue=700 avg_price=950 median_price=950
+OK CANCEL U02 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U02 item=I01 qty=1 meals=1/6 subtotal=1200/18000
+OK SELECT U02 item=I02 qty=2 meals=3/6 subtotal=2600/18000
+OK CANCEL U02 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U02 day=1 window=3 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U02 version=8 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R02|qty=2|revenue=1400
+STATS items=2 qty=2 revenue=1400 avg_price=950 median_price=950
+OK CANCEL U02 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U02 item=I01 qty=2 meals=2/6 subtotal=2400/18000
+OK SELECT U02 item=I02 qty=1 meals=3/6 subtotal=3100/18000
+OK CANCEL U02 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U02 day=1 window=2 fee=0 total=700 subtotal=700
+OK ROLLBACK U02 version=12 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R02|qty=1|revenue=700
+STATS items=2 qty=1 revenue=700 avg_price=950 median_price=950
+OK CANCEL U02 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U02 item=I01 qty=3 meals=3/6 subtotal=3600/18000
+OK SELECT U02 item=I02 qty=2 meals=5/6 subtotal=5000/18000
+OK ROLLBACK U02 version=14 meals=3 subtotal=3600 day=-1 window=-1
+TOP 1|R01|qty=3|revenue=3600
+STATS items=2 qty=3 revenue=3600 avg_price=950 median_price=950
+OK REGISTERED U03 plan=BASIC capacity=2 budget=6000 zip=12999
+OK SCHEDULE U03 day=0 window=0 fee=499 total=499 subtotal=0
+OK ROLLBACK U03 version=1 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=3|revenue=3600
+STATS items=2 qty=3 revenue=3600 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U03 item=I01 qty=2 meals=2/2 subtotal=2400/6000
+ERR LIMIT
+OK CANCEL U03 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U03 day=0 window=3 fee=499 total=499 subtotal=0
+OK ROLLBACK U03 version=3 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=3|revenue=3600
+STATS items=2 qty=3 revenue=3600 avg_price=950 median_price=950
+ERR EMPTY
+ERR LIMIT
+OK SELECT U03 item=I02 qty=1 meals=1/2 subtotal=700/6000
+ERR EMPTY
+OK SCHEDULE U03 day=0 window=2 fee=499 total=1199 subtotal=700
+OK ROLLBACK U03 version=4 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=3|revenue=3600
+TOP 2|R02|qty=1|revenue=700
+STATS items=2 qty=4 revenue=4300 avg_price=950 median_price=950
+OK CANCEL U03 item=I02 qty=0 meals=0/2 subtotal=0/6000
+OK SELECT U03 item=I01 qty=1 meals=1/2 subtotal=1200/6000
+ERR LIMIT
+OK CANCEL U03 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U03 day=0 window=1 fee=499 total=499 subtotal=0
+OK ROLLBACK U03 version=7 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=3|revenue=3600
+STATS items=2 qty=3 revenue=3600 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U03 item=I01 qty=2 meals=2/2 subtotal=2400/6000
+ERR LIMIT
+OK CANCEL U03 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK ROLLBACK U03 version=8 meals=2 subtotal=2400 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+STATS items=2 qty=5 revenue=6000 avg_price=950 median_price=950
+OK REGISTERED U04 plan=PLUS capacity=4 budget=12000 zip=13332
+ERR EMPTY
+TOP 1|R01|qty=5|revenue=6000
+STATS items=2 qty=5 revenue=6000 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U04 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK SELECT U04 item=I02 qty=1 meals=2/4 subtotal=1900/12000
+OK CANCEL U04 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK SCHEDULE U04 day=6 window=2 fee=299 total=999 subtotal=700
+OK ROLLBACK U04 version=4 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+TOP 2|R02|qty=1|revenue=700
+STATS items=2 qty=6 revenue=6700 avg_price=950 median_price=950
+OK CANCEL U04 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U04 item=I01 qty=2 meals=2/4 subtotal=2400/12000
+OK SELECT U04 item=I02 qty=2 meals=4/4 subtotal=3800/12000
+OK CANCEL U04 item=I01 qty=0 meals=2/4 subtotal=1400/12000
+OK SCHEDULE U04 day=6 window=1 fee=299 total=1699 subtotal=1400
+OK ROLLBACK U04 version=8 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+STATS items=2 qty=5 revenue=6000 avg_price=950 median_price=950
+OK CANCEL U04 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U04 item=I01 qty=3 meals=3/4 subtotal=3600/12000
+OK SELECT U04 item=I02 qty=1 meals=4/4 subtotal=4300/12000
+OK CANCEL U04 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK SCHEDULE U04 day=6 window=0 fee=299 total=999 subtotal=700
+OK ROLLBACK U04 version=12 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+TOP 2|R02|qty=1|revenue=700
+STATS items=2 qty=6 revenue=6700 avg_price=950 median_price=950
+OK CANCEL U04 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U04 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK SELECT U04 item=I02 qty=2 meals=3/4 subtotal=2600/12000
+OK CANCEL U04 item=I01 qty=0 meals=2/4 subtotal=1400/12000
+OK SCHEDULE U04 day=6 window=3 fee=299 total=1699 subtotal=1400
+OK ROLLBACK U04 version=16 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+TOP 2|R02|qty=2|revenue=1400
+STATS items=2 qty=7 revenue=7400 avg_price=950 median_price=950
+OK REGISTERED U05 plan=FAMILY capacity=6 budget=18000 zip=13665
+TOP 1|R01|qty=5|revenue=6000
+STATS items=2 qty=5 revenue=6000 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U05 item=I01 qty=3 meals=3/6 subtotal=3600/18000
+OK SELECT U05 item=I02 qty=2 meals=5/6 subtotal=5000/18000
+OK CANCEL U05 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U05 day=5 window=1 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U05 version=4 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=9 revenue=8800 avg_price=950 median_price=950
+OK CANCEL U05 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U05 item=I01 qty=1 meals=1/6 subtotal=1200/18000
+OK SELECT U05 item=I02 qty=1 meals=2/6 subtotal=1900/18000
+OK CANCEL U05 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U05 day=5 window=0 fee=0 total=700 subtotal=700
+OK ROLLBACK U05 version=8 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+TOP 2|R02|qty=3|revenue=2100
+STATS items=2 qty=8 revenue=8100 avg_price=950 median_price=950
+OK CANCEL U05 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U05 item=I01 qty=2 meals=2/6 subtotal=2400/18000
+OK SELECT U05 item=I02 qty=2 meals=4/6 subtotal=3800/18000
+OK CANCEL U05 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U05 day=5 window=3 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U05 version=12 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=5|revenue=6000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=9 revenue=8800 avg_price=950 median_price=950
+OK CANCEL U05 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U05 item=I01 qty=3 meals=3/6 subtotal=3600/18000
+OK SELECT U05 item=I02 qty=1 meals=4/6 subtotal=4300/18000
+OK CANCEL U05 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U05 day=5 window=2 fee=0 total=700 subtotal=700
+OK ROLLBACK U05 version=16 meals=1 subtotal=700 day=-1 window=-1
+OK ROLLBACK U05 version=15 meals=4 subtotal=4300 day=-1 window=-1
+TOP 1|R01|qty=8|revenue=9600
+TOP 2|R02|qty=3|revenue=2100
+STATS items=2 qty=11 revenue=11700 avg_price=950 median_price=950
+OK REGISTERED U06 plan=BASIC capacity=2 budget=6000 zip=13998
+ERR EMPTY
+OK SELECT U06 item=I01 qty=2 meals=2/2 subtotal=2400/6000
+ERR LIMIT
+OK CANCEL U06 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U06 day=4 window=0 fee=499 total=499 subtotal=0
+OK ROLLBACK U06 version=3 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=8|revenue=9600
+TOP 2|R02|qty=3|revenue=2100
+STATS items=2 qty=11 revenue=11700 avg_price=950 median_price=950
+ERR EMPTY
+ERR LIMIT
+OK SELECT U06 item=I02 qty=2 meals=2/2 subtotal=1400/6000
+ERR EMPTY
+OK SCHEDULE U06 day=4 window=3 fee=499 total=1899 subtotal=1400
+OK ROLLBACK U06 version=4 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=8|revenue=9600
+TOP 2|R02|qty=5|revenue=3500
+STATS items=2 qty=13 revenue=13100 avg_price=950 median_price=950
+OK CANCEL U06 item=I02 qty=0 meals=0/2 subtotal=0/6000
+OK SELECT U06 item=I01 qty=1 meals=1/2 subtotal=1200/6000
+OK SELECT U06 item=I02 qty=1 meals=2/2 subtotal=1900/6000
+OK CANCEL U06 item=I01 qty=0 meals=1/2 subtotal=700/6000
+OK SCHEDULE U06 day=4 window=2 fee=499 total=1199 subtotal=700
+OK ROLLBACK U06 version=8 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=8|revenue=9600
+STATS items=2 qty=8 revenue=9600 avg_price=950 median_price=950
+OK CANCEL U06 item=I02 qty=0 meals=0/2 subtotal=0/6000
+OK SELECT U06 item=I01 qty=2 meals=2/2 subtotal=2400/6000
+ERR LIMIT
+OK CANCEL U06 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U06 day=4 window=1 fee=499 total=499 subtotal=0
+OK ROLLBACK U06 version=11 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=8|revenue=9600
+TOP 2|R02|qty=3|revenue=2100
+STATS items=2 qty=11 revenue=11700 avg_price=950 median_price=950
+OK ROLLBACK U06 version=10 meals=2 subtotal=2400 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=3|revenue=2100
+STATS items=2 qty=13 revenue=14100 avg_price=950 median_price=950
+OK REGISTERED U07 plan=PLUS capacity=4 budget=12000 zip=14331
+OK SELECT U07 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK SELECT U07 item=I02 qty=2 meals=3/4 subtotal=2600/12000
+OK CANCEL U07 item=I01 qty=0 meals=2/4 subtotal=1400/12000
+OK SCHEDULE U07 day=3 window=3 fee=299 total=1699 subtotal=1400
+OK ROLLBACK U07 version=4 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+STATS items=2 qty=10 revenue=12000 avg_price=950 median_price=950
+OK CANCEL U07 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U07 item=I01 qty=2 meals=2/4 subtotal=2400/12000
+OK SELECT U07 item=I02 qty=1 meals=3/4 subtotal=3100/12000
+OK CANCEL U07 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK SCHEDULE U07 day=3 window=2 fee=299 total=999 subtotal=700
+OK ROLLBACK U07 version=8 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+OK CANCEL U07 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U07 item=I01 qty=3 meals=3/4 subtotal=3600/12000
+ERR LIMIT
+OK CANCEL U07 item=I01 qty=0 meals=0/4 subtotal=0/12000
+OK SCHEDULE U07 day=3 window=1 fee=299 total=299 subtotal=0
+OK ROLLBACK U07 version=11 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=3|revenue=2100
+STATS items=2 qty=13 revenue=14100 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U07 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK SELECT U07 item=I02 qty=1 meals=2/4 subtotal=1900/12000
+OK CANCEL U07 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK SCHEDULE U07 day=3 window=0 fee=299 total=999 subtotal=700
+OK ROLLBACK U07 version=14 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+OK CANCEL U07 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK ROLLBACK U07 version=14 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+OK REGISTERED U08 plan=FAMILY capacity=6 budget=18000 zip=14664
+OK SELECT U08 item=I02 qty=1 meals=1/6 subtotal=700/18000
+ERR EMPTY
+OK SCHEDULE U08 day=2 window=2 fee=0 total=700 subtotal=700
+OK ROLLBACK U08 version=2 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=5|revenue=3500
+STATS items=2 qty=15 revenue=15500 avg_price=950 median_price=950
+OK CANCEL U08 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U08 item=I01 qty=1 meals=1/6 subtotal=1200/18000
+OK SELECT U08 item=I02 qty=2 meals=3/6 subtotal=2600/18000
+OK CANCEL U08 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U08 day=2 window=1 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U08 version=6 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=6|revenue=4200
+STATS items=2 qty=16 revenue=16200 avg_price=950 median_price=950
+OK CANCEL U08 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U08 item=I01 qty=2 meals=2/6 subtotal=2400/18000
+OK SELECT U08 item=I02 qty=1 meals=3/6 subtotal=3100/18000
+OK CANCEL U08 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U08 day=2 window=0 fee=0 total=700 subtotal=700
+OK ROLLBACK U08 version=10 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=5|revenue=3500
+STATS items=2 qty=15 revenue=15500 avg_price=950 median_price=950
+OK CANCEL U08 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U08 item=I01 qty=3 meals=3/6 subtotal=3600/18000
+OK SELECT U08 item=I02 qty=2 meals=5/6 subtotal=5000/18000
+OK CANCEL U08 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U08 day=2 window=3 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U08 version=14 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+STATS items=2 qty=10 revenue=12000 avg_price=950 median_price=950
+OK CANCEL U08 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U08 item=I01 qty=1 meals=1/6 subtotal=1200/18000
+OK ROLLBACK U08 version=15 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+OK REGISTERED U09 plan=BASIC capacity=2 budget=6000 zip=14997
+ERR EMPTY
+OK SCHEDULE U09 day=1 window=1 fee=499 total=499 subtotal=0
+OK ROLLBACK U09 version=1 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+ERR EMPTY
+ERR LIMIT
+OK SELECT U09 item=I02 qty=1 meals=1/2 subtotal=700/6000
+ERR EMPTY
+OK SCHEDULE U09 day=1 window=0 fee=499 total=1199 subtotal=700
+OK ROLLBACK U09 version=2 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+STATS items=2 qty=10 revenue=12000 avg_price=950 median_price=950
+OK CANCEL U09 item=I02 qty=0 meals=0/2 subtotal=0/6000
+OK SELECT U09 item=I01 qty=1 meals=1/2 subtotal=1200/6000
+ERR LIMIT
+OK CANCEL U09 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U09 day=1 window=3 fee=499 total=499 subtotal=0
+OK ROLLBACK U09 version=5 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U09 item=I01 qty=2 meals=2/2 subtotal=2400/6000
+ERR LIMIT
+OK CANCEL U09 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U09 day=1 window=2 fee=499 total=499 subtotal=0
+OK ROLLBACK U09 version=7 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+ERR EMPTY
+ERR LIMIT
+OK SELECT U09 item=I02 qty=2 meals=2/2 subtotal=1400/6000
+OK ROLLBACK U09 version=7 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+OK REGISTERED U10 plan=PLUS capacity=4 budget=12000 zip=15330
+OK SCHEDULE U10 day=0 window=0 fee=299 total=299 subtotal=0
+OK ROLLBACK U10 version=1 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=4|revenue=2800
+STATS items=2 qty=14 revenue=14800 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U10 item=I01 qty=2 meals=2/4 subtotal=2400/12000
+OK SELECT U10 item=I02 qty=2 meals=4/4 subtotal=3800/12000
+OK CANCEL U10 item=I01 qty=0 meals=2/4 subtotal=1400/12000
+OK SCHEDULE U10 day=0 window=3 fee=299 total=1699 subtotal=1400
+OK ROLLBACK U10 version=4 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=6|revenue=4200
+STATS items=2 qty=16 revenue=16200 avg_price=950 median_price=950
+OK CANCEL U10 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U10 item=I01 qty=3 meals=3/4 subtotal=3600/12000
+OK SELECT U10 item=I02 qty=1 meals=4/4 subtotal=4300/12000
+OK CANCEL U10 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK SCHEDULE U10 day=0 window=2 fee=299 total=999 subtotal=700
+OK ROLLBACK U10 version=8 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=5|revenue=3500
+STATS items=2 qty=15 revenue=15500 avg_price=950 median_price=950
+OK CANCEL U10 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U10 item=I01 qty=1 meals=1/4 subtotal=1200/12000
+OK SELECT U10 item=I02 qty=2 meals=3/4 subtotal=2600/12000
+OK CANCEL U10 item=I01 qty=0 meals=2/4 subtotal=1400/12000
+OK SCHEDULE U10 day=0 window=1 fee=299 total=1699 subtotal=1400
+OK ROLLBACK U10 version=12 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=10|revenue=12000
+TOP 2|R02|qty=6|revenue=4200
+STATS items=2 qty=16 revenue=16200 avg_price=950 median_price=950
+OK CANCEL U10 item=I02 qty=0 meals=0/4 subtotal=0/12000
+OK SELECT U10 item=I01 qty=2 meals=2/4 subtotal=2400/12000
+OK SELECT U10 item=I02 qty=1 meals=3/4 subtotal=3100/12000
+OK CANCEL U10 item=I01 qty=0 meals=1/4 subtotal=700/12000
+OK ROLLBACK U10 version=15 meals=3 subtotal=3100 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=5|revenue=3500
+STATS items=2 qty=17 revenue=17900 avg_price=950 median_price=950
+OK REGISTERED U11 plan=FAMILY capacity=6 budget=18000 zip=15663
+ERR EMPTY
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=5|revenue=3500
+STATS items=2 qty=17 revenue=17900 avg_price=950 median_price=950
+ERR EMPTY
+OK SELECT U11 item=I01 qty=1 meals=1/6 subtotal=1200/18000
+OK SELECT U11 item=I02 qty=1 meals=2/6 subtotal=1900/18000
+OK CANCEL U11 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U11 day=6 window=2 fee=0 total=700 subtotal=700
+OK ROLLBACK U11 version=4 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=6|revenue=4200
+STATS items=2 qty=18 revenue=18600 avg_price=950 median_price=950
+OK CANCEL U11 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U11 item=I01 qty=2 meals=2/6 subtotal=2400/18000
+OK SELECT U11 item=I02 qty=2 meals=4/6 subtotal=3800/18000
+OK CANCEL U11 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U11 day=6 window=1 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U11 version=8 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+STATS items=2 qty=12 revenue=14400 avg_price=950 median_price=950
+OK CANCEL U11 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U11 item=I01 qty=3 meals=3/6 subtotal=3600/18000
+OK SELECT U11 item=I02 qty=1 meals=4/6 subtotal=4300/18000
+OK CANCEL U11 item=I01 qty=0 meals=1/6 subtotal=700/18000
+OK SCHEDULE U11 day=6 window=0 fee=0 total=700 subtotal=700
+OK ROLLBACK U11 version=12 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=6|revenue=4200
+STATS items=2 qty=18 revenue=18600 avg_price=950 median_price=950
+OK CANCEL U11 item=I02 qty=0 meals=0/6 subtotal=0/18000
+OK SELECT U11 item=I01 qty=1 meals=1/6 subtotal=1200/18000
+OK SELECT U11 item=I02 qty=2 meals=3/6 subtotal=2600/18000
+OK CANCEL U11 item=I01 qty=0 meals=2/6 subtotal=1400/18000
+OK SCHEDULE U11 day=6 window=3 fee=0 total=1400 subtotal=1400
+OK ROLLBACK U11 version=16 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=7|revenue=4900
+STATS items=2 qty=19 revenue=19300 avg_price=950 median_price=950
+OK REGISTERED U12 plan=BASIC capacity=2 budget=6000 zip=15996
+TOP 1|R01|qty=12|revenue=14400
+STATS items=2 qty=12 revenue=14400 avg_price=950 median_price=950
+ERR EMPTY
+ERR LIMIT
+OK SELECT U12 item=I02 qty=2 meals=2/2 subtotal=1400/6000
+ERR EMPTY
+OK SCHEDULE U12 day=5 window=1 fee=499 total=1899 subtotal=1400
+OK ROLLBACK U12 version=2 meals=2 subtotal=1400 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=9|revenue=6300
+STATS items=2 qty=21 revenue=20700 avg_price=950 median_price=950
+OK CANCEL U12 item=I02 qty=0 meals=0/2 subtotal=0/6000
+OK SELECT U12 item=I01 qty=1 meals=1/2 subtotal=1200/6000
+OK SELECT U12 item=I02 qty=1 meals=2/2 subtotal=1900/6000
+OK CANCEL U12 item=I01 qty=0 meals=1/2 subtotal=700/6000
+OK SCHEDULE U12 day=5 window=0 fee=499 total=1199 subtotal=700
+OK ROLLBACK U12 version=6 meals=1 subtotal=700 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=8|revenue=5600
+STATS items=2 qty=20 revenue=20000 avg_price=950 median_price=950
+OK CANCEL U12 item=I02 qty=0 meals=0/2 subtotal=0/6000
+OK SELECT U12 item=I01 qty=2 meals=2/2 subtotal=2400/6000
+ERR LIMIT
+OK CANCEL U12 item=I01 qty=0 meals=0/2 subtotal=0/6000
+OK SCHEDULE U12 day=5 window=3 fee=499 total=499 subtotal=0
+OK ROLLBACK U12 version=9 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=7|revenue=4900
+STATS items=2 qty=19 revenue=19300 avg_price=950 median_price=950
+ERR EMPTY
+ERR LIMIT
+OK SELECT U12 item=I02 qty=1 meals=1/2 subtotal=700/6000
+ERR EMPTY
+OK SCHEDULE U12 day=5 window=2 fee=499 total=1199 subtotal=700
+OK ROLLBACK U12 version=10 meals=1 subtotal=700 day=-1 window=-1
+OK ROLLBACK U12 version=9 meals=0 subtotal=0 day=-1 window=-1
+TOP 1|R01|qty=12|revenue=14400
+TOP 2|R02|qty=7|revenue=4900
+STATS items=2 qty=19 revenue=19300 avg_price=950 median_price=950

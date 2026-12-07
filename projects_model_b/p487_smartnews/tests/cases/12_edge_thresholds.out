@@ -1,0 +1,19 @@
+OK REGISTER id=t0 articles=1
+OK REGISTER id=t50 articles=2
+OK REGISTER id=t100 articles=3
+OK PREF user=edgeuser topic=edge weight=0
+RECOMMEND count=1
+RANK rank=1 id=t100 relevance=400
+FILTER count=2
+ITEM id=t100 topic=edge source=s score=100 quality=100 freshness=100 status=live
+ITEM id=t50 topic=edge source=s score=50 quality=50 freshness=50 status=live
+FILTER count=1
+ITEM id=t100 topic=edge source=s score=100 quality=100 freshness=100 status=live
+FILTER count=3
+ITEM id=t100 topic=edge source=s score=100 quality=100 freshness=100 status=live
+ITEM id=t50 topic=edge source=s score=50 quality=50 freshness=50 status=live
+ITEM id=t0 topic=edge source=s score=0 quality=0 freshness=0 status=live
+OK UPDATE id=t0
+ERR RANGE
+ERR RANGE
+OK ROLLBACK restored=5 remaining=0 articles=0 prefs=0

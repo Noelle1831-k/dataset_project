@@ -1,0 +1,12 @@
+REGISTER id=T1 modality=CT region=HEAD quality=80
+REGISTER id=T2 modality=CT region=HEAD quality=80
+REGISTER id=T3 modality=MR region=HEAD quality=80
+REGISTER id=T4 modality=CT region=HEAD quality=80
+FIND id=T1 type=NODULE size=100 confidence=5000
+FIND id=T2 type=NODULE size=100 confidence=5000
+FIND id=T3 type=NODULE size=100 confidence=8000
+FIND id=T4 type=NODULE size=100 confidence=1000
+LEADERBOARD top=3
+LEADERBOARD top=2 modality=CT
+FILTER minScore=1000
+EXIT

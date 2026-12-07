@@ -1,0 +1,19 @@
+NOPE
+REGISTER id=X
+REGISTER id=X modality=CT region=HEAD
+REGISTER id=X modality=ZZ region=HEAD quality=50
+REGISTER id=X modality=CT region=HEAD quality=101
+REGISTER id=X id=Y modality=CT region=HEAD quality=50
+REGISTER id=X modality=CT region=HEAD quality=-1
+REGISTER id=X modality=CT region=HEAD quality=1.5
+REGISTER id=X modality=CT region=HEAD quality=75
+REGISTER id=X modality=CT region=HEAD quality=75
+FIND id=X type=MASS size=0 confidence=100
+FIND id=X type=MASS size=1 confidence=10001
+FIND id=X type=BOGUS size=1 confidence=100
+FILTER minScore=9 maxScore=1
+LEADERBOARD top=0
+LEADERBOARD top=21
+ROLLBACK steps=0
+INSPECT id=X
+EXIT

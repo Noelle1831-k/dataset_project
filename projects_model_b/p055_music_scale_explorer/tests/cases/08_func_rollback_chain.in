@@ -1,0 +1,13 @@
+DEFINE id=a name=alpha root=0 pattern=2,2,1,2,2,2,1 rating=500
+DEFINE id=b name=beta root=1 pattern=2,1,2,2,1,2,2 rating=500
+DEFINE id=c name=gamma root=2 pattern=2,2,3,2,3 rating=500
+UPDATE id=a rating=950
+REMOVE id=b
+ROLLBACK steps=1
+FILTER sort=id
+ROLLBACK steps=2
+REPORT
+DEFINE id=d name=delta root=3 pattern=4,4,4 rating=700
+ROLLBACK steps=4
+REPORT
+EXIT

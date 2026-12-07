@@ -1,0 +1,12 @@
+REGISTER title=one lang=py topic=t score=10
+REGISTER title=two lang=c topic=t score=20
+REGISTER title=three lang=js topic=t score=30
+REMOVE id=2
+REMOVE id=3
+FILTER sort=id order=asc
+ROLLBACK steps=1
+FILTER sort=id order=asc
+ROLLBACK steps=2
+FILTER sort=id order=asc
+REPORT group=status
+EXIT

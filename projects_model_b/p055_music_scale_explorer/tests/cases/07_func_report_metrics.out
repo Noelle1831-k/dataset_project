@@ -1,0 +1,9 @@
+OK DEFINE id=a0 rev=1 count=1
+OK DEFINE id=b1 rev=2 count=2
+OK DEFINE id=c2 rev=3 count=3
+OK DEFINE id=d3 rev=4 count=4
+OK REPORT count=4 total_rating=2000 avg_bp=5000000 median=667 p90=667 top=d3 unique_min=1 unique_max=12
+OK UPDATE id=d3 rev=5
+OK REPORT count=4 total_rating=1667 avg_bp=4167500 median=667 p90=667 top=c2 unique_min=1 unique_max=12
+OK ROLLBACK steps=1 rev=4 count=4 history=4
+OK REPORT count=4 total_rating=2000 avg_bp=5000000 median=667 p90=667 top=d3 unique_min=1 unique_max=12

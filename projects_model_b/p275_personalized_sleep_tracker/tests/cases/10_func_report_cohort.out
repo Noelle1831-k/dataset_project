@@ -1,0 +1,15 @@
+OK REGISTER user=s1
+OK REGISTER user=s2
+OK REGISTER user=s3
+OK REGISTER user=s4
+OK LOG user=s1 quality=10 score=55
+OK LOG user=s2 quality=50 score=79
+OK LOG user=s3 quality=90 score=97
+OK LOG user=s4 quality=100 score=100
+REPORT users=4 logs=4 mean=82 median=88 p90=97 outliers=1
+QUERY count=4
+RANK 1 user=s4 score=100 quality=100 duration=480
+RANK 2 user=s3 score=97 quality=90 duration=480
+RANK 3 user=s2 score=79 quality=50 duration=480
+RANK 4 user=s1 score=55 quality=10 duration=480
+REPORT user=s2 score=79 duration=480 quality=50 advice=MAINTAIN

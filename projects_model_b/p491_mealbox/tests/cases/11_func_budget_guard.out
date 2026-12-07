@@ -1,0 +1,12 @@
+OK ITEM I1 restaurant=R1 price=4000 prep=5 slots=127
+OK ITEM I2 restaurant=R2 price=2000 prep=5 slots=127
+OK ITEM I3 restaurant=R3 price=6000 prep=5 slots=127
+OK REGISTERED U1 plan=BASIC capacity=2 budget=6000 zip=30001
+OK REGISTERED U2 plan=FAMILY capacity=6 budget=18000 zip=30002
+ERR BUDGET
+OK SELECT U1 item=I3 qty=1 meals=1/2 subtotal=6000/6000
+ERR BUDGET
+OK SELECT U2 item=I3 qty=3 meals=3/6 subtotal=18000/18000
+OK SELECT U2 item=I3 qty=2 meals=2/6 subtotal=12000/18000
+TOP 1|R3|qty=3|revenue=18000
+STATS items=3 qty=3 revenue=18000 avg_price=4000 median_price=4000

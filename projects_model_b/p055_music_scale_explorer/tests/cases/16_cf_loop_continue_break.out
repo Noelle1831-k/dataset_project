@@ -1,0 +1,22 @@
+OK DEFINE id=a rev=1 count=1
+OK DEFINE id=b rev=2 count=2
+OK DEFINE id=c rev=3 count=3
+OK DEFINE id=d rev=4 count=4
+OK FILTER matched=0 returned=0
+OK FILTER matched=1 returned=1
+ITEM id=c name=chroma root=2 rating=300 degrees=12 span=12
+OK FILTER matched=1 returned=1
+ITEM id=d name=delta root=3 rating=400 degrees=4 span=14
+OK FILTER matched=2 returned=2
+ITEM id=c name=chroma root=2 rating=300 degrees=12 span=12
+ITEM id=b name=beta root=1 rating=200 degrees=7 span=12
+OK UPDATE id=b rev=5
+OK ROLLBACK steps=1 rev=4 count=4 history=4
+OK FILTER matched=0 returned=0
+OK ROLLBACK steps=1 rev=3 count=3 history=3
+OK FILTER matched=0 returned=0
+OK ROLLBACK steps=1 rev=2 count=2 history=2
+OK REPORT count=2 total_rating=300 avg_bp=1500000 median=200 p90=100 top=b unique_min=7 unique_max=7
+OK FILTER matched=2 returned=2
+ITEM id=a name=alpha root=0 rating=100 degrees=7 span=12
+ITEM id=b name=beta root=1 rating=200 degrees=7 span=12

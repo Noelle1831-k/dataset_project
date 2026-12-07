@@ -1,0 +1,11 @@
+REGISTER id=zero topic=z source=s score=0 quality=0 freshness=0
+PREF user=u topic=z weight=0
+RECOMMEND user=u
+UPDATE id=zero score=-1
+UPDATE id=zero freshness=101
+FILTER min_score=-1
+REGISTER id=bad/id topic=z source=s score=1 quality=1 freshness=1
+REGISTER id=abcdefghijklmnopqrstuvwxy topic=z source=s score=1 quality=1 freshness=1
+REGISTER id=zero topic=z source=s score=1 quality=1 freshness=1
+REPORT
+EXIT

@@ -1,0 +1,22 @@
+OK ADD id=x_min total=1
+OK ADD id=x_max total=2
+OK ADD id=x_mid total=3
+OK PROFILE uid=t1 level=1 goal=strength budget=10
+OK PROFILE uid=t5 level=5 goal=cardio budget=600
+OK GEN rid=r1 uid=t1 entries=1 minutes=1 load=1 focus=legs
+OK GEN rid=r2 uid=t5 entries=3 minutes=181 load=781 focus=legs
+OK LOG uid=t1 rid=r1 score=100 total=1
+OK LOG uid=t1 rid=r1 score=1000 total=2
+OK FILTER count=1
+EX x_min Min legs 1 1 none
+OK FILTER count=2
+EX x_min Min legs 1 1 none
+EX x_max Max legs 120 5 none
+OK LEADERBOARD count=1
+LB 1 t1 score=1100 minutes=301 logs=2
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE

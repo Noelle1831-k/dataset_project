@@ -1,0 +1,26 @@
+OK REGISTER id=tie_b articles=1
+OK REGISTER id=tie_a articles=2
+OK REGISTER id=tie_c articles=3
+OK PREF user=t topic=same weight=10
+OK PREF user=t topic=same weight=20
+RECOMMEND count=3
+RANK rank=1 id=tie_a relevance=210
+RANK rank=2 id=tie_b relevance=210
+RANK rank=3 id=tie_c relevance=210
+FILTER count=3
+ITEM id=tie_a topic=same source=s score=50 quality=50 freshness=50 status=live
+ITEM id=tie_b topic=same source=s score=50 quality=50 freshness=50 status=live
+ITEM id=tie_c topic=same source=s score=50 quality=50 freshness=50 status=live
+REPORT articles=3 live=3 muted=0 users=1 prefs=1
+QUALITY avg_bp=5000 median_bp=5000 min=50 max=50
+TOP_ARTICLE id=tie_a
+TOPIC name=same count=3
+OK ROLLBACK restored=1 remaining=4 articles=3 prefs=1
+OK REMOVE id=tie_a articles=2
+OK REMOVE id=tie_b articles=1
+OK REMOVE id=tie_c articles=0
+FILTER count=0
+REPORT articles=0 live=0 muted=0 users=1 prefs=1
+QUALITY avg_bp=0 median_bp=0 min=0 max=0
+TOP_ARTICLE id=-
+TOPIC name=- count=0

@@ -1,0 +1,11 @@
+PREF user=carol topic=culture weight=60
+PREF user=carol topic=tech weight=40
+REGISTER id=c1 topic=culture source=stage score=75 quality=65 freshness=45
+REGISTER id=c2 topic=tech source=byte score=85 quality=35 freshness=55
+UPDATE id=c1 freshness=100
+RECOMMEND user=carol limit=1
+FILTER min_score=70
+ROLLBACK n=1
+RECOMMEND user=carol limit=2
+REPORT
+EXIT
