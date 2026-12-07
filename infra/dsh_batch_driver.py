@@ -207,6 +207,7 @@ def invoke_dsh_once(
     append_log: bool = False,
     on_event: Any = None,
     max_steps: int = 35,
+    step_idle_timeout_sec: int = 240,
 ) -> dict[str, Any]:
     cmd = [
         dsh_bin,
@@ -224,11 +225,14 @@ def invoke_dsh_once(
     t0 = time.perf_counter()
     mode = "a" if append_log else "w"
     timed_out = False
+    idle_timed_out = False
     step_capped = False
     steps = 0
     cache_read_total = 0
     output_tokens_total = 0
     session_id = ""
+    last_activity = [time.perf_counter()]
+    stop_monitor = threading.Event()
 
     try:
         proc = subprocess.Popen(
@@ -259,9 +263,19 @@ def invoke_dsh_once(
             timed_out = True
             _kill_proc()
 
+        def _idle_watchdog() -> None:
+            nonlocal idle_timed_out
+            while not stop_monitor.wait(5.0):
+                if step_idle_timeout_sec > 0 and (time.perf_counter() - last_activity[0]) >= step_idle_timeout_sec:
+                    idle_timed_out = True
+                    _kill_proc()
+                    return
+
         timer = threading.Timer(timeout_sec, _watchdog)
         timer.daemon = True
         timer.start()
+        idle_thread = threading.Thread(target=_idle_watchdog, daemon=True)
+        idle_thread.start()
         try:
             with log_path.open(mode, encoding="utf-8") as lf:
                 lf.write(f"=== DSH STREAM START ({datetime.now(timezone.utc).isoformat()}) ===\n")
@@ -277,6 +291,7 @@ def invoke_dsh_once(
                             if et == "session" and ev.get("sessionId"):
                                 session_id = str(ev.get("sessionId"))
                             elif et == "status" and ev.get("phase") == "step_end":
+                                last_activity[0] = time.perf_counter()
                                 steps = int(ev.get("step", steps))
                                 usage = ev.get("usage") or {}
                                 cache_read_total += int(usage.get("cacheReadTokens", 0))
@@ -290,12 +305,14 @@ def invoke_dsh_once(
                                     _kill_proc()
                                     break
                             elif et == "tool_call":
+                                last_activity[0] = time.perf_counter()
                                 if on_event:
                                     on_event(steps=steps + 1, last_tool=str(ev.get("tool", "?")), cache_read=cache_read_total, session_id=session_id)
                         except json.JSONDecodeError:
                             pass
             proc.wait(timeout=10)
         finally:
+            stop_monitor.set()
             timer.cancel()
             # Ensure ephemeral process group is completely terminated after single use
             _kill_proc()
@@ -303,11 +320,12 @@ def invoke_dsh_once(
         elapsed = round(time.perf_counter() - t0, 2)
         with log_path.open("a", encoding="utf-8") as lf:
             lf.write(
-                f"=== DSH STREAM END (rc={proc.returncode}, session={session_id}, timed_out={timed_out}, step_capped={step_capped}, "
+                f"=== DSH STREAM END (rc={proc.returncode}, session={session_id}, timed_out={timed_out}, idle_timed_out={idle_timed_out}, step_capped={step_capped}, "
                 f"elapsed={elapsed}s, steps={steps}, out_tok={output_tokens_total}, cache_read={cache_read_total}) ===\n"
             )
         return {
             "timed_out": timed_out,
+            "idle_timed_out": idle_timed_out,
             "step_capped": step_capped,
             "returncode": proc.returncode,
             "session_id": session_id,
@@ -317,11 +335,13 @@ def invoke_dsh_once(
             "cache_read_tokens": cache_read_total,
         }
     except Exception as exc:
+        stop_monitor.set()
         elapsed = round(time.perf_counter() - t0, 2)
         with log_path.open("a", encoding="utf-8") as lf:
             lf.write(f"\n=== DSH LAUNCH EXCEPTION: {exc} ===\n")
         return {
             "timed_out": timed_out,
+            "idle_timed_out": idle_timed_out,
             "step_capped": step_capped,
             "returncode": -1,
             "session_id": session_id,
@@ -347,6 +367,7 @@ def process_one_task(
     max_steps: int = 35,
     min_primary_files: int = 8,
     projects_rel: str = "projects",
+    step_idle_timeout_sec: int = 240,
 ) -> dict[str, Any]:
     task_id = task["task_id"]
     log_path = log_dir / f"{task_id}.jsonl"
@@ -399,6 +420,7 @@ def process_one_task(
             append_log=(attempt > 0),
             on_event=on_event,
             max_steps=max_steps,
+            step_idle_timeout_sec=step_idle_timeout_sec,
         )
         if last_dsh.get("session_id"):
             session_ids.append(str(last_dsh["session_id"]))
@@ -502,6 +524,8 @@ def main() -> int:
     parser.add_argument("--concurrency", type=int, default=4, help="Parallel dsh subagent workers (default: 4)")
     parser.add_argument("--limit", type=int, default=0, help="Process at most N pending tasks (0 = all)")
     parser.add_argument("--task-timeout", type=int, default=480, help="Per-attempt wall timeout in seconds")
+    parser.add_argument("--step-idle-timeout", type=int, default=240, help="Kill stalled dsh process if zero step/tool progress for N seconds")
+    parser.add_argument("--stagger-sec", type=float, default=2.0, help="Delay in seconds between initial concurrent worker launches to avoid LB bursts")
     parser.add_argument("--max-steps", type=int, default=35, help="Hard cap on LLM steps per attempt (0 = unlimited)")
     parser.add_argument("--max-retries", type=int, default=1, help="Automatic targeted repair retries on failure")
     parser.add_argument("--min-cases", type=int, default=18, help="Minimum verified test cases per language")
@@ -622,6 +646,7 @@ def main() -> int:
                 max_steps=args.max_steps,
                 min_primary_files=args.min_primary_files,
                 projects_rel=projects_rel,
+                step_idle_timeout_sec=args.step_idle_timeout,
             )
             batch_to_push: list[str] = []
             total_pass_now = 0
@@ -668,6 +693,8 @@ def main() -> int:
     threads: list[threading.Thread] = []
     for idx, task in enumerate(pending, 1):
         sem.acquire()
+        if args.stagger_sec > 0 and idx > 1 and idx <= args.concurrency:
+            time.sleep(args.stagger_sec)
         worker_id = f"worker-{idx:03d}"
         t = threading.Thread(
             target=run_ephemeral_worker,
