@@ -1,0 +1,16 @@
+PLACE asset=ghost at=0 in=0 out=10
+IMPORT id=v kind=video dur=1000
+PLACE asset=v at=0 in=500 out=500
+PLACE asset=v at=-1 in=0 out=10
+PLACE asset=v at=0 in=0 out=10 track=a1
+PLACE asset=v at=0 in=0 out=1000
+MODIFY id=ghost gain=10
+MODIFY id=c1 effect=blur strength=0
+MODIFY id=c1 effect=none strength=10
+MODIFY id=c1 effect=blur
+MODIFY id=c1 in=900 out=100
+ROLLBACK version=99
+MODIFY id=c1 gain=-500
+FILTER
+REPORT
+EXIT

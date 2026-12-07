@@ -1,0 +1,14 @@
+IMPORT id=v kind=video dur=40000
+IMPORT id=a kind=audio dur=40000
+PLACE asset=v at=0 in=0 out=1000
+PLACE asset=v at=1000 in=0 out=3000
+PLACE asset=a at=0 in=0 out=3000 track=a2
+PLACE asset=v at=5000 in=0 out=6000 track=v2
+MODIFY id=c2 effect=blur strength=25
+MODIFY id=c3 gain=200
+FILTER kind=video min=2000 max=4000
+FILTER effect=none sort=dur order=desc
+FILTER track=a1
+FILTER limit=0
+FILTER kind=audio limit=1
+EXIT

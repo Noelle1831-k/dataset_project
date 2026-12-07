@@ -1,0 +1,12 @@
+REGISTER id=H1 severity=5 confidence=90 source=edr host=db1
+REGISTER id=H2 severity=4 confidence=90 source=edr host=db2
+REGISTER id=H3 severity=3 confidence=90 source=edr host=db3
+UPDATE id=H1 status=INVESTIGATING
+REMOVE id=H2
+ROLLBACK steps=1
+UPDATE id=H2 status=MITIGATED
+FILTER status=MITIGATED limit=0
+FILTER status=MITIGATED limit=1 sort=id_desc
+REPORT id=H1
+REPORT
+EXIT

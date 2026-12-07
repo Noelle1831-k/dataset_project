@@ -1,0 +1,12 @@
+REGISTER id=G1 severity=1 confidence=10 source=fw host=h1
+UPDATE id=G1 severity=2
+UPDATE id=G1 confidence=30
+REGISTER id=G2 severity=3 confidence=40 source=ids host=h2
+REMOVE id=G2
+ROLLBACK steps=3
+FILTER
+REPORT id=G1
+ROLLBACK steps=2
+FILTER
+REPORT
+EXIT

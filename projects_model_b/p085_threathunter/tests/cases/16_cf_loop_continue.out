@@ -1,0 +1,17 @@
+OK REGISTER id=N1 risk=215 status=OPEN total=1
+OK REGISTER id=N2 risk=645 status=OPEN total=2
+OK REGISTER id=N3 risk=1095 status=OPEN total=3
+FILTER count=0
+FILTER count=1
+THREAT id=N1 severity=1 confidence=15 status=OPEN source=proxy host=web1 risk=215
+FILTER count=1
+THREAT id=N3 severity=5 confidence=95 status=OPEN source=edr host=db1 risk=1095
+THREAT id=N1 severity=1 confidence=15 status=OPEN source=proxy host=web1 risk=215
+THREAT id=N3 severity=5 confidence=95 status=OPEN source=edr host=db1 risk=1095
+LEADERBOARD count=1
+RANK 1 id=N3 risk=1095 severity=5 confidence=95
+LEADERBOARD count=3
+RANK 1 id=N3 risk=1095 severity=5 confidence=95
+RANK 2 id=N2 risk=645 severity=3 confidence=45
+RANK 3 id=N1 risk=215 severity=1 confidence=15
+REPORT total=3 open=3 investigating=0 mitigated=0 closed=0 avg_confidence=51 median_confidence=45 p90_confidence=45 total_risk=1955 max_risk=1095

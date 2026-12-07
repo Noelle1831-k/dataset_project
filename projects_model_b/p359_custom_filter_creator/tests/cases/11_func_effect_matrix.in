@@ -1,0 +1,21 @@
+CREATE id=m1 name=M1
+CREATE id=m2 name=M2
+CREATE id=m3 name=M3
+SET id=m1 key=brightness value=40
+SET id=m1 key=saturation value=20
+SET id=m2 key=brightness value=40
+SET id=m2 key=saturation value=20
+SET id=m3 key=brightness value=40
+SET id=m3 key=saturation value=20
+SET id=m1 key=effect value=none
+SET id=m2 key=effect value=blur
+SET id=m3 key=effect value=sharpen
+APPLY id=m1 px=90
+APPLY id=m2 px=90
+APPLY id=m3 px=90
+RANK n=3
+FILTER key=score min=0 max=10000 effect=sharpen
+INSPECT id=m2
+ROLLBACK steps=1
+INSPECT id=m2
+EXIT

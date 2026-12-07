@@ -1,0 +1,10 @@
+OK IMPORT id=a assets=1
+OK PLACE id=c1 dur=5000 clips=1
+OK MODIFY id=c1 start=0 dur=5000 track=v1 effect=blur strength=50 gain=0
+OK REMOVE id=c1 clips=0
+OK ROLLBACK version=2 assets=1 clips=1
+OK MODIFY id=c1 start=0 dur=5000 track=v1 effect=none strength=0 gain=125
+OK ROLLBACK version=1 assets=1 clips=0
+OK PLACE id=c1 dur=2000 clips=1
+ERR RANGE
+OK REPORT assets=1 clips=1 total_ms=2000 occupied_ms=2000 overlap_ms=0 mean_ms=2000 median_ms=2000 p95_ms=2000 effects=0 gain_bp=0 density_bp=10000

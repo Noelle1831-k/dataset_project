@@ -1,0 +1,16 @@
+OK CREATE m1
+OK UPDATE m1
+ERR NOT_FOUND
+OK CREATE m2
+OK LINK m1 m2
+OK UPDATE m2
+OK ROLLBACK 1
+RESULT count=2 avg_words=42 median_words=35 p90_words=50
+NOTE id=m2 title=target color=rose priority=3 words=35 score=645 out=0 in=1
+NOTE id=m1 title=before color=amber priority=2 words=50 score=475 out=1 in=0
+OK ROLLBACK 2
+RESULT count=1 avg_words=50 median_words=50 p90_words=50
+NOTE id=m1 title=before color=amber priority=2 words=50 score=450 out=0 in=0
+OK ROLLBACK 1
+RESULT count=1 avg_words=25 median_words=25 p90_words=25
+NOTE id=m1 title=before color=amber priority=2 words=25 score=425 out=0 in=0

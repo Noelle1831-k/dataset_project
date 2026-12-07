@@ -1,0 +1,15 @@
+OK CREATE id=zero
+OK SET id=zero key=brightness value=0
+OK SET id=zero key=effect value=NONE
+APPLY id=zero out=0 score=5000
+APPLY id=zero out=255 score=5000
+INSPECT id=zero name=unnamed brightness=0 contrast=0 saturation=0 effect=NONE score=5000 applies=2
+OK CREATE id=neg
+OK SET id=neg key=brightness value=-100
+OK SET id=neg key=contrast value=-100
+OK SET id=neg key=saturation value=-100
+OK SET id=neg key=effect value=BLUR
+APPLY id=neg out=128 score=0
+APPLY id=neg out=128 score=0
+INSPECT id=neg name=unnamed brightness=-100 contrast=-100 saturation=-100 effect=BLUR score=0 applies=2
+STATS count=2 mean=2500 median=2500 p95=5000 min=0 max=5000

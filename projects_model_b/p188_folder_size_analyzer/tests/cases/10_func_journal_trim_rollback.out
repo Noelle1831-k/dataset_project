@@ -1,0 +1,33 @@
+OK REGISTER id=j00 size=100 files=1 total=1
+OK REGISTER id=j01 size=107 files=2 total=2
+OK REGISTER id=j02 size=114 files=3 total=3
+OK REGISTER id=j03 size=121 files=4 total=4
+OK REGISTER id=j04 size=128 files=5 total=5
+OK REGISTER id=j05 size=135 files=6 total=6
+OK REGISTER id=j06 size=142 files=7 total=7
+OK REGISTER id=j07 size=149 files=8 total=8
+OK REGISTER id=j08 size=156 files=9 total=9
+OK UPDATE id=j03 size=777 files=9 total=9
+OK UPDATE id=j04 size=888 files=8 total=9
+OK UPDATE id=j05 size=999 files=7 total=9
+OK REMOVE id=j08 remaining=8
+OK REPORT count=8 bytes=3276 files=45 mean_bytes=409 median_bytes=142 max_id=j05 max_bytes=999 big=0
+OK ROLLBACK reverted=4 journal=9
+OK FILTER matched=8
+F id=j08 size=156 files=9 parent=j00
+F id=j07 size=149 files=8 parent=j00
+F id=j06 size=142 files=7 parent=j00
+F id=j05 size=135 files=6 parent=j00
+F id=j04 size=128 files=5 parent=j00
+F id=j03 size=121 files=4 parent=j00
+F id=j02 size=114 files=3 parent=j00
+F id=j01 size=107 files=2 parent=j00
+OK LEADERBOARD k=5 returned=5
+L rank=1 id=j08 size=156 files=9 share_bp=1354
+L rank=2 id=j07 size=149 files=8 share_bp=1293
+L rank=3 id=j06 size=142 files=7 share_bp=1232
+L rank=4 id=j05 size=135 files=6 share_bp=1171
+L rank=5 id=j04 size=128 files=5 share_bp=1111
+OK REPORT count=9 bytes=1152 files=45 mean_bytes=128 median_bytes=128 max_id=j08 max_bytes=156 big=0
+OK ROLLBACK reverted=1 journal=8
+OK REPORT count=8 bytes=996 files=36 mean_bytes=124 median_bytes=121 max_id=j07 max_bytes=149 big=0

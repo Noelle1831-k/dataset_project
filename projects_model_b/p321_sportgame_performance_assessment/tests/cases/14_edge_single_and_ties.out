@@ -1,0 +1,28 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK REGISTER athlete=Bo sport=soccer position=midfield
+OK REGISTER athlete=Cy sport=soccer position=defender
+OK LOG rec=R1 athlete=Ava match=M1
+OK LOG rec=R2 athlete=Bo match=M2
+OK LOG rec=R3 athlete=Cy match=M3
+OK REPORT athlete=Ava games=1
+SUMMARY goals=2 assists=1 minutes=50 score=1110
+METRIC rating mean=80 median=80 p90=80 best=80
+METRIC impact mean=1110 median=1110 p90=1110 best=1110
+FLAG outliers=0
+OK LEADERBOARD count=3
+RANK place=1 athlete=Ava games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+RANK place=2 athlete=Bo games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+RANK place=3 athlete=Cy games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+OK LEADERBOARD count=2
+RANK place=1 athlete=Ava games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+RANK place=2 athlete=Bo games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+OK FILTER count=3
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=2 assists=1 minutes=50 rating=80
+ROW rec=R2 athlete=Bo match=M2 sport=soccer goals=2 assists=1 minutes=50 rating=80
+ROW rec=R3 athlete=Cy match=M3 sport=soccer goals=2 assists=1 minutes=50 rating=80
+OK REMOVE rec=R2 athlete=Bo
+OK ROLLBACK steps=1 history=6
+OK LEADERBOARD count=3
+RANK place=1 athlete=Ava games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+RANK place=2 athlete=Bo games=1 goals=2 assists=1 minutes=50 rating=80 score=1110
+RANK place=3 athlete=Cy games=1 goals=2 assists=1 minutes=50 rating=80 score=1110

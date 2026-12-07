@@ -1,0 +1,17 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK LOG rec=R1 athlete=Ava match=M1
+OK UPDATE rec=R1 field=goals value=4
+OK LOG rec=R2 athlete=Ava match=M2
+OK ROLLBACK steps=2 history=2
+OK REPORT athlete=Ava games=1
+SUMMARY goals=1 assists=0 minutes=45 score=745
+METRIC rating mean=60 median=60 p90=60 best=60
+METRIC impact mean=745 median=745 p90=745 best=745
+FLAG outliers=0
+OK LOG rec=R2 athlete=Ava match=M2
+OK REMOVE rec=R2 athlete=Ava
+OK ROLLBACK steps=1 history=3
+OK FILTER count=2
+ROW rec=R2 athlete=Ava match=M2 sport=soccer goals=2 assists=1 minutes=70 rating=80
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=1 assists=0 minutes=45 rating=60
+ERR RANGE

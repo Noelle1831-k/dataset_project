@@ -1,0 +1,12 @@
+OK REGISTER id=H1 risk=1090 status=OPEN total=1
+OK REGISTER id=H2 risk=890 status=OPEN total=2
+OK REGISTER id=H3 risk=690 status=OPEN total=3
+OK UPDATE id=H1 risk=1090 status=INVESTIGATING total=3
+OK REMOVE id=H2 total=2
+OK ROLLBACK steps=1 total=3
+OK UPDATE id=H2 risk=890 status=MITIGATED total=3
+FILTER count=0
+FILTER count=1
+THREAT id=H2 severity=4 confidence=90 status=MITIGATED source=edr host=db2 risk=890
+THREAT id=H1 severity=5 confidence=90 status=INVESTIGATING source=edr host=db1 risk=1090
+REPORT total=3 open=1 investigating=1 mitigated=1 closed=0 avg_confidence=90 median_confidence=90 p90_confidence=90 total_risk=2670 max_risk=1090

@@ -1,0 +1,21 @@
+OK IMPORT id=beta assets=1
+OK IMPORT id=alpha assets=2
+OK IMPORT id=gamma assets=3
+OK PLACE id=c1 dur=400 clips=1
+OK PLACE id=c2 dur=400 clips=2
+OK PLACE id=c3 dur=400 clips=3
+OK FILTER count=3
+CLIP id=c1 asset=beta kind=video track=v1 start=500 dur=400 effect=none strength=0 gain=0
+CLIP id=c2 asset=alpha kind=image track=v1 start=500 dur=400 effect=none strength=0 gain=0
+CLIP id=c3 asset=gamma kind=video track=v1 start=500 dur=400 effect=none strength=0 gain=0
+OK FILTER count=3
+CLIP id=c3 asset=gamma kind=video track=v1 start=500 dur=400 effect=none strength=0 gain=0
+CLIP id=c1 asset=beta kind=video track=v1 start=500 dur=400 effect=none strength=0 gain=0
+CLIP id=c2 asset=alpha kind=image track=v1 start=500 dur=400 effect=none strength=0 gain=0
+OK FILTER count=2
+CLIP id=c3 asset=gamma kind=video track=v1 start=500 dur=400 effect=none strength=0 gain=0
+CLIP id=c2 asset=alpha kind=image track=v1 start=500 dur=400 effect=none strength=0 gain=0
+OK REPORT assets=3 clips=3 total_ms=1200 occupied_ms=400 overlap_ms=800 mean_ms=400 median_ms=400 p95_ms=400 effects=0 gain_bp=0 density_bp=3333
+TOP rank=1 asset=alpha ms=400 clips=1
+TOP rank=2 asset=beta ms=400 clips=1
+TOP rank=3 asset=gamma ms=400 clips=1

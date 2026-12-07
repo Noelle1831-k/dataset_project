@@ -1,0 +1,10 @@
+REGISTER id=B1 severity=2 confidence=30 source=ids host=web07
+REGISTER id=B2 severity=5 confidence=80 source=edr host=db02
+UPDATE id=B1 severity=5
+UPDATE id=B1 confidence=90 status=INVESTIGATING
+UPDATE id=B2 source=proxy host=edge09 status=CLOSED
+REPORT id=B1
+FILTER sort=risk_desc
+REPORT id=B2
+LEADERBOARD top=2
+REPORT

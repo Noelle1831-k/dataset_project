@@ -1,0 +1,11 @@
+REGISTER id=D1 severity=1 confidence=10 source=fw host=edge1
+REGISTER id=D2 severity=2 confidence=25 source=ids host=edge2
+REGISTER id=D3 severity=3 confidence=50 source=edr host=db1
+REGISTER id=D4 severity=4 confidence=75 source=proxy host=web1
+REGISTER id=D5 severity=5 confidence=100 source=dns host=web2
+FILTER severity_min=2 severity_max=4 confidence_min=25 confidence_max=75
+FILTER severity_min=4 sort=risk_desc
+FILTER confidence_max=25 sort=confidence_desc
+FILTER source=edr
+FILTER host=web2 status=OPEN
+EXIT

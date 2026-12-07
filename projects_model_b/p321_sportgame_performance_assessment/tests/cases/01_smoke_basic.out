@@ -1,0 +1,15 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK REGISTER athlete=Noah sport=soccer position=midfield
+OK LOG rec=R1 athlete=Ava match=M1
+OK LOG rec=R2 athlete=Noah match=M2
+OK FILTER count=2
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=2 assists=1 minutes=72 rating=84
+ROW rec=R2 athlete=Noah match=M2 sport=soccer goals=1 assists=2 minutes=80 rating=79
+OK LEADERBOARD count=2
+RANK place=1 athlete=Ava games=1 goals=2 assists=1 minutes=72 rating=84 score=1172
+RANK place=2 athlete=Noah games=1 goals=1 assists=2 minutes=80 rating=79 score=1090
+OK REPORT athlete=Ava games=1
+SUMMARY goals=2 assists=1 minutes=72 score=1172
+METRIC rating mean=84 median=84 p90=84 best=84
+METRIC impact mean=1172 median=1172 p90=1172 best=1172
+FLAG outliers=0

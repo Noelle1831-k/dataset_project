@@ -1,0 +1,14 @@
+REGISTER id=ok1 name=Good duration=25 priority=50 deadline=3
+INSPECT id=missing
+REMOVE id=missing
+UPDATE id=missing duration=10
+UPDATE id=ok1 priority=200
+ROLLBACK steps=1
+ROLLBACK steps=99
+REGISTER id=ok1 name=Duplicate duration=10 priority=10 deadline=1
+REGISTER id=ok2 name=Recovered duration=15 priority=70 deadline=2
+FILTER sort=id
+ROLLBACK steps=0
+REGISTER id=ok3 name=After duration=5 priority=5 deadline=1
+REPORT
+EXIT

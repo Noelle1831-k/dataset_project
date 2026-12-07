@@ -1,0 +1,10 @@
+REGISTER id=T101 severity=5 confidence=96 source=edr host=db01
+REGISTER id=T102 severity=3 confidence=71 source=fw host=edge01 status=INVESTIGATING
+REGISTER id=T103 severity=1 confidence=44 source=proxy host=web02 status=MITIGATED
+UPDATE id=T102 confidence=88 status=MITIGATED
+FILTER status=MITIGATED sort=risk_desc
+LEADERBOARD top=3
+REPORT
+ROLLBACK steps=1
+REPORT id=T102
+EXIT

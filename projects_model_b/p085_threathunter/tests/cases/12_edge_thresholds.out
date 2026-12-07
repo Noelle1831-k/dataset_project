@@ -1,0 +1,25 @@
+OK REGISTER id=J1 risk=200 status=OPEN total=1
+OK REGISTER id=J2 risk=1100 status=OPEN total=2
+OK REGISTER id=J3 risk=650 status=OPEN total=3
+FILTER count=1
+THREAT id=J2 severity=5 confidence=100 status=OPEN source=edr host=h2 risk=1100
+FILTER count=1
+THREAT id=J1 severity=1 confidence=0 status=OPEN source=fw host=h1 risk=200
+FILTER count=3
+THREAT id=J1 severity=1 confidence=0 status=OPEN source=fw host=h1 risk=200
+THREAT id=J2 severity=5 confidence=100 status=OPEN source=edr host=h2 risk=1100
+THREAT id=J3 severity=3 confidence=50 status=OPEN source=ids host=h3 risk=650
+FILTER count=3
+THREAT id=J1 severity=1 confidence=0 status=OPEN source=fw host=h1 risk=200
+THREAT id=J2 severity=5 confidence=100 status=OPEN source=edr host=h2 risk=1100
+THREAT id=J3 severity=3 confidence=50 status=OPEN source=ids host=h3 risk=650
+FILTER count=1
+THREAT id=J3 severity=3 confidence=50 status=OPEN source=ids host=h3 risk=650
+FILTER count=1
+THREAT id=J3 severity=3 confidence=50 status=OPEN source=ids host=h3 risk=650
+FILTER count=1
+THREAT id=J2 severity=5 confidence=100 status=OPEN source=edr host=h2 risk=1100
+LEADERBOARD count=3
+RANK 1 id=J2 risk=1100 severity=5 confidence=100
+RANK 2 id=J3 risk=650 severity=3 confidence=50
+RANK 3 id=J1 risk=200 severity=1 confidence=0

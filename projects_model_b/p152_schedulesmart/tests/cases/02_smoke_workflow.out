@@ -1,0 +1,13 @@
+OK REGISTER id=a
+OK REGISTER id=b
+OK REGISTER id=c
+PLAN day=0 used=115 tasks=c,a
+PLAN day=1 used=40 tasks=b
+SUMMARY scheduled=3 unscheduled=0 days_used=2 utilization=6458
+OK UPDATE id=b
+ROW id=c name=Ship duration=25 priority=100 deadline=1
+ROW id=b name=Review duration=40 priority=90 deadline=3
+COUNT n=2
+OK REMOVE id=a
+OK ROLLBACK steps=1 restored=3
+REPORT total=3 mean_duration=51 median_duration=40 mean_priority=90 p90_priority=90 high_priority=3

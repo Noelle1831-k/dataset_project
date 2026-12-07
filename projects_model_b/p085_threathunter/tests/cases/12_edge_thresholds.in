@@ -1,0 +1,12 @@
+REGISTER id=J1 severity=1 confidence=0 source=fw host=h1
+REGISTER id=J2 severity=5 confidence=100 source=edr host=h2
+REGISTER id=J3 severity=3 confidence=50 source=ids host=h3
+FILTER severity_min=5
+FILTER severity_max=1
+FILTER confidence_min=0
+FILTER confidence_max=100
+FILTER severity_min=3 severity_max=3
+FILTER confidence_min=50 confidence_max=50
+FILTER confidence_min=51
+LEADERBOARD top=3
+EXIT

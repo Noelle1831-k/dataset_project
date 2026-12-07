@@ -1,0 +1,15 @@
+OK IMPORT id=a assets=1
+OK IMPORT id=b assets=2
+OK PLACE id=c1 dur=4000 clips=1
+OK PLACE id=c2 dur=4000 clips=2
+OK PLACE id=c3 dur=6000 clips=3
+OK REMOVE id=c2 clips=2
+OK FILTER count=2
+CLIP id=c1 asset=a kind=video track=v1 start=0 dur=4000 effect=none strength=0 gain=0
+CLIP id=c3 asset=a kind=video track=v1 start=8000 dur=6000 effect=none strength=0 gain=0
+OK REMOVE id=c1 clips=1
+OK REPORT assets=2 clips=1 total_ms=6000 occupied_ms=6000 overlap_ms=0 mean_ms=6000 median_ms=6000 p95_ms=6000 effects=0 gain_bp=0 density_bp=10000
+TOP rank=1 asset=a ms=6000 clips=1
+OK ROLLBACK version=3 assets=2 clips=1
+OK FILTER count=1
+CLIP id=c1 asset=a kind=video track=v1 start=0 dur=4000 effect=none strength=0 gain=0

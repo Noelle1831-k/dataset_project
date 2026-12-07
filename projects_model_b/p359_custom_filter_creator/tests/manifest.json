@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p359_custom_filter_creator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, adjust, apply and inspect one preset"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-preset create/filter/rank/stats/rollback walkthrough"
+    },
+    {
+      "id": "03_func_param_sweep",
+      "tag": "functional",
+      "in_file": "cases/03_func_param_sweep.in",
+      "out_file": "cases/03_func_param_sweep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "SET over the full contrast range and effect transitions"
+    },
+    {
+      "id": "04_func_pixel_pipeline",
+      "tag": "functional",
+      "in_file": "cases/04_func_pixel_pipeline.in",
+      "out_file": "cases/04_func_pixel_pipeline.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer pixel pipeline across channel corners"
+    },
+    {
+      "id": "05_func_filter_keys",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_keys.in",
+      "out_file": "cases/05_func_filter_keys.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "FILTER across every filterable key and effect predicate"
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "RANK top-K with deterministic score/id tie-breaking"
+    },
+    {
+      "id": "07_func_stats_even_odd",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_even_odd.in",
+      "out_file": "cases/07_func_stats_even_odd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "STATS rollup for odd then even population"
+    },
+    {
+      "id": "08_func_remove_journal",
+      "tag": "functional",
+      "in_file": "cases/08_func_remove_journal.in",
+      "out_file": "cases/08_func_remove_journal.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "REMOVE plus single and multi-step rollback"
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained rollback replay restoring older snapshots"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command state sharing between presets and counters"
+    },
+    {
+      "id": "11_func_effect_matrix",
+      "tag": "functional",
+      "in_file": "cases/11_func_effect_matrix.in",
+      "out_file": "cases/11_func_effect_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "effect matrix over identical parameters"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate commands against an empty registry"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact -100/100 and px 0/255 boundaries with off-by-one probes"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero and negative extrema through the pixel stages"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single preset and perfectly tied scores"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, guarded EXIT with args, QUIT short-circuit"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved blank lines, guards and inverted ranges"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax and argument errors each followed by recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain range failures followed by valid mutations"
+    },
+    {
+      "id": "20_err_types_unknown",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_types_unknown.in",
+      "out_file": "cases/20_err_types_unknown.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown verbs, padded integers and case folding recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic create/adjust/apply commands at scale"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create/update/apply/rollback/remove churn cycles"
+    }
+  ]
+}

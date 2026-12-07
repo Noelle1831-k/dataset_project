@@ -1,0 +1,24 @@
+OK CREATE id=m1
+OK CREATE id=m2
+OK CREATE id=m3
+OK SET id=m1 key=brightness value=40
+OK SET id=m1 key=saturation value=20
+OK SET id=m2 key=brightness value=40
+OK SET id=m2 key=saturation value=20
+OK SET id=m3 key=brightness value=40
+OK SET id=m3 key=saturation value=20
+OK SET id=m1 key=effect value=NONE
+OK SET id=m2 key=effect value=BLUR
+OK SET id=m3 key=effect value=SHARPEN
+APPLY id=m1 out=126 score=6040
+APPLY id=m2 out=127 score=5640
+APPLY id=m3 out=126 score=6640
+RANK count=3
+RANK 1 id=m3 score=6640
+RANK 2 id=m1 score=6040
+RANK 3 id=m2 score=5640
+FILTER count=1
+MATCH id=m3 score=6640
+INSPECT id=m2 name=M2 brightness=40 contrast=0 saturation=20 effect=BLUR score=5640 applies=1
+OK ROLLBACK steps=1
+INSPECT id=m2 name=M2 brightness=40 contrast=0 saturation=20 effect=BLUR score=5640 applies=1

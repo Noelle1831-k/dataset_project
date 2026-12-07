@@ -1,0 +1,11 @@
+REGISTER id=l1 name=One duration=10 priority=10 deadline=1
+BOGUS
+REGISTER id=l2 name=Two duration=20 priority=80 deadline=2
+UPDATE id=l1
+FILTER min_priority=0 max_deadline=10 sort=duration limit=1
+ROLLBACK steps=3
+FILTER sort=id limit=0
+SCHEDULE start=2 days=2 capacity=20
+QUIT extra=1
+REPORT
+EXIT

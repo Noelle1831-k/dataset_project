@@ -1,0 +1,16 @@
+OK REGISTER id=c1 size=10 files=1 total=1
+OK REGISTER id=c2 size=20 files=2 total=2
+OK REGISTER id=c3 size=30 files=3 total=3
+OK UPDATE id=c1 size=99 files=9 total=3
+OK REMOVE id=c2 remaining=2
+OK ROLLBACK reverted=3 journal=2
+OK REPORT count=2 bytes=30 files=3 mean_bytes=15 median_bytes=10 max_id=c2 max_bytes=20 big=0
+OK FILTER matched=2
+F id=c2 size=20 files=2 parent=ROOT
+F id=c1 size=10 files=1 parent=ROOT
+OK LEADERBOARD k=2 returned=2
+L rank=1 id=c2 size=20 files=2 share_bp=6666
+L rank=2 id=c1 size=10 files=1 share_bp=3333
+OK ROLLBACK reverted=2 journal=0
+OK REPORT count=0 bytes=0 files=0 mean_bytes=0 median_bytes=0 max_id=- max_bytes=0 big=0
+ERR NOT_FOUND

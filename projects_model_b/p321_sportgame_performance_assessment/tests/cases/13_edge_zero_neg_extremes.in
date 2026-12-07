@@ -1,0 +1,14 @@
+REGISTER athlete=Ava sport=soccer position=forward
+LOG athlete=Ava match=M1 goals=0 assists=0 minutes=0 rating=0
+REPORT athlete=Ava
+FILTER sport=soccer min_goals=0 sort=goals limit=1
+LOG athlete=Ava match=M2 goals=0 assists=-1 minutes=0 rating=0
+UPDATE rec=R1 field=rating value=-5
+UPDATE rec=R1 field=goals value=-1
+FILTER sport=soccer min_goals=-1 sort=rec limit=1
+FILTER sport=soccer min_goals=0 sort=unknown limit=1
+LEADERBOARD sport=soccer metric=score top=-1
+ROLLBACK steps=-1
+REGISTER athlete=Zed sport=soccer position=bench
+REPORT athlete=Zed
+EXIT

@@ -1,0 +1,14 @@
+OK REGISTER id=T101 risk=1096 status=OPEN total=1
+OK REGISTER id=T102 risk=671 status=INVESTIGATING total=2
+OK REGISTER id=T103 risk=244 status=MITIGATED total=3
+OK UPDATE id=T102 risk=688 status=MITIGATED total=3
+FILTER count=2
+THREAT id=T102 severity=3 confidence=88 status=MITIGATED source=fw host=edge01 risk=688
+THREAT id=T103 severity=1 confidence=44 status=MITIGATED source=proxy host=web02 risk=244
+LEADERBOARD count=3
+RANK 1 id=T101 risk=1096 severity=5 confidence=96
+RANK 2 id=T102 risk=688 severity=3 confidence=88
+RANK 3 id=T103 risk=244 severity=1 confidence=44
+REPORT total=3 open=1 investigating=0 mitigated=2 closed=0 avg_confidence=76 median_confidence=88 p90_confidence=88 total_risk=2028 max_risk=1096
+OK ROLLBACK steps=1 total=3
+THREAT id=T102 severity=3 confidence=71 status=INVESTIGATING source=fw host=edge01 risk=671

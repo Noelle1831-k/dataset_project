@@ -1,0 +1,561 @@
+REGISTER id=P000 severity=3 confidence=50 source=ids host=h000
+REGISTER id=P001 severity=3 confidence=50 source=ids host=h001
+REGISTER id=P002 severity=3 confidence=50 source=ids host=h002
+REGISTER id=P003 severity=3 confidence=50 source=ids host=h003
+REGISTER id=P004 severity=3 confidence=50 source=ids host=h004
+REGISTER id=P005 severity=3 confidence=50 source=ids host=h005
+REGISTER id=P006 severity=3 confidence=50 source=ids host=h006
+REGISTER id=P007 severity=3 confidence=50 source=ids host=h007
+REGISTER id=P008 severity=3 confidence=50 source=ids host=h008
+REGISTER id=P009 severity=3 confidence=50 source=ids host=h009
+REGISTER id=P010 severity=3 confidence=50 source=ids host=h010
+REGISTER id=P011 severity=3 confidence=50 source=ids host=h011
+REGISTER id=P012 severity=3 confidence=50 source=ids host=h012
+REGISTER id=P013 severity=3 confidence=50 source=ids host=h013
+REGISTER id=P014 severity=3 confidence=50 source=ids host=h014
+REGISTER id=P015 severity=3 confidence=50 source=ids host=h015
+REGISTER id=P016 severity=3 confidence=50 source=ids host=h016
+REGISTER id=P017 severity=3 confidence=50 source=ids host=h017
+REGISTER id=P018 severity=3 confidence=50 source=ids host=h018
+REGISTER id=P019 severity=3 confidence=50 source=ids host=h019
+REGISTER id=C0000 severity=1 confidence=94 source=edr host=churn00
+REGISTER id=C0001 severity=5 confidence=38 source=edr host=churn00
+UPDATE id=C0000 severity=3 status=INVESTIGATING
+UPDATE id=C0000 severity=1 status=OPEN
+REMOVE id=P006
+ROLLBACK steps=1
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0100 severity=4 confidence=64 source=edr host=churn01
+REGISTER id=C0101 severity=3 confidence=84 source=edr host=churn01
+UPDATE id=C0100 severity=1 status=OPEN
+UPDATE id=P006 severity=5 status=MITIGATED
+REMOVE id=P009
+ROLLBACK steps=3
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0200 severity=3 confidence=13 source=edr host=churn02
+REGISTER id=C0201 severity=4 confidence=68 source=edr host=churn02
+UPDATE id=P009 severity=5 status=INVESTIGATING
+UPDATE id=P015 severity=1 status=INVESTIGATING
+REMOVE id=C0200
+ROLLBACK steps=2
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0300 severity=2 confidence=32 source=edr host=churn03
+REGISTER id=C0301 severity=3 confidence=27 source=edr host=churn03
+UPDATE id=P016 severity=2 status=MITIGATED
+UPDATE id=C0300 severity=5 status=OPEN
+REMOVE id=P006
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0400 severity=5 confidence=55 source=edr host=churn04
+REGISTER id=C0401 severity=1 confidence=12 source=edr host=churn04
+UPDATE id=C0400 severity=2 status=MITIGATED
+UPDATE id=P007 severity=4 status=INVESTIGATING
+REMOVE id=C0400
+ROLLBACK steps=2
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0500 severity=4 confidence=71 source=edr host=churn05
+REGISTER id=C0501 severity=2 confidence=81 source=edr host=churn05
+UPDATE id=P009 severity=3 status=OPEN
+UPDATE id=C0500 severity=2 status=INVESTIGATING
+REMOVE id=P014
+ROLLBACK steps=2
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0600 severity=5 confidence=90 source=edr host=churn06
+REGISTER id=C0601 severity=4 confidence=27 source=edr host=churn06
+UPDATE id=C0600 severity=1 status=OPEN
+UPDATE id=P011 severity=5 status=INVESTIGATING
+REMOVE id=P013
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0700 severity=3 confidence=50 source=edr host=churn07
+REGISTER id=C0701 severity=3 confidence=2 source=edr host=churn07
+UPDATE id=P016 severity=2 status=MITIGATED
+UPDATE id=P011 severity=1 status=INVESTIGATING
+REMOVE id=P018
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0800 severity=5 confidence=78 source=edr host=churn08
+REGISTER id=C0801 severity=4 confidence=97 source=edr host=churn08
+UPDATE id=P011 severity=1 status=MITIGATED
+UPDATE id=C0800 severity=5 status=MITIGATED
+REMOVE id=P002
+ROLLBACK steps=1
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C0900 severity=5 confidence=4 source=edr host=churn09
+REGISTER id=C0901 severity=2 confidence=35 source=edr host=churn09
+UPDATE id=C0900 severity=1 status=MITIGATED
+UPDATE id=C0900 severity=3 status=OPEN
+REMOVE id=P010
+ROLLBACK steps=3
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1000 severity=5 confidence=93 source=edr host=churn10
+REGISTER id=C1001 severity=1 confidence=48 source=edr host=churn10
+UPDATE id=C1000 severity=1 status=INVESTIGATING
+UPDATE id=P007 severity=1 status=INVESTIGATING
+REMOVE id=C1000
+ROLLBACK steps=2
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1100 severity=2 confidence=44 source=edr host=churn11
+REGISTER id=C1101 severity=2 confidence=22 source=edr host=churn11
+UPDATE id=P001 severity=2 status=OPEN
+UPDATE id=P016 severity=5 status=OPEN
+REMOVE id=P002
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1200 severity=4 confidence=9 source=edr host=churn12
+REGISTER id=C1201 severity=2 confidence=8 source=edr host=churn12
+UPDATE id=P010 severity=1 status=MITIGATED
+UPDATE id=C1200 severity=4 status=MITIGATED
+REMOVE id=P000
+ROLLBACK steps=3
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1300 severity=3 confidence=42 source=edr host=churn13
+REGISTER id=C1301 severity=2 confidence=40 source=edr host=churn13
+UPDATE id=C1300 severity=5 status=MITIGATED
+UPDATE id=C1300 severity=4 status=INVESTIGATING
+REMOVE id=P011
+ROLLBACK steps=2
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1400 severity=4 confidence=64 source=edr host=churn14
+REGISTER id=C1401 severity=5 confidence=39 source=edr host=churn14
+UPDATE id=C1400 severity=5 status=INVESTIGATING
+UPDATE id=P007 severity=5 status=OPEN
+REMOVE id=C1400
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1500 severity=4 confidence=98 source=edr host=churn15
+REGISTER id=C1501 severity=3 confidence=19 source=edr host=churn15
+UPDATE id=C1500 severity=5 status=OPEN
+UPDATE id=P003 severity=2 status=OPEN
+REMOVE id=C1500
+ROLLBACK steps=2
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1600 severity=4 confidence=80 source=edr host=churn16
+REGISTER id=C1601 severity=2 confidence=55 source=edr host=churn16
+UPDATE id=P018 severity=3 status=MITIGATED
+UPDATE id=P013 severity=2 status=INVESTIGATING
+REMOVE id=C1600
+ROLLBACK steps=2
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1700 severity=5 confidence=6 source=edr host=churn17
+REGISTER id=C1701 severity=4 confidence=87 source=edr host=churn17
+UPDATE id=C1700 severity=4 status=MITIGATED
+UPDATE id=C1700 severity=3 status=MITIGATED
+REMOVE id=P017
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1800 severity=5 confidence=82 source=edr host=churn18
+REGISTER id=C1801 severity=2 confidence=28 source=edr host=churn18
+UPDATE id=P012 severity=5 status=MITIGATED
+UPDATE id=P010 severity=5 status=MITIGATED
+REMOVE id=C1800
+ROLLBACK steps=2
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C1900 severity=5 confidence=45 source=edr host=churn19
+REGISTER id=C1901 severity=1 confidence=88 source=edr host=churn19
+UPDATE id=P002 severity=3 status=INVESTIGATING
+UPDATE id=P004 severity=5 status=INVESTIGATING
+REMOVE id=C1900
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2000 severity=4 confidence=1 source=edr host=churn20
+REGISTER id=C2001 severity=3 confidence=57 source=edr host=churn20
+UPDATE id=P007 severity=2 status=OPEN
+UPDATE id=P002 severity=5 status=MITIGATED
+REMOVE id=P018
+ROLLBACK steps=3
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2100 severity=3 confidence=95 source=edr host=churn21
+REGISTER id=C2101 severity=2 confidence=7 source=edr host=churn21
+UPDATE id=P015 severity=1 status=MITIGATED
+UPDATE id=C2100 severity=1 status=MITIGATED
+REMOVE id=C2100
+ROLLBACK steps=2
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2200 severity=1 confidence=40 source=edr host=churn22
+REGISTER id=C2201 severity=2 confidence=91 source=edr host=churn22
+UPDATE id=P017 severity=5 status=INVESTIGATING
+UPDATE id=P005 severity=4 status=OPEN
+REMOVE id=P016
+ROLLBACK steps=3
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2300 severity=1 confidence=76 source=edr host=churn23
+REGISTER id=C2301 severity=4 confidence=69 source=edr host=churn23
+UPDATE id=C2300 severity=4 status=INVESTIGATING
+UPDATE id=P018 severity=2 status=OPEN
+REMOVE id=C2300
+ROLLBACK steps=2
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2400 severity=3 confidence=14 source=edr host=churn24
+REGISTER id=C2401 severity=4 confidence=63 source=edr host=churn24
+UPDATE id=P010 severity=2 status=INVESTIGATING
+UPDATE id=C2400 severity=2 status=MITIGATED
+REMOVE id=P007
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2500 severity=2 confidence=68 source=edr host=churn25
+REGISTER id=C2501 severity=3 confidence=24 source=edr host=churn25
+UPDATE id=C2500 severity=2 status=INVESTIGATING
+UPDATE id=C2500 severity=3 status=MITIGATED
+REMOVE id=C2500
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2600 severity=5 confidence=69 source=edr host=churn26
+REGISTER id=C2601 severity=3 confidence=58 source=edr host=churn26
+UPDATE id=C2600 severity=1 status=INVESTIGATING
+UPDATE id=C2600 severity=3 status=OPEN
+REMOVE id=P008
+ROLLBACK steps=1
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2700 severity=4 confidence=54 source=edr host=churn27
+REGISTER id=C2701 severity=5 confidence=20 source=edr host=churn27
+UPDATE id=P009 severity=4 status=OPEN
+UPDATE id=C2700 severity=2 status=MITIGATED
+REMOVE id=C2700
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2800 severity=5 confidence=28 source=edr host=churn28
+REGISTER id=C2801 severity=2 confidence=73 source=edr host=churn28
+UPDATE id=C2800 severity=1 status=MITIGATED
+UPDATE id=C2800 severity=1 status=INVESTIGATING
+REMOVE id=C2800
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C2900 severity=4 confidence=76 source=edr host=churn29
+REGISTER id=C2901 severity=5 confidence=47 source=edr host=churn29
+UPDATE id=C2900 severity=4 status=MITIGATED
+UPDATE id=P003 severity=4 status=INVESTIGATING
+REMOVE id=P004
+ROLLBACK steps=1
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3000 severity=5 confidence=90 source=edr host=churn30
+REGISTER id=C3001 severity=4 confidence=96 source=edr host=churn30
+UPDATE id=C3000 severity=2 status=MITIGATED
+UPDATE id=C3000 severity=1 status=MITIGATED
+REMOVE id=P007
+ROLLBACK steps=1
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3100 severity=3 confidence=40 source=edr host=churn31
+REGISTER id=C3101 severity=5 confidence=65 source=edr host=churn31
+UPDATE id=C3100 severity=1 status=OPEN
+UPDATE id=C3100 severity=1 status=OPEN
+REMOVE id=C3100
+ROLLBACK steps=3
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3200 severity=1 confidence=25 source=edr host=churn32
+REGISTER id=C3201 severity=5 confidence=50 source=edr host=churn32
+UPDATE id=P004 severity=4 status=INVESTIGATING
+UPDATE id=P013 severity=3 status=INVESTIGATING
+REMOVE id=P006
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3300 severity=1 confidence=97 source=edr host=churn33
+REGISTER id=C3301 severity=5 confidence=49 source=edr host=churn33
+UPDATE id=C3300 severity=3 status=OPEN
+UPDATE id=C3300 severity=3 status=MITIGATED
+REMOVE id=P010
+ROLLBACK steps=2
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3400 severity=4 confidence=56 source=edr host=churn34
+REGISTER id=C3401 severity=4 confidence=49 source=edr host=churn34
+UPDATE id=C3400 severity=2 status=OPEN
+UPDATE id=P003 severity=5 status=OPEN
+REMOVE id=P011
+ROLLBACK steps=2
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3500 severity=3 confidence=74 source=edr host=churn35
+REGISTER id=C3501 severity=4 confidence=86 source=edr host=churn35
+UPDATE id=P000 severity=5 status=MITIGATED
+UPDATE id=P005 severity=5 status=MITIGATED
+REMOVE id=C3500
+ROLLBACK steps=2
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3600 severity=3 confidence=53 source=edr host=churn36
+REGISTER id=C3601 severity=3 confidence=51 source=edr host=churn36
+UPDATE id=C3600 severity=5 status=MITIGATED
+UPDATE id=P001 severity=5 status=OPEN
+REMOVE id=P005
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3700 severity=3 confidence=72 source=edr host=churn37
+REGISTER id=C3701 severity=1 confidence=9 source=edr host=churn37
+UPDATE id=P004 severity=1 status=OPEN
+UPDATE id=P011 severity=2 status=OPEN
+REMOVE id=P004
+ROLLBACK steps=1
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3800 severity=2 confidence=95 source=edr host=churn38
+REGISTER id=C3801 severity=3 confidence=39 source=edr host=churn38
+UPDATE id=C3800 severity=5 status=MITIGATED
+UPDATE id=P006 severity=5 status=OPEN
+REMOVE id=C3800
+ROLLBACK steps=3
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C3900 severity=4 confidence=85 source=edr host=churn39
+REGISTER id=C3901 severity=2 confidence=36 source=edr host=churn39
+UPDATE id=C3900 severity=5 status=OPEN
+UPDATE id=C3900 severity=2 status=MITIGATED
+REMOVE id=P003
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4000 severity=2 confidence=77 source=edr host=churn40
+REGISTER id=C4001 severity=5 confidence=70 source=edr host=churn40
+UPDATE id=C4000 severity=1 status=INVESTIGATING
+UPDATE id=C4000 severity=2 status=MITIGATED
+REMOVE id=C4000
+ROLLBACK steps=3
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4100 severity=5 confidence=82 source=edr host=churn41
+REGISTER id=C4101 severity=1 confidence=3 source=edr host=churn41
+UPDATE id=C4100 severity=5 status=OPEN
+UPDATE id=C4100 severity=3 status=INVESTIGATING
+REMOVE id=P017
+ROLLBACK steps=1
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4200 severity=4 confidence=34 source=edr host=churn42
+REGISTER id=C4201 severity=3 confidence=59 source=edr host=churn42
+UPDATE id=P016 severity=5 status=OPEN
+UPDATE id=P006 severity=3 status=INVESTIGATING
+REMOVE id=C4200
+ROLLBACK steps=1
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4300 severity=3 confidence=86 source=edr host=churn43
+REGISTER id=C4301 severity=5 confidence=41 source=edr host=churn43
+UPDATE id=P002 severity=3 status=OPEN
+UPDATE id=C4300 severity=4 status=MITIGATED
+REMOVE id=P003
+ROLLBACK steps=3
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4400 severity=2 confidence=36 source=edr host=churn44
+REGISTER id=C4401 severity=3 confidence=12 source=edr host=churn44
+UPDATE id=P009 severity=4 status=OPEN
+UPDATE id=P017 severity=1 status=INVESTIGATING
+REMOVE id=P018
+ROLLBACK steps=2
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4500 severity=3 confidence=36 source=edr host=churn45
+REGISTER id=C4501 severity=5 confidence=100 source=edr host=churn45
+UPDATE id=P004 severity=4 status=OPEN
+UPDATE id=P011 severity=5 status=OPEN
+REMOVE id=P005
+ROLLBACK steps=3
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4600 severity=1 confidence=30 source=edr host=churn46
+REGISTER id=C4601 severity=3 confidence=2 source=edr host=churn46
+UPDATE id=P000 severity=3 status=MITIGATED
+UPDATE id=P018 severity=4 status=INVESTIGATING
+REMOVE id=C4600
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4700 severity=1 confidence=15 source=edr host=churn47
+REGISTER id=C4701 severity=3 confidence=94 source=edr host=churn47
+UPDATE id=P019 severity=3 status=MITIGATED
+UPDATE id=P013 severity=5 status=INVESTIGATING
+REMOVE id=P002
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4800 severity=2 confidence=39 source=edr host=churn48
+REGISTER id=C4801 severity=3 confidence=89 source=edr host=churn48
+UPDATE id=C4800 severity=2 status=OPEN
+UPDATE id=C4800 severity=2 status=OPEN
+REMOVE id=P010
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C4900 severity=4 confidence=89 source=edr host=churn49
+REGISTER id=C4901 severity=4 confidence=70 source=edr host=churn49
+UPDATE id=C4900 severity=1 status=MITIGATED
+UPDATE id=C4900 severity=2 status=MITIGATED
+REMOVE id=P019
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5000 severity=5 confidence=100 source=edr host=churn50
+REGISTER id=C5001 severity=2 confidence=37 source=edr host=churn50
+UPDATE id=C5000 severity=3 status=INVESTIGATING
+UPDATE id=P000 severity=5 status=INVESTIGATING
+REMOVE id=C5000
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5100 severity=3 confidence=48 source=edr host=churn51
+REGISTER id=C5101 severity=3 confidence=21 source=edr host=churn51
+UPDATE id=C5100 severity=1 status=OPEN
+UPDATE id=C5100 severity=4 status=MITIGATED
+REMOVE id=C5100
+ROLLBACK steps=3
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5200 severity=4 confidence=38 source=edr host=churn52
+REGISTER id=C5201 severity=4 confidence=42 source=edr host=churn52
+UPDATE id=C5200 severity=2 status=INVESTIGATING
+UPDATE id=C5200 severity=4 status=OPEN
+REMOVE id=P002
+ROLLBACK steps=2
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5300 severity=4 confidence=62 source=edr host=churn53
+REGISTER id=C5301 severity=1 confidence=21 source=edr host=churn53
+UPDATE id=C5300 severity=1 status=INVESTIGATING
+UPDATE id=C5300 severity=3 status=OPEN
+REMOVE id=P015
+ROLLBACK steps=1
+FILTER severity_min=2 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5400 severity=1 confidence=78 source=edr host=churn54
+REGISTER id=C5401 severity=1 confidence=7 source=edr host=churn54
+UPDATE id=C5400 severity=5 status=INVESTIGATING
+UPDATE id=P001 severity=5 status=MITIGATED
+REMOVE id=C5400
+ROLLBACK steps=2
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5500 severity=1 confidence=85 source=edr host=churn55
+REGISTER id=C5501 severity=5 confidence=1 source=edr host=churn55
+UPDATE id=P019 severity=3 status=INVESTIGATING
+UPDATE id=P000 severity=4 status=INVESTIGATING
+REMOVE id=C5500
+ROLLBACK steps=2
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5600 severity=1 confidence=69 source=edr host=churn56
+REGISTER id=C5601 severity=1 confidence=21 source=edr host=churn56
+UPDATE id=C5600 severity=4 status=OPEN
+UPDATE id=C5600 severity=5 status=MITIGATED
+REMOVE id=P011
+ROLLBACK steps=3
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5700 severity=2 confidence=92 source=edr host=churn57
+REGISTER id=C5701 severity=3 confidence=76 source=edr host=churn57
+UPDATE id=P006 severity=1 status=MITIGATED
+UPDATE id=P013 severity=5 status=MITIGATED
+REMOVE id=P000
+ROLLBACK steps=1
+FILTER severity_min=1 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5800 severity=1 confidence=43 source=edr host=churn58
+REGISTER id=C5801 severity=1 confidence=20 source=edr host=churn58
+UPDATE id=P012 severity=4 status=OPEN
+UPDATE id=P011 severity=5 status=OPEN
+REMOVE id=C5800
+ROLLBACK steps=3
+FILTER severity_min=4 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+REGISTER id=C5900 severity=3 confidence=84 source=edr host=churn59
+REGISTER id=C5901 severity=1 confidence=46 source=edr host=churn59
+UPDATE id=P011 severity=4 status=OPEN
+UPDATE id=C5900 severity=2 status=INVESTIGATING
+REMOVE id=C5900
+ROLLBACK steps=1
+FILTER severity_min=3 sort=risk_desc limit=3
+LEADERBOARD top=3
+REPORT
+EXIT

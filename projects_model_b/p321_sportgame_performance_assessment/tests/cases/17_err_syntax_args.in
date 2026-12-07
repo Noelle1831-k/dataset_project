@@ -1,0 +1,15 @@
+REGISTER athlete=Ava sport=soccer
+REGISTER athlete=Ava sport=soccer position=x extra=y
+REGISTER athlete=Ava sport==soccer position=x
+REGISTER athlete=Ava sport=soccer position=
+REGISTER Athlete=Ava sport=soccer position=x
+LOG athlete=Ava match=M1 goals=1 assists=0 minutes=30
+UPDATE rec=R1 field=goals
+ROLLBACK
+FILTER sport=soccer min_goals=0 sort=rec
+LEADERBOARD sport=soccer metric=score
+REPORT
+REGISTER athlete=Ava sport=soccer position=forward
+LOG athlete=Ava match=M1 goals=one assists=0 minutes=30 rating=50
+LOG athlete=Ava match=M1 goals=1 assists=0 minutes=30 rating=50
+EXIT

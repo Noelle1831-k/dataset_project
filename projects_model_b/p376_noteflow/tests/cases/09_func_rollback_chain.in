@@ -1,0 +1,13 @@
+CREATE m1 title=before color=amber priority=2 words=25
+UPDATE m1 words=50
+LINK m1 m2
+CREATE m2 title=target color=rose priority=3 words=35
+LINK m1 m2
+UPDATE m2 title=changed
+ROLLBACK 1
+FILTER
+ROLLBACK 2
+FILTER
+ROLLBACK 1
+FILTER
+EXIT

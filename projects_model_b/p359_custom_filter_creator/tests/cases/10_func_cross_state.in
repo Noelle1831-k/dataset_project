@@ -1,0 +1,20 @@
+CREATE id=a1 name=A1
+SET id=a1 key=brightness value=30
+SET id=a1 key=contrast value=20
+SET id=a1 key=saturation value=10
+SET id=a1 key=effect value=sharpen
+CREATE id=b2 name=B2
+SET id=b2 key=brightness value=-30
+SET id=b2 key=contrast value=-20
+SET id=b2 key=saturation value=-10
+SET id=b2 key=effect value=blur
+APPLY id=a1 px=90
+APPLY id=b2 px=90
+APPLY id=a1 px=90
+FILTER key=applies min=1 max=3
+FILTER key=score min=6000 max=10000
+STATS
+CREATE id=a1
+SET id=a1 key=effect value=sideways
+INSPECT id=a1
+EXIT

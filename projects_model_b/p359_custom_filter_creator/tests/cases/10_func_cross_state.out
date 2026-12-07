@@ -1,0 +1,22 @@
+OK CREATE id=a1
+OK SET id=a1 key=brightness value=30
+OK SET id=a1 key=contrast value=20
+OK SET id=a1 key=saturation value=10
+OK SET id=a1 key=effect value=SHARPEN
+OK CREATE id=b2
+OK SET id=b2 key=brightness value=-30
+OK SET id=b2 key=contrast value=-20
+OK SET id=b2 key=saturation value=-10
+OK SET id=b2 key=effect value=BLUR
+APPLY id=a1 out=112 score=6620
+APPLY id=b2 out=89 score=3580
+APPLY id=a1 out=112 score=6620
+FILTER count=2
+MATCH id=a1 score=6620
+MATCH id=b2 score=3580
+FILTER count=1
+MATCH id=a1 score=6620
+STATS count=2 mean=5100 median=5100 p95=6620 min=3580 max=6620
+ERR EXISTS
+ERR BAD_VALUE
+INSPECT id=a1 name=A1 brightness=30 contrast=20 saturation=10 effect=SHARPEN score=6620 applies=2

@@ -1,0 +1,19 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK REGISTER athlete=Noah sport=soccer position=midfield
+OK REGISTER athlete=Mia sport=soccer position=defender
+OK REGISTER athlete=Zoe sport=basketball position=guard
+OK LOG rec=R1 athlete=Ava match=M1
+OK LOG rec=R2 athlete=Noah match=M2
+OK LOG rec=R3 athlete=Mia match=M3
+OK LOG rec=R4 athlete=Zoe match=B1
+OK FILTER count=2
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=2 assists=1 minutes=75 rating=70
+ROW rec=R2 athlete=Noah match=M2 sport=soccer goals=2 assists=0 minutes=61 rating=90
+OK FILTER count=2
+ROW rec=R2 athlete=Noah match=M2 sport=soccer goals=2 assists=0 minutes=61 rating=90
+ROW rec=R3 athlete=Mia match=M3 sport=soccer goals=1 assists=2 minutes=88 rating=88
+OK FILTER count=3
+ROW rec=R3 athlete=Mia match=M3 sport=soccer goals=1 assists=2 minutes=88 rating=88
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=2 assists=1 minutes=75 rating=70
+ROW rec=R2 athlete=Noah match=M2 sport=soccer goals=2 assists=0 minutes=61 rating=90
+OK FILTER count=0

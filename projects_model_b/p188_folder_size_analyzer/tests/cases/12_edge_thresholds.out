@@ -1,0 +1,17 @@
+OK REGISTER id=under size=1048575 files=10 total=1
+OK REGISTER id=exact size=1048576 files=11 total=2
+OK REGISTER id=over size=1048577 files=12 total=3
+OK FILTER matched=1
+F id=exact size=1048576 files=11 parent=ROOT
+OK FILTER matched=2
+F id=over size=1048577 files=12 parent=ROOT
+F id=exact size=1048576 files=11 parent=ROOT
+OK FILTER matched=1
+F id=under size=1048575 files=10 parent=ROOT
+OK LEADERBOARD k=1 returned=1
+L rank=1 id=over size=1048577 files=12 share_bp=3333
+OK LEADERBOARD k=2 returned=2
+L rank=1 id=over size=1048577 files=12 share_bp=3333
+L rank=2 id=exact size=1048576 files=11 share_bp=3333
+OK REPORT count=3 bytes=3145728 files=33 mean_bytes=1048576 median_bytes=1048576 max_id=over max_bytes=1048577 big=2
+OK ROLLBACK reverted=1 journal=2

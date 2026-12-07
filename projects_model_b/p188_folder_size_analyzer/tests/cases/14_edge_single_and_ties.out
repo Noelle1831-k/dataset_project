@@ -1,0 +1,16 @@
+OK REGISTER id=only size=7 files=3 total=1
+OK REPORT count=1 bytes=7 files=3 mean_bytes=7 median_bytes=7 max_id=only max_bytes=7 big=0
+OK LEADERBOARD k=10 returned=1
+L rank=1 id=only size=7 files=3 share_bp=10000
+OK INSPECT id=only size=7 files=3 parent=ROOT children=0 child_bytes=0 depth=0
+OK REGISTER id=dup_a size=7 files=3 total=2
+OK REGISTER id=dup_b size=7 files=3 total=3
+OK LEADERBOARD k=3 returned=3
+L rank=1 id=dup_a size=7 files=3 share_bp=3333
+L rank=2 id=dup_b size=7 files=3 share_bp=3333
+L rank=3 id=only size=7 files=3 share_bp=3333
+OK REPORT count=3 bytes=21 files=9 mean_bytes=7 median_bytes=7 max_id=dup_a max_bytes=7 big=0
+OK FILTER matched=3
+F id=dup_a size=7 files=3 parent=ROOT
+F id=dup_b size=7 files=3 parent=ROOT
+F id=only size=7 files=3 parent=ROOT

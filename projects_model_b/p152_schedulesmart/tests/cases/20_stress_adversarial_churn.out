@@ -1,0 +1,461 @@
+OK REGISTER id=c00_0
+OK REGISTER id=c00_1
+OK REGISTER id=c00_2
+OK UPDATE id=c00_0
+OK REMOVE id=c00_1
+OK ROLLBACK steps=3 restored=2
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+COUNT n=2
+PLAN day=1 used=38 tasks=c00_1,c00_0
+SUMMARY scheduled=2 unscheduled=0 days_used=1 utilization=4086
+ERR NOT_FOUND
+OK REGISTER id=c01_0
+OK REGISTER id=c01_1
+OK REGISTER id=c01_2
+OK UPDATE id=c01_0
+OK REMOVE id=c01_1
+OK ROLLBACK steps=2 restored=5
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+COUNT n=2
+PLAN day=2 used=30 tasks=c01_0,c00_1,c01_2
+SUMMARY scheduled=3 unscheduled=2 days_used=1 utilization=3703
+TASK id=c01_2 name=Churn2 duration=19 priority=39 deadline=6
+OK REGISTER id=c02_0
+OK REGISTER id=c02_1
+OK REGISTER id=c02_2
+OK UPDATE id=c02_0
+OK REMOVE id=c02_1
+OK ROLLBACK steps=2 restored=8
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c02_2 name=Churn2 duration=44 priority=8 deadline=0
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+COUNT n=3
+PLAN day=0 used=44 tasks=c02_1,c01_0,c00_1,c01_2,c01_1
+PLAN day=1 used=31 tasks=c00_0
+PLAN day=2 used=50 tasks=c02_0
+SUMMARY scheduled=7 unscheduled=1 days_used=3 utilization=8333
+TASK id=c02_2 name=Churn2 duration=44 priority=8 deadline=0
+OK REGISTER id=c03_0
+OK REGISTER id=c03_1
+OK REGISTER id=c03_2
+OK UPDATE id=c03_0
+OK REMOVE id=c03_1
+OK ROLLBACK steps=2 restored=11
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+COUNT n=3
+PLAN day=0 used=61 tasks=c03_2,c02_1,c01_0,c00_1,c03_1,c01_1
+PLAN day=1 used=50 tasks=c00_0,c01_2
+SUMMARY scheduled=8 unscheduled=3 days_used=2 utilization=8161
+TASK id=c03_2 name=Churn2 duration=28 priority=97 deadline=8
+OK REGISTER id=c04_0
+OK REGISTER id=c04_1
+OK REGISTER id=c04_2
+OK UPDATE id=c04_0
+OK REMOVE id=c04_1
+OK ROLLBACK steps=2 restored=14
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+COUNT n=2
+PLAN day=0 used=32 tasks=c03_2,c01_0
+PLAN day=1 used=27 tasks=c02_1,c00_1,c04_1
+PLAN day=2 used=27 tasks=c03_1,c01_2
+SUMMARY scheduled=7 unscheduled=7 days_used=3 utilization=8686
+TASK id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+OK REGISTER id=c05_0
+OK REGISTER id=c05_1
+OK REGISTER id=c05_2
+OK UPDATE id=c05_0
+OK REMOVE id=c05_1
+OK ROLLBACK steps=2 restored=17
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+ROW id=c05_1 name=Churn1 duration=10 priority=29 deadline=0
+COUNT n=3
+PLAN day=0 used=69 tasks=c03_2,c02_1,c01_0,c04_2
+SUMMARY scheduled=4 unscheduled=13 days_used=1 utilization=9583
+TASK id=c05_2 name=Churn2 duration=10 priority=34 deadline=5
+OK REGISTER id=c06_0
+OK REGISTER id=c06_1
+OK REGISTER id=c06_2
+OK UPDATE id=c06_0
+OK REMOVE id=c06_1
+OK ROLLBACK steps=3 restored=19
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+COUNT n=3
+PLAN day=2 used=61 tasks=c03_2,c02_1,c01_0,c06_1
+PLAN day=3 used=59 tasks=c00_1,c04_0,c04_1,c06_0
+PLAN day=4 used=37 tasks=c03_1,c01_2,c05_2
+PLAN day=5 used=47 tasks=c05_0
+SUMMARY scheduled=12 unscheduled=7 days_used=4 utilization=8225
+ERR NOT_FOUND
+OK REGISTER id=c07_0
+OK REGISTER id=c07_1
+OK REGISTER id=c07_2
+OK UPDATE id=c07_0
+OK REMOVE id=c07_1
+OK ROLLBACK steps=1 restored=22
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+COUNT n=3
+PLAN day=0 used=52 tasks=c03_2,c02_1,c01_0,c00_1,c06_0
+SUMMARY scheduled=5 unscheduled=17 days_used=1 utilization=9629
+TASK id=c07_2 name=Churn2 duration=4 priority=15 deadline=4
+OK REGISTER id=c08_0
+OK REGISTER id=c08_1
+OK REGISTER id=c08_2
+OK UPDATE id=c08_0
+OK REMOVE id=c08_1
+OK ROLLBACK steps=1 restored=25
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+COUNT n=3
+PLAN day=2 used=24 tasks=c02_1,c01_0,c00_1,c06_0
+SUMMARY scheduled=4 unscheduled=21 days_used=1 utilization=10000
+TASK id=c08_2 name=Churn2 duration=13 priority=76 deadline=3
+OK REGISTER id=c09_0
+OK REGISTER id=c09_1
+OK REGISTER id=c09_2
+OK UPDATE id=c09_0
+OK REMOVE id=c09_1
+OK ROLLBACK steps=1 restored=28
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+COUNT n=3
+PLAN day=0 used=101 tasks=c08_0,c03_2,c02_1,c01_0,c04_2,c06_0
+PLAN day=1 used=101 tasks=c06_1,c08_2,c00_1,c00_0,c04_1,c08_1,c03_1
+PLAN day=2 used=99 tasks=c04_0,c09_1,c05_2,c07_2
+PLAN day=3 used=96 tasks=c01_2,c02_0,c07_0
+PLAN day=4 used=83 tasks=c05_0,c09_2
+SUMMARY scheduled=22 unscheduled=6 days_used=5 utilization=9320
+TASK id=c09_2 name=Churn2 duration=36 priority=12 deadline=6
+OK REGISTER id=c10_0
+OK REGISTER id=c10_1
+OK REGISTER id=c10_2
+OK UPDATE id=c10_0
+OK REMOVE id=c10_1
+OK ROLLBACK steps=2 restored=31
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+COUNT n=3
+PLAN day=1 used=114 tasks=c08_0,c03_2,c02_1,c01_0,c06_1,c10_1,c08_2,c06_0
+PLAN day=2 used=114 tasks=c00_1,c04_0,c04_1,c08_1,c09_1
+PLAN day=3 used=114 tasks=c03_1,c01_2,c05_2,c02_0,c07_0
+PLAN day=4 used=116 tasks=c07_2,c05_0,c09_2,c07_1
+SUMMARY scheduled=22 unscheduled=9 days_used=4 utilization=9870
+TASK id=c10_2 name=Churn2 duration=25 priority=10 deadline=3
+OK REGISTER id=c11_0
+OK REGISTER id=c11_1
+OK REGISTER id=c11_2
+OK UPDATE id=c11_0
+OK REMOVE id=c11_1
+OK ROLLBACK steps=1 restored=34
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+COUNT n=3
+PLAN day=0 used=114 tasks=c08_0,c03_2,c02_1,c01_0,c04_2,c11_0,c11_2
+PLAN day=1 used=113 tasks=c06_1,c10_1,c08_2,c00_1,c00_0,c04_1,c08_1,c03_1,c06_0
+PLAN day=2 used=114 tasks=c04_0,c09_1,c01_2,c05_2
+SUMMARY scheduled=20 unscheduled=14 days_used=3 utilization=9970
+TASK id=c11_2 name=Churn2 duration=6 priority=65 deadline=5
+OK REGISTER id=c12_0
+OK REGISTER id=c12_1
+OK REGISTER id=c12_2
+OK UPDATE id=c12_0
+OK REMOVE id=c12_1
+OK ROLLBACK steps=2 restored=37
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+COUNT n=3
+PLAN day=1 used=87 tasks=c08_0,c03_2,c02_1,c01_0,c11_0,c00_1
+SUMMARY scheduled=6 unscheduled=31 days_used=1 utilization=10000
+TASK id=c12_2 name=Churn2 duration=17 priority=39 deadline=5
+OK REGISTER id=c13_0
+OK REGISTER id=c13_1
+OK REGISTER id=c13_2
+OK UPDATE id=c13_0
+OK REMOVE id=c13_1
+OK ROLLBACK steps=3 restored=39
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+COUNT n=3
+PLAN day=2 used=87 tasks=c03_2,c02_1,c01_0,c06_1,c11_0,c10_1,c00_1
+PLAN day=3 used=86 tasks=c13_1,c08_2,c11_2,c04_1,c08_1
+PLAN day=4 used=85 tasks=c04_0,c09_1
+SUMMARY scheduled=14 unscheduled=25 days_used=3 utilization=9885
+ERR NOT_FOUND
+OK REGISTER id=c14_0
+OK REGISTER id=c14_1
+OK REGISTER id=c14_2
+OK UPDATE id=c14_0
+OK REMOVE id=c14_1
+OK ROLLBACK steps=2 restored=42
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+COUNT n=3
+PLAN day=2 used=86 tasks=c03_2,c02_1,c01_0,c06_1,c11_0,c10_1,c11_2
+PLAN day=3 used=85 tasks=c14_1,c13_1,c08_2,c00_1
+PLAN day=4 used=86 tasks=c04_0,c04_1,c12_0,c03_1,c06_0,c07_2
+PLAN day=5 used=77 tasks=c12_2,c01_2,c05_2,c14_2,c10_0
+SUMMARY scheduled=22 unscheduled=20 days_used=4 utilization=9709
+TASK id=c14_2 name=Churn2 duration=25 priority=27 deadline=8
+OK REGISTER id=c15_0
+OK REGISTER id=c15_1
+OK REGISTER id=c15_2
+OK UPDATE id=c15_0
+OK REMOVE id=c15_1
+OK ROLLBACK steps=3 restored=44
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c05_1 name=Churn1 duration=10 priority=29 deadline=0
+COUNT n=3
+PLAN day=2 used=60 tasks=c03_2,c02_1,c01_0,c11_0,c10_1
+PLAN day=3 used=60 tasks=c06_1,c14_1,c08_2,c00_1
+SUMMARY scheduled=9 unscheduled=35 days_used=2 utilization=10000
+ERR NOT_FOUND
+OK REGISTER id=c16_0
+OK REGISTER id=c16_1
+OK REGISTER id=c16_2
+OK UPDATE id=c16_0
+OK REMOVE id=c16_1
+OK ROLLBACK steps=3 restored=46
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+COUNT n=3
+PLAN day=1 used=73 tasks=c08_0,c03_2,c02_1,c01_0,c06_0
+PLAN day=2 used=72 tasks=c06_1,c11_0,c14_1,c10_1,c08_2
+SUMMARY scheduled=10 unscheduled=36 days_used=2 utilization=9797
+ERR NOT_FOUND
+OK REGISTER id=c17_0
+OK REGISTER id=c17_1
+OK REGISTER id=c17_2
+OK UPDATE id=c17_0
+OK REMOVE id=c17_1
+OK ROLLBACK steps=1 restored=49
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+ROW id=c11_2 name=Churn2 duration=6 priority=65 deadline=5
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+COUNT n=3
+PLAN day=0 used=32 tasks=c08_0,c01_0
+PLAN day=1 used=32 tasks=c03_2,c06_0
+PLAN day=2 used=29 tasks=c02_1,c06_1
+PLAN day=3 used=31 tasks=c11_0,c14_1
+SUMMARY scheduled=8 unscheduled=41 days_used=4 utilization=9687
+TASK id=c17_2 name=Churn2 duration=47 priority=87 deadline=1
+OK REGISTER id=c18_0
+OK REGISTER id=c18_1
+OK REGISTER id=c18_2
+OK UPDATE id=c18_0
+OK REMOVE id=c18_1
+OK ROLLBACK steps=3 restored=51
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+COUNT n=3
+PLAN day=0 used=88 tasks=c08_0,c03_2,c02_1,c01_0,c11_0,c10_1
+PLAN day=1 used=87 tasks=c17_0,c06_1,c18_1
+SUMMARY scheduled=9 unscheduled=42 days_used=2 utilization=9943
+ERR NOT_FOUND
+OK REGISTER id=c19_0
+OK REGISTER id=c19_1
+OK REGISTER id=c19_2
+OK UPDATE id=c19_0
+OK REMOVE id=c19_1
+OK ROLLBACK steps=1 restored=54
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+COUNT n=3
+PLAN day=0 used=65 tasks=c08_0,c03_2,c02_1
+SUMMARY scheduled=3 unscheduled=51 days_used=1 utilization=10000
+TASK id=c19_2 name=Churn2 duration=27 priority=13 deadline=6
+OK REGISTER id=c20_0
+OK REGISTER id=c20_1
+OK REGISTER id=c20_2
+OK UPDATE id=c20_0
+OK REMOVE id=c20_1
+OK ROLLBACK steps=1 restored=57
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c03_2 name=Churn2 duration=28 priority=97 deadline=8
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+COUNT n=3
+PLAN day=0 used=60 tasks=c08_0,c03_2,c01_0
+SUMMARY scheduled=3 unscheduled=54 days_used=1 utilization=9677
+TASK id=c20_2 name=Churn2 duration=20 priority=45 deadline=3
+OK REGISTER id=c21_0
+OK REGISTER id=c21_1
+OK REGISTER id=c21_2
+OK UPDATE id=c21_0
+OK REMOVE id=c21_1
+OK ROLLBACK steps=2 restored=60
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+ROW id=c11_2 name=Churn2 duration=6 priority=65 deadline=5
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+COUNT n=3
+PLAN day=2 used=80 tasks=c03_2,c02_1,c01_0,c06_1,c11_0,c10_1
+PLAN day=3 used=82 tasks=c17_0,c14_1,c08_2
+PLAN day=4 used=82 tasks=c18_1,c13_1,c21_0,c11_2,c06_0
+PLAN day=5 used=78 tasks=c04_0,c04_1,c12_0,c03_1
+SUMMARY scheduled=18 unscheduled=42 days_used=4 utilization=9698
+TASK id=c21_2 name=Churn2 duration=23 priority=20 deadline=3
+OK REGISTER id=c22_0
+OK REGISTER id=c22_1
+OK REGISTER id=c22_2
+OK UPDATE id=c22_0
+OK REMOVE id=c22_1
+OK ROLLBACK steps=3 restored=62
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+ROW id=c08_1 name=Churn1 duration=11 priority=46 deadline=3
+COUNT n=3
+PLAN day=1 used=65 tasks=c08_0,c03_2,c02_1
+PLAN day=2 used=64 tasks=c17_0,c01_0,c11_0
+SUMMARY scheduled=6 unscheduled=56 days_used=2 utilization=9923
+ERR NOT_FOUND
+OK REGISTER id=c23_0
+OK REGISTER id=c23_1
+OK REGISTER id=c23_2
+OK UPDATE id=c23_0
+OK REMOVE id=c23_1
+OK ROLLBACK steps=3 restored=64
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+COUNT n=3
+PLAN day=1 used=64 tasks=c08_0,c03_2,c01_0,c06_0
+SUMMARY scheduled=4 unscheduled=60 days_used=1 utilization=10000
+ERR NOT_FOUND
+OK REGISTER id=c24_0
+OK REGISTER id=c24_1
+OK REGISTER id=c24_2
+OK UPDATE id=c24_0
+OK REMOVE id=c24_1
+OK ROLLBACK steps=2 restored=67
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c17_2 name=Churn2 duration=47 priority=87 deadline=1
+COUNT n=3
+PLAN day=2 used=84 tasks=c03_2,c02_1,c01_0,c06_1,c11_0,c10_1,c06_0
+PLAN day=3 used=82 tasks=c17_0,c14_1,c08_2
+SUMMARY scheduled=10 unscheduled=57 days_used=2 utilization=9880
+TASK id=c24_2 name=Churn2 duration=48 priority=45 deadline=3
+OK REGISTER id=c25_0
+OK REGISTER id=c25_1
+OK REGISTER id=c25_2
+OK UPDATE id=c25_0
+OK REMOVE id=c25_1
+OK ROLLBACK steps=3 restored=69
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c05_1 name=Churn1 duration=10 priority=29 deadline=0
+COUNT n=3
+PLAN day=1 used=24 tasks=c02_1,c01_0,c11_0
+PLAN day=2 used=24 tasks=c06_1,c06_0
+PLAN day=3 used=24 tasks=c14_1,c07_2
+PLAN day=4 used=24 tasks=c18_1,c11_2
+PLAN day=5 used=23 tasks=c10_1,c21_0,c10_0
+SUMMARY scheduled=12 unscheduled=57 days_used=5 utilization=9916
+ERR NOT_FOUND
+OK REGISTER id=c26_0
+OK REGISTER id=c26_1
+OK REGISTER id=c26_2
+OK UPDATE id=c26_0
+OK REMOVE id=c26_1
+OK ROLLBACK steps=3 restored=71
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+ROW id=c17_0 name=Churn0 duration=49 priority=94 deadline=4
+COUNT n=3
+PLAN day=1 used=56 tasks=c08_0,c03_2
+PLAN day=2 used=58 tasks=c02_1,c17_0
+SUMMARY scheduled=4 unscheduled=67 days_used=2 utilization=9827
+ERR NOT_FOUND
+OK REGISTER id=c27_0
+OK REGISTER id=c27_1
+OK REGISTER id=c27_2
+OK UPDATE id=c27_0
+OK REMOVE id=c27_1
+OK ROLLBACK steps=1 restored=74
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c15_0 name=Churn0 duration=50 priority=50 deadline=0
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+COUNT n=3
+PLAN day=0 used=46 tasks=c08_0,c02_1,c01_0,c27_0
+SUMMARY scheduled=4 unscheduled=70 days_used=1 utilization=10000
+TASK id=c27_2 name=Churn2 duration=26 priority=29 deadline=4
+OK REGISTER id=c28_0
+OK REGISTER id=c28_1
+OK REGISTER id=c28_2
+OK UPDATE id=c28_0
+OK REMOVE id=c28_1
+OK ROLLBACK steps=2 restored=77
+ROW id=c08_0 name=Churn0 duration=28 priority=100 deadline=1
+ROW id=c02_1 name=Churn1 duration=9 priority=94 deadline=2
+ROW id=c17_0 name=Churn0 duration=49 priority=94 deadline=4
+COUNT n=3
+PLAN day=1 used=28 tasks=c08_0
+PLAN day=2 used=28 tasks=c03_2
+SUMMARY scheduled=2 unscheduled=75 days_used=2 utilization=10000
+TASK id=c28_2 name=Churn2 duration=13 priority=8 deadline=2
+OK REGISTER id=c29_0
+OK REGISTER id=c29_1
+OK REGISTER id=c29_2
+OK UPDATE id=c29_0
+OK REMOVE id=c29_1
+OK ROLLBACK steps=2 restored=80
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+ROW id=c00_1 name=Churn1 duration=7 priority=73 deadline=3
+ROW id=c01_0 name=Churn0 duration=4 priority=94 deadline=6
+COUNT n=3
+PLAN day=1 used=65 tasks=c08_0,c03_2,c28_1
+PLAN day=2 used=62 tasks=c02_1,c17_0,c01_0
+PLAN day=3 used=65 tasks=c06_1,c11_0,c14_1,c10_1,c11_2
+PLAN day=4 used=63 tasks=c18_1,c13_1
+SUMMARY scheduled=13 unscheduled=67 days_used=4 utilization=9807
+TASK id=c29_2 name=Churn2 duration=48 priority=31 deadline=5
+OK REGISTER id=c30_0
+OK REGISTER id=c30_1
+OK REGISTER id=c30_2
+OK UPDATE id=c30_0
+OK REMOVE id=c30_1
+OK ROLLBACK steps=3 restored=82
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c15_0 name=Churn0 duration=50 priority=50 deadline=0
+ROW id=c00_0 name=Churn0 duration=31 priority=72 deadline=1
+COUNT n=3
+PLAN day=0 used=41 tasks=c08_0,c28_1,c01_0
+PLAN day=1 used=41 tasks=c03_2,c02_1,c06_0
+PLAN day=2 used=39 tasks=c06_1,c11_0,c10_1
+PLAN day=3 used=38 tasks=c14_1,c18_1
+PLAN day=4 used=41 tasks=c21_0,c19_0,c23_0,c27_0
+SUMMARY scheduled=15 unscheduled=67 days_used=5 utilization=9756
+ERR NOT_FOUND
+OK REGISTER id=c31_0
+OK REGISTER id=c31_1
+OK REGISTER id=c31_2
+OK UPDATE id=c31_0
+OK REMOVE id=c31_1
+OK ROLLBACK steps=3 restored=84
+ROW id=c01_1 name=Churn1 duration=5 priority=19 deadline=0
+ROW id=c04_2 name=Churn2 duration=28 priority=91 deadline=0
+ROW id=c05_1 name=Churn1 duration=10 priority=29 deadline=0
+COUNT n=3
+PLAN day=0 used=104 tasks=c08_0,c03_2,c28_1,c02_1,c01_0,c19_1,c11_0
+PLAN day=1 used=107 tasks=c17_0,c06_1,c14_1,c18_1
+SUMMARY scheduled=11 unscheduled=73 days_used=2 utilization=9859
+ERR NOT_FOUND
+REPORT total=84 mean_duration=25 median_duration=24 mean_priority=46 p90_priority=91 high_priority=15

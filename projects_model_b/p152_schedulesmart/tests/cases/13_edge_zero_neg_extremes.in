@@ -1,0 +1,11 @@
+REGISTER id=n1 name=Minimal duration=1 priority=0 deadline=0
+UPDATE id=n1 duration=100000 priority=100 deadline=1000000
+REGISTER id=n2 name=Large duration=100000 priority=100 deadline=1000000
+FILTER min_priority=100 max_deadline=1000000 sort=duration
+SCHEDULE start=0 days=1 capacity=100000
+UPDATE id=n2 duration=-1
+UPDATE id=n1 priority=101
+UPDATE id=n1 deadline=-5
+REGISTER id=n3 name=Bad duration=0 priority=0 deadline=0
+INSPECT id=n1
+EXIT

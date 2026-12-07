@@ -1,0 +1,11 @@
+REGISTER id=r1 name=One duration=10 priority=20 deadline=1
+REGISTER id=r2 name=Two duration=20 priority=40 deadline=2
+REGISTER id=r3 name=Three duration=30 priority=60 deadline=3
+REMOVE id=r2
+ROLLBACK steps=1
+INSPECT id=r2
+REMOVE id=r1
+REMOVE id=r3
+ROLLBACK steps=2
+FILTER sort=id
+EXIT

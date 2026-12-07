@@ -1,0 +1,10 @@
+IMPORT id=tiny kind=image dur=1
+IMPORT id=long kind=video dur=3600000
+PLACE asset=tiny at=0 in=0 out=1
+PLACE asset=long at=3600000 in=0 out=3600000
+MODIFY id=c1 effect=blur strength=1 gain=-1000
+MODIFY id=c2 effect=sharpen strength=100 gain=1000
+FILTER min=1 max=1 sort=dur order=asc
+FILTER effect=blur strength=1 limit=1
+REPORT top=1
+EXIT

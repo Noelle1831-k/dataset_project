@@ -1,0 +1,20 @@
+CREATE id=keep name=Keep
+SET id=keep key=brightness value=5
+SET id=keep key=contrast value=5
+SET id=keep key=saturation value=5
+SET id=keep key=effect value=none
+CREATE id=drop name=Drop
+SET id=drop key=brightness value=-5
+SET id=drop key=contrast value=-5
+SET id=drop key=saturation value=-5
+SET id=drop key=effect value=blur
+REMOVE id=drop
+STATS
+REMOVE id=drop
+ROLLBACK steps=1
+INSPECT id=drop
+REMOVE id=drop
+RANK n=5
+ROLLBACK steps=2
+RANK n=5
+EXIT

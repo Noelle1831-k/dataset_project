@@ -1,0 +1,10 @@
+REGISTER id=a name=Design duration=90 priority=80 deadline=4
+REGISTER id=b name=Review duration=40 priority=60 deadline=2
+REGISTER id=c name=Ship duration=25 priority=100 deadline=1
+SCHEDULE start=0 days=4 capacity=120
+UPDATE id=b priority=90 deadline=3
+FILTER min_priority=90 sort=deadline limit=2
+REMOVE id=a
+ROLLBACK steps=1
+REPORT
+QUIT

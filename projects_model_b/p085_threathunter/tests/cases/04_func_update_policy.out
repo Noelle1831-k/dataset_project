@@ -1,0 +1,14 @@
+OK REGISTER id=B1 risk=430 status=OPEN total=1
+OK REGISTER id=B2 risk=1080 status=OPEN total=2
+OK UPDATE id=B1 risk=1030 status=OPEN total=2
+OK UPDATE id=B1 risk=1090 status=INVESTIGATING total=2
+OK UPDATE id=B2 risk=1080 status=CLOSED total=2
+THREAT id=B1 severity=5 confidence=90 status=INVESTIGATING source=ids host=web07 risk=1090
+FILTER count=2
+THREAT id=B1 severity=5 confidence=90 status=INVESTIGATING source=ids host=web07 risk=1090
+THREAT id=B2 severity=5 confidence=80 status=CLOSED source=proxy host=edge09 risk=1080
+THREAT id=B2 severity=5 confidence=80 status=CLOSED source=proxy host=edge09 risk=1080
+LEADERBOARD count=2
+RANK 1 id=B1 risk=1090 severity=5 confidence=90
+RANK 2 id=B2 risk=1080 severity=5 confidence=80
+REPORT total=2 open=0 investigating=1 mitigated=0 closed=1 avg_confidence=85 median_confidence=85 p90_confidence=80 total_risk=2170 max_risk=1090

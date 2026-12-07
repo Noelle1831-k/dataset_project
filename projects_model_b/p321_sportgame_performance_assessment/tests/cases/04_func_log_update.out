@@ -1,0 +1,17 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK REGISTER athlete=Noah sport=soccer position=midfield
+OK LOG rec=R1 athlete=Ava match=M1
+OK LOG rec=R2 athlete=Ava match=M2
+OK LOG rec=R3 athlete=Noah match=M1
+ERR DUP_MATCH
+OK UPDATE rec=R1 field=goals value=3
+OK UPDATE rec=R1 field=assists value=0
+OK UPDATE rec=R1 field=minutes value=80
+OK UPDATE rec=R2 field=rating value=88
+OK REPORT athlete=Ava games=2
+SUMMARY goals=3 assists=2 minutes=140 score=2280
+METRIC rating mean=86 median=86 p90=84 best=88
+METRIC impact mean=1140 median=1140 p90=1060 best=1220
+FLAG outliers=0
+OK FILTER count=1
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=3 assists=0 minutes=80 rating=84

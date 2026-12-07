@@ -1,0 +1,17 @@
+OK REGISTER id=e1
+OK REGISTER id=e2
+OK REGISTER id=e3
+ROW id=e2 name=Hundred duration=10 priority=100 deadline=0
+ROW id=e1 name=Zero duration=10 priority=0 deadline=0
+COUNT n=2
+ROW id=e2 name=Hundred duration=10 priority=100 deadline=0
+COUNT n=1
+ROW id=e2 name=Hundred duration=10 priority=100 deadline=0
+ROW id=e3 name=Bound duration=10 priority=99 deadline=1
+COUNT n=2
+PLAN day=0 used=10 tasks=e2
+PLAN day=1 used=10 tasks=e3
+SUMMARY scheduled=2 unscheduled=1 days_used=2 utilization=10000
+SUMMARY scheduled=0 unscheduled=3 days_used=0 utilization=0
+OK UPDATE id=e3
+REPORT total=3 mean_duration=10 median_duration=10 mean_priority=66 p90_priority=100 high_priority=2

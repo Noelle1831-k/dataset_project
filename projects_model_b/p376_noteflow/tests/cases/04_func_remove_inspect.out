@@ -1,0 +1,11 @@
+OK CREATE keep
+OK CREATE drop
+OK LINK keep drop
+RESULT count=2 avg_words=35 median_words=10 p90_words=60
+NOTE id=keep title=keeper color=blue priority=3 words=60 score=685 out=1 in=0
+NOTE id=drop title=dropped color=amber priority=1 words=10 score=220 out=0 in=1
+OK REMOVE drop
+RESULT count=1 avg_words=60 median_words=60 p90_words=60
+NOTE id=keep title=keeper color=blue priority=3 words=60 score=660 out=0 in=0
+OK INSPECT id=keep title=keeper color=blue priority=3 words=60 score=660 out=0 in=0 rank=1 pct=100
+ERR NOT_FOUND

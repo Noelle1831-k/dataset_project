@@ -1,0 +1,20 @@
+REGISTER id=j00 size=100 files=1
+REGISTER id=j01 size=107 files=2 parent=j00
+REGISTER id=j02 size=114 files=3 parent=j00
+REGISTER id=j03 size=121 files=4 parent=j00
+REGISTER id=j04 size=128 files=5 parent=j00
+REGISTER id=j05 size=135 files=6 parent=j00
+REGISTER id=j06 size=142 files=7 parent=j00
+REGISTER id=j07 size=149 files=8 parent=j00
+REGISTER id=j08 size=156 files=9 parent=j00
+UPDATE id=j03 size=777 files=9
+UPDATE id=j04 size=888 files=8
+UPDATE id=j05 size=999 files=7
+REMOVE id=j08
+REPORT
+ROLLBACK n=4
+FILTER parent=j00
+LEADERBOARD k=5
+REPORT
+ROLLBACK n=1
+REPORT

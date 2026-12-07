@@ -1,0 +1,17 @@
+CREATE id=rec
+SET id=rec key=brightness value=101
+SET id=rec key=contrast value=-101
+SET id=rec key=effect value=vintage
+SET id=rec key=brightness value=50
+APPLY id=rec px=300
+APPLY id=rec px=100
+INSPECT id=rec
+ROLLBACK steps=1
+INSPECT id=rec
+REMOVE id=rec
+RANK n=1
+CREATE id=rec
+SET id=rec key=saturation value=-50
+STATS
+FILTER key=score min=9000 max=100
+EXIT

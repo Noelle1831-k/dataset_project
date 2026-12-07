@@ -1,0 +1,23 @@
+OK CREATE id=warm
+OK SET id=warm key=brightness value=20
+OK SET id=warm key=contrast value=10
+OK SET id=warm key=saturation value=5
+OK SET id=warm key=effect value=SHARPEN
+OK CREATE id=cool
+OK SET id=cool key=brightness value=-20
+OK SET id=cool key=contrast value=5
+OK SET id=cool key=saturation value=-30
+OK SET id=cool key=effect value=BLUR
+OK CREATE id=flat
+APPLY id=warm out=18 score=6210
+APPLY id=cool out=172 score=3915
+FILTER count=3
+MATCH id=cool score=3915
+MATCH id=flat score=5000
+MATCH id=warm score=6210
+RANK count=2
+RANK 1 id=warm score=6210
+RANK 2 id=flat score=5000
+STATS count=3 mean=5041 median=5000 p95=6210 min=3915 max=6210
+OK ROLLBACK steps=1
+INSPECT id=flat name=Flat brightness=0 contrast=0 saturation=0 effect=NONE score=5000 applies=0

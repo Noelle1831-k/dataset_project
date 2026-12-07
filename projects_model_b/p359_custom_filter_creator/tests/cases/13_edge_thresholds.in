@@ -1,0 +1,18 @@
+CREATE id=t1
+SET id=t1 key=brightness value=-100
+SET id=t1 key=contrast value=100
+SET id=t1 key=saturation value=100
+INSPECT id=t1
+SET id=t1 key=brightness value=-101
+SET id=t1 key=contrast value=101
+APPLY id=t1 px=255
+APPLY id=t1 px=256
+APPLY id=t1 px=-1
+CREATE id=t2
+SET id=t2 key=brightness value=100
+SET id=t2 key=contrast value=-100
+SET id=t2 key=saturation value=-100
+APPLY id=t2 px=0
+INSPECT id=t2
+FILTER key=score min=0 max=10000
+EXIT

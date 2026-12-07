@@ -1,0 +1,22 @@
+OK CREATE id=keep
+OK SET id=keep key=brightness value=5
+OK SET id=keep key=contrast value=5
+OK SET id=keep key=saturation value=5
+OK SET id=keep key=effect value=NONE
+OK CREATE id=drop
+OK SET id=drop key=brightness value=-5
+OK SET id=drop key=contrast value=-5
+OK SET id=drop key=saturation value=-5
+OK SET id=drop key=effect value=BLUR
+OK REMOVE id=drop
+STATS count=1 mean=5235 median=5235 p95=5235 min=5235 max=5235
+ERR NOT_FOUND
+OK ROLLBACK steps=1
+INSPECT id=drop name=Drop brightness=-5 contrast=-5 saturation=-5 effect=BLUR score=4365 applies=0
+OK REMOVE id=drop
+RANK count=1
+RANK 1 id=keep score=5235
+OK ROLLBACK steps=2
+RANK count=2
+RANK 1 id=keep score=5235
+RANK 2 id=drop score=4765

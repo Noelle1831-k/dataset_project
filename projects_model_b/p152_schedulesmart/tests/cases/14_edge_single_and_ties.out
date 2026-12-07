@@ -1,0 +1,17 @@
+OK REGISTER id=one
+REPORT total=1 mean_duration=7 median_duration=7 mean_priority=33 p90_priority=33 high_priority=0
+ROW id=one name=Solo duration=7 priority=33 deadline=2
+COUNT n=1
+TASK id=one name=Solo duration=7 priority=33 deadline=2
+PLAN day=0 used=7 tasks=one
+SUMMARY scheduled=1 unscheduled=0 days_used=1 utilization=10000
+OK REGISTER id=tie1
+OK REGISTER id=tie2
+ROW id=one name=Solo duration=7 priority=33 deadline=2
+ROW id=tie1 name=Tie duration=7 priority=33 deadline=2
+ROW id=tie2 name=Tie duration=7 priority=33 deadline=2
+COUNT n=3
+REPORT total=3 mean_duration=7 median_duration=7 mean_priority=33 p90_priority=33 high_priority=0
+PLAN day=0 used=7 tasks=one
+PLAN day=1 used=7 tasks=tie1
+SUMMARY scheduled=2 unscheduled=1 days_used=2 utilization=10000

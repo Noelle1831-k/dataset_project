@@ -1,0 +1,10 @@
+CREATE p title=parent color=green priority=2 words=40
+CREATE q title=child color=amber priority=3 words=60
+LINK p q
+REMOVE q
+ROLLBACK 1
+INSPECT q
+UPDATE q words=100
+ROLLBACK 3
+FILTER linked=1
+EXIT

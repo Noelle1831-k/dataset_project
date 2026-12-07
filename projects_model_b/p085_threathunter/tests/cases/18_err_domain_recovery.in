@@ -1,0 +1,15 @@
+REGISTER id=U1 severity=3 confidence=70 source=ids host=h1
+REGISTER id=U1 severity=4 confidence=80 source=ids host=h1
+UPDATE id=NOPE status=CLOSED
+UPDATE id=U1 status=UNKNOWN
+REMOVE id=NOPE
+REPORT id=NOPE
+ROLLBACK steps=5
+REMOVE id=U1
+ROLLBACK
+UPDATE id=U1 status=CLOSED confidence=88
+FILTER status=CLOSED
+REPORT
+ROLLBACK steps=2
+REPORT
+EXIT

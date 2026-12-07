@@ -1,0 +1,11 @@
+REGISTER id=e1 name=Zero duration=10 priority=0 deadline=0
+REGISTER id=e2 name=Hundred duration=10 priority=100 deadline=0
+REGISTER id=e3 name=Bound duration=10 priority=99 deadline=1
+FILTER min_priority=0 max_deadline=0
+FILTER min_priority=100 max_deadline=0
+FILTER min_priority=99 max_deadline=1
+SCHEDULE start=0 days=2 capacity=10
+SCHEDULE start=0 days=2 capacity=9
+UPDATE id=e3 priority=100
+REPORT
+EXIT

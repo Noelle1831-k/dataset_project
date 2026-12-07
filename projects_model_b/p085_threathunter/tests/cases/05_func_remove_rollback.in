@@ -1,0 +1,12 @@
+REGISTER id=C1 severity=3 confidence=55 source=ids host=h1
+REGISTER id=C2 severity=4 confidence=66 source=fw host=h2
+REGISTER id=C3 severity=2 confidence=77 source=edr host=h3
+REMOVE id=C2
+FILTER
+ROLLBACK
+FILTER
+REMOVE id=C1
+REMOVE id=C3
+ROLLBACK steps=2
+LEADERBOARD top=4
+EXIT

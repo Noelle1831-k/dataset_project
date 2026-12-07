@@ -1,0 +1,19 @@
+OK CREATE id=t1
+OK SET id=t1 key=brightness value=-100
+OK SET id=t1 key=contrast value=100
+OK SET id=t1 key=saturation value=100
+INSPECT id=t1 name=unnamed brightness=-100 contrast=100 saturation=100 effect=NONE score=5700 applies=0
+ERR RANGE
+ERR RANGE
+APPLY id=t1 out=0 score=5700
+ERR RANGE
+ERR RANGE
+OK CREATE id=t2
+OK SET id=t2 key=brightness value=100
+OK SET id=t2 key=contrast value=-100
+OK SET id=t2 key=saturation value=-100
+APPLY id=t2 out=128 score=4300
+INSPECT id=t2 name=unnamed brightness=100 contrast=-100 saturation=-100 effect=NONE score=4300 applies=1
+FILTER count=2
+MATCH id=t1 score=5700
+MATCH id=t2 score=4300

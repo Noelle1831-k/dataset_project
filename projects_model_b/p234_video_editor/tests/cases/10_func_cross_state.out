@@ -1,0 +1,10 @@
+OK IMPORT id=solo assets=1
+OK PLACE id=c1 dur=99999 clips=1
+OK MODIFY id=c1 start=0 dur=99999 track=v1 effect=blur strength=99 gain=999
+OK ROLLBACK version=1 assets=1 clips=0
+OK REPORT assets=1 clips=0 total_ms=0 occupied_ms=0 overlap_ms=0 mean_ms=0 median_ms=0 p95_ms=0 effects=0 gain_bp=0 density_bp=0
+OK PLACE id=c1 dur=9999 clips=1
+OK MODIFY id=c1 start=100 dur=9999 track=v2 effect=sepia strength=5 gain=0
+OK FILTER count=1
+CLIP id=c1 asset=solo kind=video track=v2 start=100 dur=9999 effect=sepia strength=5 gain=0
+OK ROLLBACK version=2 assets=1 clips=1

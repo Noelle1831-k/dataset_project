@@ -1,0 +1,12 @@
+IMPORT id=a kind=video dur=10000
+IMPORT id=b kind=audio dur=10000
+PLACE asset=a at=0 in=0 out=1000
+PLACE asset=b at=500 in=0 out=2500 track=a1
+PLACE asset=a at=2000 in=0 out=7000 track=v2
+PLACE asset=b at=4000 in=0 out=4000 track=a2
+MODIFY id=c2 effect=blur
+MODIFY id=c4 gain=-500
+REPORT top=2
+REPORT top=0
+FILTER sort=dur
+EXIT

@@ -1,0 +1,16 @@
+OK CREATE id=chain
+OK SET id=chain key=contrast value=10
+OK SET id=chain key=contrast value=20
+OK SET id=chain key=contrast value=30
+OK SET id=chain key=contrast value=40
+OK SET id=chain key=contrast value=50
+OK SET id=chain key=contrast value=60
+OK SET id=chain key=contrast value=70
+OK ROLLBACK steps=3
+INSPECT id=chain name=Chain brightness=0 contrast=40 saturation=0 effect=NONE score=5600 applies=0
+OK ROLLBACK steps=2
+INSPECT id=chain name=Chain brightness=0 contrast=20 saturation=0 effect=NONE score=5300 applies=0
+OK ROLLBACK steps=3
+ERR NOT_FOUND
+OK ROLLBACK steps=0
+ERR EMPTY

@@ -1,0 +1,18 @@
+REGISTER athlete=Ava sport=soccer position=forward
+REGISTER athlete=Ava sport=soccer position=forward
+LOG athlete=Ghost match=M9 goals=1 assists=0 minutes=20 rating=50
+LOG athlete=Ava match=M1 goals=1 assists=0 minutes=30 rating=60
+LOG athlete=Ava match=M1 goals=2 assists=0 minutes=30 rating=60
+UPDATE rec=R9 field=goals value=3
+UPDATE rec=R1 field=shots value=3
+UPDATE rec=R1 field=goals value=21
+REMOVE rec=R9
+FILTER sport=cricket min_goals=0 sort=rec limit=1
+LEADERBOARD sport=soccer metric=blocks top=1
+ROLLBACK steps=0
+REPORT athlete=Ava
+FILTER sport=soccer min_goals=0 sort=rec limit=2
+LEADERBOARD sport=soccer metric=score top=1
+ROLLBACK steps=2
+FILTER sport=soccer min_goals=0 sort=rec limit=1
+EXIT

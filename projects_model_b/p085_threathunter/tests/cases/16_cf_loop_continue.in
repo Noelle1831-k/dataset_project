@@ -1,0 +1,14 @@
+REGISTER id=N1 severity=1 confidence=15 source=proxy host=web1
+REGISTER id=N2 severity=3 confidence=45 source=proxy host=web2
+REGISTER id=N3 severity=5 confidence=95 source=edr host=db1
+FILTER limit=0
+FILTER severity_max=1
+FILTER severity_min=5
+REPORT id=N1
+REPORT id=N3
+LEADERBOARD top=1
+LEADERBOARD top=20
+REPORT
+EXIT
+FILTER
+REMOVE id=N1

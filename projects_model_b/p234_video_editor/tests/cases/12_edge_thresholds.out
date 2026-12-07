@@ -1,0 +1,11 @@
+OK IMPORT id=tiny assets=1
+OK IMPORT id=long assets=2
+OK PLACE id=c1 dur=1 clips=1
+OK PLACE id=c2 dur=3600000 clips=2
+OK MODIFY id=c1 start=0 dur=1 track=v1 effect=blur strength=1 gain=-1000
+OK MODIFY id=c2 start=3600000 dur=3600000 track=v1 effect=sharpen strength=100 gain=1000
+OK FILTER count=1
+CLIP id=c1 asset=tiny kind=image track=v1 start=0 dur=1 effect=blur strength=1 gain=-1000
+ERR SYNTAX
+OK REPORT assets=2 clips=2 total_ms=3600001 occupied_ms=3600001 overlap_ms=0 mean_ms=1800000 median_ms=1800000 p95_ms=1 effects=2 gain_bp=0 density_bp=10000
+TOP rank=1 asset=long ms=3600000 clips=1

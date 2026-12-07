@@ -1,0 +1,24 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK REGISTER athlete=Bo sport=soccer position=midfield
+OK LOG rec=R1 athlete=Ava match=M1
+OK LOG rec=R2 athlete=Bo match=M2
+ERR BOUNDS
+ERR BOUNDS
+ERR BOUNDS
+ERR BOUNDS
+OK FILTER count=1
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=20 assists=20 minutes=120 rating=100
+OK FILTER count=1
+ROW rec=R2 athlete=Bo match=M2 sport=soccer goals=0 assists=0 minutes=0 rating=0
+ERR BOUNDS
+ERR BOUNDS
+OK UPDATE rec=R1 field=goals value=20
+OK UPDATE rec=R1 field=rating value=100
+ERR BOUNDS
+OK LEADERBOARD count=1
+RANK place=1 athlete=Ava games=1 goals=20 assists=20 minutes=120 rating=100 score=4320
+OK LEADERBOARD count=2
+RANK place=1 athlete=Ava games=1 goals=20 assists=20 minutes=120 rating=100 score=4320
+RANK place=2 athlete=Bo games=1 goals=0 assists=0 minutes=0 rating=0 score=0
+ERR BOUNDS
+ERR BOUNDS

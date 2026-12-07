@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p330_science_concept_visualizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register three concepts, filter, and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end workflow across update, filter, history, ranking, and report."
+    },
+    {
+      "id": "03_func_register_fields",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_fields.in",
+      "out_file": "cases/03_func_register_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise all scientific fields and stable id ordering."
+    },
+    {
+      "id": "04_func_update_keys",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_keys.in",
+      "out_file": "cases/04_func_update_keys.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Apply every mutable key and verify recomputed scores."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove an entity, query the gap, and recover from a missing removal."
+    },
+    {
+      "id": "06_func_rollback_chains",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chains.in",
+      "out_file": "cases/06_func_rollback_chains.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback update and removal snapshots, then unwind registrations."
+    },
+    {
+      "id": "07_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_predicates.in",
+      "out_file": "cases/07_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combine field, depth, difficulty, identity, and limit predicates."
+    },
+    {
+      "id": "08_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort_ties.in",
+      "out_file": "cases/08_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Force equal scores and verify each multi-key tie-break mode."
+    },
+    {
+      "id": "09_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard.in",
+      "out_file": "cases/09_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank top-K, over-ask, reject zero, and refresh after removal."
+    },
+    {
+      "id": "10_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_stats.in",
+      "out_file": "cases/10_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check floor mean, odd/even median, p90, and extrema across mutations."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Query empty state with blank lines and no concepts."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep inclusive lower and upper threshold boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject zero/negative/overflow values, then recover with extremes."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-record statistics and exact score ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT must stop immediately and ignore trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Continue after errors on blank/error lines and stop at QUIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax and arguments must not terminate the engine."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are recoverable and failed mutations never enter history."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Six hundred deterministic register/update/query/rollback commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved create/update/filter/remove/rollback cycles."
+    }
+  ]
+}

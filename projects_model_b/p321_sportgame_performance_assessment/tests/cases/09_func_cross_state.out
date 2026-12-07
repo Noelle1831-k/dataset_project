@@ -1,0 +1,23 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+OK REGISTER athlete=Noah sport=soccer position=midfield
+OK REGISTER athlete=Mia sport=soccer position=defender
+OK REGISTER athlete=Zoe sport=rugby position=lock
+OK LOG rec=R1 athlete=Ava match=M1
+OK LOG rec=R2 athlete=Noah match=M2
+OK LOG rec=R3 athlete=Mia match=M3
+OK UPDATE rec=R2 field=assists value=4
+OK REMOVE rec=R3 athlete=Mia
+OK ROLLBACK steps=1 history=8
+OK LEADERBOARD count=3
+RANK place=1 athlete=Noah games=1 goals=1 assists=4 minutes=70 rating=80 score=1210
+RANK place=2 athlete=Ava games=1 goals=2 assists=2 minutes=90 rating=78 score=1190
+RANK place=3 athlete=Mia games=1 goals=0 assists=1 minutes=50 rating=72 score=830
+OK FILTER count=3
+ROW rec=R2 athlete=Noah match=M2 sport=soccer goals=1 assists=4 minutes=70 rating=80
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=2 assists=2 minutes=90 rating=78
+ROW rec=R3 athlete=Mia match=M3 sport=soccer goals=0 assists=1 minutes=50 rating=72
+OK REPORT athlete=Noah games=1
+SUMMARY goals=1 assists=4 minutes=70 score=1210
+METRIC rating mean=80 median=80 p90=80 best=80
+METRIC impact mean=1210 median=1210 p90=1210 best=1210
+FLAG outliers=0

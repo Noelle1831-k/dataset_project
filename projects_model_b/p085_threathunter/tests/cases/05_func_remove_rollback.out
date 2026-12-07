@@ -1,0 +1,19 @@
+OK REGISTER id=C1 risk=655 status=OPEN total=1
+OK REGISTER id=C2 risk=866 status=OPEN total=2
+OK REGISTER id=C3 risk=477 status=OPEN total=3
+OK REMOVE id=C2 total=2
+FILTER count=2
+THREAT id=C1 severity=3 confidence=55 status=OPEN source=ids host=h1 risk=655
+THREAT id=C3 severity=2 confidence=77 status=OPEN source=edr host=h3 risk=477
+OK ROLLBACK steps=1 total=3
+FILTER count=3
+THREAT id=C1 severity=3 confidence=55 status=OPEN source=ids host=h1 risk=655
+THREAT id=C2 severity=4 confidence=66 status=OPEN source=fw host=h2 risk=866
+THREAT id=C3 severity=2 confidence=77 status=OPEN source=edr host=h3 risk=477
+OK REMOVE id=C1 total=2
+OK REMOVE id=C3 total=1
+OK ROLLBACK steps=2 total=3
+LEADERBOARD count=3
+RANK 1 id=C2 risk=866 severity=4 confidence=66
+RANK 2 id=C1 risk=655 severity=3 confidence=55
+RANK 3 id=C3 risk=477 severity=2 confidence=77

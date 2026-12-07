@@ -1,0 +1,23 @@
+OK REGISTER athlete=Ava sport=soccer position=forward
+ERR DUP_ID
+ERR NOT_FOUND
+OK LOG rec=R1 athlete=Ava match=M1
+ERR DUP_MATCH
+ERR NOT_FOUND
+ERR ARG
+ERR BOUNDS
+ERR NOT_FOUND
+ERR ARG
+ERR ARG
+ERR RANGE
+OK REPORT athlete=Ava games=1
+SUMMARY goals=1 assists=0 minutes=30 score=730
+METRIC rating mean=60 median=60 p90=60 best=60
+METRIC impact mean=730 median=730 p90=730 best=730
+FLAG outliers=0
+OK FILTER count=1
+ROW rec=R1 athlete=Ava match=M1 sport=soccer goals=1 assists=0 minutes=30 rating=60
+OK LEADERBOARD count=1
+RANK place=1 athlete=Ava games=1 goals=1 assists=0 minutes=30 rating=60 score=730
+OK ROLLBACK steps=2 history=0
+OK FILTER count=0

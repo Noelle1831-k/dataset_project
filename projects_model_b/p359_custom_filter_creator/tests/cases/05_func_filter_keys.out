@@ -1,0 +1,84 @@
+OK CREATE id=alpha
+OK SET id=alpha key=brightness value=-90
+OK SET id=alpha key=contrast value=0
+OK SET id=alpha key=saturation value=100
+OK SET id=alpha key=effect value=NONE
+OK CREATE id=beta
+OK SET id=beta key=brightness value=-65
+OK SET id=beta key=contrast value=10
+OK SET id=beta key=saturation value=70
+OK SET id=beta key=effect value=BLUR
+OK CREATE id=gamma
+OK SET id=gamma key=brightness value=-40
+OK SET id=gamma key=contrast value=20
+OK SET id=gamma key=saturation value=40
+OK SET id=gamma key=effect value=SHARPEN
+OK CREATE id=delta
+OK SET id=delta key=brightness value=-15
+OK SET id=delta key=contrast value=30
+OK SET id=delta key=saturation value=10
+OK SET id=delta key=effect value=NONE
+OK CREATE id=omega
+OK SET id=omega key=brightness value=10
+OK SET id=omega key=contrast value=40
+OK SET id=omega key=saturation value=-20
+OK SET id=omega key=effect value=BLUR
+OK CREATE id=sigma
+OK SET id=sigma key=brightness value=35
+OK SET id=sigma key=contrast value=50
+OK SET id=sigma key=saturation value=-50
+OK SET id=sigma key=effect value=SHARPEN
+OK CREATE id=zephyr
+OK SET id=zephyr key=brightness value=60
+OK SET id=zephyr key=contrast value=60
+OK SET id=zephyr key=saturation value=-80
+OK SET id=zephyr key=effect value=NONE
+OK CREATE id=kilo
+OK SET id=kilo key=brightness value=85
+OK SET id=kilo key=contrast value=70
+ERR RANGE
+OK SET id=kilo key=effect value=BLUR
+FILTER count=5
+MATCH id=alpha score=4400
+MATCH id=beta score=4290
+MATCH id=delta score=5270
+MATCH id=gamma score=5580
+MATCH id=omega score=5160
+FILTER count=8
+MATCH id=alpha score=4400
+MATCH id=beta score=4290
+MATCH id=delta score=5270
+MATCH id=gamma score=5580
+MATCH id=kilo score=7350
+MATCH id=omega score=5160
+MATCH id=sigma score=6450
+MATCH id=zephyr score=6140
+FILTER count=5
+MATCH id=alpha score=4400
+MATCH id=beta score=4290
+MATCH id=delta score=5270
+MATCH id=gamma score=5580
+MATCH id=kilo score=7350
+FILTER count=8
+MATCH id=alpha score=4400
+MATCH id=beta score=4290
+MATCH id=delta score=5270
+MATCH id=gamma score=5580
+MATCH id=kilo score=7350
+MATCH id=omega score=5160
+MATCH id=sigma score=6450
+MATCH id=zephyr score=6140
+FILTER count=8
+MATCH id=alpha score=4400
+MATCH id=beta score=4290
+MATCH id=delta score=5270
+MATCH id=gamma score=5580
+MATCH id=kilo score=7350
+MATCH id=omega score=5160
+MATCH id=sigma score=6450
+MATCH id=zephyr score=6140
+FILTER count=3
+MATCH id=beta score=4290
+MATCH id=kilo score=7350
+MATCH id=omega score=5160
+FILTER count=0

@@ -1,0 +1,12 @@
+REGISTER athlete=Ava sport=soccer position=forward
+LOG athlete=Ava match=M1 goals=1 assists=0 minutes=45 rating=60
+UPDATE rec=R1 field=goals value=4
+LOG athlete=Ava match=M2 goals=2 assists=1 minutes=70 rating=80
+ROLLBACK steps=2
+REPORT athlete=Ava
+LOG athlete=Ava match=M2 goals=2 assists=1 minutes=70 rating=80
+REMOVE rec=R2
+ROLLBACK steps=1
+FILTER sport=soccer min_goals=0 sort=rec limit=5
+ROLLBACK steps=5
+EXIT

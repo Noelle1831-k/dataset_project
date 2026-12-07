@@ -1,0 +1,12 @@
+CREATE bottom title=bottom color=slate priority=1 words=0
+CREATE top title=top color=slate priority=5 words=100000
+UPDATE bottom words=-1
+UPDATE bottom priority=0
+UPDATE top priority=6
+FILTER min_words=-1
+FILTER max_words=100001
+FILTER limit=0
+ROLLBACK -1
+INSPECT bottom
+FILTER sort=words dir=desc limit=1
+EXIT

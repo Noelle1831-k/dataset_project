@@ -1,0 +1,13 @@
+OK REGISTER id=r1
+OK REGISTER id=r2
+OK REGISTER id=r3
+OK REMOVE id=r2
+OK ROLLBACK steps=1 restored=3
+TASK id=r2 name=Two duration=20 priority=40 deadline=2
+OK REMOVE id=r1
+OK REMOVE id=r3
+OK ROLLBACK steps=2 restored=3
+ROW id=r1 name=One duration=10 priority=20 deadline=1
+ROW id=r2 name=Two duration=20 priority=40 deadline=2
+ROW id=r3 name=Three duration=30 priority=60 deadline=3
+COUNT n=3

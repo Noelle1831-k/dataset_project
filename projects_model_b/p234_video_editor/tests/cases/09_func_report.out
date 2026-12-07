@@ -1,0 +1,17 @@
+OK IMPORT id=a assets=1
+OK IMPORT id=b assets=2
+OK PLACE id=c1 dur=1000 clips=1
+OK PLACE id=c2 dur=2500 clips=2
+OK PLACE id=c3 dur=7000 clips=3
+OK PLACE id=c4 dur=4000 clips=4
+OK MODIFY id=c2 start=500 dur=2500 track=a1 effect=blur strength=50 gain=0
+OK MODIFY id=c4 start=4000 dur=4000 track=a2 effect=none strength=0 gain=-500
+OK REPORT assets=2 clips=4 total_ms=14500 occupied_ms=9000 overlap_ms=5500 mean_ms=3625 median_ms=3250 p95_ms=4000 effects=1 gain_bp=-500 density_bp=6206
+TOP rank=1 asset=a ms=8000 clips=2
+TOP rank=2 asset=b ms=6500 clips=2
+OK REPORT assets=2 clips=4 total_ms=14500 occupied_ms=9000 overlap_ms=5500 mean_ms=3625 median_ms=3250 p95_ms=4000 effects=1 gain_bp=-500 density_bp=6206
+OK FILTER count=4
+CLIP id=c1 asset=a kind=video track=v1 start=0 dur=1000 effect=none strength=0 gain=0
+CLIP id=c2 asset=b kind=audio track=a1 start=500 dur=2500 effect=blur strength=50 gain=0
+CLIP id=c4 asset=b kind=audio track=a2 start=4000 dur=4000 effect=none strength=0 gain=-500
+CLIP id=c3 asset=a kind=video track=v2 start=2000 dur=7000 effect=none strength=0 gain=0

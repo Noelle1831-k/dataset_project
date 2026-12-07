@@ -1,0 +1,13 @@
+UPDATE id=ghost size=1 files=1
+REMOVE id=ghost
+INSPECT id=ghost
+REGISTER id=self size=1 files=1 parent=self
+REGISTER id=orphan size=1 files=1 parent=ghost
+REGISTER id=base size=100 files=2
+REGISTER id=base size=100 files=2
+REGISTER id=child size=50 files=1 parent=base
+UPDATE id=child size=60 files=2
+REMOVE id=ghost
+REPORT
+ROLLBACK n=1
+INSPECT id=base

@@ -1,0 +1,19 @@
+CREATE id=warm name=WarmTone
+SET id=warm key=brightness value=20
+SET id=warm key=contrast value=10
+SET id=warm key=saturation value=5
+SET id=warm key=effect value=sharpen
+CREATE id=cool name=CoolTone
+SET id=cool key=brightness value=-20
+SET id=cool key=contrast value=5
+SET id=cool key=saturation value=-30
+SET id=cool key=effect value=blur
+CREATE id=flat name=Flat
+APPLY id=warm px=40
+APPLY id=cool px=250
+FILTER key=brightness min=-30 max=30
+RANK n=2
+STATS
+ROLLBACK steps=1
+INSPECT id=flat
+QUIT

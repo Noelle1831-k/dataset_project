@@ -1,0 +1,14 @@
+REGISTER athlete=Ava sport=soccer position=forward
+REGISTER athlete=Bo sport=soccer position=midfield
+REGISTER athlete=Cy sport=soccer position=defender
+LOG athlete=Ava match=M1 goals=2 assists=1 minutes=50 rating=80
+LOG athlete=Bo match=M2 goals=2 assists=1 minutes=50 rating=80
+LOG athlete=Cy match=M3 goals=2 assists=1 minutes=50 rating=80
+REPORT athlete=Ava
+LEADERBOARD sport=soccer metric=goals top=50
+LEADERBOARD sport=soccer metric=rating top=2
+FILTER sport=soccer min_goals=2 sort=goals limit=5
+REMOVE rec=R2
+ROLLBACK steps=1
+LEADERBOARD sport=soccer metric=goals top=50
+EXIT

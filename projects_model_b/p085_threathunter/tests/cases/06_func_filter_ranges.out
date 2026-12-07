@@ -1,0 +1,19 @@
+OK REGISTER id=D1 risk=210 status=OPEN total=1
+OK REGISTER id=D2 risk=425 status=OPEN total=2
+OK REGISTER id=D3 risk=650 status=OPEN total=3
+OK REGISTER id=D4 risk=875 status=OPEN total=4
+OK REGISTER id=D5 risk=1100 status=OPEN total=5
+FILTER count=3
+THREAT id=D2 severity=2 confidence=25 status=OPEN source=ids host=edge2 risk=425
+THREAT id=D3 severity=3 confidence=50 status=OPEN source=edr host=db1 risk=650
+THREAT id=D4 severity=4 confidence=75 status=OPEN source=proxy host=web1 risk=875
+FILTER count=2
+THREAT id=D5 severity=5 confidence=100 status=OPEN source=dns host=web2 risk=1100
+THREAT id=D4 severity=4 confidence=75 status=OPEN source=proxy host=web1 risk=875
+FILTER count=2
+THREAT id=D2 severity=2 confidence=25 status=OPEN source=ids host=edge2 risk=425
+THREAT id=D1 severity=1 confidence=10 status=OPEN source=fw host=edge1 risk=210
+FILTER count=1
+THREAT id=D3 severity=3 confidence=50 status=OPEN source=edr host=db1 risk=650
+FILTER count=1
+THREAT id=D5 severity=5 confidence=100 status=OPEN source=dns host=web2 risk=1100

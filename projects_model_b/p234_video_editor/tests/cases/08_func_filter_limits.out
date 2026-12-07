@@ -1,0 +1,18 @@
+OK IMPORT id=v assets=1
+OK IMPORT id=a assets=2
+OK PLACE id=c1 dur=1000 clips=1
+OK PLACE id=c2 dur=3000 clips=2
+OK PLACE id=c3 dur=3000 clips=3
+OK PLACE id=c4 dur=6000 clips=4
+OK MODIFY id=c2 start=1000 dur=3000 track=v1 effect=blur strength=25 gain=0
+OK MODIFY id=c3 start=0 dur=3000 track=a2 effect=none strength=0 gain=200
+OK FILTER count=1
+CLIP id=c2 asset=v kind=video track=v1 start=1000 dur=3000 effect=blur strength=25 gain=0
+OK FILTER count=3
+CLIP id=c4 asset=v kind=video track=v2 start=5000 dur=6000 effect=none strength=0 gain=0
+CLIP id=c3 asset=a kind=audio track=a2 start=0 dur=3000 effect=none strength=0 gain=200
+CLIP id=c1 asset=v kind=video track=v1 start=0 dur=1000 effect=none strength=0 gain=0
+OK FILTER count=0
+OK FILTER count=0
+OK FILTER count=1
+CLIP id=c3 asset=a kind=audio track=a2 start=0 dur=3000 effect=none strength=0 gain=200
