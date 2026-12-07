@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p234_video_editor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic import, effect, query, rank and export."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "functional",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end timeline workflow."
+    },
+    {
+      "id": "03_func_add_trim",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_trim.in",
+      "out_file": "cases/03_func_add_trim.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add and trim state transitions."
+    },
+    {
+      "id": "04_func_effects_audio",
+      "tag": "functional",
+      "in_file": "cases/04_func_effects_audio.in",
+      "out_file": "cases/04_func_effects_audio.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter intensities and signed audio adjustments."
+    },
+    {
+      "id": "05_func_overlay_cap",
+      "tag": "functional",
+      "in_file": "cases/05_func_overlay_cap.in",
+      "out_file": "cases/05_func_overlay_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overlay updates, cap and aggregate count."
+    },
+    {
+      "id": "06_func_merge_weighted",
+      "tag": "functional",
+      "in_file": "cases/06_func_merge_weighted.in",
+      "out_file": "cases/06_func_merge_weighted.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Contiguous merge with duration-weighted fields."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot undo chain and replay."
+    },
+    {
+      "id": "08_func_query_ranges",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_ranges.in",
+      "out_file": "cases/08_func_query_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Closed-interval scans and empty ranges."
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key sort with score and ID tie breaks."
+    },
+    {
+      "id": "10_func_export_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_export_stats.in",
+      "out_file": "cases/10_func_export_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count median, averages and export cost."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive limits and just-over-limit errors."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero start, one-millisecond clips and negative gain."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, repeated ties and small-K clamping."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the loop before later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, invalid lines and recovery inside the loop."
+    },
+    {
+      "id": "17_cf_alternating_state",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating_state.in",
+      "out_file": "cases/17_cf_alternating_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating mutation and rollback guards."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, arity and malformed domain arguments."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing-ID errors followed by valid state recovery."
+    },
+    {
+      "id": "20_err_merge_limits",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_merge_limits.in",
+      "out_file": "cases/20_err_merge_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Non-contiguous, kind, duplicate and self merge failures."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650-command deterministic scale workload."
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600-command interleaved churn with undo and errors."
+    }
+  ]
+}

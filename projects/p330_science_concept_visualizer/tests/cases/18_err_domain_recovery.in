@@ -1,0 +1,22 @@
+UPD ghost duration 1000
+DEL ghost
+LINK ghost a1 3
+UNDO 0
+UNDO 999
+UNDO -2
+QUERY * 10 5 -
+RANK BIO 2 complexity
+STATS BIO
+QUERY ATOM 0 1000 -
+ADD a1 ATOM first 1000 1 10 energy
+ADD a1 ATOM second 1000 1 10 energy
+LINK a1 a1 5
+LINK a1 ghost 5
+ADD a2 ECO second 2000 2 20 water
+LINK a1 a2 4
+LINK a1 a2 4
+UPD a1 tags energy,water
+QUERY * 0 3000 -
+RANK * 2 degree
+STATS *
+QUIT

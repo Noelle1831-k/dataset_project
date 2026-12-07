@@ -1,0 +1,15 @@
+ADD k1 ATOM alpha 1100 1 10 -
+ADD k2 ATOM beta 1200 2 20 -
+ADD k3 ATOM gamma 1300 3 30 -
+ADD k4 ECO delta 1400 4 40 water
+ADD k5 ECO epsilon 1500 5 50 water
+DEL k2
+DEL k4
+QUERY * 0 999999 -
+UNDO 1
+QUERY * 0 999999 -
+UNDO 1
+STATS *
+UNDO 1
+STATS ECO
+QUIT

@@ -1,0 +1,16 @@
+ADD w1 ATOM skip 9000 1 100 cold
+ADD w2 ATOM keep 1200 2 200 energy
+ADD w3 ECO skip 1300 3 300 cold
+ADD w4 ECO keep 1400 4 400 water
+ADD w5 CHEM keep 1500 5 500 bond
+ADD w6 CHEM skip 16000 6 600 cold
+QUERY * 1000 2000 energy
+QUERY * 1000 2000 water
+QUERY * 1000 2000 bond
+RANK * 4 complexity
+UPD w1 tags energy
+QUERY * 0 2000 energy
+UPD w3 tags water,bond
+RANK * 2 degree
+STATS *
+QUIT

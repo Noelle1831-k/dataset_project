@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p321_sportgame_performance_assessment",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two athletes, two records, score, ranking and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Edit, undo, delete, stats and restored delete."
+    },
+    {
+      "id": "03_func_roster",
+      "tag": "functional",
+      "in_file": "cases/03_func_roster.in",
+      "out_file": "cases/03_func_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Roster creation with duplicate, capacity and malformed ids."
+    },
+    {
+      "id": "04_func_records",
+      "tag": "functional",
+      "in_file": "cases/04_func_records.in",
+      "out_file": "cases/04_func_records.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Record validation: arity, range, goals-over-shots, duplicates."
+    },
+    {
+      "id": "05_func_scoring",
+      "tag": "functional",
+      "in_file": "cases/05_func_scoring.in",
+      "out_file": "cases/05_func_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every tier of the integer score formula."
+    },
+    {
+      "id": "06_func_edit_del",
+      "tag": "functional",
+      "in_file": "cases/06_func_edit_del.in",
+      "out_file": "cases/06_func_edit_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Edit then delete lifecycle with score refresh and repeated delete."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six-deep undo replay then an empty stack and a reset."
+    },
+    {
+      "id": "08_func_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking.in",
+      "out_file": "cases/08_func_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking tie-breaks on total, goals then id."
+    },
+    {
+      "id": "09_func_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats.in",
+      "out_file": "cases/09_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd median, mean floor and elite counting."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sport switch resets every index and clears the undo stack."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin and blank separators."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact metric and capacity boundaries around the scoring cuts."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero metrics, negative tokens and oversized numeric literals."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, exact total threshold and id-ascending ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quit mid-stream, blank guards and ignored trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid and invalid lines in a long scan."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity and token failures for every verb plus unknown verbs."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors immediately followed by successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "521 deterministic commands over a 60 athlete roster."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/edit/delete/undo/query churn."
+    },
+    {
+      "id": "21_edge_median_even",
+      "tag": "boundary",
+      "in_file": "cases/21_edge_median_even.in",
+      "out_file": "cases/21_edge_median_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-sized median with floor mean and empty-sport stats."
+    },
+    {
+      "id": "22_func_score_cap",
+      "tag": "functional",
+      "in_file": "cases/22_func_score_cap.in",
+      "out_file": "cases/22_func_score_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score cap saturation and high-volume efficiency bonus."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p152_schedulesmart",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "small schedule with sched/stats/rank output and QUIT"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add/update/delete/undo cycle with statistics after each step"
+    },
+    {
+      "id": "03_func_sched_order",
+      "tag": "functional",
+      "in_file": "cases/03_func_sched_order.in",
+      "out_file": "cases/03_func_sched_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EDF ordering with priority tie-break and late detection"
+    },
+    {
+      "id": "04_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/04_func_rank_ties.in",
+      "out_file": "cases/04_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal-score ties break by ascending id"
+    },
+    {
+      "id": "05_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_fields.in",
+      "out_file": "cases/05_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all three update fields reachable and reflected"
+    },
+    {
+      "id": "06_func_delete_scan",
+      "tag": "functional",
+      "in_file": "cases/06_func_delete_scan.in",
+      "out_file": "cases/06_func_delete_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deletion shrinks the scan set used by stats and sched"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "successive snapshots restore older states in order"
+    },
+    {
+      "id": "08_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/08_func_cross_command.in",
+      "out_file": "cases/08_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "state changes feed every downstream query"
+    },
+    {
+      "id": "09_func_median_even",
+      "tag": "functional",
+      "in_file": "cases/09_func_median_even.in",
+      "out_file": "cases/09_func_median_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even-count median uses floored pair average"
+    },
+    {
+      "id": "10_func_capacity_pack",
+      "tag": "functional",
+      "in_file": "cases/10_func_capacity_pack.in",
+      "out_file": "cases/10_func_capacity_pack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact 480-minute day packing with overflow"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stdin exits cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive bounds accepted, one past the bound rejected"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed, zero and oversized integers map to ERR codes"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single task then three identical-duration ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard-clause early returns interleaved with valid recovery"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "packing loop skips full days then stops at QUIT"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity errors for every command followed by valid recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain and lookup failures followed by state recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "hundreds of adds, sched, rank, deletes and repeated undo"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "interleaved churn of add/update/delete/undo/query under undo pressure"
+    }
+  ]
+}

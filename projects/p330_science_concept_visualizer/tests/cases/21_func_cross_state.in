@@ -1,0 +1,18 @@
+ADD c1 ATOM left 1000 1 100 energy
+ADD c2 ATOM right 2000 2 200 energy
+ADD c3 ECO third 3000 3 300 water
+LINK c1 c2 11
+LINK c2 c3 5
+LINK c1 c3 2
+STATS *
+DEL c1
+STATS *
+RANK * 3 degree
+UNDO 1
+STATS *
+RANK * 3 degree
+UPD c2 domain ECO
+DEL c3
+UNDO 2
+QUERY ECO 0 999999 -
+QUIT

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p085_threathunter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five adds, one update, a range scan and summary stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full workflow: add, update, delete, undo, hunt and rank."
+    },
+    {
+      "id": "03_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/03_func_update_fields.in",
+      "out_file": "cases/03_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every UPDATE field plus the reject paths for unknown fields."
+    },
+    {
+      "id": "04_func_del_undo",
+      "tag": "functional",
+      "in_file": "cases/04_func_del_undo.in",
+      "out_file": "cases/04_func_del_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Delete restores through UNDO then delete again wins."
+    },
+    {
+      "id": "05_func_find_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_find_ranges.in",
+      "out_file": "cases/05_func_find_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category filters, inclusive score bands and empty scans."
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted risk ordering with host then id tie-breaks and k clamp."
+    },
+    {
+      "id": "07_func_hunt_window",
+      "tag": "functional",
+      "in_file": "cases/07_func_hunt_window.in",
+      "out_file": "cases/07_func_hunt_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sliding windows with exact-span boundaries and host ordering."
+    },
+    {
+      "id": "08_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_median.in",
+      "out_file": "cases/08_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Floor average and median for odd then even populations."
+    },
+    {
+      "id": "09_func_multi_undo",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_undo.in",
+      "out_file": "cases/09_func_multi_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Several inverse steps replayed in reverse order."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Id reuse after delete and latest-write-wins updates."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 0/1000/1001 scores, lo==hi bands and window edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zero, negatives and oversized integers are rejected."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-event store plus identical score/host ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream, blank lines are skipped silently."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scans that skip rows, exhaust windows and drain history."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong arity, unknown verbs and mixed-case commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic scale run: 240 adds, updates, deletes, scans, undos."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/delete/undo churn with periodic queries."
+    },
+    {
+      "id": "21_boundary_history_cap",
+      "tag": "boundary",
+      "in_file": "cases/21_boundary_history_cap.in",
+      "out_file": "cases/21_boundary_history_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Journal keeps 64 inverses: 70 undos leave six events, then E_EMPTY."
+    },
+    {
+      "id": "22_func_empty_results",
+      "tag": "functional",
+      "in_file": "cases/22_func_empty_results.in",
+      "out_file": "cases/22_func_empty_results.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-store FIND, RANK, HUNT and STATS payloads."
+    }
+  ]
+}
