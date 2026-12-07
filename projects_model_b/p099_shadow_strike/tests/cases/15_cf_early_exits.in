@@ -1,0 +1,12 @@
+FILTER kind=agents
+REPORT section=state
+STRIKE agent=none target=none
+ROLLBACK steps=2
+INIT mission=guard security=400 alert_limit=100 turn_limit=2
+DEPLOY agent=a stealth=0 skill=0
+DEPLOY target=t guard=0 value=100
+STRIKE agent=a target=t
+STRIKE agent=a target=missing
+REPORT section=state
+ROLLBACK steps=9
+REPORT section=metrics

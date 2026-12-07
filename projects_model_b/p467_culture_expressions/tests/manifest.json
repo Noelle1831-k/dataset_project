@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p467_culture_expressions",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two registrations and one filtered read."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, rank and aggregate in one session."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every kind registers; duplicate id is rejected."
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple field updates and invalid filter key."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove changes totals and missing removal recovers."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo restores pre-mutation snapshots."
+    },
+    {
+      "id": "07_func_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter.in",
+      "out_file": "cases/07_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter bounds, conjunctions and an inverted range."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ties resolve by ascending id and filters apply."
+    },
+    {
+      "id": "09_func_report",
+      "tag": "functional",
+      "in_file": "cases/09_func_report.in",
+      "out_file": "cases/09_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, even median, nearest-rank P90 and high threshold."
+    },
+    {
+      "id": "10_func_tie_break",
+      "tag": "functional",
+      "in_file": "cases/10_func_tie_break.in",
+      "out_file": "cases/10_func_tie_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated scores force deterministic id tie-breaks."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state queries and mutations."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact score and duration boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, zero and over-limit numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, default K and archived visibility."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT terminates before trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid records alternate with valid recovery paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing, malformed and unknown command arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors do not poison subsequent commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "Large catalogue with mixed analytics."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "Interleaved create, update, remove, rollback and query cycles."
+    }
+  ]
+}

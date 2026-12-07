@@ -1,0 +1,19 @@
+OK ACCOUNT id=a1 name=Wallet type=checking
+OK GOAL id=g1 target=3000 by=90
+OK GOAL id=g2 target=500 by=30
+OK GOAL id=g3 target=750000 by=900
+OK FUND goal=g1 amt=1000 funded=1000 progress_bp=3333
+OK FUND goal=g1 amt=2000 funded=3000 progress_bp=10000
+ALERT GOAL_MET id=g1 funded=3000 target=3000
+OK FUND goal=g2 amt=2000 funded=2000 progress_bp=40000
+ALERT GOAL_MET id=g2 funded=2000 target=500
+OK FUND goal=g3 amt=250000 funded=250000 progress_bp=3333
+REPORT period=all entries=0 income=0 expense=0 net=0 savings_bp=0 avg_expense=0 median_expense=0 p90_expense=0
+LEADERBOARD metric=funded count=2
+1. g3 250000 cents
+2. g1 3000 cents
+ROLLBACK undone=2 requested=2 journal=6
+LEADERBOARD metric=funded count=3
+1. g1 3000 cents
+2. g2 0 cents
+3. g3 0 cents

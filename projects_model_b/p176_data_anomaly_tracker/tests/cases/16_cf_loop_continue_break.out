@@ -1,0 +1,12 @@
+ERR UNKNOWN_CMD
+OK REGISTER id=alt metric=m baseline=0 threshold=5 mode=BOTH
+FILTER count=1
+ROW id=alt metric=m status=NORMAL score=0 samples=0 alerts=0
+SAMPLE id=alt value=5 score=10000 status=ALERT alerts=1
+FILTER count=1
+ROW id=alt metric=m status=ALERT score=10000 samples=1 alerts=1
+OK UPDATE id=alt baseline=10 threshold=5 mode=LOW
+REPORT id=alt metric=m samples=1 alerts=1 min=5 max=5 mean=5 median=5 latest=5 score=10000 status=ALERT
+OK REMOVE id=alt
+FILTER count=0
+ERR NOT_FOUND

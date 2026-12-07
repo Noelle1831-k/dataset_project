@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p095_shape_transformer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty report, one rectangle, inspect, move, and final rollup."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Circle and rectangle workflow with a rollback checkpoint."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration and inspection of all three supported shape families."
+    },
+    {
+      "id": "04_func_move",
+      "tag": "functional",
+      "in_file": "cases/04_func_move.in",
+      "out_file": "cases/04_func_move.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Partial and combined translations preserve geometry while moving origin."
+    },
+    {
+      "id": "05_func_scale",
+      "tag": "functional",
+      "in_file": "cases/05_func_scale.in",
+      "out_file": "cases/05_func_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Absolute scale factors replace prior scale rather than compounding it."
+    },
+    {
+      "id": "06_func_composite",
+      "tag": "functional",
+      "in_file": "cases/06_func_composite.in",
+      "out_file": "cases/06_func_composite.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cumulative rotation plus absolute skew and distortion changes area."
+    },
+    {
+      "id": "07_func_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter.in",
+      "out_file": "cases/07_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every filter sort, type predicate, area range, and top bound."
+    },
+    {
+      "id": "08_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback.in",
+      "out_file": "cases/08_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback restores removed entities and truncates abandoned future versions."
+    },
+    {
+      "id": "09_func_remove",
+      "tag": "functional",
+      "in_file": "cases/09_func_remove.in",
+      "out_file": "cases/09_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal invalidates lookup, then the identifier can be registered again."
+    },
+    {
+      "id": "10_func_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_report.in",
+      "out_file": "cases/10_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate report statistics and deterministic leaderboard ordering."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries over an empty registry, blank lines, and the empty checkpoint."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact tiny/normal and normal/large area threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative coordinates, zero-area floors, extreme rotation, skew, and distortion."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical areas exercise deterministic id tie-breaks and top-K cuts."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid EXIT arguments do not stop the loop; a clean EXIT suppresses tail input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and error lines continue the loop while QUIT breaks before trailing input."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, missing keys, bad types, ranges, and unknown arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors leave state intact and valid commands recover immediately."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred generated mutations and queries over 240 live shapes."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty create/transform/remove/rollback cycles with interleaved queries."
+    }
+  ]
+}

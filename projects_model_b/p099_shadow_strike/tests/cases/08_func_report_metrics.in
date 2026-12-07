@@ -1,0 +1,11 @@
+INIT mission=stats security=180 alert_limit=900 turn_limit=10
+DEPLOY agent=a stealth=400 skill=300
+DEPLOY agent=b stealth=500 skill=450
+DEPLOY agent=c stealth=600 skill=100
+DEPLOY agent=d stealth=100 skill=0
+DEPLOY target=t1 guard=0 value=200
+DEPLOY target=t2 guard=0 value=800
+STRIKE agent=b target=t2
+STRIKE agent=a target=t1
+REPORT section=metrics
+REPORT section=state

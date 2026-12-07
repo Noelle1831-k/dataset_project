@@ -1,0 +1,12 @@
+OK REGISTER id=solo metric=m baseline=0 threshold=3 mode=BOTH
+SAMPLE id=solo value=-3 score=10000 status=ALERT alerts=1
+REPORT id=solo metric=m samples=1 alerts=1 min=-3 max=-3 mean=-3 median=-3 latest=-3 score=10000 status=ALERT
+OK REGISTER id=u1 metric=tie baseline=0 threshold=1 mode=BOTH
+OK REGISTER id=u2 metric=tie baseline=0 threshold=1 mode=BOTH
+SAMPLE id=u1 value=1 score=10000 status=ALERT alerts=1
+SAMPLE id=u2 value=1 score=10000 status=ALERT alerts=1
+FILTER count=1
+ROW id=u1 metric=tie status=ALERT score=10000 samples=1 alerts=1
+FILTER count=2
+ROW id=u1 metric=tie status=ALERT score=10000 samples=1 alerts=1
+ROW id=u2 metric=tie status=ALERT score=10000 samples=1 alerts=1

@@ -1,0 +1,16 @@
+ERR SYNTAX
+OK REGISTER id=c1
+ERR SYNTAX
+OK UPDATE id=c1 fields=1
+OK REMOVE id=c1
+ROLLBACK reverted=1 remaining=2
+OK REGISTER id=c2
+FILTER count=2
+SONG c1 One A pop happy 100 100 10 20
+SONG c2 Two B rock sad 110 110 20 20
+REPORT count=1 duration=100 mean_duration=100 median_duration=100 p90_rating=20 avg_rating=20 outliers=0 top_genre=pop top_mood=happy
+OK REGISTER id=c3
+FILTER count=3
+SONG c3 Three C jazz calm 120 120 30 30
+SONG c2 Two B rock sad 110 110 20 20
+SONG c1 One A pop happy 100 100 10 20

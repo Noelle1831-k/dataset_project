@@ -1,0 +1,12 @@
+INIT mission=chain security=450 alert_limit=700 turn_limit=12
+DEPLOY agent=first stealth=800 skill=600
+DEPLOY target=left guard=100 value=300
+STRIKE agent=first target=left
+DEPLOY agent=second stealth=300 skill=200
+DEPLOY target=right guard=250 value=600
+STRIKE agent=second target=right
+ROLLBACK steps=1
+FILTER kind=targets status=all sort=id
+ROLLBACK steps=2
+REPORT section=state
+FILTER kind=agents sort=id

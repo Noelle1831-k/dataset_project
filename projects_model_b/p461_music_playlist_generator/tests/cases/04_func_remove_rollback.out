@@ -1,0 +1,19 @@
+OK REGISTER id=s020
+OK REGISTER id=s021
+OK REGISTER id=s022
+OK REGISTER id=s023
+OK REMOVE id=s021
+OK REMOVE id=s023
+ROLLBACK reverted=1 remaining=5
+FILTER count=3
+SONG s020 Alpha One pop happy 100 100 30 40
+SONG s022 Gamma Three jazz calm 120 120 50 60
+SONG s023 Delta Four hiphop energetic 130 130 60 70
+ROLLBACK reverted=1 remaining=4
+FILTER count=4
+SONG s020 Alpha One pop happy 100 100 30 40
+SONG s021 Beta Two rock sad 110 110 40 50
+SONG s022 Gamma Three jazz calm 120 120 50 60
+SONG s023 Delta Four hiphop energetic 130 130 60 70
+ERR ROLLBACK_RANGE
+REPORT count=4 duration=460 mean_duration=115 median_duration=115 p90_rating=70 avg_rating=55 outliers=0 top_genre=hiphop top_mood=calm

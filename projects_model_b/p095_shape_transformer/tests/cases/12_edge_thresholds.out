@@ -1,0 +1,17 @@
+OK REGISTER id=t99 version=1 area=99
+OK REGISTER id=t100 version=2 area=100
+OK REGISTER id=tmax version=3 area=2000000
+OK REGISTER id=tover version=4 area=2010000
+OK REGISTER id=zero version=5 area=3
+OK TRANSFORM id=zero op=scale version=6 area=0
+SHAPE id=t99 type=rect x=0 y=0 w=1 h=99 r=0 sides=4 scale=100 rot=0 skew=0 distort=0 area=99 status=tiny
+SHAPE id=t100 type=rect x=0 y=0 w=1 h=100 r=0 sides=4 scale=100 rot=0 skew=0 distort=0 area=100 status=normal
+SHAPE id=tmax type=rect x=0 y=0 w=200 h=10000 r=0 sides=4 scale=100 rot=0 skew=0 distort=0 area=2000000 status=normal
+SHAPE id=tover type=rect x=0 y=0 w=201 h=10000 r=0 sides=4 scale=100 rot=0 skew=0 distort=0 area=2010000 status=large
+OK TRANSFORM id=t100 op=scale version=7 area=10
+OK TRANSFORM id=t100 op=scale version=8 area=100
+FILTER count=2
+MATCH id=t100 type=rect area=100
+MATCH id=t99 type=rect area=99
+END count=2
+REPORT count=5 sum=4010199 mean=802039 median=100 min=0 max=2010000 rect=4 circle=1 polygon=0 alerts=3 version=8

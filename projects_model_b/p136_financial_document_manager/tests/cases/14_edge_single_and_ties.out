@@ -1,0 +1,11 @@
+OK REGISTERED tie-b amount=50 retention=5 security=2
+OK REGISTERED tie-a amount=50 retention=5 security=2
+OK REGISTERED tie-c amount=50 retention=5 security=2
+FILTER count=1
+ROW id=tie-a category=one amount=50 retention=5 security=2 version=1
+FILTER count=2
+ROW id=tie-a category=one amount=50 retention=5 security=2 version=1
+ROW id=tie-b category=one amount=50 retention=5 security=2 version=1
+REPORT day=1 total=3 active=3 due=0 expired=0
+CATEGORY rank=1 name=one count=3 amount=150
+STAT count=3 total=150 mean=50 median=50 p90=50 max=50

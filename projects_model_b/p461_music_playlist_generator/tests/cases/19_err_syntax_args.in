@@ -1,0 +1,13 @@
+NOPE
+FILTER badtoken
+FILTER genre=pop genre=rock
+REGISTER id=s1 title=T artist=A genre=pop mood=happy bpm=100 duration=100 energy=10
+REGISTER id=s1 title=T artist=A genre=pop mood=happy bpm=100 duration=100 energy=10 rating=10 extra=x
+UPDATE id=s1
+UPDATE id=s1 bogus=3
+ROLLBACK steps=1 extra=x
+EXIT trailing=1
+REGISTER id=recover title=Fine artist=Now genre=pop mood=happy bpm=120 duration=200 energy=50 rating=60
+FILTER
+REPORT
+EXIT

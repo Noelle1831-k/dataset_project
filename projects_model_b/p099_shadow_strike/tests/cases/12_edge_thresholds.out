@@ -1,0 +1,14 @@
+OK INIT mission=edge security=200 alert_limit=1000 turn_limit=10
+OK DEPLOY agent=a_low stealth=99 skill=0
+OK DEPLOY agent=a_eq stealth=100 skill=0
+OK DEPLOY agent=a_near stealth=349 skill=0
+OK DEPLOY agent=a_edge stealth=350 skill=0
+OK DEPLOY target=t1 guard=0 value=100
+OK DEPLOY target=t2 guard=0 value=200
+OK DEPLOY target=t3 guard=0 value=300
+OK DEPLOY target=t4 guard=0 value=400
+OK STRIKE agent=a_low target=t1 result=miss silent=0 points=0 alert=300 turn=1 status=active
+OK STRIKE agent=a_eq target=t2 result=hit silent=0 points=20100 alert=480 turn=2 status=active
+OK STRIKE agent=a_near target=t3 result=hit silent=0 points=30100 alert=660 turn=3 status=active
+OK STRIKE agent=a_edge target=t4 result=hit silent=1 points=40300 alert=723 turn=4 status=active
+METRICS agents=4 targets=4 active_targets=1 eliminated=3 silent_hits=1 completion_bp=7500 average_score=22625 median_score=25100 max_score=40300 efficiency_bp=2500

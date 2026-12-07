@@ -1,0 +1,13 @@
+OK ACCOUNT id=wallet name=Wallet type=checking
+OK BUDGET cat=food limit=20000
+OK ENTRY id=x1 kind=expense amt=25000 cat=food day=10
+ALERT BUDGET_EXCEEDED cat=food spend=25000 limit=20000 util_bp=12500
+OK GOAL id=gtrip target=50000 by=120
+OK FUND goal=gtrip amt=20000 funded=20000 progress_bp=4000
+OK FUND goal=gtrip amt=30000 funded=50000 progress_bp=10000
+ALERT GOAL_MET id=gtrip funded=50000 target=50000
+REPORT period=all entries=1 income=0 expense=25000 net=-25000 savings_bp=0 avg_expense=25000 median_expense=25000 p90_expense=25000
+ROLLBACK undone=1 requested=1 journal=5
+REPORT period=all entries=1 income=0 expense=25000 net=-25000 savings_bp=0 avg_expense=25000 median_expense=25000 p90_expense=25000
+LEADERBOARD metric=funded count=1
+1. gtrip 20000 cents

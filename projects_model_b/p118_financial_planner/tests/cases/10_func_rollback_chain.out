@@ -1,0 +1,17 @@
+OK ACCOUNT id=a1 name=Wallet type=checking
+OK ACCOUNT id=a2 name=Reserve type=savings
+OK GOAL id=g1 target=5000 by=60
+OK BUDGET cat=food limit=1000
+OK ENTRY id=e1 kind=expense amt=500 cat=food day=3
+OK FUND goal=g1 amt=200 funded=200 progress_bp=400
+OK BUDGET cat=food limit=2000
+OK REMOVE kind=entry id=e1
+ROLLBACK undone=1 requested=1 journal=7
+REPORT period=all entries=1 income=0 expense=500 net=-500 savings_bp=0 avg_expense=500 median_expense=500 p90_expense=500
+ROLLBACK undone=2 requested=2 journal=5
+LEADERBOARD metric=funded count=1
+1. g1 0 cents
+ROLLBACK undone=5 requested=100 journal=0
+REPORT period=all entries=0 income=0 expense=0 net=0 savings_bp=0 avg_expense=0 median_expense=0 p90_expense=0
+ERR EMPTY
+ERR NOT_FOUND

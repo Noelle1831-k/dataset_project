@@ -1,0 +1,14 @@
+OK INIT mission=chain security=450 alert_limit=700 turn_limit=12
+OK DEPLOY agent=first stealth=800 skill=600
+OK DEPLOY target=left guard=100 value=300
+OK STRIKE agent=first target=left result=hit silent=1 points=30300 alert=40 turn=1 status=completed
+OK DEPLOY agent=second stealth=300 skill=200
+OK DEPLOY target=right guard=250 value=600
+ERR STATE
+OK ROLLBACK steps=1 reverted=1 alert=40 turn=1 score=30300 status=completed
+FILTER kind=targets count=1
+TARGET id=left guard=100 value=300 status=eliminated
+OK ROLLBACK steps=2 reverted=2 alert=0 turn=0 score=0 status=active
+STATE mission=chain status=active security=450 alert=0 alert_limit=700 turn=0 turn_limit=12 agents=1 targets=1/1 score=0
+FILTER kind=agents count=1
+AGENT id=first stealth=800 skill=600 strikes=0 detections=0 score=0

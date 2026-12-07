@@ -1,0 +1,12 @@
+OK REGISTER id=a metric=m baseline=0 threshold=5 mode=BOTH
+SAMPLE id=a value=9 score=10000 status=ALERT alerts=1
+OK REGISTER id=b metric=m baseline=0 threshold=3 mode=BOTH
+SAMPLE id=b value=1 score=3333 status=NORMAL alerts=0
+OK REMOVE id=a
+OK ROLLBACK undone=1 remaining=4
+OK ROLLBACK undone=3 remaining=1
+FILTER count=1
+ROW id=a metric=m status=NORMAL score=0 samples=0 alerts=0
+ERR BAD_ARG
+FILTER count=1
+ROW id=a metric=m status=NORMAL score=0 samples=0 alerts=0

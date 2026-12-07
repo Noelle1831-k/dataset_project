@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p005_safari_adventure",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default initialization, one sighting, report, and a clean early quit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "The core register-photo-conserve-query-report workflow."
+    },
+    {
+      "id": "03_func_init_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_register.in",
+      "out_file": "cases/03_func_init_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register every species and inspect all deterministic values."
+    },
+    {
+      "id": "04_func_photo_scoring",
+      "tag": "functional",
+      "in_file": "cases/04_func_photo_scoring.in",
+      "out_file": "cases/04_func_photo_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Photo revenue accumulates from exact integer sighting values."
+    },
+    {
+      "id": "05_func_conserve",
+      "tag": "functional",
+      "in_file": "cases/05_func_conserve.in",
+      "out_file": "cases/05_func_conserve.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conservation thresholds differ at distance 20 versus 21."
+    },
+    {
+      "id": "06_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_filters.in",
+      "out_file": "cases/06_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate combinations, empty matches, and range boundaries."
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stable ascending-id tie breaks under descending and ascending keys."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback restores credits, conservation, photos, and turns."
+    },
+    {
+      "id": "09_func_report_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_median.in",
+      "out_file": "cases/09_func_report_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count floor median and single-photo aggregate reporting."
+    },
+    {
+      "id": "10_func_photo_capacity",
+      "tag": "functional",
+      "in_file": "cases/10_func_photo_capacity.in",
+      "out_file": "cases/10_func_photo_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Photo capacity equals twice the herd count and rejects overflow."
+    },
+    {
+      "id": "11_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_state.in",
+      "out_file": "cases/11_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT clears history and reuses ids while cross-command state stays coherent."
+    },
+    {
+      "id": "12_func_leaderboard_limit",
+      "tag": "functional",
+      "in_file": "cases/12_func_leaderboard_limit.in",
+      "out_file": "cases/12_func_leaderboard_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard defaults and top-K slicing across different sort keys."
+    },
+    {
+      "id": "13_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_empty.in",
+      "out_file": "cases/13_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry, empty history, and a blank input line."
+    },
+    {
+      "id": "14_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_thresholds.in",
+      "out_file": "cases/14_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact resource, count-filter, and distance threshold sweeps."
+    },
+    {
+      "id": "15_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_extremes.in",
+      "out_file": "cases/15_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum identifiers, counts, distances, and resources."
+    },
+    {
+      "id": "16_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_single_ties.in",
+      "out_file": "cases/16_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One repeated value, three ids, and duplicate identity rejection."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, invalid pre-init commands, and early EXIT short-circuiting."
+    },
+    {
+      "id": "18_cf_filters_loops",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_filters_loops.in",
+      "out_file": "cases/18_cf_filters_loops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter continue paths, no-match short circuits, and repeated rollback."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed options, duplicate keys, bare tokens, and recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain vocabulary, bounds, capacity, and missing-id recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "602 deterministic commands over 200 sightings."
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, photo, conserve, query, and rollback churn."
+    }
+  ]
+}

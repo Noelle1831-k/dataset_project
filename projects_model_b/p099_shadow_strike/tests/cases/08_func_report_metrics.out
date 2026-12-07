@@ -1,0 +1,11 @@
+OK INIT mission=stats security=180 alert_limit=900 turn_limit=10
+OK DEPLOY agent=a stealth=400 skill=300
+OK DEPLOY agent=b stealth=500 skill=450
+OK DEPLOY agent=c stealth=600 skill=100
+OK DEPLOY agent=d stealth=100 skill=0
+OK DEPLOY target=t1 guard=0 value=200
+OK DEPLOY target=t2 guard=0 value=800
+OK STRIKE agent=b target=t2 result=hit silent=1 points=80300 alert=55 turn=1 status=active
+OK STRIKE agent=a target=t1 result=hit silent=1 points=20300 alert=115 turn=2 status=completed
+METRICS agents=4 targets=2 active_targets=0 eliminated=2 silent_hits=2 completion_bp=10000 average_score=25150 median_score=10150 max_score=80300 efficiency_bp=10000
+STATE mission=stats status=completed security=180 alert=115 alert_limit=900 turn=2 turn_limit=10 agents=4 targets=0/2 score=100600

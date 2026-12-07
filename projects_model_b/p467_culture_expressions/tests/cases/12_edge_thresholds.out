@@ -1,0 +1,15 @@
+OK id=g101 total=1
+OK id=g102 total=2
+OK id=g103 total=3
+OK id=g104 total=4
+FILTER COUNT=1
+EXPR id=g101 kind=art region=andes duration=1 score=0 status=active title=zero
+FILTER COUNT=1
+EXPR id=g102 kind=music region=gulf duration=600 score=8999 status=active title=below
+FILTER COUNT=2
+EXPR id=g104 kind=story region=balkan duration=600 score=10000 status=active title=max
+EXPR id=g103 kind=dance region=sahel duration=1 score=9000 status=active title=edge
+ERR RANGE
+LEADERBOARD COUNT=1
+RANK 1 id=g104 score=10000 kind=story region=balkan
+REPORT ENTRIES=4 ACTIVE=4 REGIONS=4 HIGH=2 MEAN=6999 MEDIAN=8999 P90=10000 TOP=g104

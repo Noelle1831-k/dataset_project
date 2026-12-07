@@ -1,0 +1,12 @@
+OK REGISTERED x-1 amount=400 retention=40 security=2
+OK REGISTERED x-2 amount=600 retention=60 security=4
+OK UPDATED x-2 version=2
+FILTER count=1
+ROW id=x-2 category=sales amount=650 retention=70 security=5 version=2
+OK REMOVED x-1
+FILTER count=1
+ROW id=x-2 category=sales amount=650 retention=70 security=5 version=2
+OK ROLLBACK applied=2 documents=2
+FILTER count=2
+ROW id=x-1 category=sales amount=400 retention=40 security=2 version=1
+ROW id=x-2 category=sales amount=600 retention=60 security=4 version=1

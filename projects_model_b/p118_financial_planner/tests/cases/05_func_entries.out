@@ -1,0 +1,15 @@
+OK ACCOUNT id=chk name=Everyday type=checking
+OK ACCOUNT id=sav name=Reserve type=savings
+OK ENTRY id=i1 kind=income amt=300000 cat=salary day=0
+OK ENTRY id=x1 kind=expense amt=120000 cat=rent day=0
+OK ENTRY id=x2 kind=expense amt=4500 cat=food day=6
+OK ENTRY id=i2 kind=income amt=1200 cat=interest day=10
+OK ENTRY id=x3 kind=expense amt=30500 cat=travel day=14
+OK ENTRY id=x4 kind=expense amt=9900 cat=health day=21
+REPORT period=range:0:14 entries=5 income=301200 expense=155000 net=146200 savings_bp=4853 avg_expense=51666 median_expense=30500 p90_expense=30500
+REPORT period=all entries=6 income=301200 expense=164900 net=136300 savings_bp=4525 avg_expense=41225 median_expense=20200 p90_expense=30500
+LEADERBOARD metric=spend count=2
+1. rent 120000 cents
+2. travel 30500 cents
+ROLLBACK undone=3 requested=3 journal=5
+REPORT period=tail:4 entries=1 income=0 expense=4500 net=-4500 savings_bp=0 avg_expense=4500 median_expense=4500 p90_expense=4500

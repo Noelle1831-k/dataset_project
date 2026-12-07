@@ -1,0 +1,8 @@
+OK REGISTER id=cpu metric=load baseline=50 threshold=10 mode=BOTH
+SAMPLE id=cpu value=51 score=1000 status=NORMAL alerts=0
+OK REGISTER id=mem metric=memory baseline=20 threshold=5 mode=BOTH
+ERR BAD_ARG
+OK UPDATE id=cpu baseline=50 threshold=2 mode=BOTH
+OK ROLLBACK undone=2 remaining=2
+FILTER count=1
+ROW id=cpu metric=load status=NORMAL score=1000 samples=1 alerts=0

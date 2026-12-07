@@ -1,0 +1,11 @@
+OK REGISTER id=r1 metric=latency baseline=10 threshold=4 mode=BOTH
+OK REGISTER id=r2 metric=latency baseline=10 threshold=4 mode=BOTH
+OK REGISTER id=r3 metric=errors baseline=0 threshold=2 mode=BOTH
+SAMPLE id=r1 value=14 score=10000 status=ALERT alerts=1
+SAMPLE id=r2 value=8 score=5000 status=NORMAL alerts=0
+SAMPLE id=r3 value=0 score=0 status=NORMAL alerts=0
+OK REMOVE id=r2
+FILTER count=1
+ROW id=r1 metric=latency status=ALERT score=10000 samples=1 alerts=1
+FILTER count=1
+ROW id=r3 metric=errors status=NORMAL score=0 samples=1 alerts=0

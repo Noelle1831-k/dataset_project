@@ -1,0 +1,10 @@
+OK REGISTER id=x metric=m baseline=50 threshold=10 mode=BOTH
+SAMPLE id=x value=61 score=10000 status=ALERT alerts=1
+SAMPLE id=x value=40 score=10000 status=ALERT alerts=2
+SAMPLE id=x value=70 score=10000 status=ALERT alerts=3
+OK UPDATE id=x baseline=50 threshold=20 mode=LOW
+REPORT id=x metric=m samples=3 alerts=3 min=40 max=70 mean=57 median=61 latest=70 score=0 status=NORMAL
+OK UPDATE id=x baseline=30 threshold=2 mode=BOTH
+REPORT id=x metric=m samples=3 alerts=3 min=40 max=70 mean=57 median=61 latest=70 score=10000 status=ALERT
+FILTER count=1
+ROW id=x metric=m status=ALERT score=10000 samples=3 alerts=3

@@ -1,0 +1,17 @@
+OK INIT mission=night security=400 alert_limit=450 turn_limit=8
+OK DEPLOY agent=nova stealth=300 skill=250
+OK DEPLOY agent=raven stealth=600 skill=500
+OK DEPLOY target=gate guard=180 value=400
+OK DEPLOY target=server guard=350 value=900
+FILTER kind=agents count=2
+AGENT id=raven stealth=600 skill=500 strikes=0 detections=0 score=0
+AGENT id=nova stealth=300 skill=250 strikes=0 detections=0 score=0
+OK STRIKE agent=raven target=gate result=hit silent=1 points=40300 alert=50 turn=1 status=active
+OK STRIKE agent=nova target=server result=hit silent=0 points=90100 alert=230 turn=2 status=completed
+STATE mission=night status=completed security=400 alert=230 alert_limit=450 turn=2 turn_limit=8 agents=2 targets=0/2 score=130400
+OK ROLLBACK steps=2 reverted=2 alert=0 turn=0 score=0 status=active
+STATE mission=night status=active security=400 alert=0 alert_limit=450 turn=0 turn_limit=8 agents=2 targets=2/2 score=0
+FILTER kind=targets count=2
+TARGET id=gate guard=180 value=400 status=active
+TARGET id=server guard=350 value=900 status=active
+METRICS agents=2 targets=2 active_targets=2 eliminated=0 silent_hits=0 completion_bp=0 average_score=0 median_score=0 max_score=0 efficiency_bp=0

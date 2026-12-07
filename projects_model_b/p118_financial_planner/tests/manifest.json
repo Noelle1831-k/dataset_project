@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p118_financial_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "accounts, budget, entries and one report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budget alert, goal funding and rollback"
+    },
+    {
+      "id": "03_func_account_setup",
+      "tag": "functional",
+      "in_file": "cases/03_func_account_setup.in",
+      "out_file": "cases/03_func_account_setup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all four account types and empty boards"
+    },
+    {
+      "id": "04_func_budget_upsert",
+      "tag": "functional",
+      "in_file": "cases/04_func_budget_upsert.in",
+      "out_file": "cases/04_func_budget_upsert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "budget replacement changes alert policy"
+    },
+    {
+      "id": "05_func_entries",
+      "tag": "functional",
+      "in_file": "cases/05_func_entries.in",
+      "out_file": "cases/05_func_entries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mixed income/expense ledger with rollback"
+    },
+    {
+      "id": "06_func_goals",
+      "tag": "functional",
+      "in_file": "cases/06_func_goals.in",
+      "out_file": "cases/06_func_goals.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "goal status transitions and funding board"
+    },
+    {
+      "id": "07_func_report_range",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_range.in",
+      "out_file": "cases/07_func_report_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "range reporting and invalid windows"
+    },
+    {
+      "id": "08_func_report_tail",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_tail.in",
+      "out_file": "cases/08_func_report_tail.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tail windows and median recomputation"
+    },
+    {
+      "id": "09_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard.in",
+      "out_file": "cases/09_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "spend/util/funded ranking with ties"
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained rollback restores snapshots"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty ledger, empty journal and blank lines"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "strict > vs >= budget and goal thresholds"
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "minimum and maximum cents/day values"
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entry median and rank tie-breaks"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the loop, lowercase commands"
+    },
+    {
+      "id": "16_cf_loop_control",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_control.in",
+      "out_file": "cases/16_cf_loop_control.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "errors continue, QUIT exits, rollback clamps"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax and argument validation failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate/not-found errors then recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "730 deterministic commands across the ledger"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create/update/remove/rollback churn cycles"
+    }
+  ]
+}

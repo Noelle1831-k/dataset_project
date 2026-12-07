@@ -1,0 +1,29 @@
+ACCOUNT id=a1 name=Wallet type=checking
+NOPE id=x
+ACCOUNT id=a1 name=n
+ACCOUNT id=a1 name=n type=wallet
+ACCOUNT id=a1 name=n type=checking bogus=1
+ACCOUNT id=a1 id=a2 name=n type=checking
+ACCOUNT id=1bad name=n type=checking
+ACCOUNT id=a1 name=Bad Name type=checking
+BUDGET cat=food limit=0
+BUDGET cat=food limit=abc
+BUDGET cat=food limit=+5
+BUDGET cat=food limit
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=1.5 day=1
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=-5 day=1
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=1 day=100001
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=1 day=1 extra=2
+ENTRY id=e1 acct=a1 kind=bonus cat=food amt=1 day=1
+REPORT period=all extra=1
+REPORT period=range:5
+REPORT period=range:9:4
+REPORT period=month:1
+LEADERBOARD metric=bogus
+LEADERBOARD k=0
+ROLLBACK n=-1
+REMOVE id=a1
+REMOVE id=a1 kind=wallet
+ACCOUNT id=a1 name=Way type=checking open=1 k1=1 k2=2 k3=3 k4=4 k5=5 k6=6 k7=7 k8=8 k9=9 k10=10 k11=11
+REPORT period=all
+EXIT

@@ -1,0 +1,15 @@
+OK REGISTER id=x1
+OK REGISTER id=x2
+OK REGISTER id=x3
+OK UPDATE id=x1 fields=1
+OK REMOVE id=x2
+ROLLBACK reverted=2 remaining=3
+FILTER count=3
+SONG x3 End N jazz calm 120 180 60 80
+SONG x2 Middle N rock sad 110 170 50 70
+SONG x1 Start N pop happy 100 160 40 60
+OK UPDATE id=x3 fields=1
+PLAYLIST count=2 total_duration=340 total_score=700
+PICK 1 x3 End 180 400
+PICK 2 x1 Start 160 300
+REPORT count=2 duration=340 mean_duration=170 median_duration=170 p90_rating=80 avg_rating=70 outliers=0 top_genre=pop top_mood=calm

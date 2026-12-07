@@ -1,0 +1,10 @@
+REGISTER id=a metric=m baseline=0 threshold=5
+SAMPLE id=a value=9
+REGISTER id=b metric=m baseline=0 threshold=3
+SAMPLE id=b value=1
+REMOVE id=a
+ROLLBACK steps=1
+ROLLBACK steps=3
+FILTER sort=id
+ROLLBACK steps=2
+FILTER

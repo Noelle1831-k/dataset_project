@@ -1,0 +1,15 @@
+OK ACCOUNT id=a1 name=Wallet type=checking
+OK BUDGET cat=food limit=10000
+OK BUDGET cat=rent limit=90000
+OK ENTRY id=e1 kind=expense amt=9000 cat=food day=1
+OK ENTRY id=e2 kind=expense amt=1000 cat=food day=2
+OK ENTRY id=e3 kind=expense amt=1 cat=food day=3
+ALERT BUDGET_EXCEEDED cat=food spend=10001 limit=10000 util_bp=10001
+OK BUDGET cat=food limit=20000
+OK ENTRY id=e4 kind=expense amt=5000 cat=food day=4
+OK ENTRY id=e5 kind=expense amt=95000 cat=rent day=5
+ALERT BUDGET_EXCEEDED cat=rent spend=95000 limit=90000 util_bp=10555
+REPORT period=all entries=5 income=0 expense=110001 net=-110001 savings_bp=0 avg_expense=22000 median_expense=5000 p90_expense=9000
+LEADERBOARD metric=util count=2
+1. rent 10555 bp
+2. food 7500 bp

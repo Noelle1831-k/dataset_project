@@ -1,0 +1,11 @@
+OK INIT mission=loop security=300 alert_limit=500 turn_limit=5
+OK DEPLOY agent=one stealth=300 skill=200
+ERR UNKNOWN_COMMAND
+OK DEPLOY target=t1 guard=0 value=100
+OK STRIKE agent=one target=t1 result=hit silent=1 points=10300 alert=65 turn=1 status=completed
+FILTER kind=agents count=1
+AGENT id=one stealth=300 skill=200 strikes=1 detections=0 score=10300
+LEADERBOARD count=1
+RANK 1 id=one score=10300 strikes=1 detections=0
+ERR SYNTAX
+STATE mission=loop status=completed security=300 alert=65 alert_limit=500 turn=1 turn_limit=5 agents=1 targets=0/1 score=10300

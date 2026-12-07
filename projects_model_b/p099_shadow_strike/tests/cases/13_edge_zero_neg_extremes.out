@@ -1,0 +1,12 @@
+OK INIT mission=extreme security=1000 alert_limit=1000 turn_limit=1
+OK DEPLOY agent=zero stealth=0 skill=0
+OK DEPLOY agent=max stealth=1000 skill=1000
+OK DEPLOY target=hard guard=1000 value=1
+OK DEPLOY target=soft guard=0 value=1000
+OK STRIKE agent=zero target=hard result=miss silent=0 points=0 alert=300 turn=1 status=active
+OK STRIKE agent=max target=soft result=hit silent=1 points=100300 alert=330 turn=2 status=failed
+STATE mission=extreme status=failed security=1000 alert=330 alert_limit=1000 turn=2 turn_limit=1 agents=2 targets=1/2 score=100300
+OK ROLLBACK steps=2 reverted=2 alert=0 turn=0 score=0 status=active
+FILTER kind=agents count=2
+AGENT id=max stealth=1000 skill=1000 strikes=0 detections=0 score=0
+AGENT id=zero stealth=0 skill=0 strikes=0 detections=0 score=0

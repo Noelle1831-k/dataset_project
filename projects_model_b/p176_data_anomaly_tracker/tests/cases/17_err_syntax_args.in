@@ -1,0 +1,13 @@
+REGISTER id=bad metric=m baseline=0 threshold=0
+REGISTER id=bad metric=m baseline=0 threshold=2 extra=9
+REGISTER id=bad metric=m baseline=x threshold=2
+REGISTER id=bad metric=m metric=m baseline=0 threshold=2
+REGISTER id=bad metric=m baseline=0 threshold=2 drop=1
+SAMPLE id=bad
+SAMPLE id=bad value=1 value=2
+FILTER limit=0
+FILTER sort=nope
+ROLLBACK steps=0
+REGISTER=oops
+FILTER id=bad
+EXIT extra

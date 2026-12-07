@@ -1,0 +1,10 @@
+INIT mission=scan security=120 alert_limit=900 turn_limit=10
+DEPLOY agent=scout stealth=500 skill=350
+DEPLOY target=low guard=0 value=10
+DEPLOY target=high guard=0 value=900
+DEPLOY target=mid guard=0 value=400
+STRIKE agent=scout target=high
+STRIKE agent=scout target=mid
+FILTER kind=targets status=active sort=value
+FILTER kind=targets status=eliminated sort=value
+FILTER kind=targets status=all sort=id

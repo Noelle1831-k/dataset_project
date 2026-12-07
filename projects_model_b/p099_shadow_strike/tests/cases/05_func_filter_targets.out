@@ -1,0 +1,16 @@
+OK INIT mission=scan security=120 alert_limit=900 turn_limit=10
+OK DEPLOY agent=scout stealth=500 skill=350
+OK DEPLOY target=low guard=0 value=10
+OK DEPLOY target=high guard=0 value=900
+OK DEPLOY target=mid guard=0 value=400
+OK STRIKE agent=scout target=high result=hit silent=1 points=90300 alert=55 turn=1 status=active
+OK STRIKE agent=scout target=mid result=hit silent=1 points=40300 alert=110 turn=2 status=active
+FILTER kind=targets count=1
+TARGET id=low guard=0 value=10 status=active
+FILTER kind=targets count=2
+TARGET id=high guard=0 value=900 status=eliminated
+TARGET id=mid guard=0 value=400 status=eliminated
+FILTER kind=targets count=3
+TARGET id=high guard=0 value=900 status=eliminated
+TARGET id=low guard=0 value=10 status=active
+TARGET id=mid guard=0 value=400 status=eliminated

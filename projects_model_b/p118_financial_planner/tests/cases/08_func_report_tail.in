@@ -1,0 +1,14 @@
+ACCOUNT id=chk name=Everyday type=checking
+ENTRY id=t0 acct=chk kind=expense cat=food amt=1000 day=0
+ENTRY id=t2 acct=chk kind=expense cat=food amt=3000 day=2
+ENTRY id=t4 acct=chk kind=income cat=salary amt=200000 day=4
+ENTRY id=t6 acct=chk kind=expense cat=rent amt=90000 day=6
+ENTRY id=t8 acct=chk kind=expense cat=fun amt=7500 day=8
+ENTRY id=t10 acct=chk kind=expense cat=health amt=2500 day=10
+REPORT period=tail:1
+REPORT period=tail:3
+REPORT period=tail:100
+ROLLBACK n=1
+REPORT period=tail:2
+REPORT period=range:2:8
+EXIT

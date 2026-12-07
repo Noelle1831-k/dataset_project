@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p001_racing_dash",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal setup, simulation, and state query."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete workflow including undo and two report views."
+    },
+    {
+      "id": "03_func_setup",
+      "tag": "functional",
+      "in_file": "cases/03_func_setup.in",
+      "out_file": "cases/03_func_setup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration, grid assignment, and pre-race sorting."
+    },
+    {
+      "id": "04_func_step_physics",
+      "tag": "functional",
+      "in_file": "cases/04_func_step_physics.in",
+      "out_file": "cases/04_func_step_physics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Traffic, lane, and energy-aware tick physics."
+    },
+    {
+      "id": "05_func_finish_order",
+      "tag": "functional",
+      "in_file": "cases/05_func_finish_order.in",
+      "out_file": "cases/05_func_finish_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple finishers, ordered finish sequence, and post-race gate."
+    },
+    {
+      "id": "06_func_attack",
+      "tag": "functional",
+      "in_file": "cases/06_func_attack.in",
+      "out_file": "cases/06_func_attack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Valid overtake changes both cars and spends energy."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-step rollback removes an attack and a simulation batch."
+    },
+    {
+      "id": "08_func_sort_energy",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort_energy.in",
+      "out_file": "cases/08_func_sort_energy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Energy and lap sorting policies with exact integer totals."
+    },
+    {
+      "id": "09_func_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter.in",
+      "out_file": "cases/09_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status and inclusive energy-threshold predicates with top-K."
+    },
+    {
+      "id": "10_func_name_order",
+      "tag": "functional",
+      "in_file": "cases/10_func_name_order.in",
+      "out_file": "cases/10_func_name_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lexicographic name sort and id tie-break fallback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and reports before INIT are handled gracefully."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min_energy equality is inclusive; top=1 truncates."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative-side, and maximum-boundary values followed by recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-car statistics and exact equal-distance tie-breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the input loop and ignores trailing lines."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guards, loop batching, and a rollback branch."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, duplicate-key, unknown-view, and recovery coverage."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors do not corrupt state and valid commands recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred protocol lines over eight cars and nine laps."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved stepping, attacks, rollbacks, and standings queries."
+    }
+  ]
+}

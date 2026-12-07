@@ -1,0 +1,14 @@
+ACCOUNT id=chk name=Everyday type=checking
+ACCOUNT id=sav name=Reserve type=savings
+ENTRY id=i1 acct=chk kind=income cat=salary amt=300000 day=0
+ENTRY id=x1 acct=chk kind=expense cat=rent amt=120000 day=0
+ENTRY id=x2 acct=chk kind=expense cat=food amt=4500 day=6
+ENTRY id=i2 acct=sav kind=income cat=interest amt=1200 day=10
+ENTRY id=x3 acct=chk kind=expense cat=travel amt=30500 day=14
+ENTRY id=x4 acct=chk kind=expense cat=health amt=9900 day=21
+REPORT period=range:0:14
+REPORT period=all
+LEADERBOARD metric=spend k=2
+ROLLBACK n=3
+REPORT period=tail:4
+EXIT

@@ -1,0 +1,13 @@
+REGISTER id=bad! title=T artist=A genre=pop mood=happy bpm=100 duration=100 energy=10 rating=10
+REGISTER id=s1 title=T artist=A genre=metal mood=happy bpm=100 duration=100 energy=10 rating=10
+REGISTER id=s1 title=T artist=A genre=pop mood=happy bpm=39 duration=100 energy=10 rating=10
+REGISTER id=s1 title=T artist=A genre=pop mood=happy bpm=100 duration=601 energy=10 rating=10
+UPDATE id=missing rating=50
+REMOVE id=missing
+ROLLBACK steps=1
+REPORT
+REGISTER id=ok1 title=Valid artist=After genre=pop mood=happy bpm=120 duration=200 energy=50 rating=60
+REMOVE id=ok1
+ROLLBACK steps=1
+REPORT
+EXIT

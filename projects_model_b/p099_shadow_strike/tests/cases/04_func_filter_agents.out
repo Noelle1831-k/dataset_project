@@ -1,0 +1,18 @@
+OK INIT mission=roster security=100 alert_limit=700 turn_limit=9
+OK DEPLOY agent=zulu stealth=600 skill=100
+OK DEPLOY agent=alpha stealth=900 skill=100
+OK DEPLOY agent=mike stealth=900 skill=100
+OK DEPLOY target=box guard=0 value=250
+OK DEPLOY target=crate guard=0 value=250
+OK STRIKE agent=alpha target=box result=hit silent=1 points=25300 alert=35 turn=1 status=active
+OK STRIKE agent=mike target=crate result=hit silent=1 points=25300 alert=70 turn=2 status=completed
+FILTER kind=agents count=3
+AGENT id=alpha stealth=900 skill=100 strikes=1 detections=0 score=25300
+AGENT id=mike stealth=900 skill=100 strikes=1 detections=0 score=25300
+AGENT id=zulu stealth=600 skill=100 strikes=0 detections=0 score=0
+FILTER kind=agents count=2
+AGENT id=alpha stealth=900 skill=100 strikes=1 detections=0 score=25300
+AGENT id=mike stealth=900 skill=100 strikes=1 detections=0 score=25300
+FILTER kind=agents count=2
+AGENT id=alpha stealth=900 skill=100 strikes=1 detections=0 score=25300
+AGENT id=mike stealth=900 skill=100 strikes=1 detections=0 score=25300

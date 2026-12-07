@@ -1,0 +1,8 @@
+REGISTER id=cpu metric=load baseline=50 threshold=10
+SAMPLE id=cpu value=51
+REGISTER id=mem metric=memory baseline=20 threshold=5
+SAMPLE id=mem value=18 mode=unused
+UPDATE id=cpu threshold=2
+ROLLBACK steps=2
+FILTER
+EXIT

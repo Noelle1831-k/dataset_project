@@ -1,0 +1,13 @@
+ACCOUNT id=a1 name=Edge type=checking open=0
+BUDGET cat=tiny limit=1
+ENTRY id=z1 acct=a1 kind=expense cat=tiny amt=1 day=0
+ENTRY id=z2 acct=a1 kind=expense cat=tiny amt=1 day=100000
+ENTRY id=z3 acct=a1 kind=expense cat=huge amt=100000000 day=100000
+ENTRY id=z4 acct=a1 kind=income cat=salary amt=1 day=100000
+REPORT period=all
+GOAL id=g1 name=Max target=1 by=0
+FUND goal=g1 amt=100000000
+REPORT period=range:100000:100000
+ROLLBACK n=1
+REPORT period=all
+EXIT

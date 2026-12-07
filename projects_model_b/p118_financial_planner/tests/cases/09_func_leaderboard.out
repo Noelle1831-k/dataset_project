@@ -1,0 +1,31 @@
+OK ACCOUNT id=a1 name=Wallet type=checking
+OK BUDGET cat=food limit=10000
+OK BUDGET cat=rent limit=40000
+OK BUDGET cat=fun limit=5000
+OK ENTRY id=e1 kind=expense amt=6000 cat=food day=1
+OK ENTRY id=e2 kind=expense amt=6000 cat=rent day=1
+OK ENTRY id=e3 kind=expense amt=6000 cat=fun day=1
+ALERT BUDGET_EXCEEDED cat=fun spend=6000 limit=5000 util_bp=12000
+OK ENTRY id=e4 kind=expense amt=1 cat=travel day=2
+OK GOAL id=g2 target=1000 by=5
+OK GOAL id=g1 target=1000 by=5
+OK GOAL id=g3 target=1000 by=5
+OK FUND goal=g2 amt=500 funded=500 progress_bp=5000
+OK FUND goal=g1 amt=500 funded=500 progress_bp=5000
+OK FUND goal=g3 amt=500 funded=500 progress_bp=5000
+LEADERBOARD metric=spend count=2
+1. food 6000 cents
+2. fun 6000 cents
+LEADERBOARD metric=spend count=4
+1. food 6000 cents
+2. fun 6000 cents
+3. rent 6000 cents
+4. travel 1 cents
+LEADERBOARD metric=util count=3
+1. fun 12000 bp
+2. food 6000 bp
+3. rent 1500 bp
+LEADERBOARD metric=funded count=3
+1. g1 500 cents
+2. g2 500 cents
+3. g3 500 cents

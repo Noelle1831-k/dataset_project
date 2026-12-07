@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p461_music_playlist_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three registrations followed by an unfiltered listing and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, ranked listing, removal, undo, playlist, and report in one session."
+    },
+    {
+      "id": "03_func_register_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update.in",
+      "out_file": "cases/03_func_register_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field-by-field patch semantics, atomic rejection of a duplicate, and cross-command state."
+    },
+    {
+      "id": "04_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_rollback.in",
+      "out_file": "cases/04_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal snapshots are replayed newest first while an oversized undo is rejected."
+    },
+    {
+      "id": "05_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_ranges.in",
+      "out_file": "cases/05_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conjunctive range predicates, optional selectors, limits, and scoped reports."
+    },
+    {
+      "id": "06_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort.in",
+      "out_file": "cases/06_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every supported sort branch with identifier tie-breaks in both directions."
+    },
+    {
+      "id": "07_func_playlist_greedy",
+      "tag": "functional",
+      "in_file": "cases/07_func_playlist_greedy.in",
+      "out_file": "cases/07_func_playlist_greedy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Density-first greedy selection under an integer seconds budget."
+    },
+    {
+      "id": "08_func_playlist_skips",
+      "tag": "functional",
+      "in_file": "cases/08_func_playlist_skips.in",
+      "out_file": "cases/08_func_playlist_skips.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Candidates too large for the residual budget are skipped without aborting selection."
+    },
+    {
+      "id": "09_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_stats.in",
+      "out_file": "cases/09_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-cardinality median, nearest-rank p90, modal tags, and outlier counts."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update and removal are undone together, then new mutations build on restored state."
+    },
+    {
+      "id": "11_func_tie_breakers",
+      "tag": "functional",
+      "in_file": "cases/11_func_tie_breakers.in",
+      "out_file": "cases/11_func_tie_breakers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical primary keys resolve by ascending identifier everywhere."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty repository queries and the empty report domain error."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive filter thresholds contrasted with out-of-domain edges."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lower and upper entity bounds plus rejected zero and negative limits."
+    },
+    {
+      "id": "15_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_ties.in",
+      "out_file": "cases/15_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element median/p90 and exact one-minute budget behavior."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed EXIT is recoverable while valid QUIT short-circuits the loop."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recoverable guard failures do not break state processing; loop resumes after each continue."
+    },
+    {
+      "id": "18_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_alternating.in",
+      "out_file": "cases/18_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating invalid/valid branches exercise not-found and rollback recovery."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed heads, duplicate keys, missing/unknown fields, then successful recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identifier, enum, range, missing-id, and empty-journal failures followed by valid state."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six-hundred-command catalog, update, query, and undo workload."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, double-rollback, playlist, and query cycles."
+    }
+  ]
+}

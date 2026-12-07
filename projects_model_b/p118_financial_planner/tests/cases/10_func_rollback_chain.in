@@ -1,0 +1,17 @@
+ACCOUNT id=a1 name=Wallet type=checking
+ACCOUNT id=a2 name=Reserve type=savings
+GOAL id=g1 name=Trip target=5000 by=60
+BUDGET cat=food limit=1000
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=500 day=3
+FUND goal=g1 amt=200
+BUDGET cat=food limit=2000
+REMOVE id=e1 kind=entry
+ROLLBACK n=1
+REPORT period=all
+ROLLBACK n=2
+LEADERBOARD metric=funded
+ROLLBACK n=100
+REPORT period=all
+ROLLBACK n=1
+REMOVE id=a1 kind=account
+EXIT

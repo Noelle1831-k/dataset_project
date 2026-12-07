@@ -1,0 +1,11 @@
+SAMPLE id=missing value=3
+REPORT id=missing
+ROLLBACK steps=1
+REGISTER id=good metric=m baseline=10 threshold=4 mode=sideways
+REGISTER id=good metric=m baseline=10 threshold=4
+SAMPLE id=good value=14
+UPDATE id=good mode=LOW
+UPDATE id=good threshold=-1
+UPDATE id=good metric=ok
+REPORT id=good
+FILTER status=ALERT

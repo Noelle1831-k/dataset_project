@@ -1,0 +1,14 @@
+OK ACCOUNT id=a1 name=Wallet type=checking
+OK BUDGET cat=food limit=100
+OK ENTRY id=s1 kind=expense amt=99 cat=food day=1
+OK ENTRY id=s2 kind=expense amt=1 cat=food day=2
+OK ENTRY id=s3 kind=expense amt=1 cat=food day=3
+ALERT BUDGET_EXCEEDED cat=food spend=101 limit=100 util_bp=10100
+OK GOAL id=g1 target=1000 by=10
+OK FUND goal=g1 amt=999 funded=999 progress_bp=9990
+OK FUND goal=g1 amt=1 funded=1000 progress_bp=10000
+ALERT GOAL_MET id=g1 funded=1000 target=1000
+OK FUND goal=g1 amt=1000 funded=2000 progress_bp=20000
+REPORT period=all entries=3 income=0 expense=101 net=-101 savings_bp=0 avg_expense=33 median_expense=1 p90_expense=1
+LEADERBOARD metric=util count=1
+1. food 10100 bp

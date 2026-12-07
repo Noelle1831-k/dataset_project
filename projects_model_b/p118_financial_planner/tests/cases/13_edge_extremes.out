@@ -1,0 +1,14 @@
+OK ACCOUNT id=a1 name=Edge type=checking
+OK BUDGET cat=tiny limit=1
+OK ENTRY id=z1 kind=expense amt=1 cat=tiny day=0
+OK ENTRY id=z2 kind=expense amt=1 cat=tiny day=100000
+ALERT BUDGET_EXCEEDED cat=tiny spend=2 limit=1 util_bp=20000
+OK ENTRY id=z3 kind=expense amt=100000000 cat=huge day=100000
+OK ENTRY id=z4 kind=income amt=1 cat=salary day=100000
+REPORT period=all entries=4 income=1 expense=100000002 net=-100000001 savings_bp=-1000000010000 avg_expense=33333334 median_expense=1 p90_expense=1
+OK GOAL id=g1 target=1 by=0
+OK FUND goal=g1 amt=100000000 funded=100000000 progress_bp=1000000000000
+ALERT GOAL_MET id=g1 funded=100000000 target=1
+REPORT period=range:100000:100000 entries=3 income=1 expense=100000001 net=-100000000 savings_bp=-1000000000000 avg_expense=50000000 median_expense=50000000 p90_expense=1
+ROLLBACK undone=1 requested=1 journal=7
+REPORT period=all entries=4 income=1 expense=100000002 net=-100000001 savings_bp=-1000000010000 avg_expense=33333334 median_expense=1 p90_expense=1

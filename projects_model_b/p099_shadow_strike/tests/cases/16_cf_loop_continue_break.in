@@ -1,0 +1,13 @@
+
+INIT mission=loop security=300 alert_limit=500 turn_limit=5
+
+DEPLOY agent=one stealth=300 skill=200
+BOGUS key=value
+DEPLOY target=t1 guard=0 value=100
+STRIKE agent=one target=t1
+
+FILTER kind=agents sort=score limit=1
+REPORT section=leaderboard
+EXIT trailing=arg
+REPORT section=state
+EXIT

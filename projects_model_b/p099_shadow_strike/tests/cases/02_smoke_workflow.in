@@ -1,0 +1,14 @@
+INIT mission=night security=400 alert_limit=450 turn_limit=8
+DEPLOY agent=nova stealth=300 skill=250
+DEPLOY agent=raven stealth=600 skill=500
+DEPLOY target=gate guard=180 value=400
+DEPLOY target=server guard=350 value=900
+FILTER kind=agents sort=skill
+STRIKE agent=raven target=gate
+STRIKE agent=nova target=server
+REPORT section=state
+ROLLBACK steps=2
+REPORT section=state
+FILTER kind=targets status=active
+REPORT section=metrics
+QUIT

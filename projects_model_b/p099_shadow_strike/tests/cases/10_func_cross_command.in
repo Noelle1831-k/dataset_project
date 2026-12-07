@@ -1,0 +1,10 @@
+INIT mission=first security=100 alert_limit=500 turn_limit=5
+DEPLOY agent=old stealth=900 skill=900
+DEPLOY target=old_t guard=0 value=100
+STRIKE agent=old target=old_t
+INIT mission=second security=900 alert_limit=200 turn_limit=3
+DEPLOY agent=new stealth=0 skill=0
+DEPLOY target=hard guard=900 value=1
+STRIKE agent=new target=hard
+REPORT section=state
+FILTER kind=agents sort=id

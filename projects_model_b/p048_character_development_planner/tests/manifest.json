@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p048_character_development_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single registration, one attribute investment and a character report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-character workflow covering invest, plan, rank and rollback."
+    },
+    {
+      "id": "03_func_roles",
+      "tag": "functional",
+      "in_file": "cases/03_func_roles.in",
+      "out_file": "cases/03_func_roles.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every role table row plus the global roster rollup."
+    },
+    {
+      "id": "04_func_invest_series",
+      "tag": "functional",
+      "in_file": "cases/04_func_invest_series.in",
+      "out_file": "cases/04_func_invest_series.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating attribute/skill investments drain the pool in order."
+    },
+    {
+      "id": "05_func_plan_paths",
+      "tag": "functional",
+      "in_file": "cases/05_func_plan_paths.in",
+      "out_file": "cases/05_func_plan_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three plan paths across different step counts."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "LIFO rollback chain interleaved with fresh investments."
+    },
+    {
+      "id": "07_func_filter_matrix",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_matrix.in",
+      "out_file": "cases/07_func_filter_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter combinations over role, level window and power floor."
+    },
+    {
+      "id": "08_func_leaderboard_metrics",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_metrics.in",
+      "out_file": "cases/08_func_leaderboard_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard over all four metrics with tie-broken ids."
+    },
+    {
+      "id": "09_func_report_roster",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_roster.in",
+      "out_file": "cases/09_func_report_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Global rollup ordering by role alongside a character detail view."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state sharing: plan reads the same pool that invest drains."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines plus empty-roster report, filter and leaderboard."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact tier boundaries at 29/30/59/60/99/100/149/150 and pool edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero attributes, maximum character, and negative/overflowing integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row case followed by deliberately tied power values."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the remaining script lines."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guarded branches, failed steps and a rollback mid-loop."
+    },
+    {
+      "id": "17_cf_guard_clauses",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guard_clauses.in",
+      "out_file": "cases/17_cf_guard_clauses.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short-circuit filters that match nothing still emit a clean header."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad syntax, missing args, malformed ints, bad enums, then recovery."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown ids, duplicates, dry journals and pool exhaustion with recovery."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "40 seeded characters and 580 mixed operations for volume coverage."
+    },
+    {
+      "id": "21_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_churn.in",
+      "out_file": "cases/21_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated create/invest/plan/rollback cycles across the roster."
+    }
+  ]
+}

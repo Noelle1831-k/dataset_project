@@ -1,0 +1,18 @@
+OK ACCOUNT id=a1 name=Wallet type=checking
+ERR DUPLICATE
+OK GOAL id=g1 target=5000 by=60
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ENTRY id=e1 kind=expense amt=100 cat=food day=1
+ERR DUPLICATE
+ERR NOT_FOUND
+OK FUND goal=g1 amt=50 funded=50 progress_bp=100
+ERR NOT_FOUND
+OK BUDGET cat=food limit=5000
+REPORT period=all entries=1 income=0 expense=100 net=-100 savings_bp=0 avg_expense=100 median_expense=100 p90_expense=100
+ROLLBACK undone=5 requested=999 journal=0
+REPORT period=all entries=0 income=0 expense=0 net=0 savings_bp=0 avg_expense=0 median_expense=0 p90_expense=0
+ERR NOT_FOUND
+OK ACCOUNT id=a1 name=Rebuilt type=savings
+OK ENTRY id=z1 kind=expense amt=4000 cat=food day=9
+REPORT period=all entries=1 income=0 expense=4000 net=-4000 savings_bp=0 avg_expense=4000 median_expense=4000 p90_expense=4000

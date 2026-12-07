@@ -1,0 +1,32 @@
+OK REGISTER id=q4 version=1 area=78
+OK REGISTER id=q3 version=2 area=16
+OK REGISTER id=q2 version=3 area=40
+OK REGISTER id=q1 version=4 area=81
+OK REGISTER id=q5 version=5 area=314
+FILTER count=5
+MATCH id=q1 type=rect area=81
+MATCH id=q2 type=polygon area=40
+MATCH id=q3 type=rect area=16
+MATCH id=q4 type=circle area=78
+MATCH id=q5 type=circle area=314
+END count=5
+FILTER count=5
+MATCH id=q5 type=circle area=314
+MATCH id=q4 type=circle area=78
+MATCH id=q3 type=rect area=16
+MATCH id=q2 type=polygon area=40
+MATCH id=q1 type=rect area=81
+END count=5
+FILTER count=3
+MATCH id=q2 type=polygon area=40
+MATCH id=q4 type=circle area=78
+MATCH id=q1 type=rect area=81
+END count=3
+FILTER count=2
+MATCH id=q1 type=rect area=81
+MATCH id=q3 type=rect area=16
+END count=2
+FILTER count=1
+MATCH id=q5 type=circle area=314
+END count=1
+REPORT count=5 sum=529 mean=105 median=78 min=16 max=314 rect=2 circle=2 polygon=1 alerts=4 version=5

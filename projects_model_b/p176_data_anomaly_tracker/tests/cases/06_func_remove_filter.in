@@ -1,0 +1,9 @@
+REGISTER id=r1 metric=latency baseline=10 threshold=4
+REGISTER id=r2 metric=latency baseline=10 threshold=4
+REGISTER id=r3 metric=errors baseline=0 threshold=2
+SAMPLE id=r1 value=14
+SAMPLE id=r2 value=8
+SAMPLE id=r3 value=0
+REMOVE id=r2
+FILTER metric=latency sort=id limit=10
+FILTER metric=errors

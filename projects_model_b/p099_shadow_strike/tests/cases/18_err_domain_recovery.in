@@ -1,0 +1,14 @@
+INIT mission=recover security=300 alert_limit=600 turn_limit=7
+DEPLOY agent=a stealth=400 skill=300
+DEPLOY agent=a stealth=1 skill=1
+DEPLOY target=t guard=0 value=500
+STRIKE agent=a target=nope
+STRIKE agent=a target=t
+STRIKE agent=a target=t
+ROLLBACK steps=10
+DEPLOY target=u guard=0 value=200
+STRIKE agent=a target=u
+ROLLBACK steps=1
+ROLLBACK steps=1
+REPORT section=state
+FILTER kind=targets status=active

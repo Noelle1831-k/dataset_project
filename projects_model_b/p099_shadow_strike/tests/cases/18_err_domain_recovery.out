@@ -1,0 +1,15 @@
+OK INIT mission=recover security=300 alert_limit=600 turn_limit=7
+OK DEPLOY agent=a stealth=400 skill=300
+ERR DUPLICATE
+OK DEPLOY target=t guard=0 value=500
+ERR NOT_FOUND
+OK STRIKE agent=a target=t result=hit silent=1 points=50300 alert=60 turn=1 status=completed
+ERR STATE
+ERR LIMIT
+OK DEPLOY target=u guard=0 value=200
+ERR STATE
+OK ROLLBACK steps=1 reverted=1 alert=60 turn=1 score=50300 status=completed
+OK ROLLBACK steps=1 reverted=1 alert=0 turn=0 score=0 status=active
+STATE mission=recover status=active security=300 alert=0 alert_limit=600 turn=0 turn_limit=7 agents=1 targets=1/1 score=0
+FILTER kind=targets count=1
+TARGET id=t guard=0 value=500 status=active

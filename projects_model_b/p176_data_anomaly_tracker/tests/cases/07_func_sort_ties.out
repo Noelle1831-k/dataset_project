@@ -1,0 +1,21 @@
+OK REGISTER id=zeta metric=m baseline=0 threshold=5 mode=BOTH
+OK REGISTER id=beta metric=m baseline=0 threshold=10 mode=BOTH
+OK REGISTER id=alpha metric=m baseline=0 threshold=10 mode=BOTH
+SAMPLE id=zeta value=5 score=10000 status=ALERT alerts=1
+SAMPLE id=beta value=10 score=10000 status=ALERT alerts=1
+SAMPLE id=alpha value=10 score=10000 status=ALERT alerts=1
+SAMPLE id=alpha value=0 score=0 status=NORMAL alerts=1
+FILTER count=3
+ROW id=beta metric=m status=ALERT score=10000 samples=1 alerts=1
+ROW id=zeta metric=m status=ALERT score=10000 samples=1 alerts=1
+ROW id=alpha metric=m status=NORMAL score=0 samples=2 alerts=1
+FILTER count=2
+ROW id=alpha metric=m status=NORMAL score=0 samples=2 alerts=1
+ROW id=beta metric=m status=ALERT score=10000 samples=1 alerts=1
+FILTER count=3
+ROW id=alpha metric=m status=NORMAL score=0 samples=2 alerts=1
+ROW id=beta metric=m status=ALERT score=10000 samples=1 alerts=1
+ROW id=zeta metric=m status=ALERT score=10000 samples=1 alerts=1
+FILTER count=2
+ROW id=alpha metric=m status=NORMAL score=0 samples=2 alerts=1
+ROW id=beta metric=m status=ALERT score=10000 samples=1 alerts=1

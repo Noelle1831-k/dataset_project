@@ -1,0 +1,11 @@
+OK INIT mission=first security=100 alert_limit=500 turn_limit=5
+OK DEPLOY agent=old stealth=900 skill=900
+OK DEPLOY target=old_t guard=0 value=100
+OK STRIKE agent=old target=old_t result=hit silent=1 points=10300 alert=35 turn=1 status=completed
+OK INIT mission=second security=900 alert_limit=200 turn_limit=3
+OK DEPLOY agent=new stealth=0 skill=0
+OK DEPLOY target=hard guard=900 value=1
+OK STRIKE agent=new target=hard result=miss silent=0 points=0 alert=300 turn=1 status=failed
+STATE mission=second status=failed security=900 alert=300 alert_limit=200 turn=1 turn_limit=3 agents=1 targets=1/1 score=0
+FILTER kind=agents count=1
+AGENT id=new stealth=0 skill=0 strikes=0 detections=1 score=0

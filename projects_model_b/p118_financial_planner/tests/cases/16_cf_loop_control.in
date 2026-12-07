@@ -1,0 +1,12 @@
+ACCOUNT id=a1 name=Wallet type=checking
+ROLLBACK n=0
+BADCMD
+ENTRY id=e0 acct=a1 kind=expense cat=food amt=abc day=1
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=700 day=1
+LEADERBOARD metric=spend
+ROLLBACK n=1
+LEADERBOARD metric=funded
+ROLLBACK n=5
+REPORT period=all
+quit
+ACCOUNT id=never name=Never type=checking

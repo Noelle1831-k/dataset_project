@@ -1,0 +1,19 @@
+ACCOUNT id=a1 name=Wallet type=checking
+ACCOUNT id=a1 name=Again type=savings
+GOAL id=g1 name=Trip target=5000 by=60
+GOAL id=g1 name=Trip2 target=9000 by=70
+ENTRY id=e1 acct=missing kind=expense cat=food amt=100 day=1
+ENTRY id=e1 acct=a1 kind=expense cat=food amt=100 day=1
+ENTRY id=e1 acct=a1 kind=income cat=salary amt=900 day=2
+FUND goal=nope amt=50
+FUND goal=g1 amt=50
+REMOVE id=nope kind=entry
+BUDGET cat=food limit=5000
+REPORT period=all
+ROLLBACK n=999
+REPORT period=all
+REMOVE id=a1 kind=account
+ACCOUNT id=a1 name=Rebuilt type=savings
+ENTRY id=z1 acct=a1 kind=expense cat=food amt=4000 day=9
+REPORT period=all
+EXIT

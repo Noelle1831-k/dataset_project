@@ -1,0 +1,11 @@
+INIT mission=roster security=100 alert_limit=700 turn_limit=9
+DEPLOY agent=zulu stealth=600 skill=100
+DEPLOY agent=alpha stealth=900 skill=100
+DEPLOY agent=mike stealth=900 skill=100
+DEPLOY target=box guard=0 value=250
+DEPLOY target=crate guard=0 value=250
+STRIKE agent=alpha target=box
+STRIKE agent=mike target=crate
+FILTER kind=agents sort=score limit=3
+FILTER kind=agents sort=stealth limit=2
+FILTER kind=agents sort=id limit=2
