@@ -1,0 +1,181 @@
+BATCH BEGIN
+ADD k0x0 py core 30 1 0 0
+ADD k0x1 js util 31 2 1 1
+ADD k0x2 cpp test 32 3 2 2
+ADD k0x3 c core 33 4 3 3
+SET k0x0 loc 90
+DEL k0x3
+LIST
+STATS
+RANK 3 code
+BATCH ROLLBACK
+BATCH BEGIN
+ADD m0x0 py core 40 2 3 10
+ADD m0x1 js util 41 2 3 11
+ADD m0x2 cpp test 42 2 3 12
+SET m0x1 comment 9
+DEL m0x2
+BATCH COMMIT
+LIST
+STATS
+UNDO
+RANK 4 loc
+REDO
+UNDO 2
+LIST py
+REDO 3
+HISTORY
+ADD m0x0 py core 4 1 1 1
+UNDO
+ADD z0 py test 7 0 0 0
+BATCH BEGIN
+ADD k1x0 js core 40 1 0 5
+ADD k1x1 cpp util 41 2 1 6
+ADD k1x2 c test 42 3 2 7
+ADD k1x3 py core 43 4 3 8
+SET k1x0 loc 90
+DEL k1x3
+LIST
+STATS
+RANK 3 code
+BATCH ROLLBACK
+BATCH BEGIN
+ADD m1x0 py util 40 2 3 10
+ADD m1x1 js test 41 2 3 11
+ADD m1x2 cpp core 42 2 3 12
+SET m1x1 comment 9
+DEL m1x2
+BATCH COMMIT
+LIST
+STATS
+UNDO
+RANK 4 loc
+REDO
+UNDO 2
+LIST py
+REDO 3
+HISTORY
+ADD m1x0 py core 4 1 1 1
+UNDO
+ADD z1 py test 7 0 0 0
+BATCH BEGIN
+ADD k2x0 cpp core 50 1 0 10
+ADD k2x1 c util 51 2 1 11
+ADD k2x2 py test 52 3 2 12
+ADD k2x3 js core 53 4 3 13
+SET k2x0 loc 90
+DEL k2x3
+LIST
+STATS
+RANK 3 code
+BATCH ROLLBACK
+BATCH BEGIN
+ADD m2x0 py test 40 2 3 10
+ADD m2x1 js core 41 2 3 11
+ADD m2x2 cpp util 42 2 3 12
+SET m2x1 comment 9
+DEL m2x2
+BATCH COMMIT
+LIST
+STATS
+UNDO
+RANK 4 loc
+REDO
+UNDO 2
+LIST py
+REDO 3
+HISTORY
+ADD m2x0 py core 4 1 1 1
+UNDO
+ADD z2 py test 7 0 0 0
+BATCH BEGIN
+ADD k3x0 c core 60 1 0 15
+ADD k3x1 py util 61 2 1 16
+ADD k3x2 js test 62 3 2 17
+ADD k3x3 cpp core 63 4 3 18
+SET k3x0 loc 90
+DEL k3x3
+LIST
+STATS
+RANK 3 code
+BATCH ROLLBACK
+BATCH BEGIN
+ADD m3x0 py core 40 2 3 10
+ADD m3x1 js util 41 2 3 11
+ADD m3x2 cpp test 42 2 3 12
+SET m3x1 comment 9
+DEL m3x2
+BATCH COMMIT
+LIST
+STATS
+UNDO
+RANK 4 loc
+REDO
+UNDO 2
+LIST py
+REDO 3
+HISTORY
+ADD m3x0 py core 4 1 1 1
+UNDO
+ADD z3 py test 7 0 0 0
+BATCH BEGIN
+ADD k4x0 py core 70 1 0 20
+ADD k4x1 js util 71 2 1 21
+ADD k4x2 cpp test 72 3 2 22
+ADD k4x3 c core 73 4 3 23
+SET k4x0 loc 90
+DEL k4x3
+LIST
+STATS
+RANK 3 code
+BATCH ROLLBACK
+BATCH BEGIN
+ADD m4x0 py util 40 2 3 10
+ADD m4x1 js test 41 2 3 11
+ADD m4x2 cpp core 42 2 3 12
+SET m4x1 comment 9
+DEL m4x2
+BATCH COMMIT
+LIST
+STATS
+UNDO
+RANK 4 loc
+REDO
+UNDO 2
+LIST py
+REDO 3
+HISTORY
+ADD m4x0 py core 4 1 1 1
+UNDO
+ADD z4 py test 7 0 0 0
+BATCH BEGIN
+ADD k5x0 js core 80 1 0 25
+ADD k5x1 cpp util 81 2 1 26
+ADD k5x2 c test 82 3 2 27
+ADD k5x3 py core 83 4 3 28
+SET k5x0 loc 90
+DEL k5x3
+LIST
+STATS
+RANK 3 code
+BATCH ROLLBACK
+BATCH BEGIN
+ADD m5x0 py test 40 2 3 10
+ADD m5x1 js core 41 2 3 11
+ADD m5x2 cpp util 42 2 3 12
+SET m5x1 comment 9
+DEL m5x2
+BATCH COMMIT
+LIST
+STATS
+UNDO
+RANK 4 loc
+REDO
+UNDO 2
+LIST py
+REDO 3
+HISTORY
+ADD m5x0 py core 4 1 1 1
+UNDO
+ADD z5 py test 7 0 0 0
+QUIT

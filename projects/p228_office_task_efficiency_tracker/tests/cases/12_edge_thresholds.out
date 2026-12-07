@@ -1,0 +1,21 @@
+OK ADD b1
+OK ADD b2
+OK ADD b3
+OK DONE b1 0
+OK LOG b2 1
+OK LOG b3 100
+LIST 3
+TASK b2 One_minute Office ACTIVE 0 1 1 -1 1000
+TASK b3 Clamp_high Dev ACTIVE 3 1000 100 -1 1000
+TASK b1 Exact_day Office DONE 5 100 0 5 500
+END
+PLAN day=5 budget=100 chosen=1 used=1 skipped=1
+P 1 b2 0 1 1
+END
+PLAN day=5 budget=99 chosen=1 used=1 skipped=1
+P 1 b2 0 1 1
+END
+STATS total=3 done=1 active=2 open=0
+TIME spent=101 est=1101
+EFF avg=833 median=1000 max=1000 min=500
+LATE count=0

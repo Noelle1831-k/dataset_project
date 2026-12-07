@@ -1,0 +1,18 @@
+OK BATCH BEGIN
+OK ADD b1
+OK ADD b2
+OK SET b1
+OK DEL b2
+OK STATS files=1 loc=70 code=60 blank=5 comment=5 cplx=6 mean=60 median=60 max=60 outliers=0
+OK BATCH ROLLBACK 4
+OK LIST 0
+OK STATS files=0 loc=0 code=0 blank=0 comment=0 cplx=0 mean=0 median=0 max=0 outliers=0
+OK BATCH BEGIN
+OK ADD b3
+OK SET b3
+OK BATCH COMMIT 2
+OK STATS files=1 loc=25 code=11 blank=2 comment=12 cplx=4 mean=11 median=11 max=11 outliers=0
+OK UNDO 1
+OK LIST 0
+OK REDO 1
+OK HISTORY undo=1 redo=0 last=BATCH

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p300_monster_hunter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, register, track, chip damage and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full hunt loop with query, kill and rank"
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "re-init clears state and registration order"
+    },
+    {
+      "id": "04_func_strike_kill",
+      "tag": "functional",
+      "in_file": "cases/04_func_strike_kill.in",
+      "out_file": "cases/04_func_strike_kill.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact, partial and overkill damage with bounties"
+    },
+    {
+      "id": "05_func_track_escape",
+      "tag": "functional",
+      "in_file": "cases/05_func_track_escape.in",
+      "out_file": "cases/05_func_track_escape.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tracking counters, escape removal and state guards"
+    },
+    {
+      "id": "06_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_filter.in",
+      "out_file": "cases/06_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zone locks, threat floors and wildcard zone scans"
+    },
+    {
+      "id": "07_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_tiebreak.in",
+      "out_file": "cases/07_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bounty ties resolved by threat then id"
+    },
+    {
+      "id": "08_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_rollback.in",
+      "out_file": "cases/08_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single and multi-step rollback of every mutation kind"
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "avg hp floor and odd-count median bounty"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rollback then replay mutations on restored state"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stdin must produce no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact domain edges and inclusive filters"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, zero and oversized integers are rejected cleanly"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one roster slot, duplicate lookups and identical sort keys"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NOINIT guard clauses and QUIT early termination"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filters skip hunted/escaped rows while scans continue"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed tokens, arity errors and unknown verbs"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain violations followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deterministic high-volume scale sweep"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add, strike, track, escape, undo and query churn"
+    },
+    {
+      "id": "21_boundary_capacity",
+      "tag": "boundary",
+      "in_file": "cases/21_boundary_capacity.in",
+      "out_file": "cases/21_boundary_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "roster saturation, FULL recovery and snapshot eviction"
+    },
+    {
+      "id": "22_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/22_func_stats_median.in",
+      "out_file": "cases/22_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even-length integer median followed by an odd-length median"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p256_sports_betting_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add one match, place a bet, and query stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete predict-settle-undo workflow."
+    },
+    {
+      "id": "03_func_init_match",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_match.in",
+      "out_file": "cases/03_func_init_match.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Match registration and duplicate rejection."
+    },
+    {
+      "id": "04_func_bet_settle",
+      "tag": "functional",
+      "in_file": "cases/04_func_bet_settle.in",
+      "out_file": "cases/04_func_bet_settle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Winning and losing bets settle against one result."
+    },
+    {
+      "id": "05_func_prediction",
+      "tag": "functional",
+      "in_file": "cases/05_func_prediction.in",
+      "out_file": "cases/05_func_prediction.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Prediction normalization across varied forms and odds."
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated undo replays snapshots in reverse order."
+    },
+    {
+      "id": "07_func_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats.in",
+      "out_file": "cases/07_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stats aggregation with mixed settled results."
+    },
+    {
+      "id": "08_func_multi_settle",
+      "tag": "functional",
+      "in_file": "cases/08_func_multi_settle.in",
+      "out_file": "cases/08_func_multi_settle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multiple bets on one match and zero-bet settlement."
+    },
+    {
+      "id": "09_func_bankroll_funds",
+      "tag": "functional",
+      "in_file": "cases/09_func_bankroll_funds.in",
+      "out_file": "cases/09_func_bankroll_funds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stake bounds and bankroll conservation."
+    },
+    {
+      "id": "10_func_full_cycle",
+      "tag": "functional",
+      "in_file": "cases/10_func_full_cycle.in",
+      "out_file": "cases/10_func_full_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command lifecycle with all core commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty, whitespace, and blank-line input."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum and maximum odds, forms, and exact stake."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, and overflowing-looking arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal candidates and single-entity state transitions."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, QUIT syntax, and early EOF behavior."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop filtering, continue paths, and repeated settlement."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax and argument failures followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors, stale matches, and recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2500,
+      "description": "625 deterministic commands over many matches and bets."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2500,
+      "description": "Interleaved add, bet, undo, settle, and stats churn."
+    }
+  ]
+}

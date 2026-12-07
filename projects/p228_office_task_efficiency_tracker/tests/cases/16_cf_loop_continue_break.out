@@ -1,0 +1,26 @@
+OK ADD w1
+OK ADD w2
+OK ADD w3
+OK ADD w4
+OK LOG w2 10
+OK DONE w3 1
+PLAN day=1 budget=70 chosen=2 used=70 skipped=1
+P 1 w2 1 30 30
+P 2 w4 1 40 70
+END
+PLAN day=1 budget=100 chosen=2 used=70 skipped=1
+P 1 w2 1 30 30
+P 2 w4 1 40 70
+END
+LIST 4
+TASK w1 Skip_me Office OPEN 1 90 0 -1 500
+TASK w2 Fit_first Office ACTIVE 1 30 10 -1 1000
+TASK w3 Skip_too Office DONE 1 70 0 2 450
+TASK w4 Fit_last Office OPEN 1 40 0 -1 500
+END
+RANK 4
+R 1 w2 1000
+R 2 w1 500
+R 3 w4 500
+R 4 w3 450
+END

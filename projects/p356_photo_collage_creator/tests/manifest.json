@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p356_photo_collage_creator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Canvas setup, two tiles, lookup, ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create/update/remove/undo with rotation."
+    },
+    {
+      "id": "03_func_place_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_place_show.in",
+      "out_file": "cases/03_func_place_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upsert ordering and all listing."
+    },
+    {
+      "id": "04_func_update_geometry",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_geometry.in",
+      "out_file": "cases/04_func_update_geometry.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rotation and border updates."
+    },
+    {
+      "id": "05_func_remove_undo",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_undo.in",
+      "out_file": "cases/05_func_remove_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal and inverse restore."
+    },
+    {
+      "id": "06_func_replay_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_replay_undo_chain.in",
+      "out_file": "cases/06_func_replay_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshots replay correctly."
+    },
+    {
+      "id": "07_func_filtering",
+      "tag": "functional",
+      "in_file": "cases/07_func_filtering.in",
+      "out_file": "cases/07_func_filtering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive area filters and ranking filters."
+    },
+    {
+      "id": "08_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranking_ties.in",
+      "out_file": "cases/08_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Area ties broken by ascending ID."
+    },
+    {
+      "id": "09_func_rotation_border",
+      "tag": "functional",
+      "in_file": "cases/09_func_rotation_border.in",
+      "out_file": "cases/09_func_rotation_border.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Effective footprint under rotations."
+    },
+    {
+      "id": "10_func_stats_overlap",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_overlap.in",
+      "out_file": "cases/10_func_stats_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pairwise overlap and aggregates."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches clean EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equality at filter and rank thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed zeros, negatives, capacity limits."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single tile and equal-area candidates."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard order before reset and QUIT variants."
+    },
+    {
+      "id": "16_cf_guard_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guard_recovery.in",
+      "out_file": "cases/16_cf_guard_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated remove, undo drain, bad place."
+    },
+    {
+      "id": "17_cf_alternating_state",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating_state.in",
+      "out_file": "cases/17_cf_alternating_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating mutations and snapshots."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity/types then recovery."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain, bounds, capacity, then recovery."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 deterministic mixed operations."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 churn operations with undo/search."
+    }
+  ]
+}

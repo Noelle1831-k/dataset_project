@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p182_videocaptioner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create a video, add two captions, list and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two videos with style, search, rank and export."
+    },
+    {
+      "id": "03_func_caption_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_caption_crud.in",
+      "out_file": "cases/03_func_caption_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add, list, delete and double-delete captions."
+    },
+    {
+      "id": "04_func_style_updates",
+      "tag": "functional",
+      "in_file": "cases/04_func_style_updates.in",
+      "out_file": "cases/04_func_style_updates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Style sweeps with valid and invalid sizes."
+    },
+    {
+      "id": "05_func_search",
+      "tag": "functional",
+      "in_file": "cases/05_func_search.in",
+      "out_file": "cases/05_func_search.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Case-insensitive substring search and a miss."
+    },
+    {
+      "id": "06_func_ranking",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranking.in",
+      "out_file": "cases/06_func_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ranking with equal-score tie-breaks."
+    },
+    {
+      "id": "07_func_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats.in",
+      "out_file": "cases/07_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate stats before and after a small cue."
+    },
+    {
+      "id": "08_func_export",
+      "tag": "functional",
+      "in_file": "cases/08_func_export.in",
+      "out_file": "cases/08_func_export.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "SRT and VTT timestamp formatting."
+    },
+    {
+      "id": "09_func_undo",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo.in",
+      "out_file": "cases/09_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo chain restores drops, adds, style and video."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Drop then re-add uses a fresh id; undo retracts it."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin with an explicit quit."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact size and text-length boundaries."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and overflowing integers."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single cue, empty video stats, clamped k."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quit short-circuits trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, empty needles and repeated undo."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed commands and argument types."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands across four videos."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/drop/undo/query churn."
+    },
+    {
+      "id": "21_func_overlap",
+      "tag": "functional",
+      "in_file": "cases/21_func_overlap.in",
+      "out_file": "cases/21_func_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overlapping cues counted by the stats query."
+    },
+    {
+      "id": "22_func_batch_ids",
+      "tag": "functional",
+      "in_file": "cases/22_func_batch_ids.in",
+      "out_file": "cases/22_func_batch_ids.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Batch adds, id continuity and rank after undo."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+OK BATCH BEGIN
+OK ADD k0x0
+OK ADD k0x1
+OK ADD k0x2
+OK ADD k0x3
+OK SET k0x0
+OK DEL k0x3
+OK LIST 3 k0x0 k0x1 k0x2
+OK STATS files=3 loc=153 code=144 blank=6 comment=3 cplx=3 mean=48 median=28 max=89 outliers=1
+OK RANK 3 k0x0:89 k0x1:28 k0x2:27
+OK BATCH ROLLBACK 6
+OK BATCH BEGIN
+OK ADD m0x0
+OK ADD m0x1
+OK ADD m0x2
+OK SET m0x1
+OK DEL m0x2
+OK BATCH COMMIT 5
+OK LIST 2 m0x0 m0x1
+OK STATS files=2 loc=81 code=65 blank=4 comment=12 cplx=21 mean=32 median=30 max=35 outliers=1
+OK UNDO 1
+OK RANK 0
+OK REDO 1
+OK UNDO 1
+OK LIST 0
+OK REDO 1
+OK HISTORY undo=1 redo=0 last=BATCH
+ERR DUP_ID
+OK UNDO 1
+OK ADD z0
+OK BATCH BEGIN
+OK ADD k1x0
+OK ADD k1x1
+OK ADD k1x2
+OK ADD k1x3
+OK SET k1x0
+OK DEL k1x3
+OK LIST 4 k1x0 k1x1 k1x2 z0
+OK STATS files=4 loc=180 code=171 blank=6 comment=3 cplx=18 mean=42 median=37 max=89 outliers=1
+OK RANK 3 k1x0:89 k1x1:38 k1x2:37
+OK BATCH ROLLBACK 6
+OK BATCH BEGIN
+OK ADD m1x0
+OK ADD m1x1
+OK ADD m1x2
+OK SET m1x1
+OK DEL m1x2
+OK BATCH COMMIT 5
+OK LIST 3 m1x0 m1x1 z0
+OK STATS files=3 loc=88 code=72 blank=4 comment=12 cplx=21 mean=24 median=30 max=35 outliers=2
+OK UNDO 1
+OK RANK 1 z0:7
+OK REDO 1
+OK UNDO 2
+OK LIST 0
+OK REDO 2
+OK HISTORY undo=2 redo=0 last=BATCH
+ERR DUP_ID
+OK UNDO 1
+OK ADD z1
+OK BATCH BEGIN
+OK ADD k2x0
+OK ADD k2x1
+OK ADD k2x2
+OK ADD k2x3
+OK SET k2x0
+OK DEL k2x3
+OK LIST 5 k2x0 k2x1 k2x2 z0 z1
+OK STATS files=5 loc=207 code=198 blank=6 comment=3 cplx=33 mean=39 median=47 max=89 outliers=3
+OK RANK 3 k2x0:89 k2x1:48 k2x2:47
+OK BATCH ROLLBACK 6
+OK BATCH BEGIN
+OK ADD m2x0
+OK ADD m2x1
+OK ADD m2x2
+OK SET m2x1
+OK DEL m2x2
+OK BATCH COMMIT 5
+OK LIST 4 m2x0 m2x1 z0 z1
+OK STATS files=4 loc=95 code=79 blank=4 comment=12 cplx=21 mean=19 median=7 max=35 outliers=2
+OK UNDO 1
+OK RANK 2 z0:7 z1:7
+OK REDO 1
+OK UNDO 2
+OK LIST 1 z0
+OK REDO 2
+OK HISTORY undo=3 redo=0 last=BATCH
+ERR DUP_ID
+OK UNDO 1
+OK ADD z2
+OK BATCH BEGIN
+OK ADD k3x0
+OK ADD k3x1
+OK ADD k3x2
+OK ADD k3x3
+OK SET k3x0
+OK DEL k3x3
+OK LIST 6 k3x0 k3x1 k3x2 z0 z1 z2
+OK STATS files=6 loc=234 code=225 blank=6 comment=3 cplx=48 mean=37 median=7 max=89 outliers=3
+OK RANK 3 k3x0:89 k3x1:58 k3x2:57
+OK BATCH ROLLBACK 6
+OK BATCH BEGIN
+OK ADD m3x0
+OK ADD m3x1
+OK ADD m3x2
+OK SET m3x1
+OK DEL m3x2
+OK BATCH COMMIT 5
+OK LIST 5 m3x0 m3x1 z0 z1 z2
+OK STATS files=5 loc=102 code=86 blank=4 comment=12 cplx=21 mean=17 median=7 max=35 outliers=2
+OK UNDO 1
+OK RANK 3 z0:7 z1:7 z2:7
+OK REDO 1
+OK UNDO 2
+OK LIST 2 z0 z1
+OK REDO 2
+OK HISTORY undo=4 redo=0 last=BATCH
+ERR DUP_ID
+OK UNDO 1
+OK ADD z3
+OK BATCH BEGIN
+OK ADD k4x0
+OK ADD k4x1
+OK ADD k4x2
+OK ADD k4x3
+OK SET k4x0
+OK DEL k4x3
+OK LIST 7 k4x0 k4x1 k4x2 z0 z1 z2 z3
+OK STATS files=7 loc=261 code=252 blank=6 comment=3 cplx=63 mean=36 median=7 max=89 outliers=3
+OK RANK 3 k4x0:89 k4x1:68 k4x2:67
+OK BATCH ROLLBACK 6
+OK BATCH BEGIN
+OK ADD m4x0
+OK ADD m4x1
+OK ADD m4x2
+OK SET m4x1
+OK DEL m4x2
+OK BATCH COMMIT 5
+OK LIST 6 m4x0 m4x1 z0 z1 z2 z3
+OK STATS files=6 loc=109 code=93 blank=4 comment=12 cplx=21 mean=15 median=7 max=35 outliers=2
+OK UNDO 1
+OK RANK 4 z0:7 z1:7 z2:7 z3:7
+OK REDO 1
+OK UNDO 2
+OK LIST 3 z0 z1 z2
+OK REDO 2
+OK HISTORY undo=5 redo=0 last=BATCH
+ERR DUP_ID
+OK UNDO 1
+OK ADD z4
+OK BATCH BEGIN
+OK ADD k5x0
+OK ADD k5x1
+OK ADD k5x2
+OK ADD k5x3
+OK SET k5x0
+OK DEL k5x3
+OK LIST 8 k5x0 k5x1 k5x2 z0 z1 z2 z3 z4
+OK STATS files=8 loc=288 code=279 blank=6 comment=3 cplx=78 mean=34 median=7 max=89 outliers=3
+OK RANK 3 k5x0:89 k5x1:78 k5x2:77
+OK BATCH ROLLBACK 6
+OK BATCH BEGIN
+OK ADD m5x0
+OK ADD m5x1
+OK ADD m5x2
+OK SET m5x1
+OK DEL m5x2
+OK BATCH COMMIT 5
+OK LIST 7 m5x0 m5x1 z0 z1 z2 z3 z4
+OK STATS files=7 loc=116 code=100 blank=4 comment=12 cplx=21 mean=14 median=7 max=35 outliers=2
+OK UNDO 1
+OK RANK 4 z0:7 z1:7 z2:7 z3:7
+OK REDO 1
+OK UNDO 2
+OK LIST 4 z0 z1 z2 z3
+OK REDO 2
+OK HISTORY undo=6 redo=0 last=BATCH
+ERR DUP_ID
+OK UNDO 1
+OK ADD z5

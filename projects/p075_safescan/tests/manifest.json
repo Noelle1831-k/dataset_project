@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p075_safescan",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three artifact kinds registered, scanned and reported."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, scan, verify, retune, list, rank and undo."
+    },
+    {
+      "id": "03_func_add_show",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_show.in",
+      "out_file": "cases/03_func_add_show.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ADD normalization plus SHOW projections and duplicate guards."
+    },
+    {
+      "id": "04_func_scan_scores",
+      "tag": "functional",
+      "in_file": "cases/04_func_scan_scores.in",
+      "out_file": "cases/04_func_scan_scores.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score formula across size caps, hash entropy and clamping."
+    },
+    {
+      "id": "05_func_integrity",
+      "tag": "functional",
+      "in_file": "cases/05_func_integrity.in",
+      "out_file": "cases/05_func_integrity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hash verification, tamper flagging and repair by match."
+    },
+    {
+      "id": "06_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filter.in",
+      "out_file": "cases/06_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scope and minimum-score filtering with empty result sets."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores break ties by ascending id; k clamping."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo replay over ADD, SCAN, SET, DEL and INTEGRITY."
+    },
+    {
+      "id": "09_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_median.in",
+      "out_file": "cases/09_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean and odd/even median across deletions."
+    },
+    {
+      "id": "10_func_threshold_alerts",
+      "tag": "functional",
+      "in_file": "cases/10_func_threshold_alerts.in",
+      "out_file": "cases/10_func_threshold_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threshold sweeps change alert verdicts and counters."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input yields no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact == vs < boundaries for size caps, findings and scores."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero values, signed literals and out-of-domain extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element and empty registries with tied scores."
+    },
+    {
+      "id": "15_edge_hash_len",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_hash_len.in",
+      "out_file": "cases/15_edge_hash_len.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hash length and alphabet edges, including case folding."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses exit before mutation on bad identifiers."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter sweeps and undo drain until the stack empties."
+    },
+    {
+      "id": "18_cf_short_circuit",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_short_circuit.in",
+      "out_file": "cases/18_cf_short_circuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tampered low-score artifacts still raise alerts."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command rejects wrong arity and non-numeric tokens."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations followed by valid recovery traffic."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic commands over a 200-artifact registry."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/del/scan/undo churn with recovery."
+    }
+  ]
+}

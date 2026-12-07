@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p394_quicklearn",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create three cards and read the aggregate report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, rank, plan and undo once."
+    },
+    {
+      "id": "03_func_all_commands",
+      "tag": "functional",
+      "in_file": "cases/03_func_all_commands.in",
+      "out_file": "cases/03_func_all_commands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every command type in one session."
+    },
+    {
+      "id": "04_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/04_func_rank_ties.in",
+      "out_file": "cases/04_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score, minutes and id tie-breaking in ranked scans."
+    },
+    {
+      "id": "05_func_plan_density",
+      "tag": "functional",
+      "in_file": "cases/05_func_plan_density.in",
+      "out_file": "cases/05_func_plan_density.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy density ordering with budget skips."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained undo across add, update and delete."
+    },
+    {
+      "id": "07_func_category_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_category_filter.in",
+      "out_file": "cases/07_func_category_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category browse and inclusive min_score filters."
+    },
+    {
+      "id": "08_func_median_mean",
+      "tag": "functional",
+      "in_file": "cases/08_func_median_mean.in",
+      "out_file": "cases/08_func_median_mean.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lower-median and floor-mean behaviour as counts change."
+    },
+    {
+      "id": "09_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/09_func_update_delete.in",
+      "out_file": "cases/09_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates reorder rankings and deletes shrink the library."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reinsert after undo and replan across state changes."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact lower and upper bounds for every numeric field."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative arguments are rejected, then recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single card, duplicate metrics, exact-fit budgets."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates before trailing commands run."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy loop skips oversized cards and keeps scanning."
+    },
+    {
+      "id": "21_cf_guard_shortcircuit",
+      "tag": "control_flow",
+      "in_file": "cases/21_cf_guard_shortcircuit.in",
+      "out_file": "cases/21_cf_guard_shortcircuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard ordering, duplicate detection and id character rules."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong token counts and unknown commands followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-domain values and missing ids followed by valid commands."
+    },
+    {
+      "id": "22_err_arg_types",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_arg_types.in",
+      "out_file": "cases/22_err_arg_types.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed integers, leading zeros, junk suffixes and huge values."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 mixed commands over a 320-card library."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved churn of add, update, delete, undo, query and plan."
+    }
+  ]
+}

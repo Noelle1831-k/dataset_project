@@ -1,0 +1,31 @@
+OK ADD c1
+OK LOG c1 20
+OK LOG c1 45
+OK ADD c2
+OK DONE c1 1
+STATS total=2 done=1 active=0 open=1
+TIME spent=45 est=100
+EFF avg=725 median=725 max=950 min=500
+LATE count=1
+OK UNDO 4
+STATS total=2 done=0 active=1 open=1
+TIME spent=45 est=100
+EFF avg=750 median=750 max=1000 min=500
+LATE count=0
+OK DEL c2
+RANK 1
+R 1 c1 1000
+END
+OK UNDO 4
+RANK 2
+R 1 c1 1000
+R 2 c2 500
+END
+PLAN day=7 budget=100 chosen=2 used=100 skipped=0
+P 1 c1 5 60 60
+P 2 c2 7 40 100
+END
+OK UNDO 3
+PLAN day=7 budget=100 chosen=1 used=60 skipped=0
+P 1 c1 5 60 60
+END
