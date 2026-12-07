@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p392_shape_shifter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add one square, place it and print state/statistics"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic multi-piece workflow with rotation and one undo"
+    },
+    {
+      "id": "03_func_init_state",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_state.in",
+      "out_file": "cases/03_func_init_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State before initialization and target-only board reporting"
+    },
+    {
+      "id": "04_func_add_place",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_place.in",
+      "out_file": "cases/04_func_add_place.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add multiple piece types and place them on a full target"
+    },
+    {
+      "id": "05_func_rotate_shapes",
+      "tag": "functional",
+      "in_file": "cases/05_func_rotate_shapes.in",
+      "out_file": "cases/05_func_rotate_shapes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise triangle orientation cycle and symmetric circle rotation"
+    },
+    {
+      "id": "06_func_remove_undo",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_undo.in",
+      "out_file": "cases/06_func_remove_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove a placed piece and replay snapshots to recover it"
+    },
+    {
+      "id": "07_func_stats_scoring",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_scoring.in",
+      "out_file": "cases/07_func_stats_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mixed on-target and off-target coverage with integer scoring"
+    },
+    {
+      "id": "08_func_layout_match",
+      "tag": "functional",
+      "in_file": "cases/08_func_layout_match.in",
+      "out_file": "cases/08_func_layout_match.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four squares form a complete target layout"
+    },
+    {
+      "id": "09_func_multi_undo",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_undo.in",
+      "out_file": "cases/09_func_multi_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Batch undo beyond several actions then request too many snapshots"
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command transitions including move, rotate, remove and undo"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input is ignored and exits cleanly"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-cell board, size four threshold and exact edge coordinates"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and extreme numeric arguments rejected safely"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal contribution scores force deterministic ascending-ID ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses before initialization and invalid early exits"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating successful and failing transitions exercise loop exits"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wrong token counts, bad types and malformed masks followed by recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, bounds, collision and empty-undo recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 620-command scale run with aggregate snapshots"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long adversarial churn interleaving add, place, remove and undo"
+    },
+    {
+      "id": "21_func_geometry_rotation",
+      "tag": "functional",
+      "in_file": "cases/21_func_geometry_rotation.in",
+      "out_file": "cases/21_func_geometry_rotation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large triangle and even-sized diamond geometry across rotations"
+    },
+    {
+      "id": "22_edge_board_extremes",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_board_extremes.in",
+      "out_file": "cases/22_edge_board_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum board dimensions and corner placements"
+    }
+  ]
+}

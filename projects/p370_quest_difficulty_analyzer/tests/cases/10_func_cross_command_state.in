@@ -1,0 +1,15 @@
+INIT
+ADD cross_a 40 2 90
+ADD cross_b 90 4 60
+UPDATE cross_b 130 0 100
+QUERY ANY 0 10000 10
+UNDO 1
+QUERY
+DELETE cross_a
+STATS
+UNDO 2
+QUERY
+ADD cross_b 10 1 500
+RATE cross_b
+STATS
+QUIT

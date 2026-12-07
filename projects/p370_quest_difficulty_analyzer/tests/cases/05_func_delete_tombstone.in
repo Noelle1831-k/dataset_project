@@ -1,0 +1,14 @@
+INIT
+ADD keep_one 20 1 100
+ADD drop_me 80 5 50
+ADD keep_two 120 2 300
+DELETE drop_me
+QUERY
+STATS
+RATE drop_me
+DELETE drop_me
+UPDATE drop_me 1 1 1
+UNDO 1
+QUERY ANY 0 10000 10
+STATS
+QUIT

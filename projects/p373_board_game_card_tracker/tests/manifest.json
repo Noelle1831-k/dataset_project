@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p373_board_game_card_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic add, search, and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update, availability search, rank, undo."
+    },
+    {
+      "id": "03_func_crud_undo",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud_undo.in",
+      "out_file": "cases/03_func_crud_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "CRUD transitions and rollback."
+    },
+    {
+      "id": "04_func_search_filters",
+      "tag": "functional",
+      "in_file": "cases/04_func_search_filters.in",
+      "out_file": "cases/04_func_search_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All search predicates and wildcards."
+    },
+    {
+      "id": "05_func_rank_value",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_value.in",
+      "out_file": "cases/05_func_rank_value.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Value ranking and descending tie-breaks."
+    },
+    {
+      "id": "06_func_rank_keys",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_keys.in",
+      "out_file": "cases/06_func_rank_keys.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QTY, condition, and name ranking keys."
+    },
+    {
+      "id": "07_func_tags_folders",
+      "tag": "functional",
+      "in_file": "cases/07_func_tags_folders.in",
+      "out_file": "cases/07_func_tags_folders.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag add/remove and folder moves."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long inverse replay across kinds."
+    },
+    {
+      "id": "09_func_stats_aggregation",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregation.in",
+      "out_file": "cases/09_func_stats_aggregation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer average, median, folders."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state interactions."
+    },
+    {
+      "id": "11_func_remove_restore",
+      "tag": "functional",
+      "in_file": "cases/11_func_remove_restore.in",
+      "out_file": "cases/11_func_remove_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove then restore via nested undo."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only input."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive floors and exact thresholds."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero quantities and invalid negatives."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-card and lexical tie behavior."
+    },
+    {
+      "id": "16_edge_capacity_limit",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_capacity_limit.in",
+      "out_file": "cases/16_edge_capacity_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "64-card capacity, rejection, recovery."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT and EOF cut off later commands."
+    },
+    {
+      "id": "18_cf_loop_filters",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_filters.in",
+      "out_file": "cases/18_cf_loop_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved filters, tags, and guarded updates."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity/types followed by recovery."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown domains then valid retries."
+    },
+    {
+      "id": "21_err_notfound_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_notfound_recovery.in",
+      "out_file": "cases/21_err_notfound_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing ids/tags and recovery."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600-command deterministic scale workload."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/update/remove/undo/query churn."
+    }
+  ]
+}

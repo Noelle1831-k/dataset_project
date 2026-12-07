@@ -1,0 +1,14 @@
+OK ADD cam_a
+OK ADD cam_b
+OK EVENT cam_a ALERT
+RANK 1 cam_a 1025
+OK UPDATE cam_b
+OK EVENT cam_b ALERT
+RANK 1 cam_b 1025
+RANK 2 cam_a 1025
+CAM cam_a lobby 1 4096 30 1 ALERT 1 0
+CAM cam_b yard 5 64 1 0 ALERT 1 0
+OK UNDO 2
+RANK 1 cam_a 1025
+RANK 2 cam_b 160
+STATS cams=2 online=2 alerts=1 warns=0 events=1 severity=8 bytes=1636761600 mb=1636 mean=8 median=8

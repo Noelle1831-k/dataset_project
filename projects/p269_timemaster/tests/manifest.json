@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p269_timemaster",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT plus a single ADD and LIST round-trip"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add three tasks, step a day, read the state"
+    },
+    {
+      "id": "03_func_add_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_list.in",
+      "out_file": "cases/03_func_add_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Distinct tags, wildcard and tag filters, empty filter result"
+    },
+    {
+      "id": "04_func_update_del",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_del.in",
+      "out_file": "cases/04_func_update_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update fields, delete middle task, verify both indexes"
+    },
+    {
+      "id": "05_func_step_schedule",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_schedule.in",
+      "out_file": "cases/05_func_step_schedule.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Greedy scheduler order: priority, remaining, id"
+    },
+    {
+      "id": "06_func_overdue_penalty",
+      "tag": "functional",
+      "in_file": "cases/06_func_overdue_penalty.in",
+      "out_file": "cases/06_func_overdue_penalty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deadline miss applies -300 and locks the task"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo across ADD, UPDATE, DEL and STEP"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "RANK with equal priority and equal remaining ids"
+    },
+    {
+      "id": "09_func_stats_tags",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_tags.in",
+      "out_file": "cases/09_func_stats_tags.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag aggregation ordering and integer mean priority"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Revive a done task, replay it, then undo twice"
+    },
+    {
+      "id": "21_func_revive_missed",
+      "tag": "functional",
+      "in_file": "cases/21_func_revive_missed.in",
+      "out_file": "cases/21_func_revive_missed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missed task revived by UPDATE and rescheduled"
+    },
+    {
+      "id": "22_func_capacity_pressure",
+      "tag": "functional",
+      "in_file": "cases/22_func_capacity_pressure.in",
+      "out_file": "cases/22_func_capacity_pressure.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many tiny tasks drain capacity exactly"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input yields no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bounds accepted, one-past bounds rejected"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negatives, huge magnitudes and signed tokens"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One task, then seven identical key tuples"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates the loop; trailing commands are ignored"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact capacity drain followed by alternating recovery"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown verbs, wrong arity, bad report modes"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic mixed operations over 90 identities"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 interleaved add/update/del/undo/query cycles"
+    }
+  ]
+}
