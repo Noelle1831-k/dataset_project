@@ -1,0 +1,11 @@
+DEFINE id=low atoms=1 temp=0 pressure=1 catalyst=0
+DEFINE id=high atoms=500 temp=1000 pressure=1000 catalyst=100
+RUN id=low cycles=1
+RUN id=low cycles=20
+RUN id=high cycles=1
+UPDATE id=low field=atoms value=500
+UPDATE id=low field=temp value=1000
+UPDATE id=low field=pressure value=1000
+UPDATE id=low field=catalyst value=100
+REPORT mode=range min=10000 max=10000
+REPORT mode=stats

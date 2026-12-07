@@ -1,0 +1,15 @@
+OK REGISTER WS id=A zone=north seats=10 occupied=4 utilization_bps=4000
+OK REGISTER WS id=B zone=south seats=10 occupied=9 utilization_bps=9000
+OK REGISTER WS id=C zone=north seats=10 occupied=0 utilization_bps=0
+OK FILTER count=1
+WS id=A zone=north seats=10 occupied=4 utilization_bps=4000
+OK FILTER count=1
+WS id=B zone=south seats=10 occupied=9 utilization_bps=9000
+OK LEADERBOARD count=1
+RANK rank=1 id=B utilization_bps=9000
+OK ROLLBACK steps=1 remaining=2
+OK FILTER count=1
+WS id=A zone=north seats=10 occupied=4 utilization_bps=4000
+OK LEADERBOARD count=2
+RANK rank=1 id=B utilization_bps=9000
+RANK rank=2 id=A utilization_bps=4000

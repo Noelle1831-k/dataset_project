@@ -1,0 +1,15 @@
+REGISTER E1 north 10 5
+REGISTER E1 east 5 2
+UPDATE missing zone=north
+REMOVE missing
+ROLLBACK 3
+FILTER min_seats=10 max_seats=2
+FILTER min_util=-1
+REGISTER E2 north 3 4
+UPDATE E1 occupied=11
+UPDATE E1 seats=2
+UPDATE E1 seats=6 occupied=5
+REPORT
+ROLLBACK 2
+FILTER
+EXIT

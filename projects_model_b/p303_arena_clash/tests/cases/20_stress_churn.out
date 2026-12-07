@@ -1,0 +1,433 @@
+OK INIT mode=team limit=12
+ERR ROLLBACK_RANGE
+OK REGISTER id=c01 hp=105
+OK REGISTER id=c02 hp=120
+RANK count=1 sort=score
+#1 id=c01 score=105 wins=0 damage=0 hp=105 status=ACTIVE
+OK REGISTER id=c04 hp=120
+ERR NOT_FOUND
+ERR NOT_FOUND
+RANK count=2 sort=score
+#1 id=c02 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+#2 id=c04 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+OK ROLLBACK steps=2 roster=1 journal=2
+OK REGISTER id=c08 hp=150
+ERR NOT_FOUND
+RANK count=1 sort=score
+#1 id=c01 score=105 wins=0 damage=0 hp=105 status=ACTIVE
+ERR NOT_FOUND
+OK REGISTER id=c11 hp=115
+ERR NOT_FOUND
+RANK count=1 sort=score
+#1 id=c08 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=3 roster=0 journal=1
+ERR NOT_FOUND
+OK REGISTER id=c04 hp=130
+ERR NOT_FOUND
+OK REGISTER id=c05 hp=145
+ERR NOT_FOUND
+RANK count=1 sort=score
+#1 id=c04 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+OK REGISTER id=c07 hp=145
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=2 journal=4
+OK REGISTER id=c10 hp=110
+ERR NOT_FOUND
+OK REGISTER id=c11 hp=125
+ERR NOT_FOUND
+RANK count=2 sort=score
+#1 id=c04 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+#2 id=c10 score=110 wins=0 damage=0 hp=110 status=ACTIVE
+ERR NOT_FOUND
+OK REGISTER id=c02 hp=140
+ERR NOT_FOUND
+RANK count=2 sort=score
+#1 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#2 id=c11 score=125 wins=0 damage=0 hp=125 status=ACTIVE
+OK ROLLBACK steps=2 roster=3 journal=6
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REGISTER id=c07 hp=105
+ERR NOT_FOUND
+OK REGISTER id=c08 hp=120
+ERR NOT_FOUND
+RANK count=2 sort=score
+#1 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#2 id=c07 score=105 wins=0 damage=0 hp=105 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=3 roster=2 journal=5
+RANK count=1 sort=score
+#1 id=c04 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+OK REGISTER id=c01 hp=135
+ERR NOT_FOUND
+OK REGISTER id=c02 hp=150
+ERR NOT_FOUND
+RANK count=2 sort=score
+#1 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#2 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+OK REMOVE id=c04 roster=3
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=4 journal=8
+OK REGISTER id=c07 hp=115
+ERR NOT_FOUND
+OK REGISTER id=c08 hp=130
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REGISTER id=c10 hp=130
+ERR NOT_FOUND
+OK REGISTER id=c11 hp=145
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#2 id=c04 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+#3 id=c08 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+#4 id=c10 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+OK ROLLBACK steps=2 roster=6 journal=11
+OK REMOVE id=c02 roster=5
+RANK count=3 sort=score
+#1 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#2 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+#3 id=c07 score=115 wins=0 damage=0 hp=115 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=22 hp=123 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=2 sort=score
+#1 id=c04 score=350 wins=0 damage=22 hp=130 status=ACTIVE
+#2 id=c08 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+OK REMOVE id=c07 roster=4
+OK ROLLBACK steps=3 roster=6 journal=12
+RANK count=3 sort=score
+#1 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#2 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+#3 id=c07 score=115 wins=0 damage=0 hp=115 status=ACTIVE
+OK REGISTER id=c10 hp=140
+ERR NOT_FOUND
+OK REGISTER id=c11 hp=155
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=11 hp=139 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=8 journal=15
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=14 hp=131 status=ACTIVE
+OK REMOVE id=c05 roster=7
+RANK count=4 sort=score
+#1 id=c04 score=270 wins=0 damage=14 hp=130 status=ACTIVE
+#2 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#3 id=c10 score=140 wins=0 damage=0 hp=140 status=ACTIVE
+#4 id=c08 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=7 hp=123 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c07 score=185 wins=0 damage=7 hp=115 status=ACTIVE
+#2 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#3 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+OK ROLLBACK steps=2 roster=8 journal=17
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c04 score=270 wins=0 damage=14 hp=130 status=ACTIVE
+#2 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#3 id=c10 score=140 wins=0 damage=0 hp=140 status=ACTIVE
+#4 id=c08 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=23 hp=127 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=26 hp=105 status=ACTIVE
+OK ROLLBACK steps=3 roster=8 journal=16
+RANK count=4 sort=score
+#1 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#2 id=c10 score=140 wins=0 damage=0 hp=140 status=ACTIVE
+#3 id=c04 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+#4 id=c08 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=19 hp=111 status=ACTIVE
+OK REMOVE id=c08 roster=7
+RANK count=4 sort=score
+#1 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#2 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=12 hp=143 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=7 journal=19
+OK REMOVE id=c01 roster=6
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#2 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=18 hp=127 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK steps=2 roster=7 journal=20
+OK REGISTER id=c08 hp=120
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#2 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=24 hp=131 status=ACTIVE
+OK REMOVE id=c11 roster=7
+RANK count=4 sort=score
+#1 id=c10 score=380 wins=0 damage=24 hp=140 status=ACTIVE
+#2 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#3 id=c04 score=130 wins=0 damage=0 hp=130 status=ACTIVE
+#4 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=27 hp=123 status=ACTIVE
+OK ROLLBACK steps=3 roster=8 journal=22
+RANK count=4 sort=score
+#1 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#2 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+OK REMOVE id=c04 roster=7
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#2 id=c10 score=140 wins=0 damage=0 hp=140 status=ACTIVE
+#3 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=5 hp=115 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=7 journal=24
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=16 hp=139 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c10 score=300 wins=0 damage=16 hp=140 status=ACTIVE
+#2 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#3 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=19 hp=131 status=ACTIVE
+OK REMOVE id=c02 roster=6
+RANK count=4 sort=score
+#1 id=c01 score=325 wins=0 damage=19 hp=135 status=ACTIVE
+#2 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c11 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+OK ROLLBACK steps=2 roster=7 journal=26
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c10 score=300 wins=0 damage=16 hp=140 status=ACTIVE
+#2 id=c02 score=150 wins=0 damage=0 hp=150 status=ACTIVE
+#3 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+OK REMOVE id=c07 roster=6
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#2 id=c11 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#3 id=c01 score=135 wins=0 damage=0 hp=135 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=28 hp=111 status=ACTIVE
+OK ROLLBACK steps=3 roster=7 journal=25
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=11 hp=139 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#2 id=c01 score=245 wins=0 damage=11 hp=135 status=ACTIVE
+#3 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#4 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+OK REGISTER id=c04 hp=120
+OK STRIKE attacker=c04 target=c05 damage=2 hp=143 status=ACTIVE
+OK REMOVE id=c05 roster=7
+OK ROLLBACK steps=1 roster=8 journal=29
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=9 hp=111 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c07 score=395 wins=0 damage=28 hp=115 status=ACTIVE
+#2 id=c01 score=245 wins=0 damage=11 hp=135 status=ACTIVE
+#3 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#4 id=c05 score=143 wins=0 damage=0 hp=143 status=ACTIVE
+OK REMOVE id=c10 roster=7
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c04 score=140 wins=0 damage=2 hp=120 status=ACTIVE
+#2 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#3 id=c08 score=111 wins=0 damage=0 hp=111 status=ACTIVE
+OK ROLLBACK steps=2 roster=8 journal=30
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=14 hp=129 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c04 score=280 wins=0 damage=16 hp=120 status=ACTIVE
+#2 id=c10 score=140 wins=0 damage=0 hp=140 status=ACTIVE
+#3 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#4 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=21 hp=99 status=ACTIVE
+OK ROLLBACK steps=3 roster=8 journal=28
+RANK count=4 sort=score
+#1 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#2 id=c01 score=245 wins=0 damage=11 hp=135 status=ACTIVE
+#3 id=c11 score=155 wins=0 damage=0 hp=155 status=ACTIVE
+#4 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=12 hp=143 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c10 score=260 wins=0 damage=12 hp=140 status=ACTIVE
+#2 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#3 id=c04 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+#4 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+OK REMOVE id=c01 roster=7
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=8 journal=30
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=6 hp=139 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=13 hp=107 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c07 score=435 wins=0 damage=32 hp=115 status=ACTIVE
+#2 id=c01 score=245 wins=0 damage=11 hp=135 status=ACTIVE
+#3 id=c11 score=143 wins=0 damage=0 hp=143 status=ACTIVE
+#4 id=c05 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+OK ROLLBACK steps=2 roster=8 journal=31
+OK REMOVE id=c11 roster=7
+RANK count=4 sort=score
+#1 id=c10 score=260 wins=0 damage=12 hp=140 status=ACTIVE
+#2 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#3 id=c04 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+#4 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=27 hp=112 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c01 score=515 wins=0 damage=38 hp=135 status=ACTIVE
+#2 id=c07 score=305 wins=0 damage=19 hp=115 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+OK REMOVE id=c04 roster=6
+OK ROLLBACK steps=3 roster=8 journal=32
+RANK count=4 sort=score
+#1 id=c10 score=260 wins=0 damage=12 hp=140 status=ACTIVE
+#2 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#3 id=c04 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+#4 id=c08 score=120 wins=0 damage=0 hp=120 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=5 hp=115 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=16 hp=127 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=8 journal=34
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=19 hp=120 status=ACTIVE
+OK REMOVE id=c02 roster=7
+RANK count=4 sort=score
+#1 id=c01 score=435 wins=0 damage=30 hp=135 status=ACTIVE
+#2 id=c07 score=355 wins=0 damage=24 hp=115 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c11 score=143 wins=0 damage=0 hp=143 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=10 hp=135 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c10 score=260 wins=0 damage=12 hp=140 status=ACTIVE
+#2 id=c04 score=220 wins=0 damage=10 hp=120 status=ACTIVE
+#3 id=c08 score=115 wins=0 damage=0 hp=115 status=ACTIVE
+OK ROLLBACK steps=2 roster=8 journal=36
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c01 score=435 wins=0 damage=30 hp=135 status=ACTIVE
+#2 id=c07 score=355 wins=0 damage=24 hp=115 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c11 score=143 wins=0 damage=0 hp=143 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c10 target=c11 damage=28 hp=115 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=11 hp=109 status=ACTIVE
+OK ROLLBACK steps=3 roster=8 journal=35
+RANK count=4 sort=score
+#1 id=c07 score=355 wins=0 damage=24 hp=115 status=ACTIVE
+#2 id=c01 score=245 wins=0 damage=11 hp=135 status=ACTIVE
+#3 id=c05 score=145 wins=0 damage=0 hp=145 status=ACTIVE
+#4 id=c11 score=143 wins=0 damage=0 hp=143 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c04 target=c05 damage=2 hp=143 status=ACTIVE
+OK REMOVE id=c05 roster=7
+RANK count=4 sort=score
+#1 id=c10 score=260 wins=0 damage=12 hp=140 status=ACTIVE
+#2 id=c04 score=140 wins=0 damage=2 hp=120 status=ACTIVE
+#3 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#4 id=c08 score=115 wins=0 damage=0 hp=115 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=9 hp=106 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+OK ROLLBACK steps=1 roster=7 journal=38
+OK REMOVE id=c10 roster=6
+ERR DUPLICATE
+ERR NOT_FOUND
+RANK count=3 sort=score
+#1 id=c04 score=140 wins=0 damage=2 hp=120 status=ACTIVE
+#2 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#3 id=c08 score=115 wins=0 damage=0 hp=115 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c01 target=c02 damage=23 hp=116 status=ACTIVE
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK steps=2 roster=7 journal=39
+OK REGISTER id=c05 hp=145
+ERR NOT_FOUND
+RANK count=4 sort=score
+#1 id=c10 score=260 wins=0 damage=12 hp=140 status=ACTIVE
+#2 id=c04 score=140 wins=0 damage=2 hp=120 status=ACTIVE
+#3 id=c02 score=139 wins=0 damage=0 hp=139 status=ACTIVE
+#4 id=c08 score=115 wins=0 damage=0 hp=115 status=ACTIVE
+ERR DUPLICATE
+OK STRIKE attacker=c07 target=c08 damage=21 hp=94 status=ACTIVE
+STATS roster=8 active=8 down=0 mean_hp=128 median_hp=137 top_score=565 registered=11 removed=3 strikes=6 damage=70 kos=0 journal=41

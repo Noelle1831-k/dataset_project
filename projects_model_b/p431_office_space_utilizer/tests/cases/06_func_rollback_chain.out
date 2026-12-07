@@ -1,0 +1,10 @@
+OK REGISTER WS id=x zone=west seats=10 occupied=4 utilization_bps=4000
+OK UPDATE WS id=x zone=west seats=10 occupied=8 utilization_bps=8000
+OK UPDATE WS id=x zone=east seats=20 occupied=8 utilization_bps=4000
+OK REGISTER WS id=y zone=north seats=4 occupied=4 utilization_bps=10000
+OK ROLLBACK steps=3 remaining=1
+OK FILTER count=1
+WS id=x zone=west seats=10 occupied=4 utilization_bps=4000
+OK REPORT count=1 seats=10 occupied=4 utilization_bps=4000 mean_bps=4000 median_bps=4000 p90_bps=4000 over=0 under=0
+OK ROLLBACK steps=1 remaining=0
+OK FILTER count=0

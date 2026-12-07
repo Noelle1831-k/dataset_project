@@ -1,0 +1,12 @@
+OK REGISTER only n=1
+OK REGISTER tie1 n=2
+OK REGISTER tie2 n=2
+LEADERBOARD only jaccard k=1
+1 tie1 5000
+MATRIX jaccard n=3
+only 10000 5000 5000
+tie1 5000 10000 3333
+tie2 5000 3333 10000
+COMPARE only only jaccard 10000
+COMPARE tie1 tie2 cosine 5000
+OK ROLLBACK 0 version=3 datasets=3

@@ -1,0 +1,31 @@
+OK REGISTER id=lo players=1
+OK REGISTER id=hi players=2
+OK RECORD id=lo games=1 wins=0 points=0 assists=0 minutes=1
+OK RECORD id=hi games=1 wins=1 points=200 assists=100 minutes=120
+LEADERBOARD metric=efficiency top=1
+rank=1 id=hi name=Hi team=Z value=335
+END count=1
+LEADERBOARD metric=impact top=50
+rank=1 id=hi name=Hi team=Z value=805
+rank=2 id=lo name=Lo team=Z value=1
+END count=2
+SUMMARY count=2
+MEAN_IMPACT value=403
+MEDIAN_POINTS value=0
+P90_IMPACT value=1
+TOP id=hi value=805
+END
+ERR RANGE rating=0
+ERR RANGE rating=101
+ERR RANGE points=201
+OK RECORD id=hi games=2 wins=2 points=200 assists=200 minutes=240
+ERR RANGE assists=101
+ERR RANGE minutes=0
+ERR RANGE minutes=121
+OK ROLLBACK steps=4 history=1
+SUMMARY count=1
+MEAN_IMPACT value=1
+MEDIAN_POINTS value=0
+P90_IMPACT value=1
+TOP id=lo value=1
+END

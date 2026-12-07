@@ -1,0 +1,8 @@
+DEFINE id=q1 atoms=4 temp=350 pressure=500 catalyst=25
+DEFINE id=q2 atoms=7 temp=500 pressure=700 catalyst=35
+RUN id=q2 cycles=2
+UPDATE id=q1 field=temp value=900
+ROLLBACK steps=2
+REPORT mode=top k=2
+ROLLBACK steps=1
+REPORT mode=summary

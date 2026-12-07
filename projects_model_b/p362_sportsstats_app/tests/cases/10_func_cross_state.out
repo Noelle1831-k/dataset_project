@@ -1,0 +1,20 @@
+OK REGISTER id=s1 players=1
+OK REGISTER id=s2 players=2
+OK RECORD id=s1 games=1 wins=1 points=15 assists=3 minutes=28
+OK UPDATE id=s1 name=Sam team=Three rating=71
+OK RECORD id=s2 games=1 wins=0 points=9 assists=4 minutes=33
+OK REMOVE id=s2 players=1
+OK ROLLBACK steps=1 history=5
+OK RECORD id=s2 games=2 wins=1 points=15 assists=6 minutes=54
+LEADERBOARD metric=impact top=2
+rank=1 id=s2 name=Sue team=Two value=136
+rank=2 id=s1 name=Sam team=Three value=115
+END count=2
+PLAYER id=s2 name=Sue sport=tennis team=Two rating=83 games=2 wins=1 draws=1 points=15 assists=6 minutes=54 impact=136 efficiency=55
+OK ROLLBACK steps=2 history=4
+SUMMARY count=2
+MEAN_IMPACT value=99
+MEDIAN_POINTS value=0
+P90_IMPACT value=83
+TOP id=s1 value=115
+END

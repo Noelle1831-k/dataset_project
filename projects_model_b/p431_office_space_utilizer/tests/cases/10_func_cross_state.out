@@ -1,0 +1,12 @@
+OK REGISTER WS id=C1 zone=north seats=12 occupied=3 utilization_bps=2500
+OK REGISTER WS id=C2 zone=south seats=8 occupied=4 utilization_bps=5000
+OK UPDATE WS id=C1 zone=north seats=12 occupied=10 utilization_bps=8333
+OK REMOVE id=C2 seats=8 occupied=4
+OK FILTER count=1
+WS id=C1 zone=north seats=12 occupied=10 utilization_bps=8333
+OK LEADERBOARD count=1
+RANK rank=1 id=C1 utilization_bps=8333
+OK ROLLBACK steps=2 remaining=2
+OK REPORT count=2 seats=20 occupied=7 utilization_bps=3500 mean_bps=3750 median_bps=2500 p90_bps=5000 over=0 under=1
+OK FILTER count=1
+WS id=C1 zone=north seats=12 occupied=3 utilization_bps=2500

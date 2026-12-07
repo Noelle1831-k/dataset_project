@@ -1,0 +1,17 @@
+REGISTER id=lo name=Lo sport=running team=Z rating=1
+REGISTER id=hi name=Hi sport=running team=Z rating=100
+RECORD id=lo points=0 assists=0 minutes=1 result=loss
+RECORD id=hi points=200 assists=100 minutes=120 result=win
+LEADERBOARD metric=efficiency top=1
+LEADERBOARD metric=impact top=50
+REPORT scope=summary
+REGISTER id=bad name=Bad sport=tennis team=T rating=0
+REGISTER id=bad2 name=Bad2 sport=tennis team=T rating=101
+RECORD id=hi points=201 assists=0 minutes=10 result=win
+RECORD id=hi points=0 assists=100 minutes=120 result=win
+RECORD id=hi points=1 assists=101 minutes=10 result=win
+RECORD id=hi points=1 assists=1 minutes=0 result=win
+RECORD id=hi points=1 assists=1 minutes=121 result=win
+ROLLBACK steps=4
+REPORT scope=summary
+EXIT

@@ -1,0 +1,11 @@
+ROLLBACK steps=1
+RUN id=ghost
+DEFINE id=alpha atoms=6 temp=350 pressure=550 catalyst=25
+DEFINE id=alpha atoms=6 temp=350 pressure=550 catalyst=25
+UPDATE id=ghost field=temp value=400
+UPDATE id=alpha field=pressure value=600
+REMOVE id=ghost
+REPORT mode=top k=1
+REMOVE id=alpha
+ROLLBACK steps=1
+REPORT mode=summary

@@ -1,0 +1,17 @@
+OK REGISTER red n=2
+OK REGISTER blue n=2
+OK REGISTER green n=2
+LEADERBOARD red cosine k=2
+1 blue 5000
+2 green 5000
+FILTER red jaccard min=3000 max=10000 count=2 mean=3333 median=3333 p90=3333 outliers=0
+blue 3333
+green 3333
+MATRIX cosine n=3
+blue 10000 5000 5000
+green 5000 10000 5000
+red 5000 5000 10000
+OK ROLLBACK 1 version=2 datasets=2
+MATRIX cosine n=2
+blue 10000 5000
+red 5000 10000

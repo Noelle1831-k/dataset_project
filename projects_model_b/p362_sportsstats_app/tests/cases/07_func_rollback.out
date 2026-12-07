@@ -1,0 +1,19 @@
+OK REGISTER id=x1 players=1
+OK REGISTER id=x2 players=2
+OK RECORD id=x1 games=1 wins=1 points=20 assists=7 minutes=35
+OK UPDATE id=x2 name=Xia team=Green rating=91
+OK REMOVE id=x1 players=1
+OK ROLLBACK steps=1 history=4
+PLAYER id=x1 name=Xan sport=basketball team=Red rating=80 games=1 wins=1 draws=0 points=20 assists=7 minutes=35 impact=146 efficiency=105
+LEADERBOARD metric=impact top=2
+rank=1 id=x1 name=Xan team=Red value=146
+rank=2 id=x2 name=Xia team=Green value=91
+END count=2
+OK ROLLBACK steps=3 history=1
+SUMMARY count=1
+MEAN_IMPACT value=80
+MEDIAN_POINTS value=0
+P90_IMPACT value=80
+TOP id=x1 value=80
+END
+OK ROLLBACK steps=0 history=1

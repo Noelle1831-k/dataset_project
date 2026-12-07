@@ -1,0 +1,8 @@
+DEFINE id=alpha atoms=8 temp=400 pressure=480 catalyst=25
+RUN id=alpha cycles=3
+UPDATE id=alpha field=catalyst value=60
+RUN id=alpha cycles=1
+REPORT mode=stats
+ROLLBACK steps=1
+REPORT mode=range min=0 max=10000
+EXIT

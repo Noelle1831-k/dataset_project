@@ -1,0 +1,12 @@
+OK LOAD id=a version=1 score=7 harmony=2
+OK UPDATE id=a version=2 score=35 harmony=3
+OK LOAD id=b version=3 score=45 harmony=3
+OK UPDATE id=b version=4 score=60 harmony=6
+OK ROLLBACK version=1 tracks=1
+REPORT tracks=1 notes=1 harmony=2 mean=4 span=4 tension=0 score=7 top=a version=1
+OK LOAD id=c version=2 score=103 harmony=5
+OK ROLLBACK version=2 tracks=2
+REPORT tracks=2 notes=2 harmony=7 mean=10 span=40 tension=0 score=55 top=c version=2
+OK ROLLBACK version=0 tracks=0
+REPORT tracks=0 notes=0 harmony=0 mean=0 span=0 tension=0 score=0 top=- version=0
+OK LOAD id=d version=1 score=9 harmony=2

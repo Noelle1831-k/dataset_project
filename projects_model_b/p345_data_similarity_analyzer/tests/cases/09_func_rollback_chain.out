@@ -1,0 +1,12 @@
+OK REGISTER a n=1
+OK REGISTER b n=1
+OK UPDATE b n=2
+OK REMOVE a
+INSPECT b n=2
+TOKENS y,z
+OK ROLLBACK 1 version=3 datasets=2
+INSPECT a n=1
+TOKENS x
+OK ROLLBACK 2 version=1 datasets=1
+ERR NOT_FOUND
+OK ROLLBACK 0 version=1 datasets=1

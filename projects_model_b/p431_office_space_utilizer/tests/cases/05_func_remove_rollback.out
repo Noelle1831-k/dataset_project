@@ -1,0 +1,15 @@
+OK REGISTER WS id=A zone=north seats=10 occupied=3 utilization_bps=3000
+OK REGISTER WS id=B zone=south seats=9 occupied=5 utilization_bps=5555
+OK REGISTER WS id=C zone=east seats=7 occupied=7 utilization_bps=10000
+OK REMOVE id=B seats=9 occupied=5
+OK ROLLBACK steps=1 remaining=3
+OK FILTER count=3
+WS id=A zone=north seats=10 occupied=3 utilization_bps=3000
+WS id=B zone=south seats=9 occupied=5 utilization_bps=5555
+WS id=C zone=east seats=7 occupied=7 utilization_bps=10000
+OK REMOVE id=A seats=10 occupied=3
+OK ROLLBACK steps=2 remaining=2
+OK FILTER count=2
+WS id=A zone=north seats=10 occupied=3 utilization_bps=3000
+WS id=B zone=south seats=9 occupied=5 utilization_bps=5555
+OK REPORT count=2 seats=19 occupied=8 utilization_bps=4210 mean_bps=4277 median_bps=3000 p90_bps=5555 over=0 under=1
