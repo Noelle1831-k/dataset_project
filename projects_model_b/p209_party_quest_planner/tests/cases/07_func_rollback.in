@@ -1,0 +1,14 @@
+INIT party=ANVIL capacity=5
+REGISTER member=M1 name=KAI role=tank
+REGISTER member=M2 name=LUM role=healer
+QUEST quest=Q1 title=STONEHEART difficulty=2 reward=180
+ASSIGN quest=Q1 member=M1
+ADVANCE quest=Q1 points=100
+REPORT view=quest id=Q1
+ROLLBACK steps=1
+REPORT view=quest id=Q1
+ROLLBACK steps=2
+REPORT view=summary
+ASSIGN quest=Q1 member=M2
+ADVANCE quest=Q1 points=100
+REPORT view=history limit=4

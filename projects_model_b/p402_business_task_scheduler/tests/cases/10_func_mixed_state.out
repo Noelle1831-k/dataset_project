@@ -1,0 +1,15 @@
+OK REGISTER id=x1 status=PENDING
+OK REGISTER id=x2 status=PENDING
+OK UPDATE id=x1 status=ACTIVE progress=40
+OK ASSIGN id=x2 owner=ann
+OK PROGRESS id=x2 progress=60 status=ACTIVE applied=60
+FILTER count=2
+TASK id=x1 owner=ann priority=5 due=3 effort=60 progress=40 status=ACTIVE
+TASK id=x2 owner=ann priority=3 due=1 effort=90 progress=60 status=ACTIVE
+LEADERBOARD count=1 tasks=2 pending=0 active=2 done=0 mean=50 median=50 p90=60 outliers=1
+RANK rank=1 owner=ann score=5000 done=0 active=2 load=288
+ROLLBACK undone=1 revision=4
+FILTER count=0
+OK PROGRESS id=x1 progress=30 status=ACTIVE applied=-10
+LEADERBOARD count=1 tasks=2 pending=1 active=1 done=0 mean=15 median=15 p90=30 outliers=1
+RANK rank=1 owner=ann score=1500 done=0 active=2 load=480

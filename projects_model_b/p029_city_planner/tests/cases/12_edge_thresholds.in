@@ -1,0 +1,14 @@
+INIT budget=350
+BUILD id=R1 kind=res district=tight
+BUILD id=C1 kind=com district=tight
+BUILD id=I1 kind=ind district=tight
+UPGRADE id=R1
+BUILD id=R2 kind=res district=tight
+QUERY mode=list sort=id
+ROLLBACK n=3
+STEP n=20
+QUERY
+ROLLBACK n=10
+STEP n=21
+STEP n=0
+QUERY mode=list limit=50

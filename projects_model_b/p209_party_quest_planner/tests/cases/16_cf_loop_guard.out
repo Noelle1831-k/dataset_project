@@ -1,0 +1,19 @@
+OK INIT party=GUARD capacity=4
+OK REGISTER member=M1 name=ALP role=tank slot=1
+ERR BAD_ARG
+OK QUEST quest=Q1 difficulty=1 required=100 reward=60
+ERR NOT_FOUND
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+ERR BAD_ARG
+OK ADVANCE quest=Q1 applied=105 progress=100/100 state=done tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK ROLLBACK steps=5 tick=0
+REPORT QUESTS count=0
+REPORT SUMMARY party= capacity=0 members=0 quests=0 active=0 done=0 tick=0
+METRIC completion_bp=0 mean_progress_bp=0 median_progress_bp=0
+METRIC reward_total=0 mean_reward=0 points_total=0
+METRIC roles tank=0 healer=0 dps=0 support=0 journal=0
+BYE

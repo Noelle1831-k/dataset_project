@@ -1,0 +1,45 @@
+OK INIT party=CHAMPION capacity=6
+OK REGISTER member=M1 name=AVEL role=tank slot=1
+OK REGISTER member=M2 name=BRIO role=healer slot=2
+OK REGISTER member=M3 name=CASS role=dps slot=3
+OK REGISTER member=M4 name=DUNE role=support slot=4
+OK REGISTER member=M5 name=ELM role=dps slot=5
+OK QUEST quest=Q1 difficulty=1 required=100 reward=100
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ASSIGN quest=Q1 member=M2 team=2 state=active
+OK ADVANCE quest=Q1 applied=110 progress=100/100 state=done tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK QUEST quest=Q2 difficulty=2 required=200 reward=300
+OK ASSIGN quest=Q2 member=M3 team=1 state=active
+OK ASSIGN quest=Q2 member=M4 team=2 state=active
+OK ASSIGN quest=Q2 member=M5 team=3 state=active
+OK ADVANCE quest=Q2 applied=113 progress=113/200 state=active tick=2
+ALERT quest=Q2 threshold=25
+ALERT quest=Q2 threshold=50
+ALERT quest=Q2 threshold=75
+ALERT quest=Q2 threshold=100
+OK ADVANCE quest=Q2 applied=113 progress=200/200 state=done tick=3
+OK QUEST quest=Q3 difficulty=1 required=100 reward=40
+OK ASSIGN quest=Q3 member=M1 team=1 state=active
+OK ADVANCE quest=Q3 applied=105 progress=100/100 state=done tick=4
+ALERT quest=Q3 threshold=25
+ALERT quest=Q3 threshold=50
+ALERT quest=Q3 threshold=75
+ALERT quest=Q3 threshold=100
+REPORT MEMBERS count=3
+MEMBER id=M3 name=CASS role=dps slot=3 points=300 completed=1 active=0
+MEMBER id=M4 name=DUNE role=support slot=4 points=300 completed=1 active=0
+MEMBER id=M5 name=ELM role=dps slot=5 points=300 completed=1 active=0
+REPORT MEMBERS count=5
+MEMBER id=M1 name=AVEL role=tank slot=1 points=140 completed=2 active=0
+MEMBER id=M2 name=BRIO role=healer slot=2 points=100 completed=1 active=0
+MEMBER id=M3 name=CASS role=dps slot=3 points=300 completed=1 active=0
+MEMBER id=M4 name=DUNE role=support slot=4 points=300 completed=1 active=0
+MEMBER id=M5 name=ELM role=dps slot=5 points=300 completed=1 active=0
+REPORT SUMMARY party=CHAMPION capacity=6 members=5 quests=3 active=0 done=3 tick=4
+METRIC completion_bp=10000 mean_progress_bp=10000 median_progress_bp=10000
+METRIC reward_total=440 mean_reward=146 points_total=1140
+METRIC roles tank=1 healer=1 dps=2 support=1 journal=19

@@ -1,0 +1,14 @@
+INIT budget=140000 wage_cap=30000
+SIGN id=loop1 role=DEF rating=70 wage=700
+BOGUS field=1
+TRAIN id=ghost points=2
+SIGN id=loop1 role=DEF rating=70 wage=700
+
+REPORT scope=summary
+TRAIN id=loop1 points=4
+MATCH opponent=30 tactic=ATTACK
+REPORT scope=squad role=DEF sort=rating order=desc
+MATCH opponent=100 tactic=DEFEND
+REPORT scope=leaders limit=2
+
+EXIT

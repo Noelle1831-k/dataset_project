@@ -1,0 +1,38 @@
+OK INIT party=VERDANT capacity=6
+OK REGISTER member=M1 name=ROOK role=tank slot=1
+OK REGISTER member=M2 name=SAGE role=healer slot=2
+OK REGISTER member=M3 name=FLINT role=dps slot=3
+OK REGISTER member=M4 name=WISP role=support slot=4
+OK QUEST quest=Q1 difficulty=1 required=100 reward=70
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ADVANCE quest=Q1 applied=105 progress=100/100 state=done tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK QUEST quest=Q2 difficulty=2 required=200 reward=140
+OK ASSIGN quest=Q2 member=M2 team=1 state=active
+OK QUEST quest=Q3 difficulty=4 required=400 reward=360
+OK QUEST quest=Q4 difficulty=5 required=500 reward=450
+OK ASSIGN quest=Q4 member=M1 team=1 state=active
+OK ASSIGN quest=Q4 member=M2 team=2 state=active
+OK ADVANCE quest=Q4 applied=30 progress=30/500 state=active tick=2
+ALERT quest=Q4 threshold=25
+ALERT quest=Q4 threshold=50
+ALERT quest=Q4 threshold=75
+ALERT quest=Q4 threshold=100
+REPORT QUESTS count=1
+QUEST id=Q3 status=open difficulty=4 progress=0/400 pct=0 team=- reward=360
+REPORT QUESTS count=2
+QUEST id=Q4 status=active difficulty=5 progress=30/500 pct=600 team=M1,M2 reward=450
+QUEST id=Q2 status=active difficulty=2 progress=0/200 pct=0 team=M2 reward=140
+REPORT QUESTS count=4
+QUEST id=Q2 status=active difficulty=2 progress=0/200 pct=0 team=M2 reward=140
+QUEST id=Q4 status=active difficulty=5 progress=30/500 pct=600 team=M1,M2 reward=450
+QUEST id=Q3 status=open difficulty=4 progress=0/400 pct=0 team=- reward=360
+QUEST id=Q1 status=done difficulty=1 progress=100/100 pct=10000 team=M1 reward=70
+REPORT QUESTS count=2
+QUEST id=Q4 status=active difficulty=5 progress=30/500 pct=600 team=M1,M2 reward=450
+QUEST id=Q3 status=open difficulty=4 progress=0/400 pct=0 team=- reward=360
+REPORT MEMBERS count=1
+MEMBER id=M1 name=ROOK role=tank slot=1 points=70 completed=1 active=1

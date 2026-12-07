@@ -1,0 +1,29 @@
+OK INIT party=RECOVER capacity=4
+ERR DUP_INIT
+OK REGISTER member=M1 name=A role=tank slot=1
+ERR DUP_ID
+OK REGISTER member=M2 name=C role=healer slot=2
+OK REGISTER member=M3 name=D role=dps slot=3
+OK REGISTER member=M4 name=E role=support slot=4
+ERR CAPACITY
+OK QUEST quest=Q1 difficulty=1 required=100 reward=80
+ERR DUP_ID
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+ERR DUP_ASSIGN
+OK ASSIGN quest=Q1 member=M2 team=2 state=active
+OK ASSIGN quest=Q1 member=M3 team=3 state=active
+ERR TEAM_FULL
+OK ADVANCE quest=Q1 applied=115 progress=100/100 state=done tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+ERR QUEST_STATE
+ERR QUEST_STATE
+ERR BAD_ARG
+REPORT SUMMARY party=RECOVER capacity=4 members=4 quests=1 active=0 done=1 tick=1
+METRIC completion_bp=10000 mean_progress_bp=10000 median_progress_bp=10000
+METRIC reward_total=80 mean_reward=80 points_total=240
+METRIC roles tank=1 healer=1 dps=1 support=1 journal=10
+OK ROLLBACK steps=1 tick=0
+REPORT QUEST id=Q1 title=CONFLICT status=active difficulty=1 reward=80 progress=0/100 pct=0 team=M1,M2,M3

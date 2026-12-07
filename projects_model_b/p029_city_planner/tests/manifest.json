@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p029_city_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Build two lots, advance ticks, and inspect the city."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end build, upgrade, search, rank, and rollback."
+    },
+    {
+      "id": "03_func_build_upgrade",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_upgrade.in",
+      "out_file": "cases/03_func_build_upgrade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Construction, repeated upgrades, and kind-filtered search."
+    },
+    {
+      "id": "04_func_demolish_refund",
+      "tag": "functional",
+      "in_file": "cases/04_func_demolish_refund.in",
+      "out_file": "cases/04_func_demolish_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Demolition credits integer-floor refunds and shrinks groups."
+    },
+    {
+      "id": "05_func_step_demographics",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_demographics.in",
+      "out_file": "cases/05_func_step_demographics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-tick and long-run population and happiness convergence."
+    },
+    {
+      "id": "06_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_query_filters.in",
+      "out_file": "cases/06_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kind and district predicates compose with ascending sorts."
+    },
+    {
+      "id": "07_func_query_rank",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_rank.in",
+      "out_file": "cases/07_func_query_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "District rollups, score arithmetic, and rank ordering."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback restores successive pre-command snapshots."
+    },
+    {
+      "id": "09_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_command.in",
+      "out_file": "cases/09_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT resets journal and state between related workflows."
+    },
+    {
+      "id": "10_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_sort_ties.in",
+      "out_file": "cases/10_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stable identifier tie-breaks under every list sort mode."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-city reports, empty pages, and rollback of a bare tick."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact funds, bounded rollback, and STEP 0/20/21 sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero budget, negative counts, and invalid magnitude recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-lot median, equal tax scores, and identifier ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT ends the stream immediately; trailing records are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, duplicate rejection, STEP loop, and rollback."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed fields and numbers followed by successful recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures leave state intact before valid upgrades."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 560+ command build/upgrade/churn/query run."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query cycles."
+    }
+  ]
+}

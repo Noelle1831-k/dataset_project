@@ -1,0 +1,32 @@
+OK REGISTER vid=rig01 class=truck power=52 grip=44 durability=58
+OK REGISTER vid=rig02 class=buggy power=66 grip=52 durability=62
+OK RUN vid=rig01 stage=gravel time=3859 best=1
+OK RUN vid=rig02 stage=gravel time=3455 best=1
+BOARD stage=gravel k=4
+RANK 1 vid=rig02 time=3455
+RANK 2 vid=rig01 time=3859
+BOARD END n=2
+OK TUNE vid=rig01 power=70 grip=50
+OK RUN vid=rig01 stage=gravel time=3346 best=1
+FILTER class=truck max_time=1000000
+HIT vid=rig01 stage=gravel time=3346
+HIT vid=rig01 stage=gravel time=3859
+FILTER END n=2
+OK ROLLBACK reverted=2 journal=4
+VEHICLE vid=rig01 class=truck power=52 grip=44 durability=58
+BEST stage=gravel time=3859
+TOTAL races=1 best_time=3859
+FILTER class=all max_time=1000000
+HIT vid=rig02 stage=gravel time=3455
+HIT vid=rig01 stage=gravel time=3859
+FILTER END n=2
+STATS rigs=2 results=2 mean=3657 median=3657 p90=3859 spread=404 outliers=0
+BEST stage=gravel vid=rig02 time=3455
+OK REGISTER vid=rig03 class=rally power=48 grip=66 durability=74
+OK RUN vid=rig03 stage=sand time=4037 best=1
+BOARD stage=sand k=2
+RANK 1 vid=rig03 time=4037
+BOARD END n=1
+STATS rigs=3 results=3 mean=3783 median=3859 p90=4037 spread=582 outliers=0
+BEST stage=gravel vid=rig02 time=3455
+BEST stage=sand vid=rig03 time=4037

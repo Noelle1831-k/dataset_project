@@ -1,0 +1,16 @@
+SIGN id=x role=GK rating=50 wage=100
+INIT budget=2000 wage_cap=300
+ROLLBACK steps=1
+SIGN id=a role=GK rating=50 wage=100
+SIGN id=a role=DEF rating=50 wage=100
+SIGN id=b role=DEF rating=50 wage=201
+SIGN id=b role=DEF rating=50 wage=150
+TRAIN id=ghost points=1
+TRAIN id=a points=10
+SIGN id=c role=FWD rating=90 wage=1
+ROLLBACK steps=2
+REPORT scope=summary
+SIGN id=recover role=MID rating=60 wage=100
+TRAIN id=recover points=2
+REPORT scope=summary
+EXIT

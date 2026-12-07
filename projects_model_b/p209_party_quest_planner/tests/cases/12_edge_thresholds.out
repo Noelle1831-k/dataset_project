@@ -1,0 +1,17 @@
+OK INIT party=LEDGER capacity=3
+OK REGISTER member=M1 name=SINGLE role=tank slot=1
+OK QUEST quest=Q1 difficulty=4 required=400 reward=200
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ADVANCE quest=Q1 applied=100 progress=100/400 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK ADVANCE quest=Q1 applied=100 progress=200/400 state=active tick=2
+OK ADVANCE quest=Q1 applied=100 progress=300/400 state=active tick=3
+OK ADVANCE quest=Q1 applied=100 progress=400/400 state=done tick=4
+REPORT QUEST id=Q1 title=FOURTHS status=done difficulty=4 reward=200 progress=400/400 pct=10000 team=M1
+REPORT SUMMARY party=LEDGER capacity=3 members=1 quests=1 active=0 done=1 tick=4
+METRIC completion_bp=10000 mean_progress_bp=10000 median_progress_bp=10000
+METRIC reward_total=200 mean_reward=200 points_total=200
+METRIC roles tank=1 healer=0 dps=0 support=0 journal=8

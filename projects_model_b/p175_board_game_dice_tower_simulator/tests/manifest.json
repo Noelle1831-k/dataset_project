@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p175_board_game_dice_tower_simulator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, make one roll, inspect state and statistics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five turns, an ordered query, rollback and clean exit."
+    },
+    {
+      "id": "03_func_roll_cycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_roll_cycle.in",
+      "out_file": "cases/03_func_roll_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise turn, round and acting-player progression."
+    },
+    {
+      "id": "04_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_undo_chain.in",
+      "out_file": "cases/04_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long rollback chain restores seeds, scores and history depth."
+    },
+    {
+      "id": "05_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_predicates.in",
+      "out_file": "cases/05_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cover player, minimum, maximum and compound predicates."
+    },
+    {
+      "id": "06_func_filter_sort_limit",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort_limit.in",
+      "out_file": "cases/06_func_filter_sort_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Total ordering, sequence tie-breaks and top-K limits."
+    },
+    {
+      "id": "07_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_rollup.in",
+      "out_file": "cases/07_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overall mean, median, extrema and per-player ranking."
+    },
+    {
+      "id": "08_func_state_transitions",
+      "tag": "functional",
+      "in_file": "cases/08_func_state_transitions.in",
+      "out_file": "cases/08_func_state_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reset transitions clear stale scores and journal entries."
+    },
+    {
+      "id": "09_func_init_defaults",
+      "tag": "functional",
+      "in_file": "cases/09_func_init_defaults.in",
+      "out_file": "cases/09_func_init_defaults.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Defaults, zero seed and minimal legal configuration."
+    },
+    {
+      "id": "10_func_roll_math",
+      "tag": "functional",
+      "in_file": "cases/10_func_roll_math.in",
+      "out_file": "cases/10_func_roll_math.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum seed, six dice and twenty-sided arithmetic parity."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are ignored and an empty session exits cleanly."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive lower and upper threshold sweeps around totals."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero seed, negative boundaries, integer limits and reset recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-player limits, equal totals and ranked id tie-breaks."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits all remaining input after one roll."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, invalid guards, recovery and final EXIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed pairs, duplicates, unknown keys, bad values and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors preserve state and valid commands recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic commands over a large roll history."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, query, rollback and aggregate churn cycles."
+    }
+  ]
+}

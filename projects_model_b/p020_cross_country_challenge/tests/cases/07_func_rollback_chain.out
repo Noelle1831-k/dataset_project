@@ -1,0 +1,20 @@
+OK REGISTER vid=rig01 class=buggy power=40 grip=50 durability=60
+OK REGISTER vid=rig02 class=truck power=60 grip=40 durability=70
+OK RUN vid=rig01 stage=mud time=4645 best=1
+OK RUN vid=rig02 stage=rock time=3916 best=1
+OK TUNE vid=rig01 power=50 grip=60
+OK ROLLBACK reverted=1 journal=4
+VEHICLE vid=rig01 class=buggy power=40 grip=50 durability=60
+BEST stage=mud time=4645
+TOTAL races=1 best_time=4645
+OK ROLLBACK reverted=2 journal=2
+VEHICLE vid=rig02 class=truck power=60 grip=40 durability=70
+TOTAL races=0 best_time=0
+OK ROLLBACK reverted=1 journal=1
+ERR EMPTY
+OK REGISTER vid=rig02 class=truck power=60 grip=40 durability=70
+OK RUN vid=rig02 stage=gravel time=3646 best=1
+OK ROLLBACK reverted=3 journal=0
+OK REGISTER vid=rig03 class=rally power=50 grip=50 durability=50
+VEHICLE vid=rig03 class=rally power=50 grip=50 durability=50
+TOTAL races=0 best_time=0

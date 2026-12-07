@@ -1,0 +1,15 @@
+OK REGISTER id=f1 status=PENDING
+OK REGISTER id=f2 status=PENDING
+OK REGISTER id=f3 status=PENDING
+ERR DUPLICATE
+FILTER count=3
+TASK id=f2 owner=bob priority=5 due=1 effort=480 progress=0 status=PENDING
+TASK id=f3 owner=cy priority=3 due=5 effort=75 progress=0 status=PENDING
+TASK id=f1 owner=ann priority=1 due=10 effort=15 progress=0 status=PENDING
+FILTER count=2
+TASK id=f2 owner=bob priority=5 due=1 effort=480 progress=0 status=PENDING
+TASK id=f3 owner=cy priority=3 due=5 effort=75 progress=0 status=PENDING
+LEADERBOARD count=3 tasks=3 pending=3 active=0 done=0 mean=0 median=0 p90=0 outliers=0
+RANK rank=1 owner=ann score=0 done=0 active=1 load=15
+RANK rank=2 owner=cy score=0 done=0 active=1 load=225
+RANK rank=3 owner=bob score=0 done=0 active=1 load=2400

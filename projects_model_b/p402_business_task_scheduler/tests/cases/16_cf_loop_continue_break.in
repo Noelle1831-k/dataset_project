@@ -1,0 +1,11 @@
+REGISTER id=c2 owner=ann priority=5 effort=60 due=2
+REGISTER id=c3 owner=bob priority=1 effort=15 due=9
+FILTER min_priority=5 due_before=100
+FILTER min_priority=1 due_before=1
+ASSIGN id=c2 owner=bob
+FILTER owner=ann
+FILTER owner=bob status=DONE
+LEADERBOARD top=1
+LEADERBOARD top=2
+ROLLBACK steps=1
+FILTER owner=bob

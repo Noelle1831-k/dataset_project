@@ -1,0 +1,21 @@
+OK INIT party=LANTERN capacity=4
+OK REGISTER member=M1 name=PIA role=tank slot=1
+OK REGISTER member=M2 name=QUIN role=healer slot=2
+OK QUEST quest=Q1 difficulty=2 required=200 reward=160
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ASSIGN quest=Q1 member=M2 team=2 state=active
+OK ADVANCE quest=Q1 applied=110 progress=110/200 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK ADVANCE quest=Q1 applied=100 progress=200/200 state=done tick=2
+REPORT QUEST id=Q1 title=MOONWELL status=done difficulty=2 reward=160 progress=200/200 pct=10000 team=M1,M2
+REPORT HISTORY count=3
+JOURNAL seq=6 tick=0 command=ASSIGN note=quest=Q1 member=M2
+JOURNAL seq=7 tick=1 command=ADVANCE note=quest=Q1 applied=110 state=active
+JOURNAL seq=8 tick=2 command=ADVANCE note=quest=Q1 applied=100 state=done
+REPORT SUMMARY party=LANTERN capacity=4 members=2 quests=1 active=0 done=1 tick=2
+METRIC completion_bp=10000 mean_progress_bp=10000 median_progress_bp=10000
+METRIC reward_total=160 mean_reward=160 points_total=320
+METRIC roles tank=1 healer=1 dps=0 support=0 journal=8

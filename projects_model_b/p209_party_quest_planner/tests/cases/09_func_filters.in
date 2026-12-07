@@ -1,0 +1,20 @@
+INIT party=VERDANT capacity=6
+REGISTER member=M1 name=ROOK role=tank
+REGISTER member=M2 name=SAGE role=healer
+REGISTER member=M3 name=FLINT role=dps
+REGISTER member=M4 name=WISP role=support
+QUEST quest=Q1 title=DEWSTEP difficulty=1 reward=70
+ASSIGN quest=Q1 member=M1
+ADVANCE quest=Q1 points=100
+QUEST quest=Q2 title=HOLLOWREED difficulty=2 reward=140
+ASSIGN quest=Q2 member=M2
+QUEST quest=Q3 title=UNCLAIMED difficulty=4 reward=360
+QUEST quest=Q4 title=DEEPROOT difficulty=5 reward=450
+ASSIGN quest=Q4 member=M1
+ASSIGN quest=Q4 member=M2
+ADVANCE quest=Q4 points=20
+REPORT view=quests status=open sort=id
+REPORT view=quests status=active role=healer sort=progress
+REPORT view=quests sort=status
+REPORT view=quests limit=2 sort=reward
+REPORT view=members role=tank

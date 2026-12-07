@@ -1,0 +1,22 @@
+INIT party=RECOVER capacity=4
+INIT party=AGAIN capacity=4
+REGISTER member=M1 name=A role=tank
+REGISTER member=M1 name=B role=healer
+REGISTER member=M2 name=C role=healer
+REGISTER member=M3 name=D role=dps
+REGISTER member=M4 name=E role=support
+REGISTER member=M5 name=F role=tank
+QUEST quest=Q1 title=CONFLICT difficulty=1 reward=80
+QUEST quest=Q1 title=AGAIN difficulty=3 reward=200
+ASSIGN quest=Q1 member=M1
+ASSIGN quest=Q1 member=M1
+ASSIGN quest=Q1 member=M2
+ASSIGN quest=Q1 member=M3
+ASSIGN quest=Q1 member=M4
+ADVANCE quest=Q1 points=100
+ASSIGN quest=Q1 member=M4
+ADVANCE quest=Q1 points=100
+ROLLBACK steps=99
+REPORT view=summary
+ROLLBACK steps=1
+REPORT view=quest id=Q1

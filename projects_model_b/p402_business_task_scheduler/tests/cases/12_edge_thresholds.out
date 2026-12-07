@@ -1,0 +1,16 @@
+OK REGISTER id=b1 status=PENDING
+OK REGISTER id=b2 status=PENDING
+OK UPDATE id=b1 status=PENDING progress=0
+OK UPDATE id=b2 status=DONE progress=100
+OK PROGRESS id=b1 progress=0 status=PENDING applied=0
+OK PROGRESS id=b2 progress=100 status=DONE applied=0
+FILTER count=1
+TASK id=b1 owner=ann priority=1 due=1 effort=15 progress=0 status=PENDING
+FILTER count=2
+TASK id=b2 owner=bob priority=5 due=365 effort=480 progress=100 status=DONE
+TASK id=b1 owner=ann priority=1 due=1 effort=15 progress=0 status=PENDING
+LEADERBOARD count=1 tasks=2 pending=1 active=0 done=1 mean=50 median=50 p90=100 outliers=1
+RANK rank=1 owner=bob score=10000 done=1 active=0 load=0
+LEADERBOARD count=2 tasks=2 pending=1 active=0 done=1 mean=50 median=50 p90=100 outliers=1
+RANK rank=1 owner=bob score=10000 done=1 active=0 load=0
+RANK rank=2 owner=ann score=0 done=0 active=1 load=15

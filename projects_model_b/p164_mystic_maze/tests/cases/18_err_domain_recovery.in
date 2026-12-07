@@ -1,0 +1,17 @@
+MOVE id=ghost dir=N steps=1
+ENGAGE id=ghost threat=1 kind=goblin
+REGISTER id=a hp=2 power=1 armor=0
+REGISTER id=a hp=3 power=1 armor=0
+MOVE id=a dir=N steps=5
+ENGAGE id=a threat=9 kind=golem
+ENGAGE id=a threat=1 kind=goblin
+UPGRADE id=a power=5 armor=5
+ROLLBACK steps=1
+ROLLBACK steps=20
+FILTER kind=fallen min_score=0
+REGISTER id=b hp=20 power=2 armor=0
+ENGAGE id=b threat=4 kind=goblin
+MOVE id=b dir=S steps=2
+FILTER kind=active min_score=0
+SCORE top=3
+EXIT

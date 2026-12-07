@@ -1,0 +1,23 @@
+OK INIT party=EDGE capacity=3
+OK REGISTER member=M1 name=MIN role=tank slot=1
+OK REGISTER member=M2 name=MAX role=dps slot=2
+ERR BAD_ARG
+ERR BAD_ARG
+OK QUEST quest=Q1 difficulty=2 required=200 reward=10
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+OK ADVANCE quest=Q1 applied=6 progress=6/200 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+ERR BAD_ARG
+ERR BAD_ARG
+REPORT QUEST id=Q1 title=GOOD status=active difficulty=2 reward=10 progress=6/200 pct=300 team=M1
+REPORT SUMMARY party=EDGE capacity=3 members=2 quests=1 active=1 done=0 tick=1
+METRIC completion_bp=0 mean_progress_bp=300 median_progress_bp=300
+METRIC reward_total=0 mean_reward=0 points_total=0
+METRIC roles tank=1 healer=0 dps=1 support=0 journal=6

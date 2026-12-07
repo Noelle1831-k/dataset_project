@@ -1,0 +1,18 @@
+OK INIT party=IRONWOLVES capacity=6
+OK REGISTER member=M1 name=ARA role=tank slot=1
+OK REGISTER member=M2 name=BEX role=healer slot=2
+OK REGISTER member=M3 name=CYR role=dps slot=3
+OK QUEST quest=Q1 difficulty=2 required=200 reward=120
+OK QUEST quest=Q2 difficulty=3 required=300 reward=260
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ASSIGN quest=Q1 member=M2 team=2 state=active
+OK ADVANCE quest=Q1 applied=110 progress=110/200 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+REPORT QUEST id=Q1 title=EMBERCAVE status=active difficulty=2 reward=120 progress=110/200 pct=5500 team=M1,M2
+REPORT SUMMARY party=IRONWOLVES capacity=6 members=3 quests=2 active=1 done=0 tick=1
+METRIC completion_bp=0 mean_progress_bp=2750 median_progress_bp=2750
+METRIC reward_total=0 mean_reward=0 points_total=0
+METRIC roles tank=1 healer=1 dps=1 support=0 journal=9

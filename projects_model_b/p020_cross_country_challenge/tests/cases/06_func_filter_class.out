@@ -1,0 +1,22 @@
+OK REGISTER vid=rig01 class=buggy power=70 grip=30 durability=80
+OK REGISTER vid=rig02 class=truck power=60 grip=50 durability=45
+OK REGISTER vid=rig03 class=rally power=40 grip=80 durability=60
+OK RUN vid=rig01 stage=gravel time=3548 best=1
+OK RUN vid=rig01 stage=rock time=3803 best=1
+OK RUN vid=rig02 stage=gravel time=3596 best=1
+OK RUN vid=rig02 stage=snow time=4215 best=1
+OK RUN vid=rig03 stage=sand time=4181 best=1
+OK RUN vid=rig03 stage=mud time=4232 best=1
+FILTER class=buggy max_time=1000000
+HIT vid=rig01 stage=gravel time=3548
+HIT vid=rig01 stage=rock time=3803
+FILTER END n=2
+FILTER class=truck max_time=4000
+HIT vid=rig02 stage=gravel time=3596
+FILTER END n=1
+FILTER class=rally max_time=3500
+FILTER END n=0
+FILTER class=all max_time=3200
+FILTER END n=0
+FILTER class=all max_time=0
+FILTER END n=0

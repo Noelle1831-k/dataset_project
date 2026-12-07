@@ -1,0 +1,24 @@
+OK INIT party=ANVIL capacity=5
+OK REGISTER member=M1 name=KAI role=tank slot=1
+OK REGISTER member=M2 name=LUM role=healer slot=2
+OK QUEST quest=Q1 difficulty=2 required=200 reward=180
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ADVANCE quest=Q1 applied=105 progress=105/200 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+REPORT QUEST id=Q1 title=STONEHEART status=active difficulty=2 reward=180 progress=105/200 pct=5250 team=M1
+OK ROLLBACK steps=1 tick=0
+REPORT QUEST id=Q1 title=STONEHEART status=active difficulty=2 reward=180 progress=0/200 pct=0 team=M1
+OK ROLLBACK steps=2 tick=0
+REPORT SUMMARY party=ANVIL capacity=5 members=2 quests=0 active=0 done=0 tick=0
+METRIC completion_bp=0 mean_progress_bp=0 median_progress_bp=0
+METRIC reward_total=0 mean_reward=0 points_total=0
+METRIC roles tank=1 healer=1 dps=0 support=0 journal=3
+ERR NOT_FOUND
+ERR NOT_FOUND
+REPORT HISTORY count=3
+JOURNAL seq=1 tick=0 command=INIT note=party=ANVIL capacity=5
+JOURNAL seq=2 tick=0 command=REGISTER note=member=M1 role=tank
+JOURNAL seq=3 tick=0 command=REGISTER note=member=M2 role=healer

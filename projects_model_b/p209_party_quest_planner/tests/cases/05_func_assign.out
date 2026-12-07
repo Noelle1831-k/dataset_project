@@ -1,0 +1,18 @@
+OK INIT party=WARDENS capacity=8
+OK REGISTER member=M1 name=ASH role=tank slot=1
+OK REGISTER member=M2 name=BLY role=healer slot=2
+OK REGISTER member=M3 name=CRU role=dps slot=3
+OK REGISTER member=M4 name=DUS role=support slot=4
+OK QUEST quest=Q1 difficulty=4 required=400 reward=420
+OK QUEST quest=Q2 difficulty=2 required=200 reward=110
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ASSIGN quest=Q1 member=M2 team=2 state=active
+OK ASSIGN quest=Q1 member=M3 team=3 state=active
+OK ASSIGN quest=Q2 member=M4 team=1 state=active
+OK ASSIGN quest=Q2 member=M1 team=2 state=active
+REPORT QUESTS count=2
+QUEST id=Q1 status=active difficulty=4 progress=0/400 pct=0 team=M1,M2,M3 reward=420
+QUEST id=Q2 status=active difficulty=2 progress=0/200 pct=0 team=M4,M1 reward=110
+REPORT QUEST id=Q1 title=BLACKFANG status=active difficulty=4 reward=420 progress=0/400 pct=0 team=M1,M2,M3
+REPORT MEMBERS count=1
+MEMBER id=M3 name=CRU role=dps slot=3 points=0 completed=0 active=1

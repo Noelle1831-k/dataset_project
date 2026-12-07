@@ -1,0 +1,30 @@
+OK INIT party=DAWN capacity=5
+OK REGISTER member=T1 name=TARA role=tank slot=1
+OK REGISTER member=H1 name=HELA role=healer slot=2
+OK REGISTER member=D1 name=DRIX role=dps slot=3
+OK QUEST quest=Q1 difficulty=1 required=100 reward=80
+OK ASSIGN quest=Q1 member=T1 team=1 state=active
+OK ADVANCE quest=Q1 applied=55 progress=55/100 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK ADVANCE quest=Q1 applied=55 progress=100/100 state=done tick=2
+OK QUEST quest=Q2 difficulty=3 required=300 reward=300
+OK ASSIGN quest=Q2 member=T1 team=1 state=active
+OK ASSIGN quest=Q2 member=H1 team=2 state=active
+OK ASSIGN quest=Q2 member=D1 team=3 state=active
+OK ADVANCE quest=Q2 applied=115 progress=115/300 state=active tick=3
+ALERT quest=Q2 threshold=25
+ALERT quest=Q2 threshold=50
+ALERT quest=Q2 threshold=75
+ALERT quest=Q2 threshold=100
+REPORT MEMBERS count=3
+MEMBER id=T1 name=TARA role=tank slot=1 points=80 completed=1 active=1
+MEMBER id=D1 name=DRIX role=dps slot=3 points=0 completed=0 active=1
+MEMBER id=H1 name=HELA role=healer slot=2 points=0 completed=0 active=1
+REPORT SUMMARY party=DAWN capacity=5 members=3 quests=2 active=1 done=1 tick=3
+METRIC completion_bp=5000 mean_progress_bp=6916 median_progress_bp=6916
+METRIC reward_total=80 mean_reward=80 points_total=80
+METRIC roles tank=1 healer=1 dps=1 support=0 journal=13
+BYE

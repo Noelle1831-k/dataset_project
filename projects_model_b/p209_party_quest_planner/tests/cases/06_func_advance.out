@@ -1,0 +1,27 @@
+OK INIT party=EMBER capacity=6
+OK REGISTER member=M1 name=RHEA role=tank slot=1
+OK REGISTER member=M2 name=SOL role=healer slot=2
+OK REGISTER member=M3 name=TYR role=dps slot=3
+OK QUEST quest=Q1 difficulty=3 required=300 reward=200
+OK ASSIGN quest=Q1 member=M1 team=1 state=active
+OK ASSIGN quest=Q1 member=M2 team=2 state=active
+OK ASSIGN quest=Q1 member=M3 team=3 state=active
+OK ADVANCE quest=Q1 applied=105 progress=105/300 state=active tick=1
+ALERT quest=Q1 threshold=25
+ALERT quest=Q1 threshold=50
+ALERT quest=Q1 threshold=75
+ALERT quest=Q1 threshold=100
+OK ADVANCE quest=Q1 applied=105 progress=210/300 state=active tick=2
+OK ADVANCE quest=Q1 applied=105 progress=300/300 state=done tick=3
+OK QUEST quest=Q2 difficulty=2 required=200 reward=90
+OK ASSIGN quest=Q2 member=M1 team=1 state=active
+OK ADVANCE quest=Q2 applied=55 progress=55/200 state=active tick=4
+ALERT quest=Q2 threshold=25
+ALERT quest=Q2 threshold=50
+ALERT quest=Q2 threshold=75
+ALERT quest=Q2 threshold=100
+REPORT QUEST id=Q1 title=CINDERHALL status=done difficulty=3 reward=200 progress=300/300 pct=10000 team=M1,M2,M3
+REPORT MEMBERS count=3
+MEMBER id=M1 name=RHEA role=tank slot=1 points=200 completed=1 active=1
+MEMBER id=M2 name=SOL role=healer slot=2 points=200 completed=1 active=0
+MEMBER id=M3 name=TYR role=dps slot=3 points=200 completed=1 active=0

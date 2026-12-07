@@ -1,0 +1,16 @@
+OK REGISTER id=1 score=10000
+ERR DUP_ID
+ERR BAD_DIST
+OK REGISTER id=2 score=10000
+ERR NOT_FOUND
+ERR BAD_DIST
+OK REGISTER id=3 score=10000
+OK UPDATE id=3 status=CLOSED score=10000
+ERR CLOSED
+ERR CLOSED
+OK UPDATE id=2 status=ACTIVE score=7777
+ROLLBACK ok=2 depth=3
+FILTER count=3
+TRIP id=1 name=Ada route=R1 dist=30 mins=20 budget=300 status=ACTIVE score=10000
+TRIP id=2 name=Bo route=R2 dist=40 mins=30 budget=400 status=ACTIVE score=10000
+TRIP id=3 name=Cy route=R2 dist=50 mins=40 budget=500 status=ACTIVE score=10000

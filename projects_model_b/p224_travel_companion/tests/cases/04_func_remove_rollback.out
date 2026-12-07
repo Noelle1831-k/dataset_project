@@ -1,0 +1,14 @@
+OK REGISTER id=1 score=7714
+OK REGISTER id=2 score=8666
+OK REGISTER id=3 score=9272
+OK REMOVE id=2
+FILTER count=2
+TRIP id=1 name=Ada route=R1 dist=30 mins=20 budget=700 status=ACTIVE score=7714
+TRIP id=3 name=Cy route=R2 dist=90 mins=50 budget=1100 status=ACTIVE score=9272
+ROLLBACK ok=1 depth=3
+FILTER count=3
+TRIP id=1 name=Ada route=R1 dist=30 mins=20 budget=700 status=ACTIVE score=7714
+TRIP id=2 name=Bo route=R1 dist=60 mins=35 budget=900 status=ACTIVE score=8666
+TRIP id=3 name=Cy route=R2 dist=90 mins=50 budget=1100 status=ACTIVE score=9272
+TRIP id=2 name=Bo route=R1 dist=60 mins=35 budget=900 status=ACTIVE score=8666 depth=3
+REPORT count=3 dist_total=180 mins_total=105 budget_total=2700 burned=0 score_mean=8550 score_median=8666 score_p90=8666 score_min=7714 score_max=9272

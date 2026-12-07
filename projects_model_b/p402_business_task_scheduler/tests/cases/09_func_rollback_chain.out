@@ -1,0 +1,12 @@
+OK REGISTER id=r1 status=PENDING
+OK REGISTER id=r2 status=PENDING
+OK UPDATE id=r2 status=ACTIVE progress=50
+OK REGISTER id=r3 status=PENDING
+OK ASSIGN id=r3 owner=ann
+ROLLBACK undone=3 revision=2
+FILTER count=2
+TASK id=r2 owner=ann priority=2 due=2 effort=20 progress=0 status=PENDING
+TASK id=r1 owner=ann priority=1 due=1 effort=15 progress=0 status=PENDING
+ROLLBACK undone=2 revision=0
+FILTER count=0
+LEADERBOARD count=0 tasks=0 pending=0 active=0 done=0 mean=0 median=0 p90=0 outliers=0

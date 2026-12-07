@@ -1,0 +1,24 @@
+OK INIT party=SOLO capacity=2
+OK REGISTER member=M1 name=ONE role=tank slot=1
+OK QUEST quest=Q2 difficulty=1 required=100 reward=100
+OK QUEST quest=Q10 difficulty=1 required=100 reward=100
+OK QUEST quest=Q1 difficulty=1 required=100 reward=100
+OK QUEST quest=Q20 difficulty=1 required=100 reward=100
+OK ASSIGN quest=Q2 member=M1 team=1 state=active
+OK ADVANCE quest=Q2 applied=105 progress=100/100 state=done tick=1
+ALERT quest=Q2 threshold=25
+ALERT quest=Q2 threshold=50
+ALERT quest=Q2 threshold=75
+ALERT quest=Q2 threshold=100
+REPORT QUESTS count=2
+QUEST id=Q1 status=open difficulty=1 progress=0/100 pct=0 team=- reward=100
+QUEST id=Q10 status=open difficulty=1 progress=0/100 pct=0 team=- reward=100
+REPORT QUESTS count=3
+QUEST id=Q1 status=open difficulty=1 progress=0/100 pct=0 team=- reward=100
+QUEST id=Q10 status=open difficulty=1 progress=0/100 pct=0 team=- reward=100
+QUEST id=Q2 status=done difficulty=1 progress=100/100 pct=10000 team=M1 reward=100
+REPORT QUESTS count=2
+QUEST id=Q2 status=done difficulty=1 progress=100/100 pct=10000 team=M1 reward=100
+QUEST id=Q1 status=open difficulty=1 progress=0/100 pct=0 team=- reward=100
+REPORT MEMBERS count=1
+MEMBER id=M1 name=ONE role=tank slot=1 points=100 completed=1 active=0
