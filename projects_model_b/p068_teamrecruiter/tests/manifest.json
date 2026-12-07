@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p068_teamrecruiter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, audit an empty club, sign one athlete, audit again."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end sign, train, shortlist, release, rollback and report."
+    },
+    {
+      "id": "03_func_scout_sign",
+      "tag": "functional",
+      "in_file": "cases/03_func_scout_sign.in",
+      "out_file": "cases/03_func_scout_sign.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every sign validation branch, role filter and duplicate rejection."
+    },
+    {
+      "id": "04_func_training",
+      "tag": "functional",
+      "in_file": "cases/04_func_training.in",
+      "out_file": "cases/04_func_training.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Training cost, score recomputation and capped growth near 99."
+    },
+    {
+      "id": "05_func_release_refund",
+      "tag": "functional",
+      "in_file": "cases/05_func_release_refund.in",
+      "out_file": "cases/05_func_release_refund.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quarter-fee refunds and aggregate changes after releases."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback chain restores the correct budget and roster snapshot."
+    },
+    {
+      "id": "07_func_shortlist_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_shortlist_filters.in",
+      "out_file": "cases/07_func_shortlist_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter combinations, empty result, limits and role-specific scans."
+    },
+    {
+      "id": "08_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_metrics.in",
+      "out_file": "cases/08_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even median, nearest-rank P90, mean score, maximum and elite count."
+    },
+    {
+      "id": "09_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_sort_ties.in",
+      "out_file": "cases/09_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic ID tie-breaks across descending, ascending and lexical sorts."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command budget, roster, training, release and rollback state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty roster metrics, zero budget, zero limit and blank input lines."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Age-bracket and inclusive skill-threshold exact-boundary sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero budget, free signing, negative values and impossible extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-player median/P90, one-slot cap and all-equal synthetic ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the input loop and all following commands are ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and unknown commands continue the loop; valid commands break out."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed pairs, bad types, unknown keys/commands followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors (range, not-found, duplicate, full roster, role, rollback) then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 500+ command scale run with signs, training, releases, filters and rollbacks."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn as an adversarial stress cycle."
+    }
+  ]
+}

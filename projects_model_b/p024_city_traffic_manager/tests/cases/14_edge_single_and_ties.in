@@ -1,0 +1,11 @@
+INIT cap=5 mode=priority
+ADD id=ONE kind=road zone=north flow=1 capacity=3
+FILTER
+FILTER sort=util order=desc
+REPORT
+ADD id=B1 kind=signal zone=east flow=2 capacity=6
+ADD id=A1 kind=transit zone=west flow=4 capacity=12
+FILTER sort=util order=desc
+FILTER sort=id order=asc k=2
+REPORT
+EXIT

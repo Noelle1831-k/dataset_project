@@ -1,0 +1,16 @@
+SIGN id=early name=Early role=WING age=20 skill=50 potential=60 fee=1
+INIT budget=1000 slots=2
+SIGN id=d01 name=Dee role=GUARD age=20 skill=50 potential=60 fee=500
+SIGN id=d02 name=Dot role=WING age=22 skill=55 potential=65 fee=400
+TRAIN id=d01 gain=0
+TRAIN id=missing gain=2
+TRAIN id=d01 gain=99
+ROLLBACK steps=99
+SIGN id=d03 name=Third role=POST age=21 skill=60 potential=70 fee=0
+SIGN id=d01 name=Copy role=POST age=21 skill=60 potential=70 fee=0
+SIGN id=d04 name=BadRole role=COACH age=21 skill=60 potential=70 fee=0
+RELEASE id=missing
+RELEASE id=d02
+TRAIN id=d01 gain=4
+REPORT
+EXIT

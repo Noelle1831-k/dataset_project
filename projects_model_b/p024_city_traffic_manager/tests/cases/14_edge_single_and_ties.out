@@ -1,0 +1,18 @@
+OK INIT cap=5 mode=priority
+OK ADD id=ONE util=3333 level=LOW
+FILTER matched=1 shown=1
+ASSET id=ONE kind=road zone=north flow=1 capacity=3 util=3333
+FILTER matched=1 shown=1
+ASSET id=ONE kind=road zone=north flow=1 capacity=3 util=3333
+REPORT tick=1 cap=5 mode=priority assets=1 flow=1 capacity=3 mean_util=3333 median_util=3333 peak=ONE peak_util=3333 alerts=0 history=1
+OK ADD id=B1 util=3333 level=LOW
+OK ADD id=A1 util=3333 level=LOW
+FILTER matched=3 shown=3
+ASSET id=A1 kind=transit zone=west flow=4 capacity=12 util=3333
+ASSET id=B1 kind=signal zone=east flow=2 capacity=6 util=3333
+ASSET id=ONE kind=road zone=north flow=1 capacity=3 util=3333
+FILTER matched=3 shown=2
+ASSET id=A1 kind=transit zone=west flow=4 capacity=12 util=3333
+ASSET id=B1 kind=signal zone=east flow=2 capacity=6 util=3333
+REPORT tick=3 cap=5 mode=priority assets=3 flow=7 capacity=21 mean_util=3333 median_util=3333 peak=A1 peak_util=3333 alerts=0 history=3
+BYE

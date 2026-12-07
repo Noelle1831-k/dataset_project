@@ -1,0 +1,24 @@
+OK REGISTER id=only
+RESULT count=1
+ROW id=only theme=cuisine duration=60 cost=700 rating_bp=0 slots=3 revenue=0
+RESULT count=1
+ROW id=only theme=cuisine duration=60 cost=700 rating_bp=0 slots=3 revenue=0
+RANK 1 only rating_bp=0 reviews=0
+REPORT count=1 active=1 paused=0 slots=3 capacity=3 cost=700 revenue=0 mean_cost=700 median_cost=700 p90_cost=700 mean_rating_bp=0 outliers=0
+OK REGISTER id=tie1
+OK REGISTER id=tie2
+OK REVIEW id=tie1 rating_bp=40000 reviews=1
+OK REVIEW id=tie2 rating_bp=40000 reviews=1
+RESULT count=3
+ROW id=only theme=cuisine duration=60 cost=700 rating_bp=0 slots=3 revenue=0
+RESULT count=3
+ROW id=tie1 theme=cuisine duration=60 cost=700 rating_bp=40000 slots=3 revenue=0
+ROW id=tie2 theme=cuisine duration=60 cost=700 rating_bp=40000 slots=3 revenue=0
+ROW id=only theme=cuisine duration=60 cost=700 rating_bp=0 slots=3 revenue=0
+RANK 1 tie1 rating_bp=40000 reviews=1
+RANK 2 tie2 rating_bp=40000 reviews=1
+REPORT count=3 active=3 paused=0 slots=9 capacity=9 cost=2100 revenue=0 mean_cost=700 median_cost=700 p90_cost=700 mean_rating_bp=26666 outliers=0
+OK ROLLBACK undone=2 remaining=3
+RESULT count=3
+ROW id=only theme=cuisine duration=60 cost=700 rating_bp=0 slots=3 revenue=0
+ROW id=tie1 theme=cuisine duration=60 cost=700 rating_bp=0 slots=3 revenue=0

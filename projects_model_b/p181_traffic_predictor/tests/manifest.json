@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p181_traffic_predictor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "description": "Blank lines, lowercase command, forecast, report, exit.",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "description": "Register, update, predict, filter, rank, report, undo.",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "03_func_crud_state",
+      "tag": "functional",
+      "description": "Every update field followed by partial rollback.",
+      "in_file": "cases/03_func_crud_state.in",
+      "out_file": "cases/03_func_crud_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "04_func_predict_levels",
+      "tag": "functional",
+      "description": "All five congestion levels at hour 8.",
+      "in_file": "cases/04_func_predict_levels.in",
+      "out_file": "cases/04_func_predict_levels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "05_func_filter_scan",
+      "tag": "functional",
+      "description": "Corridor scan, open-only policy, inclusive bound.",
+      "in_file": "cases/05_func_filter_scan.in",
+      "out_file": "cases/05_func_filter_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "06_func_leaderboard_ties",
+      "tag": "functional",
+      "description": "Delay-descending ranking with id tie-break.",
+      "in_file": "cases/06_func_leaderboard_ties.in",
+      "out_file": "cases/06_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "07_func_report_stats",
+      "tag": "functional",
+      "description": "Even-count median, p90, mean tenths, closed count.",
+      "in_file": "cases/07_func_report_stats.in",
+      "out_file": "cases/07_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "description": "Two-step undo, overshoot undo, then re-register.",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "09_func_cross_state_alerts",
+      "tag": "functional",
+      "description": "Severe forecasts accumulate rollback-aware alerts.",
+      "in_file": "cases/09_func_cross_state_alerts.in",
+      "out_file": "cases/09_func_cross_state_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "10_func_update_volume_effect",
+      "tag": "functional",
+      "description": "Volume and capacity updates alter forecasts.",
+      "in_file": "cases/10_func_update_volume_effect.in",
+      "out_file": "cases/10_func_update_volume_effect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "description": "Queries and rollback against an empty registry.",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "description": "Exact 6000/9000/11000/14000 basis-point boundaries.",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "description": "Zero demand, maximum demand, and rejected extremes.",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "description": "Single segment and identical tie rows.",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "description": "EXIT breaks the loop before trailing commands.",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "description": "Blank-line continues, guarded errors, QUIT break.",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "description": "Arity, type, field, status, duplicate, and range errors recover.",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "description": "Missing ids, closed segment, no history, then recovery.",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "description": "Six hundred deterministic registry/compute commands.",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "description": "Interleaved mutations, queries, and rollback churn.",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000
+    }
+  ]
+}

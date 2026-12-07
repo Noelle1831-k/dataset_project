@@ -1,0 +1,20 @@
+OK REGISTER id=m1
+OK REGISTER id=m2
+OK REGISTER id=m3
+OK REGISTER id=m4
+OK REGISTER id=m5
+OK BOOK id=m5 guests=2 total=2000 left=8
+OK REVIEW id=m5 rating_bp=50000 reviews=1
+OK REVIEW id=m3 rating_bp=20000 reviews=1
+REPORT count=5 active=5 paused=0 slots=48 capacity=49 cost=2050 revenue=2000 mean_cost=410 median_cost=250 p90_cost=700 mean_rating_bp=14000 outliers=1
+OK REGISTER id=m6
+OK UPDATE id=m2
+REPORT count=6 active=5 paused=1 slots=58 capacity=59 cost=3049 revenue=2000 mean_cost=508 median_cost=475 p90_cost=999 mean_rating_bp=11666 outliers=0
+OK ROLLBACK undone=2 remaining=8
+REPORT count=5 active=5 paused=0 slots=48 capacity=49 cost=2050 revenue=2000 mean_cost=410 median_cost=250 p90_cost=700 mean_rating_bp=14000 outliers=1
+RESULT count=5
+ROW id=m5 theme=adventure duration=60 cost=1000 rating_bp=50000 slots=8 revenue=2000
+ROW id=m4 theme=culture duration=60 cost=700 rating_bp=0 slots=10 revenue=0
+ROW id=m3 theme=culture duration=60 cost=250 rating_bp=20000 slots=10 revenue=0
+ROW id=m2 theme=wellness duration=60 cost=100 rating_bp=0 slots=10 revenue=0
+ROW id=m1 theme=wellness duration=60 cost=0 rating_bp=0 slots=10 revenue=0

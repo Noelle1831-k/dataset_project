@@ -1,0 +1,14 @@
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NO_HISTORY
+OK REGISTER id=q corridor=c
+OK UPDATE id=q field=status value=CLOSED
+ERR SEGMENT_CLOSED
+ROLLBACK requested=1 restored=1
+PREDICT id=q hour=8 speed_kph=37 travel_sec=97 delay_sec=25 demand_vph=2700 level=HEAVY alert=0
+OK UPDATE id=q field=capacity value=100
+PREDICT id=q hour=8 speed_kph=5 travel_sec=720 delay_sec=648 demand_vph=2700 level=SEVERE alert=1
+FILTER corridor=c hour=8 max_delay=500 count=0 ids=-
+REPORT hour=8 total=1 open=1 closed=0 alerts=1 mean_delay_tenths=6480 median_delay=648 p90_delay=648 max_delay=648 congested=1
+OK UPDATE id=q field=status value=OPEN
+REPORT hour=8 total=1 open=1 closed=0 alerts=1 mean_delay_tenths=6480 median_delay=648 p90_delay=648 max_delay=648 congested=1

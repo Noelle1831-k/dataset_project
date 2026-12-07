@@ -1,0 +1,654 @@
+INIT cap=140 mode=priority
+ADD id=C000 kind=signal zone=north flow=49 capacity=795
+ADD id=C001 kind=road zone=south flow=619 capacity=865
+UPDATE id=C001 flow=1219 capacity=1145 zone=west
+UPDATE id=C001 flow=918 capacity=519 zone=north
+UPDATE id=C001 flow=1615 capacity=395 zone=east
+REMOVE id=C000
+REMOVE id=C001
+ADD id=C002 kind=signal zone=west flow=554 capacity=653
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C003 kind=transit zone=east flow=1138 capacity=897
+ADD id=C004 kind=signal zone=west flow=127 capacity=527
+UPDATE id=C004 flow=967 capacity=1448 zone=east
+UPDATE id=C003 flow=413 capacity=1210 zone=west
+UPDATE id=C004 flow=424 capacity=571 zone=north
+REMOVE id=C004
+REMOVE id=C003
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C005 kind=transit zone=north flow=490 capacity=1222
+ADD id=C006 kind=signal zone=south flow=680 capacity=646
+UPDATE id=C002 flow=331 capacity=384 zone=south
+UPDATE id=C005 flow=1309 capacity=1281 zone=south
+UPDATE id=C002 flow=1726 capacity=729 zone=west
+REMOVE id=C005
+REMOVE id=C002
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C007 kind=transit zone=east flow=740 capacity=1271
+ADD id=C008 kind=signal zone=west flow=422 capacity=592
+UPDATE id=C007 flow=1032 capacity=500 zone=east
+UPDATE id=C006 flow=447 capacity=1183 zone=north
+UPDATE id=C006 flow=854 capacity=962 zone=north
+REMOVE id=C006
+REMOVE id=C007
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C009 kind=transit zone=north flow=705 capacity=900
+ADD id=C010 kind=signal zone=south flow=1227 capacity=498
+UPDATE id=C009 flow=465 capacity=1140 zone=north
+UPDATE id=C008 flow=1460 capacity=1386 zone=south
+UPDATE id=C009 flow=1781 capacity=1281 zone=south
+REMOVE id=C008
+REMOVE id=C009
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C011 kind=transit zone=east flow=356 capacity=1118
+ADD id=C012 kind=signal zone=west flow=1144 capacity=393
+UPDATE id=C012 flow=1465 capacity=1304 zone=west
+UPDATE id=C011 flow=1637 capacity=250 zone=north
+UPDATE id=C011 flow=247 capacity=400 zone=south
+REMOVE id=C010
+REMOVE id=C012
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C013 kind=transit zone=north flow=434 capacity=580
+ADD id=C014 kind=signal zone=south flow=903 capacity=321
+UPDATE id=C013 flow=299 capacity=900 zone=north
+UPDATE id=C011 flow=43 capacity=1286 zone=west
+UPDATE id=C013 flow=871 capacity=225 zone=east
+REMOVE id=C014
+REMOVE id=C011
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C015 kind=transit zone=east flow=213 capacity=605
+ADD id=C016 kind=signal zone=west flow=1006 capacity=748
+UPDATE id=C013 flow=1606 capacity=1166 zone=west
+UPDATE id=C013 flow=191 capacity=1379 zone=north
+UPDATE id=C015 flow=924 capacity=919 zone=west
+REMOVE id=C016
+REMOVE id=C015
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C017 kind=transit zone=north flow=375 capacity=438
+ADD id=C018 kind=signal zone=south flow=311 capacity=231
+UPDATE id=C018 flow=1183 capacity=867 zone=north
+UPDATE id=C017 flow=27 capacity=1233 zone=west
+UPDATE id=C018 flow=776 capacity=1208 zone=west
+REMOVE id=C018
+REMOVE id=C017
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C019 kind=transit zone=east flow=556 capacity=877
+ADD id=C020 kind=signal zone=west flow=118 capacity=1269
+UPDATE id=C019 flow=1275 capacity=152 zone=south
+UPDATE id=C019 flow=628 capacity=700 zone=south
+UPDATE id=C013 flow=613 capacity=612 zone=east
+REMOVE id=C013
+REMOVE id=C020
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C021 kind=transit zone=north flow=1294 capacity=1111
+ADD id=C022 kind=signal zone=south flow=1236 capacity=289
+UPDATE id=C019 flow=96 capacity=339 zone=south
+UPDATE id=C021 flow=1733 capacity=822 zone=south
+UPDATE id=C019 flow=581 capacity=690 zone=north
+REMOVE id=C019
+REMOVE id=C022
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C023 kind=transit zone=east flow=384 capacity=1256
+ADD id=C024 kind=signal zone=west flow=1126 capacity=957
+UPDATE id=C024 flow=559 capacity=718 zone=west
+UPDATE id=C023 flow=994 capacity=823 zone=west
+UPDATE id=C021 flow=97 capacity=449 zone=north
+REMOVE id=C023
+REMOVE id=C024
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C025 kind=transit zone=north flow=548 capacity=135
+ADD id=C026 kind=signal zone=south flow=1251 capacity=909
+UPDATE id=C026 flow=221 capacity=1285 zone=west
+UPDATE id=C026 flow=968 capacity=1316 zone=south
+UPDATE id=C026 flow=415 capacity=730 zone=west
+REMOVE id=C025
+REMOVE id=C021
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C027 kind=transit zone=east flow=1312 capacity=678
+ADD id=C028 kind=signal zone=west flow=1147 capacity=1086
+UPDATE id=C027 flow=749 capacity=1087 zone=south
+UPDATE id=C027 flow=1753 capacity=645 zone=north
+UPDATE id=C028 flow=1106 capacity=1286 zone=south
+REMOVE id=C028
+REMOVE id=C027
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C029 kind=transit zone=north flow=388 capacity=145
+ADD id=C030 kind=signal zone=south flow=209 capacity=1298
+UPDATE id=C026 flow=737 capacity=415 zone=south
+UPDATE id=C026 flow=1764 capacity=1105 zone=east
+UPDATE id=C030 flow=1208 capacity=768 zone=south
+REMOVE id=C029
+REMOVE id=C026
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C031 kind=transit zone=east flow=262 capacity=530
+ADD id=C032 kind=signal zone=west flow=1144 capacity=974
+UPDATE id=C032 flow=242 capacity=965 zone=west
+UPDATE id=C030 flow=1137 capacity=1300 zone=south
+UPDATE id=C032 flow=453 capacity=960 zone=west
+REMOVE id=C032
+REMOVE id=C031
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C033 kind=transit zone=north flow=466 capacity=754
+ADD id=C034 kind=signal zone=south flow=334 capacity=210
+UPDATE id=C030 flow=1024 capacity=966 zone=north
+UPDATE id=C030 flow=553 capacity=976 zone=west
+UPDATE id=C034 flow=1042 capacity=585 zone=west
+REMOVE id=C030
+REMOVE id=C033
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C035 kind=transit zone=east flow=746 capacity=336
+ADD id=C036 kind=signal zone=west flow=442 capacity=742
+UPDATE id=C036 flow=390 capacity=212 zone=west
+UPDATE id=C035 flow=514 capacity=264 zone=west
+UPDATE id=C034 flow=21 capacity=1093 zone=west
+REMOVE id=C035
+REMOVE id=C034
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C037 kind=transit zone=north flow=1310 capacity=627
+ADD id=C038 kind=signal zone=south flow=495 capacity=865
+UPDATE id=C038 flow=983 capacity=463 zone=north
+UPDATE id=C036 flow=455 capacity=167 zone=west
+UPDATE id=C037 flow=175 capacity=330 zone=west
+REMOVE id=C038
+REMOVE id=C036
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C039 kind=transit zone=east flow=410 capacity=255
+ADD id=C040 kind=signal zone=west flow=1231 capacity=1083
+UPDATE id=C039 flow=34 capacity=125 zone=east
+UPDATE id=C039 flow=788 capacity=1470 zone=south
+UPDATE id=C039 flow=887 capacity=864 zone=south
+REMOVE id=C037
+REMOVE id=C040
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C041 kind=transit zone=north flow=867 capacity=218
+ADD id=C042 kind=signal zone=south flow=10 capacity=823
+UPDATE id=C042 flow=725 capacity=1175 zone=north
+UPDATE id=C041 flow=714 capacity=1149 zone=north
+UPDATE id=C042 flow=528 capacity=1254 zone=north
+REMOVE id=C039
+REMOVE id=C041
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C043 kind=transit zone=east flow=1067 capacity=1281
+ADD id=C044 kind=signal zone=west flow=1299 capacity=520
+UPDATE id=C044 flow=1033 capacity=1465 zone=east
+UPDATE id=C042 flow=1440 capacity=664 zone=west
+UPDATE id=C044 flow=49 capacity=691 zone=south
+REMOVE id=C042
+REMOVE id=C043
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C045 kind=transit zone=north flow=740 capacity=351
+ADD id=C046 kind=signal zone=south flow=243 capacity=93
+UPDATE id=C044 flow=1428 capacity=1145 zone=north
+UPDATE id=C046 flow=515 capacity=1456 zone=east
+UPDATE id=C045 flow=145 capacity=1063 zone=east
+REMOVE id=C046
+REMOVE id=C045
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C047 kind=transit zone=east flow=473 capacity=642
+ADD id=C048 kind=signal zone=west flow=880 capacity=1299
+UPDATE id=C044 flow=824 capacity=913 zone=south
+UPDATE id=C047 flow=490 capacity=874 zone=east
+UPDATE id=C044 flow=1105 capacity=381 zone=east
+REMOVE id=C044
+REMOVE id=C047
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C049 kind=transit zone=north flow=1350 capacity=446
+ADD id=C050 kind=signal zone=south flow=605 capacity=333
+UPDATE id=C049 flow=1374 capacity=785 zone=south
+UPDATE id=C049 flow=48 capacity=1084 zone=north
+UPDATE id=C048 flow=801 capacity=1373 zone=north
+REMOVE id=C050
+REMOVE id=C048
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C051 kind=transit zone=east flow=288 capacity=475
+ADD id=C052 kind=signal zone=west flow=453 capacity=142
+UPDATE id=C051 flow=933 capacity=322 zone=east
+UPDATE id=C049 flow=1206 capacity=1417 zone=north
+UPDATE id=C049 flow=118 capacity=380 zone=north
+REMOVE id=C051
+REMOVE id=C049
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C053 kind=transit zone=north flow=1375 capacity=632
+ADD id=C054 kind=signal zone=south flow=77 capacity=1153
+UPDATE id=C052 flow=1515 capacity=1257 zone=north
+UPDATE id=C054 flow=1339 capacity=370 zone=north
+UPDATE id=C052 flow=1729 capacity=1057 zone=east
+REMOVE id=C052
+REMOVE id=C054
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C055 kind=transit zone=east flow=1250 capacity=549
+ADD id=C056 kind=signal zone=west flow=688 capacity=248
+UPDATE id=C055 flow=1464 capacity=1121 zone=south
+UPDATE id=C053 flow=1370 capacity=1361 zone=north
+UPDATE id=C056 flow=1656 capacity=271 zone=east
+REMOVE id=C053
+REMOVE id=C056
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C057 kind=transit zone=north flow=1285 capacity=1010
+ADD id=C058 kind=signal zone=south flow=1067 capacity=718
+UPDATE id=C055 flow=400 capacity=1431 zone=north
+UPDATE id=C055 flow=1761 capacity=1381 zone=south
+UPDATE id=C058 flow=1136 capacity=164 zone=north
+REMOVE id=C058
+REMOVE id=C057
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C059 kind=transit zone=east flow=935 capacity=739
+ADD id=C060 kind=signal zone=west flow=226 capacity=755
+UPDATE id=C055 flow=876 capacity=1254 zone=north
+UPDATE id=C055 flow=1169 capacity=569 zone=north
+UPDATE id=C055 flow=1765 capacity=1071 zone=south
+REMOVE id=C060
+REMOVE id=C055
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C061 kind=transit zone=north flow=845 capacity=1194
+ADD id=C062 kind=signal zone=south flow=1169 capacity=121
+UPDATE id=C062 flow=1725 capacity=1499 zone=west
+UPDATE id=C059 flow=311 capacity=162 zone=south
+UPDATE id=C061 flow=799 capacity=1241 zone=west
+REMOVE id=C059
+REMOVE id=C061
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C063 kind=transit zone=east flow=1063 capacity=691
+ADD id=C064 kind=signal zone=west flow=979 capacity=540
+UPDATE id=C063 flow=161 capacity=414 zone=north
+UPDATE id=C064 flow=1350 capacity=1446 zone=north
+UPDATE id=C062 flow=1800 capacity=797 zone=west
+REMOVE id=C062
+REMOVE id=C064
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C065 kind=transit zone=north flow=294 capacity=1283
+ADD id=C066 kind=signal zone=south flow=489 capacity=666
+UPDATE id=C063 flow=378 capacity=243 zone=east
+UPDATE id=C066 flow=889 capacity=876 zone=south
+UPDATE id=C065 flow=1336 capacity=601 zone=west
+REMOVE id=C065
+REMOVE id=C063
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C067 kind=transit zone=east flow=775 capacity=1165
+ADD id=C068 kind=signal zone=west flow=980 capacity=858
+UPDATE id=C066 flow=854 capacity=1224 zone=west
+UPDATE id=C068 flow=37 capacity=1386 zone=north
+UPDATE id=C067 flow=699 capacity=117 zone=west
+REMOVE id=C066
+REMOVE id=C068
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C069 kind=transit zone=north flow=216 capacity=1279
+ADD id=C070 kind=signal zone=south flow=769 capacity=302
+UPDATE id=C067 flow=47 capacity=299 zone=east
+UPDATE id=C069 flow=469 capacity=1399 zone=west
+UPDATE id=C067 flow=1618 capacity=259 zone=east
+REMOVE id=C067
+REMOVE id=C069
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C071 kind=transit zone=east flow=5 capacity=574
+ADD id=C072 kind=signal zone=west flow=1036 capacity=609
+UPDATE id=C072 flow=1231 capacity=582 zone=south
+UPDATE id=C071 flow=1683 capacity=165 zone=west
+UPDATE id=C071 flow=1162 capacity=565 zone=west
+REMOVE id=C071
+REMOVE id=C072
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C073 kind=transit zone=north flow=819 capacity=267
+ADD id=C074 kind=signal zone=south flow=1009 capacity=115
+UPDATE id=C070 flow=630 capacity=487 zone=east
+UPDATE id=C070 flow=1620 capacity=380 zone=east
+UPDATE id=C073 flow=115 capacity=197 zone=east
+REMOVE id=C073
+REMOVE id=C074
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C075 kind=transit zone=east flow=254 capacity=828
+ADD id=C076 kind=signal zone=west flow=426 capacity=405
+UPDATE id=C076 flow=469 capacity=336 zone=south
+UPDATE id=C076 flow=809 capacity=899 zone=east
+UPDATE id=C076 flow=1401 capacity=133 zone=north
+REMOVE id=C076
+REMOVE id=C075
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C077 kind=transit zone=north flow=599 capacity=1129
+ADD id=C078 kind=signal zone=south flow=201 capacity=903
+UPDATE id=C077 flow=1580 capacity=272 zone=south
+UPDATE id=C077 flow=1343 capacity=687 zone=north
+UPDATE id=C070 flow=1249 capacity=1442 zone=north
+REMOVE id=C070
+REMOVE id=C077
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C079 kind=transit zone=east flow=695 capacity=250
+ADD id=C080 kind=signal zone=west flow=391 capacity=133
+UPDATE id=C079 flow=768 capacity=887 zone=north
+UPDATE id=C080 flow=663 capacity=905 zone=west
+UPDATE id=C078 flow=649 capacity=288 zone=south
+REMOVE id=C079
+REMOVE id=C078
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C081 kind=transit zone=north flow=1299 capacity=944
+ADD id=C082 kind=signal zone=south flow=137 capacity=1004
+UPDATE id=C082 flow=1620 capacity=1439 zone=north
+UPDATE id=C081 flow=398 capacity=647 zone=east
+UPDATE id=C081 flow=824 capacity=1271 zone=north
+REMOVE id=C081
+REMOVE id=C080
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C083 kind=transit zone=east flow=683 capacity=477
+ADD id=C084 kind=signal zone=west flow=1244 capacity=876
+UPDATE id=C083 flow=167 capacity=1293 zone=north
+UPDATE id=C083 flow=1569 capacity=987 zone=north
+UPDATE id=C084 flow=1781 capacity=645 zone=north
+REMOVE id=C082
+REMOVE id=C084
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C085 kind=transit zone=north flow=866 capacity=359
+ADD id=C086 kind=signal zone=south flow=78 capacity=893
+UPDATE id=C086 flow=537 capacity=1173 zone=south
+UPDATE id=C085 flow=529 capacity=1498 zone=south
+UPDATE id=C085 flow=443 capacity=1204 zone=south
+REMOVE id=C085
+REMOVE id=C086
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C087 kind=transit zone=east flow=206 capacity=988
+ADD id=C088 kind=signal zone=west flow=932 capacity=1159
+UPDATE id=C088 flow=806 capacity=1437 zone=north
+UPDATE id=C088 flow=1695 capacity=1057 zone=east
+UPDATE id=C088 flow=974 capacity=1445 zone=east
+REMOVE id=C087
+REMOVE id=C083
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C089 kind=transit zone=north flow=527 capacity=467
+ADD id=C090 kind=signal zone=south flow=1099 capacity=458
+UPDATE id=C089 flow=1117 capacity=214 zone=west
+UPDATE id=C090 flow=756 capacity=228 zone=east
+UPDATE id=C088 flow=1162 capacity=1322 zone=south
+REMOVE id=C088
+REMOVE id=C089
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C091 kind=transit zone=east flow=1356 capacity=950
+ADD id=C092 kind=signal zone=west flow=701 capacity=357
+UPDATE id=C091 flow=1451 capacity=252 zone=east
+UPDATE id=C092 flow=41 capacity=827 zone=north
+UPDATE id=C092 flow=1261 capacity=715 zone=north
+REMOVE id=C091
+REMOVE id=C092
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C093 kind=transit zone=north flow=136 capacity=1038
+ADD id=C094 kind=signal zone=south flow=201 capacity=117
+UPDATE id=C090 flow=109 capacity=548 zone=west
+UPDATE id=C094 flow=833 capacity=1135 zone=east
+UPDATE id=C094 flow=1547 capacity=164 zone=east
+REMOVE id=C090
+REMOVE id=C093
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C095 kind=transit zone=east flow=1099 capacity=463
+ADD id=C096 kind=signal zone=west flow=1054 capacity=666
+UPDATE id=C094 flow=1478 capacity=272 zone=east
+UPDATE id=C094 flow=813 capacity=1198 zone=east
+UPDATE id=C094 flow=1578 capacity=1233 zone=east
+REMOVE id=C096
+REMOVE id=C095
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C097 kind=transit zone=north flow=215 capacity=825
+ADD id=C098 kind=signal zone=south flow=1044 capacity=742
+UPDATE id=C097 flow=1401 capacity=911 zone=south
+UPDATE id=C097 flow=731 capacity=547 zone=north
+UPDATE id=C094 flow=1320 capacity=460 zone=west
+REMOVE id=C098
+REMOVE id=C094
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C099 kind=transit zone=east flow=0 capacity=762
+ADD id=C100 kind=signal zone=west flow=173 capacity=1198
+UPDATE id=C099 flow=234 capacity=299 zone=south
+UPDATE id=C099 flow=322 capacity=1316 zone=south
+UPDATE id=C097 flow=840 capacity=1096 zone=west
+REMOVE id=C099
+REMOVE id=C100
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C101 kind=transit zone=north flow=1141 capacity=516
+ADD id=C102 kind=signal zone=south flow=1307 capacity=724
+UPDATE id=C102 flow=1075 capacity=291 zone=east
+UPDATE id=C097 flow=1465 capacity=800 zone=east
+UPDATE id=C097 flow=546 capacity=1024 zone=south
+REMOVE id=C101
+REMOVE id=C097
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C103 kind=transit zone=east flow=440 capacity=1132
+ADD id=C104 kind=signal zone=west flow=852 capacity=208
+UPDATE id=C102 flow=767 capacity=548 zone=west
+UPDATE id=C103 flow=442 capacity=1071 zone=north
+UPDATE id=C103 flow=813 capacity=682 zone=north
+REMOVE id=C104
+REMOVE id=C102
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C105 kind=transit zone=north flow=729 capacity=601
+ADD id=C106 kind=signal zone=south flow=233 capacity=740
+UPDATE id=C106 flow=1206 capacity=370 zone=south
+UPDATE id=C106 flow=1489 capacity=461 zone=west
+UPDATE id=C105 flow=1758 capacity=124 zone=north
+REMOVE id=C106
+REMOVE id=C103
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C107 kind=transit zone=east flow=1345 capacity=1222
+ADD id=C108 kind=signal zone=west flow=1087 capacity=279
+UPDATE id=C108 flow=396 capacity=466 zone=east
+UPDATE id=C108 flow=73 capacity=602 zone=east
+UPDATE id=C105 flow=735 capacity=213 zone=east
+REMOVE id=C107
+REMOVE id=C108
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C109 kind=transit zone=north flow=688 capacity=413
+ADD id=C110 kind=signal zone=south flow=468 capacity=1153
+UPDATE id=C110 flow=1335 capacity=270 zone=west
+UPDATE id=C110 flow=266 capacity=718 zone=north
+UPDATE id=C109 flow=1450 capacity=601 zone=north
+REMOVE id=C105
+REMOVE id=C110
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C111 kind=transit zone=east flow=595 capacity=939
+ADD id=C112 kind=signal zone=west flow=656 capacity=505
+UPDATE id=C111 flow=509 capacity=454 zone=north
+UPDATE id=C109 flow=418 capacity=458 zone=north
+UPDATE id=C112 flow=292 capacity=234 zone=south
+REMOVE id=C112
+REMOVE id=C111
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C113 kind=transit zone=north flow=153 capacity=594
+ADD id=C114 kind=signal zone=south flow=129 capacity=767
+UPDATE id=C114 flow=1798 capacity=549 zone=north
+UPDATE id=C114 flow=285 capacity=1050 zone=west
+UPDATE id=C114 flow=52 capacity=1394 zone=north
+REMOVE id=C114
+REMOVE id=C109
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C115 kind=transit zone=east flow=675 capacity=374
+ADD id=C116 kind=signal zone=west flow=649 capacity=1014
+UPDATE id=C116 flow=987 capacity=1187 zone=west
+UPDATE id=C115 flow=793 capacity=827 zone=east
+UPDATE id=C113 flow=873 capacity=777 zone=west
+REMOVE id=C116
+REMOVE id=C115
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C117 kind=transit zone=north flow=704 capacity=1121
+ADD id=C118 kind=signal zone=south flow=729 capacity=598
+UPDATE id=C113 flow=1148 capacity=441 zone=west
+UPDATE id=C118 flow=1702 capacity=1348 zone=east
+UPDATE id=C117 flow=252 capacity=949 zone=east
+REMOVE id=C113
+REMOVE id=C118
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C119 kind=transit zone=east flow=237 capacity=376
+ADD id=C120 kind=signal zone=west flow=308 capacity=496
+UPDATE id=C120 flow=287 capacity=773 zone=east
+UPDATE id=C119 flow=900 capacity=1389 zone=south
+UPDATE id=C119 flow=1314 capacity=1290 zone=south
+REMOVE id=C119
+REMOVE id=C120
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C121 kind=transit zone=north flow=483 capacity=847
+ADD id=C122 kind=signal zone=south flow=939 capacity=998
+UPDATE id=C121 flow=1468 capacity=855 zone=north
+UPDATE id=C121 flow=1403 capacity=1151 zone=east
+UPDATE id=C121 flow=1292 capacity=1414 zone=west
+REMOVE id=C122
+REMOVE id=C121
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C123 kind=transit zone=east flow=1109 capacity=1188
+ADD id=C124 kind=signal zone=west flow=79 capacity=1011
+UPDATE id=C124 flow=1320 capacity=500 zone=south
+UPDATE id=C124 flow=784 capacity=245 zone=east
+UPDATE id=C124 flow=1079 capacity=264 zone=south
+REMOVE id=C123
+REMOVE id=C124
+ROLLBACK n=4
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C125 kind=transit zone=north flow=1263 capacity=814
+ADD id=C126 kind=signal zone=south flow=154 capacity=253
+UPDATE id=C126 flow=302 capacity=748 zone=east
+UPDATE id=C117 flow=1399 capacity=265 zone=east
+UPDATE id=C125 flow=589 capacity=456 zone=south
+REMOVE id=C125
+REMOVE id=C117
+ROLLBACK n=3
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C127 kind=transit zone=east flow=919 capacity=601
+ADD id=C128 kind=signal zone=west flow=1214 capacity=116
+UPDATE id=C128 flow=1687 capacity=508 zone=north
+UPDATE id=C126 flow=1260 capacity=270 zone=south
+UPDATE id=C128 flow=734 capacity=623 zone=south
+REMOVE id=C126
+REMOVE id=C128
+ROLLBACK n=1
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+ADD id=C129 kind=transit zone=north flow=40 capacity=689
+ADD id=C130 kind=signal zone=south flow=1354 capacity=1063
+UPDATE id=C127 flow=1033 capacity=504 zone=west
+UPDATE id=C129 flow=435 capacity=320 zone=east
+UPDATE id=C127 flow=1469 capacity=1231 zone=south
+REMOVE id=C130
+REMOVE id=C129
+ROLLBACK n=2
+FILTER sort=util order=desc k=5 level=CRITICAL
+REPORT
+FILTER k=10 sort=util order=desc
+REPORT
+QUIT

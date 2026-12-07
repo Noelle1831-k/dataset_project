@@ -1,0 +1,11 @@
+REGISTER id=T001 severity=1 confidence=0 source=host category=phish
+REGISTER id=T002 severity=10 confidence=100 source=net category=exfil
+REGISTER id=T003 severity=0 confidence=50 source=log category=anomaly
+REGISTER id=T004 severity=5 confidence=-1 source=log category=anomaly
+UPDATE id=T001 confidence=100
+UPDATE id=T002 severity=1
+FILTER severity>=10
+FILTER confidence<=0
+LEADERBOARD metric=risk top=2
+REPORT
+EXIT

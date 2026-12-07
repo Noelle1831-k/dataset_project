@@ -1,0 +1,9 @@
+INIT cap=8 mode=priority
+ADD id=A1 kind=road zone=east flow=600 capacity=800
+ADD id=A2 kind=signal zone=west flow=200 capacity=500
+UPDATE id=A2 flow=450
+REMOVE id=A1
+ROLLBACK n=2
+FILTER sort=util order=desc
+REPORT
+QUIT

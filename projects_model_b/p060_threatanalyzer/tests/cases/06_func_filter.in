@@ -1,0 +1,9 @@
+REGISTER id=T001 severity=9 confidence=70 source=net category=malware
+REGISTER id=T002 severity=7 confidence=88 source=log category=phish
+REGISTER id=T003 severity=4 confidence=30 source=user category=anomaly
+REGISTER id=T004 severity=8 confidence=90 source=host category=intrusion
+FILTER severity>=7 sort=confidence order=desc
+FILTER severity<8 status=open sort=risk order=asc limit=2
+FILTER source=log category=phish
+FILTER confidence<=70 sort=id order=desc
+EXIT

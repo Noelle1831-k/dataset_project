@@ -1,0 +1,12 @@
+OK REGISTER id=a corridor=c
+OK UPDATE id=a field=volume value=3000
+OK UPDATE id=a field=capacity value=2000
+OK REGISTER id=b corridor=d
+ROLLBACK requested=2 restored=2
+PREDICT id=a hour=8 speed_kph=22 travel_sec=163 delay_sec=103 demand_vph=5400 level=SEVERE alert=1
+REPORT hour=8 total=1 open=1 closed=0 alerts=1 mean_delay_tenths=1030 median_delay=103 p90_delay=103 max_delay=103 congested=0
+ROLLBACK requested=1000 restored=3
+REPORT hour=8 total=0 open=0 closed=0 alerts=0 mean_delay_tenths=0 median_delay=0 p90_delay=0 max_delay=0 congested=0
+OK REGISTER id=a corridor=c
+ROLLBACK requested=0 restored=0
+REPORT hour=8 total=1 open=1 closed=0 alerts=0 mean_delay_tenths=0 median_delay=0 p90_delay=0 max_delay=0 congested=0

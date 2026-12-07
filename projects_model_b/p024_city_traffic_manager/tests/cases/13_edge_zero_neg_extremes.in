@@ -1,0 +1,11 @@
+INIT cap=6 mode=balanced
+ADD id=E0 kind=road zone=north flow=0 capacity=1
+ADD id=E1 kind=signal zone=south flow=1 capacity=1000000
+ADD id=E2 kind=transit zone=east flow=1000000 capacity=1
+ADD id=E3 kind=road zone=west flow=1000000 capacity=1000000
+FILTER sort=util order=asc
+FILTER sort=util order=desc k=1
+REPORT
+ROLLBACK n=1
+REPORT
+EXIT

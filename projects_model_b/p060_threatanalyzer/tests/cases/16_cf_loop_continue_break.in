@@ -1,0 +1,11 @@
+REGISTER id=T001 severity=2 confidence=20 source=net category=malware
+
+BOGUS command
+UPDATE id=T001 confidence=40
+REGISTER id=T002 severity=4 confidence=40 source=log category=phish
+REGISTER id=T002 severity=1 confidence=1 source=net category=malware
+UPDATE id=T003 severity=5
+FILTER severity>=2 sort=risk order=asc limit=3
+ROLLBACK steps=1
+REPORT
+QUIT

@@ -1,0 +1,11 @@
+REGISTER id=T001 severity=9 confidence=0 source=net category=malware
+REGISTER id=T002 severity=8 confidence=99 source=net category=malware
+REGISTER id=T003 severity=10 confidence=0 source=net category=malware
+REGISTER id=T004 severity=8 confidence=100 source=net category=malware
+FILTER confidence>=99
+FILTER severity<=8 sort=risk order=desc
+FILTER severity>8
+FILTER severity>=9 confidence>=100
+FILTER severity=9 confidence=0
+REPORT
+EXIT

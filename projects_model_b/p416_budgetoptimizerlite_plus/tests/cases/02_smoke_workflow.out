@@ -1,0 +1,11 @@
+OK REGISTER id=main income=180000 goal=40000
+OK RECORD id=main seq=1 kind=expense category=rent amount=70000
+OK UPDATE id=main income=180000 goal=60000
+REPORT id=main income=180000 expenses=70000 remaining=110000 savings=60000 goal=60000 progress_bp=10000 utilization_bp=3888 status=goal_met txns=1
+CATEGORY id=main category=rent expenses=70000 count=1
+OK ROLLBACK requested=1 restored=1 revision=4
+REPORT id=main income=180000 expenses=70000 remaining=110000 savings=40000 goal=40000 progress_bp=10000 utilization_bp=3888 status=goal_met txns=1
+CATEGORY id=main category=rent expenses=70000 count=1
+OK REMOVE id=main
+ERR E_NOT_FOUND
+RANK count=0 metric=remaining limit=5

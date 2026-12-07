@@ -1,0 +1,14 @@
+OK ADD id=1 rev=1
+OK ADD id=2 rev=2
+OK ADD id=3 rev=3
+OK UPDATE id=2 rev=4
+OK REMOVE id=3 rev=5
+OK ROLLBACK steps=1 rev=4
+FILTER count=3 total=100
+TASK id=1 pri=4 dur=30 slot=0 status=pending tag=work title=First
+TASK id=3 pri=3 dur=25 slot=300 status=pending tag=study title=Third
+TASK id=2 pri=2 dur=45 slot=100 status=done tag=home title=Second
+PLAN placed=2 unplaced=0 makespan=55
+SLOT start=0 end=30 id=1 pri=4
+SLOT start=30 end=55 id=3 pri=3
+REPORT tasks=3 pending=2 done=1 total=100 mean=33 median=30 p90=45 long=0 load=55 alert=normal

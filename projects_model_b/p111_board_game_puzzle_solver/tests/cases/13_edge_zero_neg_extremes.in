@@ -1,0 +1,14 @@
+INIT rows=3 cols=3 budget=20 goal=0
+ADD id=neg1 x=0 y=0 value=999 cost=5 kind=TRAP
+ADD id=neg2 x=1 y=1 value=1 cost=1 kind=TRAP
+ADD id=pos x=2 y=2 value=1 cost=1 kind=TILE
+PLAY id=neg1
+EVAL
+PLAY id=neg2
+PLAY id=pos
+UNDO
+QUERY sort=points order=asc
+STATS
+UNDO
+EVAL
+QUIT

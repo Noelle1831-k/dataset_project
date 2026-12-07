@@ -1,0 +1,12 @@
+INIT cap=30 mode=balanced
+ADD id=K1 kind=road zone=north flow=100 capacity=1000
+ADD id=K2 kind=road zone=south flow=6000 capacity=10000
+ADD id=K3 kind=signal zone=east flow=7000 capacity=10000
+ADD id=K4 kind=signal zone=west flow=9000 capacity=10000
+ADD id=K5 kind=transit zone=north flow=12000 capacity=10000
+FILTER kind=road zone=north
+FILTER level=MEDIUM
+FILTER min_util=6000 max_util=9000 sort=util order=asc
+FILTER min_util=9001 max_util=20000 k=2
+REPORT
+EXIT

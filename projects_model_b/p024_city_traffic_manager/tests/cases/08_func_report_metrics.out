@@ -1,0 +1,11 @@
+OK INIT cap=20 mode=balanced
+OK ADD id=P1 util=2500 level=LOW
+OK ADD id=P2 util=5000 level=LOW
+OK ADD id=P3 util=3750 level=LOW
+OK ADD id=P4 util=5000 level=LOW
+REPORT tick=4 cap=20 mode=balanced assets=4 flow=6500 capacity=17000 mean_util=4062 median_util=4375 peak=P2 peak_util=5000 alerts=0 history=4
+OK REMOVE id=P2
+REPORT tick=5 cap=20 mode=balanced assets=3 flow=4500 capacity=13000 mean_util=3750 median_util=3750 peak=P4 peak_util=5000 alerts=0 history=5
+OK ADD id=P5 util=9000 level=HIGH
+REPORT tick=6 cap=20 mode=balanced assets=4 flow=13500 capacity=23000 mean_util=5062 median_util=4375 peak=P5 peak_util=9000 alerts=1 history=6
+BYE

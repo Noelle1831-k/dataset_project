@@ -1,0 +1,11 @@
+OK REGISTER id=n1 corridor=north
+OK REGISTER id=n2 corridor=north
+OK REGISTER id=n3 corridor=north
+OK UPDATE id=n3 field=status value=CLOSED
+OK REGISTER id=s1 corridor=south
+FILTER corridor=north hour=8 max_delay=0 count=1 ids=n1
+FILTER corridor=north hour=8 max_delay=834 count=1 ids=n1
+FILTER corridor=north hour=8 max_delay=835 count=2 ids=n1,n2
+FILTER corridor=north hour=8 max_delay=1000 count=2 ids=n1,n2
+FILTER corridor=south hour=8 max_delay=0 count=0 ids=-
+FILTER corridor=west hour=8 max_delay=0 count=0 ids=-

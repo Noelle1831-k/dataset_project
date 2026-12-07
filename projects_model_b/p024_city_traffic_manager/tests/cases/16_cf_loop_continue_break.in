@@ -1,0 +1,15 @@
+INIT cap=10
+
+report
+ADD id=W1 kind=road zone=west flow=4400 capacity=8000
+  
+filter zone=west
+FILTER level=CRITICAL
+
+FILTER k=0 sort=id order=desc
+ADD id=W2 kind=signal zone=west flow=9000 capacity=8000
+FILTER zone=west k=2
+ROLLBACK n=1
+FILTER
+REPORT
+QUIT

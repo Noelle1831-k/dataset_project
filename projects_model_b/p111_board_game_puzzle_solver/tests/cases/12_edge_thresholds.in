@@ -1,0 +1,19 @@
+INIT rows=2 cols=2 budget=5 goal=10
+ADD id=low x=0 y=0 value=1 cost=1 kind=TILE
+ADD id=high x=1 y=1 value=999 cost=200 kind=TILE
+QUERY limit=1000
+PLAY id=low
+EVAL
+ADD id=huge x=2 y=0 value=5 cost=1 kind=TILE
+ADD id=zero x=0 y=0 value=0 cost=1 kind=TILE
+PLAY id=high
+INIT rows=2 cols=2 budget=1 goal=0
+ADD id=c1 x=0 y=0 value=1 cost=1 kind=TILE
+PLAY id=c1
+ADD id=c2 x=0 y=1 value=1 cost=2 kind=TILE
+PLAY id=c2
+INIT rows=2 cols=2 budget=500 goal=100000
+ADD id=goal x=0 y=0 value=999 cost=1 kind=BONUS
+PLAY id=goal
+EVAL
+QUIT

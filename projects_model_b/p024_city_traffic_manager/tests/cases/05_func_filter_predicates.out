@@ -1,0 +1,14 @@
+OK INIT cap=30 mode=balanced
+OK ADD id=K1 util=1000 level=LOW
+OK ADD id=K2 util=6000 level=LOW
+OK ADD id=K3 util=7000 level=MEDIUM
+OK ADD id=K4 util=9000 level=HIGH
+OK ADD id=K5 util=12000 level=CRITICAL
+FILTER matched=1 shown=1
+ASSET id=K1 kind=road zone=north flow=100 capacity=1000 util=1000
+FILTER matched=1 shown=1
+ASSET id=K3 kind=signal zone=east flow=7000 capacity=10000 util=7000
+ERR SYNTAX
+ERR SYNTAX
+REPORT tick=5 cap=30 mode=balanced assets=5 flow=34100 capacity=41000 mean_util=7000 median_util=7000 peak=K5 peak_util=12000 alerts=2 history=5
+BYE

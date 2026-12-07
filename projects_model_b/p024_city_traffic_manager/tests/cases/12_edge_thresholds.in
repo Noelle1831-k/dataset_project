@@ -1,0 +1,20 @@
+INIT cap=12 mode=balanced
+ADD id=H0 kind=road zone=north flow=0 capacity=10000
+ADD id=H1 kind=road zone=north flow=6000 capacity=10000
+ADD id=H2 kind=road zone=north flow=6001 capacity=10000
+ADD id=H3 kind=road zone=north flow=8500 capacity=10000
+ADD id=H4 kind=road zone=north flow=8501 capacity=10000
+ADD id=H5 kind=road zone=north flow=10000 capacity=10000
+ADD id=H6 kind=road zone=north flow=10001 capacity=10000
+FILTER min_util=6000 max_util=6000
+FILTER min_util=6001 max_util=8500
+FILTER min_util=8501 max_util=10000
+FILTER min_util=10001 max_util=20000
+REPORT
+INIT cap=5 mode=priority
+ADD id=T0 kind=signal zone=east flow=7000 capacity=10000
+ADD id=T1 kind=signal zone=east flow=7001 capacity=10000
+ADD id=T2 kind=signal zone=east flow=8500 capacity=10000
+ADD id=T3 kind=signal zone=east flow=8501 capacity=10000
+REPORT
+EXIT

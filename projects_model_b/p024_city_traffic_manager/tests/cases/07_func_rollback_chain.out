@@ -1,0 +1,11 @@
+OK INIT cap=6 mode=priority
+OK ADD id=Q1 util=10000 level=HIGH
+OK UPDATE id=Q1 util=3333 level=LOW
+OK ADD id=Q2 util=5000 level=LOW
+OK REMOVE id=Q1
+OK ROLLBACK n=3 tick=1
+REPORT tick=1 cap=6 mode=priority assets=1 flow=700 capacity=700 mean_util=10000 median_util=10000 peak=Q1 peak_util=10000 alerts=1 history=1
+OK ROLLBACK n=1 tick=0
+FILTER matched=0 shown=0
+ERR ROLLBACK
+BYE

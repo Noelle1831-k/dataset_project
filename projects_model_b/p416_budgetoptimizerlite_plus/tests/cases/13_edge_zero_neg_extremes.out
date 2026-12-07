@@ -1,0 +1,13 @@
+OK REGISTER id=max income=1000000000000 goal=0
+OK RECORD id=max seq=1 kind=expense category=all amount=1000000000000
+ERR E_ARG
+OK REGISTER id=none income=0 goal=0
+OK RECORD id=none seq=2 kind=expense category=tiny amount=1
+REPORT id=max income=1000000000000 expenses=1000000000000 remaining=0 savings=0 goal=0 progress_bp=10000 utilization_bp=10000 status=warning txns=1
+CATEGORY id=max category=all expenses=1000000000000 count=1
+REPORT id=none income=0 expenses=1 remaining=-1 savings=0 goal=0 progress_bp=10000 utilization_bp=0 status=over txns=1
+CATEGORY id=none category=tiny expenses=1 count=1
+ERR E_ARG
+OK UPDATE id=none income=5 goal=0
+REPORT id=none income=5 expenses=1 remaining=4 savings=4 goal=0 progress_bp=10000 utilization_bp=2000 status=ok txns=1
+CATEGORY id=none category=tiny expenses=1 count=1

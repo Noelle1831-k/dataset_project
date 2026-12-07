@@ -1,0 +1,13 @@
+OK REGISTER id=w1 corridor=c1
+OK REGISTER id=w2 corridor=c1
+OK REGISTER id=w3 corridor=c2
+OK UPDATE id=w1 field=volume value=2400
+PREDICT id=w1 hour=8 speed_kph=27 travel_sec=133 delay_sec=73 demand_vph=4320 level=SEVERE alert=1
+FILTER corridor=c1 hour=8 max_delay=200 count=2 ids=w1,w2
+LEADERBOARD hour=8 k=3 count=3 total=3
+RANK rank=1 id=w1 delay_sec=73 level=SEVERE
+RANK rank=2 id=w3 delay_sec=66 level=SEVERE
+RANK rank=3 id=w2 delay_sec=50 level=SEVERE
+REPORT hour=8 total=3 open=3 closed=0 alerts=1 mean_delay_tenths=630 median_delay=66 p90_delay=73 max_delay=73 congested=0
+ROLLBACK requested=1 restored=1
+REPORT hour=8 total=3 open=3 closed=0 alerts=0 mean_delay_tenths=630 median_delay=66 p90_delay=73 max_delay=73 congested=0

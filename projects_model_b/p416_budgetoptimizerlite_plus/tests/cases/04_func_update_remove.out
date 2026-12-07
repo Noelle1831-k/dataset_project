@@ -1,0 +1,13 @@
+OK REGISTER id=one income=90000 goal=20000
+OK REGISTER id=two income=40000 goal=8000
+OK REGISTER id=three income=75000 goal=15000
+OK UPDATE id=one income=110000 goal=25000
+OK UPDATE id=two income=40000 goal=12000
+OK RECORD id=two seq=1 kind=expense category=food amount=5000
+REPORT id=one income=110000 expenses=0 remaining=110000 savings=25000 goal=25000 progress_bp=10000 utilization_bp=0 status=goal_met txns=0
+OK REMOVE id=three
+REPORT id=two income=40000 expenses=5000 remaining=35000 savings=12000 goal=12000 progress_bp=10000 utilization_bp=1250 status=goal_met txns=1
+CATEGORY id=two category=food expenses=5000 count=1
+RANK count=2 metric=remaining limit=2
+RANK rank=1 id=one metric=remaining value=110000
+RANK rank=2 id=two metric=remaining value=35000

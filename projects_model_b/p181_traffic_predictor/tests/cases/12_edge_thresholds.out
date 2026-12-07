@@ -1,0 +1,11 @@
+OK REGISTER id=t1 corridor=c
+OK REGISTER id=t2 corridor=c
+OK REGISTER id=t3 corridor=c
+OK REGISTER id=t4 corridor=c
+PREDICT id=t1 hour=0 speed_kph=60 travel_sec=60 delay_sec=0 demand_vph=6000 level=LIGHT alert=0
+PREDICT id=t2 hour=0 speed_kph=60 travel_sec=60 delay_sec=0 demand_vph=9000 level=MODERATE alert=0
+PREDICT id=t3 hour=0 speed_kph=54 travel_sec=66 delay_sec=6 demand_vph=11000 level=HEAVY alert=0
+PREDICT id=t4 hour=0 speed_kph=42 travel_sec=85 delay_sec=25 demand_vph=14000 level=SEVERE alert=1
+FILTER corridor=c hour=0 max_delay=0 count=2 ids=t1,t2
+FILTER corridor=c hour=0 max_delay=1 count=2 ids=t1,t2
+REPORT hour=0 total=4 open=4 closed=0 alerts=1 mean_delay_tenths=77 median_delay=3 p90_delay=25 max_delay=25 congested=0

@@ -1,0 +1,11 @@
+REGISTER id=T010 severity=7 confidence=0 source=net category=malware
+REGISTER id=T001 severity=7 confidence=0 source=net category=malware
+REGISTER id=T002 severity=7 confidence=0 source=net category=malware
+LEADERBOARD metric=risk top=3
+FILTER sort=risk order=desc limit=2
+FILTER sort=id order=desc
+REMOVE id=T010
+REPORT
+ROLLBACK steps=1
+REPORT
+EXIT

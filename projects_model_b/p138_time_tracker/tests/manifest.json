@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p138_time_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, time, report, rank, and exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-task workflow ending through QUIT after rollback."
+    },
+    {
+      "id": "03_func_register_report",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_report.in",
+      "out_file": "cases/03_func_register_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Entity creation, single reports, summary, and duplicate rejection."
+    },
+    {
+      "id": "04_func_timer_sessions",
+      "tag": "functional",
+      "in_file": "cases/04_func_timer_sessions.in",
+      "out_file": "cases/04_func_timer_sessions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero-length and multi-session timers accumulate exactly."
+    },
+    {
+      "id": "05_func_thresholds",
+      "tag": "functional",
+      "in_file": "cases/05_func_thresholds.in",
+      "out_file": "cases/05_func_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alert comparisons below, at, and above exact thresholds."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshots, partial rollback, clamp-to-history, and empty state."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Actual, session, and id tie-break ordering plus category filters."
+    },
+    {
+      "id": "08_func_category_filter",
+      "tag": "functional",
+      "in_file": "cases/08_func_category_filter.in",
+      "out_file": "cases/08_func_category_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category predicates and top-K slicing on a mixed registry."
+    },
+    {
+      "id": "09_func_remove_restore",
+      "tag": "functional",
+      "in_file": "cases/09_func_remove_restore.in",
+      "out_file": "cases/09_func_remove_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal errors followed by restoration of the prior task."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Running state survives snapshot restoration across commands."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty summaries, and empty leaderboards at EOF."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact below/equal/over sweeps and floor utilization of 10000."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero budget boundary, zero threshold, clock zero, and negatives."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-task limits and equal actual/session id ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase exit is an error, then explicit EXIT short-circuits input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, zero-K break, case sensitivity, and EOF."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, arity, identifier, sign, length, and bound errors."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain/state errors each followed by successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred lines of timers, reports, and leaderboards over 40 tasks."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred lines of interleaved register/start/stop/remove/rollback/query."
+    }
+  ]
+}

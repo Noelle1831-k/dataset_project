@@ -1,0 +1,14 @@
+OK REGISTER id=solo corridor=c
+PREDICT id=solo hour=0 speed_kph=60 travel_sec=60 delay_sec=0 demand_vph=55 level=FREE alert=0
+FILTER corridor=c hour=0 max_delay=0 count=1 ids=solo
+LEADERBOARD hour=0 k=50 count=1 total=1
+RANK rank=1 id=solo delay_sec=0 level=FREE
+REPORT hour=0 total=1 open=1 closed=0 alerts=0 mean_delay_tenths=0 median_delay=0 p90_delay=0 max_delay=0 congested=0
+OK UPDATE id=solo field=volume value=100
+ROLLBACK requested=1 restored=1
+OK REGISTER id=tie corridor=c
+OK REGISTER id=tie2 corridor=c
+LEADERBOARD hour=8 k=50 count=3 total=3
+RANK rank=1 id=tie delay_sec=49 level=SEVERE
+RANK rank=2 id=tie2 delay_sec=49 level=SEVERE
+RANK rank=3 id=solo delay_sec=0 level=FREE

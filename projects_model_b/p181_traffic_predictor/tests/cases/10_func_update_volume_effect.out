@@ -1,0 +1,10 @@
+OK REGISTER id=u corridor=c
+PREDICT id=u hour=8 speed_kph=50 travel_sec=180 delay_sec=0 demand_vph=900 level=FREE alert=0
+OK UPDATE id=u field=volume value=5000
+PREDICT id=u hour=8 speed_kph=16 travel_sec=562 delay_sec=382 demand_vph=9000 level=SEVERE alert=1
+FILTER corridor=c hour=8 max_delay=1000 count=1 ids=u
+OK UPDATE id=u field=capacity value=10000
+PREDICT id=u hour=8 speed_kph=50 travel_sec=180 delay_sec=0 demand_vph=9000 level=MODERATE alert=0
+REPORT hour=8 total=1 open=1 closed=0 alerts=1 mean_delay_tenths=0 median_delay=0 p90_delay=0 max_delay=0 congested=0
+ROLLBACK requested=2 restored=2
+PREDICT id=u hour=8 speed_kph=16 travel_sec=562 delay_sec=382 demand_vph=9000 level=SEVERE alert=1

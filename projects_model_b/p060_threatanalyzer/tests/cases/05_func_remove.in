@@ -1,0 +1,9 @@
+REGISTER id=T001 severity=7 confidence=60 source=net category=malware
+REGISTER id=T002 severity=2 confidence=10 source=log category=phish
+REGISTER id=T003 severity=9 confidence=99 source=host category=exfil
+REMOVE id=T002
+REGISTER id=T002 severity=5 confidence=55 source=user category=anomaly
+REMOVE id=T003
+FILTER sort=id
+LEADERBOARD metric=confidence top=2
+EXIT

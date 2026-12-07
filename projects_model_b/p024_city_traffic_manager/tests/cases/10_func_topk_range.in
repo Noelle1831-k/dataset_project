@@ -1,0 +1,11 @@
+INIT cap=15
+ADD id=L1 kind=road zone=north flow=0 capacity=500
+ADD id=L2 kind=signal zone=south flow=333 capacity=1000
+ADD id=L3 kind=transit zone=east flow=999 capacity=1000
+ADD id=L4 kind=road zone=west flow=2001 capacity=2000
+FILTER sort=util order=desc k=0
+FILTER sort=util order=desc k=1
+FILTER min_util=5000 max_util=9999 sort=id
+FILTER sort=util order=asc k=2
+REPORT
+EXIT

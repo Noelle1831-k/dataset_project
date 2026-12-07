@@ -1,0 +1,24 @@
+OK REGISTER id=near income=100000 goal=50000
+OK RECORD id=near seq=1 kind=expense category=x amount=79999
+OK REGISTER id=warn income=100000 goal=50000
+OK RECORD id=warn seq=2 kind=expense category=x amount=80000
+OK REGISTER id=met income=100000 goal=20000
+OK RECORD id=met seq=3 kind=expense category=x amount=80000
+OK REGISTER id=miss income=100000 goal=20001
+OK RECORD id=miss seq=4 kind=expense category=x amount=80000
+OK REGISTER id=over income=100000 goal=0
+OK RECORD id=over seq=5 kind=expense category=x amount=100001
+OK REGISTER id=zero income=0 goal=100
+OK RECORD id=zero seq=6 kind=expense category=x amount=1
+REPORT id=near income=100000 expenses=79999 remaining=20001 savings=20001 goal=50000 progress_bp=4000 utilization_bp=7999 status=ok txns=1
+CATEGORY id=near category=x expenses=79999 count=1
+REPORT id=warn income=100000 expenses=80000 remaining=20000 savings=20000 goal=50000 progress_bp=4000 utilization_bp=8000 status=warning txns=1
+CATEGORY id=warn category=x expenses=80000 count=1
+REPORT id=met income=100000 expenses=80000 remaining=20000 savings=20000 goal=20000 progress_bp=10000 utilization_bp=8000 status=goal_met txns=1
+CATEGORY id=met category=x expenses=80000 count=1
+REPORT id=miss income=100000 expenses=80000 remaining=20000 savings=20000 goal=20001 progress_bp=9999 utilization_bp=8000 status=warning txns=1
+CATEGORY id=miss category=x expenses=80000 count=1
+REPORT id=over income=100000 expenses=100001 remaining=-1 savings=0 goal=0 progress_bp=10000 utilization_bp=10000 status=over txns=1
+CATEGORY id=over category=x expenses=100001 count=1
+REPORT id=zero income=0 expenses=1 remaining=-1 savings=0 goal=100 progress_bp=0 utilization_bp=0 status=over txns=1
+CATEGORY id=zero category=x expenses=1 count=1

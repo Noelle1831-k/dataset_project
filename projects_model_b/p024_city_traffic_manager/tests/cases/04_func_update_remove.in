@@ -1,0 +1,12 @@
+INIT cap=9
+ADD id=X1 kind=road zone=north flow=300 capacity=500
+ADD id=X2 kind=signal zone=east flow=40 capacity=250
+ADD id=X3 kind=transit zone=south flow=900 capacity=1000
+UPDATE id=X1 flow=450
+UPDATE id=X2 capacity=80
+UPDATE id=X3 zone=west capacity=1200
+FILTER sort=util order=desc
+REMOVE id=X2
+ROLLBACK n=1
+REPORT
+EXIT

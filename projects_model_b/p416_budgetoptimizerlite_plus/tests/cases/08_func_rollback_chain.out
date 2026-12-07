@@ -1,0 +1,10 @@
+OK REGISTER id=chain income=100000 goal=20000
+OK RECORD id=chain seq=1 kind=expense category=a amount=10000
+OK UPDATE id=chain income=100000 goal=40000
+OK RECORD id=chain seq=2 kind=income category=b amount=5000
+OK ROLLBACK requested=2 restored=2 revision=5
+REPORT id=chain income=100000 expenses=10000 remaining=90000 savings=20000 goal=20000 progress_bp=10000 utilization_bp=1000 status=goal_met txns=1
+CATEGORY id=chain category=a expenses=10000 count=1
+OK ROLLBACK requested=9 restored=2 revision=6
+RANK count=0 metric=remaining limit=5
+ERR E_EMPTY

@@ -1,0 +1,8 @@
+OK INIT cap=10 mode=balanced
+OK ADD id=R1 util=3000 level=LOW
+OK ADD id=T1 util=4000 level=LOW
+FILTER matched=2 shown=2
+ASSET id=R1 kind=road zone=north flow=120 capacity=400 util=3000
+ASSET id=T1 kind=transit zone=south flow=80 capacity=200 util=4000
+REPORT tick=2 cap=10 mode=balanced assets=2 flow=200 capacity=600 mean_util=3500 median_util=3500 peak=T1 peak_util=4000 alerts=0 history=2
+BYE

@@ -1,0 +1,11 @@
+INIT cap=6 mode=priority
+ADD id=Q1 kind=road zone=north flow=700 capacity=700
+UPDATE id=Q1 flow=300 capacity=900
+ADD id=Q2 kind=signal zone=east flow=500 capacity=1000
+REMOVE id=Q1
+ROLLBACK n=3
+REPORT
+ROLLBACK n=1
+FILTER
+ROLLBACK n=99
+EXIT

@@ -1,0 +1,21 @@
+OK INIT cap=20 mode=balanced
+OK ADD id=Z9 util=5000 level=LOW
+OK ADD id=Z1 util=5000 level=LOW
+OK ADD id=Z5 util=5000 level=LOW
+OK ADD id=M2 util=2500 level=LOW
+OK ADD id=A0 util=10000 level=HIGH
+FILTER matched=5 shown=5
+ASSET id=A0 kind=signal zone=east flow=1000 capacity=1000 util=10000
+ASSET id=Z1 kind=signal zone=north flow=500 capacity=1000 util=5000
+ASSET id=Z5 kind=transit zone=north flow=500 capacity=1000 util=5000
+ASSET id=Z9 kind=road zone=north flow=500 capacity=1000 util=5000
+ASSET id=M2 kind=road zone=south flow=250 capacity=1000 util=2500
+FILTER matched=5 shown=3
+ASSET id=M2 kind=road zone=south flow=250 capacity=1000 util=2500
+ASSET id=Z1 kind=signal zone=north flow=500 capacity=1000 util=5000
+ASSET id=Z5 kind=transit zone=north flow=500 capacity=1000 util=5000
+FILTER matched=5 shown=2
+ASSET id=Z9 kind=road zone=north flow=500 capacity=1000 util=5000
+ASSET id=Z5 kind=transit zone=north flow=500 capacity=1000 util=5000
+REPORT tick=5 cap=20 mode=balanced assets=5 flow=2750 capacity=5000 mean_util=5500 median_util=5000 peak=A0 peak_util=10000 alerts=1 history=5
+BYE

@@ -1,0 +1,11 @@
+OK REGISTER id=seq income=50000 goal=10000
+OK RECORD id=seq seq=1 kind=expense category=a amount=100
+OK RECORD id=seq seq=2 kind=expense category=b amount=200
+OK RECORD id=seq seq=3 kind=income category=c amount=300
+OK RECORD id=seq seq=4 kind=expense category=d amount=400
+OK ROLLBACK requested=2 restored=2 revision=6
+OK RECORD id=seq seq=3 kind=expense category=e amount=500
+REPORT id=seq income=50000 expenses=800 remaining=49200 savings=10000 goal=10000 progress_bp=10000 utilization_bp=160 status=goal_met txns=3
+CATEGORY id=seq category=a expenses=100 count=1
+CATEGORY id=seq category=b expenses=200 count=1
+CATEGORY id=seq category=e expenses=500 count=1

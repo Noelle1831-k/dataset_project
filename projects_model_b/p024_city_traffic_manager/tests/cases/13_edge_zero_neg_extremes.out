@@ -1,0 +1,16 @@
+OK INIT cap=6 mode=balanced
+OK ADD id=E0 util=0 level=LOW
+OK ADD id=E1 util=0 level=LOW
+OK ADD id=E2 util=10000000000 level=CRITICAL
+OK ADD id=E3 util=10000 level=HIGH
+FILTER matched=4 shown=4
+ASSET id=E0 kind=road zone=north flow=0 capacity=1 util=0
+ASSET id=E1 kind=signal zone=south flow=1 capacity=1000000 util=0
+ASSET id=E3 kind=road zone=west flow=1000000 capacity=1000000 util=10000
+ASSET id=E2 kind=transit zone=east flow=1000000 capacity=1 util=10000000000
+FILTER matched=4 shown=1
+ASSET id=E2 kind=transit zone=east flow=1000000 capacity=1 util=10000000000
+REPORT tick=4 cap=6 mode=balanced assets=4 flow=2000001 capacity=2000002 mean_util=2500002500 median_util=5000 peak=E2 peak_util=10000000000 alerts=2 history=4
+OK ROLLBACK n=1 tick=3
+REPORT tick=3 cap=6 mode=balanced assets=3 flow=1000001 capacity=1000002 mean_util=3333333333 median_util=0 peak=E2 peak_util=10000000000 alerts=1 history=3
+BYE

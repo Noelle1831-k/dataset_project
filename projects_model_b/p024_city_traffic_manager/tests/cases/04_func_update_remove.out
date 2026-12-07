@@ -1,0 +1,15 @@
+OK INIT cap=9 mode=balanced
+OK ADD id=X1 util=6000 level=LOW
+OK ADD id=X2 util=1600 level=LOW
+OK ADD id=X3 util=9000 level=HIGH
+OK UPDATE id=X1 util=9000 level=HIGH
+OK UPDATE id=X2 util=5000 level=LOW
+OK UPDATE id=X3 util=7500 level=MEDIUM
+FILTER matched=3 shown=3
+ASSET id=X1 kind=road zone=north flow=450 capacity=500 util=9000
+ASSET id=X3 kind=transit zone=west flow=900 capacity=1200 util=7500
+ASSET id=X2 kind=signal zone=east flow=40 capacity=80 util=5000
+OK REMOVE id=X2
+OK ROLLBACK n=1 tick=6
+REPORT tick=6 cap=9 mode=balanced assets=3 flow=1390 capacity=1780 mean_util=7166 median_util=7500 peak=X1 peak_util=9000 alerts=1 history=6
+BYE

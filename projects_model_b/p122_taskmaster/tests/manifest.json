@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p122_taskmaster",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create one task and query report/filter basics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, complete, filter, schedule, and report in one session."
+    },
+    {
+      "id": "03_func_add_filter",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_filter.in",
+      "out_file": "cases/03_func_add_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise tag, priority, and duration filters."
+    },
+    {
+      "id": "04_func_update_state",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_state.in",
+      "out_file": "cases/04_func_update_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Apply multi-field updates and status transitions."
+    },
+    {
+      "id": "05_func_remove_lookup",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_lookup.in",
+      "out_file": "cases/05_func_remove_lookup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove an indexed task and recover from a stale lookup."
+    },
+    {
+      "id": "06_func_schedule_priority",
+      "tag": "functional",
+      "in_file": "cases/06_func_schedule_priority.in",
+      "out_file": "cases/06_func_schedule_priority.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Priority-first greedy scheduling with deterministic starts."
+    },
+    {
+      "id": "07_func_schedule_fit",
+      "tag": "functional",
+      "in_file": "cases/07_func_schedule_fit.in",
+      "out_file": "cases/07_func_schedule_fit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Gap fitting and unplaced-task accounting."
+    },
+    {
+      "id": "08_func_report_math",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_math.in",
+      "out_file": "cases/08_func_report_math.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd-count mean, median, p90, and long-task rollup."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback one update, then the full mutation chain."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Restore a removal and reuse state across all query types."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All read commands and rollback on an empty repository."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep the 120-minute long threshold and exact filter bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject zero, negative, and out-of-range values, then recover."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-task and exact multi-key tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exit immediately after a valid command."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid lines are skipped while valid work continues."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed key/value syntax, duplicates, and unknown keys."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by a valid recovery sequence."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "Six-hundred-command mixed workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 5000,
+      "description": "Interleaved create/update/remove/rollback/query churn."
+    }
+  ]
+}

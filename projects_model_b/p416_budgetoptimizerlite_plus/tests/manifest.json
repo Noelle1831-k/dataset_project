@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p416_budgetoptimizerlite_plus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one plan, post entries, and inspect the report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise create, mutate, report, rollback, remove, and quit."
+    },
+    {
+      "id": "03_func_register_record",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_record.in",
+      "out_file": "cases/03_func_register_record.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Base income plus ledger income and expenses feed the report."
+    },
+    {
+      "id": "04_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_remove.in",
+      "out_file": "cases/04_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update one and both budget fields, then remove a plan."
+    },
+    {
+      "id": "05_func_report_categories",
+      "tag": "functional",
+      "in_file": "cases/05_func_report_categories.in",
+      "out_file": "cases/05_func_report_categories.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Category aggregation is sorted and expense-only."
+    },
+    {
+      "id": "06_func_rank_metrics",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_metrics.in",
+      "out_file": "cases/06_func_rank_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rankings over every supported metric with mixed plans."
+    },
+    {
+      "id": "07_func_rank_order_range",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_order_range.in",
+      "out_file": "cases/07_func_rank_order_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ascending order and inclusive min/max range predicates."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshot restore and clamping of oversized rollback."
+    },
+    {
+      "id": "09_func_rollback_sequence",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_sequence.in",
+      "out_file": "cases/09_func_rollback_sequence.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback also restores the next record sequence counter."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Income updates combine with later entries and savings metrics."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty state, blank input, zero budget, and missing rollback history."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact warning, goal, over-budget, and zero-income thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum cents, zero updates, negative remaining, and negative range."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie-breaking, single-plan limits, and invalid rank filters."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid early-exit forms recover before a valid QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guard failures and valid commands inside the line loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys, bad numbers, and valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery and snapshot rollback."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Eight plans with six hundred ledger entries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved CRUD, rollback, rank, and error churn."
+    }
+  ]
+}

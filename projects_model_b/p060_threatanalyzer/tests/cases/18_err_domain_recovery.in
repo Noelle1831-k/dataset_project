@@ -1,0 +1,12 @@
+REGISTER id=T001 severity=8 confidence=80 source=net category=malware
+REMOVE id=T002
+ROLLBACK steps=1
+UPDATE id=T001 status=closed
+UPDATE id=T001 severity=3
+ROLLBACK steps=9
+UPDATE id=T001 severity=3
+REGISTER id=T001 severity=1 confidence=1 source=net category=malware
+ROLLBACK steps=2
+FILTER sort=id
+REPORT
+EXIT

@@ -1,0 +1,14 @@
+OK INIT cap=15 mode=balanced
+OK ADD id=L1 util=0 level=LOW
+OK ADD id=L2 util=3330 level=LOW
+OK ADD id=L3 util=9990 level=HIGH
+OK ADD id=L4 util=10005 level=CRITICAL
+FILTER matched=4 shown=0
+FILTER matched=4 shown=1
+ASSET id=L4 kind=road zone=west flow=2001 capacity=2000 util=10005
+ERR SYNTAX
+FILTER matched=4 shown=2
+ASSET id=L1 kind=road zone=north flow=0 capacity=500 util=0
+ASSET id=L2 kind=signal zone=south flow=333 capacity=1000 util=3330
+REPORT tick=4 cap=15 mode=balanced assets=4 flow=3333 capacity=4500 mean_util=5831 median_util=6660 peak=L4 peak_util=10005 alerts=2 history=4
+BYE

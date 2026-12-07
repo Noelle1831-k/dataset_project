@@ -1,0 +1,16 @@
+OK INIT cap=2 mode=balanced
+OK ADD id=A1 util=2500 level=LOW
+OK ADD id=A2 util=5000 level=LOW
+ERR CAPACITY
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR ROLLBACK
+OK ROLLBACK n=1 tick=1
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK UPDATE id=A1 util=5000 level=LOW
+FILTER matched=1 shown=1
+ASSET id=A1 kind=road zone=north flow=150 capacity=300 util=5000
+REPORT tick=2 cap=2 mode=balanced assets=1 flow=150 capacity=300 mean_util=5000 median_util=5000 peak=A1 peak_util=5000 alerts=0 history=2
+BYE

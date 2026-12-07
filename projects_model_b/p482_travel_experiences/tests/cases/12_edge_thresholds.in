@@ -1,0 +1,20 @@
+REGISTER id=t0 name=Zero_Cost theme=nature duration=1 cost=0 region=R0 slots=0
+REGISTER id=t1 name=Max_Cost theme=nature duration=100000 cost=10000000 region=R1 slots=10000
+REGISTER id=t2 name=Over_Cost theme=nature duration=10 cost=10000001 region=R2 slots=1
+REGISTER id=t3 name=Over_Duration theme=nature duration=100001 cost=10 region=R3 slots=1
+REGISTER id=t4 name=Over_Slots theme=nature duration=10 cost=10 region=R4 slots=10001
+BOOK id=t0 guests=1
+BOOK id=t1 guests=20
+BOOK id=t1 guests=21
+BOOK id=t1 guests=0
+UPDATE id=t1 cost=10000000 duration=100000 slots=10000
+UPDATE id=t1 cost=10000001
+UPDATE id=t1 slots=10000
+UPDATE id=t1 slots=10001
+FILTER limit=100 sort=cost order=asc
+FILTER limit=101
+LEADERBOARD k=50
+LEADERBOARD k=51
+ROLLBACK n=100
+ROLLBACK n=0
+REPORT

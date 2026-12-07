@@ -1,0 +1,15 @@
+INIT cap=2 mode=balanced
+ADD id=A1 kind=road zone=north flow=50 capacity=200
+ADD id=A2 kind=signal zone=south flow=100 capacity=200
+ADD id=A3 kind=transit zone=east flow=1 capacity=1
+ADD id=A1 kind=road zone=east flow=1 capacity=1
+UPDATE id=GHOST flow=12
+REMOVE id=GHOST
+ROLLBACK n=4
+ROLLBACK n=1
+REMOVE id=A2
+REMOVE id=A2
+UPDATE id=A1 flow=150 capacity=300
+FILTER sort=util order=desc
+REPORT
+EXIT

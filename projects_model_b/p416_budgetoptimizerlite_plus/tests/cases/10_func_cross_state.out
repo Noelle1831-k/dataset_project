@@ -1,0 +1,14 @@
+OK REGISTER id=mix income=100000 goal=50000
+OK RECORD id=mix seq=1 kind=expense category=food amount=20000
+OK RECORD id=mix seq=2 kind=income category=bonus amount=30000
+OK UPDATE id=mix income=150000 goal=60000
+OK RECORD id=mix seq=3 kind=expense category=travel amount=40000
+REPORT id=mix income=180000 expenses=60000 remaining=120000 savings=60000 goal=60000 progress_bp=10000 utilization_bp=3333 status=goal_met txns=3
+CATEGORY id=mix category=food expenses=20000 count=1
+CATEGORY id=mix category=travel expenses=40000 count=1
+OK UPDATE id=mix income=150000 goal=0
+REPORT id=mix income=180000 expenses=60000 remaining=120000 savings=120000 goal=0 progress_bp=10000 utilization_bp=3333 status=ok txns=3
+CATEGORY id=mix category=food expenses=20000 count=1
+CATEGORY id=mix category=travel expenses=40000 count=1
+RANK count=1 metric=savings limit=1
+RANK rank=1 id=mix metric=savings value=120000

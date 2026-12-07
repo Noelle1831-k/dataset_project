@@ -1,0 +1,17 @@
+OK INIT rows=3 cols=3 budget=3 goal=20
+OK ADD id=a x=0 y=0 value=8 cost=2 kind=TILE points=8 status=STAGED
+OK ADD id=b x=0 y=1 value=9 cost=2 kind=TILE points=9 status=STAGED
+OK PLAY id=a tick=1 score=8 budget_remaining=1
+ERR BUDGET
+OK ADD id=c x=0 y=0 value=10 cost=2 kind=TILE points=10 status=STAGED
+ERR OCCUPIED
+OK ADD id=d x=0 y=1 value=9 cost=1 kind=TILE points=9 status=STAGED
+OK PLAY id=d tick=2 score=17 budget_remaining=0
+OK EVAL score=17 coverage_bp=2222 progress_bp=8500 budget_used=3 moves=2 goal_met=0
+OK UNDO id=d tick=1 score=8 budget_remaining=1
+ERR BUDGET
+OK ADD id=e x=0 y=2 value=10 cost=1 kind=TILE points=10 status=STAGED
+OK PLAY id=e tick=2 score=18 budget_remaining=0
+RESULT count=2
+PIECE id=a x=0 y=0 value=8 cost=2 kind=TILE status=PLAYED points=8
+PIECE id=e x=0 y=2 value=10 cost=1 kind=TILE status=PLAYED points=10

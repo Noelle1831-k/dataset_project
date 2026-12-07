@@ -1,0 +1,20 @@
+OK INIT cap=12 mode=balanced
+OK ADD id=A000 util=1666 level=LOW
+OK ADD id=A001 util=4675 level=LOW
+OK ADD id=A002 util=6480 level=MEDIUM
+OK ADD id=A003 util=7683 level=MEDIUM
+OK ADD id=A004 util=8542 level=HIGH
+OK ADD id=A005 util=24500 level=CRITICAL
+OK ADD id=A006 util=21800 level=CRITICAL
+OK ADD id=A007 util=20180 level=CRITICAL
+OK ADD id=A008 util=19100 level=CRITICAL
+FILTER matched=3 shown=3
+ASSET id=A002 kind=transit zone=east flow=324 capacity=500 util=6480
+ASSET id=A005 kind=transit zone=south flow=735 capacity=300 util=24500
+ASSET id=A008 kind=transit zone=north flow=1146 capacity=600 util=19100
+FILTER matched=3 shown=3
+ASSET id=A000 kind=road zone=north flow=50 capacity=300 util=1666
+ASSET id=A004 kind=signal zone=north flow=598 capacity=700 util=8542
+ASSET id=A008 kind=transit zone=north flow=1146 capacity=600 util=19100
+REPORT tick=9 cap=12 mode=balanced assets=9 flow=5382 capacity=4300 mean_util=12736 median_util=8542 peak=A005 peak_util=24500 alerts=5 history=9
+BYE

@@ -1,0 +1,24 @@
+BOGUS
+ADD A1
+INIT cap=abc
+INIT cap=0
+ADD id=X kind=road zone=north flow=1 capacity=0
+ADD id=X kind=road zone=north flow=-1 capacity=10
+ADD id=X kind=road zone=north flow=1.5 capacity=10
+ADD id=X kind=road zone=north flow=1 capacity=10 extra=9
+ADD id=X kind=road zone=north flow=1 flow=2 capacity=10
+ADD id=X kind=ferry zone=north flow=1 capacity=10
+ADD id=X kind=road zone=center flow=1 capacity=10
+ADD id=!bad kind=road zone=north flow=1 capacity=10
+UPDATE id=X
+REMOVE id=
+FILTER min_util=abc
+FILTER sort=bogus
+FILTER min_util=90 max_util=10
+REPORT junk=1
+ROLLBACK n=0
+INIT cap=5
+ADD id=OK kind=road zone=east flow=100 capacity=200
+FILTER
+REPORT
+EXIT

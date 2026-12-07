@@ -1,0 +1,12 @@
+OK INIT cap=3 mode=priority
+OK ADD id=M1 util=7001 level=MEDIUM
+OK ADD id=M2 util=7000 level=MEDIUM
+OK ADD id=M3 util=8500 level=MEDIUM
+REPORT tick=3 cap=3 mode=priority assets=3 flow=22501 capacity=30000 mean_util=7500 median_util=7001 peak=M3 peak_util=8500 alerts=2 history=3
+ERR CAPACITY
+OK REMOVE id=M2
+OK INIT cap=3 mode=balanced
+OK ADD id=B1 util=8501 level=HIGH
+OK ADD id=B2 util=8500 level=MEDIUM
+REPORT tick=2 cap=3 mode=balanced assets=2 flow=17001 capacity=20000 mean_util=8500 median_util=8500 peak=B1 peak_util=8501 alerts=1 history=2
+BYE

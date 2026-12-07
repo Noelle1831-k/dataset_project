@@ -1,0 +1,11 @@
+OK INIT cap=8 mode=priority
+OK ADD id=A1 util=7500 level=MEDIUM
+OK ADD id=A2 util=4000 level=LOW
+OK UPDATE id=A2 util=9000 level=HIGH
+OK REMOVE id=A1
+OK ROLLBACK n=2 tick=2
+FILTER matched=2 shown=2
+ASSET id=A1 kind=road zone=east flow=600 capacity=800 util=7500
+ASSET id=A2 kind=signal zone=west flow=200 capacity=500 util=4000
+REPORT tick=2 cap=8 mode=priority assets=2 flow=800 capacity=1300 mean_util=5750 median_util=5750 peak=A1 peak_util=7500 alerts=1 history=2
+BYE

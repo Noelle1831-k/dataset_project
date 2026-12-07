@@ -1,0 +1,10 @@
+REGISTER id=T001 severity=6 confidence=60 source=net category=malware
+REGISTER id=T002 severity=5 confidence=50 source=net category=malware
+UPDATE id=T001 severity=9
+REMOVE id=T002
+ROLLBACK steps=2
+REPORT
+ROLLBACK steps=1
+REGISTER id=T003 severity=7 confidence=77 source=host category=intrusion
+FILTER sort=id
+EXIT

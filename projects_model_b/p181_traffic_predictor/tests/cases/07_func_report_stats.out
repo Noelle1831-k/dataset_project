@@ -1,0 +1,14 @@
+OK REGISTER id=r1 corridor=c
+OK REGISTER id=r2 corridor=c
+OK REGISTER id=r3 corridor=c
+OK REGISTER id=r4 corridor=c
+OK REGISTER id=r5 corridor=c
+OK UPDATE id=r5 field=status value=CLOSED
+REPORT hour=8 total=5 open=4 closed=1 alerts=0 mean_delay_tenths=735 median_delay=73 p90_delay=147 max_delay=147 congested=0
+FILTER corridor=c hour=8 max_delay=1000 count=4 ids=r1,r2,r3,r4
+LEADERBOARD hour=8 k=10 count=4 total=4
+RANK rank=1 id=r4 delay_sec=147 level=SEVERE
+RANK rank=2 id=r3 delay_sec=98 level=SEVERE
+RANK rank=3 id=r2 delay_sec=49 level=SEVERE
+RANK rank=4 id=r1 delay_sec=0 level=FREE
+REPORT hour=0 total=5 open=4 closed=1 alerts=0 mean_delay_tenths=0 median_delay=0 p90_delay=0 max_delay=0 congested=0

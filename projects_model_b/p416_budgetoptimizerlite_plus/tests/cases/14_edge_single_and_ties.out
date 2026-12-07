@@ -1,0 +1,21 @@
+OK REGISTER id=zeta income=100000 goal=20000
+OK RECORD id=zeta seq=1 kind=expense category=t amount=20000
+OK REGISTER id=alpha income=100000 goal=20000
+OK RECORD id=alpha seq=2 kind=expense category=t amount=20000
+OK REGISTER id=mike income=100000 goal=20000
+OK RECORD id=mike seq=3 kind=expense category=t amount=20000
+OK REGISTER id=delta income=100000 goal=20000
+OK RECORD id=delta seq=4 kind=expense category=t amount=30000
+RANK count=2 metric=remaining limit=2
+RANK rank=1 id=alpha metric=remaining value=80000
+RANK rank=2 id=mike metric=remaining value=80000
+RANK count=4 metric=expenses limit=10
+RANK rank=1 id=alpha metric=expenses value=20000
+RANK rank=2 id=mike metric=expenses value=20000
+RANK rank=3 id=zeta metric=expenses value=20000
+RANK rank=4 id=delta metric=expenses value=30000
+ERR E_ARG
+ERR E_ARG
+ERR E_ARG
+REPORT id=delta income=100000 expenses=30000 remaining=70000 savings=20000 goal=20000 progress_bp=10000 utilization_bp=3000 status=goal_met txns=1
+CATEGORY id=delta category=t expenses=30000 count=1

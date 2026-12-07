@@ -1,0 +1,21 @@
+OK REGISTER id=p1
+OK REGISTER id=p2
+OK REGISTER id=p3
+OK BOOK id=p1 guests=2 total=2400 left=4
+OK BOOK id=p1 guests=3 total=3600 left=1
+OK BOOK id=p2 guests=1 total=1500 left=5
+OK REVIEW id=p1 rating_bp=50000 reviews=1
+OK UPDATE id=p2
+OK BOOK id=p2 guests=2 total=2000 left=3
+RESULT count=3
+ROW id=p1 theme=cuisine duration=45 cost=1200 rating_bp=50000 slots=1 revenue=6000
+ROW id=p2 theme=cuisine duration=45 cost=1000 rating_bp=0 slots=3 revenue=3500
+ROW id=p3 theme=nature duration=45 cost=700 rating_bp=0 slots=5 revenue=0
+REPORT count=3 active=3 paused=0 slots=9 capacity=13 cost=2900 revenue=9500 mean_cost=966 median_cost=1000 p90_cost=1000 mean_rating_bp=16666 outliers=0
+OK ROLLBACK undone=2 remaining=7
+RESULT count=3
+ROW id=p1 theme=cuisine duration=45 cost=1200 rating_bp=50000 slots=1 revenue=6000
+ROW id=p2 theme=cuisine duration=45 cost=1500 rating_bp=0 slots=5 revenue=1500
+ROW id=p3 theme=nature duration=45 cost=700 rating_bp=0 slots=5 revenue=0
+OK BOOK id=p3 guests=4 total=2800 left=1
+REPORT count=3 active=3 paused=0 slots=7 capacity=11 cost=3400 revenue=10300 mean_cost=1133 median_cost=1200 p90_cost=1200 mean_rating_bp=16666 outliers=0

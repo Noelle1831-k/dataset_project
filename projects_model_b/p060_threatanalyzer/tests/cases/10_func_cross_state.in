@@ -1,0 +1,11 @@
+REGISTER id=T001 severity=8 confidence=88 source=net category=malware
+REGISTER id=T002 severity=3 confidence=40 source=log category=anomaly
+UPDATE id=T001 status=triage
+REMOVE id=T002
+FILTER status=open sort=risk
+ROLLBACK steps=2
+FILTER severity>=8 sort=confidence order=desc
+REMOVE id=T001
+LEADERBOARD metric=severity top=2
+REPORT
+EXIT

@@ -1,0 +1,15 @@
+REGISTER id=only name=Only_One theme=cuisine duration=60 cost=700 region=R1 slots=3
+FILTER limit=1
+FILTER sort=cost order=desc limit=1
+LEADERBOARD k=1
+REPORT
+REGISTER id=tie1 name=Tie_One theme=cuisine duration=60 cost=700 region=R2 slots=3
+REGISTER id=tie2 name=Tie_Two theme=cuisine duration=60 cost=700 region=R3 slots=3
+REVIEW id=tie1 rating=4
+REVIEW id=tie2 rating=4
+FILTER sort=cost order=desc limit=1
+FILTER sort=rating order=desc
+LEADERBOARD k=2
+REPORT
+ROLLBACK n=2
+FILTER sort=id order=asc limit=2

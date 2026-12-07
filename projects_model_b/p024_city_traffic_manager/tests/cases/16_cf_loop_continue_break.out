@@ -1,0 +1,16 @@
+OK INIT cap=10 mode=balanced
+REPORT tick=0 cap=10 mode=balanced assets=0 flow=0 capacity=0 mean_util=0 median_util=0 peak=NONE peak_util=0 alerts=0 history=0
+OK ADD id=W1 util=5500 level=LOW
+FILTER matched=1 shown=1
+ASSET id=W1 kind=road zone=west flow=4400 capacity=8000 util=5500
+FILTER matched=0 shown=0
+FILTER matched=1 shown=0
+OK ADD id=W2 util=11250 level=CRITICAL
+FILTER matched=2 shown=2
+ASSET id=W1 kind=road zone=west flow=4400 capacity=8000 util=5500
+ASSET id=W2 kind=signal zone=west flow=9000 capacity=8000 util=11250
+OK ROLLBACK n=1 tick=1
+FILTER matched=1 shown=1
+ASSET id=W1 kind=road zone=west flow=4400 capacity=8000 util=5500
+REPORT tick=1 cap=10 mode=balanced assets=1 flow=4400 capacity=8000 mean_util=5500 median_util=5500 peak=W1 peak_util=5500 alerts=0 history=1
+BYE

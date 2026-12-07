@@ -1,0 +1,18 @@
+BOGUS
+INIT
+INIT rows=2 cols=2 budget=5
+INIT rows=2 cols=2 budget=5 goal=1 extra=3
+INIT rows=two cols=2 budget=5 goal=1
+INIT rows=1 cols=2 budget=5 goal=1
+ADD id=a id=b x=0 y=0 value=1 cost=1 kind=TILE
+ADD id=a x=0 y=0 value=1 cost=1 kind=TILE extra=1
+ADD id=a x=0 y=0 value=1 cost=1 kind=NOPE
+PLAY
+PLAY id=a extra=1
+QUERY sort=bogus
+QUERY order=up
+INIT rows=2 cols=2 budget=5 goal=1
+ADD id=ok x=0 y=0 value=1 cost=1 kind=TILE
+PLAY id=ok
+EVAL
+QUIT

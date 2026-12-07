@@ -1,0 +1,12 @@
+OK REGISTER id=s1 corridor=c
+OK REGISTER id=s2 corridor=c
+OK UPDATE id=s1 field=capacity value=4000
+OK UPDATE id=s1 field=freeflow value=80
+OK UPDATE id=s1 field=volume value=3600
+OK UPDATE id=s2 field=status value=CLOSED
+PREDICT id=s1 hour=12 speed_kph=80 travel_sec=45 delay_sec=0 demand_vph=3960 level=MODERATE alert=0
+FILTER corridor=c hour=12 max_delay=1000 count=1 ids=s1
+ROLLBACK requested=3 restored=3
+PREDICT id=s1 hour=12 speed_kph=60 travel_sec=60 delay_sec=0 demand_vph=1100 level=FREE alert=0
+OK UPDATE id=s2 field=status value=OPEN
+REPORT hour=12 total=2 open=2 closed=0 alerts=0 mean_delay_tenths=0 median_delay=0 p90_delay=0 max_delay=0 congested=0

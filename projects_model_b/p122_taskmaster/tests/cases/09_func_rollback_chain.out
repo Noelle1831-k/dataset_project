@@ -1,0 +1,11 @@
+OK ADD id=1 rev=1
+OK ADD id=2 rev=2
+OK UPDATE id=2 rev=3
+OK ROLLBACK steps=1 rev=2
+FILTER count=2 total=30
+TASK id=2 pri=2 dur=20 slot=20 status=pending tag=work title=B
+TASK id=1 pri=1 dur=10 slot=0 status=pending tag=home title=A
+OK ROLLBACK steps=2 rev=0
+FILTER count=0 total=0
+OK ADD id=1 rev=1
+REPORT tasks=1 pending=1 done=0 total=30 mean=30 median=30 p90=30 long=0 load=30 alert=normal

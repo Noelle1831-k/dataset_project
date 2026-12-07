@@ -1,0 +1,23 @@
+OK REGISTER id=r1
+OK REGISTER id=r2
+OK REGISTER id=r3
+OK BOOK id=r1 guests=2 total=1800 left=6
+OK REVIEW id=r1 rating_bp=50000 reviews=1
+OK UPDATE id=r2
+OK REMOVE id=r3
+REPORT count=2 active=2 paused=0 slots=14 capacity=15 cost=1400 revenue=1800 mean_cost=700 median_cost=700 p90_cost=500 mean_rating_bp=25000 outliers=0
+OK ROLLBACK undone=1 remaining=6
+RESULT count=3
+ROW id=r1 theme=adventure duration=60 cost=900 rating_bp=50000 slots=6 revenue=1800
+ROW id=r2 theme=culture duration=60 cost=500 rating_bp=0 slots=8 revenue=0
+ROW id=r3 theme=cuisine duration=60 cost=900 rating_bp=0 slots=8 revenue=0
+OK ROLLBACK undone=2 remaining=4
+REPORT count=3 active=3 paused=0 slots=22 capacity=23 cost=2700 revenue=1800 mean_cost=900 median_cost=900 p90_cost=900 mean_rating_bp=0 outliers=0
+OK ROLLBACK undone=1 remaining=3
+RESULT count=3
+ROW id=r1 theme=adventure duration=60 cost=900 rating_bp=0 slots=8 revenue=0
+ROW id=r2 theme=culture duration=60 cost=900 rating_bp=0 slots=8 revenue=0
+ROW id=r3 theme=cuisine duration=60 cost=900 rating_bp=0 slots=8 revenue=0
+ERR NO_HISTORY
+OK ROLLBACK undone=2 remaining=1
+REPORT count=1 active=1 paused=0 slots=8 capacity=8 cost=900 revenue=0 mean_cost=900 median_cost=900 p90_cost=900 mean_rating_bp=0 outliers=0

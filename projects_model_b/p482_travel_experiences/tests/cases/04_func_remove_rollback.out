@@ -1,0 +1,21 @@
+OK REGISTER id=b1
+OK REGISTER id=b2
+OK REGISTER id=b3
+OK REMOVE id=b2
+RESULT count=2
+ROW id=b1 theme=nature duration=90 cost=1200 rating_bp=0 slots=9 revenue=0
+ROW id=b3 theme=cuisine duration=180 cost=3300 rating_bp=0 slots=7 revenue=0
+REPORT count=2 active=2 paused=0 slots=16 capacity=16 cost=4500 revenue=0 mean_cost=2250 median_cost=2250 p90_cost=1200 mean_rating_bp=0 outliers=0
+OK ROLLBACK undone=1 remaining=3
+RESULT count=3
+ROW id=b1 theme=nature duration=90 cost=1200 rating_bp=0 slots=9 revenue=0
+ROW id=b2 theme=adventure duration=240 cost=6400 rating_bp=0 slots=5 revenue=0
+ROW id=b3 theme=cuisine duration=180 cost=3300 rating_bp=0 slots=7 revenue=0
+OK REMOVE id=b3
+OK REMOVE id=b1
+OK ROLLBACK undone=2 remaining=3
+RESULT count=3
+ROW id=b1 theme=nature duration=90 cost=1200 rating_bp=0 slots=9 revenue=0
+ROW id=b2 theme=adventure duration=240 cost=6400 rating_bp=0 slots=5 revenue=0
+ROW id=b3 theme=cuisine duration=180 cost=3300 rating_bp=0 slots=7 revenue=0
+REPORT count=3 active=3 paused=0 slots=21 capacity=21 cost=10900 revenue=0 mean_cost=3633 median_cost=3300 p90_cost=3300 mean_rating_bp=0 outliers=0
