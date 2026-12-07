@@ -1,0 +1,17 @@
+OK REGISTER id=alice sport=SPRINT
+OK REGISTER id=bob sport=SPRINT
+OK CAPTURE id=alice tick=0 joint=KNEE angle=90 accuracy=10000
+OK CAPTURE id=alice tick=5 joint=HIP angle=45 accuracy=10000
+OK CAPTURE id=bob tick=0 joint=KNEE angle=120 accuracy=8334
+OK CAPTURE id=bob tick=5 joint=HIP angle=60 accuracy=9167
+OK EVAL id=alice samples=2 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK EVAL id=bob samples=2 score=8750 grade=STRONG flags=LOW_SAMPLE
+OK FILTER count=2
+ROW id=alice score=10000 grade=ELITE
+ROW id=bob score=8750 grade=STRONG
+OK LEADERBOARD k=2 count=2
+RANK 1 id=alice score=10000
+RANK 2 id=bob score=8750
+OK REPORT id=alice samples=2 mean=67 median=67 p90=45 min=45 max=90 spread=45 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK ROLLBACK undone=1 seq=5
+OK STATE athletes=2 samples=3 scored=2 seq=5

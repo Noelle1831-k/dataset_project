@@ -1,0 +1,11 @@
+CREATE event=e1 capacity=1
+CREATE event=e2 capacity=2
+RSVP event=e1 guest=g1 status=yes
+RSVP event=e1 guest=g2 status=yes
+RSVP event=e2 guest=g1 status=yes
+RSVP event=e2 guest=g2 status=yes
+RSVP event=e2 guest=g3 status=wait
+RSVP event=e2 guest=g1 status=no
+RSVP event=e2 guest=g3 status=yes
+REPORT event=e1
+REPORT event=e2

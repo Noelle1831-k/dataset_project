@@ -1,0 +1,10 @@
+CREATE id=z1 video=clip_z1 src=en dst=es fmt=srt cues=1 chars=0
+CREATE id=z2 video=clip_z2 src=en dst=es fmt=srt cues=400000 chars=8000000
+TRANSLATE id=z1 segs=0
+TRANSLATE id=z2 segs=0
+TRANSLATE id=z1 segs=-1
+CREATE id=z3 video=z3 src=en dst=es fmt=srt cues=0 chars=0
+CREATE id=z4 video=z4 src=en dst=es fmt=srt cues=400001 chars=0
+FILTER mincues=0 maxcues=400000 by=cues
+REPORT
+EXIT

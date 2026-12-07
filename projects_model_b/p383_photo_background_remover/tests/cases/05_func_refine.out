@@ -1,0 +1,17 @@
+OK LOAD r w=5 h=5 pixels=25 bg=7
+OK MASK r x=1 y=1 v=1 subject=1 version=1
+OK MASK r x=2 y=1 v=1 subject=2 version=2
+OK MASK r x=3 y=1 v=1 subject=3 version=3
+OK MASK r x=1 y=2 v=1 subject=4 version=4
+OK MASK r x=2 y=2 v=1 subject=5 version=5
+OK MASK r x=3 y=2 v=1 subject=6 version=6
+OK MASK r x=1 y=3 v=1 subject=7 version=7
+OK MASK r x=2 y=3 v=1 subject=8 version=8
+OK MASK r x=3 y=3 v=1 subject=9 version=9
+OK APPLY r mode=REFINE changed=8 version=10
+OK INSPECT r w=5 h=5 subject=1 coverage=400 removed=0 mean=7 p50=7 p90=7 bbox=2,2,2,2
+OK APPLY r mode=REFINE changed=1 version=11
+ALERT EMPTY_SUBJECT r
+OK INSPECT r w=5 h=5 subject=0 coverage=0 removed=0 mean=0 p50=0 p90=0 bbox=none
+OK ROLLBACK r steps=1 version=10 subject=1
+OK INSPECT r w=5 h=5 subject=1 coverage=400 removed=0 mean=7 p50=7 p90=7 bbox=2,2,2,2

@@ -1,0 +1,14 @@
+OK CREATE id=a z=0
+OK CREATE id=b z=1
+OK STROKE id=a coverage=6
+OK STROKE id=b coverage=19
+OK ERASE id=a coverage=5
+OK REORDER id=b z=2
+MATCH id=b coverage=19 z=2
+MATCH id=a coverage=5 z=0
+STATS layers=2 strokes=2 erases=1 coverage=24 mean=12 median=12 max=19
+TOP 1 id=b coverage=19 z=2
+TOP 2 id=a coverage=5 z=0
+OK ROLLBACK steps=1 layers=2
+MATCH id=a coverage=5 z=0
+MATCH id=b coverage=19 z=1

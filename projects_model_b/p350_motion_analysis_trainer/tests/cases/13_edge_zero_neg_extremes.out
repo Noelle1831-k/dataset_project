@@ -1,0 +1,17 @@
+OK REGISTER id=z1 sport=SPRINT
+OK REGISTER id=z2 sport=JUMP
+OK CAPTURE id=z1 tick=0 joint=KNEE angle=0 accuracy=5000
+OK CAPTURE id=z1 tick=1000000 joint=KNEE angle=180 accuracy=5000
+OK CAPTURE id=z2 tick=0 joint=TORSO angle=0 accuracy=9445
+OK CAPTURE id=z2 tick=999 joint=TORSO angle=180 accuracy=556
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+OK REGISTER id=z3 sport=SPRINT
+OK CAPTURE id=z3 tick=0 joint=KNEE angle=90 accuracy=10000
+OK EVAL id=z1 samples=2 score=5000 grade=DEVELOPING flags=LOW_SAMPLE,OVEREXTEND
+OK EVAL id=z2 samples=2 score=5000 grade=DEVELOPING flags=LOW_SAMPLE,OVEREXTEND
+OK REPORT id=z1 samples=2 mean=90 median=90 p90=0 min=0 max=180 spread=180 score=5000 grade=DEVELOPING flags=LOW_SAMPLE,OVEREXTEND
+OK STATE athletes=3 samples=5 scored=3 seq=8

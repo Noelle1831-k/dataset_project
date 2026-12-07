@@ -1,0 +1,17 @@
+OK LOAD t1 w=10 h=10 pixels=100 bg=0
+OK MASK t1 x=0 y=0 v=1 subject=1 version=1
+OK FILTER count=1 ids=t1
+OK FILTER count=1 ids=t1
+OK FILTER count=0 ids=-
+OK FILTER count=1 ids=t1
+OK LOAD t2 w=10 h=10 pixels=100 bg=0
+OK MASK t2 x=0 y=0 v=1 subject=1 version=1
+OK MASK t2 x=1 y=0 v=1 subject=2 version=2
+OK FILTER count=1 ids=t2
+OK FILTER count=1 ids=t1
+OK LOAD big w=32 h=32 pixels=1024 bg=255
+OK FILTER count=1 ids=big
+OK FILTER count=1 ids=big
+OK APPLY big mode=REFINE changed=0 version=1
+ALERT EMPTY_SUBJECT big
+OK INSPECT big w=32 h=32 subject=0 coverage=0 removed=0 mean=0 p50=0 p90=0 bbox=none

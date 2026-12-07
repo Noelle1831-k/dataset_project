@@ -1,0 +1,24 @@
+OK REGISTER id=one lang=cpp indent=4 rev=1
+OK UPDATE id=one rev=2
+OK FORMAT id=one rev=3 score=83 grade=CLEAN lines=5 depth=1
+BEGIN one
+| if (x) {
+|     a;
+|     b;
+|     c;
+| }
+END one
+OK LEADERBOARD matched=1 shown=1 mean=83 median=83 max=83 high=1
+# 1 id=one lang=cpp score=83 grade=CLEAN lines=5 depth=1
+OK REMOVE id=one rev=4
+OK ROLLBACK id=one rev=4 steps=1
+OK FORMAT id=one rev=5 score=83 grade=CLEAN lines=5 depth=1
+BEGIN one
+| if (x) {
+|     a;
+|     b;
+|     c;
+| }
+END one
+OK LEADERBOARD matched=1 shown=1 mean=83 median=83 max=83 high=1
+# 1 id=one lang=cpp score=83 grade=CLEAN lines=5 depth=1

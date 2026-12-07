@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p363_videosubtitletranslator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two projects, one translation, cost filter and totals"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full lifecycle then a two-step rollback"
+    },
+    {
+      "id": "03_func_create",
+      "tag": "functional",
+      "in_file": "cases/03_func_create.in",
+      "out_file": "cases/03_func_create.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "creation across languages, duplicate refusal, format filter"
+    },
+    {
+      "id": "04_func_translate",
+      "tag": "functional",
+      "in_file": "cases/04_func_translate.in",
+      "out_file": "cases/04_func_translate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "coverage and status transitions across four translations"
+    },
+    {
+      "id": "05_func_revise",
+      "tag": "functional",
+      "in_file": "cases/05_func_revise.in",
+      "out_file": "cases/05_func_revise.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "revision resets coverage, bumps rev and recomputes cost"
+    },
+    {
+      "id": "06_func_lock",
+      "tag": "functional",
+      "in_file": "cases/06_func_lock.in",
+      "out_file": "cases/06_func_lock.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "lock idempotence and freeze errors on translate/revise"
+    },
+    {
+      "id": "07_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback.in",
+      "out_file": "cases/07_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two consecutive three-step rollback chains"
+    },
+    {
+      "id": "08_func_filter",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter.in",
+      "out_file": "cases/08_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "conjunctive predicates, ordering, limit and bad range"
+    },
+    {
+      "id": "09_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard.in",
+      "out_file": "cases/09_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard ties broken by ascending identifier"
+    },
+    {
+      "id": "10_func_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_report.in",
+      "out_file": "cases/10_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "registry rollup mean, median, p90 and outlier counting"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty registry queries and rollback on an empty journal"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "coverage sweeps around 4999, 5000, 5001, 9999 and 10000 bps"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero and maximum footprints plus negative/over-limit rejection"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entity, repeated ties and limit larger than registry"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates before the trailing create and report"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line continuation, guarded limits and alternating branches"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, enum, duplicate-argument and verb errors with valid tail"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing ids, duplicate create, bad ranges, then recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "630 mixed commands over 100 projects with a 50-step rollback"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "520 interleaved create/translate/lock/rollback/query cycles"
+    }
+  ]
+}

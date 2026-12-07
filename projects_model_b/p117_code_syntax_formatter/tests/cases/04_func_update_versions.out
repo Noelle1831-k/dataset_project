@@ -1,0 +1,26 @@
+OK REGISTER id=v lang=py indent=2 rev=1
+OK FORMAT id=v rev=2 score=94 grade=CLEAN lines=3 depth=0
+BEGIN v
+| a;
+| b;
+| c;
+END v
+OK UPDATE id=v rev=3
+OK FORMAT id=v rev=4 score=89 grade=CLEAN lines=3 depth=1
+BEGIN v
+| if (a) {
+|   b;
+| }
+END v
+OK UPDATE id=v rev=5
+OK FORMAT id=v rev=6 score=86 grade=CLEAN lines=4 depth=1
+BEGIN v
+| {
+|         x;
+|         y;
+| }
+END v
+OK ROLLBACK id=v rev=7 steps=2
+OK ROLLBACK id=v rev=8 steps=1
+OK LEADERBOARD matched=1 shown=1 mean=0 median=0 max=0 high=0
+# 1 id=v lang=py score=0 grade=RAW lines=0 depth=0

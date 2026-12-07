@@ -1,0 +1,13 @@
+
+CREATE id=b1 video=clip_b1 src=en dst=es fmt=srt cues=3 chars=9
+
+TRANSLATE id=b1 segs=1
+REPORT id=b1
+FILTER k=0
+
+FILTER status=partial k=2
+TRANSLATE id=b1 segs=3
+FILTER status=complete
+ROLLBACK n=1
+REPORT
+EXIT

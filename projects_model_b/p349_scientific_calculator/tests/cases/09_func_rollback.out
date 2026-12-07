@@ -1,0 +1,11 @@
+OK SET name=x value=1 rev=1
+OK EVAL id=a value=1 band=SMALL
+OK SET name=x value=2 rev=3
+OK EVAL id=b value=2 band=SMALL
+OK SET name=x value=3 rev=5
+OK EVAL id=c value=3 band=SMALL
+OK ROLLBACK restored=2 rev=4
+OK INSPECT id=a expr=x value=1 band=SMALL
+OK INSPECT id=b expr=x value=2 band=SMALL
+ERR NOT_FOUND
+OK REPORT count=2 mean=1 median=1 min=1 max=2 spread=1

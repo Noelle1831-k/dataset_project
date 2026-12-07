@@ -1,0 +1,11 @@
+OK CREATE id=sky z=0
+OK CREATE id=tree z=1
+OK STROKE id=sky coverage=3
+OK STROKE id=tree coverage=18
+OK ROLLBACK steps=1 layers=2
+OK REORDER id=tree z=0
+OK REORDER id=sky z=1
+MATCH id=sky coverage=3 z=1
+MATCH id=tree coverage=0 z=0
+STATS layers=2 strokes=1 erases=0 coverage=3 mean=1 median=1 max=3
+TOP 1 id=sky coverage=3 z=1

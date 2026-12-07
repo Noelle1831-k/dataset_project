@@ -1,0 +1,25 @@
+OK REGISTER id=beta lang=py indent=2 rev=1
+OK FORMAT id=beta rev=2 score=82 grade=CLEAN lines=5 depth=1
+BEGIN beta
+| for (i=0;
+| i<3;
+| i++) {
+|   s=s+i;
+| }
+END beta
+OK UPDATE id=beta rev=3
+OK FORMAT id=beta rev=4 score=89 grade=CLEAN lines=3 depth=1
+BEGIN beta
+| while (x) {
+|     x=x-1;
+| }
+END beta
+OK REGISTER id=gamma lang=js indent=2 rev=1
+OK FORMAT id=gamma rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN gamma
+| f(a,b);
+END gamma
+OK LEADERBOARD matched=2 shown=2 mean=94 median=94 max=100 high=2
+# 1 id=gamma lang=js score=100 grade=CLEAN lines=1 depth=0
+# 2 id=beta lang=py score=89 grade=CLEAN lines=3 depth=1
+OK ROLLBACK id=beta rev=5 steps=1

@@ -1,0 +1,20 @@
+OK REGISTER id=keep lang=c indent=4 rev=1
+ERR NOT_FOUND
+ERR EXISTS
+OK FORMAT id=keep rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN keep
+| f();
+END keep
+ERR NOT_FOUND
+ERR RANGE
+OK UPDATE id=keep rev=3
+OK FORMAT id=keep rev=4 score=89 grade=CLEAN lines=3 depth=1
+BEGIN keep
+| if (x) {
+|     y;
+| }
+END keep
+OK REMOVE id=keep rev=5
+OK ROLLBACK id=keep rev=5 steps=1
+OK LEADERBOARD matched=1 shown=1 mean=89 median=89 max=89 high=1
+# 1 id=keep lang=c score=89 grade=CLEAN lines=3 depth=1

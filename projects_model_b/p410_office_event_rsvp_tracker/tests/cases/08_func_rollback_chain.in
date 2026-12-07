@@ -1,0 +1,9 @@
+CREATE event=E1 capacity=3
+RSVP event=E1 guest=g1 status=yes
+RSVP event=E1 guest=g2 status=wait
+CANCEL event=E1 guest=g1
+ROLLBACK event=E1 steps=2
+FILTER event=E1 status=yes
+FILTER event=E1 status=wait
+ROLLBACK event=E1 steps=3
+REPORT event=E1

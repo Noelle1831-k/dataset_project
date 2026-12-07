@@ -1,0 +1,13 @@
+OK REGISTER id=x1 fields=2 total=1
+OK REGISTER id=x2 fields=2 total=2
+OK REGISTER id=x3 fields=2 total=3
+OK CORRELATE a=u b=w n=3 r_bp=10000 dir=POS class=STRONG
+OK UPDATE id=x3 fields=2 changed=1 total=3
+OK CORRELATE a=u b=w n=3 r_bp=10000 dir=POS class=STRONG
+OK ROLLBACK restored=1 depth=3
+OK CORRELATE a=u b=w n=3 r_bp=10000 dir=POS class=STRONG
+OK RANK pairs=1
+PAIR rank=1 a=u b=w r_bp=10000 n=3 class=STRONG
+OK REMOVE id=x2 total=2
+OK CORRELATE a=u b=w n=2 r_bp=10000 dir=POS class=STRONG
+OK REPORT var=u n=2 mean_mu=8000 median_mu=8000 min=4 max=12 spread=8

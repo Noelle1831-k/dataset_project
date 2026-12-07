@@ -1,0 +1,19 @@
+OK REGISTER id=r1 sport=SPRINT
+OK REGISTER id=r2 sport=SPRINT
+OK REGISTER id=r3 sport=JUMP
+OK CAPTURE id=r1 tick=0 joint=KNEE angle=90 accuracy=10000
+OK CAPTURE id=r1 tick=3 joint=KNEE angle=100 accuracy=9445
+OK CAPTURE id=r2 tick=0 joint=HIP angle=45 accuracy=10000
+OK CAPTURE id=r3 tick=0 joint=ANKLE angle=20 accuracy=10000
+OK ROLLBACK undone=2 seq=5
+OK STATE athletes=3 samples=2 scored=1 seq=5
+OK EVAL id=r1 samples=2 score=9722 grade=ELITE flags=LOW_SAMPLE
+OK REPORT id=r3 samples=0 mean=0 median=0 p90=0 min=0 max=0 spread=0 score=0 grade=NEEDS_WORK flags=LOW_SAMPLE
+OK ROLLBACK undone=1 seq=4
+OK STATE athletes=3 samples=1 scored=1 seq=4
+OK EVAL id=r2 samples=0 score=0 grade=NEEDS_WORK flags=LOW_SAMPLE
+ERR ROLLBACK_RANGE
+ERR RANGE
+OK CAPTURE id=r1 tick=7 joint=KNEE angle=91 accuracy=9945
+OK EVAL id=r1 samples=2 score=9972 grade=ELITE flags=LOW_SAMPLE
+OK STATE athletes=3 samples=2 scored=1 seq=5

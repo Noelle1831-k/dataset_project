@@ -1,0 +1,12 @@
+OK ADD id=1 chord=C quality=maj beats=4 velocity=80
+OK ADD id=2 chord=D quality=min beats=2 velocity=60
+OK ADD id=3 chord=E quality=dom7 beats=3 velocity=70
+OK UPDATE id=2 chord=D quality=min beats=2 velocity=110
+OK ROLLBACK steps=1 count=3
+EVENT id=2 chord=D quality=min beats=2 velocity=60
+OK ROLLBACK steps=2 count=1
+FILTER matched=1 shown=1
+EVENT id=1 chord=C quality=maj beats=4 velocity=80
+OK ROLLBACK steps=1 count=0
+ERR NOT_FOUND
+ERR NO_HISTORY

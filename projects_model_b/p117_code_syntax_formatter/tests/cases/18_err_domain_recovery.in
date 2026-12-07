@@ -1,0 +1,12 @@
+REGISTER id=keep lang=c indent=4 code=f();
+FORMAT id=missing
+REGISTER id=keep lang=js indent=2 code=g();
+FORMAT id=keep
+REMOVE id=missing
+ROLLBACK id=keep steps=2
+UPDATE id=keep code=if(x){y;}
+FORMAT id=keep
+REMOVE id=keep
+ROLLBACK id=keep steps=1
+LEADERBOARD limit=3
+EXIT

@@ -1,0 +1,15 @@
+OK REGISTER id=g1 fields=2 total=1
+ERR UNKNOWN
+ERR DUP_ID
+ERR NO_ID
+OK REGISTER id=g2 fields=2 total=2
+OK REGISTER id=g3 fields=2 total=3
+ERR NO_VAR
+OK REGISTER id=g4 fields=2 total=4
+OK CORRELATE a=v b=w n=4 r_bp=10000 dir=POS class=STRONG
+OK REMOVE id=g1 total=3
+OK CORRELATE a=v b=w n=3 r_bp=10000 dir=POS class=STRONG
+ERR NO_ID
+OK REPORT var=w n=3 mean_mu=27000 median_mu=27000 min=18 max=36 spread=18
+OK ROLLBACK restored=2 depth=3
+OK REPORT var=w n=3 mean_mu=18000 median_mu=18000 min=9 max=27 spread=18

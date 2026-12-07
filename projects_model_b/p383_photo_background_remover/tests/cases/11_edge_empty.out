@@ -1,0 +1,11 @@
+OK LOAD e w=1 h=1 pixels=1 bg=0
+OK INSPECT e w=1 h=1 subject=0 coverage=0 removed=0 mean=0 p50=0 p90=0 bbox=none
+OK FILTER count=1 ids=e
+OK APPLY e mode=CUTOUT changed=1 version=1
+ALERT EMPTY_SUBJECT e
+OK APPLY e mode=REFINE changed=0 version=2
+ALERT EMPTY_SUBJECT e
+OK APPLY e mode=REPLACE changed=1 version=3
+ALERT EMPTY_SUBJECT e
+OK ROLLBACK e steps=1 version=2 subject=0
+OK INSPECT e w=1 h=1 subject=0 coverage=0 removed=1 mean=0 p50=0 p90=0 bbox=none

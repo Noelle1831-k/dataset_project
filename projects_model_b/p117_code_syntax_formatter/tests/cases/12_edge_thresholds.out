@@ -1,0 +1,44 @@
+OK REGISTER id=exact80 lang=c indent=2 rev=1
+OK REGISTER id=exact50 lang=cpp indent=2 rev=1
+OK REGISTER id=below50 lang=js indent=2 rev=1
+OK FORMAT id=exact80 rev=2 score=80 grade=CLEAN lines=5 depth=1
+BEGIN exact80
+| if (a) {
+|   aaaaaaaaaaaaaaaaa;
+|   bbbbbbbbbbbbbbbbb;
+|   ccccccccccccccccc;
+| }
+END exact80
+OK FORMAT id=exact50 rev=2 score=50 grade=WARN lines=10 depth=3
+BEGIN exact50
+| if (a) {
+|   if (b) {
+|     if (c) {
+|       xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
+|       y;
+|       z;
+|       w;
+|     }
+|   }
+| }
+END exact50
+OK FORMAT id=below50 rev=2 score=49 grade=COMPLEX lines=11 depth=3
+BEGIN below50
+| if (a) {
+|   if (b) {
+|     if (c) {
+|       xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
+|       y;
+|       z;
+|       w;
+|       v;
+|     }
+|   }
+| }
+END below50
+OK LEADERBOARD matched=1 shown=1 mean=80 median=80 max=80 high=1
+# 1 id=exact80 lang=c score=80 grade=CLEAN lines=5 depth=1
+OK LEADERBOARD matched=1 shown=1 mean=50 median=50 max=50 high=0
+# 1 id=exact50 lang=cpp score=50 grade=WARN lines=10 depth=3
+OK LEADERBOARD matched=1 shown=1 mean=49 median=49 max=49 high=0
+# 1 id=below50 lang=js score=49 grade=COMPLEX lines=11 depth=3

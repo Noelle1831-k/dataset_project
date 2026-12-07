@@ -1,0 +1,24 @@
+ERR UNKNOWN_CMD
+OK REGISTER id=loop lang=js indent=2 rev=1
+ERR NOT_FOUND
+OK FORMAT id=loop rev=2 score=97 grade=CLEAN lines=2 depth=0
+BEGIN loop
+| a;
+| b;
+END loop
+ERR NOT_FOUND
+OK UPDATE id=loop rev=3
+OK FORMAT id=loop rev=4 score=89 grade=CLEAN lines=3 depth=1
+BEGIN loop
+| if (a) {
+|   b;
+| }
+END loop
+OK LEADERBOARD matched=1 shown=1 mean=89 median=89 max=89 high=1
+# 1 id=loop lang=js score=89 grade=CLEAN lines=3 depth=1
+OK REMOVE id=loop rev=5
+ERR NOT_FOUND
+OK ROLLBACK id=loop rev=5 steps=1
+OK LEADERBOARD matched=1 shown=1 mean=89 median=89 max=89 high=1
+# 1 id=loop lang=js score=89 grade=CLEAN lines=3 depth=1
+ERR SYNTAX

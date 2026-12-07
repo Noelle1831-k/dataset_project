@@ -1,0 +1,13 @@
+OK ADD id=1 chord=A quality=min beats=4 velocity=60
+OK ADD id=2 chord=B quality=maj beats=2 velocity=80
+FILTER matched=1 shown=1
+EVENT id=1 chord=A quality=min beats=4 velocity=60
+OK UPDATE id=1 chord=A quality=maj beats=8 velocity=60
+FILTER matched=2 shown=2
+EVENT id=1 chord=A quality=maj beats=8 velocity=60
+EVENT id=2 chord=B quality=maj beats=2 velocity=80
+REPORT count=2 total_beats=10 mean_velocity=70 median_velocity=70 min_velocity=60 max_velocity=80 top_chord=A top_quality=maj
+OK REMOVE id=2 count=1
+REPORT count=1 total_beats=8 mean_velocity=60 median_velocity=60 min_velocity=60 max_velocity=60 top_chord=A top_quality=maj
+OK ROLLBACK steps=1 count=2
+REPORT count=2 total_beats=10 mean_velocity=70 median_velocity=70 min_velocity=60 max_velocity=80 top_chord=A top_quality=maj

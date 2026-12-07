@@ -1,0 +1,26 @@
+OK REGISTER id=solo sport=SPRINT
+OK REGISTER id=dup1 sport=SPRINT
+OK REGISTER id=dup2 sport=SPRINT
+OK CAPTURE id=solo tick=0 joint=KNEE angle=90 accuracy=10000
+OK CAPTURE id=dup1 tick=0 joint=ELBOW angle=120 accuracy=10000
+OK CAPTURE id=dup2 tick=0 joint=ELBOW angle=120 accuracy=10000
+OK EVAL id=solo samples=1 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK EVAL id=dup1 samples=1 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK EVAL id=dup2 samples=1 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK REPORT id=solo samples=1 mean=90 median=90 p90=90 min=90 max=90 spread=0 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK LEADERBOARD k=1 count=1
+RANK 1 id=dup1 score=10000
+OK LEADERBOARD k=3 count=3
+RANK 1 id=dup1 score=10000
+RANK 2 id=dup2 score=10000
+RANK 3 id=solo score=10000
+OK LEADERBOARD k=10 count=3
+RANK 1 id=dup1 score=10000
+RANK 2 id=dup2 score=10000
+RANK 3 id=solo score=10000
+OK FILTER count=3
+ROW id=dup1 score=10000 grade=ELITE
+ROW id=dup2 score=10000 grade=ELITE
+ROW id=solo score=10000 grade=ELITE
+ERR RANGE
+OK STATE athletes=3 samples=3 scored=3 seq=6

@@ -1,0 +1,12 @@
+OK REGISTER id=r1 fields=3 total=1
+OK REGISTER id=r2 fields=3 total=2
+OK REGISTER id=r3 fields=3 total=3
+OK REGISTER id=r4 fields=3 total=4
+OK REGISTER id=r5 fields=3 total=5
+OK CORRELATE a=x b=y n=5 r_bp=10000 dir=POS class=STRONG
+OK CORRELATE a=x b=z n=5 r_bp=-10000 dir=NEG class=STRONG
+OK REMOVE id=r3 total=4
+OK CORRELATE a=x b=y n=4 r_bp=10000 dir=POS class=STRONG
+OK CORRELATE a=x b=z n=4 r_bp=-10000 dir=NEG class=STRONG
+OK ROLLBACK restored=1 depth=5
+OK CORRELATE a=x b=z n=5 r_bp=-10000 dir=NEG class=STRONG

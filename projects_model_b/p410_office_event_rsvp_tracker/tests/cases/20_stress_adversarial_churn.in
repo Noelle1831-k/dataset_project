@@ -1,0 +1,340 @@
+CREATE event=C0 capacity=3
+CREATE event=C1 capacity=3
+CREATE event=C2 capacity=3
+CREATE event=C3 capacity=3
+CREATE event=C4 capacity=3
+CREATE event=C5 capacity=3
+RSVP event=C1 guest=g03 status=no
+RSVP event=C2 guest=g02 status=no
+RSVP event=C4 guest=g04 status=no
+RSVP event=C4 guest=g04 status=yes
+RSVP event=C1 guest=g09 status=yes
+RSVP event=C3 guest=g07 status=yes
+RSVP event=C0 guest=g03 status=wait
+RSVP event=C3 guest=g10 status=no
+RSVP event=C1 guest=g09 status=yes
+ROLLBACK event=C5 steps=1
+RSVP event=C3 guest=g10 status=yes
+RSVP event=C0 guest=g08 status=wait
+RSVP event=C4 guest=g09 status=wait
+CANCEL event=C5 guest=g10
+RSVP event=C3 guest=g02 status=no
+RSVP event=C0 guest=g03 status=yes
+RSVP event=C5 guest=g08 status=yes
+RSVP event=C1 guest=g08 status=no
+RSVP event=C1 guest=g07 status=yes
+CANCEL event=C0 guest=g10
+RSVP event=C3 guest=g07 status=no
+RSVP event=C5 guest=g11 status=no
+CANCEL event=C0 guest=g05
+ROLLBACK event=C2 steps=2
+FILTER event=C1 status=yes
+CANCEL event=C2 guest=g08
+RSVP event=C3 guest=g08 status=yes
+RSVP event=C1 guest=g03 status=wait
+RSVP event=C4 guest=g06 status=no
+CANCEL event=C0 guest=g09
+ROLLBACK event=C5 steps=2
+RSVP event=C4 guest=g10 status=yes
+RSVP event=C2 guest=g07 status=wait
+RSVP event=C3 guest=g10 status=wait
+RSVP event=C5 guest=g03 status=no
+RSVP event=C2 guest=g03 status=no
+RSVP event=C2 guest=g06 status=wait
+RSVP event=C3 guest=g10 status=wait
+RSVP event=C3 guest=g10 status=yes
+RSVP event=C0 guest=g02 status=no
+RSVP event=C2 guest=g03 status=no
+RSVP event=C5 guest=g05 status=yes
+RSVP event=C3 guest=g02 status=wait
+REPORT event=C4
+CANCEL event=C2 guest=g07
+CANCEL event=C3 guest=g06
+RSVP event=C1 guest=g01 status=wait
+CANCEL event=C5 guest=g02
+RSVP event=C2 guest=g04 status=yes
+CANCEL event=C5 guest=g10
+REPORT event=C4
+LEADERBOARD
+RSVP event=C1 guest=g09 status=no
+FILTER event=C3 status=yes
+RSVP event=C3 guest=g11 status=wait
+RSVP event=C5 guest=g08 status=no
+RSVP event=C3 guest=g03 status=no
+ROLLBACK event=C5 steps=1
+LEADERBOARD
+CANCEL event=C1 guest=g09
+RSVP event=C5 guest=g06 status=yes
+FILTER event=C5 status=yes
+RSVP event=C2 guest=g03 status=yes
+LEADERBOARD
+RSVP event=C2 guest=g03 status=yes
+RSVP event=C2 guest=g03 status=wait
+CANCEL event=C3 guest=g02
+ROLLBACK event=C3 steps=3
+FILTER event=C5 status=yes
+CANCEL event=C5 guest=g04
+RSVP event=C5 guest=g08 status=no
+RSVP event=C1 guest=g06 status=yes
+CANCEL event=C1 guest=g09
+RSVP event=C5 guest=g02 status=no
+ROLLBACK event=C3 steps=3
+RSVP event=C1 guest=g08 status=yes
+RSVP event=C4 guest=g03 status=yes
+RSVP event=C1 guest=g06 status=yes
+RSVP event=C3 guest=g08 status=yes
+RSVP event=C3 guest=g02 status=no
+FILTER event=C3 status=yes
+RSVP event=C2 guest=g11 status=yes
+CANCEL event=C3 guest=g11
+RSVP event=C1 guest=g01 status=yes
+RSVP event=C0 guest=g07 status=yes
+FILTER event=C0 status=yes
+RSVP event=C2 guest=g04 status=wait
+CANCEL event=C4 guest=g11
+RSVP event=C3 guest=g01 status=no
+FILTER event=C2 status=yes
+RSVP event=C2 guest=g07 status=yes
+CANCEL event=C1 guest=g06
+RSVP event=C3 guest=g02 status=no
+ROLLBACK event=C4 steps=3
+RSVP event=C0 guest=g06 status=wait
+ROLLBACK event=C4 steps=2
+RSVP event=C4 guest=g10 status=yes
+ROLLBACK event=C0 steps=3
+LEADERBOARD
+RSVP event=C5 guest=g06 status=wait
+FILTER event=C2 status=yes
+RSVP event=C2 guest=g04 status=wait
+RSVP event=C1 guest=g04 status=yes
+RSVP event=C0 guest=g01 status=wait
+RSVP event=C4 guest=g02 status=wait
+RSVP event=C2 guest=g06 status=no
+CANCEL event=C2 guest=g05
+CANCEL event=C1 guest=g05
+CANCEL event=C4 guest=g03
+CANCEL event=C3 guest=g03
+RSVP event=C1 guest=g07 status=yes
+RSVP event=C4 guest=g03 status=yes
+RSVP event=C0 guest=g05 status=no
+RSVP event=C0 guest=g05 status=yes
+CANCEL event=C2 guest=g01
+CANCEL event=C0 guest=g02
+RSVP event=C4 guest=g01 status=wait
+RSVP event=C4 guest=g06 status=wait
+RSVP event=C5 guest=g04 status=yes
+RSVP event=C3 guest=g08 status=no
+RSVP event=C1 guest=g10 status=yes
+RSVP event=C0 guest=g03 status=no
+RSVP event=C4 guest=g01 status=wait
+ROLLBACK event=C2 steps=1
+RSVP event=C5 guest=g10 status=wait
+ROLLBACK event=C5 steps=1
+RSVP event=C0 guest=g08 status=yes
+FILTER event=C2 status=yes
+RSVP event=C2 guest=g02 status=wait
+RSVP event=C3 guest=g04 status=wait
+RSVP event=C4 guest=g01 status=no
+CANCEL event=C1 guest=g07
+ROLLBACK event=C5 steps=2
+RSVP event=C1 guest=g04 status=yes
+RSVP event=C5 guest=g11 status=wait
+RSVP event=C4 guest=g01 status=wait
+CANCEL event=C2 guest=g03
+RSVP event=C5 guest=g06 status=no
+FILTER event=C0 status=yes
+RSVP event=C0 guest=g10 status=wait
+RSVP event=C5 guest=g01 status=no
+RSVP event=C4 guest=g09 status=wait
+RSVP event=C4 guest=g03 status=no
+RSVP event=C4 guest=g10 status=wait
+CANCEL event=C5 guest=g11
+RSVP event=C0 guest=g03 status=yes
+ROLLBACK event=C2 steps=3
+RSVP event=C3 guest=g02 status=no
+CANCEL event=C4 guest=g05
+RSVP event=C5 guest=g04 status=yes
+RSVP event=C5 guest=g03 status=wait
+RSVP event=C5 guest=g11 status=yes
+RSVP event=C2 guest=g08 status=wait
+RSVP event=C2 guest=g04 status=wait
+RSVP event=C1 guest=g05 status=yes
+CANCEL event=C0 guest=g06
+RSVP event=C3 guest=g09 status=no
+CANCEL event=C5 guest=g04
+RSVP event=C3 guest=g02 status=no
+CANCEL event=C4 guest=g08
+ROLLBACK event=C0 steps=2
+RSVP event=C5 guest=g01 status=no
+CANCEL event=C2 guest=g01
+RSVP event=C1 guest=g06 status=wait
+CANCEL event=C0 guest=g10
+RSVP event=C0 guest=g04 status=yes
+RSVP event=C2 guest=g06 status=wait
+CANCEL event=C5 guest=g09
+RSVP event=C0 guest=g02 status=yes
+RSVP event=C0 guest=g07 status=yes
+FILTER event=C4 status=yes
+CANCEL event=C5 guest=g04
+REPORT event=C5
+RSVP event=C2 guest=g10 status=wait
+RSVP event=C3 guest=g06 status=wait
+RSVP event=C3 guest=g07 status=no
+RSVP event=C0 guest=g02 status=yes
+RSVP event=C2 guest=g02 status=no
+RSVP event=C3 guest=g01 status=no
+CANCEL event=C3 guest=g06
+RSVP event=C0 guest=g06 status=yes
+RSVP event=C4 guest=g04 status=yes
+CANCEL event=C5 guest=g07
+RSVP event=C2 guest=g11 status=yes
+ROLLBACK event=C5 steps=3
+ROLLBACK event=C2 steps=1
+RSVP event=C3 guest=g08 status=yes
+RSVP event=C2 guest=g11 status=yes
+RSVP event=C0 guest=g10 status=yes
+REPORT event=C4
+RSVP event=C2 guest=g02 status=yes
+CANCEL event=C2 guest=g07
+RSVP event=C0 guest=g10 status=no
+RSVP event=C3 guest=g02 status=yes
+RSVP event=C5 guest=g03 status=yes
+CANCEL event=C4 guest=g06
+LEADERBOARD
+CANCEL event=C4 guest=g01
+RSVP event=C1 guest=g05 status=no
+RSVP event=C3 guest=g10 status=no
+RSVP event=C1 guest=g05 status=yes
+RSVP event=C4 guest=g07 status=yes
+CANCEL event=C4 guest=g01
+ROLLBACK event=C3 steps=2
+LEADERBOARD
+RSVP event=C5 guest=g10 status=yes
+RSVP event=C3 guest=g03 status=no
+ROLLBACK event=C4 steps=3
+RSVP event=C1 guest=g08 status=wait
+RSVP event=C5 guest=g04 status=yes
+RSVP event=C4 guest=g03 status=no
+CANCEL event=C2 guest=g02
+ROLLBACK event=C5 steps=3
+RSVP event=C3 guest=g11 status=wait
+CANCEL event=C3 guest=g05
+CANCEL event=C5 guest=g06
+RSVP event=C4 guest=g10 status=wait
+FILTER event=C0 status=yes
+RSVP event=C4 guest=g03 status=wait
+RSVP event=C0 guest=g07 status=yes
+LEADERBOARD
+RSVP event=C4 guest=g04 status=wait
+CANCEL event=C0 guest=g02
+CANCEL event=C2 guest=g03
+RSVP event=C5 guest=g02 status=wait
+RSVP event=C0 guest=g06 status=wait
+RSVP event=C4 guest=g05 status=no
+RSVP event=C5 guest=g06 status=yes
+RSVP event=C3 guest=g02 status=yes
+LEADERBOARD
+CANCEL event=C3 guest=g11
+RSVP event=C4 guest=g06 status=wait
+RSVP event=C2 guest=g01 status=yes
+ROLLBACK event=C4 steps=3
+RSVP event=C2 guest=g03 status=no
+ROLLBACK event=C0 steps=2
+RSVP event=C1 guest=g09 status=wait
+RSVP event=C3 guest=g03 status=no
+CANCEL event=C4 guest=g06
+RSVP event=C5 guest=g07 status=no
+ROLLBACK event=C2 steps=1
+RSVP event=C1 guest=g11 status=wait
+CANCEL event=C5 guest=g09
+RSVP event=C4 guest=g01 status=yes
+ROLLBACK event=C2 steps=2
+RSVP event=C0 guest=g02 status=no
+RSVP event=C1 guest=g10 status=yes
+ROLLBACK event=C3 steps=3
+CANCEL event=C3 guest=g06
+RSVP event=C3 guest=g09 status=wait
+RSVP event=C2 guest=g09 status=no
+REPORT event=C0
+CANCEL event=C1 guest=g05
+RSVP event=C1 guest=g06 status=wait
+RSVP event=C5 guest=g07 status=wait
+RSVP event=C5 guest=g07 status=yes
+ROLLBACK event=C2 steps=2
+CANCEL event=C3 guest=g04
+RSVP event=C5 guest=g02 status=no
+ROLLBACK event=C2 steps=1
+RSVP event=C1 guest=g06 status=yes
+FILTER event=C2 status=yes
+ROLLBACK event=C1 steps=3
+RSVP event=C3 guest=g06 status=yes
+LEADERBOARD
+REPORT event=C5
+ROLLBACK event=C5 steps=1
+RSVP event=C4 guest=g04 status=no
+RSVP event=C4 guest=g01 status=no
+RSVP event=C1 guest=g06 status=wait
+RSVP event=C2 guest=g08 status=yes
+RSVP event=C2 guest=g10 status=wait
+ROLLBACK event=C5 steps=3
+CANCEL event=C5 guest=g02
+RSVP event=C5 guest=g03 status=yes
+RSVP event=C2 guest=g04 status=yes
+RSVP event=C2 guest=g04 status=no
+RSVP event=C2 guest=g04 status=yes
+RSVP event=C1 guest=g01 status=yes
+ROLLBACK event=C1 steps=1
+RSVP event=C4 guest=g03 status=wait
+CANCEL event=C1 guest=g07
+RSVP event=C0 guest=g04 status=no
+RSVP event=C5 guest=g04 status=wait
+CANCEL event=C1 guest=g08
+RSVP event=C4 guest=g01 status=wait
+RSVP event=C1 guest=g06 status=wait
+RSVP event=C5 guest=g03 status=no
+ROLLBACK event=C4 steps=3
+CANCEL event=C3 guest=g07
+RSVP event=C2 guest=g06 status=no
+ROLLBACK event=C2 steps=3
+RSVP event=C2 guest=g08 status=wait
+RSVP event=C2 guest=g04 status=wait
+LEADERBOARD
+RSVP event=C2 guest=g07 status=no
+REPORT event=C2
+RSVP event=C4 guest=g02 status=yes
+RSVP event=C1 guest=g04 status=no
+CANCEL event=C2 guest=g05
+CANCEL event=C5 guest=g03
+RSVP event=C5 guest=g10 status=no
+CANCEL event=C4 guest=g11
+RSVP event=C0 guest=g04 status=wait
+CANCEL event=C3 guest=g08
+FILTER event=C5 status=yes
+ROLLBACK event=C3 steps=2
+CANCEL event=C3 guest=g11
+RSVP event=C5 guest=g08 status=wait
+CANCEL event=C4 guest=g01
+RSVP event=C4 guest=g11 status=yes
+RSVP event=C5 guest=g07 status=wait
+ROLLBACK event=C4 steps=3
+FILTER event=C0 status=yes
+CANCEL event=C2 guest=g05
+RSVP event=C4 guest=g06 status=wait
+ROLLBACK event=C5 steps=1
+RSVP event=C2 guest=g06 status=wait
+RSVP event=C0 guest=g09 status=no
+LEADERBOARD
+RSVP event=C1 guest=g08 status=no
+FILTER event=C3 status=yes
+RSVP event=C5 guest=g04 status=yes
+ROLLBACK event=C4 steps=3
+ROLLBACK event=C4 steps=2
+RSVP event=C2 guest=g04 status=no
+RSVP event=C0 guest=g01 status=wait
+RSVP event=C5 guest=g08 status=wait
+RSVP event=C1 guest=g08 status=yes
+RSVP event=C0 guest=g06 status=wait
+REPORT event=C0
+REPORT event=C5
+FILTER event=C3 status=yes
+QUIT

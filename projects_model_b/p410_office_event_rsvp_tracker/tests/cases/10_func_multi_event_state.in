@@ -1,0 +1,10 @@
+CREATE event=alpha capacity=4
+CREATE event=beta capacity=4
+RSVP event=alpha guest=g1 status=yes
+RSVP event=beta guest=g1 status=no
+RSVP event=alpha guest=g2 status=wait
+CANCEL event=beta guest=g1
+RSVP event=alpha guest=g2 status=yes
+REPORT event=alpha
+REPORT event=beta
+LEADERBOARD

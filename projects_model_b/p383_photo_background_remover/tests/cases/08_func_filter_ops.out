@@ -1,0 +1,18 @@
+OK LOAD p1 w=2 h=2 pixels=4 bg=1
+OK MASK p1 x=0 y=0 v=1 subject=1 version=1
+OK APPLY p1 mode=CUTOUT changed=3 version=2
+OK LOAD p2 w=4 h=4 pixels=16 bg=2
+OK MASK p2 x=0 y=0 v=1 subject=1 version=1
+OK MASK p2 x=1 y=0 v=1 subject=2 version=2
+OK MASK p2 x=0 y=1 v=1 subject=3 version=3
+OK MASK p2 x=1 y=1 v=1 subject=4 version=4
+OK APPLY p2 mode=CUTOUT changed=12 version=5
+OK LOAD p3 w=1 h=1 pixels=1 bg=3
+OK FILTER count=1 ids=p2
+OK FILTER count=1 ids=p3
+OK FILTER count=2 ids=p1,p2
+OK FILTER count=1 ids=p2
+OK FILTER count=2 ids=p1,p2
+OK FILTER count=1 ids=p3
+OK FILTER count=1 ids=p3
+ERR BAD_FILTER

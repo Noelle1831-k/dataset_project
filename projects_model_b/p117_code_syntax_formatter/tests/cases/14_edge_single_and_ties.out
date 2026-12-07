@@ -1,0 +1,26 @@
+OK REGISTER id=a1 lang=py indent=2 rev=1
+OK FORMAT id=a1 rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN a1
+| f();
+END a1
+OK LEADERBOARD matched=1 shown=1 mean=100 median=100 max=100 high=1
+# 1 id=a1 lang=py score=100 grade=CLEAN lines=1 depth=0
+OK REGISTER id=z1 lang=py indent=2 rev=1
+OK REGISTER id=m1 lang=py indent=2 rev=1
+OK FORMAT id=z1 rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN z1
+| g();
+END z1
+OK FORMAT id=m1 rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN m1
+| h();
+END m1
+OK REMOVE id=m1 rev=3
+OK ROLLBACK id=m1 rev=3 steps=1
+OK LEADERBOARD matched=3 shown=2 mean=100 median=100 max=100 high=3
+# 1 id=a1 lang=py score=100 grade=CLEAN lines=1 depth=0
+# 2 id=m1 lang=py score=100 grade=CLEAN lines=1 depth=0
+OK LEADERBOARD matched=3 shown=3 mean=100 median=100 max=100 high=3
+# 1 id=a1 lang=py score=100 grade=CLEAN lines=1 depth=0
+# 2 id=m1 lang=py score=100 grade=CLEAN lines=1 depth=0
+# 3 id=z1 lang=py score=100 grade=CLEAN lines=1 depth=0

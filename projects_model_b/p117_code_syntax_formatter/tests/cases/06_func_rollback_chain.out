@@ -1,0 +1,20 @@
+OK REGISTER id=chain lang=c indent=3 rev=1
+OK FORMAT id=chain rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN chain
+| a;
+END chain
+OK UPDATE id=chain rev=3
+OK FORMAT id=chain rev=4 score=89 grade=CLEAN lines=3 depth=1
+BEGIN chain
+| if (x) {
+|    y;
+| }
+END chain
+OK ROLLBACK id=chain rev=5 steps=2
+OK ROLLBACK id=chain rev=6 steps=1
+OK FORMAT id=chain rev=7 score=100 grade=CLEAN lines=1 depth=0
+BEGIN chain
+| a;
+END chain
+OK LEADERBOARD matched=1 shown=1 mean=100 median=100 max=100 high=1
+# 1 id=chain lang=c score=100 grade=CLEAN lines=1 depth=0

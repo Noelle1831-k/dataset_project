@@ -1,0 +1,41 @@
+OK REGISTER id=nest lang=c indent=2 rev=1
+OK FORMAT id=nest rev=2 score=72 grade=WARN lines=7 depth=2
+BEGIN nest
+| {
+|   a;
+|   {
+|     b;
+|     c;
+|   }
+| }
+END nest
+OK REGISTER id=brace lang=cpp indent=3 rev=1
+OK FORMAT id=brace rev=2 score=83 grade=CLEAN lines=5 depth=1
+BEGIN brace
+| if (x) {
+|    y;
+| } else {
+|    z;
+| }
+END brace
+OK REGISTER id=bare lang=js indent=4 rev=1
+OK FORMAT id=bare rev=2 score=94 grade=CLEAN lines=3 depth=0
+BEGIN bare
+| a;
+| b;
+| c;
+END bare
+OK REGISTER id=call lang=py indent=2 rev=1
+OK FORMAT id=call rev=2 score=82 grade=CLEAN lines=5 depth=1
+BEGIN call
+| for (i=0;
+| i<2;
+| i++) {
+|   f(i);
+| }
+END call
+OK LEADERBOARD matched=4 shown=4 mean=82 median=82 max=94 high=3
+# 1 id=bare lang=js score=94 grade=CLEAN lines=3 depth=0
+# 2 id=brace lang=cpp score=83 grade=CLEAN lines=5 depth=1
+# 3 id=call lang=py score=82 grade=CLEAN lines=5 depth=1
+# 4 id=nest lang=c score=72 grade=WARN lines=7 depth=2

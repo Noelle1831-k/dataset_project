@@ -1,0 +1,37 @@
+OK REGISTER id=clean lang=c indent=2 rev=1
+OK REGISTER id=warn lang=js indent=4 rev=1
+OK REGISTER id=complex lang=py indent=8 rev=1
+OK FORMAT id=clean rev=2 score=100 grade=CLEAN lines=1 depth=0
+BEGIN clean
+| f();
+END clean
+OK FORMAT id=warn rev=2 score=75 grade=WARN lines=6 depth=2
+BEGIN warn
+| if (a) {
+|     if (b) {
+|         c;
+|         d;
+|     }
+| }
+END warn
+OK FORMAT id=complex rev=2 score=51 grade=WARN lines=12 depth=3
+BEGIN complex
+| if (a) {
+|         if (b) {
+|                 if (c) {
+|                         a;
+|                         b;
+|                         c;
+|                         d;
+|                         e;
+|                         f;
+|                 }
+|         }
+| }
+END complex
+OK LEADERBOARD matched=1 shown=1 mean=100 median=100 max=100 high=1
+# 1 id=clean lang=c score=100 grade=CLEAN lines=1 depth=0
+OK LEADERBOARD matched=2 shown=2 mean=63 median=63 max=75 high=0
+# 1 id=warn lang=js score=75 grade=WARN lines=6 depth=2
+# 2 id=complex lang=py score=51 grade=WARN lines=12 depth=3
+OK LEADERBOARD matched=0 shown=0 mean=0 median=0 max=0 high=0

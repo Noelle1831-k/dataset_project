@@ -1,0 +1,11 @@
+OK LOAD x w=2 h=2 pixels=4 bg=0
+OK MASK x x=0 y=0 v=1 subject=1 version=1
+OK PAINT x x=0 y=0 c=5 version=2
+OK MASK x x=1 y=1 v=1 subject=2 version=3
+OK APPLY x mode=CUTOUT changed=2 version=4
+OK ROLLBACK x steps=1 version=3 subject=2
+OK INSPECT x w=2 h=2 subject=2 coverage=5000 removed=0 mean=2 p50=5 p90=5 bbox=0,0,1,1
+OK ROLLBACK x steps=2 version=1 subject=1
+OK INSPECT x w=2 h=2 subject=1 coverage=2500 removed=0 mean=0 p50=0 p90=0 bbox=0,0,0,0
+ERR NO_HISTORY
+OK INSPECT x w=2 h=2 subject=1 coverage=2500 removed=0 mean=0 p50=0 p90=0 bbox=0,0,0,0

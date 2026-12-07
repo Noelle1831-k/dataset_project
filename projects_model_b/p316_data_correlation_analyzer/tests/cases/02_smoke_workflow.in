@@ -1,0 +1,12 @@
+REGISTER id=w1 load=40 latency=12
+REGISTER id=w2 load=55 latency=15
+REGISTER id=w3 load=70 latency=19
+REGISTER id=w4 load=85 latency=23
+UPDATE id=w2 load=56 latency=16
+CORRELATE load latency
+RANK k=2
+REPORT var=load
+REMOVE id=w4
+ROLLBACK n=1
+REPORT var=load
+QUIT

@@ -1,0 +1,11 @@
+CREATE event=E1 capacity=1
+RSVP event=nope guest=g1 status=yes
+RSVP event=E1 guest=g1 status=yes
+RSVP event=E1 guest=g2 status=yes
+CANCEL event=E1 guest=g2
+CANCEL event=E1 guest=g1
+CANCEL event=E1 guest=g1
+ROLLBACK event=E1 steps=1
+ROLLBACK event=E1 steps=9
+RSVP event=E1 guest=g2 status=yes
+REPORT event=E1

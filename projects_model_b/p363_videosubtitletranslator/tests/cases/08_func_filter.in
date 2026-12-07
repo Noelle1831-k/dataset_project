@@ -1,0 +1,10 @@
+CREATE id=f1 video=clip_f1 src=en dst=es fmt=srt cues=5 chars=60
+CREATE id=f2 video=clip_f2 src=en dst=fr fmt=vtt cues=60 chars=900
+CREATE id=f3 video=clip_f3 src=ja dst=ko fmt=srt cues=300 chars=100
+CREATE id=f4 video=clip_f4 src=de dst=es fmt=srt cues=300 chars=7000
+FILTER src=en
+FILTER mincues=60 maxcues=300 by=cues
+FILTER dst=es k=1 by=chars
+FILTER status=open fmt=srt by=cost
+FILTER mincues=10 maxcues=4
+EXIT

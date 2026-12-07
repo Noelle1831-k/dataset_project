@@ -1,0 +1,12 @@
+OK LOAD p w=4 h=3 pixels=12 bg=12
+OK MASK p x=1 y=1 v=1 subject=1 version=1
+OK PAINT p x=1 y=1 c=220 version=2
+OK MASK p x=2 y=1 v=1 subject=2 version=3
+OK PAINT p x=2 y=1 c=80 version=4
+OK APPLY p mode=CUTOUT changed=10 version=5
+OK FILTER count=1 ids=p
+OK APPLY p mode=REPLACE changed=10 version=6
+OK APPLY p mode=REFINE changed=2 version=7
+ALERT EMPTY_SUBJECT p
+OK ROLLBACK p steps=1 version=6 subject=2
+OK INSPECT p w=4 h=3 subject=2 coverage=1666 removed=0 mean=150 p50=220 p90=220 bbox=1,1,2,1

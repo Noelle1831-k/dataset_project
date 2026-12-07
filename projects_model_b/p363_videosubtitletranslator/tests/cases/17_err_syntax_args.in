@@ -1,0 +1,12 @@
+CREATE id=bad
+CREATE id=bad video=v src=en dst=es fmt=srt cues=x chars=1
+CREATE id=bad video=v src=en dst=es fmt=mp4 cues=1 chars=1
+CREATE id=bad video=v src=en dst=en fmt=srt cues=1 chars=1
+CREATE id=ok video=ok src=en dst=es fmt=srt cues=1 chars=1 extra=7
+TRANSLATE id=ok segs=1=2
+TRANSLATE id=ok segs=1
+FILTER status=bogus
+LEADERBOARD k=0 by=cues
+GRIND now=1
+REPORT
+EXIT

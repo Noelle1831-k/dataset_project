@@ -1,0 +1,12 @@
+OK REGISTER id=w1 fields=2 total=1
+OK REGISTER id=w2 fields=2 total=2
+OK REGISTER id=w3 fields=2 total=3
+OK REGISTER id=w4 fields=2 total=4
+OK UPDATE id=w2 fields=2 changed=2 total=4
+OK CORRELATE a=load b=latency n=4 r_bp=10000 dir=POS class=STRONG
+OK RANK pairs=1
+PAIR rank=1 a=latency b=load r_bp=10000 n=4 class=STRONG
+OK REPORT var=load n=4 mean_mu=62750 median_mu=63000 min=40 max=85 spread=45
+OK REMOVE id=w4 total=3
+OK ROLLBACK restored=1 depth=5
+OK REPORT var=load n=4 mean_mu=62750 median_mu=63000 min=40 max=85 spread=45

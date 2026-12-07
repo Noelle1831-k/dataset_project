@@ -1,0 +1,16 @@
+REGISTER id=g1 v=2 w=9
+BOGUS z=1
+REGISTER id=g1 v=3 w=9
+UPDATE id=g9 v=1
+REGISTER id=g2 v=4 w=18
+
+REGISTER id=g3 v=6 w=27
+REPORT var=missing
+REGISTER id=g4 v=8 w=36
+CORRELATE v w
+REMOVE id=g1
+CORRELATE v w
+REMOVE id=g1
+REPORT var=w
+ROLLBACK n=2
+REPORT var=w

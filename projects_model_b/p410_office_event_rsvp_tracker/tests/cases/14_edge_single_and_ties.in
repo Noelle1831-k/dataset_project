@@ -1,0 +1,10 @@
+CREATE event=b capacity=1
+CREATE event=a capacity=1
+RSVP event=b guest=x status=wait
+RSVP event=a guest=x status=yes
+RSVP event=b guest=x status=yes
+ROLLBACK event=b steps=1
+LEADERBOARD
+FILTER event=b status=yes
+FILTER event=b status=wait
+REPORT event=b

@@ -1,0 +1,16 @@
+OK REGISTER id=x1 sport=SPRINT
+OK CAPTURE id=x1 tick=0 joint=KNEE angle=90 accuracy=10000
+OK CAPTURE id=x1 tick=2 joint=KNEE angle=100 accuracy=9445
+ERR NO_ATHLETE
+OK FILTER count=1
+ROW id=x1 score=9722 grade=ELITE
+OK LEADERBOARD k=1 count=1
+RANK 1 id=x1 score=9722
+OK REGISTER id=x2 sport=DUNK
+OK CAPTURE id=x2 tick=0 joint=SHOULDER angle=160 accuracy=10000
+OK EVAL id=x2 samples=1 score=10000 grade=ELITE flags=LOW_SAMPLE
+OK REPORT id=x1 samples=2 mean=95 median=95 p90=90 min=90 max=100 spread=10 score=9722 grade=ELITE flags=LOW_SAMPLE
+OK ROLLBACK undone=1 seq=4
+OK LEADERBOARD k=3 count=1
+RANK 1 id=x1 score=9722
+OK STATE athletes=2 samples=2 scored=1 seq=4
