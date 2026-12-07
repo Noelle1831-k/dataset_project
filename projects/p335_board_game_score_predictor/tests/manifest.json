@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p335_board_game_score_predictor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single roster, prediction and stats after two adds."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full init/add/record/predict/find/stats/undo workflow."
+    },
+    {
+      "id": "03_func_init_add",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_add.in",
+      "out_file": "cases/03_func_init_add.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity, duplicate ids and listing after repeated adds."
+    },
+    {
+      "id": "04_func_record_adapt",
+      "tag": "functional",
+      "in_file": "cases/04_func_record_adapt.in",
+      "out_file": "cases/04_func_record_adapt.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Residual accumulation and bias adaptation across game types."
+    },
+    {
+      "id": "05_func_predict_ranking",
+      "tag": "functional",
+      "in_file": "cases/05_func_predict_ranking.in",
+      "out_file": "cases/05_func_predict_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking order across five players with distinct profiles."
+    },
+    {
+      "id": "06_func_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_ties.in",
+      "out_file": "cases/06_func_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical profiles tie on score and break by ascending pid."
+    },
+    {
+      "id": "07_func_find_range",
+      "tag": "functional",
+      "in_file": "cases/07_func_find_range.in",
+      "out_file": "cases/07_func_find_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive skill range scans including empty and full spans."
+    },
+    {
+      "id": "08_func_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats.in",
+      "out_file": "cases/08_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count median, averages, best player and outlier selection."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo of records and adds replays earlier state."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo flips predictions and stats back to the prior snapshot."
+    },
+    {
+      "id": "21_func_bias_clamp",
+      "tag": "functional",
+      "in_file": "cases/21_func_bias_clamp.in",
+      "out_file": "cases/21_func_bias_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Extreme residuals saturate the adaptive bias at plus/minus 100."
+    },
+    {
+      "id": "22_func_ranking_depth",
+      "tag": "functional",
+      "in_file": "cases/22_func_ranking_depth.in",
+      "out_file": "cases/22_func_ranking_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Crowding penalty activates only from count three upward."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output and exits zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bound hits versus one-past-bound rejections."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative literals rejected while zero literals stay valid."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-player roster, tie ordering and emptying by undo."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses for pre-init commands and quit short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue handling and repeated undo to empty."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, numeric, name, type and unknown-command diagnostics with recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain violations followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic roster, record and prediction commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add, record, undo, predict and stats churn."
+    }
+  ]
+}

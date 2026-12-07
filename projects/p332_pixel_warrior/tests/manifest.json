@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p332_pixel_warrior",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Spawn two enemies, strike one, list the arena and print state."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upgrade, retreat to the next wave, inspect stats and roll it back."
+    },
+    {
+      "id": "03_func_strike_kill_bounty",
+      "tag": "functional",
+      "in_file": "cases/03_func_strike_kill_bounty.in",
+      "out_file": "cases/03_func_strike_kill_bounty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact kill, bounty payout, counter damage and NOTFOUND after death."
+    },
+    {
+      "id": "04_func_upgrade_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_chain.in",
+      "out_file": "cases/04_func_upgrade_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fund a full blade ladder, then probe level gaps and coin costs."
+    },
+    {
+      "id": "05_func_wave_retreat",
+      "tag": "functional",
+      "in_file": "cases/05_func_wave_retreat.in",
+      "out_file": "cases/05_func_wave_retreat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-wave retention, summed retreat damage and max wave guard."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layered undo replay back to INIT, then a partial upgrade rollback."
+    },
+    {
+      "id": "07_func_list_ordering",
+      "tag": "functional",
+      "in_file": "cases/07_func_list_ordering.in",
+      "out_file": "cases/07_func_list_ordering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Listing order uses hp descending then ascending id for hp ties."
+    },
+    {
+      "id": "08_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ranking.in",
+      "out_file": "cases/08_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threat ties break on hp and then id; TOP truncation and k=200."
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even and odd integer medians, floor means and live max threat."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wave advance, mid-wave spawn, ranked board and undo of a spawn."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin must produce no output and exit zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact upper and lower bounds for hp, atk, power, k and waves."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative rejection followed by valid extreme recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-enemy aggregates plus a one-hp survivor and final kill."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pre-init guards, argument arity guards and QUIT stopping the stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line skipping, continue after CMD errors, and kill short-circuit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, ids, types, numbers, weapons and query arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, level, coin and death errors each recover via undo."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "620 deterministic commands mixing every verb at arena scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved spawn, strike kills, undo, ranking and analytics churn."
+    }
+  ]
+}

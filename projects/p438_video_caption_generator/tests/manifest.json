@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p438_video_caption_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single asset add, segment, generate, list, top, stats, undo, delete"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three languages, generation, filtered listing and undo rollback"
+    },
+    {
+      "id": "03_func_seg_order",
+      "tag": "functional",
+      "in_file": "cases/03_func_seg_order.in",
+      "out_file": "cases/03_func_seg_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "segments inserted out of order are sorted and adjacent spans allowed"
+    },
+    {
+      "id": "04_func_gen_wrap",
+      "tag": "functional",
+      "in_file": "cases/04_func_gen_wrap.in",
+      "out_file": "cases/04_func_gen_wrap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "greedy wrapping, single overlong word, fit penalty and confidence"
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step undo stack drains to empty and rejects afterwards"
+    },
+    {
+      "id": "06_func_list_filter",
+      "tag": "functional",
+      "in_file": "cases/06_func_list_filter.in",
+      "out_file": "cases/06_func_list_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "language selector and minimum score predicate across generated states"
+    },
+    {
+      "id": "07_func_top_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_top_ties.in",
+      "out_file": "cases/07_func_top_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score ties broken by line count descending then id ascending"
+    },
+    {
+      "id": "08_func_del_readd",
+      "tag": "functional",
+      "in_file": "cases/08_func_del_readd.in",
+      "out_file": "cases/08_func_del_readd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "delete then re-add resets asset and undo restores prior incarnations"
+    },
+    {
+      "id": "09_func_stats_mixed",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_mixed.in",
+      "out_file": "cases/09_func_stats_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "integer mean, lower median for even counts, over budget and word totals"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "generation lock, undo unlock, segment insertion and regeneration"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace and blank lines only, then quit"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact duration, clarity, span, text and capacity comparisons"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed zero, leading zeros, integer limits, negative spans and id forms"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single asset, empty result set, k beyond count and score ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown ids and commands short-circuit before later mutations recover"
+    },
+    {
+      "id": "16_cf_loop_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_break.in",
+      "out_file": "cases/16_cf_loop_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "many sequential segment scans, deletion, undo replay and repeated queries"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity, malformed integers, invalid identifiers and recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "overlap, capacity, lock and text violations followed by valid work"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 randomized deterministic segment, generation, ranking and stat commands"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add, segment, generate, delete, undo, list, top and stats"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p403_data_formatter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic add, query, statistics, update, ranking, and QUIT handling."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Batch deduplication, ranking, undo, and cross-command state."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, duplicate rejection, update, delete, missing delete, and reuse."
+    },
+    {
+      "id": "04_func_dedup",
+      "tag": "functional",
+      "in_file": "cases/04_func_dedup.in",
+      "out_file": "cases/04_func_dedup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Name and city deduplication keep the lowest id and remain undoable."
+    },
+    {
+      "id": "05_func_scale",
+      "tag": "functional",
+      "in_file": "cases/05_func_scale.in",
+      "out_file": "cases/05_func_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer score scaling, clamping, filtering, and undo restoration."
+    },
+    {
+      "id": "06_func_upper",
+      "tag": "functional",
+      "in_file": "cases/06_func_upper.in",
+      "out_file": "cases/06_func_upper.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ASCII uppercase transformation on name and city with undo."
+    },
+    {
+      "id": "07_func_query_ops",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_ops.in",
+      "out_file": "cases/07_func_query_ops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every comparison operator for numeric and string query fields."
+    },
+    {
+      "id": "08_func_rank_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_tiebreak.in",
+      "out_file": "cases/08_func_rank_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Descending score ranking and ascending name ranking with id ties."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-level undo replays inverse states in strict LIFO order."
+    },
+    {
+      "id": "10_func_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats.in",
+      "out_file": "cases/10_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregates, integer mean and median, duplicate names, and city ties."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input exits cleanly without output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact lower and upper thresholds for ids, scores, active, and pct."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed query parsing, zero score, and invalid negative domain values."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record statistics, overlong top-k requests, and exact ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early validation returns and QUIT terminating before trailing input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loop scans, duplicate skipping, blank-line continue, and recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, rule, operator, and unknown-command error codes."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain validation failures followed by valid recovery operations."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "650 deterministic commands covering scale, filters, ranks, stats, undo."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "500 interleaved add/update/delete/undo/query/format/rank operations."
+    },
+    {
+      "id": "21_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/21_func_cross_state.in",
+      "out_file": "cases/21_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved formatting, ranking, filtering, undo, and aggregation."
+    },
+    {
+      "id": "22_edge_lex_order",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_lex_order.in",
+      "out_file": "cases/22_edge_lex_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ASCII lexicographic ordering and tie-breaking for rank and city stats."
+    }
+  ]
+}

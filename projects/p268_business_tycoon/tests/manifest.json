@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p268_business_tycoon",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimal happy path over init, hire, buy, price, sell."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full cycle with marketing, ticks, ranking and undo."
+    },
+    {
+      "id": "03_func_staffing",
+      "tag": "functional",
+      "in_file": "cases/03_func_staffing.in",
+      "out_file": "cases/03_func_staffing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hiring, raises, firing and duplicate id rejection."
+    },
+    {
+      "id": "04_func_inventory",
+      "tag": "functional",
+      "in_file": "cases/04_func_inventory.in",
+      "out_file": "cases/04_func_inventory.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted cost basis and proportional basis removal."
+    },
+    {
+      "id": "05_func_marketing_step",
+      "tag": "functional",
+      "in_file": "cases/05_func_marketing_step.in",
+      "out_file": "cases/05_func_marketing_step.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ad tiers, decay and per-tick demand sales."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback chain across mixed mutations."
+    },
+    {
+      "id": "07_func_ranking_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_ranking_ties.in",
+      "out_file": "cases/07_func_ranking_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties broken by skill, salary then id."
+    },
+    {
+      "id": "08_func_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_filters.in",
+      "out_file": "cases/08_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Skill predicates and low-stock range scans."
+    },
+    {
+      "id": "09_func_stats_aggregates",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregates.in",
+      "out_file": "cases/09_func_stats_aggregates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, extremes and utilization."
+    },
+    {
+      "id": "10_func_capacity_funds",
+      "tag": "functional",
+      "in_file": "cases/10_func_capacity_funds.in",
+      "out_file": "cases/10_func_capacity_funds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact cash and capacity equality boundaries."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only stdin produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact <=, < and == sweeps on every numeric limit."
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero capacity, signed tokens and overflow guards."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single SKU with fully tied employees."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, repeated INIT and QUIT short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick loop continue/break paths plus top-k clamp."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity failures for every family then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range and lookup failures each followed by valid input."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands on 20 staff and 12 SKUs."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "330 interleaved churn commands with errors and undo."
+    }
+  ]
+}
