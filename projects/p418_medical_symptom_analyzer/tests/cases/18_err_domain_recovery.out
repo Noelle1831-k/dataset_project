@@ -1,0 +1,20 @@
+OK ADD dup
+ERR DUP_ID
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR RANGE
+ERR RANGE
+ERR RANGE
+OK ADD range
+CASE C0001 recover 2
+MATCH dup Dup 10000 3 30
+MATCH range Range 10000 3 30
+ACT 3 ANALYZE C0001
+ACT 2 ADD range
+ACT 1 ADD dup
+END 3
+UNDO ANALYZE C0001
+STATS conditions=2 symptoms=2 cases=0 avg_severity=3 avg_cost=30 top_condition=-
+UNDO ADD range
+COND dup Dup 3 30 x,y
+END 1

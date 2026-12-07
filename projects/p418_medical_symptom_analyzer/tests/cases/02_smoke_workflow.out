@@ -1,0 +1,14 @@
+OK ADD asthma
+OK ADD bronch
+OK UPDATE asthma
+CASE C0001 alice 2
+MATCH asthma Asthma_Moderate 10000 3 1800
+MATCH bronch Bronchitis 2500 3 1400
+PSTATS alice cases=1 symptoms=2 avg_match=6250 top_condition=asthma
+ACT 4 ANALYZE C0001
+ACT 3 UPDATE asthma
+ACT 2 ADD bronch
+ACT 1 ADD asthma
+END 4
+UNDO ANALYZE C0001
+STATS conditions=2 symptoms=4 cases=0 avg_severity=3 avg_cost=1600 top_condition=-

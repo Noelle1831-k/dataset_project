@@ -1,0 +1,14 @@
+OK ADD a1
+OK ADD a2
+OK UPDATE a1
+COND a2 Beta 5 999999 s2,s3
+COND a1 Alpha_New 4 250 s1,s3,s4
+END 2
+OK DEL a2
+COND a1 Alpha_New 4 250 s1,s3,s4
+END 1
+STATS conditions=1 symptoms=3 cases=0 avg_severity=4 avg_cost=250 top_condition=-
+ACT 4 DEL a2
+ACT 3 UPDATE a1
+ACT 2 ADD a2
+END 3

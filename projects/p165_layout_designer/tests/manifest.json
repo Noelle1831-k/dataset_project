@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p165_layout_designer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "grid setup, three shapes, stats, top-2 and export"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two-step undo after align and resize"
+    },
+    {
+      "id": "03_func_grid_define",
+      "tag": "functional",
+      "in_file": "cases/03_func_grid_define.in",
+      "out_file": "cases/03_func_grid_define.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all ten layers plus grid reconfiguration"
+    },
+    {
+      "id": "04_func_move_resize",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_resize.in",
+      "out_file": "cases/04_func_move_resize.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "move and resize with undo rollback of resize"
+    },
+    {
+      "id": "05_func_align_x",
+      "tag": "functional",
+      "in_file": "cases/05_func_align_x.in",
+      "out_file": "cases/05_func_align_x.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "x alignment then y alignment including the anchor id"
+    },
+    {
+      "id": "06_func_align_y_atomic",
+      "tag": "functional",
+      "in_file": "cases/06_func_align_y_atomic.in",
+      "out_file": "cases/06_func_align_y_atomic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "failed align leaves state untouched, valid align then undo"
+    },
+    {
+      "id": "07_func_select_region",
+      "tag": "functional",
+      "in_file": "cases/07_func_select_region.in",
+      "out_file": "cases/07_func_select_region.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "containment scan distinguishes nested and partial boxes"
+    },
+    {
+      "id": "08_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ranking.in",
+      "out_file": "cases/08_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "area ordering with layer and identifier tie-breaks"
+    },
+    {
+      "id": "09_func_stats_overlap",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_overlap.in",
+      "out_file": "cases/09_func_stats_overlap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "overlap counting and extreme tracking across updates"
+    },
+    {
+      "id": "10_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_undo_chain.in",
+      "out_file": "cases/10_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "six mutations unwound one by one until the stack empties"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "whitespace-only stream exits 0 with no output"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive limits on grid, coordinates, size, layer and k"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "negative, signed-zero, leading-zero and oversized tokens"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record, then three equal-area ties resolved by layer and id"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown command and QUIT short-circuit the remaining stream"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating branch ladder over generated shape ids"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "token count, identifier and integer type failures then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate and missing-id errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "593 commands over 180 shapes with interleaved scans and undo"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "321 churn steps mixing mutations, scans and stale-id probes"
+    },
+    {
+      "id": "21_func_export_order",
+      "tag": "functional",
+      "in_file": "cases/21_func_export_order.in",
+      "out_file": "cases/21_func_export_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "byte-lexicographic ordering over mixed-case punctuation ids"
+    },
+    {
+      "id": "22_edge_capacity_limit",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_capacity_limit.in",
+      "out_file": "cases/22_edge_capacity_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "shape capacity ceiling at 512 plus rollback below it"
+    }
+  ]
+}

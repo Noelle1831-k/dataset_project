@@ -1,0 +1,13 @@
+OK ADD x1
+OK ADD x2
+CASE C0001 u1 2
+MATCH x1 Old 10000 1 100
+MATCH x2 Stable 3333 4 400
+OK UPDATE x1
+CASE C0002 u1 3
+MATCH x1 New 10000 5 25
+MATCH x2 Stable 6666 4 400
+COND x1 New 5 25 fever,cough,sneeze
+COND x2 Stable 4 400 cough,sneeze
+END 2
+PSTATS u1 cases=2 symptoms=3 avg_match=7499 top_condition=x1

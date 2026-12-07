@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p339_notesync",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create two notes, edit, retag, inspect history, rank and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sync cursors across two devices with a delete rolled back by UNDO."
+    },
+    {
+      "id": "03_func_create_edit",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_edit.in",
+      "out_file": "cases/03_func_create_edit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated edits grow revisions and the version trail; duplicate rejected."
+    },
+    {
+      "id": "04_func_tag_del",
+      "tag": "functional",
+      "in_file": "cases/04_func_tag_del.in",
+      "out_file": "cases/04_func_tag_del.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Retag, delete, delete-missing and recreate the same identifier."
+    },
+    {
+      "id": "05_func_sync_cursor",
+      "tag": "functional",
+      "in_file": "cases/05_func_sync_cursor.in",
+      "out_file": "cases/05_func_sync_cursor.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Independent device cursors only replay changes stamped after the cursor."
+    },
+    {
+      "id": "06_func_history_restore",
+      "tag": "functional",
+      "in_file": "cases/06_func_history_restore.in",
+      "out_file": "cases/06_func_history_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Restore old bodies, which are themselves appended to the version trail."
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A five-deep rollback walks the notebook back to its initial state."
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores must break ties by ascending identifier before applying K."
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag histogram, revision sums, lower median and synced counters."
+    },
+    {
+      "id": "10_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command.in",
+      "out_file": "cases/10_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sync, restore and undo compose without corrupting revision stamps."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input must produce no output and exit zero."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact length and numeric ceilings at 16/17, 24/25, 64/65 and K bounds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero K, leading zeros, version zero and signed arguments at the edges."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-note notebook, empty notebook and repeated idempotent stats."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowercase verbs, blank lines and QUIT halting the stream immediately."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dense scans exercise wildcard filtering, continue branches and sorting."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, types and identifiers each yield a single ERR line."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors (missing ids, duplicate ids, bad versions) then clean recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hundreds of interleaved mutations exercise bounded trails and undo depth."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Add/edit/tag/delete/undo/rank churn with randomized victim selection."
+    }
+  ]
+}

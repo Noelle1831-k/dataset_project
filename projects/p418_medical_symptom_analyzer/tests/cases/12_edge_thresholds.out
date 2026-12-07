@@ -1,0 +1,13 @@
+OK ADD min
+OK ADD max
+COND min Min 1 0 a
+END 1
+COND max Max 5 1000000 a,b,c,d
+END 1
+CASE C0001 threshold 4
+MATCH max Max 10000 5 1000000
+MATCH min Min 2500 1 0
+CASE C0002 threshold2 3
+MATCH max Max 4000 5 1000000
+MATCH min Min 3333 1 0
+STATS conditions=2 symptoms=4 cases=2 avg_severity=3 avg_cost=500000 top_condition=max

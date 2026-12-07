@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p140_music_scale_builder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create a scale, append three degrees and render it."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create/list/top/undo workflow with QUIT exit."
+    },
+    {
+      "id": "03_func_create_list",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_list.in",
+      "out_file": "cases/03_func_create_list.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate id rejection plus root filtered listings."
+    },
+    {
+      "id": "04_func_degree_edit",
+      "tag": "functional",
+      "in_file": "cases/04_func_degree_edit.in",
+      "out_file": "cases/04_func_degree_edit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Insert, replace with re-sort, delete and duplicate degree guards."
+    },
+    {
+      "id": "05_func_show_render",
+      "tag": "functional",
+      "in_file": "cases/05_func_show_render.in",
+      "out_file": "cases/05_func_show_render.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Octave rendering of a wide scale and an empty scale."
+    },
+    {
+      "id": "06_func_range_octaves",
+      "tag": "functional",
+      "in_file": "cases/06_func_range_octaves.in",
+      "out_file": "cases/06_func_range_octaves.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Octave range widening, narrowing and inverted range rejection."
+    },
+    {
+      "id": "07_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_rollback.in",
+      "out_file": "cases/07_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback replays exact prior state and empties the history."
+    },
+    {
+      "id": "08_func_top_ranking",
+      "tag": "functional",
+      "in_file": "cases/08_func_top_ranking.in",
+      "out_file": "cases/08_func_top_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking with span tie-break and id tie-break."
+    },
+    {
+      "id": "09_func_stats_aggregation",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregation.in",
+      "out_file": "cases/09_func_stats_aggregation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Integer mean, lower median, maximum and degree distribution."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved mutations across two scales with undo interaction."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and whitespace-only stdin yields no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact boundary sweeps for pitch, degree index, caps and top-K."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-domain scalars with recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-element scale, single octave and a three-way tie."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, arity short-circuits and QUIT early exit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated guard failures, re-sorting and a drain of the undo stack."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, identifiers and integers followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Field domain errors leave state untouched, then valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred plus deterministic commands over twenty-four scales."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved add/set/del/undo/query churn with injected errors."
+    }
+  ]
+}

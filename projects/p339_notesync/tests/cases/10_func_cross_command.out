@@ -1,0 +1,29 @@
+OK CREATE x1 1
+OK CREATE x2 1
+SYNC x1 1
+SYNC x2 1
+SYNC END 2
+OK EDIT x1 2
+SYNC x1 2
+SYNC END 1
+OK RESTORE x1 3
+SYNC x2 1
+SYNC x1 3
+SYNC END 2
+OK TAG x2 2
+RANK 1 x1 205
+RANK END 1
+VER 1 bodyone
+VER 2 bodyoneplus
+VER 3 bodyone
+HIST x1 3
+OK UNDO 2
+SYNC END 0
+STATS notes 2
+STATS revs 4
+STATS meanrev 2
+STATS medrev 1
+STATS tag work
+STATS devices 2
+STATS synced 5
+STATS END

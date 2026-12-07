@@ -1,0 +1,18 @@
+OK ADD p1
+OK ADD p2
+OK ADD p3
+CASE C0001 sam 2
+MATCH p1 POne 10000 2 101
+MATCH p2 PTwo 3333 4 202
+CASE C0002 sam 3
+MATCH p3 PThree 6666 5 303
+MATCH p2 PTwo 6666 4 202
+MATCH p1 POne 2500 2 101
+CASE C0003 lee 2
+MATCH p3 PThree 3333 5 303
+MATCH p2 PTwo 3333 4 202
+MATCH p1 POne 3333 2 101
+PSTATS sam cases=2 symptoms=4 avg_match=5833 top_condition=p1
+PSTATS lee cases=1 symptoms=2 avg_match=3333 top_condition=p1
+PSTATS nobody cases=0 symptoms=0 avg_match=0 top_condition=-
+STATS conditions=3 symptoms=4 cases=3 avg_severity=3 avg_cost=202 top_condition=p1
