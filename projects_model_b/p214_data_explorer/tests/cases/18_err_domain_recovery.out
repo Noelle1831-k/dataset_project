@@ -1,0 +1,21 @@
+OK REGISTER main 1
+OK APPEND main a 1
+OK APPEND main b 2
+ERR DUP_KEY
+ERR NO_KEY
+ERR NO_KEY
+FILTER 1 2
+b 2 y
+OK ROLLBACK 1
+FILTER 1 1
+a 1 x
+OK UPDATE main a 1
+REPORT main rows=1 sum=10 mean=10 median=10 p25=10 p75=10 min=10 max=10 outliers=0
+OK REMOVE main a 0
+OK ROLLBACK 2
+REPORT main rows=1 sum=1 mean=1 median=1 p25=1 p75=1 min=1 max=1 outliers=0
+OK REMOVE main a 0
+OK ROLLBACK 1
+ERR DUP_ID
+OK ROLLBACK 2
+ERR NO_DATASET

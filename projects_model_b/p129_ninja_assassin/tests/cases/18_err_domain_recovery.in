@@ -1,0 +1,15 @@
+REGISTER id=D1 zone=keep threat=300 stealth=300 bounty=1000
+REGISTER id=D2 zone=keep threat=400 stealth=400 bounty=2000
+REGISTER id=D1 zone=keep threat=1 stealth=1 bounty=1
+UPDATE id=NOPE threat=+1
+UPDATE id=D1 threat=+1001
+UPDATE id=D1 status=GHOST
+ROLLBACK steps=5
+ROLLBACK steps=1
+FILTER
+REMOVE id=D1
+REMOVE id=D1
+ROLLBACK steps=2
+REGISTER id=D3 zone=keep threat=500 stealth=500 bounty=3000
+REPORT
+EXIT

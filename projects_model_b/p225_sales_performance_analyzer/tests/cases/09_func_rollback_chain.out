@@ -1,0 +1,20 @@
+OK REGISTER D00
+OK REGISTER D01
+OK REGISTER D02
+OK CLOSE D00
+OK CLOSE D01
+REPORT deals=3 open=1 closed=2 refunded=0
+REVENUE cents=30000 units=3
+AMOUNT mean=15000 median=15000 p90=10000 max=20000
+OUTLIERS count=0 threshold=45000
+OK ROLLBACK undone=1 seq=4
+REPORT deals=3 open=2 closed=1 refunded=0
+REVENUE cents=10000 units=1
+AMOUNT mean=10000 median=10000 p90=10000 max=10000
+OUTLIERS count=0 threshold=30000
+OK ROLLBACK undone=2 seq=2
+REPORT deals=2 open=2 closed=0 refunded=0
+REVENUE cents=0 units=0
+AMOUNT mean=0 median=0 p90=0 max=0
+OUTLIERS count=0 threshold=0
+LEADERBOARD 0

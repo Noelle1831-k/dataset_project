@@ -1,0 +1,545 @@
+OK REGISTER id=C01 count=1
+OK REGISTER id=C02 count=2
+OK REGISTER id=C03 count=3
+OK REGISTER id=C04 count=4
+OK REGISTER id=C05 count=5
+OK REGISTER id=C06 count=6
+OK REGISTER id=C07 count=7
+OK REGISTER id=C08 count=8
+OK REGISTER id=C09 count=9
+OK REGISTER id=C10 count=10
+OK REGISTER id=C11 count=11
+OK REGISTER id=C12 count=12
+OK UPDATE id=C01 threat=212 stealth=310 bounty=1410 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=326 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C03 threat=276 stealth=427 bounty=3583 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=325 median_threat=280 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=14
+OK UPDATE id=C05 threat=435 stealth=289 bounty=1743 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=325 median_threat=280 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=15
+OK UPDATE id=C07 threat=452 stealth=392 bounty=1592 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=324 median_threat=280 p90_threat=452 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=16
+OK UPDATE id=C09 threat=355 stealth=364 bounty=3096 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=325 median_threat=280 p90_threat=452 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=17
+OK UPDATE id=C11 threat=240 stealth=473 bounty=3660 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=325 median_threat=280 p90_threat=452 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=18
+FILTER count=4
+TARGET id=C02 zone=shrine threat=316 stealth=230 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=435 stealth=289 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=240 stealth=473 bounty=3660 status=ACTIVE
+OK REMOVE id=C02 count=11
+FILTER count=4
+TARGET id=C01 zone=yard threat=212 stealth=310 bounty=1410 status=ACTIVE
+TARGET id=C04 zone=yard threat=492 stealth=373 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=452 stealth=392 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C04 count=10
+FILTER count=4
+TARGET id=C03 zone=alley threat=276 stealth=427 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=269 stealth=213 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=355 stealth=364 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C06 count=9
+FILTER count=3
+TARGET id=C05 zone=shrine threat=435 stealth=289 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=240 stealth=473 bounty=3660 status=ACTIVE
+OK REMOVE id=C08 count=8
+FILTER count=3
+TARGET id=C01 zone=yard threat=212 stealth=310 bounty=1410 status=ACTIVE
+TARGET id=C07 zone=yard threat=452 stealth=392 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C10 count=7
+FILTER count=3
+TARGET id=C03 zone=alley threat=276 stealth=427 bounty=3583 status=ACTIVE
+TARGET id=C09 zone=alley threat=355 stealth=364 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C12 count=6
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=452
+RANK 2 id=C05 value=435
+RANK 3 id=C09 value=355
+RANK 4 id=C03 value=276
+OK ROLLBACK steps=2 undone=2 count=8 journal=22
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=452
+RANK 2 id=C05 value=435
+RANK 3 id=C09 value=355
+RANK 4 id=C10 value=280
+OK ROLLBACK steps=2 undone=2 count=10 journal=20
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=452
+RANK 2 id=C05 value=435
+RANK 3 id=C08 value=360
+RANK 4 id=C09 value=355
+OK ROLLBACK steps=2 undone=2 count=12 journal=18
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=452
+RANK 3 id=C05 value=435
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=16
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=452
+RANK 3 id=C05 value=435
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=14
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=12
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=12
+OK UPDATE id=C02 threat=317 stealth=238 bounty=1220 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C04 threat=477 stealth=371 bounty=3298 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=326 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:477 top_bounty=C12:3855 journal=14
+OK UPDATE id=C06 threat=284 stealth=209 bounty=3443 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=284 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:477 top_bounty=C12:3855 journal=15
+OK UPDATE id=C08 threat=368 stealth=315 bounty=2544 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=284 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:477 top_bounty=C12:3855 journal=16
+OK UPDATE id=C10 threat=269 stealth=429 bounty=1825 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=284 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:477 top_bounty=C12:3855 journal=17
+OK UPDATE id=C12 threat=220 stealth=265 bounty=3855 status=ACTIVE
+OK REMOVE id=C01 count=11
+FILTER count=4
+TARGET id=C03 zone=alley threat=282 stealth=424 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=284 stealth=209 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=349 stealth=367 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=220 stealth=265 bounty=3855 status=ACTIVE
+OK REMOVE id=C03 count=10
+FILTER count=4
+TARGET id=C02 zone=shrine threat=317 stealth=238 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=442 stealth=288 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=368 stealth=315 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=230 stealth=465 bounty=3660 status=ACTIVE
+OK REMOVE id=C05 count=9
+FILTER count=3
+TARGET id=C04 zone=yard threat=477 stealth=371 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=461 stealth=381 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=269 stealth=429 bounty=1825 status=ACTIVE
+OK REMOVE id=C07 count=8
+FILTER count=3
+TARGET id=C06 zone=alley threat=284 stealth=209 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=349 stealth=367 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=220 stealth=265 bounty=3855 status=ACTIVE
+OK REMOVE id=C09 count=7
+FILTER count=3
+TARGET id=C02 zone=shrine threat=317 stealth=238 bounty=1220 status=ACTIVE
+TARGET id=C08 zone=shrine threat=368 stealth=315 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=230 stealth=465 bounty=3660 status=ACTIVE
+OK REMOVE id=C11 count=6
+FILTER count=2
+TARGET id=C04 zone=yard threat=477 stealth=371 bounty=3298 status=ACTIVE
+TARGET id=C10 zone=yard threat=269 stealth=429 bounty=1825 status=ACTIVE
+OK ROLLBACK steps=2 undone=2 count=8 journal=22
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=477
+RANK 2 id=C08 value=368
+RANK 3 id=C09 value=349
+RANK 4 id=C02 value=317
+OK ROLLBACK steps=2 undone=2 count=10 journal=20
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=477
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=368
+OK ROLLBACK steps=2 undone=2 count=12 journal=18
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=477
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=368
+OK ROLLBACK steps=2 undone=2 count=12 journal=16
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=477
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=368
+OK ROLLBACK steps=2 undone=2 count=12 journal=14
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=477
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=12
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK UPDATE id=C01 threat=224 stealth=307 bounty=1410 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C03 threat=293 stealth=439 bounty=3583 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=293 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=14
+OK UPDATE id=C05 threat=433 stealth=286 bounty=1743 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=293 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=15
+OK UPDATE id=C07 threat=446 stealth=395 bounty=1592 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=326 median_threat=293 p90_threat=446 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=16
+OK UPDATE id=C09 threat=339 stealth=379 bounty=3096 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=325 median_threat=293 p90_threat=446 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=17
+OK UPDATE id=C11 threat=225 stealth=469 bounty=3660 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=325 median_threat=293 p90_threat=446 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=18
+FILTER count=4
+TARGET id=C02 zone=shrine threat=316 stealth=230 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=433 stealth=286 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=225 stealth=469 bounty=3660 status=ACTIVE
+OK REMOVE id=C02 count=11
+FILTER count=4
+TARGET id=C01 zone=yard threat=224 stealth=307 bounty=1410 status=ACTIVE
+TARGET id=C04 zone=yard threat=492 stealth=373 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=446 stealth=395 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C04 count=10
+FILTER count=4
+TARGET id=C03 zone=alley threat=293 stealth=439 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=269 stealth=213 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=339 stealth=379 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C06 count=9
+FILTER count=3
+TARGET id=C05 zone=shrine threat=433 stealth=286 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=225 stealth=469 bounty=3660 status=ACTIVE
+OK REMOVE id=C08 count=8
+FILTER count=3
+TARGET id=C01 zone=yard threat=224 stealth=307 bounty=1410 status=ACTIVE
+TARGET id=C07 zone=yard threat=446 stealth=395 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C10 count=7
+FILTER count=3
+TARGET id=C03 zone=alley threat=293 stealth=439 bounty=3583 status=ACTIVE
+TARGET id=C09 zone=alley threat=339 stealth=379 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C12 count=6
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=446
+RANK 2 id=C05 value=433
+RANK 3 id=C09 value=339
+RANK 4 id=C03 value=293
+OK ROLLBACK steps=2 undone=2 count=8 journal=22
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=446
+RANK 2 id=C05 value=433
+RANK 3 id=C09 value=339
+RANK 4 id=C03 value=293
+OK ROLLBACK steps=2 undone=2 count=10 journal=20
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=446
+RANK 2 id=C05 value=433
+RANK 3 id=C08 value=360
+RANK 4 id=C09 value=339
+OK ROLLBACK steps=2 undone=2 count=12 journal=18
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=446
+RANK 3 id=C05 value=433
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=16
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=446
+RANK 3 id=C05 value=433
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=14
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=12
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=12
+OK UPDATE id=C02 threat=330 stealth=215 bounty=1220 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C04 threat=501 stealth=366 bounty=3298 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=329 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:501 top_bounty=C12:3855 journal=14
+OK UPDATE id=C06 threat=278 stealth=212 bounty=3443 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=330 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:501 top_bounty=C12:3855 journal=15
+OK UPDATE id=C08 threat=348 stealth=321 bounty=2544 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=329 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:501 top_bounty=C12:3855 journal=16
+OK UPDATE id=C10 threat=266 stealth=442 bounty=1825 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:501 top_bounty=C12:3855 journal=17
+OK UPDATE id=C12 threat=214 stealth=285 bounty=3855 status=ACTIVE
+OK REMOVE id=C01 count=11
+FILTER count=4
+TARGET id=C03 zone=alley threat=282 stealth=424 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=278 stealth=212 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=349 stealth=367 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=214 stealth=285 bounty=3855 status=ACTIVE
+OK REMOVE id=C03 count=10
+FILTER count=4
+TARGET id=C02 zone=shrine threat=330 stealth=215 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=442 stealth=288 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=348 stealth=321 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=230 stealth=465 bounty=3660 status=ACTIVE
+OK REMOVE id=C05 count=9
+FILTER count=3
+TARGET id=C04 zone=yard threat=501 stealth=366 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=461 stealth=381 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=266 stealth=442 bounty=1825 status=ACTIVE
+OK REMOVE id=C07 count=8
+FILTER count=3
+TARGET id=C06 zone=alley threat=278 stealth=212 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=349 stealth=367 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=214 stealth=285 bounty=3855 status=ACTIVE
+OK REMOVE id=C09 count=7
+FILTER count=3
+TARGET id=C02 zone=shrine threat=330 stealth=215 bounty=1220 status=ACTIVE
+TARGET id=C08 zone=shrine threat=348 stealth=321 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=230 stealth=465 bounty=3660 status=ACTIVE
+OK REMOVE id=C11 count=6
+FILTER count=2
+TARGET id=C04 zone=yard threat=501 stealth=366 bounty=3298 status=ACTIVE
+TARGET id=C10 zone=yard threat=266 stealth=442 bounty=1825 status=ACTIVE
+OK ROLLBACK steps=2 undone=2 count=8 journal=22
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=501
+RANK 2 id=C09 value=349
+RANK 3 id=C08 value=348
+RANK 4 id=C02 value=330
+OK ROLLBACK steps=2 undone=2 count=10 journal=20
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=501
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C09 value=349
+OK ROLLBACK steps=2 undone=2 count=12 journal=18
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=501
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C09 value=349
+OK ROLLBACK steps=2 undone=2 count=12 journal=16
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=501
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C09 value=349
+OK ROLLBACK steps=2 undone=2 count=12 journal=14
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=501
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=12
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK UPDATE id=C01 threat=234 stealth=317 bounty=1410 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C03 threat=296 stealth=411 bounty=3583 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=329 median_threat=296 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=14
+OK UPDATE id=C05 threat=432 stealth=300 bounty=1743 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=296 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=15
+OK UPDATE id=C07 threat=446 stealth=391 bounty=1592 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=296 p90_threat=446 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=16
+OK UPDATE id=C09 threat=363 stealth=381 bounty=3096 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=296 p90_threat=446 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=17
+OK UPDATE id=C11 threat=244 stealth=451 bounty=3660 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=329 median_threat=296 p90_threat=446 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=18
+FILTER count=4
+TARGET id=C02 zone=shrine threat=316 stealth=230 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=432 stealth=300 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=244 stealth=451 bounty=3660 status=ACTIVE
+OK REMOVE id=C02 count=11
+FILTER count=4
+TARGET id=C01 zone=yard threat=234 stealth=317 bounty=1410 status=ACTIVE
+TARGET id=C04 zone=yard threat=492 stealth=373 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=446 stealth=391 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C04 count=10
+FILTER count=4
+TARGET id=C03 zone=alley threat=296 stealth=411 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=269 stealth=213 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=363 stealth=381 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C06 count=9
+FILTER count=3
+TARGET id=C05 zone=shrine threat=432 stealth=300 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=244 stealth=451 bounty=3660 status=ACTIVE
+OK REMOVE id=C08 count=8
+FILTER count=3
+TARGET id=C01 zone=yard threat=234 stealth=317 bounty=1410 status=ACTIVE
+TARGET id=C07 zone=yard threat=446 stealth=391 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C10 count=7
+FILTER count=3
+TARGET id=C03 zone=alley threat=296 stealth=411 bounty=3583 status=ACTIVE
+TARGET id=C09 zone=alley threat=363 stealth=381 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C12 count=6
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=446
+RANK 2 id=C05 value=432
+RANK 3 id=C09 value=363
+RANK 4 id=C03 value=296
+OK ROLLBACK steps=2 undone=2 count=8 journal=22
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=446
+RANK 2 id=C05 value=432
+RANK 3 id=C09 value=363
+RANK 4 id=C03 value=296
+OK ROLLBACK steps=2 undone=2 count=10 journal=20
+LEADERBOARD metric=threat k=4
+RANK 1 id=C07 value=446
+RANK 2 id=C05 value=432
+RANK 3 id=C09 value=363
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=18
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=446
+RANK 3 id=C05 value=432
+RANK 4 id=C09 value=363
+OK ROLLBACK steps=2 undone=2 count=12 journal=16
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=446
+RANK 3 id=C05 value=432
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=14
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=12
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=12
+OK UPDATE id=C02 threat=329 stealth=237 bounty=1220 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C04 threat=504 stealth=367 bounty=3298 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=329 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:504 top_bounty=C12:3855 journal=14
+OK UPDATE id=C06 threat=276 stealth=198 bounty=3443 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=330 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:504 top_bounty=C12:3855 journal=15
+OK UPDATE id=C08 threat=346 stealth=317 bounty=2544 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:504 top_bounty=C12:3855 journal=16
+OK UPDATE id=C10 threat=291 stealth=428 bounty=1825 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=329 median_threat=291 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:504 top_bounty=C12:3855 journal=17
+OK UPDATE id=C12 threat=220 stealth=273 bounty=3855 status=ACTIVE
+OK REMOVE id=C01 count=11
+FILTER count=4
+TARGET id=C03 zone=alley threat=282 stealth=424 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=276 stealth=198 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=349 stealth=367 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=220 stealth=273 bounty=3855 status=ACTIVE
+OK REMOVE id=C03 count=10
+FILTER count=4
+TARGET id=C02 zone=shrine threat=329 stealth=237 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=442 stealth=288 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=346 stealth=317 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=230 stealth=465 bounty=3660 status=ACTIVE
+OK REMOVE id=C05 count=9
+FILTER count=3
+TARGET id=C04 zone=yard threat=504 stealth=367 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=461 stealth=381 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=291 stealth=428 bounty=1825 status=ACTIVE
+OK REMOVE id=C07 count=8
+FILTER count=3
+TARGET id=C06 zone=alley threat=276 stealth=198 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=349 stealth=367 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=220 stealth=273 bounty=3855 status=ACTIVE
+OK REMOVE id=C09 count=7
+FILTER count=3
+TARGET id=C02 zone=shrine threat=329 stealth=237 bounty=1220 status=ACTIVE
+TARGET id=C08 zone=shrine threat=346 stealth=317 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=230 stealth=465 bounty=3660 status=ACTIVE
+OK REMOVE id=C11 count=6
+FILTER count=2
+TARGET id=C04 zone=yard threat=504 stealth=367 bounty=3298 status=ACTIVE
+TARGET id=C10 zone=yard threat=291 stealth=428 bounty=1825 status=ACTIVE
+OK ROLLBACK steps=2 undone=2 count=8 journal=22
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=504
+RANK 2 id=C09 value=349
+RANK 3 id=C08 value=346
+RANK 4 id=C02 value=329
+OK ROLLBACK steps=2 undone=2 count=10 journal=20
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=504
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C09 value=349
+OK ROLLBACK steps=2 undone=2 count=12 journal=18
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=504
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C09 value=349
+OK ROLLBACK steps=2 undone=2 count=12 journal=16
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=504
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C09 value=349
+OK ROLLBACK steps=2 undone=2 count=12 journal=14
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=504
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK ROLLBACK steps=2 undone=2 count=12 journal=12
+LEADERBOARD metric=threat k=4
+RANK 1 id=C04 value=492
+RANK 2 id=C07 value=461
+RANK 3 id=C05 value=442
+RANK 4 id=C08 value=360
+OK UPDATE id=C01 threat=228 stealth=306 bounty=1410 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=282 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=13
+OK UPDATE id=C03 threat=286 stealth=410 bounty=3583 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=286 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=14
+OK UPDATE id=C05 threat=442 stealth=288 bounty=1743 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=328 median_threat=286 p90_threat=461 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=15
+OK UPDATE id=C07 threat=449 stealth=381 bounty=1592 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=286 p90_threat=449 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=16
+OK UPDATE id=C09 threat=354 stealth=353 bounty=3096 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=286 p90_threat=449 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=17
+OK UPDATE id=C11 threat=228 stealth=464 bounty=3660 status=ACTIVE
+REPORT total=12 active=12 neutralized=0 evaded=0 avg_threat=327 median_threat=286 p90_threat=449 avg_bounty=2605 outliers=0 top_threat=C04:492 top_bounty=C12:3855 journal=18
+FILTER count=4
+TARGET id=C02 zone=shrine threat=316 stealth=230 bounty=1220 status=ACTIVE
+TARGET id=C05 zone=shrine threat=442 stealth=288 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=228 stealth=464 bounty=3660 status=ACTIVE
+OK REMOVE id=C02 count=11
+FILTER count=4
+TARGET id=C01 zone=yard threat=228 stealth=306 bounty=1410 status=ACTIVE
+TARGET id=C04 zone=yard threat=492 stealth=373 bounty=3298 status=ACTIVE
+TARGET id=C07 zone=yard threat=449 stealth=381 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C04 count=10
+FILTER count=4
+TARGET id=C03 zone=alley threat=286 stealth=410 bounty=3583 status=ACTIVE
+TARGET id=C06 zone=alley threat=269 stealth=213 bounty=3443 status=ACTIVE
+TARGET id=C09 zone=alley threat=354 stealth=353 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C06 count=9
+FILTER count=3
+TARGET id=C05 zone=shrine threat=442 stealth=288 bounty=1743 status=ACTIVE
+TARGET id=C08 zone=shrine threat=360 stealth=312 bounty=2544 status=ACTIVE
+TARGET id=C11 zone=shrine threat=228 stealth=464 bounty=3660 status=ACTIVE
+OK REMOVE id=C08 count=8
+FILTER count=3
+TARGET id=C01 zone=yard threat=228 stealth=306 bounty=1410 status=ACTIVE
+TARGET id=C07 zone=yard threat=449 stealth=381 bounty=1592 status=ACTIVE
+TARGET id=C10 zone=yard threat=280 stealth=427 bounty=1825 status=ACTIVE
+OK REMOVE id=C10 count=7
+FILTER count=3
+TARGET id=C03 zone=alley threat=286 stealth=410 bounty=3583 status=ACTIVE
+TARGET id=C09 zone=alley threat=354 stealth=353 bounty=3096 status=ACTIVE
+TARGET id=C12 zone=alley threat=224 stealth=279 bounty=3855 status=ACTIVE
+OK REMOVE id=C12 count=6
+FILTER count=6
+TARGET id=C01 zone=yard threat=228 stealth=306 bounty=1410 status=ACTIVE
+TARGET id=C03 zone=alley threat=286 stealth=410 bounty=3583 status=ACTIVE
+TARGET id=C05 zone=shrine threat=442 stealth=288 bounty=1743 status=ACTIVE
+TARGET id=C07 zone=yard threat=449 stealth=381 bounty=1592 status=ACTIVE
+TARGET id=C09 zone=alley threat=354 stealth=353 bounty=3096 status=ACTIVE
+TARGET id=C11 zone=shrine threat=228 stealth=464 bounty=3660 status=ACTIVE
+REPORT total=6 active=6 neutralized=0 evaded=0 avg_threat=331 median_threat=286 p90_threat=449 avg_bounty=2514 outliers=0 top_threat=C07:449 top_bounty=C11:3660 journal=24

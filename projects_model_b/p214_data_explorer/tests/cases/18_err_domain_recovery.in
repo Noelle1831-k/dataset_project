@@ -1,0 +1,20 @@
+REGISTER main Main
+APPEND main a 1 x
+APPEND main b 2 y
+APPEND main a 3 x
+REMOVE main missing
+UPDATE main missing 4 x
+FILTER main GE 2
+ROLLBACK 1
+FILTER main GE 0
+UPDATE main a 10 z
+REPORT main
+REMOVE main a
+ROLLBACK 2
+REPORT main
+REMOVE main a
+ROLLBACK 1
+REGISTER main Again
+ROLLBACK 2
+REPORT main
+EXIT

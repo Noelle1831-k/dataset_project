@@ -1,0 +1,11 @@
+REGISTER id=E1 zone=edge threat=799 stealth=899 bounty=100
+REGISTER id=E2 zone=edge threat=800 stealth=900 bounty=200
+UPDATE id=E1 threat=+1
+UPDATE id=E1 stealth=+1
+UPDATE id=E2 threat=-800
+UPDATE id=E2 stealth=-900
+FILTER min_threat=0 max_threat=800
+FILTER min_threat=800 max_threat=799
+LEADERBOARD k=20
+REPORT
+EXIT

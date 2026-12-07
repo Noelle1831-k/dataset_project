@@ -1,0 +1,19 @@
+OK REGISTER id=solo total=1
+EVAL solo score=100 tier=EASY advice=READY alert=NO
+REPORT total=1 avg=100 min=100 max=100 median=100 p90=100 alerts=0 outliers=0 tiers=EASY:1,MODERATE:0,HARD:0,SEVERE:0,LEGENDARY:0
+OK REGISTER id=zeta total=2
+OK REGISTER id=alpha total=3
+OK REGISTER id=beta total=4
+LEADERBOARD count=1
+ROW rank=1 id=alpha score=500 tier=EASY
+LEADERBOARD count=3
+ROW rank=1 id=alpha score=500 tier=EASY
+ROW rank=2 id=beta score=500 tier=EASY
+ROW rank=3 id=zeta score=500 tier=EASY
+REPORT total=4 avg=400 min=100 max=500 median=500 p90=500 alerts=0 outliers=0 tiers=EASY:4,MODERATE:0,HARD:0,SEVERE:0,LEGENDARY:0
+OK REMOVE id=alpha total=3
+LEADERBOARD count=3
+ROW rank=1 id=beta score=500 tier=EASY
+ROW rank=2 id=zeta score=500 tier=EASY
+ROW rank=3 id=solo score=100 tier=EASY
+REPORT total=3 avg=366 min=100 max=500 median=500 p90=500 alerts=0 outliers=0 tiers=EASY:3,MODERATE:0,HARD:0,SEVERE:0,LEGENDARY:0

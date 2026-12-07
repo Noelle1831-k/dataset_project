@@ -1,0 +1,15 @@
+OK REGISTER id=D1 count=1
+OK REGISTER id=D2 count=2
+ERR EXISTS
+ERR NOTFOUND
+ERR RANGE
+ERR ARG
+ERR RANGE
+OK ROLLBACK steps=1 undone=1 count=1 journal=1
+FILTER count=1
+TARGET id=D1 zone=keep threat=300 stealth=300 bounty=1000 status=ACTIVE
+OK REMOVE id=D1 count=0
+ERR NOTFOUND
+OK ROLLBACK steps=2 undone=2 count=0 journal=0
+OK REGISTER id=D3 count=1
+REPORT total=1 active=1 neutralized=0 evaded=0 avg_threat=500 median_threat=500 p90_threat=500 avg_bounty=3000 outliers=0 top_threat=D3:500 top_bounty=D3:3000 journal=1

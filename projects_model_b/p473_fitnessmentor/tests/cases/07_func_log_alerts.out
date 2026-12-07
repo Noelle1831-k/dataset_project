@@ -1,0 +1,26 @@
+OK REGISTER user=u1 goal=endurance level=5 minutes=180
+OK REGISTER user=u2 goal=strength level=1 minutes=20
+OK ADDEX ex=pushup muscle=upper equipment=none level=1 minutes=10 intensity=3
+OK ADDEX ex=squat muscle=lower equipment=none level=1 minutes=12 intensity=3
+OK ADDEX ex=plank muscle=core equipment=none level=1 minutes=8 intensity=2
+OK ADDEX ex=burpee muscle=full equipment=none level=2 minutes=15 intensity=5
+OK ADDEX ex=run muscle=cardio equipment=none level=1 minutes=20 intensity=3
+OK LOG user=u1 ex=run points=130 sessions=1 total_points=130
+ALERT user=u1 code=HIGH_EFFORT value=130
+OK LOG user=u1 ex=run points=130 sessions=2 total_points=260
+ALERT user=u1 code=HIGH_EFFORT value=130
+OK LOG user=u1 ex=run points=130 sessions=3 total_points=390
+ALERT user=u1 code=HIGH_EFFORT value=130
+OK LOG user=u1 ex=run points=130 sessions=4 total_points=520
+ALERT user=u1 code=HIGH_EFFORT value=130
+ALERT user=u1 code=MILESTONE value=520
+OK LOG user=u1 ex=run points=130 sessions=5 total_points=650
+ALERT user=u1 code=HIGH_EFFORT value=130
+OK LOG user=u1 ex=run points=130 sessions=6 total_points=780
+ALERT user=u1 code=HIGH_EFFORT value=130
+OK LOG user=u1 ex=burpee points=70 sessions=7 total_points=850
+ALERT user=u1 code=HIGH_EFFORT value=70
+REPORT user=u1 sessions=7 points=850 minutes=135 reps=620 avg_effort_x10=50 median_effort=5 top_muscle=cardio
+LEADERBOARD metric=points count=2
+RANK pos=1 user=u1 value=850
+RANK pos=2 user=u2 value=0

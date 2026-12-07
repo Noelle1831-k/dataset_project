@@ -1,0 +1,10 @@
+REGISTER id=R1 zone=gate threat=400 stealth=600 bounty=1500
+REGISTER id=R2 zone=tower threat=900 stealth=100 bounty=7000
+REGISTER id=R3 zone=river threat=200 stealth=900 bounty=2500
+REMOVE id=R2
+FILTER
+REPORT
+ROLLBACK steps=1
+FILTER sort=bounty order=desc
+LEADERBOARD metric=threat k=2
+EXIT

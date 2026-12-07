@@ -1,0 +1,12 @@
+REGISTER id=X1 zone=dock threat=500 stealth=200 bounty=1000
+REGISTER id=X2 zone=dock threat=600 stealth=300 bounty=2000
+REGISTER id=X3 zone=hill threat=700 stealth=400 bounty=3000
+UPDATE id=X1 status=NEUTRALIZED
+FILTER status=NEUTRALIZED
+REMOVE id=X1
+FILTER status=ACTIVE
+ROLLBACK steps=2
+FILTER
+LEADERBOARD metric=stealth k=2
+REPORT
+EXIT

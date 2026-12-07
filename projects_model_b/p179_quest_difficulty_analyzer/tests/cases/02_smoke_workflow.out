@@ -1,0 +1,13 @@
+OK REGISTER id=spire total=1
+OK REGISTER id=crypt total=2
+EVAL spire score=3360 tier=HARD advice=PREPARE alert=NO
+EVAL crypt score=1090 tier=EASY advice=READY alert=NO
+OK UPDATE id=crypt total=2
+EVAL crypt score=2770 tier=MODERATE advice=READY alert=NO
+LEADERBOARD count=2
+ROW rank=1 id=spire score=3360 tier=HARD
+ROW rank=2 id=crypt score=2770 tier=MODERATE
+OK REMOVE id=spire total=1
+REPORT total=1 avg=2770 min=2770 max=2770 median=2770 p90=2770 alerts=0 outliers=0 tiers=EASY:0,MODERATE:1,HARD:0,SEVERE:0,LEGENDARY:0
+OK ROLLBACK undone=2 quests=2
+REPORT total=2 avg=2225 min=1090 max=3360 median=2225 p90=3360 alerts=0 outliers=0 tiers=EASY:1,MODERATE:0,HARD:1,SEVERE:0,LEGENDARY:0

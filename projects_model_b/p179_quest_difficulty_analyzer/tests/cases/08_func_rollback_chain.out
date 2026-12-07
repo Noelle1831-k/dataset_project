@@ -1,0 +1,13 @@
+OK REGISTER id=a total=1
+OK REGISTER id=b total=2
+OK UPDATE id=a total=2
+OK UPDATE id=b total=2
+OK REMOVE id=b total=1
+OK ROLLBACK undone=1 quests=2
+EVAL b score=4650 tier=SEVERE advice=PREPARE alert=YES
+OK ROLLBACK undone=2 quests=2
+EVAL a score=440 tier=EASY advice=READY alert=NO
+REPORT total=2 avg=765 min=440 max=1090 median=765 p90=1090 alerts=0 outliers=0 tiers=EASY:2,MODERATE:0,HARD:0,SEVERE:0,LEGENDARY:0
+ERR NO_HISTORY
+OK ROLLBACK undone=2 quests=0
+REPORT total=0 avg=0 min=0 max=0 median=0 p90=0 alerts=0 outliers=0 tiers=EASY:0,MODERATE:0,HARD:0,SEVERE:0,LEGENDARY:0

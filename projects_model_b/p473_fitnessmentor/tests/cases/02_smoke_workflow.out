@@ -1,0 +1,23 @@
+OK REGISTER user=u1 goal=strength level=2 minutes=40
+OK REGISTER user=u2 goal=endurance level=3 minutes=60
+OK REGISTER user=u3 goal=mobility level=1 minutes=30
+OK ADDEX ex=pushup muscle=upper equipment=none level=1 minutes=10 intensity=3
+OK ADDEX ex=squat muscle=lower equipment=none level=1 minutes=12 intensity=3
+OK ADDEX ex=plank muscle=core equipment=none level=1 minutes=8 intensity=2
+OK ADDEX ex=burpee muscle=full equipment=none level=2 minutes=15 intensity=5
+OK ADDEX ex=run muscle=cardio equipment=none level=1 minutes=20 intensity=3
+OK ADDEX ex=row muscle=upper equipment=bands level=2 minutes=15 intensity=4
+OK ADDEX ex=curl muscle=upper equipment=dumbbells level=2 minutes=12 intensity=3
+OK ADDEX ex=deadlift muscle=lower equipment=barbell level=3 minutes=20 intensity=5
+OK LOG user=u1 ex=pushup points=40 sessions=1 total_points=40
+ALERT user=u1 code=HIGH_EFFORT value=40
+OK LOG user=u2 ex=run points=36 sessions=1 total_points=36
+ERR NOT_FOUND
+OK LOG user=u3 ex=plank points=25 sessions=1 total_points=25
+REPORT user=u3 sessions=1 points=25 minutes=8 reps=5 avg_effort_x10=50 median_effort=5 top_muscle=core
+LEADERBOARD metric=sessions count=3
+RANK pos=1 user=u1 value=1
+RANK pos=2 user=u2 value=1
+RANK pos=3 user=u3 value=1
+OK ROLLBACK steps=1 restored=1
+REPORT user=u3 sessions=0 points=0 minutes=0 reps=0 avg_effort_x10=0 median_effort=0 top_muscle=none

@@ -1,0 +1,23 @@
+OK REGISTER extreme 1
+OK APPEND extreme z 1
+OK APPEND extreme n1 2
+OK APPEND extreme n2 3
+OK APPEND extreme lo 4
+ALERT MAGNITUDE extreme lo
+OK APPEND extreme hi 5
+ALERT MAGNITUDE extreme hi
+REPORT extreme rows=5 sum=-3 mean=0 median=-1 p25=-2 p75=0 min=-1000000000 max=1000000000 outliers=2
+FILTER 3 -1000000003
+lo -1000000000 min
+n2 -2 neg
+n1 -1 neg
+OK REGISTER negative 2
+OK APPEND negative a 1
+OK APPEND negative b 2
+OK APPEND negative c 3
+REPORT negative rows=3 sum=-7 mean=-2 median=-2 p25=-4 p75=-2 min=-4 max=-1 outliers=0
+FILTER 2 -6
+c -4 y
+b -2 x
+OK ROLLBACK 3
+REPORT negative rows=0 sum=0 mean=0 median=0 p25=0 p75=0 min=0 max=0 outliers=0

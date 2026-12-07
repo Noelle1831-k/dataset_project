@@ -1,0 +1,18 @@
+OK REGISTER id=E1 count=1
+OK REGISTER id=E2 count=2
+OK UPDATE id=E1 threat=800 stealth=899 bounty=100 status=ACTIVE
+ALERT HIGH_THREAT id=E1 threat=800
+OK UPDATE id=E1 threat=800 stealth=900 bounty=100 status=ACTIVE
+ALERT HIGH_THREAT id=E1 threat=800
+ALERT GHOST_PROTOCOL id=E1 stealth=900
+OK UPDATE id=E2 threat=0 stealth=900 bounty=200 status=ACTIVE
+ALERT GHOST_PROTOCOL id=E2 stealth=900
+OK UPDATE id=E2 threat=0 stealth=0 bounty=200 status=ACTIVE
+FILTER count=2
+TARGET id=E1 zone=edge threat=800 stealth=900 bounty=100 status=ACTIVE
+TARGET id=E2 zone=edge threat=0 stealth=0 bounty=200 status=ACTIVE
+ERR RANGE
+LEADERBOARD metric=bounty k=20
+RANK 1 id=E2 value=200
+RANK 2 id=E1 value=100
+REPORT total=2 active=2 neutralized=0 evaded=0 avg_threat=400 median_threat=0 p90_threat=800 avg_bounty=150 outliers=1 top_threat=E1:800 top_bounty=E2:200 journal=6

@@ -1,0 +1,11 @@
+REGISTER limits Limits
+APPEND limits a 1 x
+APPEND limits b -1 y
+UPDATE limits a 500000001 hot
+UPDATE limits b -500000001 cold
+FILTER limits GT 0
+FILTER limits LT 0
+REPORT limits
+UPDATE limits a 500000000 warm
+REPORT limits
+EXIT

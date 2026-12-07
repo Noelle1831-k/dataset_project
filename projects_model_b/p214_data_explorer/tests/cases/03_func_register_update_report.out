@@ -1,0 +1,10 @@
+OK REGISTER ds1 1
+OK REGISTER ds2 2
+OK APPEND ds1 a 1
+OK APPEND ds2 b 1
+OK UPDATE ds1 a 1
+REPORT ds1 rows=1 sum=15 mean=15 median=15 p25=15 p75=15 min=15 max=15 outliers=0
+REPORT ds2 rows=1 sum=7 mean=7 median=7 p25=7 p75=7 min=7 max=7 outliers=0
+OK ROLLBACK 2
+REPORT ds2 rows=0 sum=0 mean=0 median=0 p25=0 p75=0 min=0 max=0 outliers=0
+REPORT ds1 rows=1 sum=5 mean=5 median=5 p25=5 p75=5 min=5 max=5 outliers=0

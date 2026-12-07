@@ -1,0 +1,19 @@
+OK REGISTER id=X1 count=1
+OK REGISTER id=X2 count=2
+OK REGISTER id=X3 count=3
+OK UPDATE id=X1 threat=500 stealth=200 bounty=1000 status=NEUTRALIZED
+FILTER count=1
+TARGET id=X1 zone=dock threat=500 stealth=200 bounty=1000 status=NEUTRALIZED
+OK REMOVE id=X1 count=2
+FILTER count=2
+TARGET id=X2 zone=dock threat=600 stealth=300 bounty=2000 status=ACTIVE
+TARGET id=X3 zone=hill threat=700 stealth=400 bounty=3000 status=ACTIVE
+OK ROLLBACK steps=2 undone=2 count=3 journal=3
+FILTER count=3
+TARGET id=X1 zone=dock threat=500 stealth=200 bounty=1000 status=ACTIVE
+TARGET id=X2 zone=dock threat=600 stealth=300 bounty=2000 status=ACTIVE
+TARGET id=X3 zone=hill threat=700 stealth=400 bounty=3000 status=ACTIVE
+LEADERBOARD metric=stealth k=2
+RANK 1 id=X3 value=400
+RANK 2 id=X2 value=300
+REPORT total=3 active=3 neutralized=0 evaded=0 avg_threat=600 median_threat=600 p90_threat=700 avg_bounty=2000 outliers=0 top_threat=X3:700 top_bounty=X3:3000 journal=3

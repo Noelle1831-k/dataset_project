@@ -1,0 +1,16 @@
+OK REGISTER id=C1 count=1
+OK REGISTER id=C2 count=2
+OK REGISTER id=C3 count=3
+OK UPDATE id=C1 threat=550 stealth=300 bounty=1000 status=ACTIVE
+OK REMOVE id=C2 count=2
+OK UPDATE id=C3 threat=700 stealth=600 bounty=3000 status=ACTIVE
+OK ROLLBACK steps=2 undone=2 count=3 journal=4
+FILTER count=3
+TARGET id=C1 zone=a threat=550 stealth=300 bounty=1000 status=ACTIVE
+TARGET id=C2 zone=b threat=600 stealth=400 bounty=2000 status=ACTIVE
+TARGET id=C3 zone=c threat=700 stealth=500 bounty=3000 status=ACTIVE
+OK ROLLBACK steps=2 undone=2 count=2 journal=2
+FILTER count=2
+TARGET id=C1 zone=a threat=500 stealth=300 bounty=1000 status=ACTIVE
+TARGET id=C2 zone=b threat=600 stealth=400 bounty=2000 status=ACTIVE
+REPORT total=2 active=2 neutralized=0 evaded=0 avg_threat=550 median_threat=500 p90_threat=600 avg_bounty=1500 outliers=0 top_threat=C2:600 top_bounty=C2:2000 journal=2

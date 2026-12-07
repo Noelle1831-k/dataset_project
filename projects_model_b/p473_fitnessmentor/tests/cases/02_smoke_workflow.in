@@ -1,0 +1,20 @@
+REGISTER user=u1 goal=strength level=2 equipment=dumbbells minutes=40
+REGISTER user=u2 goal=endurance level=3 equipment=none minutes=60
+REGISTER user=u3 goal=mobility level=1 equipment=bands minutes=30
+ADDEX ex=pushup name=pushup muscle=upper equipment=none level=1 minutes=10 intensity=3
+ADDEX ex=squat name=squat muscle=lower equipment=none level=1 minutes=12 intensity=3
+ADDEX ex=plank name=plank muscle=core equipment=none level=1 minutes=8 intensity=2
+ADDEX ex=burpee name=burpee muscle=full equipment=none level=2 minutes=15 intensity=5
+ADDEX ex=run name=run muscle=cardio equipment=none level=1 minutes=20 intensity=3
+ADDEX ex=row name=row muscle=upper equipment=bands level=2 minutes=15 intensity=4
+ADDEX ex=curl name=curl muscle=upper equipment=dumbbells level=2 minutes=12 intensity=3
+ADDEX ex=deadlift name=deadlift muscle=lower equipment=barbell level=3 minutes=20 intensity=5
+LOG user=u1 ex=pushup reps=20 effort=4
+LOG user=u2 ex=run reps=30 effort=3
+LOG user=u3 ex=stretch reps=10 effort=2
+LOG user=u3 ex=plank reps=5 effort=5
+REPORT user=u3
+LEADERBOARD metric=sessions limit=3
+ROLLBACK steps=1
+REPORT user=u3
+EXIT

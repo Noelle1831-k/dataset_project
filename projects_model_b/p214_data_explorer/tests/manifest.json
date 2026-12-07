@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p214_data_explorer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, append, filter, and report one dataset."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Complete update/remove/rollback workflow."
+    },
+    {
+      "id": "03_func_register_update_report",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_update_report.in",
+      "out_file": "cases/03_func_register_update_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates across two datasets and partial rollback."
+    },
+    {
+      "id": "04_func_append_filter_tags",
+      "tag": "functional",
+      "in_file": "cases/04_func_append_filter_tags.in",
+      "out_file": "cases/04_func_append_filter_tags.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every comparison operator with optional tag scoping."
+    },
+    {
+      "id": "05_func_sorting_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_sorting_ties.in",
+      "out_file": "cases/05_func_sorting_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key value/key ordering and tie stability."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reverse replay through update, remove, and append."
+    },
+    {
+      "id": "07_func_multi_dataset",
+      "tag": "functional",
+      "in_file": "cases/07_func_multi_dataset.in",
+      "out_file": "cases/07_func_multi_dataset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dataset isolation and independent filters."
+    },
+    {
+      "id": "08_func_quartiles_outliers",
+      "tag": "functional",
+      "in_file": "cases/08_func_quartiles_outliers.in",
+      "out_file": "cases/08_func_quartiles_outliers.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Quartiles and median-absolute-deviation outlier count."
+    },
+    {
+      "id": "09_func_threshold_alert",
+      "tag": "functional",
+      "in_file": "cases/09_func_threshold_alert.in",
+      "out_file": "cases/09_func_threshold_alert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Magnitude alerts at both signs and large-sum report."
+    },
+    {
+      "id": "10_func_update_thresholds",
+      "tag": "functional",
+      "in_file": "cases/10_func_update_thresholds.in",
+      "out_file": "cases/10_func_update_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates crossing alert and filter boundaries."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty dataset reports, filters, and registration rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact comparison boundaries around one half-billion."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, signed extremes, and truncation toward zero."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row statistics and equal-value tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT with arguments recovers, QUIT stops immediately."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, recovery, long rollback, and stream break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad arity, identifiers, numbers, tags, and operators."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate/missing entities followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five-hundred-plus appends, updates, filters, and reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six-hundred-plus churn cycles with interleaved rollback."
+    }
+  ]
+}

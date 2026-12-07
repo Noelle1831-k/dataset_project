@@ -1,0 +1,10 @@
+REGISTER id=T01 zone=dojo threat=500 stealth=300 bounty=2000
+REGISTER id=T02 zone=vault threat=700 stealth=500 bounty=3000
+REGISTER id=T03 zone=market threat=300 stealth=800 bounty=1000
+UPDATE id=T02 status=NEUTRALIZED
+FILTER status=ACTIVE
+LEADERBOARD metric=bounty k=3
+REMOVE id=T03
+ROLLBACK steps=1
+REPORT
+EXIT

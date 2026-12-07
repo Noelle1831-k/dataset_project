@@ -1,0 +1,17 @@
+REGISTER id=D00 rep=ann region=NORTH amount=10000 units=1
+REGISTER id=D01 rep=bob region=SOUTH amount=20000 units=2
+REGISTER id=D02 rep=cy region=EAST amount=30000 units=3
+REGISTER id=D03 rep=dee region=WEST amount=40000 units=4
+REGISTER id=D04 rep=ann region=NORTH amount=50000 units=5
+REGISTER id=D05 rep=bob region=SOUTH amount=60000 units=6
+REGISTER id=D06 rep=cy region=EAST amount=70000 units=7
+REGISTER id=D07 rep=dee region=WEST amount=80000 units=8
+CLOSE id=D00
+CLOSE id=D03
+CLOSE id=D04
+FILTER region=SOUTH
+FILTER status=OPEN min=30000 max=60000
+FILTER region=EAST status=OPEN
+FILTER min=0 max=0
+FILTER status=CLOSED sort=amount desc=1
+EXIT

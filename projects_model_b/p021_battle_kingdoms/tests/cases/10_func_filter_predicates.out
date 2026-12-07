@@ -1,0 +1,23 @@
+OK INIT f1 tick=1
+OK INIT f2 tick=2
+OK INIT f3 tick=3
+ERR WOOD
+ERR GOLD
+ROW f1 GOLD=900
+ROW f3 GOLD=500
+END FILTER count=2 key=GOLD op=GE value=500
+ROW f3 POWER=15
+ROW f1 POWER=10
+ROW f2 POWER=10
+END FILTER count=3 key=POWER op=LT value=1000
+ROW f2 WOOD=900
+END FILTER count=1 key=WOOD op=EQ value=900
+END FILTER count=0 key=TROOPS op=GT value=0
+ROW f1 RAIDS=0
+ROW f2 RAIDS=0
+ROW f3 RAIDS=0
+END FILTER count=3 key=RAIDS op=LE value=10
+RANK 1 f3 power=15 troops=0
+RANK 2 f1 power=10 troops=0
+RANK 3 f2 power=10 troops=0
+END LEADERBOARD count=3

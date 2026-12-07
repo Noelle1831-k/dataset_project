@@ -1,0 +1,10 @@
+OK REGISTER id=A1 count=1
+OK REGISTER id=A2 count=2
+OK REGISTER id=A3 count=3
+ERR EXISTS
+OK UPDATE id=A2 threat=700 stealth=200 bounty=3500 status=ACTIVE
+FILTER count=3
+TARGET id=A3 zone=dojo threat=700 stealth=200 bounty=4000 status=ACTIVE
+TARGET id=A2 zone=vault threat=700 stealth=200 bounty=3500 status=ACTIVE
+TARGET id=A1 zone=dojo threat=500 stealth=400 bounty=2000 status=ACTIVE
+REPORT total=3 active=3 neutralized=0 evaded=0 avg_threat=633 median_threat=700 p90_threat=700 avg_bounty=3166 outliers=0 top_threat=A2:700 top_bounty=A3:4000 journal=4

@@ -1,0 +1,11 @@
+OK REGISTER id=A1 count=1
+OK UPDATE id=A1 threat=799 stealth=899 bounty=510 status=ACTIVE
+OK UPDATE id=A1 threat=800 stealth=900 bounty=510 status=ACTIVE
+ALERT HIGH_THREAT id=A1 threat=800
+ALERT GHOST_PROTOCOL id=A1 stealth=900
+OK UPDATE id=A1 threat=849 stealth=949 bounty=510 status=ACTIVE
+ALERT HIGH_THREAT id=A1 threat=849
+ALERT GHOST_PROTOCOL id=A1 stealth=949
+FILTER count=1
+TARGET id=A1 zone=dojo threat=849 stealth=949 bounty=510 status=ACTIVE
+REPORT total=1 active=1 neutralized=0 evaded=0 avg_threat=849 median_threat=849 p90_threat=849 avg_bounty=510 outliers=1 top_threat=A1:849 top_bounty=A1:510 journal=4

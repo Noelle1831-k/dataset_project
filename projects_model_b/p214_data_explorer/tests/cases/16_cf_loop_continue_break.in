@@ -1,0 +1,15 @@
+
+   
+REGISTER flow Flow
+APPEND flow a 1 x
+APPEND flow b 2 y
+FILTER flow LT 3
+BADCMD
+UPDATE flow missing 4 z
+FILTER flow GE 2
+REMOVE flow a
+ROLLBACK 9
+REPORT flow
+ROLLBACK 1
+EXIT
+REPORT flow

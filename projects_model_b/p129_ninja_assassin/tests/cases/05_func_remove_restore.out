@@ -1,0 +1,16 @@
+OK REGISTER id=R1 count=1
+OK REGISTER id=R2 count=2
+OK REGISTER id=R3 count=3
+OK REMOVE id=R2 count=2
+FILTER count=2
+TARGET id=R1 zone=gate threat=400 stealth=600 bounty=1500 status=ACTIVE
+TARGET id=R3 zone=river threat=200 stealth=900 bounty=2500 status=ACTIVE
+REPORT total=2 active=2 neutralized=0 evaded=0 avg_threat=300 median_threat=200 p90_threat=400 avg_bounty=2000 outliers=0 top_threat=R1:400 top_bounty=R3:2500 journal=4
+OK ROLLBACK steps=1 undone=1 count=3 journal=3
+FILTER count=3
+TARGET id=R2 zone=tower threat=900 stealth=100 bounty=7000 status=ACTIVE
+TARGET id=R3 zone=river threat=200 stealth=900 bounty=2500 status=ACTIVE
+TARGET id=R1 zone=gate threat=400 stealth=600 bounty=1500 status=ACTIVE
+LEADERBOARD metric=threat k=2
+RANK 1 id=R2 value=900
+RANK 2 id=R1 value=400

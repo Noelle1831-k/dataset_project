@@ -1,0 +1,13 @@
+REGISTER id=Q1 zone=loop threat=100 stealth=100 bounty=100
+REGISTER id=Q2 zone=loop threat=900 stealth=900 bounty=900
+
+FILTER zone=missing
+
+FILTER zone=loop limit=1
+UPDATE id=Q1 threat=+700
+FILTER zone=missing
+
+LEADERBOARD metric=threat k=1
+REPORT
+
+EXIT

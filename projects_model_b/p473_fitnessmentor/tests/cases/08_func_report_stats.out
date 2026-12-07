@@ -1,0 +1,13 @@
+OK REGISTER user=stat goal=mobility level=3 minutes=120
+OK ADDEX ex=pushup muscle=upper equipment=none level=1 minutes=10 intensity=3
+OK ADDEX ex=squat muscle=lower equipment=none level=1 minutes=12 intensity=3
+OK ADDEX ex=plank muscle=core equipment=none level=1 minutes=8 intensity=2
+OK ADDEX ex=burpee muscle=full equipment=none level=2 minutes=15 intensity=5
+OK ADDEX ex=run muscle=cardio equipment=none level=1 minutes=20 intensity=3
+ERR NOT_FOUND
+OK LOG user=stat ex=pushup points=16 sessions=1 total_points=16
+OK LOG user=stat ex=squat points=25 sessions=2 total_points=41
+OK LOG user=stat ex=plank points=23 sessions=3 total_points=64
+OK LOG user=stat ex=run points=51 sessions=4 total_points=115
+ALERT user=stat code=HIGH_EFFORT value=51
+REPORT user=stat sessions=4 points=115 minutes=50 reps=54 avg_effort_x10=35 median_effort=3 top_muscle=cardio

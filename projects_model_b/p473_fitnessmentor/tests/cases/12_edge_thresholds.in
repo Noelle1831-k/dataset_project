@@ -1,0 +1,24 @@
+REGISTER user=lo goal=strength level=1 equipment=none minutes=10
+REGISTER user=hi goal=mobility level=5 equipment=bench minutes=180
+REGISTER user=bad1 goal=strength level=0 equipment=none minutes=10
+REGISTER user=bad2 goal=strength level=6 equipment=none minutes=10
+REGISTER user=bad3 goal=strength level=1 equipment=none minutes=9
+REGISTER user=bad4 goal=strength level=1 equipment=none minutes=181
+ADDEX ex=pushup name=pushup muscle=upper equipment=none level=1 minutes=10 intensity=3
+ADDEX ex=stretch name=stretch muscle=core equipment=none level=1 minutes=5 intensity=1
+ADDEX ex=x name=x muscle=upper equipment=none level=1 minutes=4 intensity=1
+ADDEX ex=x name=x muscle=upper equipment=none level=1 minutes=61 intensity=1
+ADDEX ex=x name=x muscle=upper equipment=none level=1 minutes=5 intensity=0
+LOG user=lo ex=pushup reps=1 effort=1
+LOG user=hi ex=stretch reps=100 effort=5
+LOG user=lo ex=pushup reps=0 effort=1
+LOG user=lo ex=pushup reps=101 effort=1
+LOG user=lo ex=pushup reps=1 effort=0
+LOG user=lo ex=pushup reps=1 effort=6
+LEADERBOARD metric=points limit=1
+LEADERBOARD metric=points limit=0
+LEADERBOARD metric=points limit=21
+ROLLBACK steps=1
+ROLLBACK steps=0
+ROLLBACK steps=101
+EXIT

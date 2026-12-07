@@ -1,0 +1,28 @@
+OK INIT e0 tick=1
+OK INIT e1 tick=2
+OK INIT e2 tick=3
+OK INIT e3 tick=4
+OK INIT e4 tick=5
+ROW e1 GOLD=1
+END FILTER count=1 key=GOLD op=EQ value=1
+ROW e4 GOLD=100
+ROW e2 GOLD=2
+ROW e1 GOLD=1
+ROW e0 GOLD=0
+END FILTER count=4 key=GOLD op=LE value=100
+ROW e1 GOLD=1
+ROW e0 GOLD=0
+END FILTER count=2 key=GOLD op=LT value=2
+ROW e3 GOLD=999999
+END FILTER count=1 key=GOLD op=GE value=999999
+ROW e3 GOLD=999999
+END FILTER count=1 key=GOLD op=GT value=100
+ERR RANGE
+RANK 1 e3 power=29997 troops=0
+END LEADERBOARD count=1
+RANK 1 e3 power=29997 troops=0
+RANK 2 e4 power=3 troops=0
+RANK 3 e0 power=0 troops=0
+RANK 4 e1 power=0 troops=0
+RANK 5 e2 power=0 troops=0
+END LEADERBOARD count=5

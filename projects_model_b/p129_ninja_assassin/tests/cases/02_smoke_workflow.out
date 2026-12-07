@@ -1,0 +1,14 @@
+OK REGISTER id=T01 count=1
+OK REGISTER id=T02 count=2
+OK REGISTER id=T03 count=3
+OK UPDATE id=T02 threat=700 stealth=500 bounty=3000 status=NEUTRALIZED
+FILTER count=2
+TARGET id=T01 zone=dojo threat=500 stealth=300 bounty=2000 status=ACTIVE
+TARGET id=T03 zone=market threat=300 stealth=800 bounty=1000 status=ACTIVE
+LEADERBOARD metric=bounty k=3
+RANK 1 id=T02 value=3000
+RANK 2 id=T01 value=2000
+RANK 3 id=T03 value=1000
+OK REMOVE id=T03 count=2
+OK ROLLBACK steps=1 undone=1 count=3 journal=4
+REPORT total=3 active=2 neutralized=1 evaded=0 avg_threat=500 median_threat=500 p90_threat=700 avg_bounty=2000 outliers=0 top_threat=T02:700 top_bounty=T02:3000 journal=4

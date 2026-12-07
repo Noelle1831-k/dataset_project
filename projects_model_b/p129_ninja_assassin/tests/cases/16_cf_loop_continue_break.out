@@ -1,0 +1,11 @@
+OK REGISTER id=Q1 count=1
+OK REGISTER id=Q2 count=2
+FILTER count=0
+FILTER count=1
+TARGET id=Q1 zone=loop threat=100 stealth=100 bounty=100 status=ACTIVE
+OK UPDATE id=Q1 threat=800 stealth=100 bounty=100 status=ACTIVE
+ALERT HIGH_THREAT id=Q1 threat=800
+FILTER count=0
+LEADERBOARD metric=threat k=1
+RANK 1 id=Q2 value=900
+REPORT total=2 active=2 neutralized=0 evaded=0 avg_threat=850 median_threat=800 p90_threat=900 avg_bounty=500 outliers=2 top_threat=Q2:900 top_bounty=Q2:900 journal=3

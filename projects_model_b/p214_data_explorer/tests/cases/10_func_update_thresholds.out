@@ -1,0 +1,15 @@
+OK REGISTER limits 1
+OK APPEND limits a 1
+OK APPEND limits b 2
+OK UPDATE limits a 2
+ALERT MAGNITUDE limits a
+OK UPDATE limits b 2
+ALERT MAGNITUDE limits b
+FILTER 1 500000001
+a 500000001 hot
+FILTER 1 -500000001
+b -500000001 cold
+REPORT limits rows=2 sum=0 mean=0 median=0 p25=-500000001 p75=-500000001 min=-500000001 max=500000001 outliers=0
+OK UPDATE limits a 2
+ALERT MAGNITUDE limits a
+REPORT limits rows=2 sum=-1 mean=0 median=0 p25=-500000001 p75=-500000001 min=-500000001 max=500000000 outliers=0

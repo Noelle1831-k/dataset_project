@@ -1,0 +1,22 @@
+OK REGISTER id=T1 count=1
+OK REGISTER id=T2 count=2
+OK REGISTER id=T3 count=3
+FILTER count=3
+TARGET id=T1 zone=alpha threat=600 stealth=300 bounty=5000 status=ACTIVE
+TARGET id=T2 zone=beta threat=600 stealth=500 bounty=5000 status=ACTIVE
+TARGET id=T3 zone=gamma threat=600 stealth=400 bounty=5000 status=ACTIVE
+FILTER count=3
+TARGET id=T1 zone=alpha threat=600 stealth=300 bounty=5000 status=ACTIVE
+TARGET id=T2 zone=beta threat=600 stealth=500 bounty=5000 status=ACTIVE
+TARGET id=T3 zone=gamma threat=600 stealth=400 bounty=5000 status=ACTIVE
+FILTER count=2
+TARGET id=T1 zone=alpha threat=600 stealth=300 bounty=5000 status=ACTIVE
+TARGET id=T2 zone=beta threat=600 stealth=500 bounty=5000 status=ACTIVE
+FILTER count=3
+TARGET id=T3 zone=gamma threat=600 stealth=400 bounty=5000 status=ACTIVE
+TARGET id=T2 zone=beta threat=600 stealth=500 bounty=5000 status=ACTIVE
+TARGET id=T1 zone=alpha threat=600 stealth=300 bounty=5000 status=ACTIVE
+LEADERBOARD metric=threat k=3
+RANK 1 id=T1 value=600
+RANK 2 id=T2 value=600
+RANK 3 id=T3 value=600
