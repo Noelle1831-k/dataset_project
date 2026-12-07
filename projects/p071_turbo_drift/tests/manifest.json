@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p071_turbo_drift",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, add/select a car, drift and report stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-car workflow with query, ranking and rollback."
+    },
+    {
+      "id": "03_func_cars",
+      "tag": "functional",
+      "in_file": "cases/03_func_cars.in",
+      "out_file": "cases/03_func_cars.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update and delete cars, including active-car guard."
+    },
+    {
+      "id": "04_func_select_drift",
+      "tag": "functional",
+      "in_file": "cases/04_func_select_drift.in",
+      "out_file": "cases/04_func_select_drift.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Selection changes and consecutive scored drifts."
+    },
+    {
+      "id": "05_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_query_filter.in",
+      "out_file": "cases/05_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range scans with populated and empty windows."
+    },
+    {
+      "id": "06_func_undo_rollback",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_rollback.in",
+      "out_file": "cases/06_func_undo_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo snapshots restore score, position, combo, tire and car bests."
+    },
+    {
+      "id": "07_func_stats_rank",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_rank.in",
+      "out_file": "cases/07_func_stats_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median, mean, top-three ranking and lexicographic ties."
+    },
+    {
+      "id": "08_func_update_delete",
+      "tag": "functional",
+      "in_file": "cases/08_func_update_delete.in",
+      "out_file": "cases/08_func_update_delete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates preserve car history while removal and selection interact."
+    },
+    {
+      "id": "09_func_track_end",
+      "tag": "functional",
+      "in_file": "cases/09_func_track_end.in",
+      "out_file": "cases/09_func_track_end.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact finish bonus, out-of-track rejection and rollback recovery."
+    },
+    {
+      "id": "10_func_combo_tire",
+      "tag": "functional",
+      "in_file": "cases/10_func_combo_tire.in",
+      "out_file": "cases/10_func_combo_tire.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combo growth, tire-wear penalty and event aggregation."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Whitespace-only input reaches EOF with no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain endpoints, exact movement fit and one-over limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized values followed by valid recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-car zero state and zero-score ranking ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, early exits and invalid QUIT arity."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter loops, skipped ranges and alternating branches."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, identifier and parser failures with recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain bounds, active deletion, track overflow, undo and range recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "600+ deterministic mixed commands over repeated race cycles."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved add/update/delete/select/drift/undo/query churn."
+    }
+  ]
+}

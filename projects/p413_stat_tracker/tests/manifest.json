@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p413_stat_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic initialization, insertion, aggregation, query and rank."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Small workflow with update rollback and a filtered query."
+    },
+    {
+      "id": "03_func_mutate",
+      "tag": "functional",
+      "in_file": "cases/03_func_mutate.in",
+      "out_file": "cases/03_func_mutate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise add, update, delete and post-mutation statistics."
+    },
+    {
+      "id": "04_func_metrics",
+      "tag": "functional",
+      "in_file": "cases/04_func_metrics.in",
+      "out_file": "cases/04_func_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every query metric including composite points."
+    },
+    {
+      "id": "05_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_rank_ties.in",
+      "out_file": "cases/05_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ranking primary metric, tie-break by id, and top-K truncation."
+    },
+    {
+      "id": "06_func_undo_stack",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_stack.in",
+      "out_file": "cases/06_func_undo_stack.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested undo stack, empty-history error and recovery."
+    },
+    {
+      "id": "07_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/07_func_cross_state.in",
+      "out_file": "cases/07_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State transitions observed across query, delete and undo commands."
+    },
+    {
+      "id": "08_func_ranges",
+      "tag": "functional",
+      "in_file": "cases/08_func_ranges.in",
+      "out_file": "cases/08_func_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive lower/upper range endpoints and large metrics."
+    },
+    {
+      "id": "09_func_large_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_large_stats.in",
+      "out_file": "cases/09_func_large_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large integer totals and floor-divided aggregate averages."
+    },
+    {
+      "id": "10_func_order",
+      "tag": "functional",
+      "in_file": "cases/10_func_order.in",
+      "out_file": "cases/10_func_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Insertion-independent id ordering and ranking order."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and whitespace-only input produces no output."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equality and inclusive boundary sweeps around a fixed metric."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and maximum integer/name boundaries."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-player ties, oversized K and empty roster behavior."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT terminates immediately and ignores trailing commands."
+    },
+    {
+      "id": "16_cf_filter_rank",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_filter_rank.in",
+      "out_file": "cases/16_cf_filter_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Loops with filtered rejection/continuation and multiple ranking scans."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arities and syntax errors followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing-id, undo, metric and range errors with recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Six hundred deterministic mixed operations over a compact id space."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Seven hundred interleaved add/update/delete/undo/query operations."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+OK INIT track=1200 grip=55
+OK CAR id=a power=120 grip=40 mode=add
+OK CAR id=b power=180 grip=60 mode=add
+OK CAR id=c power=220 grip=70 mode=add
+OK SELECT id=a pos=0
+OK DRIFT seq=1 car=a gain=714 pos=7 score=714 combo=2 tire=2
+OK SELECT id=b pos=7
+OK DRIFT seq=2 car=b gain=3225 pos=22 score=3939 combo=5 tire=8
+OK SELECT id=c pos=22
+OK DRIFT seq=3 car=c gain=8700 pos=48 score=12639 combo=9 tire=20
+EVT seq=1 car=a speed=60 angle=20 ticks=2 gain=714 end=7
+EVT seq=2 car=b speed=90 angle=40 ticks=3 gain=3225 end=22
+QUERY count=2 sum=3939 max=3225
+EVT seq=2 car=b speed=90 angle=40 ticks=3 gain=3225 end=22
+EVT seq=3 car=c speed=120 angle=60 ticks=4 gain=8700 end=48
+QUERY count=2 sum=11925 max=8700
+EVT seq=3 car=c speed=120 angle=60 ticks=4 gain=8700 end=48
+QUERY count=1 sum=8700 max=8700
+EVT seq=1 car=a speed=60 angle=20 ticks=2 gain=714 end=7
+EVT seq=2 car=b speed=90 angle=40 ticks=3 gain=3225 end=22
+EVT seq=3 car=c speed=120 angle=60 ticks=4 gain=8700 end=48
+QUERY count=3 sum=12639 max=8700
+OK UNDO n=1 seq=2 pos=22 score=3939
+EVT seq=1 car=a speed=60 angle=20 ticks=2 gain=714 end=7
+EVT seq=2 car=b speed=90 angle=40 ticks=3 gain=3225 end=22
+QUERY count=2 sum=3939 max=3225
+OK SELECT id=a pos=22
+OK DRIFT seq=3 car=a gain=174 pos=24 score=4113 combo=6 tire=9
+STATS events=3 total=4113 best=3225 mean=1371 median=714 pos=24 track=1200 tire=9 active=a
+TOP rank=1 id=b best=3225 runs=1
+TOP rank=2 id=a best=714 runs=2
+TOP rank=3 id=c best=0 runs=0

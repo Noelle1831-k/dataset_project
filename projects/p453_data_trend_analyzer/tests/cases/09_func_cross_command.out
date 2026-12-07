@@ -1,0 +1,16 @@
+OK CREATE 31 4
+OK CREATE 32 4
+OK CREATE 33 3
+OK SET 31 4
+OK DELETE 33
+OK UNDO 3
+OK RANK ALL 3
+ROW 1 33 c score=0 vol=0
+ROW 2 31 a score=-6000 vol=10
+ROW 3 32 b score=-10000 vol=3
+OK STATS series=3 points=11 mean_len=3 median_last=5 up=0 down=2 flat=1 best=33 best_score=0
+OK SET 32 5
+OK TREND 32 b window=5 first=12 last=0 delta=-12 dir=DOWN score=-10000 vol=3
+OK RANK DOWN 2
+ROW 1 32 b score=-10000 vol=3
+ROW 2 31 a score=-6000 vol=10

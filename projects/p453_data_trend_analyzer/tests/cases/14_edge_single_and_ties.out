@@ -1,0 +1,16 @@
+OK CREATE 2 2
+OK CREATE 1 2
+OK RANK ALL 2
+ROW 1 1 a score=10000 vol=10
+ROW 2 2 b score=10000 vol=10
+OK RANK UP 2
+ROW 1 1 a score=10000 vol=10
+ROW 2 2 b score=10000 vol=10
+OK TREND 1 a window=2 first=0 last=10 delta=10 dir=UP score=10000 vol=10
+OK TREND 2 b window=2 first=0 last=10 delta=10 dir=UP score=10000 vol=10
+OK DELETE 1
+OK DELETE 2
+OK RANK ALL 0
+OK STATS series=0 points=0 mean_len=0 median_last=0 up=0 down=0 flat=0 best=0 best_score=0
+OK UNDO 1
+OK STATS series=1 points=2 mean_len=2 median_last=10 up=1 down=0 flat=0 best=2 best_score=10000

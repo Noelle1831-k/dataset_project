@@ -1,0 +1,20 @@
+OK INIT track=900 grip=48
+OK CAR id=one power=200 grip=70 mode=add
+OK CAR id=two power=260 grip=75 mode=add
+OK SELECT id=one pos=0
+OK DRIFT seq=1 car=one gain=1545 pos=12 score=1545 combo=3 tire=3
+OK DRIFT seq=2 car=one gain=4940 pos=34 score=6485 combo=7 tire=11
+OK SELECT id=two pos=34
+OK DRIFT seq=3 car=two gain=8019 pos=58 score=14504 combo=10 tire=20
+OK UNDO n=1 seq=2 pos=34 score=6485
+OK UNDO n=2 seq=0 pos=0 score=0
+STATS events=0 total=0 best=0 mean=0 median=0 pos=0 track=900 tire=0 active=two
+TOP rank=1 id=one best=0 runs=0
+TOP rank=2 id=two best=0 runs=0
+OK DRIFT seq=1 car=two gain=2022 pos=10 score=2022 combo=2 tire=4
+ERR UNDO
+EVT seq=1 car=two speed=90 angle=35 ticks=2 gain=2022 end=10
+QUERY count=1 sum=2022 max=2022
+STATS events=1 total=2022 best=2022 mean=2022 median=2022 pos=10 track=900 tire=4 active=two
+TOP rank=1 id=two best=2022 runs=1
+TOP rank=2 id=one best=0 runs=0

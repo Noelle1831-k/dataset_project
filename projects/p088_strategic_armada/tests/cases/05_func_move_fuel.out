@@ -1,0 +1,22 @@
+OK INIT ships=0 credits=4000 fuel=120
+OK BUILD m1 SCOUT power=12 hull=20 sector=0 credits=3900
+OK BUILD m2 CRUISER power=30 hull=45 sector=9 credits=3650
+OK BUILD m3 DREAD power=70 hull=90 sector=4 credits=3050
+OK MOVE m1 sector=9 fuel=111
+OK MOVE m1 sector=0 fuel=102
+OK MOVE m2 sector=0 fuel=84
+ERR SAME
+OK MOVE m3 sector=8 fuel=68
+OK MOVE m3 sector=0 fuel=36
+OK MOVE m3 sector=9 fuel=0
+OK STATS ships=3 credits=3050 fuel=0 power_total=112 hull_total=155 mean_power=37 median_power=30 top_sector=0 destroyed=0
+OK QUERY * n=3
+SHIP m1 SCOUT power=12 hull=20
+SHIP m2 CRUISER power=30 hull=45
+SHIP m3 DREAD power=70 hull=90
+OK UNDO MOVE
+OK QUERY * n=3
+SHIP m1 SCOUT power=12 hull=20
+SHIP m2 CRUISER power=30 hull=45
+SHIP m3 DREAD power=70 hull=90
+OK STATS ships=3 credits=3050 fuel=36 power_total=112 hull_total=155 mean_power=37 median_power=30 top_sector=0 destroyed=0

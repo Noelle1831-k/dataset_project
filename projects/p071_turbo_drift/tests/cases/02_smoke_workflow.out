@@ -1,0 +1,20 @@
+OK INIT track=200 grip=55
+OK CAR id=apex power=220 grip=75 mode=add
+OK CAR id=comet power=160 grip=65 mode=add
+OK CAR id=nova power=300 grip=90 mode=add
+OK SELECT id=apex pos=0
+OK DRIFT seq=1 car=apex gain=2790 pos=12 score=2790 combo=3 tire=3
+OK SELECT id=comet pos=12
+OK DRIFT seq=2 car=comet gain=3522 pos=24 score=6312 combo=5 tire=7
+EVT seq=1 car=apex speed=70 angle=40 ticks=3 gain=2790 end=12
+EVT seq=2 car=comet speed=110 angle=55 ticks=2 gain=3522 end=24
+QUERY count=2 sum=6312 max=3522
+STATS events=2 total=6312 best=3522 mean=3156 median=3156 pos=24 track=200 tire=7 active=comet
+TOP rank=1 id=comet best=3522 runs=1
+TOP rank=2 id=apex best=2790 runs=1
+TOP rank=3 id=nova best=0 runs=0
+OK UNDO n=1 seq=1 pos=12 score=2790
+STATS events=1 total=2790 best=2790 mean=2790 median=2790 pos=12 track=200 tire=3 active=comet
+TOP rank=1 id=apex best=2790 runs=1
+TOP rank=2 id=comet best=0 runs=0
+TOP rank=3 id=nova best=0 runs=0

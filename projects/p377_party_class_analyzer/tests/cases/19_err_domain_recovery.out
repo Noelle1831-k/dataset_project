@@ -1,0 +1,26 @@
+OK INIT cap=4
+ERR ROLE
+OK ADD id=a
+ERR DUP
+ERR RANGE
+ERR MISSING
+ERR MISSING
+OK PICK id=a size=1
+ERR DUP
+ERR MISSING
+OK DROP id=a size=0
+OK UNDO DROP id=a
+EVAL score=163 coverage=1/5 balance=1000 verdict=FRAGILE
+OK ADD id=b
+OK ADD id=c
+OK PICK id=b size=2
+ERR DUP
+OK PICK id=c size=3
+EVAL score=1349 coverage=3/5 balance=880 verdict=BALANCED
+STATS classes=3 party=3 cap=4 mean_atk=31 mean_def=31 mean_util=55 median_score=521 top_role=healer
+RANK k=3 count=3
+POS 1 b 537
+POS 2 c 521
+POS 3 a 93
+QUERY role=healer count=1
+CLASS b B healer 30 40 90 200 537

@@ -1,0 +1,21 @@
+OK INIT cap=1
+OK ADD id=low
+OK ADD id=high
+OK ADD id=edge
+OK PICK id=low size=1
+ERR FULL
+OK DROP id=low size=0
+OK PICK id=high size=1
+OK DROP id=high size=0
+OK PICK id=edge size=1
+EVAL score=765 coverage=1/5 balance=500 verdict=WEAK
+RANK k=1 count=1
+POS 1 high 906
+RANK k=2 count=2
+POS 1 high 906
+POS 2 edge 705
+QUERY role=support count=1
+CLASS low Low support 0 0 0 0 4
+QUERY role=control count=1
+CLASS high High control 100 100 100 1000 906
+STATS classes=3 party=1 cap=1 mean_atk=66 mean_def=33 mean_util=66 median_score=705 top_role=control

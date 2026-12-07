@@ -1,0 +1,19 @@
+OK INIT cap=3
+OK ADD id=solo
+OK ADD id=wall
+QUERY role=healer count=1
+CLASS solo Solo healer 0 0 0 0 7
+QUERY role=tank count=1
+CLASS wall Wall tank 0 1 0 0 7
+RANK k=1 count=1
+POS 1 solo 7
+RANK k=2 count=2
+POS 1 solo 7
+POS 2 wall 7
+RANK k=9 count=2
+POS 1 solo 7
+POS 2 wall 7
+OK PICK id=solo size=1
+OK PICK id=wall size=2
+EVAL score=214 coverage=2/5 balance=1000 verdict=FRAGILE
+STATS classes=2 party=2 cap=3 mean_atk=0 mean_def=0 mean_util=0 median_score=7 top_role=healer

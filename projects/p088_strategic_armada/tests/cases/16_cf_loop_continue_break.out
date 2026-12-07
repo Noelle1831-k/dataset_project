@@ -1,0 +1,18 @@
+OK INIT ships=0 credits=2000 fuel=200
+OK BUILD a SCOUT power=12 hull=20 sector=0 credits=1900
+ERR SYNTAX
+OK BUILD b CRUISER power=30 hull=45 sector=0 credits=1650
+OK UPGRADE a power=15 hull=22 credits=1610
+ERR DUPLICATE
+OK ENGAGE dmg=10 counter=16 status=HIT
+OK STATS ships=2 credits=1610 fuel=200 power_total=45 hull_total=41 mean_power=22 median_power=22 top_sector=0 destroyed=0
+OK QUERY 0 n=2
+SHIP a SCOUT power=15 hull=6
+SHIP b CRUISER power=30 hull=35
+OK RANK n=2
+R 1 b 405
+R 2 a 175
+OK UNDO ENGAGE
+OK UNDO UPGRADE
+OK UNDO BUILD
+OK STATS ships=1 credits=1900 fuel=200 power_total=12 hull_total=20 mean_power=12 median_power=12 top_sector=0 destroyed=0

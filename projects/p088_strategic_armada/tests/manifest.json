@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p088_strategic_armada",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "init, build and list a small fleet"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full build-upgrade-move-fight-undo cycle"
+    },
+    {
+      "id": "03_func_build_matrix",
+      "tag": "functional",
+      "in_file": "cases/03_func_build_matrix.in",
+      "out_file": "cases/03_func_build_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "every class in every sector region"
+    },
+    {
+      "id": "04_func_upgrade_ladder",
+      "tag": "functional",
+      "in_file": "cases/04_func_upgrade_ladder.in",
+      "out_file": "cases/04_func_upgrade_ladder.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "repeated upgrades accumulate power and hull"
+    },
+    {
+      "id": "05_func_move_fuel",
+      "tag": "functional",
+      "in_file": "cases/05_func_move_fuel.in",
+      "out_file": "cases/05_func_move_fuel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "fuel drain across ship classes"
+    },
+    {
+      "id": "06_func_engage_win",
+      "tag": "functional",
+      "in_file": "cases/06_func_engage_win.in",
+      "out_file": "cases/06_func_engage_win.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "dreadnought destroys a scout and earns bounty"
+    },
+    {
+      "id": "07_func_engage_mutual",
+      "tag": "functional",
+      "in_file": "cases/07_func_engage_mutual.in",
+      "out_file": "cases/07_func_engage_mutual.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "symmetric upgraded scouts destroy each other"
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stacked rollback restores earlier snapshots"
+    },
+    {
+      "id": "09_func_query_filter",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filter.in",
+      "out_file": "cases/09_func_query_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "sector predicates and wildcard scans"
+    },
+    {
+      "id": "10_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_rank_ties.in",
+      "out_file": "cases/10_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal scores break ties by ascending id"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only streams"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact cut-offs for cost, fuel and ranges"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed tokens, zeros and range extremes"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-ship statistics and rank ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses return before mutating state"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and rejects interleaved with valid work"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed command shapes and bad tokens"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors then successful recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic commands over a 40 ship fleet"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved build/upgrade/move/undo churn"
+    }
+  ]
+}

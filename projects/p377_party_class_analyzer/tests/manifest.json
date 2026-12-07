@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p377_party_class_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register two classes, pick a party and evaluate"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "full workflow with query, rank, undo and drop"
+    },
+    {
+      "id": "03_func_add_update",
+      "tag": "functional",
+      "in_file": "cases/03_func_add_update.in",
+      "out_file": "cases/03_func_add_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update stats and observe ranking changes"
+    },
+    {
+      "id": "04_func_pick_drop",
+      "tag": "functional",
+      "in_file": "cases/04_func_pick_drop.in",
+      "out_file": "cases/04_func_pick_drop.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pick and drop transitions across capacity"
+    },
+    {
+      "id": "05_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_undo_chain.in",
+      "out_file": "cases/05_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "sequential undo of picks and updates"
+    },
+    {
+      "id": "06_func_eval_composition",
+      "tag": "functional",
+      "in_file": "cases/06_func_eval_composition.in",
+      "out_file": "cases/06_func_eval_composition.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "party evaluation across growing compositions"
+    },
+    {
+      "id": "07_func_query_roles",
+      "tag": "functional",
+      "in_file": "cases/07_func_query_roles.in",
+      "out_file": "cases/07_func_query_roles.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "query every role including empty scans"
+    },
+    {
+      "id": "08_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_ties.in",
+      "out_file": "cases/08_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ranking ties resolved by ascending id"
+    },
+    {
+      "id": "09_func_stats_aggregate",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_aggregate.in",
+      "out_file": "cases/09_func_stats_aggregate.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate stats with even class count"
+    },
+    {
+      "id": "10_func_state_after_undo",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_after_undo.in",
+      "out_file": "cases/10_func_state_after_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command state after drop undo pair"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty and whitespace-only stdin"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stat and capacity threshold sweep"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative, overflow and upper bounds"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single class and equal score tie break"
+    },
+    {
+      "id": "15_edge_cap_full",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_cap_full.in",
+      "out_file": "cases/15_edge_cap_full.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact party capacity fill and reset"
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clause errors then QUIT stops input"
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines and undo drain until empty"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad arity and unknown command recovery"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 mixed operations over twenty classes"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved add drop undo query churn"
+    }
+  ]
+}
