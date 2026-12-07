@@ -1,0 +1,15 @@
+REGISTER id=e0 restaurant=free price=0 rating=0 prep=1 cuisine=free diet=any
+REGISTER id=e1 restaurant=line price=1000 rating=9000 prep=10 cuisine=thai diet=vegan
+REGISTER id=e2 restaurant=over price=1001 rating=9001 prep=11 cuisine=thai diet=vegan
+REGISTER id=e3 restaurant=max price=200000 rating=10000 prep=180 cuisine=lux diet=any
+FILTER max_price=0 min_rating=0
+FILTER max_price=1000 min_rating=9000
+FILTER max_price=1001 min_rating=9001
+FILTER max_price=200000 min_rating=10000
+PLAN user=t budget=499 count=1 mode=delivery
+PLAN user=t2 budget=498 count=1 mode=delivery
+PLAN user=t3 budget=0 count=1 mode=pickup
+UPDATE id=e3 active=0
+FILTER active=0 sort=id
+REPORT
+EXIT

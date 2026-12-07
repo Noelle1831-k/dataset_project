@@ -1,0 +1,14 @@
+OK REGISTER bio1
+OK REGISTER ast1
+OK RUN bio1 gain=72 score=72 status=ACTIVE
+OK RUN ast1 gain=72 score=72 status=ACTIVE
+OK UPDATE ast1 tier=5 rev=3
+COUNT 2
+EXP ast1 astronomy 5 ACTIVE 72 9 1 3
+EXP bio1 biology 3 ACTIVE 72 12 1 2
+OK REMOVE bio1 rev=3
+COUNT 1
+EXP bio1 biology 3 REMOVED 72 12 1 3
+COUNT 1
+STATE open=0 active=1 verified=0 removed=1
+STAT mean=72 median=72 p90=72 max=72 min=72 sum=72 outliers=0

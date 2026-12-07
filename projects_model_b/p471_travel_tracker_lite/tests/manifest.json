@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p471_travel_tracker_lite",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register two trips then exit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register update query report workflow"
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "valid registration variants"
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update recalculates score and counters"
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "remove planned trip and reject past trip"
+    },
+    {
+      "id": "06_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort.in",
+      "out_file": "cases/06_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "filter predicates and every sort key"
+    },
+    {
+      "id": "07_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard.in",
+      "out_file": "cases/07_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard ordering with ties"
+    },
+    {
+      "id": "08_func_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_report.in",
+      "out_file": "cases/08_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "report median p90 and totals"
+    },
+    {
+      "id": "09_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback.in",
+      "out_file": "cases/09_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step rollback restores snapshots"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross command state and journal depth"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty store queries and first mutation errors"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score and day boundary sweeps"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero values and negative or malformed numbers"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single record ties and exact duplicate scores"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exit forms stop processing immediately"
+    },
+    {
+      "id": "16_cf_guards",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guards.in",
+      "out_file": "cases/16_cf_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard failures followed by recovery branches"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax type key errors then valid recovery"
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "policy and range errors then interpretation"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 mixed commands over a seeded id pool"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create update rollback remove cycles"
+    }
+  ]
+}

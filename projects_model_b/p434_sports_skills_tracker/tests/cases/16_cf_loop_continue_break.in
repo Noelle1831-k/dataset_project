@@ -1,0 +1,36 @@
+REGISTER id=cf0 name=drill_cf0 sport=tennis level=1 target=20
+REGISTER id=cf1 name=drill_cf1 sport=tennis level=2 target=21
+REGISTER id=cf2 name=drill_cf2 sport=tennis level=3 target=22
+REGISTER id=cf3 name=drill_cf3 sport=tennis level=4 target=23
+REGISTER id=cf4 name=drill_cf4 sport=tennis level=5 target=24
+LOG id=cf0 reps=1 score=0
+FILTER level=1
+BADLINE 0
+
+LEADERBOARD k=1
+LOG id=cf1 reps=2 score=20
+FILTER level=2
+BADLINE 1
+
+LEADERBOARD k=2
+LOG id=cf2 reps=3 score=40
+FILTER level=3
+BADLINE 2
+
+LEADERBOARD k=3
+LOG id=cf3 reps=4 score=60
+FILTER level=4
+BADLINE 3
+
+LEADERBOARD k=4
+LOG id=cf4 reps=5 score=80
+FILTER level=5
+BADLINE 4
+
+LEADERBOARD k=5
+REMOVE id=cf4
+FILTER
+ROLLBACK
+LEADERBOARD k=5
+EXIT
+REGISTER id=ignored name=x sport=x level=1 target=1

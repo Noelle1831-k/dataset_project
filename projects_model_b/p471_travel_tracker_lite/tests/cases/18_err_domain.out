@@ -1,0 +1,11 @@
+OK REGISTER id=d001 mode=PAST score=125
+ERR POLICY
+ERR POLICY
+OK REGISTER id=d002 mode=PLANNED score=125
+OK UPDATE id=d002 days=44 budget=60000 score=10000
+OK REMOVE id=d002 removed=1
+OK ROLLBACK n=1 left=3
+RESULT count=2
+ROW id=d001 dest=Past days=2 budget=10 mode=PAST score=125
+ROW id=d002 dest=Plan days=44 budget=60000 mode=PLANNED score=10000
+REPORT count=2 planned=1 past=1 days_total=46 budget_total=60010 score_mean=5062 score_median=5062 score_p90=10000 score_max=10000 score_min=125

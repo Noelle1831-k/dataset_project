@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p329_booktrack",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One profile and one book through read and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-profile cross-command workflow ending at EOF."
+    },
+    {
+      "id": "03_func_profile_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_profile_crud.in",
+      "out_file": "cases/03_func_profile_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Profile creation and in-place update preserve entries."
+    },
+    {
+      "id": "04_func_add_states",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_states.in",
+      "out_file": "cases/04_func_add_states.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three legal ADD starting states."
+    },
+    {
+      "id": "05_func_read_progress",
+      "tag": "functional",
+      "in_file": "cases/05_func_read_progress.in",
+      "out_file": "cases/05_func_read_progress.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Incremental reads reach an exact full-book threshold."
+    },
+    {
+      "id": "06_func_status_transitions",
+      "tag": "functional",
+      "in_file": "cases/06_func_status_transitions.in",
+      "out_file": "cases/06_func_status_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Want to reading to read, plus a direct jump and idempotent read."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback restores remove, status and read snapshots in order."
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, percentages and score with mixed statuses."
+    },
+    {
+      "id": "09_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_sort.in",
+      "out_file": "cases/09_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filtering by state and page floor across every sort mode."
+    },
+    {
+      "id": "10_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_leaderboard_ties.in",
+      "out_file": "cases/10_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard multi-key tie breaking and top-K truncation."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries and rollback on an empty journal."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality, one-past overflow and inclusive minimum filters."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative controls, zero pages and extreme numeric bounds."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row filters and complete leaderboard ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops immediately; trailing commands are unreachable."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and failing lines are skipped, then a guarded QUIT exits."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax and bad arguments are followed by clean recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing IDs, overrun, illegal demotion and one-step recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "613-command deterministic scale run across 12 readers and 40 books."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "419-command create/update/remove/rollback/query churn cycle."
+    }
+  ]
+}

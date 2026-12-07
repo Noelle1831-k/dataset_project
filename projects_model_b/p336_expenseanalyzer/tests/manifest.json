@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p336_expenseanalyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two records, inspect one, and produce an empty-budget report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Run the principal workflow and prove QUIT stops later commands."
+    },
+    {
+      "id": "03_func_register_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_inspect.in",
+      "out_file": "cases/03_func_register_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise registration, duplicate conflict, and inspect not-found handling."
+    },
+    {
+      "id": "04_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_remove.in",
+      "out_file": "cases/04_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update records (including an equal-value update), remove twice, and query."
+    },
+    {
+      "id": "05_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_ranges.in",
+      "out_file": "cases/05_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep inclusive filter bounds, wildcard selection, and amount/id tie ordering."
+    },
+    {
+      "id": "06_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_leaderboard_ties.in",
+      "out_file": "cases/06_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rank equal totals by category lexical order and respect top-K truncation."
+    },
+    {
+      "id": "07_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_stats.in",
+      "out_file": "cases/07_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verify even/odd medians, flooring means, essential counts, and budget states."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Walk a multi-step journal chain, including empty-history and over-range errors."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross command boundaries after rollback, re-registration conflict, and re-query."
+    },
+    {
+      "id": "10_func_filter_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_filter_ties.in",
+      "out_file": "cases/10_func_filter_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check case-sensitive ids and deterministic amount-then-id ordering."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise every query against an empty registry and empty journal."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Probe exact amount and budget limits, inclusive filters, and invalid extremes."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject zero, negative, explicit-plus, and overflowing integers without aborting."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record median, one-row ranking tie, duplicate sums, and rollback bounds."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid EXIT/QUIT forms recover; a clean QUIT short-circuits the trailing stream."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternate guarded failures and successes so the loop continues through every branch."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity and typed tokens must emit ERR lines followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain-invalid names, flags, ranges, and values recover into a valid ledger."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scale batch with 320 registrations, updates, filters, rankings, and churn."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Seven interleaved create/update/remove/rollback/query cycles plus errors."
+    }
+  ]
+}

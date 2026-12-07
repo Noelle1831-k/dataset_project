@@ -1,0 +1,13 @@
+OK PROFILE user=u1 name=Edge goal=100 created=1
+OK ADD user=u1 book=b1 state=want progress=0/100
+OK READ user=u1 book=b1 state=reading progress=99/100 finished=0
+OK READ user=u1 book=b1 state=read progress=100/100 finished=1
+ERR STATE
+OK ADD user=u1 book=b2 state=want progress=0/50
+OK READ user=u1 book=b2 state=reading progress=25/50 finished=0
+OK FILTER user=u1 count=2
+ROW book=b2 title=Half state=reading progress=25/50 pct=50
+ROW book=b1 title=Threshold state=read progress=100/100 pct=100
+OK FILTER user=u1 count=1
+ROW book=b1 title=Threshold state=read progress=100/100 pct=100
+BYE

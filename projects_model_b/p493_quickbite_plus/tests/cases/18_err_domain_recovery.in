@@ -1,0 +1,15 @@
+REGISTER id=r1 restaurant=recover price=1200 rating=8000 prep=10 cuisine=thai diet=vegan
+REGISTER id=r1 restaurant=other price=100 rating=9000 prep=1 cuisine=thai diet=vegan
+UPDATE id=missing price=100
+UPDATE id=r1 bogus=1
+REMOVE id=missing
+PLAN user=q budget=100 count=1
+PLAN user=q budget=1000 count=1 mode=walk
+PLAN user=q budget=1000 count=1 cuisine=italian
+ROLLBACK
+REMOVE id=r1
+ROLLBACK
+ROLLBACK
+FILTER
+REPORT
+EXIT

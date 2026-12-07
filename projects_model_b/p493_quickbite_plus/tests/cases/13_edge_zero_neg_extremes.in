@@ -1,0 +1,14 @@
+REGISTER id=n1 restaurant=neg price=-1 rating=5000 prep=5 cuisine=thai diet=vegan
+REGISTER id=n2 restaurant=neg price=10 rating=-1 prep=5 cuisine=thai diet=vegan
+REGISTER id=n3 restaurant=neg price=10 rating=5000 prep=0 cuisine=thai diet=vegan
+REGISTER id=n4 restaurant=neg price=10 rating=5000 prep=181 cuisine=thai diet=vegan
+REGISTER id=n5 restaurant=neg price=200001 rating=5000 prep=5 cuisine=thai diet=vegan
+REGISTER id=n6 restaurant=neg price=10 rating=10001 prep=5 cuisine=thai diet=vegan
+REGISTER id=z0 restaurant=zero price=0 rating=0 prep=180 cuisine=free diet=any
+UPDATE id=absent price=-5
+PLAN user=z budget=0 count=1 mode=pickup
+PLAN user=z2 budget=0 count=1 mode=delivery
+ROLLBACK steps=-1
+FILTER max_price=0
+REPORT
+EXIT

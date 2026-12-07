@@ -1,0 +1,16 @@
+ERR NOTFOUND
+OK REGISTER d1
+ERR DUP
+OK RUN d1 gain=5 score=5 status=ACTIVE
+ERR NOOP
+OK RUN d1 gain=1000 score=1005 status=ACTIVE
+OK RUN d1 gain=5 score=1010 status=ACTIVE
+OK REMOVE d1 rev=5
+ERR STATE
+OK ROLLBACK d1 rev=4 status=ACTIVE
+OK ROLLBACK d1 rev=3 status=ACTIVE
+COUNT 1
+EXP d1 biology 2 ACTIVE 1005 201 2 3
+COUNT 1
+STATE open=0 active=1 verified=0 removed=0
+STAT mean=1005 median=1005 p90=1005 max=1005 min=1005 sum=1005 outliers=0

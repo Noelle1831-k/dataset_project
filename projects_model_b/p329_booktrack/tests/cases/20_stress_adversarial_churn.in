@@ -1,0 +1,419 @@
+PROFILE user=reader1 name=Reader1 goal=220
+PROFILE user=reader2 name=Reader2 goal=240
+PROFILE user=reader3 name=Reader3 goal=260
+PROFILE user=reader4 name=Reader4 goal=280
+PROFILE user=reader5 name=Reader5 goal=300
+PROFILE user=reader6 name=Reader6 goal=320
+PROFILE user=reader7 name=Reader7 goal=340
+PROFILE user=reader8 name=Reader8 goal=360
+ADD user=reader2 book=book01 title=Churn1 pages=23
+ADD user=reader3 book=book02 title=Churn2 pages=26
+ADD user=reader4 book=book03 title=Churn3 pages=29
+ADD user=reader5 book=book04 title=Churn4 pages=32
+ADD user=reader6 book=book05 title=Churn5 pages=35
+ADD user=reader7 book=book06 title=Churn6 pages=38
+ADD user=reader8 book=book07 title=Churn7 pages=41
+ADD user=reader1 book=book08 title=Churn8 pages=44
+ADD user=reader2 book=book09 title=Churn9 pages=47
+ADD user=reader3 book=book10 title=Churn10 pages=50
+ADD user=reader4 book=book11 title=Churn11 pages=53
+ADD user=reader5 book=book12 title=Churn12 pages=56
+ADD user=reader6 book=book13 title=Churn13 pages=59
+ADD user=reader7 book=book14 title=Churn14 pages=62
+ADD user=reader8 book=book15 title=Churn15 pages=65
+ADD user=reader1 book=book16 title=Churn16 pages=68
+ADD user=reader2 book=book17 title=Churn17 pages=71
+ADD user=reader3 book=book18 title=Churn18 pages=74
+ADD user=reader4 book=book19 title=Churn19 pages=77
+ADD user=reader5 book=book20 title=Churn20 pages=80
+ADD user=reader6 book=book21 title=Churn21 pages=83
+ADD user=reader7 book=book22 title=Churn22 pages=86
+ADD user=reader8 book=book23 title=Churn23 pages=89
+ADD user=reader1 book=book24 title=Churn24 pages=92
+ADD user=reader2 book=book25 title=Churn25 pages=95
+ADD user=reader3 book=book26 title=Churn26 pages=98
+ADD user=reader4 book=book27 title=Churn27 pages=101
+ADD user=reader5 book=book28 title=Churn28 pages=104
+ADD user=reader6 book=book29 title=Churn29 pages=107
+ADD user=reader7 book=book30 title=Churn30 pages=110
+READ user=reader2 book=book34 delta=1
+REPORT scope=filter user=reader3 sort=book
+READ user=reader4 book=book18 delta=3
+ROLLBACK steps=2
+ADD user=reader8 book=book20 title=Cycle4 pages=24
+ROLLBACK steps=1
+ROLLBACK steps=1
+STATUS user=reader5 book=book02 state=read
+ADD user=reader4 book=book04 title=Cycle8 pages=28
+STATUS user=reader6 book=book15 state=reading
+STATUS user=reader6 book=book13 state=want
+ADD user=reader3 book=book03 title=Cycle11 pages=31
+REPORT scope=filter user=reader4 sort=progress
+READ user=reader2 book=book33 delta=14
+PROFILE user=reader2 name=Reader7 goal=314
+ADD user=reader2 book=book16 title=Cycle15 pages=35
+ADD user=reader6 book=book15 title=Cycle16 pages=36
+REMOVE user=reader3 book=book30
+ROLLBACK steps=1
+ROLLBACK steps=1
+REPORT scope=filter user=reader6 sort=title
+REMOVE user=reader8 book=book28
+READ user=reader6 book=book23 delta=23
+REMOVE user=reader7 book=book22
+ROLLBACK steps=2
+PROFILE user=reader6 name=Reader2 goal=388
+ROLLBACK steps=2
+REMOVE user=reader7 book=book08
+REPORT scope=filter user=reader6 sort=title
+READ user=reader2 book=book08 delta=5
+ROLLBACK steps=1
+STATUS user=reader6 book=book18 state=reading
+ROLLBACK steps=1
+ROLLBACK steps=3
+STATUS user=reader2 book=book16 state=read
+PROFILE user=reader8 name=Reader7 goal=468
+PROFILE user=reader6 name=Reader8 goal=451
+ROLLBACK steps=3
+REPORT scope=filter user=reader8 sort=progress
+REPORT scope=filter user=reader1 sort=progress
+ROLLBACK steps=3
+REPORT scope=filter user=reader2 sort=title
+REPORT scope=filter user=reader2 sort=book
+REMOVE user=reader5 book=book18
+ROLLBACK steps=0
+STATUS user=reader3 book=book21 state=want
+STATUS user=reader2 book=book21 state=reading
+REMOVE user=reader3 book=book13
+REMOVE user=reader1 book=book24
+ROLLBACK steps=1
+REPORT scope=filter user=reader1 sort=book
+STATUS user=reader3 book=book34 state=reading
+PROFILE user=reader4 name=Reader8 goal=568
+ROLLBACK steps=2
+REPORT scope=filter user=reader8 sort=book
+READ user=reader8 book=book18 delta=6
+READ user=reader2 book=book21 delta=7
+READ user=reader3 book=book24 delta=8
+READ user=reader2 book=book30 delta=9
+ADD user=reader2 book=book16 title=Cycle59 pages=79
+ROLLBACK steps=3
+READ user=reader6 book=book07 delta=12
+REPORT scope=filter user=reader1 sort=progress
+PROFILE user=reader7 name=Reader6 goal=443
+PROFILE user=reader6 name=Reader7 goal=355
+READ user=reader6 book=book16 delta=16
+PROFILE user=reader7 name=Reader6 goal=176
+REPORT scope=filter user=reader4 sort=title
+READ user=reader3 book=book21 delta=19
+READ user=reader2 book=book27 delta=20
+STATUS user=reader5 book=book20 state=reading
+READ user=reader6 book=book25 delta=22
+REPORT scope=filter user=reader4 sort=title
+REPORT scope=filter user=reader8 sort=title
+ADD user=reader2 book=book25 title=Cycle74 pages=24
+ADD user=reader5 book=book17 title=Cycle75 pages=25
+PROFILE user=reader5 name=Reader4 goal=316
+REPORT scope=filter user=reader8 sort=book
+REMOVE user=reader5 book=book05
+REMOVE user=reader4 book=book08
+PROFILE user=reader3 name=Reader8 goal=485
+REPORT scope=filter user=reader4 sort=book
+REPORT scope=filter user=reader5 sort=progress
+ADD user=reader2 book=book32 title=Cycle83 pages=33
+REPORT scope=filter user=reader6 sort=title
+REPORT scope=filter user=reader8 sort=progress
+REMOVE user=reader6 book=book23
+READ user=reader8 book=book07 delta=13
+READ user=reader7 book=book26 delta=14
+ROLLBACK steps=2
+READ user=reader7 book=book23 delta=16
+ADD user=reader7 book=book31 title=Cycle91 pages=41
+ADD user=reader4 book=book03 title=Cycle92 pages=42
+STATUS user=reader5 book=book19 state=read
+ADD user=reader2 book=book21 title=Cycle94 pages=44
+ROLLBACK steps=2
+ROLLBACK steps=3
+ROLLBACK steps=0
+READ user=reader4 book=book26 delta=24
+STATUS user=reader1 book=book30 state=reading
+STATUS user=reader1 book=book17 state=read
+ADD user=reader4 book=book07 title=Cycle101 pages=51
+PROFILE user=reader4 name=Reader7 goal=469
+ROLLBACK steps=2
+ROLLBACK steps=2
+STATUS user=reader5 book=book33 state=want
+REMOVE user=reader7 book=book33
+REMOVE user=reader8 book=book29
+PROFILE user=reader7 name=Reader5 goal=434
+ADD user=reader3 book=book07 title=Cycle109 pages=59
+STATUS user=reader3 book=book14 state=read
+ROLLBACK steps=2
+ROLLBACK steps=0
+PROFILE user=reader2 name=Reader1 goal=429
+STATUS user=reader3 book=book20 state=read
+REMOVE user=reader8 book=book23
+READ user=reader6 book=book26 delta=17
+REPORT scope=filter user=reader6 sort=book
+ADD user=reader4 book=book12 title=Cycle118 pages=68
+STATUS user=reader2 book=book16 state=read
+READ user=reader2 book=book05 delta=21
+ADD user=reader2 book=book08 title=Cycle121 pages=71
+READ user=reader6 book=book01 delta=23
+REPORT scope=filter user=reader1 sort=progress
+REPORT scope=filter user=reader1 sort=title
+STATUS user=reader4 book=book24 state=reading
+REPORT scope=filter user=reader6 sort=book
+REMOVE user=reader3 book=book14
+REMOVE user=reader8 book=book13
+ROLLBACK steps=1
+ROLLBACK steps=3
+REPORT scope=filter user=reader5 sort=book
+PROFILE user=reader1 name=Reader2 goal=193
+ADD user=reader2 book=book21 title=Cycle133 pages=83
+REPORT scope=filter user=reader7 sort=title
+ROLLBACK steps=3
+ADD user=reader1 book=book05 title=Cycle136 pages=86
+REPORT scope=filter user=reader1 sort=book
+STATUS user=reader6 book=book19 state=reading
+STATUS user=reader1 book=book09 state=reading
+REMOVE user=reader5 book=book22
+ROLLBACK steps=1
+REMOVE user=reader2 book=book17
+READ user=reader5 book=book22 delta=19
+ROLLBACK steps=2
+PROFILE user=reader2 name=Reader6 goal=108
+REMOVE user=reader4 book=book29
+ADD user=reader2 book=book34 title=Cycle147 pages=27
+STATUS user=reader5 book=book13 state=reading
+ROLLBACK steps=0
+REPORT scope=filter user=reader8 sort=book
+ROLLBACK steps=0
+STATUS user=reader8 book=book12 state=reading
+ROLLBACK steps=3
+READ user=reader1 book=book24 delta=5
+ROLLBACK steps=0
+READ user=reader5 book=book05 delta=7
+ROLLBACK steps=0
+REPORT scope=filter user=reader2 sort=progress
+STATUS user=reader2 book=book31 state=read
+ROLLBACK steps=0
+PROFILE user=reader2 name=Reader6 goal=477
+ROLLBACK steps=3
+ROLLBACK steps=0
+ADD user=reader1 book=book30 title=Cycle164 pages=44
+PROFILE user=reader3 name=Reader5 goal=588
+READ user=reader5 book=book27 delta=17
+STATUS user=reader4 book=book18 state=want
+ADD user=reader1 book=book22 title=Cycle168 pages=48
+REMOVE user=reader2 book=book12
+REMOVE user=reader8 book=book07
+REMOVE user=reader2 book=book06
+ROLLBACK steps=3
+PROFILE user=reader3 name=Reader7 goal=497
+ADD user=reader6 book=book25 title=Cycle174 pages=54
+STATUS user=reader1 book=book34 state=want
+STATUS user=reader6 book=book25 state=reading
+REPORT scope=filter user=reader6 sort=progress
+ADD user=reader8 book=book06 title=Cycle178 pages=58
+REMOVE user=reader7 book=book27
+PROFILE user=reader8 name=Reader1 goal=352
+STATUS user=reader5 book=book26 state=read
+ROLLBACK steps=1
+REMOVE user=reader5 book=book07
+ADD user=reader8 book=book14 title=Cycle184 pages=64
+READ user=reader4 book=book26 delta=11
+PROFILE user=reader7 name=Reader1 goal=569
+REMOVE user=reader3 book=book18
+ROLLBACK steps=2
+ADD user=reader8 book=book19 title=Cycle189 pages=69
+READ user=reader8 book=book10 delta=16
+REPORT scope=filter user=reader4 sort=book
+PROFILE user=reader1 name=Reader7 goal=360
+ROLLBACK steps=1
+REMOVE user=reader4 book=book19
+ROLLBACK steps=0
+REMOVE user=reader3 book=book22
+ROLLBACK steps=3
+STATUS user=reader7 book=book27 state=reading
+REPORT scope=filter user=reader1 sort=progress
+PROFILE user=reader1 name=Reader3 goal=246
+STATUS user=reader7 book=book09 state=read
+ROLLBACK steps=0
+ROLLBACK steps=2
+PROFILE user=reader4 name=Reader1 goal=425
+ROLLBACK steps=0
+ADD user=reader2 book=book02 title=Cycle206 pages=86
+ROLLBACK steps=0
+READ user=reader3 book=book26 delta=9
+STATUS user=reader8 book=book05 state=read
+ADD user=reader1 book=book33 title=Cycle210 pages=20
+PROFILE user=reader8 name=Reader5 goal=440
+STATUS user=reader1 book=book24 state=read
+ADD user=reader4 book=book30 title=Cycle213 pages=23
+STATUS user=reader6 book=book10 state=reading
+ROLLBACK steps=2
+PROFILE user=reader1 name=Reader8 goal=593
+REPORT scope=filter user=reader7 sort=title
+STATUS user=reader4 book=book09 state=want
+ROLLBACK steps=0
+READ user=reader6 book=book09 delta=21
+STATUS user=reader7 book=book12 state=want
+REMOVE user=reader1 book=book26
+STATUS user=reader3 book=book26 state=read
+READ user=reader1 book=book14 delta=25
+ADD user=reader1 book=book14 title=Cycle225 pages=35
+REMOVE user=reader8 book=book30
+ROLLBACK steps=3
+PROFILE user=reader6 name=Reader6 goal=144
+REPORT scope=filter user=reader2 sort=title
+ROLLBACK steps=2
+ROLLBACK steps=2
+STATUS user=reader7 book=book21 state=read
+REMOVE user=reader7 book=book04
+REPORT scope=filter user=reader3 sort=progress
+PROFILE user=reader7 name=Reader6 goal=374
+REMOVE user=reader4 book=book19
+REPORT scope=filter user=reader7 sort=book
+ROLLBACK steps=0
+PROFILE user=reader1 name=Reader7 goal=145
+ADD user=reader3 book=book15 title=Cycle240 pages=50
+READ user=reader1 book=book08 delta=17
+READ user=reader3 book=book30 delta=18
+REMOVE user=reader7 book=book13
+REPORT scope=filter user=reader6 sort=book
+REPORT scope=filter user=reader7 sort=title
+ADD user=reader4 book=book16 title=Cycle246 pages=56
+REMOVE user=reader4 book=book10
+PROFILE user=reader6 name=Reader8 goal=255
+REMOVE user=reader4 book=book10
+ROLLBACK steps=0
+ADD user=reader1 book=book03 title=Cycle251 pages=61
+ADD user=reader1 book=book06 title=Cycle252 pages=62
+ROLLBACK steps=3
+REPORT scope=filter user=reader2 sort=progress
+ROLLBACK steps=1
+REPORT scope=filter user=reader7 sort=progress
+PROFILE user=reader4 name=Reader5 goal=439
+REPORT scope=filter user=reader2 sort=title
+READ user=reader6 book=book08 delta=10
+ROLLBACK steps=0
+REMOVE user=reader5 book=book05
+ROLLBACK steps=3
+STATUS user=reader7 book=book18 state=read
+READ user=reader1 book=book31 delta=15
+STATUS user=reader8 book=book34 state=read
+ROLLBACK steps=2
+ROLLBACK steps=0
+REMOVE user=reader6 book=book34
+ADD user=reader8 book=book17 title=Cycle269 pages=79
+PROFILE user=reader4 name=Reader8 goal=443
+ADD user=reader8 book=book15 title=Cycle271 pages=81
+PROFILE user=reader7 name=Reader8 goal=527
+ROLLBACK steps=2
+READ user=reader5 book=book30 delta=25
+REMOVE user=reader8 book=book20
+PROFILE user=reader6 name=Reader6 goal=583
+READ user=reader1 book=book09 delta=3
+ADD user=reader1 book=book14 title=Cycle278 pages=88
+ROLLBACK steps=1
+ADD user=reader1 book=book20 title=Cycle280 pages=20
+REPORT scope=filter user=reader2 sort=book
+PROFILE user=reader2 name=Reader4 goal=253
+PROFILE user=reader2 name=Reader4 goal=426
+STATUS user=reader7 book=book26 state=want
+ADD user=reader5 book=book04 title=Cycle285 pages=25
+ADD user=reader8 book=book32 title=Cycle286 pages=26
+ROLLBACK steps=0
+STATUS user=reader6 book=book20 state=read
+REPORT scope=filter user=reader1 sort=book
+REPORT scope=filter user=reader4 sort=book
+STATUS user=reader8 book=book30 state=reading
+STATUS user=reader6 book=book21 state=want
+REPORT scope=filter user=reader2 sort=book
+ROLLBACK steps=0
+STATUS user=reader6 book=book08 state=read
+READ user=reader8 book=book27 delta=22
+ADD user=reader5 book=book34 title=Cycle297 pages=37
+READ user=reader1 book=book11 delta=24
+ADD user=reader3 book=book22 title=Cycle299 pages=39
+PROFILE user=reader3 name=Reader4 goal=380
+REPORT scope=filter user=reader6 sort=book
+REPORT scope=filter user=reader1 sort=title
+PROFILE user=reader1 name=Reader1 goal=343
+REMOVE user=reader5 book=book25
+REPORT scope=filter user=reader1 sort=book
+STATUS user=reader6 book=book09 state=reading
+ROLLBACK steps=1
+READ user=reader8 book=book21 delta=9
+REPORT scope=filter user=reader4 sort=progress
+ADD user=reader6 book=book04 title=Cycle310 pages=50
+STATUS user=reader4 book=book13 state=reading
+ROLLBACK steps=3
+ROLLBACK steps=0
+ROLLBACK steps=3
+STATUS user=reader4 book=book25 state=reading
+PROFILE user=reader1 name=Reader6 goal=280
+ADD user=reader7 book=book27 title=Cycle317 pages=57
+ADD user=reader8 book=book20 title=Cycle318 pages=58
+READ user=reader1 book=book14 delta=20
+READ user=reader7 book=book32 delta=21
+ROLLBACK steps=0
+ADD user=reader7 book=book25 title=Cycle322 pages=62
+REMOVE user=reader5 book=book22
+PROFILE user=reader5 name=Reader7 goal=523
+STATUS user=reader6 book=book01 state=reading
+REPORT scope=filter user=reader1 sort=book
+STATUS user=reader4 book=book25 state=reading
+STATUS user=reader3 book=book11 state=want
+REPORT scope=filter user=reader1 sort=book
+READ user=reader2 book=book25 delta=6
+PROFILE user=reader8 name=Reader5 goal=563
+ADD user=reader7 book=book33 title=Cycle332 pages=72
+ADD user=reader4 book=book01 title=Cycle333 pages=73
+READ user=reader7 book=book25 delta=10
+ADD user=reader5 book=book19 title=Cycle335 pages=75
+ADD user=reader3 book=book31 title=Cycle336 pages=76
+REMOVE user=reader2 book=book24
+READ user=reader5 book=book19 delta=14
+PROFILE user=reader4 name=Reader3 goal=261
+ADD user=reader3 book=book10 title=Cycle340 pages=80
+ADD user=reader8 book=book31 title=Cycle341 pages=81
+REMOVE user=reader2 book=book23
+STATUS user=reader8 book=book32 state=read
+REMOVE user=reader5 book=book07
+ROLLBACK steps=1
+REPORT scope=filter user=reader5 sort=progress
+REMOVE user=reader3 book=book25
+READ user=reader2 book=book28 delta=24
+ROLLBACK steps=0
+REPORT scope=filter user=reader7 sort=progress
+ROLLBACK steps=2
+STATUS user=reader1 book=book03 state=want
+READ user=reader6 book=book03 delta=4
+STATUS user=reader7 book=book24 state=want
+READ user=reader1 book=book25 delta=6
+READ user=reader3 book=book10 delta=7
+READ user=reader5 book=book10 delta=8
+ADD user=reader3 book=book02 title=Cycle358 pages=28
+PROFILE user=reader3 name=Reader8 goal=127
+ROLLBACK steps=2
+REMOVE user=reader5 book=book09
+REMOVE user=reader5 book=book34
+STATUS user=reader6 book=book17 state=read
+ROLLBACK steps=3
+ROLLBACK steps=1
+READ user=reader3 book=book18 delta=17
+REMOVE user=reader8 book=book06
+REPORT scope=filter user=reader2 sort=progress
+STATUS user=reader3 book=book31 state=read
+PROFILE user=reader8 name=Reader5 goal=395
+ROLLBACK steps=3
+ROLLBACK steps=1
+REPORT scope=filter user=reader4 sort=title
+STATUS user=reader5 book=book16 state=read
+ADD user=reader4 book=book05 title=Cycle375 pages=45
+PROFILE user=reader2 name=Reader3 goal=479
+STATUS user=reader1 book=book21 state=want
+ADD user=reader2 book=book09 title=Cycle378 pages=48
+STATUS user=reader8 book=book34 state=read
+EXIT

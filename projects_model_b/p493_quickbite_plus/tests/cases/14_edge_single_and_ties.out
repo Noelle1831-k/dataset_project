@@ -1,0 +1,13 @@
+OK REGISTER id=solo total=1
+RESULT rank=1 id=solo restaurant=only price=0 rating=10000 prep=1 cuisine=thai diet=vegan active=1 value=3984063
+END FILTER matched=1 shown=1
+OK PLAN user=solo items=solo count=1 spend=0 fee=0 total=0 value=3984063
+OK REGISTER id=b total=2
+OK REGISTER id=a total=3
+OK REGISTER id=c total=4
+OK UPDATE id=b restaurant=tie price=1000 rating=9000 prep=10 cuisine=thai diet=vegan active=0 value=257069
+RESULT rank=1 id=a restaurant=tie price=1000 rating=9000 prep=10 cuisine=thai diet=vegan active=1 value=257069
+END FILTER matched=3 shown=1
+OK PLAN user=tie items=solo,a,c count=3 spend=2000 fee=0 total=2000 value=4498201
+OK ROLLBACK rolled=1 remaining=6 dishes=4 plans=1
+REPORT dishes=4 active=3 plans=1 premium=3 avg_price=750 median_price=1000 p90_rating=10000 top_cuisine=thai top_value=solo mutations=7 rollbacks=1 commands=11

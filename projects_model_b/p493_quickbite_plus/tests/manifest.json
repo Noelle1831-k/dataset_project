@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p493_quickbite_plus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty catalog, one registration, filtered discovery, report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, edit, plan, undo plan, and render a final report."
+    },
+    {
+      "id": "03_func_register_filter",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_filter.in",
+      "out_file": "cases/03_func_register_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All predicate branches and id-ordered filtering."
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every mutable field, inactive filtering, and report."
+    },
+    {
+      "id": "05_func_remove_state",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_state.in",
+      "out_file": "cases/05_func_remove_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove lookup behavior followed by filter and rollback."
+    },
+    {
+      "id": "06_func_filter_sorting",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sorting.in",
+      "out_file": "cases/06_func_filter_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ascending and descending scans for every sort key."
+    },
+    {
+      "id": "07_func_filter_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_ties.in",
+      "out_file": "cases/07_func_filter_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal primary keys must fall back to ascending id."
+    },
+    {
+      "id": "08_func_plan_budget",
+      "tag": "functional",
+      "in_file": "cases/08_func_plan_budget.in",
+      "out_file": "cases/08_func_plan_budget.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Pickup, delivery fee, cuisine narrowing, unique picks."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single and multi-step reverse replay with recovery."
+    },
+    {
+      "id": "10_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_metrics.in",
+      "out_file": "cases/10_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-size median, nearest-rank percentile, counters."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty filters, plans, rollback journal, and report zeros."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive price/rating/prep and fee-budget edges."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and out-of-range scalars recover into valid state."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, repeated keys, and over-sized plan count."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continuation, rejected EXIT args, then QUIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Generated guarded registrations and alternating filters."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed lines, duplicate keys, bad types, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, budget, mode and no-match recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 deterministic registrations, edits, scans and plans."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "300 interleaved create/update/remove/plan/undo cycles."
+    }
+  ]
+}

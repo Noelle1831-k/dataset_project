@@ -1,0 +1,301 @@
+REGISTER id=c000 restaurant=churn0 price=826 rating=7149 prep=19 cuisine=mexican diet=omnivore
+REGISTER id=c001 restaurant=churn1 price=2259 rating=6997 prep=31 cuisine=thai diet=omnivore
+REGISTER id=c002 restaurant=churn2 price=2183 rating=9716 prep=33 cuisine=mexican diet=vegan
+REGISTER id=c003 restaurant=churn3 price=4424 rating=8747 prep=11 cuisine=mexican diet=omnivore
+REGISTER id=c004 restaurant=churn0 price=2765 rating=5555 prep=2 cuisine=mexican diet=vegan
+REGISTER id=c005 restaurant=churn1 price=4832 rating=4189 prep=24 cuisine=thai diet=vegan
+REGISTER id=c006 restaurant=churn2 price=4 rating=8023 prep=18 cuisine=mexican diet=omnivore
+REGISTER id=c007 restaurant=churn3 price=1319 rating=6925 prep=16 cuisine=italian diet=vegan
+REGISTER id=c008 restaurant=churn0 price=1761 rating=8576 prep=28 cuisine=mexican diet=vegan
+REGISTER id=c009 restaurant=churn1 price=3460 rating=7616 prep=8 cuisine=mexican diet=vegan
+REGISTER id=c010 restaurant=churn2 price=1812 rating=7440 prep=30 cuisine=mexican diet=omnivore
+REGISTER id=c011 restaurant=churn3 price=3207 rating=5866 prep=21 cuisine=mexican diet=vegan
+REGISTER id=c012 restaurant=churn0 price=482 rating=5181 prep=33 cuisine=italian diet=vegan
+REGISTER id=c013 restaurant=churn1 price=1612 rating=6215 prep=28 cuisine=italian diet=vegan
+REGISTER id=c014 restaurant=churn2 price=3940 rating=4065 prep=6 cuisine=mexican diet=vegan
+REGISTER id=c015 restaurant=churn3 price=2984 rating=4984 prep=14 cuisine=italian diet=vegan
+REGISTER id=c016 restaurant=churn0 price=450 rating=7694 prep=32 cuisine=italian diet=vegan
+REGISTER id=c017 restaurant=churn1 price=3732 rating=4585 prep=1 cuisine=italian diet=omnivore
+REGISTER id=c018 restaurant=churn2 price=3692 rating=9066 prep=8 cuisine=italian diet=omnivore
+REGISTER id=c019 restaurant=churn3 price=1980 rating=7101 prep=31 cuisine=thai diet=vegan
+REGISTER id=c020 restaurant=churn0 price=1414 rating=5820 prep=3 cuisine=italian diet=omnivore
+UPDATE id=c002 price=923 active=1
+REMOVE id=c018
+PLAN user=churn0 budget=917 count=3 mode=pickup
+FILTER cuisine=thai sort=id order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c023 restaurant=churn1 price=136 rating=4102 prep=17 cuisine=italian diet=omnivore
+UPDATE id=c023 price=4894 active=0
+REMOVE id=c008
+PLAN user=churn1 budget=3549 count=3 mode=pickup
+FILTER cuisine=thai sort=price order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c026 restaurant=churn2 price=513 rating=4041 prep=23 cuisine=mexican diet=omnivore
+UPDATE id=c016 price=4206 active=0
+REMOVE id=c011
+PLAN user=churn2 budget=2856 count=1 mode=delivery
+FILTER cuisine=mexican sort=id order=asc limit=3
+ROLLBACK steps=1
+REGISTER id=c029 restaurant=churn3 price=724 rating=7075 prep=34 cuisine=mexican diet=vegan
+UPDATE id=c018 price=4132 active=1
+REMOVE id=c005
+PLAN user=churn3 budget=5763 count=3 mode=delivery
+FILTER cuisine=mexican sort=value order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c032 restaurant=churn4 price=1369 rating=8846 prep=10 cuisine=thai diet=omnivore
+UPDATE id=c004 price=975 active=0
+REMOVE id=c002
+PLAN user=churn4 budget=5713 count=1 mode=delivery
+FILTER cuisine=mexican sort=price order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c035 restaurant=churn0 price=3855 rating=6761 prep=20 cuisine=italian diet=vegan
+UPDATE id=c008 price=3522 active=0
+REMOVE id=c012
+PLAN user=churn5 budget=3252 count=2 mode=delivery
+FILTER cuisine=thai sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c038 restaurant=churn1 price=4422 rating=5126 prep=18 cuisine=thai diet=vegan
+UPDATE id=c008 price=1427 active=1
+REMOVE id=c003
+PLAN user=churn6 budget=2423 count=3 mode=pickup
+FILTER cuisine=italian sort=value order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c041 restaurant=churn2 price=677 rating=7207 prep=40 cuisine=thai diet=vegan
+UPDATE id=c017 price=4499 active=1
+REMOVE id=c004
+PLAN user=churn7 budget=5529 count=2 mode=pickup
+FILTER cuisine=thai sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c044 restaurant=churn3 price=2435 rating=5915 prep=38 cuisine=mexican diet=vegan
+UPDATE id=c006 price=473 active=0
+REMOVE id=c001
+PLAN user=churn8 budget=2513 count=1 mode=delivery
+FILTER cuisine=mexican sort=price order=asc limit=3
+ROLLBACK steps=1
+REGISTER id=c047 restaurant=churn4 price=4631 rating=4568 prep=9 cuisine=mexican diet=vegan
+UPDATE id=c000 price=3829 active=1
+REMOVE id=c044
+PLAN user=churn9 budget=6284 count=1 mode=delivery
+FILTER cuisine=thai sort=id order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c050 restaurant=churn0 price=635 rating=6696 prep=32 cuisine=thai diet=vegan
+UPDATE id=c023 price=101 active=0
+REMOVE id=c010
+PLAN user=churn10 budget=1498 count=4 mode=delivery
+FILTER cuisine=mexican sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c053 restaurant=churn1 price=1603 rating=9950 prep=5 cuisine=thai diet=vegan
+UPDATE id=c002 price=72 active=1
+REMOVE id=c009
+PLAN user=churn11 budget=3743 count=3 mode=pickup
+FILTER cuisine=italian sort=value order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c056 restaurant=churn2 price=417 rating=8678 prep=15 cuisine=mexican diet=vegan
+UPDATE id=c002 price=3885 active=0
+REMOVE id=c056
+PLAN user=churn12 budget=4302 count=2 mode=delivery
+FILTER cuisine=italian sort=id order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c059 restaurant=churn3 price=172 rating=5246 prep=2 cuisine=thai diet=omnivore
+UPDATE id=c032 price=4564 active=1
+REMOVE id=c007
+PLAN user=churn13 budget=103 count=3 mode=delivery
+FILTER cuisine=italian sort=rating order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c062 restaurant=churn4 price=1257 rating=9196 prep=5 cuisine=mexican diet=vegan
+UPDATE id=c012 price=2789 active=1
+REMOVE id=c004
+PLAN user=churn14 budget=4662 count=3 mode=pickup
+FILTER cuisine=thai sort=id order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c065 restaurant=churn0 price=751 rating=5513 prep=5 cuisine=italian diet=omnivore
+UPDATE id=c032 price=4221 active=0
+REMOVE id=c029
+PLAN user=churn15 budget=5347 count=2 mode=delivery
+FILTER cuisine=italian sort=value order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c068 restaurant=churn1 price=4303 rating=7920 prep=25 cuisine=thai diet=omnivore
+UPDATE id=c065 price=3173 active=0
+REMOVE id=c001
+PLAN user=churn16 budget=4053 count=3 mode=pickup
+FILTER cuisine=italian sort=rating order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c071 restaurant=churn2 price=864 rating=8759 prep=25 cuisine=thai diet=vegan
+UPDATE id=c001 price=797 active=1
+REMOVE id=c026
+PLAN user=churn17 budget=1879 count=4 mode=pickup
+FILTER cuisine=thai sort=price order=asc limit=3
+ROLLBACK steps=1
+REGISTER id=c074 restaurant=churn3 price=3360 rating=4023 prep=16 cuisine=mexican diet=omnivore
+UPDATE id=c074 price=1928 active=0
+REMOVE id=c044
+PLAN user=churn18 budget=6732 count=1 mode=delivery
+FILTER cuisine=italian sort=id order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c077 restaurant=churn4 price=2744 rating=6989 prep=39 cuisine=italian diet=omnivore
+UPDATE id=c005 price=4039 active=0
+REMOVE id=c007
+PLAN user=churn19 budget=2522 count=2 mode=delivery
+FILTER cuisine=thai sort=rating order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c080 restaurant=churn0 price=462 rating=4388 prep=18 cuisine=italian diet=omnivore
+UPDATE id=c032 price=1016 active=1
+REMOVE id=c013
+PLAN user=churn20 budget=1261 count=2 mode=pickup
+FILTER cuisine=thai sort=prep order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c083 restaurant=churn1 price=132 rating=4309 prep=29 cuisine=mexican diet=omnivore
+UPDATE id=c018 price=4159 active=0
+REMOVE id=c035
+PLAN user=churn21 budget=3865 count=1 mode=pickup
+FILTER cuisine=italian sort=price order=asc limit=3
+ROLLBACK steps=1
+REGISTER id=c086 restaurant=churn2 price=4998 rating=9368 prep=3 cuisine=thai diet=vegan
+UPDATE id=c077 price=3932 active=1
+REMOVE id=c005
+PLAN user=churn22 budget=6084 count=2 mode=pickup
+FILTER cuisine=italian sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c089 restaurant=churn3 price=2652 rating=7222 prep=27 cuisine=thai diet=omnivore
+UPDATE id=c005 price=1346 active=1
+REMOVE id=c002
+PLAN user=churn23 budget=7329 count=3 mode=delivery
+FILTER cuisine=thai sort=prep order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c092 restaurant=churn4 price=1594 rating=6189 prep=19 cuisine=italian diet=omnivore
+UPDATE id=c068 price=382 active=1
+REMOVE id=c013
+PLAN user=churn24 budget=2516 count=3 mode=pickup
+FILTER cuisine=mexican sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c095 restaurant=churn0 price=4775 rating=4003 prep=29 cuisine=italian diet=vegan
+UPDATE id=c059 price=2183 active=0
+REMOVE id=c005
+PLAN user=churn25 budget=5264 count=3 mode=pickup
+FILTER cuisine=italian sort=rating order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c098 restaurant=churn1 price=4619 rating=6149 prep=34 cuisine=mexican diet=vegan
+UPDATE id=c053 price=2116 active=0
+REMOVE id=c023
+PLAN user=churn26 budget=1773 count=2 mode=delivery
+FILTER cuisine=italian sort=price order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c101 restaurant=churn2 price=3730 rating=8278 prep=26 cuisine=mexican diet=vegan
+UPDATE id=c062 price=3831 active=1
+REMOVE id=c083
+PLAN user=churn27 budget=3898 count=3 mode=delivery
+FILTER cuisine=mexican sort=id order=asc limit=3
+ROLLBACK steps=1
+REGISTER id=c104 restaurant=churn3 price=2108 rating=9043 prep=12 cuisine=mexican diet=vegan
+UPDATE id=c020 price=4470 active=0
+REMOVE id=c041
+PLAN user=churn28 budget=5187 count=3 mode=pickup
+FILTER cuisine=italian sort=value order=asc limit=3
+ROLLBACK steps=1
+REGISTER id=c107 restaurant=churn4 price=4716 rating=4480 prep=6 cuisine=mexican diet=omnivore
+UPDATE id=c023 price=1068 active=1
+REMOVE id=c095
+PLAN user=churn29 budget=7130 count=1 mode=delivery
+FILTER cuisine=mexican sort=value order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c110 restaurant=churn0 price=2463 rating=4844 prep=32 cuisine=mexican diet=omnivore
+UPDATE id=c029 price=546 active=1
+REMOVE id=c006
+PLAN user=churn30 budget=6254 count=1 mode=pickup
+FILTER cuisine=thai sort=rating order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c113 restaurant=churn1 price=4140 rating=9978 prep=23 cuisine=mexican diet=vegan
+UPDATE id=c101 price=2851 active=0
+REMOVE id=c013
+PLAN user=churn31 budget=1701 count=2 mode=delivery
+FILTER cuisine=thai sort=value order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c116 restaurant=churn2 price=3254 rating=8395 prep=19 cuisine=thai diet=omnivore
+UPDATE id=c098 price=3972 active=0
+REMOVE id=c006
+PLAN user=churn32 budget=2940 count=3 mode=delivery
+FILTER cuisine=mexican sort=prep order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c119 restaurant=churn3 price=2927 rating=5790 prep=33 cuisine=thai diet=vegan
+UPDATE id=c083 price=1443 active=1
+REMOVE id=c077
+PLAN user=churn33 budget=6530 count=1 mode=pickup
+FILTER cuisine=thai sort=price order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c122 restaurant=churn4 price=937 rating=4799 prep=13 cuisine=italian diet=vegan
+UPDATE id=c074 price=1865 active=0
+REMOVE id=c038
+PLAN user=churn34 budget=6605 count=4 mode=delivery
+FILTER cuisine=italian sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c125 restaurant=churn0 price=2539 rating=9665 prep=34 cuisine=thai diet=omnivore
+UPDATE id=c104 price=99 active=1
+REMOVE id=c071
+PLAN user=churn35 budget=2364 count=2 mode=delivery
+FILTER cuisine=italian sort=rating order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c128 restaurant=churn1 price=4391 rating=9800 prep=25 cuisine=thai diet=omnivore
+UPDATE id=c080 price=475 active=0
+REMOVE id=c029
+PLAN user=churn36 budget=1794 count=4 mode=delivery
+FILTER cuisine=thai sort=prep order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c131 restaurant=churn2 price=3253 rating=6329 prep=2 cuisine=mexican diet=vegan
+UPDATE id=c015 price=2916 active=0
+REMOVE id=c104
+PLAN user=churn37 budget=935 count=3 mode=pickup
+FILTER cuisine=thai sort=rating order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c134 restaurant=churn3 price=96 rating=4187 prep=9 cuisine=mexican diet=omnivore
+UPDATE id=c086 price=4528 active=0
+REMOVE id=c059
+PLAN user=churn38 budget=1584 count=2 mode=delivery
+FILTER cuisine=mexican sort=value order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c137 restaurant=churn4 price=2005 rating=6941 prep=4 cuisine=mexican diet=omnivore
+UPDATE id=c125 price=3798 active=1
+REMOVE id=c004
+PLAN user=churn39 budget=6955 count=3 mode=pickup
+FILTER cuisine=mexican sort=rating order=asc limit=3
+ROLLBACK steps=2
+REGISTER id=c140 restaurant=churn0 price=1066 rating=6472 prep=2 cuisine=italian diet=vegan
+UPDATE id=c101 price=492 active=0
+REMOVE id=c026
+PLAN user=churn40 budget=1863 count=3 mode=delivery
+FILTER cuisine=italian sort=rating order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c143 restaurant=churn1 price=1417 rating=4368 prep=7 cuisine=thai diet=vegan
+UPDATE id=c056 price=4179 active=0
+REMOVE id=c104
+PLAN user=churn41 budget=6322 count=2 mode=pickup
+FILTER cuisine=mexican sort=rating order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c146 restaurant=churn2 price=615 rating=6019 prep=5 cuisine=italian diet=vegan
+UPDATE id=c004 price=1142 active=1
+REMOVE id=c035
+PLAN user=churn42 budget=7784 count=1 mode=pickup
+FILTER cuisine=mexican sort=rating order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c149 restaurant=churn3 price=1136 rating=6597 prep=29 cuisine=mexican diet=omnivore
+UPDATE id=c131 price=3551 active=1
+REMOVE id=c095
+PLAN user=churn43 budget=5793 count=3 mode=pickup
+FILTER cuisine=italian sort=price order=desc limit=3
+ROLLBACK steps=2
+REGISTER id=c152 restaurant=churn4 price=3924 rating=9706 prep=23 cuisine=mexican diet=omnivore
+UPDATE id=c053 price=749 active=0
+REMOVE id=c149
+PLAN user=churn44 budget=5521 count=3 mode=delivery
+FILTER cuisine=thai sort=prep order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c155 restaurant=churn0 price=4915 rating=7473 prep=38 cuisine=thai diet=vegan
+UPDATE id=c017 price=1235 active=0
+REMOVE id=c017
+PLAN user=churn45 budget=2694 count=3 mode=delivery
+FILTER cuisine=italian sort=rating order=desc limit=3
+ROLLBACK steps=1
+REGISTER id=c158 restaurant=churn1 price=2255 rating=8346 prep=27 cuisine=thai diet=vegan
+UPDATE id=c101 price=3757 active=1
+REMOVE id=c119
+PLAN user=churn46 budget=5874 count=3 mode=pickup
+EXIT

@@ -1,0 +1,12 @@
+REGISTER id=solo restaurant=only price=0 rating=10000 prep=1 cuisine=thai diet=vegan
+FILTER limit=1
+PLAN user=solo budget=0 count=12
+REGISTER id=b restaurant=tie price=1000 rating=9000 prep=10 cuisine=thai diet=vegan
+REGISTER id=a restaurant=tie price=1000 rating=9000 prep=10 cuisine=thai diet=vegan
+REGISTER id=c restaurant=tie price=1000 rating=9000 prep=10 cuisine=thai diet=vegan
+UPDATE id=b active=0
+FILTER active=1 sort=price limit=1
+PLAN user=tie budget=2000 count=12 mode=pickup
+ROLLBACK
+REPORT
+EXIT

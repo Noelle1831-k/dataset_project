@@ -1,0 +1,18 @@
+OK PROFILE user=u1 name=Ada goal=500 created=1
+OK ADD user=u1 book=d state=want progress=0/100
+OK ADD user=u1 book=a state=want progress=0/100
+OK ADD user=u1 book=c state=read progress=100/100
+OK READ user=u1 book=d state=reading progress=50/100 finished=0
+OK READ user=u1 book=a state=reading progress=50/100 finished=0
+OK FILTER user=u1 count=3
+ROW book=d title=Delta state=reading progress=50/100 pct=50
+ROW book=c title=Charlie state=read progress=100/100 pct=100
+ROW book=a title=Alpha state=reading progress=50/100 pct=50
+OK FILTER user=u1 count=2
+ROW book=a title=Alpha state=reading progress=50/100 pct=50
+ROW book=d title=Delta state=reading progress=50/100 pct=50
+OK FILTER user=u1 count=3
+ROW book=d title=Delta state=reading progress=50/100 pct=50
+ROW book=c title=Charlie state=read progress=100/100 pct=100
+ROW book=a title=Alpha state=reading progress=50/100 pct=50
+BYE

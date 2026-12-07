@@ -1,0 +1,13 @@
+OK PROFILE user=u1 name=Ada goal=400 created=1
+OK PROFILE user=u2 name=Ben goal=300 created=1
+OK ADD user=u1 book=b1 state=want progress=0/200
+OK ADD user=u2 book=b2 state=read progress=120/120
+OK READ user=u1 book=b1 state=reading progress=80/200 finished=0
+OK REPORT user=u1 books=1 read=0 reading=1 want=0 pages=80 total=200 pct=40 goal_pct=20 mean=80 median=80 score=8020
+OK FILTER user=u1 count=1
+ROW book=b1 title=Dune state=reading progress=80/200 pct=40
+OK LEADERBOARD count=2
+RANK rank=1 user=u2 books=1 pages=120 read=1 score=12060
+RANK rank=2 user=u1 books=1 pages=80 read=0 score=8020
+OK ROLLBACK undone=1 remaining=4
+OK REPORT user=u1 books=1 read=0 reading=0 want=1 pages=0 total=200 pct=0 goal_pct=0 mean=0 median=0 score=0

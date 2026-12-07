@@ -1,0 +1,15 @@
+OK REGISTER id=d01 total=1
+OK REGISTER id=d02 total=2
+OK REGISTER id=d03 total=3
+OK REGISTER id=d04 total=4
+OK REGISTER id=d05 total=5
+OK REGISTER id=d06 total=6
+OK REMOVE id=d04 total=5
+ERR NOT_FOUND
+RESULT rank=1 id=d01 restaurant=ramen_lab price=1200 rating=9000 prep=15 cuisine=japanese diet=omnivore active=1 value=181781
+END FILTER matched=1 shown=1
+OK ROLLBACK rolled=1 remaining=6 dishes=6 plans=0
+RESULT rank=1 id=d04 restaurant=taco_spot price=600 rating=7800 prep=8 cuisine=mexican diet=omnivore active=1 value=299884
+RESULT rank=2 id=d01 restaurant=ramen_lab price=1200 rating=9000 prep=15 cuisine=japanese diet=omnivore active=1 value=181781
+END FILTER matched=2 shown=2
+REPORT dishes=6 active=6 plans=0 premium=2 avg_price=1433 median_price=1200 p90_rating=9600 top_cuisine=japanese top_value=d04 mutations=7 rollbacks=1 commands=12

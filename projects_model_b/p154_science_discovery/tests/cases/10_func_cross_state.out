@@ -1,0 +1,16 @@
+OK REGISTER c1
+OK RUN c1 gain=280 score=280 status=ACTIVE
+OK UPDATE c1 tier=4 rev=3
+OK RUN c1 gain=180 score=460 status=ACTIVE
+COUNT 1
+EXP c1 physics 4 ACTIVE 460 60 2 4
+OK REMOVE c1 rev=5
+COUNT 1
+EXP c1 physics 4 REMOVED 460 60 2 5
+OK ROLLBACK c1 rev=4 status=ACTIVE
+OK RUN c1 gain=270 score=730 status=ACTIVE
+OK REMOVE c1 rev=6
+OK ROLLBACK c1 rev=5 status=ACTIVE
+COUNT 1
+STATE open=0 active=1 verified=0 removed=0
+STAT mean=730 median=730 p90=730 max=730 min=730 sum=730 outliers=0

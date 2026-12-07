@@ -1,0 +1,15 @@
+LOG id=ghost reps=1 score=1
+UPDATE id=ghost target=5
+REMOVE id=ghost
+REGISTER id=rec01 name=drill_rec01 sport=tennis level=3 target=100
+REGISTER id=rec01 name=drill_rec01 sport=tennis level=3 target=100
+ROLLBACK
+LOG id=rec01 reps=30 score=60
+REMOVE id=rec01
+ROLLBACK
+FILTER
+UPDATE id=rec01 target=90
+ROLLBACK steps=2
+FILTER sort=id
+ROLLBACK steps=5
+LEADERBOARD k=3

@@ -1,0 +1,13 @@
+OK REGISTER mutate
+OK UPDATE mutate tier=3 rev=2
+ERR NOOP
+OK RUN mutate gain=80 score=80 status=ACTIVE
+OK REMOVE mutate rev=4
+OK ROLLBACK mutate rev=3 status=ACTIVE
+COUNT 1
+EXP mutate physics 3 ACTIVE 80 10 1 3
+OK RUN mutate gain=16 score=96 status=ACTIVE
+OK ROLLBACK mutate rev=3 status=ACTIVE
+COUNT 1
+STATE open=0 active=1 verified=0 removed=0
+STAT mean=80 median=80 p90=80 max=80 min=80 sum=80 outliers=0

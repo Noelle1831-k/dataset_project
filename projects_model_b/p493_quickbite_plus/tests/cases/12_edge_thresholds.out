@@ -1,0 +1,19 @@
+OK REGISTER id=e0 total=1
+OK REGISTER id=e1 total=2
+OK REGISTER id=e2 total=3
+OK REGISTER id=e3 total=4
+RESULT rank=1 id=e0 restaurant=free price=0 rating=0 prep=1 cuisine=free diet=any active=1 value=0
+END FILTER matched=1 shown=1
+RESULT rank=1 id=e1 restaurant=line price=1000 rating=9000 prep=10 cuisine=thai diet=vegan active=1 value=257069
+END FILTER matched=1 shown=1
+RESULT rank=1 id=e2 restaurant=over price=1001 rating=9001 prep=11 cuisine=thai diet=vegan active=1 value=239898
+END FILTER matched=1 shown=1
+RESULT rank=1 id=e3 restaurant=max price=200000 rating=10000 prep=180 cuisine=lux diet=any active=1 value=4081
+END FILTER matched=1 shown=1
+OK PLAN user=t items=e0 count=1 spend=0 fee=499 total=499 value=0
+ERR BUDGET
+OK PLAN user=t3 items=e0 count=1 spend=0 fee=0 total=0 value=0
+OK UPDATE id=e3 restaurant=max price=200000 rating=10000 prep=180 cuisine=lux diet=any active=0 value=4081
+RESULT rank=1 id=e3 restaurant=max price=200000 rating=10000 prep=180 cuisine=lux diet=any active=0 value=4081
+END FILTER matched=1 shown=1
+REPORT dishes=4 active=3 plans=2 premium=2 avg_price=50500 median_price=1000 p90_rating=10000 top_cuisine=thai top_value=e1 mutations=7 rollbacks=0 commands=14

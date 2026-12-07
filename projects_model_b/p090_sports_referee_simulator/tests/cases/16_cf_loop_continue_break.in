@@ -1,0 +1,13 @@
+
+INIT home=l1 away=l2 mode=STRICT
+
+STEP n=2
+FLAG team=l1 kind=OFFSIDE
+
+UNDO
+QUERY filter=kind value=UNDO
+FLAG team=l2 kind=GOAL
+STEP n=1
+UNDO
+STATE
+QUIT
