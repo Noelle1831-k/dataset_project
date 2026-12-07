@@ -1,0 +1,13 @@
+DEFINE id=D1 key=C mode=major chords=C:maj
+DEFINE id=D1 key=G mode=major chords=G:maj
+UPDATE id=MISSING key=G
+REMOVE id=MISSING
+ROLLBACK n=2
+DEFINE id=D2 key=A mode=minor chords=A:min,E:7
+FILTER sort=id
+UPDATE id=D1 chords=C:dim,F:aug
+ROLLBACK n=2
+REPORT top=1
+REMOVE id=GHOST
+FILTER
+EXIT

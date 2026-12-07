@@ -1,0 +1,18 @@
+OK REGISTER id=one n=0 rev=1
+OK REGISTER id=two n=0 rev=2
+OK APPEND id=one n=1 sum=1
+OK APPEND id=one n=2 sum=3
+OK APPEND id=one n=3 sum=6
+OK APPEND id=one n=4 sum=10
+OK APPEND id=two n=1 sum=4
+OK APPEND id=two n=2 sum=7
+OK APPEND id=two n=3 sum=9
+OK APPEND id=two n=4 sum=10
+OK REMOVE id=two rev=11
+OK APPEND id=one n=5 sum=109
+OK ROLLBACK steps=3 applied=3 rev=9
+OK REPORT id=two name=Two group=Y n=3 sum=9 min=2 max=4 mean_bp=30000 median_bp=30000 p25_bp=20000 p75_bp=40000
+OK REPORT id=one name=One group=X n=4 sum=10 min=1 max=4 mean_bp=25000 median_bp=25000 p25_bp=10000 p75_bp=30000
+OK ROLLBACK steps=1 applied=1 rev=8
+OK ROLLBACK steps=8 applied=8 rev=0
+ERR NOT_FOUND

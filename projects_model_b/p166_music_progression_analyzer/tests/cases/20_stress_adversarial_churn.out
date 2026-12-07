@@ -1,0 +1,1470 @@
+DEFINE ok=1 id=X000 version=1
+DEFINE ok=1 id=X001 version=2
+DEFINE ok=1 id=X002 version=3
+UPDATE ok=1 id=X001 changed=1 version=4
+ERR SYNTAX
+UPDATE ok=1 id=X002 changed=1 version=5
+REMOVE ok=1 id=X001 version=6
+ROLLBACK ok=1 reverted=2 version=4 tracks=3
+RESULT count=0
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+RESULT count=2
+REPORT tracks=3 chords=28 major=3 minor=0
+LENGTH mean=9 median=13 min=1 max=14
+TENSION mean=40 median=55 min=2 max=63
+COMPLEXITY mean=3591 median=3928 min=2000 max=4846
+QUALITY maj=5 min=3 dim=3 aug=3 7=4 maj7=7 min7=3
+TOP 1 id=X001 complexity=4846
+TOP 2 id=X002 complexity=3928
+TOP 3 id=X000 complexity=2000
+ERR NOT_FOUND
+DEFINE ok=1 id=X012 version=5
+DEFINE ok=1 id=X013 version=6
+ERR SYNTAX
+UPDATE ok=1 id=X000 changed=1 version=7
+UPDATE ok=1 id=X012 changed=1 version=8
+ERR NOT_FOUND
+REMOVE ok=1 id=X013 version=9
+ROLLBACK ok=1 reverted=3 version=6 tracks=5
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+RESULT count=1
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X012 key=Bb mode=major len=9 tension=38 complexity=4222 density=6666 chords=Ab:dim,Ab:dim,F:maj7,C:dim,E:aug,Ab:min,C:maj,B:aug,F#:min7
+RESULT count=3
+REPORT tracks=5 chords=43 major=4 minor=1
+LENGTH mean=8 median=9 min=1 max=14
+TENSION mean=36 median=38 min=2 max=63
+COMPLEXITY mean=3732 median=3928 min=2000 max=4846
+QUALITY maj=8 min=5 dim=7 aug=5 7=4 maj7=9 min7=5
+TOP 1 id=X001 complexity=4846
+TOP 2 id=X012 complexity=4222
+TOP 3 id=X002 complexity=3928
+ERR NOT_FOUND
+DEFINE ok=1 id=X024 version=7
+DEFINE ok=1 id=X025 version=8
+DEFINE ok=1 id=X026 version=9
+UPDATE ok=1 id=X012 changed=1 version=10
+UPDATE ok=1 id=X026 changed=1 version=11
+UPDATE ok=1 id=X012 changed=1 version=12
+REMOVE ok=1 id=X025 version=13
+ROLLBACK ok=1 reverted=2 version=11 tracks=8
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X000 key=C# mode=major len=1 tension=2 complexity=2000 density=10000 chords=Bb:7
+RESULT count=2
+TRACK id=X024 key=B mode=minor len=15 tension=63 complexity=4200 density=6666 chords=F#:min7,C#:maj,B:7,F:maj7,G:maj,E:maj7,G:min,Eb:7,F#:7,G:min7,B:dim,Bb:dim,Ab:aug,C:dim,G:maj7
+TRACK id=X026 key=A mode=minor len=7 tension=19 complexity=2714 density=7142 chords=C#:7,G:min,Bb:7,F:maj,Bb:min,F:aug,Ab:min
+RESULT count=2
+REPORT tracks=8 chords=76 major=5 minor=3
+LENGTH mean=9 median=10 min=1 max=15
+TENSION mean=39 median=42 min=2 max=63
+COMPLEXITY mean=3762 median=4064 min=2000 max=4846
+QUALITY maj=10 min=10 dim=10 aug=7 7=14 maj7=16 min7=9
+TOP 1 id=X001 complexity=4846
+TOP 2 id=X025 complexity=4461
+TOP 3 id=X012 complexity=4285
+ERR NOT_FOUND
+DEFINE ok=1 id=X036 version=12
+ERR SYNTAX
+DEFINE ok=1 id=X038 version=13
+UPDATE ok=1 id=X024 changed=1 version=14
+UPDATE ok=1 id=X002 changed=1 version=15
+ERR NOT_FOUND
+REMOVE ok=1 id=X038 version=16
+ROLLBACK ok=1 reverted=2 version=14 tracks=10
+RESULT count=0
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+RESULT count=3
+REPORT tracks=10 chords=85 major=5 minor=5
+LENGTH mean=8 median=7 min=1 max=14
+TENSION mean=36 median=31 min=2 max=63
+COMPLEXITY mean=3987 median=4205 min=2000 max=5000
+QUALITY maj=13 min=10 dim=14 aug=12 7=11 maj7=15 min7=10
+TOP 1 id=X024 complexity=5000
+TOP 2 id=X001 complexity=4846
+TOP 3 id=X038 complexity=4846
+TOP 4 id=X025 complexity=4461
+ERR NOT_FOUND
+DEFINE ok=1 id=X048 version=15
+DEFINE ok=1 id=X049 version=16
+DEFINE ok=1 id=X050 version=17
+UPDATE ok=1 id=X000 changed=1 version=18
+UPDATE ok=1 id=X036 changed=1 version=19
+UPDATE ok=1 id=X026 changed=1 version=20
+REMOVE ok=1 id=X048 version=21
+ROLLBACK ok=1 reverted=3 version=18 tracks=13
+RESULT count=0
+TRACK id=X000 key=C# mode=major len=10 tension=42 complexity=4200 density=6000 chords=G:maj7,Eb:maj,C#:aug,A:maj7,F:7,G:7,C:7,C:min7,C#:min7,F:7
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+RESULT count=4
+REPORT tracks=13 chords=122 major=8 minor=5
+LENGTH mean=9 median=10 min=2 max=14
+TENSION mean=39 median=42 min=7 max=63
+COMPLEXITY mean=4171 median=4200 min=2714 max=5000
+QUALITY maj=19 min=15 dim=18 aug=18 7=15 maj7=20 min7=17
+ERR NOT_FOUND
+DEFINE ok=1 id=X060 version=19
+DEFINE ok=1 id=X061 version=20
+ERR SYNTAX
+ERR SYNTAX
+UPDATE ok=1 id=X060 changed=1 version=21
+UPDATE ok=1 id=X012 changed=1 version=22
+REMOVE ok=1 id=X036 version=23
+ROLLBACK ok=1 reverted=3 version=20 tracks=15
+RESULT count=0
+TRACK id=X000 key=C# mode=major len=10 tension=42 complexity=4200 density=6000 chords=G:maj7,Eb:maj,C#:aug,A:maj7,F:7,G:7,C:7,C:min7,C#:min7,F:7
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+RESULT count=4
+REPORT tracks=15 chords=136 major=9 minor=6
+LENGTH mean=9 median=8 min=2 max=14
+TENSION mean=39 median=35 min=7 max=63
+COMPLEXITY mean=4243 median=4285 min=2714 max=5000
+QUALITY maj=21 min=16 dim=21 aug=22 7=16 maj7=22 min7=18
+ERR NOT_FOUND
+DEFINE ok=1 id=X072 version=21
+DEFINE ok=1 id=X073 version=22
+DEFINE ok=1 id=X074 version=23
+ERR NOT_FOUND
+UPDATE ok=1 id=X002 changed=1 version=24
+ERR NOT_FOUND
+REMOVE ok=1 id=X074 version=25
+ROLLBACK ok=1 reverted=3 version=22 tracks=17
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X026 key=A mode=minor len=7 tension=19 complexity=2714 density=7142 chords=C#:7,G:min,Bb:7,F:maj,Bb:min,F:aug,Ab:min
+RESULT count=2
+TRACK id=X000 key=C# mode=major len=10 tension=42 complexity=4200 density=6000 chords=G:maj7,Eb:maj,C#:aug,A:maj7,F:7,G:7,C:7,C:min7,C#:min7,F:7
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=17 chords=145 major=10 minor=7
+LENGTH mean=8 median=7 min=2 max=14
+TENSION mean=36 median=33 min=7 max=63
+COMPLEXITY mean=4259 median=4285 min=2714 max=5000
+QUALITY maj=23 min=16 dim=22 aug=23 7=19 maj7=23 min7=19
+TOP 1 id=X060 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X084 version=23
+DEFINE ok=1 id=X085 version=24
+DEFINE ok=1 id=X086 version=25
+UPDATE ok=1 id=X072 changed=1 version=26
+UPDATE ok=1 id=X084 changed=1 version=27
+ERR NOT_FOUND
+REMOVE ok=1 id=X012 version=28
+ROLLBACK ok=1 reverted=3 version=25 tracks=20
+RESULT count=0
+TRACK id=X000 key=C# mode=major len=10 tension=42 complexity=4200 density=6000 chords=G:maj7,Eb:maj,C#:aug,A:maj7,F:7,G:7,C:7,C:min7,C#:min7,F:7
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=20 chords=158 major=10 minor=10
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=34 median=32 min=4 max=63
+COMPLEXITY mean=4242 median=4242 min=2714 max=5000
+QUALITY maj=23 min=16 dim=27 aug=26 7=20 maj7=25 min7=21
+TOP 1 id=X060 complexity=5000
+TOP 2 id=X072 complexity=5000
+ERR NOT_FOUND
+ERR SYNTAX
+DEFINE ok=1 id=X097 version=26
+DEFINE ok=1 id=X098 version=27
+UPDATE ok=1 id=X086 changed=1 version=28
+UPDATE ok=1 id=X061 changed=1 version=29
+ERR NOT_FOUND
+REMOVE ok=1 id=X072 version=30
+ROLLBACK ok=1 reverted=3 version=27 tracks=22
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=22 chords=163 major=12 minor=10
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=31 median=30 min=4 max=63
+COMPLEXITY mean=4197 median=4242 min=2500 max=5000
+QUALITY maj=24 min=17 dim=27 aug=27 7=20 maj7=25 min7=23
+TOP 1 id=X060 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X108 version=28
+DEFINE ok=1 id=X109 version=29
+DEFINE ok=1 id=X110 version=30
+UPDATE ok=1 id=X084 changed=1 version=31
+UPDATE ok=1 id=X108 changed=1 version=32
+UPDATE ok=1 id=X085 changed=1 version=33
+REMOVE ok=1 id=X049 version=34
+ROLLBACK ok=1 reverted=3 version=31 tracks=25
+TRACK id=X085 key=D mode=minor len=1 tension=4 complexity=4000 density=10000 chords=E:dim
+RESULT count=1
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X086 key=C# mode=minor len=3 tension=12 complexity=4000 density=10000 chords=C#:maj7,F:min7,Bb:aug
+RESULT count=4
+REPORT tracks=25 chords=185 major=14 minor=11
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=32 median=30 min=4 max=65
+COMPLEXITY mean=4240 median=4285 min=2500 max=5000
+QUALITY maj=26 min=22 dim=29 aug=32 7=19 maj7=33 min7=24
+TOP 1 id=X109 complexity=5000
+TOP 2 id=X060 complexity=5000
+TOP 3 id=X072 complexity=5000
+TOP 4 id=X024 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X120 version=32
+DEFINE ok=1 id=X121 version=33
+ERR SYNTAX
+UPDATE ok=1 id=X121 changed=1 version=34
+UPDATE ok=1 id=X026 changed=1 version=35
+UPDATE ok=1 id=X120 changed=1 version=36
+ERR NOT_FOUND
+ROLLBACK ok=1 reverted=2 version=34 tracks=27
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=1
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X026 key=A mode=minor len=7 tension=19 complexity=2714 density=7142 chords=C#:7,G:min,Bb:7,F:maj,Bb:min,F:aug,Ab:min
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+RESULT count=4
+REPORT tracks=27 chords=196 major=14 minor=13
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=31 median=30 min=4 max=65
+COMPLEXITY mean=4188 median=4285 min=2333 max=5000
+QUALITY maj=27 min=24 dim=30 aug=34 7=19 maj7=35 min7=27
+TOP 1 id=X109 complexity=5000
+TOP 2 id=X060 complexity=5000
+TOP 3 id=X072 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X132 version=35
+ERR SYNTAX
+DEFINE ok=1 id=X134 version=36
+UPDATE ok=1 id=X121 changed=1 version=37
+UPDATE ok=1 id=X024 changed=1 version=38
+ERR NOT_FOUND
+REMOVE ok=1 id=X050 version=39
+ROLLBACK ok=1 reverted=1 version=38 tracks=29
+TRACK id=X050 key=Eb mode=major len=2 tension=7 complexity=3500 density=10000 chords=Bb:min,E:7
+RESULT count=1
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X024 key=B mode=minor len=7 tension=26 complexity=3714 density=7142 chords=B:min,F:maj7,F:7,D:7,D:aug,Ab:min,Eb:dim
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+RESULT count=4
+REPORT tracks=29 chords=219 major=16 minor=13
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=32 median=30 min=4 max=65
+COMPLEXITY mean=4129 median=4125 min=2500 max=5000
+QUALITY maj=32 min=27 dim=32 aug=37 7=25 maj7=37 min7=29
+TOP 1 id=X109 complexity=5000
+TOP 2 id=X060 complexity=5000
+TOP 3 id=X072 complexity=5000
+TOP 4 id=X097 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X144 version=39
+DEFINE ok=1 id=X145 version=40
+DEFINE ok=1 id=X146 version=41
+ERR NOT_FOUND
+UPDATE ok=1 id=X060 changed=1 version=42
+UPDATE ok=1 id=X085 changed=1 version=43
+ERR NOT_FOUND
+ROLLBACK ok=1 reverted=3 version=40 tracks=31
+TRACK id=X060 key=C mode=major len=7 tension=35 complexity=5000 density=7142 chords=F:maj7,A:aug,D:maj,B:maj7,F:dim,C#:dim,A:dim
+TRACK id=X097 key=C mode=major len=3 tension=15 complexity=5000 density=6666 chords=A:maj,Ab:min7,A:aug
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=31 chords=234 major=17 minor=14
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=32 median=30 min=4 max=65
+COMPLEXITY mean=4129 median=4125 min=2500 max=5000
+QUALITY maj=35 min=29 dim=35 aug=39 7=26 maj7=37 min7=33
+TOP 1 id=X109 complexity=5000
+TOP 2 id=X060 complexity=5000
+ERR NOT_FOUND
+ERR SYNTAX
+DEFINE ok=1 id=X157 version=41
+REMOVE ok=1 id=X000 version=42
+DEFINE ok=1 id=X158 version=43
+ERR NOT_FOUND
+UPDATE ok=1 id=X157 changed=1 version=44
+UPDATE ok=1 id=X024 changed=1 version=45
+REMOVE ok=1 id=X120 version=46
+ROLLBACK ok=1 reverted=3 version=43 tracks=32
+TRACK id=X145 key=E mode=major len=4 tension=17 complexity=4250 density=10000 chords=D:dim,Eb:7,Bb:min7,B:min
+RESULT count=1
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X002 key=C# mode=major len=14 tension=55 complexity=3928 density=7142 chords=G:min,C#:maj,F:min7,F#:maj7,C:min,G:maj7,Ab:maj,G:aug,C:maj7,A:maj7,F#:7,Eb:maj7,Bb:min7,E:7
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+RESULT count=4
+REPORT tracks=32 chords=230 major=16 minor=16
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=30 median=25 min=4 max=65
+COMPLEXITY mean=4150 median=4098 min=2500 max=5000
+QUALITY maj=35 min=29 dim=37 aug=38 7=23 maj7=36 min7=32
+ERR NOT_FOUND
+DEFINE ok=1 id=X168 version=44
+REMOVE ok=1 id=X002 version=45
+DEFINE ok=1 id=X169 version=46
+REMOVE ok=1 id=X024 version=47
+ERR SYNTAX
+UPDATE ok=1 id=X168 changed=1 version=48
+ERR NOT_FOUND
+UPDATE ok=1 id=X134 changed=1 version=49
+REMOVE ok=1 id=X108 version=50
+ROLLBACK ok=1 reverted=1 version=49 tracks=32
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=1
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=32 chords=221 major=15 minor=17
+LENGTH mean=6 median=7 min=1 max=14
+TENSION mean=30 median=24 min=4 max=65
+COMPLEXITY mean=4237 median=4267 min=2500 max=6250
+QUALITY maj=35 min=25 dim=39 aug=40 7=19 maj7=33 min7=30
+ERR NOT_FOUND
+DEFINE ok=1 id=X180 version=50
+REMOVE ok=1 id=X026 version=51
+DEFINE ok=1 id=X181 version=52
+ERR NOT_FOUND
+DEFINE ok=1 id=X182 version=53
+UPDATE ok=1 id=X098 changed=1 version=54
+UPDATE ok=1 id=X180 changed=1 version=55
+UPDATE ok=1 id=X144 changed=1 version=56
+REMOVE ok=1 id=X181 version=57
+ROLLBACK ok=1 reverted=3 version=54 tracks=34
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=34 chords=240 major=15 minor=19
+LENGTH mean=7 median=7 min=1 max=14
+TENSION mean=31 median=29 min=4 max=65
+COMPLEXITY mean=4387 median=4395 min=3200 max=6250
+QUALITY maj=36 min=24 dim=46 aug=44 7=20 maj7=35 min7=35
+TOP 1 id=X134 complexity=6250
+ERR NOT_FOUND
+DEFINE ok=1 id=X192 version=55
+REMOVE ok=1 id=X060 version=56
+DEFINE ok=1 id=X193 version=57
+REMOVE ok=1 id=X061 version=58
+DEFINE ok=1 id=X194 version=59
+UPDATE ok=1 id=X158 changed=1 version=60
+UPDATE ok=1 id=X193 changed=1 version=61
+UPDATE ok=1 id=X180 changed=1 version=62
+REMOVE ok=1 id=X132 version=63
+ROLLBACK ok=1 reverted=2 version=61 tracks=35
+TRACK id=X085 key=D mode=minor len=1 tension=4 complexity=4000 density=10000 chords=E:dim
+RESULT count=1
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=35 chords=263 major=17 minor=18
+LENGTH mean=7 median=7 min=1 max=15
+TENSION mean=33 median=30 min=2 max=65
+COMPLEXITY mean=4322 median=4285 min=2000 max=6250
+QUALITY maj=38 min=27 dim=49 aug=46 7=27 maj7=36 min7=40
+TOP 1 id=X134 complexity=6250
+ERR NOT_FOUND
+DEFINE ok=1 id=X204 version=62
+ERR NOT_FOUND
+DEFINE ok=1 id=X205 version=63
+REMOVE ok=1 id=X073 version=64
+DEFINE ok=1 id=X206 version=65
+UPDATE ok=1 id=X192 changed=1 version=66
+ERR NOT_FOUND
+UPDATE ok=1 id=X205 changed=1 version=67
+ERR NOT_FOUND
+ROLLBACK ok=1 reverted=2 version=65 tracks=37
+TRACK id=X050 key=Eb mode=major len=2 tension=7 complexity=3500 density=10000 chords=Bb:min,E:7
+TRACK id=X192 key=Eb mode=major len=1 tension=2 complexity=2000 density=10000 chords=Ab:7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+TRACK id=X097 key=C mode=major len=3 tension=15 complexity=5000 density=6666 chords=A:maj,Ab:min7,A:aug
+RESULT count=4
+REPORT tracks=37 chords=283 major=18 minor=19
+LENGTH mean=7 median=7 min=1 max=15
+TENSION mean=34 median=30 min=2 max=65
+COMPLEXITY mean=4321 median=4285 min=2000 max=6250
+QUALITY maj=41 min=34 dim=52 aug=49 7=28 maj7=37 min7=42
+TOP 1 id=X134 complexity=6250
+TOP 2 id=X194 complexity=5200
+TOP 3 id=X180 complexity=5125
+ERR NOT_FOUND
+DEFINE ok=1 id=X216 version=66
+REMOVE ok=1 id=X084 version=67
+DEFINE ok=1 id=X217 version=68
+REMOVE ok=1 id=X085 version=69
+DEFINE ok=1 id=X218 version=70
+UPDATE ok=1 id=X169 changed=1 version=71
+UPDATE ok=1 id=X144 changed=1 version=72
+UPDATE ok=1 id=X145 changed=1 version=73
+REMOVE ok=1 id=X206 version=74
+ROLLBACK ok=1 reverted=3 version=71 tracks=38
+TRACK id=X182 key=F# mode=minor len=10 tension=50 complexity=5000 density=7000 chords=C#:7,E:dim,Eb:aug,B:7,E:min7,D:min,E:min,C:dim,Ab:aug,Eb:dim
+TRACK id=X181 key=F# mode=minor len=6 tension=28 complexity=4666 density=6666 chords=C:min7,B:dim,F#:aug,B:dim,Bb:maj,Bb:dim
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=38 chords=313 major=20 minor=18
+LENGTH mean=8 median=8 min=1 max=15
+TENSION mean=36 median=35 min=2 max=65
+COMPLEXITY mean=4300 median=4240 min=2000 max=6250
+QUALITY maj=43 min=42 dim=53 aug=52 7=37 maj7=38 min7=48
+TOP 1 id=X134 complexity=6250
+TOP 2 id=X194 complexity=5200
+ERR NOT_FOUND
+DEFINE ok=1 id=X228 version=72
+REMOVE ok=1 id=X086 version=73
+DEFINE ok=1 id=X229 version=74
+ERR NOT_FOUND
+DEFINE ok=1 id=X230 version=75
+UPDATE ok=1 id=X098 changed=1 version=76
+UPDATE ok=1 id=X121 changed=1 version=77
+UPDATE ok=1 id=X180 changed=1 version=78
+REMOVE ok=1 id=X228 version=79
+ROLLBACK ok=1 reverted=3 version=76 tracks=40
+TRACK id=X182 key=F# mode=minor len=10 tension=50 complexity=5000 density=7000 chords=C#:7,E:dim,Eb:aug,B:7,E:min7,D:min,E:min,C:dim,Ab:aug,Eb:dim
+TRACK id=X181 key=F# mode=minor len=6 tension=28 complexity=4666 density=6666 chords=C:min7,B:dim,F#:aug,B:dim,Bb:maj,Bb:dim
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=40 chords=339 major=21 minor=19
+LENGTH mean=8 median=8 min=1 max=15
+TENSION mean=37 median=39 min=2 max=65
+COMPLEXITY mean=4293 median=4261 min=2000 max=6250
+QUALITY maj=48 min=50 dim=58 aug=53 7=42 maj7=42 min7=46
+TOP 1 id=X134 complexity=6250
+ERR NOT_FOUND
+DEFINE ok=1 id=X240 version=77
+REMOVE ok=1 id=X097 version=78
+DEFINE ok=1 id=X241 version=79
+REMOVE ok=1 id=X098 version=80
+DEFINE ok=1 id=X242 version=81
+UPDATE ok=1 id=X192 changed=1 version=82
+UPDATE ok=1 id=X193 changed=1 version=83
+UPDATE ok=1 id=X241 changed=1 version=84
+REMOVE ok=1 id=X169 version=85
+ROLLBACK ok=1 reverted=3 version=82 tracks=41
+TRACK id=X180 key=C mode=minor len=8 tension=41 complexity=5125 density=8750 chords=Eb:maj,G:7,Ab:min7,F#:aug,D:min7,E:dim,Bb:maj7,E:maj7
+TRACK id=X108 key=C mode=major len=4 tension=19 complexity=4750 density=10000 chords=D:dim,F:maj7,F#:dim,Bb:maj7
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X110 key=F mode=minor len=11 tension=48 complexity=4363 density=6363 chords=C#:min,C:aug,Ab:maj,D:dim,Bb:maj7,E:min,E:maj7,E:maj7,Ab:aug,C:maj7,F:min
+RESULT count=4
+REPORT tracks=41 chords=361 major=21 minor=20
+LENGTH mean=8 median=8 min=2 max=15
+TENSION mean=37 median=38 min=7 max=65
+COMPLEXITY mean=4224 median=4230 min=2250 max=6250
+QUALITY maj=50 min=59 dim=60 aug=54 7=44 maj7=45 min7=49
+TOP 1 id=X134 complexity=6250
+TOP 2 id=X194 complexity=5200
+TOP 3 id=X180 complexity=5125
+ERR NOT_FOUND
+DEFINE ok=1 id=X252 version=83
+REMOVE ok=1 id=X109 version=84
+DEFINE ok=1 id=X253 version=85
+REMOVE ok=1 id=X110 version=86
+DEFINE ok=1 id=X254 version=87
+UPDATE ok=1 id=X218 changed=1 version=88
+UPDATE ok=1 id=X182 changed=1 version=89
+UPDATE ok=1 id=X145 changed=1 version=90
+REMOVE ok=1 id=X168 version=91
+ROLLBACK ok=1 reverted=1 version=90 tracks=42
+TRACK id=X180 key=C mode=minor len=8 tension=41 complexity=5125 density=8750 chords=Eb:maj,G:7,Ab:min7,F#:aug,D:min7,E:dim,Bb:maj7,E:maj7
+TRACK id=X108 key=C mode=major len=4 tension=19 complexity=4750 density=10000 chords=D:dim,F:maj7,F#:dim,Bb:maj7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=42 chords=347 major=21 minor=21
+LENGTH mean=8 median=8 min=1 max=15
+TENSION mean=34 median=32 min=4 max=63
+COMPLEXITY mean=4154 median=4149 min=2250 max=6250
+QUALITY maj=53 min=55 dim=61 aug=48 7=43 maj7=41 min7=46
+TOP 1 id=X134 complexity=6250
+ERR NOT_FOUND
+DEFINE ok=1 id=X264 version=91
+REMOVE ok=1 id=X121 version=92
+DEFINE ok=1 id=X265 version=93
+REMOVE ok=1 id=X134 version=94
+DEFINE ok=1 id=X266 version=95
+UPDATE ok=1 id=X242 changed=1 version=96
+UPDATE ok=1 id=X265 changed=1 version=97
+UPDATE ok=1 id=X216 changed=1 version=98
+REMOVE ok=1 id=X217 version=99
+ROLLBACK ok=1 reverted=2 version=97 tracks=43
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+TRACK id=X229 key=Ab mode=minor len=11 tension=47 complexity=4272 density=6363 chords=G:min,F:maj7,A:dim,B:aug,C:maj7,D:7,C:min,A:maj,G:min7,Eb:maj7,G:7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=43 chords=359 major=22 minor=21
+LENGTH mean=8 median=8 min=1 max=15
+TENSION mean=35 median=33 min=2 max=67
+COMPLEXITY mean=4108 median=4166 min=2000 max=6000
+QUALITY maj=55 min=53 dim=63 aug=51 7=44 maj7=46 min7=47
+ERR NOT_FOUND
+DEFINE ok=1 id=X276 version=98
+REMOVE ok=1 id=X144 version=99
+DEFINE ok=1 id=X277 version=100
+REMOVE ok=1 id=X145 version=101
+DEFINE ok=1 id=X278 version=102
+ERR NOT_FOUND
+UPDATE ok=1 id=X180 changed=1 version=103
+UPDATE ok=1 id=X240 changed=1 version=104
+REMOVE ok=1 id=X158 version=105
+ROLLBACK ok=1 reverted=1 version=104 tracks=44
+TRACK id=X108 key=C mode=major len=4 tension=19 complexity=4750 density=10000 chords=D:dim,F:maj7,F#:dim,Bb:maj7
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=44 chords=383 major=21 minor=23
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=37 median=33 min=2 max=69
+COMPLEXITY mean=4176 median=4240 min=2000 max=6000
+QUALITY maj=56 min=53 dim=66 aug=57 7=56 maj7=51 min7=44
+ERR NOT_FOUND
+DEFINE ok=1 id=X288 version=105
+ERR NOT_FOUND
+DEFINE ok=1 id=X289 version=106
+ERR NOT_FOUND
+DEFINE ok=1 id=X290 version=107
+UPDATE ok=1 id=X289 changed=1 version=108
+UPDATE ok=1 id=X264 changed=1 version=109
+ERR SYNTAX
+REMOVE ok=1 id=X278 version=110
+ROLLBACK ok=1 reverted=1 version=109 tracks=47
+TRACK id=X276 key=Eb mode=minor len=16 tension=69 complexity=4312 density=4375 chords=Eb:maj,E:7,Ab:dim,F:7,F:7,A:maj,Eb:aug,Ab:min7,E:7,F#:maj,F:maj7,F:7,Eb:aug,F#:aug,G:min,F#:maj
+TRACK id=X290 key=Eb mode=major len=5 tension=20 complexity=4000 density=10000 chords=E:min,C#:aug,F:maj,F#:dim,D:maj
+RESULT count=2
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=47 chords=396 major=23 minor=24
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=32 min=1 max=69
+COMPLEXITY mean=4134 median=4230 min=1000 max=6000
+QUALITY maj=58 min=57 dim=70 aug=62 7=55 maj7=50 min7=44
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X288 complexity=5454
+TOP 3 id=X194 complexity=5200
+TOP 4 id=X242 complexity=5153
+ERR NOT_FOUND
+DEFINE ok=1 id=X300 version=110
+REMOVE ok=1 id=X157 version=111
+DEFINE ok=1 id=X301 version=112
+ERR NOT_FOUND
+DEFINE ok=1 id=X302 version=113
+UPDATE ok=1 id=X265 changed=1 version=114
+UPDATE ok=1 id=X194 changed=1 version=115
+UPDATE ok=1 id=X288 changed=1 version=116
+REMOVE ok=1 id=X252 version=117
+ROLLBACK ok=1 reverted=3 version=114 tracks=49
+TRACK id=X288 key=F# mode=major len=11 tension=60 complexity=5454 density=6363 chords=D:min7,C:dim,F#:maj7,E:aug,A:min7,Eb:maj7,C#:maj,C#:aug,C:aug,E:aug,C:dim
+TRACK id=X181 key=F# mode=minor len=6 tension=28 complexity=4666 density=6666 chords=C:min7,B:dim,F#:aug,B:dim,Bb:maj,Bb:dim
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=49 chords=414 major=25 minor=24
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=32 min=1 max=69
+COMPLEXITY mean=4158 median=4200 min=1000 max=6000
+QUALITY maj=63 min=59 dim=69 aug=65 7=58 maj7=53 min7=47
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X265 complexity=6000
+TOP 3 id=X288 complexity=5454
+ERR NOT_FOUND
+DEFINE ok=1 id=X312 version=115
+REMOVE ok=1 id=X180 version=116
+DEFINE ok=1 id=X313 version=117
+REMOVE ok=1 id=X182 version=118
+DEFINE ok=1 id=X314 version=119
+UPDATE ok=1 id=X265 changed=1 version=120
+UPDATE ok=1 id=X266 changed=1 version=121
+UPDATE ok=1 id=X230 changed=1 version=122
+REMOVE ok=1 id=X313 version=123
+ROLLBACK ok=1 reverted=3 version=120 tracks=50
+TRACK id=X300 key=A mode=major len=6 tension=32 complexity=5333 density=6666 chords=C#:7,G:dim,Ab:maj7,G:min,B:dim,C#:7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+TRACK id=X158 key=C mode=minor len=15 tension=62 complexity=4133 density=5333 chords=G:7,G:dim,B:min,Ab:maj,Bb:7,F#:7,Bb:maj7,Bb:maj7,Bb:aug,A:7,G:7,E:7,C:aug,Bb:maj7,A:min7
+RESULT count=4
+REPORT tracks=50 chords=418 major=27 minor=23
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=32 min=1 max=69
+COMPLEXITY mean=4072 median=4166 min=1000 max=6000
+QUALITY maj=63 min=63 dim=71 aug=68 7=56 maj7=50 min7=47
+ERR NOT_FOUND
+DEFINE ok=1 id=X324 version=121
+REMOVE ok=1 id=X192 version=122
+DEFINE ok=1 id=X325 version=123
+REMOVE ok=1 id=X193 version=124
+DEFINE ok=1 id=X326 version=125
+UPDATE ok=1 id=X324 changed=1 version=126
+UPDATE ok=1 id=X240 changed=1 version=127
+UPDATE ok=1 id=X314 changed=1 version=128
+REMOVE ok=1 id=X276 version=129
+ROLLBACK ok=1 reverted=3 version=126 tracks=51
+TRACK id=X314 key=D mode=major len=3 tension=12 complexity=4000 density=10000 chords=Ab:7,G:maj,E:aug
+TRACK id=X253 key=D mode=minor len=3 tension=10 complexity=3333 density=10000 chords=B:min7,E:dim,G:7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X050 key=Eb mode=major len=2 tension=7 complexity=3500 density=10000 chords=Bb:min,E:7
+RESULT count=4
+REPORT tracks=51 chords=418 major=27 minor=24
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=32 min=1 max=69
+COMPLEXITY mean=4077 median=4166 min=1000 max=6000
+QUALITY maj=64 min=63 dim=73 aug=67 7=56 maj7=52 min7=43
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X265 complexity=5833
+ERR NOT_FOUND
+DEFINE ok=1 id=X336 version=127
+REMOVE ok=1 id=X194 version=128
+ERR SYNTAX
+REMOVE ok=1 id=X204 version=129
+DEFINE ok=1 id=X338 version=130
+UPDATE ok=1 id=X302 changed=1 version=131
+UPDATE ok=1 id=X324 changed=1 version=132
+UPDATE ok=1 id=X218 changed=1 version=133
+REMOVE ok=1 id=X241 version=134
+ROLLBACK ok=1 reverted=2 version=132 tracks=51
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+TRACK id=X229 key=Ab mode=minor len=11 tension=47 complexity=4272 density=6363 chords=G:min,F:maj7,A:dim,B:aug,C:maj7,D:7,C:min,A:maj,G:min7,Eb:maj7,G:7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=51 chords=413 major=26 minor=25
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=34 median=32 min=1 max=69
+COMPLEXITY mean=3996 median=4133 min=1000 max=6000
+QUALITY maj=63 min=61 dim=72 aug=64 7=62 maj7=49 min7=42
+TOP 1 id=X252 complexity=6000
+ERR NOT_FOUND
+DEFINE ok=1 id=X348 version=133
+REMOVE ok=1 id=X205 version=134
+DEFINE ok=1 id=X349 version=135
+REMOVE ok=1 id=X216 version=136
+DEFINE ok=1 id=X350 version=137
+UPDATE ok=1 id=X230 changed=1 version=138
+UPDATE ok=1 id=X253 changed=1 version=139
+UPDATE ok=1 id=X350 changed=1 version=140
+REMOVE ok=1 id=X314 version=141
+ROLLBACK ok=1 reverted=1 version=140 tracks=52
+TRACK id=X265 key=C# mode=major len=6 tension=35 complexity=5833 density=6666 chords=B:dim,A:dim,C#:maj7,A:aug,C:dim,C#:dim
+TRACK id=X266 key=C# mode=minor len=1 tension=2 complexity=2000 density=10000 chords=F#:maj7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=52 chords=428 major=27 minor=25
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=35 median=32 min=1 max=69
+COMPLEXITY mean=4041 median=4149 min=1000 max=6000
+QUALITY maj=68 min=58 dim=81 aug=66 7=60 maj7=52 min7=43
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X265 complexity=5833
+TOP 3 id=X288 complexity=5454
+TOP 4 id=X300 complexity=5333
+ERR NOT_FOUND
+DEFINE ok=1 id=X360 version=141
+REMOVE ok=1 id=X218 version=142
+DEFINE ok=1 id=X361 version=143
+REMOVE ok=1 id=X229 version=144
+DEFINE ok=1 id=X362 version=145
+UPDATE ok=1 id=X338 changed=1 version=146
+UPDATE ok=1 id=X312 changed=1 version=147
+UPDATE ok=1 id=X264 changed=1 version=148
+REMOVE ok=1 id=X277 version=149
+ROLLBACK ok=1 reverted=2 version=147 tracks=53
+TRACK id=X324 key=Eb mode=major len=7 tension=31 complexity=4428 density=8571 chords=G:aug,E:dim,C#:min,G:min7,D:dim,Ab:7,C:min
+TRACK id=X276 key=Eb mode=minor len=16 tension=69 complexity=4312 density=4375 chords=Eb:maj,E:7,Ab:dim,F:7,F:7,A:maj,Eb:aug,Ab:min7,E:7,F#:maj,F:maj7,F:7,Eb:aug,F#:aug,G:min,F#:maj
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+TRACK id=X158 key=C mode=minor len=15 tension=62 complexity=4133 density=5333 chords=G:7,G:dim,B:min,Ab:maj,Bb:7,F#:7,Bb:maj7,Bb:maj7,Bb:aug,A:7,G:7,E:7,C:aug,Bb:maj7,A:min7
+RESULT count=4
+REPORT tracks=53 chords=443 major=28 minor=25
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=33 min=1 max=69
+COMPLEXITY mean=4084 median=4166 min=1000 max=6000
+QUALITY maj=68 min=60 dim=77 aug=73 7=60 maj7=57 min7=48
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X265 complexity=5833
+ERR NOT_FOUND
+ERR SYNTAX
+REMOVE ok=1 id=X230 version=148
+DEFINE ok=1 id=X373 version=149
+REMOVE ok=1 id=X240 version=150
+DEFINE ok=1 id=X374 version=151
+UPDATE ok=1 id=X348 changed=1 version=152
+UPDATE ok=1 id=X265 changed=1 version=153
+UPDATE ok=1 id=X349 changed=1 version=154
+ERR NOT_FOUND
+ROLLBACK ok=1 reverted=2 version=152 tracks=53
+TRACK id=X242 key=G mode=major len=13 tension=67 complexity=5153 density=6923 chords=E:aug,Ab:maj7,F#:min,Bb:maj,Eb:aug,B:aug,Eb:aug,Ab:dim,F:aug,D:dim,F#:7,E:aug,G:dim
+TRACK id=X228 key=G mode=major len=9 tension=44 complexity=4888 density=8888 chords=Ab:aug,G:min,A:dim,A:maj,F:maj,C#:maj7,D:dim,E:dim,C:min
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=53 chords=419 major=29 minor=24
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=33 median=32 min=1 max=69
+COMPLEXITY mean=4082 median=4133 min=1000 max=6000
+QUALITY maj=64 min=56 dim=70 aug=72 7=53 maj7=56 min7=48
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X265 complexity=5833
+TOP 3 id=X288 complexity=5454
+TOP 4 id=X300 complexity=5333
+ERR NOT_FOUND
+DEFINE ok=1 id=X384 version=153
+REMOVE ok=1 id=X242 version=154
+DEFINE ok=1 id=X385 version=155
+REMOVE ok=1 id=X253 version=156
+DEFINE ok=1 id=X386 version=157
+UPDATE ok=1 id=X348 changed=1 version=158
+UPDATE ok=1 id=X350 changed=1 version=159
+ERR SYNTAX
+REMOVE ok=1 id=X264 version=160
+ROLLBACK ok=1 reverted=2 version=158 tracks=54
+TRACK id=X228 key=G mode=major len=9 tension=44 complexity=4888 density=8888 chords=Ab:aug,G:min,A:dim,A:maj,F:maj,C#:maj7,D:dim,E:dim,C:min
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=54 chords=419 major=29 minor=25
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=33 median=30 min=1 max=69
+COMPLEXITY mean=4067 median=4129 min=1000 max=6000
+QUALITY maj=65 min=56 dim=67 aug=70 7=54 maj7=57 min7=50
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X265 complexity=5833
+ERR NOT_FOUND
+DEFINE ok=1 id=X396 version=159
+REMOVE ok=1 id=X254 version=160
+ERR SYNTAX
+REMOVE ok=1 id=X265 version=161
+DEFINE ok=1 id=X398 version=162
+UPDATE ok=1 id=X373 changed=1 version=163
+ERR SYNTAX
+UPDATE ok=1 id=X336 changed=1 version=164
+REMOVE ok=1 id=X301 version=165
+ROLLBACK ok=1 reverted=3 version=162 tracks=54
+TRACK id=X300 key=A mode=major len=6 tension=32 complexity=5333 density=6666 chords=C#:7,G:dim,Ab:maj7,G:min,B:dim,C#:7
+TRACK id=X384 key=A mode=major len=6 tension=28 complexity=4666 density=8333 chords=F:min,G:7,F:min7,Ab:7,D:aug,B:aug
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+TRACK id=X132 key=A mode=major len=7 tension=23 complexity=3285 density=10000 chords=G:maj,C#:maj,Bb:min7,A:dim,C:maj,E:maj,F#:7
+RESULT count=4
+REPORT tracks=54 chords=429 major=29 minor=25
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=34 median=31 min=1 max=72
+COMPLEXITY mean=4084 median=4149 min=1000 max=6000
+QUALITY maj=67 min=54 dim=68 aug=73 7=56 maj7=57 min7=54
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X385 complexity=5500
+TOP 3 id=X288 complexity=5454
+TOP 4 id=X300 complexity=5333
+ERR NOT_FOUND
+DEFINE ok=1 id=X408 version=163
+REMOVE ok=1 id=X266 version=164
+DEFINE ok=1 id=X409 version=165
+REMOVE ok=1 id=X288 version=166
+DEFINE ok=1 id=X410 version=167
+UPDATE ok=1 id=X338 changed=1 version=168
+UPDATE ok=1 id=X386 changed=1 version=169
+ERR NOT_FOUND
+ERR NOT_FOUND
+ROLLBACK ok=1 reverted=1 version=168 tracks=55
+TRACK id=X300 key=A mode=major len=6 tension=32 complexity=5333 density=6666 chords=C#:7,G:dim,Ab:maj7,G:min,B:dim,C#:7
+TRACK id=X384 key=A mode=major len=6 tension=28 complexity=4666 density=8333 chords=F:min,G:7,F:min7,Ab:7,D:aug,B:aug
+RESULT count=2
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=55 chords=451 major=29 minor=26
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=34 median=32 min=1 max=72
+COMPLEXITY mean=4078 median=4133 min=1000 max=6000
+QUALITY maj=71 min=59 dim=70 aug=75 7=62 maj7=56 min7=58
+TOP 1 id=X252 complexity=6000
+ERR NOT_FOUND
+DEFINE ok=1 id=X420 version=169
+REMOVE ok=1 id=X289 version=170
+DEFINE ok=1 id=X421 version=171
+REMOVE ok=1 id=X290 version=172
+DEFINE ok=1 id=X422 version=173
+ERR SYNTAX
+UPDATE ok=1 id=X422 changed=1 version=174
+UPDATE ok=1 id=X373 changed=1 version=175
+REMOVE ok=1 id=X362 version=176
+ROLLBACK ok=1 reverted=2 version=174 tracks=56
+TRACK id=X324 key=Eb mode=major len=7 tension=31 complexity=4428 density=8571 chords=G:aug,E:dim,C#:min,G:min7,D:dim,Ab:7,C:min
+TRACK id=X276 key=Eb mode=minor len=16 tension=69 complexity=4312 density=4375 chords=Eb:maj,E:7,Ab:dim,F:7,F:7,A:maj,Eb:aug,Ab:min7,E:7,F#:maj,F:maj7,F:7,Eb:aug,F#:aug,G:min,F#:maj
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X050 key=Eb mode=major len=2 tension=7 complexity=3500 density=10000 chords=Bb:min,E:7
+RESULT count=4
+REPORT tracks=56 chords=485 major=30 minor=26
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=33 min=1 max=72
+COMPLEXITY mean=4073 median=4149 min=1000 max=6000
+QUALITY maj=76 min=65 dim=72 aug=79 7=69 maj7=62 min7=62
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X385 complexity=5500
+TOP 3 id=X300 complexity=5333
+ERR NOT_FOUND
+DEFINE ok=1 id=X432 version=175
+REMOVE ok=1 id=X300 version=176
+DEFINE ok=1 id=X433 version=177
+REMOVE ok=1 id=X302 version=178
+ERR SYNTAX
+UPDATE ok=1 id=X361 changed=1 version=179
+UPDATE ok=1 id=X350 changed=1 version=180
+ERR SYNTAX
+REMOVE ok=1 id=X312 version=181
+ROLLBACK ok=1 reverted=2 version=179 tracks=56
+TRACK id=X385 key=Ab mode=minor len=6 tension=33 complexity=5500 density=8333 chords=E:maj7,Ab:aug,D:aug,Eb:min,Eb:min7,F:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=2
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=56 chords=487 major=31 minor=25
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=33 min=1 max=72
+COMPLEXITY mean=4019 median=4133 min=1000 max=6000
+QUALITY maj=80 min=65 dim=74 aug=77 7=65 maj7=65 min7=61
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X385 complexity=5500
+TOP 3 id=X396 complexity=5142
+TOP 4 id=X072 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X444 version=180
+REMOVE ok=1 id=X324 version=181
+ERR SYNTAX
+REMOVE ok=1 id=X325 version=182
+DEFINE ok=1 id=X446 version=183
+ERR NOT_FOUND
+UPDATE ok=1 id=X386 changed=1 version=184
+UPDATE ok=1 id=X349 changed=1 version=185
+REMOVE ok=1 id=X373 version=186
+ROLLBACK ok=1 reverted=3 version=183 tracks=56
+TRACK id=X252 key=B mode=major len=7 tension=42 complexity=6000 density=7142 chords=Eb:aug,B:dim,F:min,G:aug,B:min,G:aug,Ab:maj7
+TRACK id=X301 key=B mode=major len=8 tension=29 complexity=3625 density=8750 chords=B:7,G:7,A:maj,C#:maj,Ab:aug,F:maj,C#:min7,D:min7
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+TRACK id=X158 key=C mode=minor len=15 tension=62 complexity=4133 density=5333 chords=G:7,G:dim,B:min,Ab:maj,Bb:7,F#:7,Bb:maj7,Bb:maj7,Bb:aug,A:7,G:7,E:7,C:aug,Bb:maj7,A:min7
+RESULT count=4
+REPORT tracks=56 chords=490 major=31 minor=25
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=33 min=1 max=72
+COMPLEXITY mean=4040 median=4149 min=1000 max=6000
+QUALITY maj=80 min=66 dim=73 aug=80 7=65 maj7=63 min7=63
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X385 complexity=5500
+ERR NOT_FOUND
+DEFINE ok=1 id=X456 version=184
+REMOVE ok=1 id=X326 version=185
+DEFINE ok=1 id=X457 version=186
+REMOVE ok=1 id=X336 version=187
+DEFINE ok=1 id=X458 version=188
+UPDATE ok=1 id=X458 changed=1 version=189
+UPDATE ok=1 id=X385 changed=1 version=190
+UPDATE ok=1 id=X384 changed=1 version=191
+REMOVE ok=1 id=X385 version=192
+ROLLBACK ok=1 reverted=2 version=190 tracks=57
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X277 key=F mode=minor len=12 tension=55 complexity=4583 density=6666 chords=C#:aug,G:dim,F#:aug,F#:7,B:7,D:maj7,D:aug,E:min,F#:min7,B:maj,A:maj7,Ab:7
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+RESULT count=4
+REPORT tracks=57 chords=501 major=31 minor=26
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=33 min=1 max=72
+COMPLEXITY mean=4035 median=4125 min=1000 max=6000
+QUALITY maj=84 min=68 dim=72 aug=79 7=67 maj7=66 min7=65
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X396 complexity=5142
+ERR NOT_FOUND
+DEFINE ok=1 id=X468 version=191
+REMOVE ok=1 id=X338 version=192
+DEFINE ok=1 id=X469 version=193
+REMOVE ok=1 id=X348 version=194
+DEFINE ok=1 id=X470 version=195
+UPDATE ok=1 id=X444 changed=1 version=196
+UPDATE ok=1 id=X421 changed=1 version=197
+UPDATE ok=1 id=X349 changed=1 version=198
+REMOVE ok=1 id=X469 version=199
+ROLLBACK ok=1 reverted=2 version=197 tracks=58
+TRACK id=X312 key=Bb mode=major len=12 tension=59 complexity=4916 density=5833 chords=F#:min7,Ab:maj,D:aug,Eb:7,Eb:aug,C:aug,D:dim,A:maj,C:aug,F#:min,Bb:dim,Ab:maj7
+TRACK id=X398 key=Bb mode=major len=10 tension=46 complexity=4600 density=9000 chords=C:dim,Bb:maj7,F:aug,F#:7,C#:7,Eb:dim,G:7,F:min7,A:min7,Ab:min7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+TRACK id=X132 key=A mode=major len=7 tension=23 complexity=3285 density=10000 chords=G:maj,C#:maj,Bb:min7,A:dim,C:maj,E:maj,F#:7
+RESULT count=4
+REPORT tracks=58 chords=504 major=31 minor=27
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=36 median=33 min=1 max=72
+COMPLEXITY mean=4025 median=4100 min=1000 max=6000
+QUALITY maj=88 min=64 dim=74 aug=72 7=72 maj7=67 min7=67
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X396 complexity=5142
+TOP 3 id=X072 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X480 version=198
+REMOVE ok=1 id=X349 version=199
+DEFINE ok=1 id=X481 version=200
+REMOVE ok=1 id=X350 version=201
+DEFINE ok=1 id=X482 version=202
+UPDATE ok=1 id=X457 changed=1 version=203
+UPDATE ok=1 id=X433 changed=1 version=204
+ERR SYNTAX
+REMOVE ok=1 id=X396 version=205
+ROLLBACK ok=1 reverted=3 version=202 tracks=59
+TRACK id=X228 key=G mode=major len=9 tension=44 complexity=4888 density=8888 chords=Ab:aug,G:min,A:dim,A:maj,F:maj,C#:maj7,D:dim,E:dim,C:min
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X050 key=Eb mode=major len=2 tension=7 complexity=3500 density=10000 chords=Bb:min,E:7
+RESULT count=4
+REPORT tracks=59 chords=507 major=33 minor=26
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=33 min=1 max=72
+COMPLEXITY mean=4042 median=4133 min=1000 max=6000
+QUALITY maj=88 min=63 dim=76 aug=71 7=73 maj7=69 min7=67
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X396 complexity=5142
+ERR NOT_FOUND
+DEFINE ok=1 id=X492 version=203
+REMOVE ok=1 id=X360 version=204
+ERR SYNTAX
+REMOVE ok=1 id=X361 version=205
+DEFINE ok=1 id=X494 version=206
+ERR NOT_FOUND
+UPDATE ok=1 id=X482 changed=1 version=207
+ERR SYNTAX
+REMOVE ok=1 id=X482 version=208
+ROLLBACK ok=1 reverted=2 version=206 tracks=59
+TRACK id=X181 key=F# mode=minor len=6 tension=28 complexity=4666 density=6666 chords=C:min7,B:dim,F#:aug,B:dim,Bb:maj,Bb:dim
+TRACK id=X278 key=F# mode=minor len=3 tension=13 complexity=4333 density=10000 chords=E:min7,C:aug,Eb:maj7
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=59 chords=498 major=33 minor=26
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=32 min=1 max=72
+COMPLEXITY mean=4107 median=4133 min=1000 max=6000
+QUALITY maj=85 min=60 dim=78 aug=70 7=73 maj7=68 min7=64
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X494 complexity=5800
+ERR NOT_FOUND
+DEFINE ok=1 id=X504 version=207
+ERR NOT_FOUND
+DEFINE ok=1 id=X505 version=208
+REMOVE ok=1 id=X374 version=209
+DEFINE ok=1 id=X506 version=210
+UPDATE ok=1 id=X481 changed=1 version=211
+ERR SYNTAX
+UPDATE ok=1 id=X410 changed=1 version=212
+REMOVE ok=1 id=X432 version=213
+ROLLBACK ok=1 reverted=3 version=210 tracks=61
+TRACK id=X494 key=E mode=major len=5 tension=29 complexity=5800 density=10000 chords=F#:maj7,C:dim,D:min7,C#:7,G:dim
+TRACK id=X444 key=E mode=major len=12 tension=53 complexity=4416 density=6666 chords=A:dim,C#:7,E:aug,E:7,G:dim,Eb:7,F:maj,F#:7,Bb:maj,C#:min7,F:7,E:aug
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=61 chords=520 major=34 minor=27
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=33 min=1 max=72
+COMPLEXITY mean=4124 median=4142 min=1000 max=6000
+QUALITY maj=91 min=61 dim=83 aug=74 7=76 maj7=71 min7=64
+TOP 1 id=X252 complexity=6000
+ERR NOT_FOUND
+DEFINE ok=1 id=X516 version=211
+REMOVE ok=1 id=X384 version=212
+DEFINE ok=1 id=X517 version=213
+REMOVE ok=1 id=X386 version=214
+DEFINE ok=1 id=X518 version=215
+UPDATE ok=1 id=X398 changed=1 version=216
+UPDATE ok=1 id=X517 changed=1 version=217
+UPDATE ok=1 id=X504 changed=1 version=218
+REMOVE ok=1 id=X505 version=219
+ROLLBACK ok=1 reverted=1 version=218 tracks=62
+TRACK id=X422 key=C# mode=major len=15 tension=65 complexity=4333 density=5333 chords=C:aug,C:dim,A:aug,C:7,Eb:7,G:min7,B:min7,G:maj,B:maj7,C:aug,G:min,G:maj7,F:maj7,C#:maj7,D:dim
+TRACK id=X470 key=C# mode=major len=12 tension=46 complexity=3833 density=6666 chords=F#:maj,F:min7,A:min,G:7,Ab:maj,B:7,Eb:maj7,F#:min7,Bb:maj7,F#:dim,Eb:min7,F:maj7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=62 chords=526 major=35 minor=27
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=35 median=32 min=1 max=72
+COMPLEXITY mean=4121 median=4137 min=1000 max=6000
+QUALITY maj=91 min=61 dim=83 aug=78 7=77 maj7=76 min7=60
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X494 complexity=5800
+TOP 3 id=X396 complexity=5142
+TOP 4 id=X072 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X528 version=219
+REMOVE ok=1 id=X398 version=220
+DEFINE ok=1 id=X529 version=221
+REMOVE ok=1 id=X408 version=222
+ERR SYNTAX
+ERR NOT_FOUND
+UPDATE ok=1 id=X468 changed=1 version=223
+ERR SYNTAX
+REMOVE ok=1 id=X468 version=224
+ROLLBACK ok=1 reverted=3 version=221 tracks=63
+TRACK id=X422 key=C# mode=major len=15 tension=65 complexity=4333 density=5333 chords=C:aug,C:dim,A:aug,C:7,Eb:7,G:min7,B:min7,G:maj,B:maj7,C:aug,G:min,G:maj7,F:maj7,C#:maj7,D:dim
+TRACK id=X470 key=C# mode=major len=12 tension=46 complexity=3833 density=6666 chords=F#:maj,F:min7,A:min,G:7,Ab:maj,B:7,Eb:maj7,F#:min7,Bb:maj7,F#:dim,Eb:min7,F:maj7
+RESULT count=2
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X158 key=C mode=minor len=15 tension=62 complexity=4133 density=5333 chords=G:7,G:dim,B:min,Ab:maj,Bb:7,F#:7,Bb:maj7,Bb:maj7,Bb:aug,A:7,G:7,E:7,C:aug,Bb:maj7,A:min7
+TRACK id=X169 key=Bb mode=minor len=6 tension=25 complexity=4166 density=10000 chords=B:aug,E:min7,Eb:min,A:maj,G:min7,F:7
+TRACK id=X276 key=Eb mode=minor len=16 tension=69 complexity=4312 density=4375 chords=Eb:maj,E:7,Ab:dim,F:7,F:7,A:maj,Eb:aug,Ab:min7,E:7,F#:maj,F:maj7,F:7,Eb:aug,F#:aug,G:min,F#:maj
+RESULT count=4
+REPORT tracks=63 chords=533 major=35 minor=28
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=35 median=33 min=1 max=72
+COMPLEXITY mean=4087 median=4133 min=1000 max=6000
+QUALITY maj=93 min=62 dim=83 aug=78 7=79 maj7=76 min7=62
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X494 complexity=5800
+TOP 3 id=X396 complexity=5142
+ERR NOT_FOUND
+DEFINE ok=1 id=X540 version=222
+REMOVE ok=1 id=X409 version=223
+ERR SYNTAX
+REMOVE ok=1 id=X410 version=224
+DEFINE ok=1 id=X542 version=225
+UPDATE ok=1 id=X444 changed=1 version=226
+ERR NOT_FOUND
+UPDATE ok=1 id=X457 changed=1 version=227
+REMOVE ok=1 id=X456 version=228
+ROLLBACK ok=1 reverted=2 version=226 tracks=63
+TRACK id=X504 key=A mode=minor len=4 tension=19 complexity=4750 density=10000 chords=G:aug,A:7,F:7,Eb:maj7
+TRACK id=X482 key=A mode=major len=11 tension=48 complexity=4363 density=8181 chords=D:7,B:maj7,F#:dim,Ab:dim,C:dim,Eb:7,Eb:aug,F:maj,A:dim,C#:maj,A:dim
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+RESULT count=4
+REPORT tracks=63 chords=517 major=35 minor=28
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=34 median=30 min=1 max=72
+COMPLEXITY mean=4101 median=4133 min=1000 max=6000
+QUALITY maj=90 min=63 dim=81 aug=78 7=72 maj7=75 min7=58
+ERR NOT_FOUND
+DEFINE ok=1 id=X552 version=227
+REMOVE ok=1 id=X420 version=228
+DEFINE ok=1 id=X553 version=229
+REMOVE ok=1 id=X421 version=230
+DEFINE ok=1 id=X554 version=231
+UPDATE ok=1 id=X506 changed=1 version=232
+UPDATE ok=1 id=X444 changed=1 version=233
+UPDATE ok=1 id=X542 changed=1 version=234
+REMOVE ok=1 id=X516 version=235
+ROLLBACK ok=1 reverted=1 version=234 tracks=64
+TRACK id=X181 key=F# mode=minor len=6 tension=28 complexity=4666 density=6666 chords=C:min7,B:dim,F#:aug,B:dim,Bb:maj,Bb:dim
+TRACK id=X278 key=F# mode=minor len=3 tension=13 complexity=4333 density=10000 chords=E:min7,C:aug,Eb:maj7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=64 chords=502 major=36 minor=28
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=32 median=31 min=1 max=72
+COMPLEXITY mean=4083 median=4129 min=1000 max=6000
+QUALITY maj=86 min=56 dim=79 aug=75 7=74 maj7=74 min7=58
+TOP 1 id=X252 complexity=6000
+ERR NOT_FOUND
+DEFINE ok=1 id=X564 version=235
+REMOVE ok=1 id=X422 version=236
+DEFINE ok=1 id=X565 version=237
+REMOVE ok=1 id=X433 version=238
+DEFINE ok=1 id=X566 version=239
+UPDATE ok=1 id=X444 changed=1 version=240
+UPDATE ok=1 id=X540 changed=1 version=241
+UPDATE ok=1 id=X565 changed=1 version=242
+REMOVE ok=1 id=X470 version=243
+ROLLBACK ok=1 reverted=1 version=242 tracks=65
+TRACK id=X504 key=A mode=minor len=4 tension=19 complexity=4750 density=10000 chords=G:aug,A:7,F:7,Eb:maj7
+TRACK id=X482 key=A mode=major len=11 tension=48 complexity=4363 density=8181 chords=D:7,B:maj7,F#:dim,Ab:dim,C:dim,Eb:7,Eb:aug,F:maj,A:dim,C#:maj,A:dim
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=65 chords=496 major=36 minor=29
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=31 median=30 min=0 max=72
+COMPLEXITY mean=4035 median=4125 min=0 max=6000
+QUALITY maj=84 min=60 dim=81 aug=74 7=72 maj7=68 min7=57
+ERR NOT_FOUND
+DEFINE ok=1 id=X576 version=243
+ERR NOT_FOUND
+DEFINE ok=1 id=X577 version=244
+REMOVE ok=1 id=X444 version=245
+DEFINE ok=1 id=X578 version=246
+UPDATE ok=1 id=X492 changed=1 version=247
+UPDATE ok=1 id=X542 changed=1 version=248
+UPDATE ok=1 id=X565 changed=1 version=249
+REMOVE ok=1 id=X504 version=250
+ROLLBACK ok=1 reverted=2 version=248 tracks=67
+TRACK id=X312 key=Bb mode=major len=12 tension=59 complexity=4916 density=5833 chords=F#:min7,Ab:maj,D:aug,Eb:7,Eb:aug,C:aug,D:dim,A:maj,C:aug,F#:min,Bb:dim,Ab:maj7
+TRACK id=X516 key=Bb mode=major len=7 tension=33 complexity=4714 density=7142 chords=G:7,A:aug,F#:min,E:7,F:maj7,F:maj7,E:aug
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+TRACK id=X132 key=A mode=major len=7 tension=23 complexity=3285 density=10000 chords=G:maj,C#:maj,Bb:min7,A:dim,C:maj,E:maj,F#:7
+RESULT count=4
+REPORT tracks=67 chords=523 major=36 minor=31
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=32 median=30 min=0 max=72
+COMPLEXITY mean=4022 median=4133 min=0 max=6000
+QUALITY maj=92 min=62 dim=80 aug=82 7=76 maj7=73 min7=58
+ERR NOT_FOUND
+ERR SYNTAX
+ERR NOT_FOUND
+DEFINE ok=1 id=X589 version=249
+REMOVE ok=1 id=X446 version=250
+DEFINE ok=1 id=X590 version=251
+ERR SYNTAX
+UPDATE ok=1 id=X529 changed=1 version=252
+UPDATE ok=1 id=X576 changed=1 version=253
+REMOVE ok=1 id=X576 version=254
+ROLLBACK ok=1 reverted=3 version=251 tracks=68
+TRACK id=X578 key=Ab mode=minor len=11 tension=53 complexity=4818 density=5454 chords=C#:dim,F:maj,G:dim,D:maj,F:min,G:min7,F:aug,B:maj,F:aug,Eb:maj7,D:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=68 chords=544 major=36 minor=32
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=33 median=31 min=0 max=72
+COMPLEXITY mean=4007 median=4100 min=0 max=6000
+QUALITY maj=94 min=68 dim=84 aug=84 7=78 maj7=76 min7=60
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X494 complexity=5800
+ERR NOT_FOUND
+ERR SYNTAX
+REMOVE ok=1 id=X457 version=252
+DEFINE ok=1 id=X601 version=253
+REMOVE ok=1 id=X458 version=254
+DEFINE ok=1 id=X602 version=255
+ERR NOT_FOUND
+UPDATE ok=1 id=X577 changed=1 version=256
+UPDATE ok=1 id=X528 changed=1 version=257
+REMOVE ok=1 id=X554 version=258
+ROLLBACK ok=1 reverted=2 version=256 tracks=68
+TRACK id=X494 key=E mode=major len=5 tension=29 complexity=5800 density=10000 chords=F#:maj7,C:dim,D:min7,C#:7,G:dim
+TRACK id=X313 key=E mode=minor len=11 tension=38 complexity=3454 density=7272 chords=C#:min,Bb:aug,Eb:min7,Ab:min,C#:min,E:7,E:min,G:dim,D:maj,Ab:aug,F#:dim
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=68 chords=544 major=36 minor=32
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=33 median=32 min=0 max=72
+COMPLEXITY mean=4018 median=4100 min=0 max=6000
+QUALITY maj=93 min=68 dim=82 aug=87 7=76 maj7=74 min7=64
+TOP 1 id=X252 complexity=6000
+ERR NOT_FOUND
+DEFINE ok=1 id=X612 version=257
+REMOVE ok=1 id=X480 version=258
+DEFINE ok=1 id=X613 version=259
+REMOVE ok=1 id=X481 version=260
+DEFINE ok=1 id=X614 version=261
+UPDATE ok=1 id=X553 changed=1 version=262
+UPDATE ok=1 id=X540 changed=1 version=263
+ERR NOT_FOUND
+REMOVE ok=1 id=X577 version=264
+ROLLBACK ok=1 reverted=2 version=262 tracks=69
+TRACK id=X492 key=Eb mode=minor len=11 tension=51 complexity=4636 density=7272 chords=Bb:7,A:maj7,Eb:aug,E:7,B:maj7,C:maj,A:7,E:7,D:dim,F:aug,C:aug
+TRACK id=X276 key=Eb mode=minor len=16 tension=69 complexity=4312 density=4375 chords=Eb:maj,E:7,Ab:dim,F:7,F:7,A:maj,Eb:aug,Ab:min7,E:7,F#:maj,F:maj7,F:7,Eb:aug,F#:aug,G:min,F#:maj
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=69 chords=539 major=36 minor=33
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=32 median=30 min=0 max=72
+COMPLEXITY mean=4024 median=4076 min=0 max=6000
+QUALITY maj=96 min=67 dim=82 aug=89 7=74 maj7=70 min7=61
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X494 complexity=5800
+TOP 3 id=X396 complexity=5142
+ERR NOT_FOUND
+ERR SYNTAX
+REMOVE ok=1 id=X492 version=263
+DEFINE ok=1 id=X625 version=264
+ERR NOT_FOUND
+DEFINE ok=1 id=X626 version=265
+UPDATE ok=1 id=X542 changed=1 version=266
+UPDATE ok=1 id=X590 changed=1 version=267
+UPDATE ok=1 id=X518 changed=1 version=268
+REMOVE ok=1 id=X614 version=269
+ROLLBACK ok=1 reverted=1 version=268 tracks=70
+TRACK id=X181 key=F# mode=minor len=6 tension=28 complexity=4666 density=6666 chords=C:min7,B:dim,F#:aug,B:dim,Bb:maj,Bb:dim
+TRACK id=X278 key=F# mode=minor len=3 tension=13 complexity=4333 density=10000 chords=E:min7,C:aug,Eb:maj7
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X025 key=C mode=major len=13 tension=58 complexity=4461 density=5384 chords=F#:maj7,G:dim,G:min,C#:min7,Eb:7,D:7,D:7,C#:min,Bb:dim,Bb:maj7,F#:dim,Eb:7,E:min7
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+RESULT count=4
+REPORT tracks=70 chords=549 major=38 minor=32
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=32 median=30 min=0 max=72
+COMPLEXITY mean=4060 median=4129 min=0 max=6000
+QUALITY maj=100 min=70 dim=82 aug=91 7=73 maj7=71 min7=62
+TOP 1 id=X252 complexity=6000
+ERR NOT_FOUND
+ERR SYNTAX
+REMOVE ok=1 id=X494 version=269
+DEFINE ok=1 id=X637 version=270
+REMOVE ok=1 id=X506 version=271
+DEFINE ok=1 id=X638 version=272
+ERR NOT_FOUND
+UPDATE ok=1 id=X613 changed=1 version=273
+UPDATE ok=1 id=X565 changed=1 version=274
+ERR NOT_FOUND
+ROLLBACK ok=1 reverted=2 version=272 tracks=70
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X277 key=F mode=minor len=12 tension=55 complexity=4583 density=6666 chords=C#:aug,G:dim,F#:aug,F#:7,B:7,D:maj7,D:aug,E:min,F#:min7,B:maj,A:maj7,Ab:7
+RESULT count=2
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X158 key=C mode=minor len=15 tension=62 complexity=4133 density=5333 chords=G:7,G:dim,B:min,Ab:maj,Bb:7,F#:7,Bb:maj7,Bb:maj7,Bb:aug,A:7,G:7,E:7,C:aug,Bb:maj7,A:min7
+TRACK id=X169 key=Bb mode=minor len=6 tension=25 complexity=4166 density=10000 chords=B:aug,E:min7,Eb:min,A:maj,G:min7,F:7
+TRACK id=X276 key=Eb mode=minor len=16 tension=69 complexity=4312 density=4375 chords=Eb:maj,E:7,Ab:dim,F:7,F:7,A:maj,Eb:aug,Ab:min7,E:7,F#:maj,F:maj7,F:7,Eb:aug,F#:aug,G:min,F#:maj
+RESULT count=4
+REPORT tracks=70 chords=543 major=36 minor=34
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=32 median=29 min=0 max=72
+COMPLEXITY mean=4009 median=4073 min=0 max=6000
+QUALITY maj=104 min=71 dim=78 aug=89 7=70 maj7=69 min7=62
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X396 complexity=5142
+TOP 3 id=X072 complexity=5000
+TOP 4 id=X542 complexity=5000
+ERR NOT_FOUND
+DEFINE ok=1 id=X648 version=273
+REMOVE ok=1 id=X517 version=274
+DEFINE ok=1 id=X649 version=275
+REMOVE ok=1 id=X518 version=276
+DEFINE ok=1 id=X650 version=277
+UPDATE ok=1 id=X637 changed=1 version=278
+ERR SYNTAX
+ERR SYNTAX
+REMOVE ok=1 id=X648 version=279
+ROLLBACK ok=1 reverted=1 version=278 tracks=71
+TRACK id=X228 key=G mode=major len=9 tension=44 complexity=4888 density=8888 chords=Ab:aug,G:min,A:dim,A:maj,F:maj,C#:maj7,D:dim,E:dim,C:min
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+TRACK id=X132 key=A mode=major len=7 tension=23 complexity=3285 density=10000 chords=G:maj,C#:maj,Bb:min7,A:dim,C:maj,E:maj,F#:7
+RESULT count=4
+REPORT tracks=71 chords=565 major=37 minor=34
+LENGTH mean=7 median=7 min=1 max=16
+TENSION mean=33 median=30 min=0 max=72
+COMPLEXITY mean=3985 median=4071 min=0 max=6000
+QUALITY maj=105 min=75 dim=79 aug=89 7=77 maj7=75 min7=65
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X396 complexity=5142
+ERR NOT_FOUND
+DEFINE ok=1 id=X660 version=279
+REMOVE ok=1 id=X528 version=280
+DEFINE ok=1 id=X661 version=281
+REMOVE ok=1 id=X529 version=282
+ERR SYNTAX
+ERR NOT_FOUND
+UPDATE ok=1 id=X626 changed=1 version=283
+ERR NOT_FOUND
+REMOVE ok=1 id=X578 version=284
+ROLLBACK ok=1 reverted=3 version=281 tracks=72
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X277 key=F mode=minor len=12 tension=55 complexity=4583 density=6666 chords=C#:aug,G:dim,F#:aug,F#:7,B:7,D:maj7,D:aug,E:min,F#:min7,B:maj,A:maj7,Ab:7
+RESULT count=2
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+TRACK id=X120 key=Ab mode=minor len=8 tension=38 complexity=4750 density=7500 chords=C:dim,Bb:min7,F:aug,G:aug,C#:maj,D:maj7,D:min7,C#:min
+RESULT count=4
+REPORT tracks=72 chords=583 major=39 minor=33
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=33 median=31 min=0 max=72
+COMPLEXITY mean=3986 median=4073 min=0 max=6000
+QUALITY maj=107 min=81 dim=78 aug=95 7=77 maj7=77 min7=68
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X396 complexity=5142
+TOP 3 id=X072 complexity=5000
+TOP 4 id=X542 complexity=5000
+ERR NOT_FOUND
+ERR SYNTAX
+REMOVE ok=1 id=X540 version=282
+DEFINE ok=1 id=X673 version=283
+ERR NOT_FOUND
+DEFINE ok=1 id=X674 version=284
+UPDATE ok=1 id=X590 changed=1 version=285
+UPDATE ok=1 id=X613 changed=1 version=286
+UPDATE ok=1 id=X650 changed=1 version=287
+REMOVE ok=1 id=X566 version=288
+ROLLBACK ok=1 reverted=1 version=287 tracks=73
+TRACK id=X228 key=G mode=major len=9 tension=44 complexity=4888 density=8888 chords=Ab:aug,G:min,A:dim,A:maj,F:maj,C#:maj7,D:dim,E:dim,C:min
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+RESULT count=2
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X048 key=A mode=major len=14 tension=57 complexity=4071 density=6428 chords=D:min7,D:aug,Eb:maj7,F:dim,Bb:min,Eb:min,C:maj7,D:maj,E:maj,D:dim,C:min7,A:aug,F#:min,G:maj7
+TRACK id=X049 key=Bb mode=major len=12 tension=55 complexity=4583 density=7500 chords=Bb:maj,Eb:aug,A:maj,F:dim,C:aug,C#:maj,B:min7,F#:min,C:aug,E:min7,F:min7,Bb:dim
+RESULT count=4
+REPORT tracks=73 chords=584 major=40 minor=33
+LENGTH mean=8 median=7 min=1 max=16
+TENSION mean=33 median=30 min=0 max=72
+COMPLEXITY mean=3999 median=4076 min=0 max=6000
+QUALITY maj=104 min=79 dim=81 aug=91 7=80 maj7=77 min7=72
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X674 complexity=5333
+ERR NOT_FOUND
+DEFINE ok=1 id=X684 version=288
+REMOVE ok=1 id=X542 version=289
+DEFINE ok=1 id=X685 version=290
+REMOVE ok=1 id=X552 version=291
+DEFINE ok=1 id=X686 version=292
+UPDATE ok=1 id=X564 changed=1 version=293
+UPDATE ok=1 id=X684 changed=1 version=294
+UPDATE ok=1 id=X626 changed=1 version=295
+REMOVE ok=1 id=X601 version=296
+ROLLBACK ok=1 reverted=2 version=294 tracks=74
+TRACK id=X554 key=C mode=major len=1 tension=5 complexity=5000 density=10000 chords=A:aug
+TRACK id=X108 key=C mode=major len=4 tension=19 complexity=4750 density=10000 chords=D:dim,F:maj7,F#:dim,Bb:maj7
+RESULT count=2
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+TRACK id=X036 key=F# mode=minor len=8 tension=33 complexity=4125 density=6250 chords=E:aug,D:dim,E:min,E:dim,C#:aug,C:maj7,A:maj,C:maj
+TRACK id=X038 key=G mode=minor len=13 tension=63 complexity=4846 density=5384 chords=G:min7,Eb:min7,Eb:dim,F:aug,C:maj,Eb:maj,F:maj7,C#:dim,Eb:aug,F#:dim,Eb:aug,E:maj,C:aug
+TRACK id=X072 key=F mode=minor len=5 tension=25 complexity=5000 density=10000 chords=Eb:7,E:dim,C#:maj,C:aug,D:7
+RESULT count=4
+REPORT tracks=74 chords=609 major=41 minor=33
+LENGTH mean=8 median=8 min=1 max=16
+TENSION mean=34 median=32 min=0 max=72
+COMPLEXITY mean=3999 median=4073 min=0 max=6000
+QUALITY maj=108 min=79 dim=86 aug=90 7=84 maj7=83 min7=79
+TOP 1 id=X252 complexity=6000
+TOP 2 id=X674 complexity=5333
+TOP 3 id=X396 complexity=5142
+ERR NOT_FOUND
+DEFINE ok=1 id=X696 version=295
+REMOVE ok=1 id=X553 version=296
+DEFINE ok=1 id=X697 version=297
+REMOVE ok=1 id=X564 version=298
+DEFINE ok=1 id=X698 version=299
+UPDATE ok=1 id=X649 changed=1 version=300
+TRACK id=X001 key=G mode=major len=13 tension=63 complexity=4846 density=5384 chords=B:dim,C:maj,B:dim,F:maj7,F#:maj,C#:maj,C#:aug,C:maj7,C:min7,B:7,F:aug,A:dim,G:min
+TRACK id=X012 key=Bb mode=major len=7 tension=30 complexity=4285 density=8571 chords=F:maj7,C:min7,G:7,Bb:maj7,E:aug,F:maj7,Ab:aug
+TRACK id=X013 key=C mode=minor len=6 tension=22 complexity=3666 density=8333 chords=B:maj7,D:min,Eb:maj,C:maj,D:dim,Ab:min7
+RESULT count=3

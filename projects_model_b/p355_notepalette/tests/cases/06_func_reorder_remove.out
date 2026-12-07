@@ -1,0 +1,18 @@
+OK CREATE ord
+OK ADD ord 1 FF0000
+OK ADD ord 2 00FF00
+OK ADD ord 3 0000FF
+OK ADD ord 4 FFFF00
+OK REORDER ord 1 4
+OK REORDER ord 2 1
+OK REMOVE ord 3 FFFF00
+REPORT pid=ord name=Order category=warm layout=mosaic colors=3 mean_sat=10000 mean_val=10000 contrast=4705 balance=0
+C 1 FF0000 role=base hue=0 sat=10000 val=10000 lum=76 note=a
+C 2 00FF00 role=base hue=120 sat=10000 val=10000 lum=149 note=b
+C 3 0000FF role=base hue=240 sat=10000 val=10000 lum=29 note=c
+OK ROLLBACK ord 3 4
+REPORT pid=ord name=Order category=warm layout=mosaic colors=4 mean_sat=10000 mean_val=10000 contrast=7686 balance=0
+C 1 FF0000 role=base hue=0 sat=10000 val=10000 lum=76 note=a
+C 2 FFFF00 role=base hue=60 sat=10000 val=10000 lum=225 note=d
+C 3 00FF00 role=base hue=120 sat=10000 val=10000 lum=149 note=b
+C 4 0000FF role=base hue=240 sat=10000 val=10000 lum=29 note=c

@@ -1,0 +1,13 @@
+DEFINE ex=knee condition=ortho level=2 reps=10 hold=2 impact=30
+ENROLL patient=ana ex=knee days=14 goal=10
+LOG patient=ana ex=knee reps=10 pain=2 adherence=90
+ROLLBACK steps=1
+LOG patient=ana ex=knee reps=9 pain=1 adherence=95
+ROLLBACK steps=2
+LOG patient=ana ex=knee reps=10 pain=2 adherence=90
+REPORT scope=patient patient=ana
+ENROLL patient=ana ex=knee days=14 goal=12
+LOG patient=ana ex=knee reps=12 pain=2 adherence=100
+REPORT scope=patient patient=ana
+ROLLBACK steps=1
+REPORT scope=leaderboard k=2

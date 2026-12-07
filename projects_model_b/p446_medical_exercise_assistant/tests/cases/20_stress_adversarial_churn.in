@@ -1,0 +1,600 @@
+DEFINE ex=c00 condition=ortho level=1 reps=6 hold=0 impact=0
+DEFINE ex=c01 condition=cardio level=2 reps=7 hold=1 impact=7
+DEFINE ex=c02 condition=neuro level=3 reps=8 hold=2 impact=14
+DEFINE ex=c03 condition=resp level=4 reps=9 hold=3 impact=21
+DEFINE ex=c04 condition=ortho level=5 reps=10 hold=0 impact=28
+DEFINE ex=c05 condition=cardio level=1 reps=11 hold=1 impact=35
+DEFINE ex=c06 condition=neuro level=2 reps=12 hold=2 impact=42
+DEFINE ex=c07 condition=resp level=3 reps=13 hold=3 impact=49
+DEFINE ex=c08 condition=ortho level=4 reps=14 hold=0 impact=56
+DEFINE ex=c09 condition=cardio level=5 reps=15 hold=1 impact=63
+DEFINE ex=c10 condition=neuro level=1 reps=16 hold=2 impact=70
+DEFINE ex=c11 condition=resp level=2 reps=17 hold=3 impact=77
+DEFINE ex=c12 condition=ortho level=3 reps=18 hold=0 impact=84
+DEFINE ex=c13 condition=cardio level=4 reps=19 hold=1 impact=91
+DEFINE ex=c14 condition=neuro level=5 reps=20 hold=2 impact=98
+DEFINE ex=c15 condition=resp level=1 reps=21 hold=3 impact=4
+DEFINE ex=c16 condition=ortho level=2 reps=22 hold=0 impact=11
+DEFINE ex=c17 condition=cardio level=3 reps=23 hold=1 impact=18
+DEFINE ex=c18 condition=neuro level=4 reps=24 hold=2 impact=25
+DEFINE ex=c19 condition=resp level=5 reps=25 hold=3 impact=32
+DEFINE ex=c20 condition=ortho level=1 reps=6 hold=0 impact=39
+DEFINE ex=c21 condition=cardio level=2 reps=7 hold=1 impact=46
+DEFINE ex=c22 condition=neuro level=3 reps=8 hold=2 impact=53
+DEFINE ex=c23 condition=resp level=4 reps=9 hold=3 impact=60
+DEFINE ex=c24 condition=ortho level=5 reps=10 hold=0 impact=67
+DEFINE ex=c25 condition=cardio level=1 reps=11 hold=1 impact=74
+DEFINE ex=c26 condition=neuro level=2 reps=12 hold=2 impact=81
+DEFINE ex=c27 condition=resp level=3 reps=13 hold=3 impact=88
+DEFINE ex=c28 condition=ortho level=4 reps=14 hold=0 impact=95
+DEFINE ex=c29 condition=cardio level=5 reps=15 hold=1 impact=1
+ENROLL patient=q00 ex=c00 days=5 goal=8
+ENROLL patient=q01 ex=c01 days=6 goal=9
+ENROLL patient=q02 ex=c02 days=7 goal=10
+ENROLL patient=q03 ex=c03 days=8 goal=11
+ENROLL patient=q04 ex=c04 days=9 goal=12
+ENROLL patient=q05 ex=c05 days=10 goal=13
+ENROLL patient=q06 ex=c06 days=11 goal=14
+ENROLL patient=q07 ex=c07 days=12 goal=8
+ENROLL patient=q08 ex=c08 days=13 goal=9
+ENROLL patient=q09 ex=c09 days=14 goal=10
+ENROLL patient=q10 ex=c10 days=15 goal=11
+ENROLL patient=q11 ex=c11 days=16 goal=12
+ENROLL patient=q12 ex=c12 days=17 goal=13
+ENROLL patient=q13 ex=c13 days=18 goal=14
+ENROLL patient=q14 ex=c14 days=19 goal=8
+ENROLL patient=q15 ex=c15 days=20 goal=9
+ENROLL patient=q16 ex=c16 days=21 goal=10
+ENROLL patient=q17 ex=c17 days=22 goal=11
+ENROLL patient=q18 ex=c18 days=23 goal=12
+ENROLL patient=q19 ex=c19 days=24 goal=13
+LOG patient=q00 ex=c00 reps=52 pain=2 adherence=67
+REPORT scope=patient patient=q00
+FILTER condition=ortho sort=impact limit=2
+ROLLBACK steps=1
+REPORT scope=leaderboard k=1
+LOG patient=q01 ex=c01 reps=20 pain=7 adherence=49
+REPORT scope=patient patient=q01
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn1 condition=neuro level=2 reps=6 hold=1 impact=9
+REPORT scope=leaderboard k=2
+LOG patient=q02 ex=c02 reps=4 pain=6 adherence=53
+REPORT scope=patient patient=q02
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn2 condition=resp level=3 reps=7 hold=2 impact=18
+REPORT scope=leaderboard k=3
+LOG patient=q03 ex=c03 reps=34 pain=8 adherence=4
+REPORT scope=patient patient=q03
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn3 condition=ortho level=4 reps=8 hold=3 impact=27
+REPORT scope=leaderboard k=4
+LOG patient=q04 ex=c04 reps=32 pain=8 adherence=59
+REPORT scope=patient patient=q04
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn4 condition=cardio level=5 reps=9 hold=4 impact=36
+REPORT scope=leaderboard k=5
+LOG patient=q05 ex=c05 reps=45 pain=7 adherence=25
+REPORT scope=patient patient=q05
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn5 condition=neuro level=1 reps=10 hold=0 impact=45
+REPORT scope=leaderboard k=6
+LOG patient=q06 ex=c06 reps=17 pain=7 adherence=11
+REPORT scope=patient patient=q06
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn6 condition=resp level=2 reps=11 hold=1 impact=54
+REPORT scope=leaderboard k=7
+LOG patient=q07 ex=c07 reps=28 pain=8 adherence=22
+REPORT scope=patient patient=q07
+FILTER condition=resp sort=impact limit=3
+ROLLBACK steps=2
+REPORT scope=leaderboard k=8
+LOG patient=q08 ex=c08 reps=16 pain=4 adherence=48
+REPORT scope=patient patient=q08
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn8 condition=cardio level=4 reps=13 hold=3 impact=72
+REPORT scope=leaderboard k=9
+LOG patient=q09 ex=c09 reps=40 pain=4 adherence=1
+REPORT scope=patient patient=q09
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn9 condition=neuro level=5 reps=14 hold=4 impact=81
+REPORT scope=leaderboard k=10
+LOG patient=q10 ex=c10 reps=12 pain=0 adherence=28
+REPORT scope=patient patient=q10
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn10 condition=resp level=1 reps=15 hold=0 impact=90
+REPORT scope=leaderboard k=11
+LOG patient=q11 ex=c11 reps=44 pain=6 adherence=61
+REPORT scope=patient patient=q11
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn11 condition=ortho level=2 reps=16 hold=1 impact=99
+REPORT scope=leaderboard k=12
+LOG patient=q12 ex=c12 reps=51 pain=6 adherence=50
+REPORT scope=patient patient=q12
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn12 condition=cardio level=3 reps=17 hold=2 impact=7
+REPORT scope=leaderboard k=1
+LOG patient=q13 ex=c13 reps=49 pain=3 adherence=13
+REPORT scope=patient patient=q13
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn13 condition=neuro level=4 reps=18 hold=3 impact=16
+REPORT scope=leaderboard k=2
+LOG patient=q14 ex=c14 reps=3 pain=5 adherence=61
+REPORT scope=patient patient=q14
+FILTER condition=neuro sort=impact limit=4
+ROLLBACK steps=3
+REPORT scope=leaderboard k=3
+LOG patient=q15 ex=c15 reps=58 pain=9 adherence=25
+REPORT scope=patient patient=q15
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn15 condition=ortho level=1 reps=20 hold=0 impact=34
+REPORT scope=leaderboard k=4
+LOG patient=q16 ex=c16 reps=24 pain=10 adherence=58
+REPORT scope=patient patient=q16
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn16 condition=cardio level=2 reps=21 hold=1 impact=43
+REPORT scope=leaderboard k=5
+LOG patient=q17 ex=c17 reps=55 pain=8 adherence=14
+REPORT scope=patient patient=q17
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn17 condition=neuro level=3 reps=22 hold=2 impact=52
+REPORT scope=leaderboard k=6
+LOG patient=q18 ex=c18 reps=20 pain=0 adherence=72
+REPORT scope=patient patient=q18
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn18 condition=resp level=4 reps=23 hold=3 impact=61
+REPORT scope=leaderboard k=7
+LOG patient=q19 ex=c19 reps=3 pain=7 adherence=82
+REPORT scope=patient patient=q19
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn19 condition=ortho level=5 reps=24 hold=4 impact=70
+REPORT scope=leaderboard k=8
+LOG patient=q00 ex=c00 reps=28 pain=1 adherence=96
+REPORT scope=patient patient=q00
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn20 condition=cardio level=1 reps=5 hold=0 impact=79
+REPORT scope=leaderboard k=9
+LOG patient=q01 ex=c01 reps=52 pain=10 adherence=25
+REPORT scope=patient patient=q01
+FILTER condition=cardio sort=impact limit=5
+ROLLBACK steps=1
+REPORT scope=leaderboard k=10
+LOG patient=q02 ex=c02 reps=17 pain=6 adherence=41
+REPORT scope=patient patient=q02
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn22 condition=resp level=3 reps=7 hold=2 impact=97
+REPORT scope=leaderboard k=11
+LOG patient=q03 ex=c03 reps=58 pain=0 adherence=76
+REPORT scope=patient patient=q03
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn23 condition=ortho level=4 reps=8 hold=3 impact=5
+REPORT scope=leaderboard k=12
+LOG patient=q04 ex=c04 reps=39 pain=10 adherence=97
+REPORT scope=patient patient=q04
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn24 condition=cardio level=5 reps=9 hold=4 impact=14
+REPORT scope=leaderboard k=1
+LOG patient=q05 ex=c05 reps=60 pain=5 adherence=29
+REPORT scope=patient patient=q05
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn25 condition=neuro level=1 reps=10 hold=0 impact=23
+REPORT scope=leaderboard k=2
+LOG patient=q06 ex=c06 reps=3 pain=5 adherence=23
+REPORT scope=patient patient=q06
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn26 condition=resp level=2 reps=11 hold=1 impact=32
+REPORT scope=leaderboard k=3
+LOG patient=q07 ex=c07 reps=55 pain=0 adherence=56
+REPORT scope=patient patient=q07
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn27 condition=ortho level=3 reps=12 hold=2 impact=41
+REPORT scope=leaderboard k=4
+LOG patient=q08 ex=c08 reps=42 pain=6 adherence=21
+REPORT scope=patient patient=q08
+FILTER condition=ortho sort=impact limit=6
+ROLLBACK steps=2
+REPORT scope=leaderboard k=5
+LOG patient=q09 ex=c09 reps=59 pain=0 adherence=17
+REPORT scope=patient patient=q09
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn29 condition=neuro level=5 reps=14 hold=4 impact=59
+REPORT scope=leaderboard k=6
+LOG patient=q10 ex=c10 reps=43 pain=9 adherence=24
+REPORT scope=patient patient=q10
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn30 condition=resp level=1 reps=15 hold=0 impact=68
+REPORT scope=leaderboard k=7
+LOG patient=q11 ex=c11 reps=12 pain=7 adherence=36
+REPORT scope=patient patient=q11
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn31 condition=ortho level=2 reps=16 hold=1 impact=77
+REPORT scope=leaderboard k=8
+LOG patient=q12 ex=c12 reps=15 pain=8 adherence=100
+REPORT scope=patient patient=q12
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn32 condition=cardio level=3 reps=17 hold=2 impact=86
+REPORT scope=leaderboard k=9
+LOG patient=q13 ex=c13 reps=33 pain=10 adherence=81
+REPORT scope=patient patient=q13
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn33 condition=neuro level=4 reps=18 hold=3 impact=95
+REPORT scope=leaderboard k=10
+LOG patient=q14 ex=c14 reps=59 pain=10 adherence=17
+REPORT scope=patient patient=q14
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn34 condition=resp level=5 reps=19 hold=4 impact=3
+REPORT scope=leaderboard k=11
+LOG patient=q15 ex=c15 reps=18 pain=6 adherence=17
+REPORT scope=patient patient=q15
+FILTER condition=resp sort=impact limit=7
+ROLLBACK steps=3
+REPORT scope=leaderboard k=12
+LOG patient=q16 ex=c16 reps=47 pain=0 adherence=9
+REPORT scope=patient patient=q16
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn36 condition=cardio level=2 reps=21 hold=1 impact=21
+REPORT scope=leaderboard k=1
+LOG patient=q17 ex=c17 reps=54 pain=0 adherence=36
+REPORT scope=patient patient=q17
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn37 condition=neuro level=3 reps=22 hold=2 impact=30
+REPORT scope=leaderboard k=2
+LOG patient=q18 ex=c18 reps=14 pain=1 adherence=43
+REPORT scope=patient patient=q18
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn38 condition=resp level=4 reps=23 hold=3 impact=39
+REPORT scope=leaderboard k=3
+LOG patient=q19 ex=c19 reps=9 pain=4 adherence=26
+REPORT scope=patient patient=q19
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn39 condition=ortho level=5 reps=24 hold=4 impact=48
+REPORT scope=leaderboard k=4
+LOG patient=q00 ex=c00 reps=5 pain=9 adherence=38
+REPORT scope=patient patient=q00
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn40 condition=cardio level=1 reps=5 hold=0 impact=57
+REPORT scope=leaderboard k=5
+LOG patient=q01 ex=c01 reps=42 pain=7 adherence=14
+REPORT scope=patient patient=q01
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn41 condition=neuro level=2 reps=6 hold=1 impact=66
+REPORT scope=leaderboard k=6
+LOG patient=q02 ex=c02 reps=46 pain=7 adherence=42
+REPORT scope=patient patient=q02
+FILTER condition=neuro sort=impact limit=2
+ROLLBACK steps=1
+REPORT scope=leaderboard k=7
+LOG patient=q03 ex=c03 reps=43 pain=3 adherence=74
+REPORT scope=patient patient=q03
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn43 condition=ortho level=4 reps=8 hold=3 impact=84
+REPORT scope=leaderboard k=8
+LOG patient=q04 ex=c04 reps=48 pain=9 adherence=78
+REPORT scope=patient patient=q04
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn44 condition=cardio level=5 reps=9 hold=4 impact=93
+REPORT scope=leaderboard k=9
+LOG patient=q05 ex=c05 reps=48 pain=9 adherence=20
+REPORT scope=patient patient=q05
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn45 condition=neuro level=1 reps=10 hold=0 impact=1
+REPORT scope=leaderboard k=10
+LOG patient=q06 ex=c06 reps=56 pain=0 adherence=54
+REPORT scope=patient patient=q06
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn46 condition=resp level=2 reps=11 hold=1 impact=10
+REPORT scope=leaderboard k=11
+LOG patient=q07 ex=c07 reps=17 pain=0 adherence=20
+REPORT scope=patient patient=q07
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn47 condition=ortho level=3 reps=12 hold=2 impact=19
+REPORT scope=leaderboard k=12
+LOG patient=q08 ex=c08 reps=34 pain=2 adherence=19
+REPORT scope=patient patient=q08
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn48 condition=cardio level=4 reps=13 hold=3 impact=28
+REPORT scope=leaderboard k=1
+LOG patient=q09 ex=c09 reps=15 pain=10 adherence=6
+REPORT scope=patient patient=q09
+FILTER condition=cardio sort=impact limit=3
+ROLLBACK steps=2
+REPORT scope=leaderboard k=2
+LOG patient=q10 ex=c10 reps=32 pain=9 adherence=15
+REPORT scope=patient patient=q10
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn50 condition=resp level=1 reps=15 hold=0 impact=46
+REPORT scope=leaderboard k=3
+LOG patient=q11 ex=c11 reps=47 pain=0 adherence=12
+REPORT scope=patient patient=q11
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn51 condition=ortho level=2 reps=16 hold=1 impact=55
+REPORT scope=leaderboard k=4
+LOG patient=q12 ex=c12 reps=41 pain=0 adherence=93
+REPORT scope=patient patient=q12
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn52 condition=cardio level=3 reps=17 hold=2 impact=64
+REPORT scope=leaderboard k=5
+LOG patient=q13 ex=c13 reps=21 pain=9 adherence=97
+REPORT scope=patient patient=q13
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn53 condition=neuro level=4 reps=18 hold=3 impact=73
+REPORT scope=leaderboard k=6
+LOG patient=q14 ex=c14 reps=45 pain=7 adherence=84
+REPORT scope=patient patient=q14
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn54 condition=resp level=5 reps=19 hold=4 impact=82
+REPORT scope=leaderboard k=7
+LOG patient=q15 ex=c15 reps=11 pain=6 adherence=10
+REPORT scope=patient patient=q15
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn55 condition=ortho level=1 reps=20 hold=0 impact=91
+REPORT scope=leaderboard k=8
+LOG patient=q16 ex=c16 reps=10 pain=3 adherence=7
+REPORT scope=patient patient=q16
+FILTER condition=ortho sort=impact limit=4
+ROLLBACK steps=3
+REPORT scope=leaderboard k=9
+LOG patient=q17 ex=c17 reps=55 pain=2 adherence=73
+REPORT scope=patient patient=q17
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn57 condition=neuro level=3 reps=22 hold=2 impact=8
+REPORT scope=leaderboard k=10
+LOG patient=q18 ex=c18 reps=60 pain=6 adherence=89
+REPORT scope=patient patient=q18
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn58 condition=resp level=4 reps=23 hold=3 impact=17
+REPORT scope=leaderboard k=11
+LOG patient=q19 ex=c19 reps=43 pain=8 adherence=97
+REPORT scope=patient patient=q19
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn59 condition=ortho level=5 reps=24 hold=4 impact=26
+REPORT scope=leaderboard k=12
+LOG patient=q00 ex=c00 reps=47 pain=2 adherence=43
+REPORT scope=patient patient=q00
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn60 condition=cardio level=1 reps=5 hold=0 impact=35
+REPORT scope=leaderboard k=1
+LOG patient=q01 ex=c01 reps=41 pain=9 adherence=79
+REPORT scope=patient patient=q01
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn61 condition=neuro level=2 reps=6 hold=1 impact=44
+REPORT scope=leaderboard k=2
+LOG patient=q02 ex=c02 reps=55 pain=10 adherence=20
+REPORT scope=patient patient=q02
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn62 condition=resp level=3 reps=7 hold=2 impact=53
+REPORT scope=leaderboard k=3
+LOG patient=q03 ex=c03 reps=11 pain=7 adherence=55
+REPORT scope=patient patient=q03
+FILTER condition=resp sort=impact limit=5
+ROLLBACK steps=1
+REPORT scope=leaderboard k=4
+LOG patient=q04 ex=c04 reps=30 pain=2 adherence=41
+REPORT scope=patient patient=q04
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn64 condition=cardio level=5 reps=9 hold=4 impact=71
+REPORT scope=leaderboard k=5
+LOG patient=q05 ex=c05 reps=13 pain=5 adherence=88
+REPORT scope=patient patient=q05
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn65 condition=neuro level=1 reps=10 hold=0 impact=80
+REPORT scope=leaderboard k=6
+LOG patient=q06 ex=c06 reps=11 pain=3 adherence=33
+REPORT scope=patient patient=q06
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn66 condition=resp level=2 reps=11 hold=1 impact=89
+REPORT scope=leaderboard k=7
+LOG patient=q07 ex=c07 reps=33 pain=6 adherence=35
+REPORT scope=patient patient=q07
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn67 condition=ortho level=3 reps=12 hold=2 impact=98
+REPORT scope=leaderboard k=8
+LOG patient=q08 ex=c08 reps=25 pain=7 adherence=6
+REPORT scope=patient patient=q08
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn68 condition=cardio level=4 reps=13 hold=3 impact=6
+REPORT scope=leaderboard k=9
+LOG patient=q09 ex=c09 reps=13 pain=2 adherence=17
+REPORT scope=patient patient=q09
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn69 condition=neuro level=5 reps=14 hold=4 impact=15
+REPORT scope=leaderboard k=10
+LOG patient=q10 ex=c10 reps=35 pain=6 adherence=86
+REPORT scope=patient patient=q10
+FILTER condition=neuro sort=impact limit=6
+ROLLBACK steps=2
+REPORT scope=leaderboard k=11
+LOG patient=q11 ex=c11 reps=60 pain=6 adherence=38
+REPORT scope=patient patient=q11
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn71 condition=ortho level=2 reps=16 hold=1 impact=33
+REPORT scope=leaderboard k=12
+LOG patient=q12 ex=c12 reps=50 pain=3 adherence=80
+REPORT scope=patient patient=q12
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn72 condition=cardio level=3 reps=17 hold=2 impact=42
+REPORT scope=leaderboard k=1
+LOG patient=q13 ex=c13 reps=28 pain=2 adherence=45
+REPORT scope=patient patient=q13
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn73 condition=neuro level=4 reps=18 hold=3 impact=51
+REPORT scope=leaderboard k=2
+LOG patient=q14 ex=c14 reps=37 pain=6 adherence=31
+REPORT scope=patient patient=q14
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn74 condition=resp level=5 reps=19 hold=4 impact=60
+REPORT scope=leaderboard k=3
+LOG patient=q15 ex=c15 reps=27 pain=7 adherence=23
+REPORT scope=patient patient=q15
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn75 condition=ortho level=1 reps=20 hold=0 impact=69
+REPORT scope=leaderboard k=4
+LOG patient=q16 ex=c16 reps=2 pain=6 adherence=4
+REPORT scope=patient patient=q16
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn76 condition=cardio level=2 reps=21 hold=1 impact=78
+REPORT scope=leaderboard k=5
+LOG patient=q17 ex=c17 reps=41 pain=0 adherence=94
+REPORT scope=patient patient=q17
+FILTER condition=cardio sort=impact limit=7
+ROLLBACK steps=3
+REPORT scope=leaderboard k=6
+LOG patient=q18 ex=c18 reps=8 pain=3 adherence=84
+REPORT scope=patient patient=q18
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn78 condition=resp level=4 reps=23 hold=3 impact=96
+REPORT scope=leaderboard k=7
+LOG patient=q19 ex=c19 reps=45 pain=1 adherence=0
+REPORT scope=patient patient=q19
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn79 condition=ortho level=5 reps=24 hold=4 impact=4
+REPORT scope=leaderboard k=8
+LOG patient=q00 ex=c00 reps=52 pain=6 adherence=0
+REPORT scope=patient patient=q00
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn80 condition=cardio level=1 reps=5 hold=0 impact=13
+REPORT scope=leaderboard k=9
+LOG patient=q01 ex=c01 reps=46 pain=10 adherence=16
+REPORT scope=patient patient=q01
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn81 condition=neuro level=2 reps=6 hold=1 impact=22
+REPORT scope=leaderboard k=10
+LOG patient=q02 ex=c02 reps=50 pain=0 adherence=10
+REPORT scope=patient patient=q02
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn82 condition=resp level=3 reps=7 hold=2 impact=31
+REPORT scope=leaderboard k=11
+LOG patient=q03 ex=c03 reps=20 pain=8 adherence=63
+REPORT scope=patient patient=q03
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn83 condition=ortho level=4 reps=8 hold=3 impact=40
+REPORT scope=leaderboard k=12
+LOG patient=q04 ex=c04 reps=31 pain=1 adherence=75
+REPORT scope=patient patient=q04
+FILTER condition=ortho sort=impact limit=2
+ROLLBACK steps=1
+REPORT scope=leaderboard k=1
+LOG patient=q05 ex=c05 reps=30 pain=3 adherence=57
+REPORT scope=patient patient=q05
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn85 condition=neuro level=1 reps=10 hold=0 impact=58
+REPORT scope=leaderboard k=2
+LOG patient=q06 ex=c06 reps=59 pain=7 adherence=76
+REPORT scope=patient patient=q06
+FILTER condition=neuro sort=impact limit=4
+DEFINE ex=churn86 condition=resp level=2 reps=11 hold=1 impact=67
+REPORT scope=leaderboard k=3
+LOG patient=q07 ex=c07 reps=27 pain=8 adherence=58
+REPORT scope=patient patient=q07
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn87 condition=ortho level=3 reps=12 hold=2 impact=76
+REPORT scope=leaderboard k=4
+LOG patient=q08 ex=c08 reps=38 pain=10 adherence=9
+REPORT scope=patient patient=q08
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn88 condition=cardio level=4 reps=13 hold=3 impact=85
+REPORT scope=leaderboard k=5
+LOG patient=q09 ex=c09 reps=15 pain=8 adherence=38
+REPORT scope=patient patient=q09
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn89 condition=neuro level=5 reps=14 hold=4 impact=94
+REPORT scope=leaderboard k=6
+LOG patient=q10 ex=c10 reps=46 pain=8 adherence=17
+REPORT scope=patient patient=q10
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn90 condition=resp level=1 reps=15 hold=0 impact=2
+REPORT scope=leaderboard k=7
+LOG patient=q11 ex=c11 reps=27 pain=5 adherence=62
+REPORT scope=patient patient=q11
+FILTER condition=resp sort=impact limit=3
+ROLLBACK steps=2
+REPORT scope=leaderboard k=8
+LOG patient=q12 ex=c12 reps=5 pain=1 adherence=100
+REPORT scope=patient patient=q12
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn92 condition=cardio level=3 reps=17 hold=2 impact=20
+REPORT scope=leaderboard k=9
+LOG patient=q13 ex=c13 reps=21 pain=6 adherence=75
+REPORT scope=patient patient=q13
+FILTER condition=cardio sort=impact limit=5
+DEFINE ex=churn93 condition=neuro level=4 reps=18 hold=3 impact=29
+REPORT scope=leaderboard k=10
+LOG patient=q14 ex=c14 reps=32 pain=3 adherence=8
+REPORT scope=patient patient=q14
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn94 condition=resp level=5 reps=19 hold=4 impact=38
+REPORT scope=leaderboard k=11
+LOG patient=q15 ex=c15 reps=37 pain=7 adherence=8
+REPORT scope=patient patient=q15
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn95 condition=ortho level=1 reps=20 hold=0 impact=47
+REPORT scope=leaderboard k=12
+LOG patient=q16 ex=c16 reps=59 pain=1 adherence=29
+REPORT scope=patient patient=q16
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn96 condition=cardio level=2 reps=21 hold=1 impact=56
+REPORT scope=leaderboard k=1
+LOG patient=q17 ex=c17 reps=12 pain=5 adherence=77
+REPORT scope=patient patient=q17
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn97 condition=neuro level=3 reps=22 hold=2 impact=65
+REPORT scope=leaderboard k=2
+LOG patient=q18 ex=c18 reps=28 pain=7 adherence=18
+REPORT scope=patient patient=q18
+FILTER condition=neuro sort=impact limit=4
+ROLLBACK steps=3
+REPORT scope=leaderboard k=3
+LOG patient=q19 ex=c19 reps=21 pain=10 adherence=50
+REPORT scope=patient patient=q19
+FILTER condition=resp sort=impact limit=5
+DEFINE ex=churn99 condition=ortho level=5 reps=24 hold=4 impact=83
+REPORT scope=leaderboard k=4
+LOG patient=q00 ex=c00 reps=19 pain=8 adherence=17
+REPORT scope=patient patient=q00
+FILTER condition=ortho sort=impact limit=6
+DEFINE ex=churn100 condition=cardio level=1 reps=5 hold=0 impact=92
+REPORT scope=leaderboard k=5
+LOG patient=q01 ex=c01 reps=51 pain=3 adherence=29
+REPORT scope=patient patient=q01
+FILTER condition=cardio sort=impact limit=7
+DEFINE ex=churn101 condition=neuro level=2 reps=6 hold=1 impact=0
+REPORT scope=leaderboard k=6
+LOG patient=q02 ex=c02 reps=59 pain=10 adherence=27
+REPORT scope=patient patient=q02
+FILTER condition=neuro sort=impact limit=2
+DEFINE ex=churn102 condition=resp level=3 reps=7 hold=2 impact=9
+REPORT scope=leaderboard k=7
+LOG patient=q03 ex=c03 reps=5 pain=3 adherence=28
+REPORT scope=patient patient=q03
+FILTER condition=resp sort=impact limit=3
+DEFINE ex=churn103 condition=ortho level=4 reps=8 hold=3 impact=18
+REPORT scope=leaderboard k=8
+LOG patient=q04 ex=c04 reps=44 pain=10 adherence=3
+REPORT scope=patient patient=q04
+FILTER condition=ortho sort=impact limit=4
+DEFINE ex=churn104 condition=cardio level=5 reps=9 hold=4 impact=27
+REPORT scope=leaderboard k=9
+LOG patient=q05 ex=c05 reps=18 pain=7 adherence=36
+REPORT scope=patient patient=q05
+FILTER condition=cardio sort=impact limit=5
+ROLLBACK steps=1
+REPORT scope=leaderboard k=10
+LOG patient=q06 ex=c06 reps=57 pain=6 adherence=30
+REPORT scope=patient patient=q06
+FILTER condition=neuro sort=impact limit=6
+DEFINE ex=churn106 condition=resp level=2 reps=11 hold=1 impact=45
+REPORT scope=leaderboard k=11
+LOG patient=q07 ex=c07 reps=6 pain=4 adherence=23
+REPORT scope=patient patient=q07
+FILTER condition=resp sort=impact limit=7
+DEFINE ex=churn107 condition=ortho level=3 reps=12 hold=2 impact=54
+REPORT scope=leaderboard k=12
+LOG patient=q08 ex=c08 reps=35 pain=5 adherence=87
+REPORT scope=patient patient=q08
+FILTER condition=ortho sort=impact limit=2
+DEFINE ex=churn108 condition=cardio level=4 reps=13 hold=3 impact=63
+REPORT scope=leaderboard k=1
+LOG patient=q09 ex=c09 reps=27 pain=3 adherence=30
+REPORT scope=patient patient=q09
+FILTER condition=cardio sort=impact limit=3
+DEFINE ex=churn109 condition=neuro level=5 reps=14 hold=4 impact=72
+REPORT scope=leaderboard k=2

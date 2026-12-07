@@ -1,0 +1,22 @@
+OK DEFINE id=e_origin kind=rect x=0 y=0 w=1 h=1 style=solid total=1
+OK DEFINE id=e_corner kind=icon x=999 y=999 w=1 h=1 style=solid total=2
+OK DEFINE id=e_full kind=image x=0 y=0 w=1000 h=1000 style=solid total=3
+OK DEFINE id=e_neg kind=rect x=1 y=1 w=10 h=10 style=solid total=4
+OK UPDATE id=e_neg x=0 y=0 w=10 h=10 style=solid rev=5
+OK UPDATE id=e_neg x=0 y=0 w=1 h=1 style=solid rev=6
+OK UPDATE id=e_origin x=999 y=999 w=1 h=1 style=solid rev=7
+ERR BAD_ARG
+ERR BAD_ARG
+OK FILTER matched=4 shown=3
+ROW id=e_full kind=image x=0 y=0 w=1000 h=1000 style=solid area=1000000
+ROW id=e_corner kind=icon x=999 y=999 w=1 h=1 style=solid area=1
+ROW id=e_neg kind=rect x=0 y=0 w=1 h=1 style=solid area=1
+OK REPORT elements=4 edges=0 rev=7 area=1000003 meanw=250 medianw=1 p90w=1000 outliers=1 density_bp=10000
+KIND kind=rect count=2 area=2
+KIND kind=icon count=1 area=1
+KIND kind=image count=1 area=1000000
+OK ROLLBACK undone=1 rev=6 elements=4
+OK REPORT elements=4 edges=0 rev=6 area=1000003 meanw=250 medianw=1 p90w=1000 outliers=1 density_bp=10000
+KIND kind=rect count=2 area=2
+KIND kind=icon count=1 area=1
+KIND kind=image count=1 area=1000000

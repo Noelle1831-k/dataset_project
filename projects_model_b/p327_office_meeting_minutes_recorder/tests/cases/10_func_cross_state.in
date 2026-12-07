@@ -1,0 +1,12 @@
+REGISTER id=a1 title=Plan dept=Ops date=20240114 duration=55 attendees=7 owner=ann actions=2 decisions=1
+REGISTER id=a2 title=Audit dept=Fin date=20240115 duration=65 attendees=4 owner=bo actions=6 decisions=3
+UPDATE id=a1 duration=75 actions=5
+FILTER min_duration=60
+REMOVE id=a2
+REPORT
+LEADERBOARD metric=density k=5
+ROLLBACK id=a2
+UPDATE id=a2 status=held
+FILTER status=held
+INSPECT id=a2
+EXIT

@@ -1,0 +1,15 @@
+DEFINE ex=e1 condition=ortho level=1 reps=10 hold=0 impact=10
+DEFINE ex=e2 condition=cardio level=2 reps=20 hold=0 impact=30
+DEFINE ex=e3 condition=neuro level=3 reps=15 hold=3 impact=50
+ENROLL patient=roll ex=e1 days=10 goal=10
+LOG patient=roll ex=e1 reps=10 pain=2 adherence=90
+LOG patient=roll ex=e1 reps=9 pain=2 adherence=80
+LOG patient=roll ex=e1 reps=8 pain=3 adherence=70
+ROLLBACK steps=2
+REPORT scope=patient patient=roll
+ROLLBACK steps=3
+FILTER condition=ortho
+FILTER condition=neuro
+ROLLBACK steps=2
+FILTER condition=ortho
+ROLLBACK steps=1

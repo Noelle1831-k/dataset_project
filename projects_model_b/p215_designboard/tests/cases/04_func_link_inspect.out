@@ -1,0 +1,20 @@
+OK DEFINE id=a1 kind=rect x=20 y=20 w=120 h=80 style=solid total=1
+OK DEFINE id=b2 kind=ellipse x=200 y=20 w=120 h=80 style=solid total=2
+OK DEFINE id=c3 kind=text x=380 y=20 w=120 h=80 style=solid total=3
+OK LINK from=a1 to=b2 label=flow edges=1
+OK LINK from=a1 to=c3 label=ref edges=2
+OK LINK from=a1 to=b2 label=ref edges=3
+OK LINK from=b2 to=c3 label=flow edges=4
+ERR BAD_ARG
+ERR DUP_EDGE
+ERR NOT_FOUND
+OK INSPECT id=a1 kind=rect x=20 y=20 w=120 h=80 style=solid area=9600 rev=7
+EDGE to=b2 label=flow
+EDGE to=b2 label=ref
+EDGE to=c3 label=ref
+OK INSPECT id=b2 kind=ellipse x=200 y=20 w=120 h=80 style=solid area=9600 rev=7
+EDGE to=c3 label=flow
+OK REPORT elements=3 edges=4 rev=7 area=28800 meanw=120 medianw=120 p90w=120 outliers=0 density_bp=288
+KIND kind=rect count=1 area=9600
+KIND kind=ellipse count=1 area=9600
+KIND kind=text count=1 area=9600

@@ -1,0 +1,12 @@
+CREATE id=aur name=Aurora category=cool layout=row
+ADD id=aur hex=00AAFF role=base note=sky
+ADD id=aur hex=7733CC role=accent note=dusk
+ADD id=aur hex=CCEEFF role=neutral note=mist
+CREATE id=moss name=Moss category=neutral layout=mosaic
+ADD id=moss hex=335533 role=base note=leaf
+REORDER id=aur from=3 to=1
+UPDATE id=aur idx=2 field=note value=night
+ROLLBACK id=aur steps=2
+REPORT mode=filter category=cool sort=name limit=3
+REPORT mode=detail id=aur
+QUIT

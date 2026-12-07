@@ -1,0 +1,13 @@
+REGISTER id=q1 group=q value=1 weight=1
+REGISTER id=q2 group=q value=2 weight=2
+UPDATE id=q1 value=10 weight=3
+REMOVE id=q2
+REGISTER id=q3 group=q value=30
+ROLLBACK n=1
+FILTER order=id_asc
+ROLLBACK n=2
+FILTER order=id_asc
+REPORT
+ROLLBACK n=2
+REPORT
+EXIT

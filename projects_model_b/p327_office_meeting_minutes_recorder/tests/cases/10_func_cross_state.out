@@ -1,0 +1,16 @@
+OK REGISTER id=a1 version=1
+OK REGISTER id=a2 version=1
+OK UPDATE id=a1 version=2
+OK FILTER count=2
+ROW id=a1 title=Plan dept=Ops owner=ann date=20240114 duration=75 attendees=7 actions=5 decisions=1 status=draft version=2 score=34047
+ROW id=a2 title=Audit dept=Fin owner=bo date=20240115 duration=65 attendees=4 actions=6 decisions=3 status=draft version=1 score=51578
+OK REMOVE id=a2
+OK REPORT count=1 total_duration=75 avg_duration=75 median_duration=75 p90_duration=75 actions=5 decisions=1 avg_score=34047
+TOP id=a1 score=34047
+OK LEADERBOARD metric=density count=1
+RANK rank=1 id=a1 value=666
+OK ROLLBACK id=a2 version=1
+OK UPDATE id=a2 version=2
+OK FILTER count=1
+ROW id=a2 title=Audit dept=Fin owner=bo date=20240115 duration=65 attendees=4 actions=6 decisions=3 status=held version=2 score=51578
+OK INSPECT id=a2 title=Audit dept=Fin owner=bo date=20240115 duration=65 attendees=4 actions=6 decisions=3 status=held version=2 journal=2

@@ -1,0 +1,25 @@
+REGISTER id=rain name=Rainfall group=X
+REGISTER id=crop name=CropYield group=Y
+REGISTER id=wind name=WindSpeed group=Z
+APPEND id=rain value=4
+APPEND id=rain value=7
+APPEND id=rain value=9
+APPEND id=rain value=12
+APPEND id=rain value=15
+APPEND id=crop value=32
+APPEND id=crop value=39
+APPEND id=crop value=45
+APPEND id=crop value=52
+APPEND id=crop value=59
+APPEND id=wind value=15
+APPEND id=wind value=12
+APPEND id=wind value=9
+APPEND id=wind value=8
+APPEND id=wind value=6
+CORRELATE a=rain b=crop method=pearson
+CORRELATE a=rain b=wind method=spearman
+RANK anchor=rain method=pearson top=2
+UPDATE id=rain index=2 value=13
+ROLLBACK steps=2
+REPORT id=rain
+QUIT

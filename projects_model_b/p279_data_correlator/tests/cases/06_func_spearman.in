@@ -1,0 +1,25 @@
+REGISTER id=x name=RanksX group=X
+REGISTER id=y name=RanksY group=Y
+REGISTER id=z name=RanksZ group=Z
+APPEND id=x value=1
+APPEND id=x value=2
+APPEND id=x value=2
+APPEND id=x value=3
+APPEND id=x value=5
+APPEND id=x value=7
+APPEND id=y value=7
+APPEND id=y value=5
+APPEND id=y value=5
+APPEND id=y value=3
+APPEND id=y value=2
+APPEND id=y value=1
+APPEND id=z value=2
+APPEND id=z value=2
+APPEND id=z value=4
+APPEND id=z value=4
+APPEND id=z value=6
+APPEND id=z value=8
+CORRELATE a=x b=y method=spearman
+CORRELATE a=x b=z method=spearman
+CORRELATE a=z b=y method=pearson
+RANK anchor=x method=spearman top=2

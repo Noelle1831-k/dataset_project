@@ -1,0 +1,12 @@
+ADD id=noequals title category=science pages=100 rating=6000 minutes=15
+ADD id=bad title=Bad category=science pages=100 rating=6000 minutes=
+ADD id=dup title=A id=dup title=B category=science pages=1 rating=1 minutes=1
+ADD id=bad title=Bad category=science pages=100 rating=6000 minutes=15 extra=1
+ADD id=bad title=Bad category=science pages=100 rating=6000
+FILTER min_rating=abc
+FILTER min_rating=9000 max_rating=1000
+ROLLBACK extra
+NOPE
+ADD id=ok1 title=Recovered category=science pages=120 rating=5000 minutes=18
+REPORT
+EXIT

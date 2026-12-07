@@ -1,0 +1,16 @@
+DEFINE ok=1 id=R1 version=1
+DEFINE ok=1 id=R2 version=2
+DEFINE ok=1 id=R3 version=3
+REMOVE ok=1 id=R2 version=4
+TRACK id=R1 key=C mode=major len=2 tension=1 complexity=500 density=10000 chords=C:maj,F:maj
+TRACK id=R3 key=G mode=major len=2 tension=3 complexity=1500 density=10000 chords=G:7,C:maj
+RESULT count=2
+ERR NOT_FOUND
+RESULT count=0
+REMOVE ok=1 id=R1 version=5
+REPORT tracks=1 chords=2 major=1 minor=0
+LENGTH mean=2 median=2 min=2 max=2
+TENSION mean=3 median=3 min=3 max=3
+COMPLEXITY mean=1500 median=1500 min=1500 max=1500
+QUALITY maj=1 min=0 dim=0 aug=0 7=1 maj7=0 min7=0
+TOP 1 id=R3 complexity=1500

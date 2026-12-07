@@ -1,0 +1,18 @@
+REGISTER id=one name=One group=X
+REGISTER id=two name=Two group=Y
+APPEND id=one value=1
+APPEND id=one value=2
+APPEND id=one value=3
+APPEND id=one value=4
+APPEND id=two value=4
+APPEND id=two value=3
+APPEND id=two value=2
+APPEND id=two value=1
+REMOVE id=two
+APPEND id=one value=99
+ROLLBACK steps=3
+REPORT id=two
+REPORT id=one
+ROLLBACK
+ROLLBACK steps=8
+REPORT id=one

@@ -1,0 +1,11 @@
+REGISTER id=empty name=Empty group=X
+REPORT id=empty
+CORRELATE a=empty b=missing method=pearson
+RANK anchor=empty method=pearson top=3
+ROLLBACK
+CORRELATE a=empty b=empty method=spearman
+REGISTER id=short name=Short group=Y
+APPEND id=short value=1
+APPEND id=short value=2
+CORRELATE a=empty b=short method=pearson
+REPORT id=short

@@ -1,0 +1,41 @@
+OK REGISTER id=anchor n=0 rev=1
+OK REGISTER id=t1 n=0 rev=2
+OK REGISTER id=t2 n=0 rev=3
+OK REGISTER id=t3 n=0 rev=4
+OK REGISTER id=t4 n=0 rev=5
+OK APPEND id=anchor n=1 sum=1
+OK APPEND id=anchor n=2 sum=3
+OK APPEND id=anchor n=3 sum=6
+OK APPEND id=anchor n=4 sum=10
+OK APPEND id=anchor n=5 sum=15
+OK APPEND id=t1 n=1 sum=10
+OK APPEND id=t1 n=2 sum=19
+OK APPEND id=t1 n=3 sum=27
+OK APPEND id=t1 n=4 sum=34
+OK APPEND id=t1 n=5 sum=40
+OK APPEND id=t2 n=1 sum=6
+OK APPEND id=t2 n=2 sum=13
+OK APPEND id=t2 n=3 sum=21
+OK APPEND id=t2 n=4 sum=30
+OK APPEND id=t2 n=5 sum=40
+OK APPEND id=t3 n=1 sum=2
+OK APPEND id=t3 n=2 sum=6
+OK APPEND id=t3 n=3 sum=12
+OK APPEND id=t3 n=4 sum=20
+OK APPEND id=t3 n=5 sum=30
+OK APPEND id=t4 n=1 sum=9
+OK APPEND id=t4 n=2 sum=16
+OK APPEND id=t4 n=3 sum=21
+OK APPEND id=t4 n=4 sum=24
+OK APPEND id=t4 n=5 sum=25
+OK RANK anchor=anchor method=pearson count=3
+1 id=t2 coeff=10000 strength=strong
+2 id=t3 coeff=10000 strength=strong
+3 id=t1 coeff=-10000 strength=strong
+OK RANK anchor=anchor method=pearson count=2
+1 id=t2 coeff=10000 strength=strong
+2 id=t1 coeff=-10000 strength=strong
+OK RANK anchor=anchor method=spearman count=2
+1 id=t3 coeff=10000 strength=strong
+2 id=t4 coeff=-10000 strength=strong
+OK REPORT id=t1 name=TieOne group=X n=5 sum=40 min=6 max=10 mean_bp=80000 median_bp=80000 p25_bp=70000 p75_bp=90000

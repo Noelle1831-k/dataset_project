@@ -1,0 +1,13 @@
+DEFINE ex=arm_raise condition=shoulder level=2 reps=10 hold=3 impact=25
+DEFINE ex=step_up condition=ortho level=4 reps=12 hold=0 impact=65
+ENROLL patient=maya ex=arm_raise days=30 goal=10
+ENROLL patient=noah ex=step_up days=14 goal=15
+LOG patient=maya ex=arm_raise reps=10 pain=2 adherence=95
+LOG patient=maya ex=arm_raise reps=8 pain=4 adherence=80
+LOG patient=noah ex=step_up reps=12 pain=5 adherence=75
+FILTER condition=shoulder sort=id
+REPORT scope=patient patient=maya
+REPORT scope=leaderboard k=4
+ROLLBACK steps=1
+REPORT scope=patient patient=maya
+EXIT

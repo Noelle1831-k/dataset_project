@@ -1,0 +1,23 @@
+REGISTER id=p name=Positive group=X
+REGISTER id=q name=Negative group=Y
+REGISTER id=r name=Flatish group=Z
+APPEND id=p value=-8
+APPEND id=p value=-4
+APPEND id=p value=0
+APPEND id=p value=4
+APPEND id=p value=8
+APPEND id=q value=9
+APPEND id=q value=5
+APPEND id=q value=1
+APPEND id=q value=-3
+APPEND id=q value=-7
+APPEND id=r value=2
+APPEND id=r value=-2
+APPEND id=r value=3
+APPEND id=r value=-1
+APPEND id=r value=4
+CORRELATE a=p b=q method=pearson
+CORRELATE a=p b=p method=pearson
+CORRELATE a=p b=r method=pearson
+ROLLBACK steps=1
+CORRELATE a=p b=q method=pearson

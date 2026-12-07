@@ -1,0 +1,22 @@
+OK DEFINE id=t_min kind=rect x=0 y=0 w=1 h=1 style=solid total=1
+OK DEFINE id=t_max kind=rect x=0 y=0 w=1000 h=1000 style=solid total=2
+OK DEFINE id=t_sc kind=rect x=100 y=100 w=100 h=60 style=solid total=3
+OK UPDATE id=t_min x=0 y=0 w=1 h=1 style=solid rev=4
+OK UPDATE id=t_sc x=100 y=100 w=400 h=240 style=solid rev=5
+OK UPDATE id=t_sc x=100 y=100 w=4 h=2 style=solid rev=6
+OK UPDATE id=t_sc x=100 y=100 w=3 h=1 style=solid rev=7
+OK UPDATE id=t_sc x=100 y=100 w=3 h=1 style=solid rev=8
+OK FILTER matched=1 shown=1
+ROW id=t_min kind=rect x=0 y=0 w=1 h=1 style=solid area=1
+OK FILTER matched=1 shown=1
+ROW id=t_max kind=rect x=0 y=0 w=1000 h=1000 style=solid area=1000000
+ERR BAD_ARG
+OK FILTER matched=3 shown=1
+ROW id=t_max kind=rect x=0 y=0 w=1000 h=1000 style=solid area=1000000
+OK FILTER matched=3 shown=2
+ROW id=t_max kind=rect x=0 y=0 w=1000 h=1000 style=solid area=1000000
+ROW id=t_sc kind=rect x=100 y=100 w=3 h=1 style=solid area=3
+OK FILTER matched=1 shown=1
+ROW id=t_min kind=rect x=0 y=0 w=1 h=1 style=solid area=1
+OK REPORT elements=3 edges=0 rev=8 area=1000004 meanw=334 medianw=3 p90w=1000 outliers=1 density_bp=10000
+KIND kind=rect count=3 area=1000004

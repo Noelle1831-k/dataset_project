@@ -1,0 +1,26 @@
+OK REGISTER id=flat n=0 rev=1
+OK REGISTER id=ext n=0 rev=2
+OK REGISTER id=rev n=0 rev=3
+OK APPEND id=flat n=1 sum=7
+OK APPEND id=flat n=2 sum=14
+OK APPEND id=flat n=3 sum=21
+OK APPEND id=flat n=4 sum=28
+OK APPEND id=ext n=1 sum=-1000
+OK APPEND id=ext n=2 sum=0
+OK APPEND id=ext n=3 sum=-1000
+OK APPEND id=ext n=4 sum=0
+OK APPEND id=ext n=5 sum=-1000
+OK APPEND id=rev n=1 sum=1000
+OK APPEND id=rev n=2 sum=0
+OK APPEND id=rev n=3 sum=1000
+OK APPEND id=rev n=4 sum=2000
+OK APPEND id=rev n=5 sum=1000
+ERR ZERO_VAR
+ERR ZERO_VAR
+OK CORRELATE a=ext b=rev method=pearson n=5 coeff=-1667 strength=weak direction=negative
+OK REPORT id=ext name=Extreme group=Y n=5 sum=-1000 min=-1000 max=1000 mean_bp=-2000000 median_bp=-10000000 p25_bp=-10000000 p75_bp=10000000
+ERR VALUE
+ERR VALUE
+OK UPDATE id=rev index=4 value=-1000 n=5
+ERR INDEX
+OK CORRELATE a=ext b=rev method=pearson n=5 coeff=-1667 strength=weak direction=negative

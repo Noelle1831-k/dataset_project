@@ -1,0 +1,20 @@
+DEFINE id=d1 kind=rect x=10 y=10 w=100 h=100
+DEFINE id=d1 kind=ellipse x=10 y=10 w=100 h=100
+INSPECT id=missing
+LINK from=d1 to=missing
+LINK from=d1 to=d1
+ROLLBACK n=1
+ROLLBACK n=1
+DEFINE id=d2 kind=icon x=900 y=900 w=20 h=20
+UPDATE id=d2 scale=40000
+UPDATE id=d2 dx=-2000 dy=-2000
+LINK from=d1 to=d2 label=flow
+LINK from=d1 to=d2 label=flow
+REPORT
+INSPECT id=d2
+ROLLBACK n=2
+REPORT
+DEFINE id=d1 kind=rect x=5 y=5 w=10 h=10
+DEFINE id=d3 kind=image x=0 y=0 w=1000 h=1000
+FILTER sort=area order=desc top=1
+ROLLBACK n=1

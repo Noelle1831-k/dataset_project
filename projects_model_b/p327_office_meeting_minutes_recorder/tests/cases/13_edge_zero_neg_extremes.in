@@ -1,0 +1,13 @@
+register id=z1 title=Zero dept=Ops date=20000229 duration=10 attendees=1 actions=0 decisions=0 owner=na
+REGISTER id=z2 title=Neg dept=Ops date=20240101 duration=-1 attendees=1
+REGISTER id=z3 title=ZeroDur dept=Ops date=20240101 duration=0 attendees=1
+REGISTER id=z4 title=NegAct dept=Ops date=20240101 duration=10 attendees=1 actions=-1
+REGISTER id=z5 title=Old dept=Ops date=19991231 duration=10 attendees=1
+REGISTER id=z6 title=Huge dept=Ops date=20240101 duration=99999999999999999999 attendees=1
+FILTER date_from=20991231 date_to=20000101
+FILTER min_duration=10 max_duration=1
+ROLLBACK id=z1 steps=0
+ROLLBACK id=z1 steps=11
+UPDATE id=z1 actions=0 decisions=0
+FILTER id=z1
+EXIT

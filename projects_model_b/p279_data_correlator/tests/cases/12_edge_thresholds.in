@@ -1,0 +1,61 @@
+REGISTER id=lin name=Linear group=X
+REGISTER id=up name=Upward group=Y
+REGISTER id=down name=Downward group=Z
+REGISTER id=near3 name=NearThree group=X
+REGISTER id=near7 name=NearSeven group=Y
+APPEND id=lin value=1
+APPEND id=lin value=2
+APPEND id=lin value=3
+APPEND id=lin value=4
+APPEND id=lin value=5
+APPEND id=lin value=6
+APPEND id=lin value=7
+APPEND id=lin value=8
+APPEND id=lin value=9
+APPEND id=lin value=10
+APPEND id=up value=2
+APPEND id=up value=4
+APPEND id=up value=6
+APPEND id=up value=8
+APPEND id=up value=10
+APPEND id=up value=12
+APPEND id=up value=14
+APPEND id=up value=16
+APPEND id=up value=18
+APPEND id=up value=20
+APPEND id=down value=20
+APPEND id=down value=18
+APPEND id=down value=16
+APPEND id=down value=14
+APPEND id=down value=12
+APPEND id=down value=10
+APPEND id=down value=8
+APPEND id=down value=6
+APPEND id=down value=4
+APPEND id=down value=2
+APPEND id=near3 value=1
+APPEND id=near3 value=10
+APPEND id=near3 value=2
+APPEND id=near3 value=9
+APPEND id=near3 value=3
+APPEND id=near3 value=8
+APPEND id=near3 value=4
+APPEND id=near3 value=7
+APPEND id=near3 value=5
+APPEND id=near3 value=6
+APPEND id=near7 value=1
+APPEND id=near7 value=2
+APPEND id=near7 value=9
+APPEND id=near7 value=3
+APPEND id=near7 value=8
+APPEND id=near7 value=4
+APPEND id=near7 value=7
+APPEND id=near7 value=5
+APPEND id=near7 value=6
+APPEND id=near7 value=10
+CORRELATE a=lin b=up method=pearson
+CORRELATE a=lin b=down method=pearson
+CORRELATE a=lin b=near3 method=pearson
+CORRELATE a=lin b=near7 method=spearman
+CORRELATE a=lin b=up method=spearman
+RANK anchor=lin method=pearson top=4

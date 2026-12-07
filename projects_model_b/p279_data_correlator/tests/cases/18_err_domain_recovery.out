@@ -1,0 +1,15 @@
+OK REGISTER id=d n=0 rev=1
+ERR NOT_FOUND
+ERR INDEX
+OK ROLLBACK steps=1 applied=1 rev=0
+OK REGISTER id=d n=0 rev=1
+OK APPEND id=d n=1 sum=1
+OK APPEND id=d n=2 sum=3
+OK APPEND id=d n=3 sum=6
+ERR NOT_FOUND
+OK REMOVE id=d rev=5
+OK ROLLBACK steps=2 applied=2 rev=3
+OK REPORT id=d name=Dupe group=Y n=2 sum=3 min=1 max=2 mean_bp=15000 median_bp=15000 p25_bp=10000 p75_bp=20000
+ERR SELF
+ERR EMPTY
+OK REPORT id=d name=Dupe group=Y n=2 sum=3 min=1 max=2 mean_bp=15000 median_bp=15000 p25_bp=10000 p75_bp=20000

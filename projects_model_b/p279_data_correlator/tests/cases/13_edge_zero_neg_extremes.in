@@ -1,0 +1,26 @@
+REGISTER id=flat name=Flat group=X
+REGISTER id=ext name=Extreme group=Y
+REGISTER id=rev name=Reverse group=Z
+APPEND id=flat value=7
+APPEND id=flat value=7
+APPEND id=flat value=7
+APPEND id=flat value=7
+APPEND id=ext value=-1000
+APPEND id=ext value=1000
+APPEND id=ext value=-1000
+APPEND id=ext value=1000
+APPEND id=ext value=-1000
+APPEND id=rev value=1000
+APPEND id=rev value=-1000
+APPEND id=rev value=1000
+APPEND id=rev value=1000
+APPEND id=rev value=-1000
+CORRELATE a=flat b=ext method=pearson
+CORRELATE a=flat b=ext method=spearman
+CORRELATE a=ext b=rev method=pearson
+REPORT id=ext
+APPEND id=flat value=1001
+APPEND id=flat value=-1001
+UPDATE id=rev index=4 value=-1000
+UPDATE id=rev index=5 value=0
+CORRELATE a=ext b=rev method=pearson

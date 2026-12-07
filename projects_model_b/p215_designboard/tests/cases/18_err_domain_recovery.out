@@ -1,0 +1,23 @@
+OK DEFINE id=d1 kind=rect x=10 y=10 w=100 h=100 style=solid total=1
+ERR DUP_ID
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR BAD_ARG
+OK ROLLBACK undone=1 rev=0 elements=0
+ERR EMPTY
+OK DEFINE id=d2 kind=icon x=900 y=900 w=20 h=20 style=solid total=1
+OK UPDATE id=d2 x=900 y=900 w=80 h=80 style=solid rev=2
+OK UPDATE id=d2 x=0 y=0 w=80 h=80 style=solid rev=3
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REPORT elements=1 edges=0 rev=3 area=6400 meanw=80 medianw=80 p90w=80 outliers=0 density_bp=64
+KIND kind=icon count=1 area=6400
+OK INSPECT id=d2 kind=icon x=0 y=0 w=80 h=80 style=solid area=6400 rev=3
+OK ROLLBACK undone=2 rev=1 elements=1
+OK REPORT elements=1 edges=0 rev=1 area=400 meanw=20 medianw=20 p90w=20 outliers=0 density_bp=4
+KIND kind=icon count=1 area=400
+OK DEFINE id=d1 kind=rect x=5 y=5 w=10 h=10 style=solid total=2
+OK DEFINE id=d3 kind=image x=0 y=0 w=1000 h=1000 style=solid total=3
+OK FILTER matched=3 shown=1
+ROW id=d3 kind=image x=0 y=0 w=1000 h=1000 style=solid area=1000000
+OK ROLLBACK undone=1 rev=2 elements=2

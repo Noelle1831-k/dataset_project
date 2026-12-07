@@ -1,0 +1,16 @@
+DEFINE ex=dup condition=ortho level=1 reps=5 hold=0 impact=5
+DEFINE ex=dup condition=ortho level=2 reps=5 hold=0 impact=5
+ENROLL patient=x ex=missing days=5 goal=5
+ENROLL patient=x ex=dup days=5 goal=5
+ENROLL patient=x ex=dup days=5 goal=5
+ROLLBACK steps=1
+LOG patient=none ex=dup reps=5 pain=1 adherence=90
+LOG patient=x ex=wrong reps=5 pain=1 adherence=90
+LOG patient=x ex=dup reps=-5 pain=1 adherence=90
+REPORT scope=person patient=x
+REPORT scope=patient patient=none
+ROLLBACK steps=9
+LOG patient=x ex=dup reps=5 pain=1 adherence=90
+REPORT scope=patient patient=x
+REPORT scope=leaderboard k=1
+QUIT

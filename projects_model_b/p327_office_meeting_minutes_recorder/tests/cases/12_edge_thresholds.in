@@ -1,0 +1,14 @@
+REGISTER id=t0 title=Tiny dept=Ops date=20000101 duration=1 attendees=1 owner=x actions=0 decisions=0
+REGISTER id=t1 title=Huge dept=Fin date=20991231 duration=1440 attendees=500 owner=y actions=100000 decisions=100000
+REGISTER id=t2 title=Leap dept=Ops date=20000229 duration=60 attendees=5 owner=x actions=1 decisions=0
+REGISTER id=t3 title=Bad dept=Ops date=20000230 duration=1 attendees=1
+FILTER min_duration=1 max_duration=1
+FILTER min_duration=1440 max_duration=1440
+FILTER min_actions=100000
+FILTER date_from=20000101 date_to=20000101
+LEADERBOARD metric=score k=1
+LEADERBOARD metric=score k=20
+UPDATE id=t0 duration=2
+ROLLBACK id=t0
+UPDATE id=t0 duration=1441
+EXIT

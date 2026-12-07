@@ -1,0 +1,39 @@
+OK REGISTER id=base n=0 rev=1
+OK REGISTER id=left n=0 rev=2
+OK REGISTER id=right n=0 rev=3
+OK APPEND id=base n=1 sum=1
+OK APPEND id=base n=2 sum=4
+OK APPEND id=base n=3 sum=9
+OK APPEND id=base n=4 sum=16
+OK APPEND id=base n=5 sum=25
+OK APPEND id=base n=6 sum=36
+OK APPEND id=left n=1 sum=2
+OK APPEND id=left n=2 sum=8
+OK APPEND id=left n=3 sum=18
+OK APPEND id=left n=4 sum=32
+OK APPEND id=left n=5 sum=50
+OK APPEND id=left n=6 sum=72
+OK APPEND id=right n=1 sum=11
+OK APPEND id=right n=2 sum=20
+OK APPEND id=right n=3 sum=27
+OK APPEND id=right n=4 sum=32
+OK APPEND id=right n=5 sum=35
+OK APPEND id=right n=6 sum=36
+OK CORRELATE a=base b=left method=pearson n=6 coeff=10000 strength=strong direction=positive
+OK UPDATE id=right index=0 value=1 n=6
+OK CORRELATE a=base b=right method=spearman n=6 coeff=-2714 strength=weak direction=negative
+OK REGISTER id=extra n=0 rev=23
+OK APPEND id=extra n=1 sum=0
+OK APPEND id=extra n=2 sum=2
+OK APPEND id=extra n=3 sum=6
+OK APPEND id=extra n=4 sum=12
+OK APPEND id=extra n=5 sum=20
+OK APPEND id=extra n=6 sum=30
+OK RANK anchor=base method=pearson count=2
+1 id=extra coeff=10000 strength=strong
+2 id=left coeff=10000 strength=strong
+OK ROLLBACK steps=1 applied=1 rev=28
+OK RANK anchor=base method=pearson count=2
+1 id=extra coeff=10000 strength=strong
+2 id=left coeff=10000 strength=strong
+OK REPORT id=extra name=Extra group=Y n=5 sum=20 min=0 max=8 mean_bp=40000 median_bp=40000 p25_bp=20000 p75_bp=60000

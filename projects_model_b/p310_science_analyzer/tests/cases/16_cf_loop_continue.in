@@ -1,0 +1,12 @@
+
+REGISTER id=f1 group=f value=1
+UPDATE id=f1 nope=2
+REGISTER id=f2 group=f value=100 weight=100
+UPDATE id=f1 weight=4
+
+FILTER group=f min=0 max=100 order=score_desc
+ROLLBACK n=0
+ROLLBACK n=999
+UPDATE id=f2 value=-2
+REPORT group=f
+EXIT

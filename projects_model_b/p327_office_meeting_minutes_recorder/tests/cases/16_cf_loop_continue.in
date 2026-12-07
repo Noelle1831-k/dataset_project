@@ -1,0 +1,14 @@
+
+BADCOMMAND x=1
+REGISTER id=c1 title=LoopOne dept=Ops date=20240122 duration=30 attendees=2 owner=ann actions=1 decisions=0
+
+UPDATE id=c1 status=held
+FILTER status=draft
+UPDATE id=missing actions=2
+REGISTER id=c2 title=LoopTwo dept=Fin date=20240123 duration=20 attendees=3 owner=bo actions=1 decisions=1
+FILTER dept=Fin
+
+ROLLBACK id=c1
+INSPECT id=c1
+REPORT
+EXIT

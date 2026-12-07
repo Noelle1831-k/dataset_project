@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p358_photo_collage_frame_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one framed photo, place it, query and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-photo collage with frame/rotation updates."
+    },
+    {
+      "id": "03_func_register_none",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_none.in",
+      "out_file": "cases/03_func_register_none.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and place a NONE frame."
+    },
+    {
+      "id": "03_func_register_oak",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_oak.in",
+      "out_file": "cases/03_func_register_oak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and place a OAK frame."
+    },
+    {
+      "id": "03_func_register_gold",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_gold.in",
+      "out_file": "cases/03_func_register_gold.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and place a GOLD frame."
+    },
+    {
+      "id": "03_func_register_film",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_film.in",
+      "out_file": "cases/03_func_register_film.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and place a FILM frame."
+    },
+    {
+      "id": "03_func_register_linen",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_linen.in",
+      "out_file": "cases/03_func_register_linen.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and place a LINEN frame."
+    },
+    {
+      "id": "04_func_update_paths",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_paths.in",
+      "out_file": "cases/04_func_update_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Atomic updates of every mutable field."
+    },
+    {
+      "id": "05_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_ranges.in",
+      "out_file": "cases/05_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combined range, frame and placement predicates."
+    },
+    {
+      "id": "06_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_sort_ties.in",
+      "out_file": "cases/06_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stable ties, descending primary keys and limit."
+    },
+    {
+      "id": "07_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_metrics.in",
+      "out_file": "cases/07_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, p90, outliers and top area."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback lengths and continuation."
+    },
+    {
+      "id": "09_func_remove_recovery",
+      "tag": "functional",
+      "in_file": "cases/09_func_remove_recovery.in",
+      "out_file": "cases/09_func_remove_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal, re-registration and missing id recovery."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved registers, placements, updates, filters and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty command stream plus empty-state queries."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact scale, coordinate, layer and outlier boundaries."
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative origins, clipping, 4000px sources and rotations."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-object persistence and duplicate sort keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits remaining commands and errors."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continues, guard clauses and QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed arity, integer, frame, field and command tokens."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands over registered and placed items."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create/place/update/filter/rollback/remove churn cycles."
+    }
+  ]
+}

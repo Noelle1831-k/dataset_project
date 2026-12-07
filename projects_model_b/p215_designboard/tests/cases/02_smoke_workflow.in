@@ -1,0 +1,12 @@
+DEFINE id=frame kind=rect x=10 y=10 w=320 h=200 style=outline
+DEFINE id=title kind=text x=30 y=30 w=180 h=40 style=solid note=draft
+DEFINE id=pic kind=image x=420 y=260 w=240 h=180 style=dashed
+UPDATE id=title dy=8 scale=15000
+LINK from=frame to=title label=group
+LINK from=frame to=pic label=ref
+FILTER sort=area order=desc
+REPORT
+UPDATE id=pic note=final
+ROLLBACK n=1
+INSPECT id=pic
+QUIT

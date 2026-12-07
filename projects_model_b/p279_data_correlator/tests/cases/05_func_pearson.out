@@ -1,0 +1,23 @@
+OK REGISTER id=p n=0 rev=1
+OK REGISTER id=q n=0 rev=2
+OK REGISTER id=r n=0 rev=3
+OK APPEND id=p n=1 sum=-8
+OK APPEND id=p n=2 sum=-12
+OK APPEND id=p n=3 sum=-12
+OK APPEND id=p n=4 sum=-8
+OK APPEND id=p n=5 sum=0
+OK APPEND id=q n=1 sum=9
+OK APPEND id=q n=2 sum=14
+OK APPEND id=q n=3 sum=15
+OK APPEND id=q n=4 sum=12
+OK APPEND id=q n=5 sum=5
+OK APPEND id=r n=1 sum=2
+OK APPEND id=r n=2 sum=0
+OK APPEND id=r n=3 sum=3
+OK APPEND id=r n=4 sum=2
+OK APPEND id=r n=5 sum=6
+OK CORRELATE a=p b=q method=pearson n=5 coeff=-10000 strength=strong direction=negative
+ERR SELF
+OK CORRELATE a=p b=r method=pearson n=5 coeff=3054 strength=moderate direction=positive
+OK ROLLBACK steps=1 applied=1 rev=17
+OK CORRELATE a=p b=q method=pearson n=5 coeff=-10000 strength=strong direction=negative

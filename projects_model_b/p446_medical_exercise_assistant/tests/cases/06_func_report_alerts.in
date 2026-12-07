@@ -1,0 +1,11 @@
+DEFINE ex=raise condition=shoulder level=2 reps=20 hold=4 impact=25
+DEFINE ex=walk condition=cardio level=1 reps=10 hold=0 impact=20
+ENROLL patient=risk ex=raise days=21 goal=20
+LOG patient=risk ex=raise reps=5 pain=8 adherence=40
+LOG patient=risk ex=raise reps=4 pain=9 adherence=50
+REPORT scope=patient patient=risk
+ENROLL patient=well ex=walk days=21 goal=10
+LOG patient=well ex=walk reps=10 pain=1 adherence=95
+LOG patient=well ex=walk reps=11 pain=0 adherence=100
+REPORT scope=patient patient=well
+REPORT scope=leaderboard k=2

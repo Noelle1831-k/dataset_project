@@ -1,0 +1,17 @@
+DEFINE id=r1 kind=rect x=10 y=10 w=100 h=100
+DEFINE id=r2 kind=ellipse x=150 y=10 w=100 h=100
+DEFINE id=r3 kind=text x=300 y=10 w=100 h=100
+LINK from=r1 to=r2 label=flow
+UPDATE id=r2 scale=20000
+REPORT
+ROLLBACK n=1
+REPORT
+ROLLBACK n=2
+REPORT
+INSPECT id=r1
+DEFINE id=r4 kind=icon x=500 y=10 w=32 h=32
+UPDATE id=r4 dy=40
+ROLLBACK n=5
+REPORT
+ROLLBACK n=1
+REPORT

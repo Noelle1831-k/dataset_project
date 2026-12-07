@@ -1,0 +1,25 @@
+OK DEFINE id=r1 kind=rect x=10 y=10 w=100 h=100 style=solid total=1
+OK DEFINE id=r2 kind=ellipse x=150 y=10 w=100 h=100 style=solid total=2
+OK DEFINE id=r3 kind=text x=300 y=10 w=100 h=100 style=solid total=3
+OK LINK from=r1 to=r2 label=flow edges=1
+OK UPDATE id=r2 x=150 y=10 w=200 h=200 style=solid rev=5
+OK REPORT elements=3 edges=1 rev=5 area=60000 meanw=133 medianw=100 p90w=200 outliers=1 density_bp=600
+KIND kind=rect count=1 area=10000
+KIND kind=ellipse count=1 area=40000
+KIND kind=text count=1 area=10000
+OK ROLLBACK undone=1 rev=4 elements=3
+OK REPORT elements=3 edges=1 rev=4 area=30000 meanw=100 medianw=100 p90w=100 outliers=0 density_bp=300
+KIND kind=rect count=1 area=10000
+KIND kind=ellipse count=1 area=10000
+KIND kind=text count=1 area=10000
+OK ROLLBACK undone=2 rev=2 elements=2
+OK REPORT elements=2 edges=0 rev=2 area=20000 meanw=100 medianw=100 p90w=100 outliers=0 density_bp=200
+KIND kind=rect count=1 area=10000
+KIND kind=ellipse count=1 area=10000
+OK INSPECT id=r1 kind=rect x=10 y=10 w=100 h=100 style=solid area=10000 rev=2
+OK DEFINE id=r4 kind=icon x=500 y=10 w=32 h=32 style=solid total=3
+OK UPDATE id=r4 x=500 y=50 w=32 h=32 style=solid rev=4
+OK ROLLBACK undone=4 rev=0 elements=0
+OK REPORT elements=0 edges=0 rev=0 area=0 meanw=0 medianw=0 p90w=0 outliers=0 density_bp=0
+ERR EMPTY
+OK REPORT elements=0 edges=0 rev=0 area=0 meanw=0 medianw=0 p90w=0 outliers=0 density_bp=0

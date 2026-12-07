@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p463_quickstudy",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "add two summaries, list them, aggregate the catalog"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "update, rank, roll back and scope a report"
+    },
+    {
+      "id": "03_func_catalog_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_catalog_crud.in",
+      "out_file": "cases/03_func_catalog_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, read, update, delete including a repeated remove"
+    },
+    {
+      "id": "04_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_fields.in",
+      "out_file": "cases/04_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "patch every mutable field and reject invalid updates"
+    },
+    {
+      "id": "05_func_remove_dup_notfound",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_dup_notfound.in",
+      "out_file": "cases/05_func_remove_dup_notfound.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate registration, removal, and undo of removal"
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three-deep journal unwinds the newest mutation first"
+    },
+    {
+      "id": "07_func_filter_term",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_term.in",
+      "out_file": "cases/07_func_filter_term.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "case-insensitive title substring filters with extra predicates"
+    },
+    {
+      "id": "08_func_filter_ranges_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_ranges_ties.in",
+      "out_file": "cases/08_func_filter_ranges_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive ranges plus rating/minutes/id tie-break ordering"
+    },
+    {
+      "id": "09_func_leaderboard_topk",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_topk.in",
+      "out_file": "cases/09_func_leaderboard_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-K truncation, oversized K, category scope and invalid K"
+    },
+    {
+      "id": "10_func_report_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_median.in",
+      "out_file": "cases/10_func_report_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "floor mean and lower-central median across even and odd sizes"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty catalog queries, empty journal and missing identifiers"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact page, rating, minutes and K boundaries with off-by-one rejects"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero rating accepted while negatives, signs and overflow are rejected"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-record median and identical-rating tie resolution"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines skipped and EXIT stops before trailing commands"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guarded dispatch continues past errors and QUIT breaks the loop"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed tokens, duplicates, unknown keys and recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors precede valid recovery and journal state stays coherent"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ mixed mutations, scans, rankings and rollbacks"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "460 interleaved create, update, remove, undo and query cycles"
+    }
+  ]
+}

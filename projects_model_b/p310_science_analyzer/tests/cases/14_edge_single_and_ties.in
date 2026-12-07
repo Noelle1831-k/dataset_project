@@ -1,0 +1,12 @@
+REGISTER id=t1 group=tie value=6 weight=2
+REGISTER id=t2 group=tie value=4 weight=3
+REGISTER id=t3 group=tie value=12 weight=1
+REPORT group=tie
+LEADERBOARD top=3 metric=score
+FILTER group=tie order=score_desc limit=2
+REMOVE id=t1
+FILTER group=tie order=value_desc
+REMOVE id=t2
+REMOVE id=t3
+REPORT group=tie
+EXIT

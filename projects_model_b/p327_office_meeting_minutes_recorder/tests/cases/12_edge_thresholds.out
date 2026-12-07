@@ -1,0 +1,20 @@
+OK REGISTER id=t0 version=1
+OK REGISTER id=t1 version=1
+OK REGISTER id=t2 version=1
+ERR RANGE
+OK FILTER count=1
+ROW id=t0 title=Tiny dept=Ops owner=x date=20000101 duration=1 attendees=1 actions=0 decisions=0 status=draft version=1 score=806
+OK FILTER count=1
+ROW id=t1 title=Huge dept=Fin owner=y date=20991231 duration=1440 attendees=500 actions=100000 decisions=100000 status=draft version=1 score=68035714
+ERR RANGE
+OK FILTER count=1
+ROW id=t0 title=Tiny dept=Ops owner=x date=20000101 duration=1 attendees=1 actions=0 decisions=0 status=draft version=1 score=806
+OK LEADERBOARD metric=score count=1
+RANK rank=1 id=t1 value=68035714
+OK LEADERBOARD metric=score count=3
+RANK rank=1 id=t1 value=68035714
+RANK rank=2 id=t2 value=8055
+RANK rank=3 id=t0 value=806
+OK UPDATE id=t0 version=2
+OK ROLLBACK id=t0 version=1
+ERR RANGE

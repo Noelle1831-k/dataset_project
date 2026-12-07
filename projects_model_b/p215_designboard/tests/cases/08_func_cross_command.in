@@ -1,0 +1,17 @@
+DEFINE id=x00 kind=rect x=7 y=11 w=20 h=20 style=solid note=n0
+DEFINE id=x01 kind=ellipse x=68 y=54 w=33 h=37 style=outline
+DEFINE id=x02 kind=text x=129 y=97 w=46 h=54 style=dashed note=n2
+DEFINE id=x03 kind=icon x=190 y=140 w=59 h=71 style=solid
+DEFINE id=x04 kind=image x=251 y=183 w=72 h=88 style=outline note=n4
+DEFINE id=x05 kind=rect x=312 y=226 w=85 h=105 style=dashed
+DEFINE id=x06 kind=ellipse x=373 y=269 w=98 h=122 style=solid note=n6
+UPDATE id=x01 dx=40 scale=12500
+LINK from=x00 to=x01 label=flow
+LINK from=x01 to=x02 label=group
+FILTER zone=0,0,600,600 sort=area order=desc
+INSPECT id=x01
+REPORT
+ROLLBACK n=3
+INSPECT id=x01
+FILTER sort=id
+REPORT

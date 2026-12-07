@@ -1,0 +1,12 @@
+DEFINE ex=balance condition=neuro level=3 reps=10 hold=5 impact=20
+DEFINE ex=cycle condition=cardio level=2 reps=15 hold=0 impact=55
+ENROLL patient=beta ex=balance days=20 goal=10
+ENROLL patient=alpha ex=balance days=20 goal=10
+ENROLL patient=gamma ex=cycle days=20 goal=15
+LOG patient=beta ex=balance reps=8 pain=3 adherence=80
+LOG patient=beta ex=balance reps=10 pain=2 adherence=90
+LOG patient=alpha ex=balance reps=8 pain=3 adherence=80
+LOG patient=alpha ex=balance reps=10 pain=2 adherence=90
+LOG patient=gamma ex=cycle reps=15 pain=5 adherence=70
+REPORT scope=leaderboard k=5
+REPORT scope=leaderboard k=2 condition=neuro

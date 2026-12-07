@@ -1,0 +1,35 @@
+REGISTER id=base name=Base group=X
+REGISTER id=left name=Left group=Y
+REGISTER id=right name=Right group=Z
+APPEND id=base value=1
+APPEND id=base value=3
+APPEND id=base value=5
+APPEND id=base value=7
+APPEND id=base value=9
+APPEND id=base value=11
+APPEND id=left value=2
+APPEND id=left value=6
+APPEND id=left value=10
+APPEND id=left value=14
+APPEND id=left value=18
+APPEND id=left value=22
+APPEND id=right value=11
+APPEND id=right value=9
+APPEND id=right value=7
+APPEND id=right value=5
+APPEND id=right value=3
+APPEND id=right value=1
+CORRELATE a=base b=left method=pearson
+UPDATE id=right index=0 value=1
+CORRELATE a=base b=right method=spearman
+REGISTER id=extra name=Extra group=Y
+APPEND id=extra value=0
+APPEND id=extra value=2
+APPEND id=extra value=4
+APPEND id=extra value=6
+APPEND id=extra value=8
+APPEND id=extra value=10
+RANK anchor=base method=pearson top=2 group=Y
+ROLLBACK steps=1
+RANK anchor=base method=pearson top=2 group=Y
+REPORT id=extra

@@ -1,0 +1,17 @@
+OK DEFINE id=frame kind=rect x=10 y=10 w=320 h=200 style=outline total=1
+OK DEFINE id=title kind=text x=30 y=30 w=180 h=40 style=solid total=2
+OK DEFINE id=pic kind=image x=420 y=260 w=240 h=180 style=dashed total=3
+OK UPDATE id=title x=30 y=38 w=270 h=60 style=solid rev=4
+OK LINK from=frame to=title label=group edges=1
+OK LINK from=frame to=pic label=ref edges=2
+OK FILTER matched=3 shown=3
+ROW id=frame kind=rect x=10 y=10 w=320 h=200 style=outline area=64000
+ROW id=pic kind=image x=420 y=260 w=240 h=180 style=dashed area=43200
+ROW id=title kind=text x=30 y=38 w=270 h=60 style=solid area=16200
+OK REPORT elements=3 edges=2 rev=6 area=123400 meanw=276 medianw=270 p90w=320 outliers=1 density_bp=1234
+KIND kind=rect count=1 area=64000
+KIND kind=text count=1 area=16200
+KIND kind=image count=1 area=43200
+OK UPDATE id=pic x=420 y=260 w=240 h=180 style=dashed rev=7
+OK ROLLBACK undone=1 rev=6 elements=3
+OK INSPECT id=pic kind=image x=420 y=260 w=240 h=180 style=dashed area=43200 rev=6

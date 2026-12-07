@@ -1,0 +1,430 @@
+REGISTER id=c0 name=C0 group=X
+REGISTER id=c1 name=C1 group=Y
+REGISTER id=c2 name=C2 group=Z
+REGISTER id=c3 name=C3 group=X
+REGISTER id=c4 name=C4 group=Y
+REGISTER id=c5 name=C5 group=Z
+REGISTER id=c6 name=C6 group=X
+REGISTER id=c7 name=C7 group=Y
+APPEND id=c0 value=0
+APPEND id=c0 value=1
+APPEND id=c0 value=2
+APPEND id=c0 value=3
+APPEND id=c0 value=4
+APPEND id=c0 value=5
+APPEND id=c0 value=6
+APPEND id=c0 value=7
+APPEND id=c0 value=8
+APPEND id=c0 value=9
+APPEND id=c0 value=10
+APPEND id=c0 value=11
+APPEND id=c1 value=3
+APPEND id=c1 value=4
+APPEND id=c1 value=5
+APPEND id=c1 value=6
+APPEND id=c1 value=7
+APPEND id=c1 value=8
+APPEND id=c1 value=9
+APPEND id=c1 value=10
+APPEND id=c1 value=11
+APPEND id=c1 value=12
+APPEND id=c1 value=13
+APPEND id=c1 value=14
+APPEND id=c2 value=6
+APPEND id=c2 value=7
+APPEND id=c2 value=8
+APPEND id=c2 value=9
+APPEND id=c2 value=10
+APPEND id=c2 value=11
+APPEND id=c2 value=12
+APPEND id=c2 value=13
+APPEND id=c2 value=14
+APPEND id=c2 value=15
+APPEND id=c2 value=16
+APPEND id=c2 value=17
+APPEND id=c3 value=9
+APPEND id=c3 value=10
+APPEND id=c3 value=11
+APPEND id=c3 value=12
+APPEND id=c3 value=13
+APPEND id=c3 value=14
+APPEND id=c3 value=15
+APPEND id=c3 value=16
+APPEND id=c3 value=17
+APPEND id=c3 value=18
+APPEND id=c3 value=19
+APPEND id=c3 value=20
+APPEND id=c4 value=12
+APPEND id=c4 value=13
+APPEND id=c4 value=14
+APPEND id=c4 value=15
+APPEND id=c4 value=16
+APPEND id=c4 value=17
+APPEND id=c4 value=18
+APPEND id=c4 value=19
+APPEND id=c4 value=20
+APPEND id=c4 value=21
+APPEND id=c4 value=22
+APPEND id=c4 value=23
+APPEND id=c5 value=15
+APPEND id=c5 value=16
+APPEND id=c5 value=17
+APPEND id=c5 value=18
+APPEND id=c5 value=19
+APPEND id=c5 value=20
+APPEND id=c5 value=21
+APPEND id=c5 value=22
+APPEND id=c5 value=23
+APPEND id=c5 value=24
+APPEND id=c5 value=25
+APPEND id=c5 value=26
+APPEND id=c6 value=18
+APPEND id=c6 value=19
+APPEND id=c6 value=20
+APPEND id=c6 value=21
+APPEND id=c6 value=22
+APPEND id=c6 value=23
+APPEND id=c6 value=24
+APPEND id=c6 value=25
+APPEND id=c6 value=26
+APPEND id=c6 value=27
+APPEND id=c6 value=28
+APPEND id=c6 value=29
+APPEND id=c7 value=21
+APPEND id=c7 value=22
+APPEND id=c7 value=23
+APPEND id=c7 value=24
+APPEND id=c7 value=25
+APPEND id=c7 value=26
+APPEND id=c7 value=27
+APPEND id=c7 value=28
+APPEND id=c7 value=29
+APPEND id=c7 value=30
+APPEND id=c7 value=31
+APPEND id=c7 value=32
+REGISTER id=k0 name=K0 group=X
+CORRELATE a=c0 b=c3 method=pearson
+RANK anchor=c0 method=pearson top=3
+REPORT id=c0
+APPEND id=c3 value=-50
+UPDATE id=c3 index=0 value=-150
+ROLLBACK steps=1
+UPDATE id=c1 index=1 value=-983
+CORRELATE a=c1 b=c4 method=spearman
+RANK anchor=c1 method=pearson top=3
+REPORT id=c1
+APPEND id=c4 value=-43
+UPDATE id=c4 index=0 value=-149
+ROLLBACK steps=1
+REMOVE id=c2
+REGISTER id=c2 name=R2 group=Y
+CORRELATE a=c2 b=c5 method=pearson
+RANK anchor=c2 method=pearson top=3
+REPORT id=c2
+APPEND id=c5 value=-36
+UPDATE id=c5 index=0 value=-148
+ROLLBACK steps=1
+ROLLBACK steps=1
+CORRELATE a=c3 b=c6 method=spearman
+RANK anchor=c3 method=pearson top=3
+REPORT id=c3
+APPEND id=c6 value=-29
+UPDATE id=c6 index=0 value=-147
+ROLLBACK steps=1
+APPEND id=c7 value=-96
+CORRELATE a=c4 b=c7 method=pearson
+RANK anchor=c4 method=pearson top=3
+REPORT id=c4
+APPEND id=c7 value=-22
+UPDATE id=c7 index=0 value=-146
+ROLLBACK steps=1
+REGISTER id=k5 name=K5 group=X
+CORRELATE a=c5 b=c0 method=spearman
+RANK anchor=c5 method=pearson top=3
+REPORT id=c5
+APPEND id=c0 value=-15
+UPDATE id=c0 index=0 value=-145
+ROLLBACK steps=1
+UPDATE id=c6 index=6 value=-898
+CORRELATE a=c6 b=c1 method=pearson
+RANK anchor=c6 method=pearson top=3
+REPORT id=c6
+APPEND id=c1 value=-8
+UPDATE id=c1 index=0 value=-144
+ROLLBACK steps=1
+REMOVE id=c7
+REGISTER id=c7 name=R7 group=Y
+CORRELATE a=c7 b=c2 method=spearman
+RANK anchor=c7 method=pearson top=3
+REPORT id=c7
+APPEND id=c2 value=-1
+UPDATE id=c2 index=0 value=-143
+ROLLBACK steps=1
+ROLLBACK steps=3
+CORRELATE a=c0 b=c3 method=pearson
+RANK anchor=c0 method=pearson top=3
+REPORT id=c0
+APPEND id=c3 value=6
+UPDATE id=c3 index=0 value=-142
+ROLLBACK steps=1
+APPEND id=c4 value=-91
+CORRELATE a=c1 b=c4 method=spearman
+RANK anchor=c1 method=pearson top=3
+REPORT id=c1
+APPEND id=c4 value=13
+UPDATE id=c4 index=0 value=-141
+ROLLBACK steps=1
+REGISTER id=k10 name=K10 group=X
+CORRELATE a=c2 b=c5 method=pearson
+RANK anchor=c2 method=pearson top=3
+REPORT id=c2
+APPEND id=c5 value=20
+UPDATE id=c5 index=0 value=-140
+ROLLBACK steps=1
+UPDATE id=c3 index=11 value=-813
+CORRELATE a=c3 b=c6 method=spearman
+RANK anchor=c3 method=pearson top=3
+REPORT id=c3
+APPEND id=c6 value=27
+UPDATE id=c6 index=0 value=-139
+ROLLBACK steps=1
+REMOVE id=c4
+REGISTER id=c4 name=R12 group=Y
+CORRELATE a=c4 b=c7 method=pearson
+RANK anchor=c4 method=pearson top=3
+REPORT id=c4
+APPEND id=c7 value=34
+UPDATE id=c7 index=0 value=-138
+ROLLBACK steps=1
+ROLLBACK steps=2
+CORRELATE a=c5 b=c0 method=spearman
+RANK anchor=c5 method=pearson top=3
+REPORT id=c5
+APPEND id=c0 value=41
+UPDATE id=c0 index=0 value=-137
+ROLLBACK steps=1
+APPEND id=c1 value=-86
+CORRELATE a=c6 b=c1 method=pearson
+RANK anchor=c6 method=pearson top=3
+REPORT id=c6
+APPEND id=c1 value=48
+UPDATE id=c1 index=0 value=-136
+ROLLBACK steps=1
+REGISTER id=k15 name=K15 group=X
+CORRELATE a=c7 b=c2 method=spearman
+RANK anchor=c7 method=pearson top=3
+REPORT id=c7
+APPEND id=c2 value=-46
+UPDATE id=c2 index=0 value=-135
+ROLLBACK steps=1
+UPDATE id=c0 index=4 value=-728
+CORRELATE a=c0 b=c3 method=pearson
+RANK anchor=c0 method=pearson top=3
+REPORT id=c0
+APPEND id=c3 value=-39
+UPDATE id=c3 index=0 value=-134
+ROLLBACK steps=1
+REMOVE id=c1
+REGISTER id=c1 name=R17 group=Y
+CORRELATE a=c1 b=c4 method=spearman
+RANK anchor=c1 method=pearson top=3
+REPORT id=c1
+APPEND id=c4 value=-32
+UPDATE id=c4 index=0 value=-133
+ROLLBACK steps=1
+ROLLBACK steps=1
+CORRELATE a=c2 b=c5 method=pearson
+RANK anchor=c2 method=pearson top=3
+REPORT id=c2
+APPEND id=c5 value=-25
+UPDATE id=c5 index=0 value=-132
+ROLLBACK steps=1
+APPEND id=c6 value=-81
+CORRELATE a=c3 b=c6 method=spearman
+RANK anchor=c3 method=pearson top=3
+REPORT id=c3
+APPEND id=c6 value=-18
+UPDATE id=c6 index=0 value=-131
+ROLLBACK steps=1
+REGISTER id=k20 name=K20 group=X
+CORRELATE a=c4 b=c7 method=pearson
+RANK anchor=c4 method=pearson top=3
+REPORT id=c4
+APPEND id=c7 value=-11
+UPDATE id=c7 index=0 value=-130
+ROLLBACK steps=1
+UPDATE id=c5 index=9 value=-643
+CORRELATE a=c5 b=c0 method=spearman
+RANK anchor=c5 method=pearson top=3
+REPORT id=c5
+APPEND id=c0 value=-4
+UPDATE id=c0 index=0 value=-129
+ROLLBACK steps=1
+REMOVE id=c6
+REGISTER id=c6 name=R22 group=Y
+CORRELATE a=c6 b=c1 method=pearson
+RANK anchor=c6 method=pearson top=3
+REPORT id=c6
+APPEND id=c1 value=3
+UPDATE id=c1 index=0 value=-128
+ROLLBACK steps=1
+ROLLBACK steps=3
+CORRELATE a=c7 b=c2 method=spearman
+RANK anchor=c7 method=pearson top=3
+REPORT id=c7
+APPEND id=c2 value=10
+UPDATE id=c2 index=0 value=-127
+ROLLBACK steps=1
+APPEND id=c3 value=-76
+CORRELATE a=c0 b=c3 method=pearson
+RANK anchor=c0 method=pearson top=3
+REPORT id=c0
+APPEND id=c3 value=17
+UPDATE id=c3 index=0 value=-126
+ROLLBACK steps=1
+REGISTER id=k25 name=K25 group=X
+CORRELATE a=c1 b=c4 method=spearman
+RANK anchor=c1 method=pearson top=3
+REPORT id=c1
+APPEND id=c4 value=24
+UPDATE id=c4 index=0 value=-125
+ROLLBACK steps=1
+UPDATE id=c2 index=2 value=-558
+CORRELATE a=c2 b=c5 method=pearson
+RANK anchor=c2 method=pearson top=3
+REPORT id=c2
+APPEND id=c5 value=31
+UPDATE id=c5 index=0 value=-124
+ROLLBACK steps=1
+REMOVE id=c3
+REGISTER id=c3 name=R27 group=Y
+CORRELATE a=c3 b=c6 method=spearman
+RANK anchor=c3 method=pearson top=3
+REPORT id=c3
+APPEND id=c6 value=38
+UPDATE id=c6 index=0 value=-123
+ROLLBACK steps=1
+ROLLBACK steps=2
+CORRELATE a=c4 b=c7 method=pearson
+RANK anchor=c4 method=pearson top=3
+REPORT id=c4
+APPEND id=c7 value=45
+UPDATE id=c7 index=0 value=-122
+ROLLBACK steps=1
+APPEND id=c0 value=-71
+CORRELATE a=c5 b=c0 method=spearman
+RANK anchor=c5 method=pearson top=3
+REPORT id=c5
+APPEND id=c0 value=-49
+UPDATE id=c0 index=0 value=-121
+ROLLBACK steps=1
+REGISTER id=k30 name=K30 group=X
+CORRELATE a=c6 b=c1 method=pearson
+RANK anchor=c6 method=pearson top=3
+REPORT id=c6
+APPEND id=c1 value=-42
+UPDATE id=c1 index=0 value=-120
+ROLLBACK steps=1
+UPDATE id=c7 index=7 value=-473
+CORRELATE a=c7 b=c2 method=spearman
+RANK anchor=c7 method=pearson top=3
+REPORT id=c7
+APPEND id=c2 value=-35
+UPDATE id=c2 index=0 value=-119
+ROLLBACK steps=1
+REMOVE id=c0
+REGISTER id=c0 name=R32 group=Y
+CORRELATE a=c0 b=c3 method=pearson
+RANK anchor=c0 method=pearson top=3
+REPORT id=c0
+APPEND id=c3 value=-28
+UPDATE id=c3 index=0 value=-118
+ROLLBACK steps=1
+ROLLBACK steps=1
+CORRELATE a=c1 b=c4 method=spearman
+RANK anchor=c1 method=pearson top=3
+REPORT id=c1
+APPEND id=c4 value=-21
+UPDATE id=c4 index=0 value=-117
+ROLLBACK steps=1
+APPEND id=c5 value=-66
+CORRELATE a=c2 b=c5 method=pearson
+RANK anchor=c2 method=pearson top=3
+REPORT id=c2
+APPEND id=c5 value=-14
+UPDATE id=c5 index=0 value=-116
+ROLLBACK steps=1
+REGISTER id=k35 name=K35 group=X
+CORRELATE a=c3 b=c6 method=spearman
+RANK anchor=c3 method=pearson top=3
+REPORT id=c3
+APPEND id=c6 value=-7
+UPDATE id=c6 index=0 value=-115
+ROLLBACK steps=1
+UPDATE id=c4 index=0 value=-388
+CORRELATE a=c4 b=c7 method=pearson
+RANK anchor=c4 method=pearson top=3
+REPORT id=c4
+APPEND id=c7 value=0
+UPDATE id=c7 index=0 value=-114
+ROLLBACK steps=1
+REMOVE id=c5
+REGISTER id=c5 name=R37 group=Y
+CORRELATE a=c5 b=c0 method=spearman
+RANK anchor=c5 method=pearson top=3
+REPORT id=c5
+APPEND id=c0 value=7
+UPDATE id=c0 index=0 value=-113
+ROLLBACK steps=1
+ROLLBACK steps=3
+CORRELATE a=c6 b=c1 method=pearson
+RANK anchor=c6 method=pearson top=3
+REPORT id=c6
+APPEND id=c1 value=14
+UPDATE id=c1 index=0 value=-112
+ROLLBACK steps=1
+APPEND id=c2 value=-61
+CORRELATE a=c7 b=c2 method=spearman
+RANK anchor=c7 method=pearson top=3
+REPORT id=c7
+APPEND id=c2 value=21
+UPDATE id=c2 index=0 value=-111
+ROLLBACK steps=1
+REGISTER id=k40 name=K40 group=X
+CORRELATE a=c0 b=c3 method=pearson
+RANK anchor=c0 method=pearson top=3
+REPORT id=c0
+APPEND id=c3 value=28
+UPDATE id=c3 index=0 value=-110
+ROLLBACK steps=1
+UPDATE id=c1 index=5 value=-303
+CORRELATE a=c1 b=c4 method=spearman
+RANK anchor=c1 method=pearson top=3
+REPORT id=c1
+APPEND id=c4 value=35
+UPDATE id=c4 index=0 value=-109
+ROLLBACK steps=1
+REMOVE id=c2
+REGISTER id=c2 name=R42 group=Y
+CORRELATE a=c2 b=c5 method=pearson
+RANK anchor=c2 method=pearson top=3
+REPORT id=c2
+APPEND id=c5 value=42
+UPDATE id=c5 index=0 value=-108
+ROLLBACK steps=1
+ROLLBACK steps=2
+CORRELATE a=c3 b=c6 method=spearman
+RANK anchor=c3 method=pearson top=3
+REPORT id=c3
+APPEND id=c6 value=49
+UPDATE id=c6 index=0 value=-107
+ROLLBACK steps=1
+APPEND id=c7 value=-56
+CORRELATE a=c4 b=c7 method=pearson
+RANK anchor=c4 method=pearson top=3
+REPORT id=c4
+APPEND id=c7 value=-45
+UPDATE id=c7 index=0 value=-106
+ROLLBACK steps=1
+RANK anchor=c0 method=spearman top=5
+EXIT

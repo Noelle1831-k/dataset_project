@@ -1,0 +1,12 @@
+ERR SYNTAX
+OK REGISTER id=c1 version=1
+OK UPDATE id=c1 version=2
+OK FILTER count=0
+ERR NOTFOUND
+OK REGISTER id=c2 version=1
+OK FILTER count=1
+ROW id=c2 title=LoopTwo dept=Fin owner=bo date=20240123 duration=20 attendees=3 actions=1 decisions=1 status=draft version=1 score=21500
+OK ROLLBACK id=c1 version=1
+OK INSPECT id=c1 title=LoopOne dept=Ops owner=ann date=20240122 duration=30 attendees=2 actions=1 decisions=0 status=draft version=1 journal=1
+OK REPORT count=2 total_duration=50 avg_duration=25 median_duration=25 p90_duration=30 actions=2 decisions=1 avg_score=16166
+TOP id=c2 score=21500

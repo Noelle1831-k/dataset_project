@@ -1,0 +1,11 @@
+REGISTER id=m group=neg value=-1000000 weight=100
+REGISTER id=n group=neg value=-1 weight=99
+REGISTER id=z group=neg value=0 weight=1
+REGISTER id=p group=neg value=1 weight=1
+REGISTER id=q group=neg value=1000000 weight=1
+REPORT group=neg
+FILTER min=-1000000 max=0 order=value_desc
+LEADERBOARD top=5 metric=value
+UPDATE id=m weight=1
+REPORT group=neg
+EXIT

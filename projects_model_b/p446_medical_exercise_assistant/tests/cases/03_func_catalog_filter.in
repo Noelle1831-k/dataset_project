@@ -1,0 +1,12 @@
+DEFINE ex=ankle condition=ortho level=1 reps=15 hold=0 impact=15
+DEFINE ex=knee condition=ortho level=3 reps=10 hold=5 impact=55
+DEFINE ex=hip condition=ortho level=2 reps=12 hold=2 impact=35
+DEFINE ex=toe condition=ortho level=2 reps=20 hold=0 impact=5
+DEFINE ex=breath condition=resp level=1 reps=6 hold=4 impact=0
+DEFINE ex=pace condition=cardio level=4 reps=30 hold=0 impact=70
+DEFINE ex=core condition=ortho level=5 reps=8 hold=10 impact=80
+FILTER condition=ortho max_level=3 sort=impact
+FILTER condition=ortho max_level=4 max_impact=40 sort=id limit=2
+FILTER condition=ortho max_level=3 max_impact=60 sort=level
+FILTER condition=missing
+FILTER condition=ortho sort=nope

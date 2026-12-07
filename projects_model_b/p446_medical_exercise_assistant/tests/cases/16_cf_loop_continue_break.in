@@ -1,0 +1,16 @@
+
+UNKNOWN flag=1
+   
+DEFINE ex=loop condition=ctrl level=2 reps=9 hold=1 impact=9
+not_a_command
+
+DEFINE broken
+ENROLL patient=loop ex=loop days=9 goal=9
+LOG patient=loop ex=loop reps=8 pain=3 adherence=70
+PING x=1
+FILTER condition=ctrl
+
+LOG patient=loop ex=loop reps=9 pain=2 adherence=80
+REPORT scope=patient patient=loop
+QUIT
+REPORT scope=patient patient=loop

@@ -1,0 +1,18 @@
+OK INIT base=luna difficulty=4 revision=0
+OK DEPLOY id=1 sector=A type=drone power=40 hp=160 max_hp=160 revision=1
+OK DEPLOY id=2 sector=B type=brute power=90 hp=522 max_hp=522 revision=2
+OK DEPLOY id=3 sector=C type=boss power=120 hp=1080 max_hp=1080 revision=3
+FILTER matched=3 shown=2
+CONTACT id=3 sector=C type=boss power=120 hp=1080 status=active
+CONTACT id=2 sector=B type=brute power=90 hp=522 status=active
+OK STRIKE id=1 weapon=emp damage=69 hp=91 status=active score_gain=0 total_score=0 revision=4
+OK STRIKE id=2 weapon=plasma damage=87 hp=435 status=active score_gain=0 total_score=0 revision=5
+OK ROLLBACK steps=1 revision=4 active=3 total=3 score=0
+REPORT base=luna difficulty=4 revision=4
+COUNTS total=3 active=3 down=0
+SCORE total=0
+POWER total=250 mean_bp=833333 max=120 median=90 p90=90
+THREAT=LOW
+SECTOR A=1 B=1 C=1
+TOP id=3 power=120 type=boss
+OK EXIT revision=4

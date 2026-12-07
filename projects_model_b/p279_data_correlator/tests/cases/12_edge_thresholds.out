@@ -1,0 +1,65 @@
+OK REGISTER id=lin n=0 rev=1
+OK REGISTER id=up n=0 rev=2
+OK REGISTER id=down n=0 rev=3
+OK REGISTER id=near3 n=0 rev=4
+OK REGISTER id=near7 n=0 rev=5
+OK APPEND id=lin n=1 sum=1
+OK APPEND id=lin n=2 sum=3
+OK APPEND id=lin n=3 sum=6
+OK APPEND id=lin n=4 sum=10
+OK APPEND id=lin n=5 sum=15
+OK APPEND id=lin n=6 sum=21
+OK APPEND id=lin n=7 sum=28
+OK APPEND id=lin n=8 sum=36
+OK APPEND id=lin n=9 sum=45
+OK APPEND id=lin n=10 sum=55
+OK APPEND id=up n=1 sum=2
+OK APPEND id=up n=2 sum=6
+OK APPEND id=up n=3 sum=12
+OK APPEND id=up n=4 sum=20
+OK APPEND id=up n=5 sum=30
+OK APPEND id=up n=6 sum=42
+OK APPEND id=up n=7 sum=56
+OK APPEND id=up n=8 sum=72
+OK APPEND id=up n=9 sum=90
+OK APPEND id=up n=10 sum=110
+OK APPEND id=down n=1 sum=20
+OK APPEND id=down n=2 sum=38
+OK APPEND id=down n=3 sum=54
+OK APPEND id=down n=4 sum=68
+OK APPEND id=down n=5 sum=80
+OK APPEND id=down n=6 sum=90
+OK APPEND id=down n=7 sum=98
+OK APPEND id=down n=8 sum=104
+OK APPEND id=down n=9 sum=108
+OK APPEND id=down n=10 sum=110
+OK APPEND id=near3 n=1 sum=1
+OK APPEND id=near3 n=2 sum=11
+OK APPEND id=near3 n=3 sum=13
+OK APPEND id=near3 n=4 sum=22
+OK APPEND id=near3 n=5 sum=25
+OK APPEND id=near3 n=6 sum=33
+OK APPEND id=near3 n=7 sum=37
+OK APPEND id=near3 n=8 sum=44
+OK APPEND id=near3 n=9 sum=49
+OK APPEND id=near3 n=10 sum=55
+OK APPEND id=near7 n=1 sum=1
+OK APPEND id=near7 n=2 sum=3
+OK APPEND id=near7 n=3 sum=12
+OK APPEND id=near7 n=4 sum=15
+OK APPEND id=near7 n=5 sum=23
+OK APPEND id=near7 n=6 sum=27
+OK APPEND id=near7 n=7 sum=34
+OK APPEND id=near7 n=8 sum=39
+OK APPEND id=near7 n=9 sum=45
+OK APPEND id=near7 n=10 sum=55
+OK CORRELATE a=lin b=up method=pearson n=10 coeff=10000 strength=strong direction=positive
+OK CORRELATE a=lin b=down method=pearson n=10 coeff=-10000 strength=strong direction=negative
+OK CORRELATE a=lin b=near3 method=pearson n=10 coeff=1515 strength=weak direction=positive
+OK CORRELATE a=lin b=near7 method=spearman n=10 coeff=5879 strength=moderate direction=positive
+OK CORRELATE a=lin b=up method=spearman n=10 coeff=10000 strength=strong direction=positive
+OK RANK anchor=lin method=pearson count=4
+1 id=up coeff=10000 strength=strong
+2 id=down coeff=-10000 strength=strong
+3 id=near7 coeff=5879 strength=moderate
+4 id=near3 coeff=1515 strength=weak

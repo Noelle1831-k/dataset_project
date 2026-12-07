@@ -1,0 +1,26 @@
+OK REGISTER id=rain n=0 rev=1
+OK REGISTER id=crop n=0 rev=2
+OK REGISTER id=wind n=0 rev=3
+OK APPEND id=rain n=1 sum=4
+OK APPEND id=rain n=2 sum=11
+OK APPEND id=rain n=3 sum=20
+OK APPEND id=rain n=4 sum=32
+OK APPEND id=rain n=5 sum=47
+OK APPEND id=crop n=1 sum=32
+OK APPEND id=crop n=2 sum=71
+OK APPEND id=crop n=3 sum=116
+OK APPEND id=crop n=4 sum=168
+OK APPEND id=crop n=5 sum=227
+OK APPEND id=wind n=1 sum=15
+OK APPEND id=wind n=2 sum=27
+OK APPEND id=wind n=3 sum=36
+OK APPEND id=wind n=4 sum=44
+OK APPEND id=wind n=5 sum=50
+OK CORRELATE a=rain b=crop method=pearson n=5 coeff=9993 strength=strong direction=positive
+OK CORRELATE a=rain b=wind method=spearman n=5 coeff=-10000 strength=strong direction=negative
+OK RANK anchor=rain method=pearson count=2
+1 id=crop coeff=9993 strength=strong
+2 id=wind coeff=-9752 strength=strong
+OK UPDATE id=rain index=2 value=13 n=5
+OK ROLLBACK steps=2 applied=2 rev=17
+OK REPORT id=rain name=Rainfall group=X n=5 sum=47 min=4 max=15 mean_bp=94000 median_bp=90000 p25_bp=70000 p75_bp=120000

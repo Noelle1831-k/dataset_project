@@ -1,0 +1,12 @@
+CREATE id=d name=Domain category=pastel layout=row
+CREATE id=d name=Again category=warm layout=grid
+ADD id=d hex=000000 role=base note=zero
+REMOVE id=d idx=2
+UPDATE id=d idx=1 field=role value=wrong
+ROLLBACK id=d steps=0
+ROLLBACK id=d steps=2
+ADD id=d hex=FFFFFF role=neutral note=white
+REPORT mode=detail id=d
+REPORT mode=filter category=all sort=contrast limit=2
+REPORT mode=rank metric=count limit=2
+EXIT

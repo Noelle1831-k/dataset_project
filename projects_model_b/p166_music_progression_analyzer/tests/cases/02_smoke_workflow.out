@@ -1,0 +1,13 @@
+DEFINE ok=1 id=FLOW1 version=1
+UPDATE ok=1 id=FLOW1 changed=1 version=2
+TRACK id=FLOW1 key=E mode=minor len=3 tension=6 complexity=2000 density=10000 chords=G:maj,C:maj,D:7
+RESULT count=1
+ROLLBACK ok=1 reverted=1 version=1 tracks=1
+TRACK id=FLOW1 key=G mode=major len=3 tension=6 complexity=2000 density=10000 chords=G:maj,C:maj,D:7
+RESULT count=1
+REPORT tracks=1 chords=3 major=1 minor=0
+LENGTH mean=3 median=3 min=3 max=3
+TENSION mean=6 median=6 min=6 max=6
+COMPLEXITY mean=2000 median=2000 min=2000 max=2000
+QUALITY maj=2 min=0 dim=0 aug=0 7=1 maj7=0 min7=0
+TOP 1 id=FLOW1 complexity=2000

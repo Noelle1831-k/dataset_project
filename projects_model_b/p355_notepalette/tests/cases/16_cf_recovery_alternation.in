@@ -1,0 +1,14 @@
+
+# alternating branch exercise
+REPORT mode=detail id=absent
+CREATE id=cf name=Flow category=cool layout=grid
+BOGUS key=value
+ADD id=cf hex=112233 role=base note=a
+UPDATE id=cf idx=9 field=note value=x
+ADD id=cf hex=445566 role=accent note=b
+REORDER id=cf from=1 to=2
+REPORT mode=detail id=cf
+ROLLBACK id=cf steps=9
+REPORT mode=rank metric=count limit=1
+EXIT
+ADD id=cf hex=000000 role=base note=after

@@ -1,0 +1,14 @@
+REGISTER id=lo group=edge value=-1000000 weight=100
+REGISTER id=lm group=edge value=-999999
+REGISTER id=z group=edge value=0 weight=1
+REGISTER id=hm group=edge value=999999 weight=2
+REGISTER id=hi group=edge value=1000000 weight=1
+FILTER min=-1 max=1 order=id_asc
+FILTER min=-1000000 max=-999999 order=value_asc
+FILTER max=1 limit=0
+FILTER min=-1000000 max=1000000 order=value_desc
+UPDATE id=lo weight=1
+UPDATE id=hi weight=100
+REPORT group=edge
+LEADERBOARD top=2
+EXIT

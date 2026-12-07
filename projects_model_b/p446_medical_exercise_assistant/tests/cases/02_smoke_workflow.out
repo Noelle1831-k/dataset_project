@@ -1,0 +1,14 @@
+OK DEFINED ex=arm_raise
+OK DEFINED ex=step_up
+OK ENROLLED patient=maya ex=arm_raise
+OK ENROLLED patient=noah ex=step_up
+OK LOGGED patient=maya sessions=1
+OK LOGGED patient=maya sessions=2
+OK LOGGED patient=noah sessions=1
+EX id=arm_raise name=arm_raise condition=shoulder level=2 reps=10 hold=3 impact=25
+COUNT 1
+REPORT patient=maya sessions=2 completion=90 adherence=87 pain_tenths=30 median_reps=9 p90_reps=10 outliers=0 score=86 alerts=0
+RANK pos=1 patient=maya score=86 sessions=2 adherence=87
+RANK pos=2 patient=noah score=75 sessions=1 adherence=75
+OK ROLLBACK steps=1
+REPORT patient=maya sessions=2 completion=90 adherence=87 pain_tenths=30 median_reps=9 p90_reps=10 outliers=0 score=86 alerts=0

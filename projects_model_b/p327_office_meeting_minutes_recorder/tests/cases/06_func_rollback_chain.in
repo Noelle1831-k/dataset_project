@@ -1,0 +1,15 @@
+REGISTER id=r1 title=Chain dept=Ops date=20240106 duration=40 attendees=5 owner=ann actions=1 decisions=0
+UPDATE id=r1 actions=2
+UPDATE id=r1 actions=3 decisions=1
+UPDATE id=r1 status=held actions=4
+INSPECT id=r1
+ROLLBACK id=r1 steps=3
+INSPECT id=r1
+LEADERBOARD metric=score k=1
+ROLLBACK id=r1
+INSPECT id=r1
+FILTER id=r1
+REGISTER id=r1 title=Rebuilt dept=Ops date=20240107 duration=20 attendees=3 owner=bo actions=1 decisions=1
+UPDATE id=r1 status=held
+ROLLBACK id=r1
+EXIT

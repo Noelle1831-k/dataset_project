@@ -1,0 +1,15 @@
+OK CREATE rb
+OK ADD rb 1 101010
+OK ADD rb 2 202020
+OK ADD rb 3 303030
+OK UPDATE rb 2 note
+OK REMOVE rb 1 101010
+OK ROLLBACK rb 2 3
+REPORT pid=rb name=Rewind category=cool layout=grid colors=3 mean_sat=0 mean_val=1254 contrast=1254 balance=1254
+C 1 303030 role=base hue=0 sat=0 val=1882 lum=48 note=three
+C 2 202020 role=base hue=0 sat=0 val=1254 lum=32 note=two
+C 3 101010 role=base hue=0 sat=0 val=627 lum=16 note=one
+OK ROLLBACK rb 1 2
+OK ADD rb 3 ABCDEF
+RANK metric=balance total=1 shown=1
+R 1 rb name=Rewind balance=4699 colors=3

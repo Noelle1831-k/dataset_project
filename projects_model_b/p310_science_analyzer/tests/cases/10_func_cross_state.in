@@ -1,0 +1,13 @@
+REGISTER id=x1 group=x value=5 weight=4
+REGISTER id=x2 group=y value=-3 weight=2
+UPDATE id=x1 value=-7
+FILTER order=score_desc
+UPDATE id=x2 group=z value=6
+REPORT
+LEADERBOARD top=2 metric=value
+REMOVE id=x1
+ROLLBACK n=1
+FILTER group=x order=value_asc
+UPDATE id=x1 weight=2
+REPORT group=x
+EXIT

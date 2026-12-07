@@ -1,0 +1,12 @@
+DEFINE ok=1 id=U1 version=1
+UPDATE ok=1 id=U1 changed=1 version=2
+TRACK id=U1 key=Bb mode=major len=3 tension=6 complexity=2000 density=10000 chords=D:maj,F#:min,A:7
+RESULT count=1
+UPDATE ok=1 id=U1 changed=1 version=3
+UPDATE ok=1 id=U1 changed=1 version=4
+UPDATE ok=1 id=U1 changed=0 version=4
+TRACK id=U1 key=Bb mode=minor len=3 tension=11 complexity=3666 density=10000 chords=Bb:min,Db:maj7,F:aug
+RESULT count=1
+ROLLBACK ok=1 reverted=2 version=2 tracks=1
+TRACK id=U1 key=Bb mode=major len=3 tension=6 complexity=2000 density=10000 chords=D:maj,F#:min,A:7
+RESULT count=1

@@ -1,0 +1,19 @@
+DEFINE ex=low condition=test level=1 reps=1 hold=0 impact=0
+DEFINE ex=high condition=test level=5 reps=50 hold=60 impact=100
+DEFINE ex=bad0 condition=test level=0 reps=10 hold=0 impact=10
+DEFINE ex=bad6 condition=test level=6 reps=10 hold=0 impact=10
+DEFINE ex=badhold condition=test level=2 reps=10 hold=61 impact=10
+DEFINE ex=badimpact condition=test level=2 reps=10 hold=0 impact=101
+FILTER condition=test max_level=5 max_impact=0
+FILTER condition=test max_level=1 max_impact=100 sort=id
+ENROLL patient=t1 ex=high days=90 goal=20
+LOG patient=t1 ex=high reps=10 pain=7 adherence=60
+REPORT scope=patient patient=t1
+LOG patient=t1 ex=high reps=9 pain=6 adherence=59
+REPORT scope=patient patient=t1
+LOG patient=t1 ex=high reps=10 pain=8 adherence=60
+REPORT scope=patient patient=t1
+ENROLL patient=t2 ex=low days=90 goal=20
+LOG patient=t2 ex=low reps=9 pain=7 adherence=59
+LOG patient=t2 ex=low reps=10 pain=6 adherence=60
+REPORT scope=patient patient=t2

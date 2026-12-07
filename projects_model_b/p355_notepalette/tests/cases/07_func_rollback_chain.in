@@ -1,0 +1,12 @@
+CREATE id=rb name=Rewind category=cool layout=grid
+ADD id=rb hex=101010 role=base note=one
+ADD id=rb hex=202020 role=base note=two
+ADD id=rb hex=303030 role=base note=three
+UPDATE id=rb idx=2 field=note value=changed
+REMOVE id=rb idx=1
+ROLLBACK id=rb steps=2
+REPORT mode=detail id=rb
+ROLLBACK id=rb steps=1
+ADD id=rb hex=ABCDEF role=neutral note=new
+REPORT mode=rank metric=balance limit=2
+EXIT

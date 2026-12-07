@@ -1,0 +1,19 @@
+OK REGISTER id=m n=0 rev=1
+OK REGISTER id=n n=0 rev=2
+OK APPEND id=m n=1 sum=1
+OK APPEND id=m n=2 sum=3
+OK APPEND id=m n=3 sum=6
+OK APPEND id=m n=4 sum=10
+OK APPEND id=n n=1 sum=8
+OK APPEND id=n n=2 sum=14
+OK APPEND id=n n=3 sum=18
+OK APPEND id=n n=4 sum=20
+OK UPDATE id=m index=0 value=9 n=4
+OK UPDATE id=m index=3 value=-9 n=4
+OK REPORT id=m name=Measured group=X n=4 sum=5 min=-9 max=9 mean_bp=12500 median_bp=25000 p25_bp=-90000 p75_bp=30000
+OK REMOVE id=n rev=13
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REMOVE id=m rev=14
+ERR NOT_FOUND
+ERR NOT_FOUND

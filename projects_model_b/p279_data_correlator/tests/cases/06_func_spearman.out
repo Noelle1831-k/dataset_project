@@ -1,0 +1,27 @@
+OK REGISTER id=x n=0 rev=1
+OK REGISTER id=y n=0 rev=2
+OK REGISTER id=z n=0 rev=3
+OK APPEND id=x n=1 sum=1
+OK APPEND id=x n=2 sum=3
+OK APPEND id=x n=3 sum=5
+OK APPEND id=x n=4 sum=8
+OK APPEND id=x n=5 sum=13
+OK APPEND id=x n=6 sum=20
+OK APPEND id=y n=1 sum=7
+OK APPEND id=y n=2 sum=12
+OK APPEND id=y n=3 sum=17
+OK APPEND id=y n=4 sum=20
+OK APPEND id=y n=5 sum=22
+OK APPEND id=y n=6 sum=23
+OK APPEND id=z n=1 sum=2
+OK APPEND id=z n=2 sum=4
+OK APPEND id=z n=3 sum=8
+OK APPEND id=z n=4 sum=12
+OK APPEND id=z n=5 sum=18
+OK APPEND id=z n=6 sum=26
+OK CORRELATE a=x b=y method=spearman n=6 coeff=-9429 strength=strong direction=negative
+OK CORRELATE a=x b=z method=spearman n=6 coeff=9286 strength=strong direction=positive
+OK CORRELATE a=z b=y method=pearson n=6 coeff=-9084 strength=strong direction=negative
+OK RANK anchor=x method=spearman count=2
+1 id=y coeff=-9429 strength=strong
+2 id=z coeff=9286 strength=strong

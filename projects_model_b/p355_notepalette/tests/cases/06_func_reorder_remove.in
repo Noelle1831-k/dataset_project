@@ -1,0 +1,12 @@
+CREATE id=ord name=Order category=warm layout=mosaic
+ADD id=ord hex=FF0000 role=base note=a
+ADD id=ord hex=00FF00 role=base note=b
+ADD id=ord hex=0000FF role=base note=c
+ADD id=ord hex=FFFF00 role=base note=d
+REORDER id=ord from=1 to=4
+REORDER id=ord from=2 to=1
+REMOVE id=ord idx=3
+REPORT mode=detail id=ord
+ROLLBACK id=ord steps=3
+REPORT mode=detail id=ord
+EXIT

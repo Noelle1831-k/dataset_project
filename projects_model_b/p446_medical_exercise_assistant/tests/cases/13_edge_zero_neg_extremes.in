@@ -1,0 +1,12 @@
+DEFINE ex=zero condition=zero level=1 reps=1 hold=0 impact=0
+DEFINE ex=badreps condition=zero level=2 reps=51 hold=0 impact=10
+DEFINE ex=badneg condition=zero level=2 reps=10 hold=-1 impact=10
+ENROLL patient=ext ex=zero days=1 goal=1
+LOG patient=ext ex=zero reps=0 pain=0 adherence=100
+REPORT scope=patient patient=ext
+LOG patient=ext ex=zero reps=200 pain=10 adherence=0
+REPORT scope=patient patient=ext
+LOG patient=ext ex=zero reps=-1 pain=0 adherence=100
+LOG patient=ext ex=zero reps=1 pain=11 adherence=50
+LOG patient=ext ex=zero reps=1 pain=1 adherence=101
+FILTER condition=zero max_impact=0 limit=1

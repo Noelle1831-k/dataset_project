@@ -1,0 +1,20 @@
+REGISTER id=solo name=Solo group=X
+REGISTER id=tieA name=TieA group=Y
+REGISTER id=tieB name=TieB group=Z
+APPEND id=solo value=5
+APPEND id=solo value=5
+APPEND id=solo value=5
+APPEND id=tieA value=1
+APPEND id=tieA value=2
+APPEND id=tieA value=3
+APPEND id=tieA value=4
+APPEND id=tieB value=1
+APPEND id=tieB value=2
+APPEND id=tieB value=3
+APPEND id=tieB value=4
+REPORT id=solo
+CORRELATE a=solo b=solo method=pearson
+CORRELATE a=solo b=tieA method=pearson
+RANK anchor=solo method=pearson top=10
+RANK anchor=tieA method=spearman top=1
+REPORT id=tieA

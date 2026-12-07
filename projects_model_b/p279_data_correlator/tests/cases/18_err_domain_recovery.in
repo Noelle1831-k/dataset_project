@@ -1,0 +1,15 @@
+REGISTER id=d name=Dom group=X
+APPEND id=missing value=1
+UPDATE id=d index=0 value=2
+ROLLBACK
+REGISTER id=d name=Dupe group=Y
+APPEND id=d value=1
+APPEND id=d value=2
+APPEND id=d value=3
+CORRELATE a=d b=missing method=pearson
+REMOVE id=d
+ROLLBACK steps=2
+REPORT id=d
+CORRELATE a=d b=d method=pearson
+RANK anchor=d method=pearson top=2
+REPORT id=d

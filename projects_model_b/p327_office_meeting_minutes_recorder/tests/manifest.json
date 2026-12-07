@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p327_office_meeting_minutes_recorder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic registration, filtered retrieval and inspection."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-command workflow with amendment, ranking and rollback."
+    },
+    {
+      "id": "03_func_registration",
+      "tag": "functional",
+      "in_file": "cases/03_func_registration.in",
+      "out_file": "cases/03_func_registration.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration defaults, ownership and inspection paths."
+    },
+    {
+      "id": "04_func_filter_order",
+      "tag": "functional",
+      "in_file": "cases/04_func_filter_order.in",
+      "out_file": "cases/04_func_filter_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter combinations, inclusive ranges and date/id ordering."
+    },
+    {
+      "id": "05_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/05_func_leaderboard.in",
+      "out_file": "cases/05_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All ranking metrics, top-K clipping, department scope and ties."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained replay, absent restoration, re-registration and inspection."
+    },
+    {
+      "id": "07_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_stats.in",
+      "out_file": "cases/07_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, nearest-rank p90 and filtered statistical reports."
+    },
+    {
+      "id": "08_func_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/08_func_lifecycle.in",
+      "out_file": "cases/08_func_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Forward-only lifecycle, closed locking and policy rollback."
+    },
+    {
+      "id": "09_func_remove_reuse",
+      "tag": "functional",
+      "in_file": "cases/09_func_remove_reuse.in",
+      "out_file": "cases/09_func_remove_reuse.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal tombstones, restoration and identifier reuse after rollback."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state after amendments, removal and restoration."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state queries and empty rollback handling."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minima/maxima, leap dates, K clipping and threshold recovery."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, huge and reversed-bound inputs with valid recovery."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record statistics, equal scores and deterministic id ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trailing tokens on QUIT must stop the loop immediately."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and bad commands continue rather than terminate the loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, duplicate-key, unknown-command and recovery coverage."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, locked, transition, range and empty recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Seven hundred deterministic mixed commands over one hundred sixty records."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Six hundred interleaved create, update, query, remove and rollback cycles."
+    }
+  ]
+}

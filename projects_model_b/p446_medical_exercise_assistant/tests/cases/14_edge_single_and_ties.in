@@ -1,0 +1,14 @@
+DEFINE ex=solo condition=solo level=1 reps=7 hold=1 impact=1
+FILTER condition=solo limit=1
+ENROLL patient=solo ex=solo days=7 goal=7
+LOG patient=solo ex=solo reps=10 pain=2 adherence=90
+REPORT scope=patient patient=solo
+DEFINE ex=tie condition=tie level=2 reps=10 hold=0 impact=10
+ENROLL patient=p2 ex=tie days=7 goal=10
+ENROLL patient=p10 ex=tie days=7 goal=10
+LOG patient=p2 ex=tie reps=10 pain=2 adherence=80
+LOG patient=p2 ex=tie reps=10 pain=2 adherence=80
+LOG patient=p10 ex=tie reps=10 pain=2 adherence=80
+LOG patient=p10 ex=tie reps=10 pain=2 adherence=80
+REPORT scope=leaderboard k=2
+REPORT scope=patient patient=p2

@@ -1,0 +1,21 @@
+DEFINE ok=1 id=A1 version=1
+DEFINE ok=1 id=B1 version=2
+UPDATE ok=1 id=A1 changed=1 version=3
+DEFINE ok=1 id=C1 version=4
+REMOVE ok=1 id=B1 version=5
+ROLLBACK ok=1 reverted=2 version=3 tracks=2
+TRACK id=A1 key=C mode=major len=2 tension=6 complexity=3000 density=10000 chords=C:min,F:dim
+TRACK id=B1 key=G mode=major len=1 tension=0 complexity=0 density=10000 chords=G:maj
+RESULT count=2
+ROLLBACK ok=1 reverted=1 version=2 tracks=2
+TRACK id=A1 key=C mode=major len=1 tension=0 complexity=0 density=10000 chords=C:maj
+TRACK id=B1 key=G mode=major len=1 tension=0 complexity=0 density=10000 chords=G:maj
+RESULT count=2
+REPORT tracks=2 chords=2 major=2 minor=0
+LENGTH mean=1 median=1 min=1 max=1
+TENSION mean=0 median=0 min=0 max=0
+COMPLEXITY mean=0 median=0 min=0 max=0
+QUALITY maj=2 min=0 dim=0 aug=0 7=0 maj7=0 min7=0
+TOP 1 id=A1 complexity=0
+TOP 2 id=B1 complexity=0
+ERR NO_HISTORY
