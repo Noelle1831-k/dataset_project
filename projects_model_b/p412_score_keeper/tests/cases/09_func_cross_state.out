@@ -1,0 +1,14 @@
+OK REGISTER team=Hawks
+OK REGISTER team=Owls
+OK UPDATE team=Hawks score=3 ticks=2
+OK UPDATE team=Owls score=6 ticks=1
+OK ROLLBACK restored=1 history=1
+OK UPDATE team=Owls score=2 ticks=3
+TEAM team=Hawks score=3 ticks=2 updates=1
+FILTER count=1
+RANK rank=1 team=Hawks score=3 ticks=2
+RANK rank=2 team=Owls score=2 ticks=3
+LEADERBOARD count=2
+OK ROLLBACK restored=1 history=1
+OK UPDATE team=Hawks score=12 ticks=7
+REPORT teams=2 updates=2 score_sum=12 score_mean=6 score_median=0 score_p90=12 outliers=0 ticks_sum=7 ticks_mean=3 spread=12 history=2

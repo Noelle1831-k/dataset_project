@@ -1,0 +1,13 @@
+ROLLBACK steps=1
+REGISTER id=1 title=a cat=WORK priority=10 duration=10 deadline=10
+REGISTER id=1 title=dup cat=WORK priority=10 duration=10 deadline=10
+UPDATE id=9 key=priority value=5
+UPDATE id=1 key=bogus value=5
+UPDATE id=1 key=cat value=NOPE
+UPDATE id=1 key=status value=DONE
+REGISTER id=2 title=b cat=HEALTH priority=0 duration=1 deadline=0
+FILTER
+REPORT
+ROLLBACK steps=1
+REPORT
+EXIT

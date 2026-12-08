@@ -1,0 +1,14 @@
+REGISTER id=d1 title=D body=abc tags=ok
+REGISTER id=d1 title=Dup body=dup tags=ok
+REMOVE id=none
+UPDATE id=none title=X
+REGISTER id=d2 title=D2 body=b tags=bad!,good
+REGISTER id=d3 title=D3 body=b tags=one,two,three,four,five,six,seven,eight,nine
+REGISTER id=d4 title=D4 body=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz tags=ok
+ROLLBACK steps=999
+REGISTER id=d5 title=Recovered body=fine tags=ok
+UPDATE id=d1 title=Updated tags=ok,recovered
+SEARCH tag=ok sort=score order=desc
+INSPECT id=d1
+ROLLBACK steps=2
+REPORT

@@ -1,0 +1,13 @@
+OK REGISTER id=eq phase=main turns=1 budget=10 alert=10
+ALERT id=eq remaining=9
+OK TICK id=eq used=1 remaining=9 turns=1 state=ACTIVE
+REPORT id=eq phase=main state=ACTIVE turns=1 used=1 budget=10 alert=10 elapsed=1 alerts=1 flagged=yes
+OK TICK id=eq used=9 remaining=1 turns=1 state=ACTIVE
+OK TICK id=eq used=0 remaining=10 turns=0 state=FINISHED
+REPORT id=eq phase=main state=FINISHED turns=0 used=0 budget=10 alert=10 elapsed=10 alerts=1 flagged=no
+OK REGISTER id=one phase=main turns=2 budget=1 alert=1
+ALERT id=one remaining=1
+OK TICK id=one used=0 remaining=1 turns=1 state=ACTIVE
+OK TICK id=one used=0 remaining=1 turns=0 state=FINISHED
+REPORT id=one phase=main state=FINISHED turns=0 used=0 budget=1 alert=1 elapsed=2 alerts=1 flagged=no
+BYE timers=2

@@ -1,0 +1,20 @@
+OK REGISTER d1 score=21
+ERR EXISTS
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR ARG
+ERR ARG
+ERR ARG
+ERR ARG
+OK REGISTER d5 score=47
+OK UPDATE d1 score=50 rev=1
+RESULT 2
+ITEM d1|50|3|ok,recovered|Updated
+ITEM d5|47|4|ok|Recovered
+SNIPPET id=d1 title=Updated body=abc len=3 tags=ok,recovered desc=- score=50 rev=1 seq=1
+OK ROLLBACK steps=2
+STATS count=1 chars=3 mean=21 median=21
+PERCENTILES p25=21 p50=21 p75=21 p90=21
+TAGSTAT unique=1 top=ok:1
+OUTLIERS 0
+TOP d1:21

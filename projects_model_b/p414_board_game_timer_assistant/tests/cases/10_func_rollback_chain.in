@@ -1,0 +1,14 @@
+REGISTER id=a phase=main turns=3 budget=60 alert=15
+REGISTER id=b phase=main turns=2 budget=40 alert=10
+TICK id=a sec=20
+HOLD id=a
+TICK id=b sec=35
+ROLLBACK n=2
+REPORT id=b
+STATS
+ROLLBACK n=6
+STATS
+REGISTER id=a phase=main turns=1 budget=5 alert=1
+ROLLBACK n=1
+STATS
+EXIT

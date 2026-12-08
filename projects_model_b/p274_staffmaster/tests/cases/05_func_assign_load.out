@@ -1,0 +1,10 @@
+OK INIT budget=6000 capacity=5
+OK HIRE id=emp_0301 role=engineer skill=90 salary=300 cost=600 budget=5400
+OK HIRE id=emp_0302 role=support skill=65 salary=180 cost=360 budget=5040
+OK ASSIGN id=emp_0301 task=platform load=20 perf=89 status=STAR
+OK ASSIGN id=emp_0302 task=helpdesk load=90 perf=28 status=AT_RISK
+ALERT id=emp_0302 code=OVERLOAD
+ERR SYNTAX
+REPORT leader metric=perf top=2
+RANK n=1 id=emp_0301 value=89
+RANK n=2 id=emp_0302 value=28

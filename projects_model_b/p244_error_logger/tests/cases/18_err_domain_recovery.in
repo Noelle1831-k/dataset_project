@@ -1,0 +1,14 @@
+REGISTER id=D1 project=CORE module=PARSER severity=LOW
+REGISTER id=D1 project=API module=AUTH severity=HIGH
+UPDATE id=NOPE severity=HIGH
+RESOLVE id=NOPE
+INSPECT id=NOPE
+RESOLVE id=D1
+RESOLVE id=D1
+ROLLBACK steps=99
+ROLLBACK steps=1
+REGISTER id=D2 project=API module=AUTH severity=CRITICAL
+RESOLVE id=D2
+FILTER status=OPEN
+REPORT
+EXIT

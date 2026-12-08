@@ -1,0 +1,16 @@
+OK REGISTER id=red phase=setup turns=3 budget=120 alert=30
+OK REGISTER id=blue phase=main turns=2 budget=90 alert=15
+ALERT id=red remaining=25
+OK TICK id=red used=95 remaining=25 turns=3 state=ACTIVE
+OK HOLD id=red state=PAUSED
+ERR STATE id=red
+OK RESUME id=red state=ACTIVE
+OK NEXT id=blue turns=1 state=ACTIVE
+FILTER count=2
+ROW id=blue phase=main state=ACTIVE turns=1 remaining=90 alert=no
+ROW id=red phase=setup state=ACTIVE turns=3 remaining=25 alert=yes
+RANK count=2
+RANK pos=1 id=blue remaining=90 phase=main
+RANK pos=2 id=red remaining=25 phase=setup
+STATS count=2 active=2 paused=0 finished=0 alerts=1 mean=47 median=47 p90=0 total_turns=5 ticks=1 rollbacks=0
+BYE timers=2

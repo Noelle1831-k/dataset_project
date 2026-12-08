@@ -1,0 +1,9 @@
+REGISTER id=neg1 project=core module=parse severity=low occurrences=-1
+REGISTER id=Z1 project=CORE module=PARSER severity=LOW occurrences=0
+REGISTER id=Z2 project=CORE module=PARSER severity=LOW occurrences=999999999
+UPDATE id=Z1 occurrences=-9
+INSPECT id=missing
+ROLLBACK steps=-2
+REGISTER id=Z3 project=API-V1 module=A_B severity=LOW occurrences=2 msg=bad.token
+INSPECT id=Z3
+EXIT

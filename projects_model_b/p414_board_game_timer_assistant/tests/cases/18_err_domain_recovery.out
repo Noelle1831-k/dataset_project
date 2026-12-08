@@ -1,0 +1,15 @@
+ERR NOT_FOUND id=ghost
+ERR NOT_FOUND id=ghost
+ERR RANGE n=3
+OK REGISTER id=a phase=main turns=1 budget=10 alert=2
+ERR DUP id=a
+ALERT id=a remaining=1
+OK TICK id=a used=9 remaining=1 turns=1 state=ACTIVE
+OK HOLD id=a state=PAUSED
+OK RESUME id=a state=ACTIVE
+OK TICK id=a used=0 remaining=10 turns=0 state=FINISHED
+OK ROLLBACK n=1 restored=1 timers=1
+REPORT id=a phase=main state=ACTIVE turns=1 used=9 budget=10 alert=2 elapsed=9 alerts=1 flagged=yes
+STATS count=1 active=1 paused=0 finished=0 alerts=1 mean=9 median=9 p90=9 total_turns=1 ticks=2 rollbacks=1
+OK REGISTER id=b phase=main turns=1 budget=5 alert=1
+BYE timers=2

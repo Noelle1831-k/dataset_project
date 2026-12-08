@@ -1,0 +1,11 @@
+REGISTER id=x1 title=One body=first tags=old
+REGISTER id=x2 title=Two body=second tags=old,keep
+UPDATE id=x1 body=changed tags=old,new desc=edited
+REMOVE id=x2
+ROLLBACK steps=1
+SEARCH tag=old sort=score order=desc
+UPDATE id=x2 title=TwoB body=second tags=keep
+REMOVE id=x1
+ROLLBACK steps=2
+REPORT top=2
+INSPECT id=x1

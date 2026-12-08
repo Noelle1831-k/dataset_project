@@ -1,0 +1,14 @@
+OK REGISTER team=A
+OK REGISTER team=B
+OK UPDATE team=A score=4 ticks=1
+OK UPDATE team=B score=9 ticks=3
+OK UPDATE team=A score=12 ticks=3
+OK ROLLBACK restored=1 history=2
+REPORT teams=2 updates=2 score_sum=13 score_mean=6 score_median=4 score_p90=9 outliers=0 ticks_sum=4 ticks_mean=2 spread=5 history=2
+OK ROLLBACK restored=2 history=0
+TEAM team=A score=0 ticks=0 updates=0
+TEAM team=B score=0 ticks=0 updates=0
+FILTER count=2
+OK UPDATE team=B score=7 ticks=4
+ERR EMPTY history=1
+REPORT teams=2 updates=1 score_sum=7 score_mean=3 score_median=0 score_p90=7 outliers=0 ticks_sum=4 ticks_mean=2 spread=7 history=1

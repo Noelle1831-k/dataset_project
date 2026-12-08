@@ -1,0 +1,13 @@
+REGISTER team=A
+REGISTER team=A
+ROLLBACK steps=1
+UPDATE team=Ghost delta=1 ticks=1
+UPDATE team=A delta=-1 ticks=0
+UPDATE team=A delta=1001 ticks=0
+UPDATE team=A delta=0 ticks=1001
+UPDATE team=Bad! delta=1 ticks=0
+UPDATE team=A delta=4 ticks=2
+UPDATE team=A delta=-2 ticks=1
+ROLLBACK steps=1
+FILTER
+REPORT

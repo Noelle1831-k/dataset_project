@@ -1,0 +1,10 @@
+REGISTER id=r1 title=R1 body=aaa tags=keep
+REGISTER id=r2 title=R2 body=bbb tags=keep
+REGISTER id=r3 title=R3 body=ccc tags=drop
+REMOVE id=r2
+SEARCH
+ROLLBACK steps=1
+INSPECT id=r2
+REMOVE id=r3
+ROLLBACK steps=2
+REPORT top=3

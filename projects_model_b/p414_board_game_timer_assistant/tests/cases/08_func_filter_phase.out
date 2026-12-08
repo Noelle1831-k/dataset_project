@@ -1,0 +1,19 @@
+OK REGISTER id=a phase=setup turns=2 budget=50 alert=10
+OK REGISTER id=b phase=main turns=2 budget=50 alert=10
+OK REGISTER id=c phase=main turns=1 budget=100 alert=50
+ALERT id=a remaining=5
+OK TICK id=a used=45 remaining=5 turns=2 state=ACTIVE
+ALERT id=c remaining=45
+OK TICK id=c used=55 remaining=45 turns=1 state=ACTIVE
+OK HOLD id=b state=PAUSED
+FILTER count=2
+ROW id=b phase=main state=PAUSED turns=2 remaining=50 alert=no
+ROW id=c phase=main state=ACTIVE turns=1 remaining=45 alert=yes
+FILTER count=1
+ROW id=b phase=main state=PAUSED turns=2 remaining=50 alert=no
+FILTER count=2
+ROW id=a phase=setup state=ACTIVE turns=2 remaining=5 alert=yes
+ROW id=c phase=main state=ACTIVE turns=1 remaining=45 alert=yes
+FILTER count=1
+ROW id=c phase=main state=ACTIVE turns=1 remaining=45 alert=yes
+BYE timers=3

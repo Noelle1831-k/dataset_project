@@ -1,0 +1,16 @@
+OK REGISTER r1 score=24
+OK REGISTER r2 score=24
+OK REGISTER r3 score=24
+OK REMOVE r2
+RESULT 2
+ITEM r1|24|3|keep|R1
+ITEM r3|24|3|drop|R3
+OK ROLLBACK steps=1
+SNIPPET id=r2 title=R2 body=bbb len=3 tags=keep desc=- score=24 rev=0 seq=2
+OK REMOVE r3
+OK ROLLBACK steps=2
+STATS count=2 chars=6 mean=24 median=24
+PERCENTILES p25=24 p50=24 p75=24 p90=24
+TAGSTAT unique=1 top=keep:2
+OUTLIERS 0
+TOP r1:24,r2:24

@@ -1,0 +1,11 @@
+OK INIT budget=999999 capacity=8
+OK HIRE id=emp_0901 role=engineer skill=0 salary=10 cost=20 budget=999979
+ALERT id=emp_0901 code=LOW_SAT
+OK HIRE id=emp_0902 role=sales skill=100 salary=1000 cost=2000 budget=997979
+OK HIRE id=emp_0903 role=support skill=49 salary=100 cost=200 budget=997779
+OK ASSIGN id=emp_0903 task=edge load=80 perf=16 status=ACTIVE
+OK ASSIGN id=emp_0903 task=edge load=81 perf=16 status=AT_RISK
+ALERT id=emp_0903 code=OVERLOAD
+OK REVIEW id=emp_0901 rating=49 sat=49 perf=4 status=ACTIVE
+OK REVIEW id=emp_0901 rating=50 sat=49 perf=4 status=ACTIVE
+REPORT summary count=3 budget=997779 capacity=8 payroll=1110 avg_skill=49 avg_sat=74 median_skill=49 p90_skill=100 risky=1 star=1

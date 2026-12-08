@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p071_turbo_drift",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, drift, report, exit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "garage workflow with tuning and board"
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "duplicate detection and stable ids"
+    },
+    {
+      "id": "04_func_tune",
+      "tag": "functional",
+      "in_file": "cases/04_func_tune.in",
+      "out_file": "cases/04_func_tune.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tuning clamps and counters"
+    },
+    {
+      "id": "05_func_scoring",
+      "tag": "functional",
+      "in_file": "cases/05_func_scoring.in",
+      "out_file": "cases/05_func_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score branches across drift inputs"
+    },
+    {
+      "id": "06_func_order",
+      "tag": "functional",
+      "in_file": "cases/06_func_order.in",
+      "out_file": "cases/06_func_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard multi-key ordering"
+    },
+    {
+      "id": "07_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback.in",
+      "out_file": "cases/07_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rollback chains and replay"
+    },
+    {
+      "id": "08_func_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_filters.in",
+      "out_file": "cases/08_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard filters and limits"
+    },
+    {
+      "id": "09_func_totals",
+      "tag": "functional",
+      "in_file": "cases/09_func_totals.in",
+      "out_file": "cases/09_func_totals.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "best, total and run accumulation"
+    },
+    {
+      "id": "10_func_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_state.in",
+      "out_file": "cases/10_func_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command state and alert state"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty garage policies"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact alert and filter thresholds"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero scores and signed extremes"
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-car and identical-tie ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "explicit EXIT short-circuits tail"
+    },
+    {
+      "id": "16_cf_quit_blanks",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_quit_blanks.in",
+      "out_file": "cases/16_cf_quit_blanks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank loops and QUIT alias"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed/type/arity errors then recovery"
+    },
+    {
+      "id": "18_err_domain",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain.in",
+      "out_file": "cases/18_err_domain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "bad ids/args/history followed by valid work"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create/tune/run/rollback/query cycles"
+    }
+  ]
+}

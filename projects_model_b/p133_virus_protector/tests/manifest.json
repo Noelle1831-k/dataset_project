@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p133_virus_protector",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, scan and report before an early exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Small end-to-end protection workflow across all primary states."
+    },
+    {
+      "id": "03_func_register_scan",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_scan.in",
+      "out_file": "cases/03_func_register_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Threat accrual at the 500-unit floor and risk movement."
+    },
+    {
+      "id": "04_func_quarantine_policy",
+      "tag": "functional",
+      "in_file": "cases/04_func_quarantine_policy.in",
+      "out_file": "cases/04_func_quarantine_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Automatic threshold isolation and explicit release policy."
+    },
+    {
+      "id": "05_func_filters",
+      "tag": "functional",
+      "in_file": "cases/05_func_filters.in",
+      "out_file": "cases/05_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Each filter mode, ordering and bounded range semantics."
+    },
+    {
+      "id": "06_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_leaderboard_ties.in",
+      "out_file": "cases/06_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Risk, threat and id tie-breaks in top-K selection."
+    },
+    {
+      "id": "07_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_stats.in",
+      "out_file": "cases/07_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, even median, p90, extremes and high-risk aggregation."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reverse replay across scans, registration and isolation."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Policy decisions fed by state produced in earlier commands."
+    },
+    {
+      "id": "10_func_scan_edges",
+      "tag": "functional",
+      "in_file": "cases/10_func_scan_edges.in",
+      "out_file": "cases/10_func_scan_edges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Risk cap, repeated scans, alerts and zero-floor threat accrual."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "edge",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries and rollback against a completely empty registry."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "edge",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact equality and neighbor values for every policy threshold."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "edge",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, one, maximum risk and rejected negative-style arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "edge",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entity statistics followed by equal high-risk leaders."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the remaining route immediately."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, error recovery and QUIT loop termination."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity, token and numeric failures across the router."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by successful state-mutating recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 mixed commands exercising indexes, scans and aggregates at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, isolate and rollback churn cycles."
+    },
+    {
+      "id": "21_edge_rollback_depth",
+      "tag": "edge",
+      "in_file": "cases/21_edge_rollback_depth.in",
+      "out_file": "cases/21_edge_rollback_depth.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback exceeding depth is clamped; a drained journal is empty."
+    },
+    {
+      "id": "22_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/22_func_filter_ranges.in",
+      "out_file": "cases/22_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive range boundaries and a final syntax error branch."
+    }
+  ]
+}

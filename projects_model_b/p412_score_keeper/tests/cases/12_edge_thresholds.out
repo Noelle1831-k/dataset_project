@@ -1,0 +1,23 @@
+OK REGISTER team=A
+OK REGISTER team=B
+OK REGISTER team=C
+OK UPDATE team=A score=10 ticks=1
+OK UPDATE team=B score=5 ticks=1
+OK UPDATE team=C score=5 ticks=1
+TEAM team=B score=5 ticks=1 updates=1
+TEAM team=C score=5 ticks=1 updates=1
+FILTER count=2
+ERR ARG
+FILTER count=0
+TEAM team=A score=10 ticks=1 updates=1
+TEAM team=B score=5 ticks=1 updates=1
+TEAM team=C score=5 ticks=1 updates=1
+FILTER count=3
+ERR ARG
+RANK rank=1 team=A score=10 ticks=1
+LEADERBOARD count=1
+RANK rank=1 team=A score=10 ticks=1
+RANK rank=2 team=B score=5 ticks=1
+RANK rank=3 team=C score=5 ticks=1
+LEADERBOARD count=3
+REPORT teams=3 updates=3 score_sum=20 score_mean=6 score_median=5 score_p90=10 outliers=0 ticks_sum=3 ticks_mean=1 spread=5 history=3

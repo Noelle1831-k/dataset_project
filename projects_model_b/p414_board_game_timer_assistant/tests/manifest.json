@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p414_board_game_timer_assistant",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, tick, report and stats"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two timers with hold, next and rank"
+    },
+    {
+      "id": "03_func_register_report",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_report.in",
+      "out_file": "cases/03_func_register_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "creation, duplicate guard and detail records"
+    },
+    {
+      "id": "04_func_tick_alert",
+      "tag": "functional",
+      "in_file": "cases/04_func_tick_alert.in",
+      "out_file": "cases/04_func_tick_alert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alert threshold and once-per-turn flag"
+    },
+    {
+      "id": "05_func_turn_overflow",
+      "tag": "functional",
+      "in_file": "cases/05_func_turn_overflow.in",
+      "out_file": "cases/05_func_turn_overflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one tick spanning three turns"
+    },
+    {
+      "id": "06_func_hold_resume",
+      "tag": "functional",
+      "in_file": "cases/06_func_hold_resume.in",
+      "out_file": "cases/06_func_hold_resume.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pause, illegal tick, resume and rollback"
+    },
+    {
+      "id": "07_func_next_finish",
+      "tag": "functional",
+      "in_file": "cases/07_func_next_finish.in",
+      "out_file": "cases/07_func_next_finish.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "manual turn closure until finished"
+    },
+    {
+      "id": "08_func_filter_phase",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_phase.in",
+      "out_file": "cases/08_func_filter_phase.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "phase, state and alert-band predicates"
+    },
+    {
+      "id": "09_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank_ties.in",
+      "out_file": "cases/09_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard ties resolved by turns then id"
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested rollback including register removal"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty corpus and zero-data aggregates"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact == and <= alert boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative, huge and malformed scalars"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entity and identical triples"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits remaining input"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "invalid interleaving then lowercase recovery"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, pair, key and range failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "620 deterministic mixed commands at scale"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved creation, ticks, rollback and query cycles"
+    }
+  ]
+}

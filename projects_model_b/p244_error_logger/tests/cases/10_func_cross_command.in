@@ -1,0 +1,10 @@
+REGISTER id=X1 project=CORE module=PARSER severity=MEDIUM occurrences=2
+REGISTER id=X2 project=CORE module=CACHE severity=HIGH occurrences=5
+UPDATE id=X1 severity=CRITICAL
+RESOLVE id=X2
+ROLLBACK steps=1
+FILTER project=CORE
+LEADERBOARD k=2
+ROLLBACK steps=1
+REPORT
+EXIT

@@ -1,0 +1,17 @@
+OK REGISTER x1 score=31
+OK REGISTER x2 score=44
+OK UPDATE x1 score=51 rev=1
+OK REMOVE x2
+OK ROLLBACK steps=1
+RESULT 2
+ITEM x1|51|7|new,old|One
+ITEM x2|44|6|keep,old|Two
+OK UPDATE x2 score=36 rev=1
+OK REMOVE x1
+OK ROLLBACK steps=2
+STATS count=2 chars=13 mean=47 median=44
+PERCENTILES p25=44 p50=44 p75=51 p90=51
+TAGSTAT unique=3 top=old:2
+OUTLIERS 0
+TOP x1:51,x2:44
+SNIPPET id=x1 title=One body=changed len=7 tags=new,old desc=edited score=51 rev=1 seq=1

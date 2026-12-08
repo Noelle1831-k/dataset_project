@@ -1,0 +1,10 @@
+REGISTER team=Loop
+
+UPDATE team=Loop delta=5 ticks=2
+ROLLBACK steps=9
+UPDATE team=Loop delta=6 ticks=3
+ROLLBACK steps=1
+UPDATE team=Missing delta=4 ticks=2
+FILTER
+LEADERBOARD top=1
+REPORT

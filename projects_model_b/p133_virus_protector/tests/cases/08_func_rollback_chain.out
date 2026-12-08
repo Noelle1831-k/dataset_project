@@ -1,0 +1,12 @@
+OK REGISTER one zone=WEST risk=1000
+OK SCAN one risk=1500 threats=1 scans=1 status=ACTIVE alert=0
+OK REGISTER two zone=EAST risk=2000
+OK SCAN two risk=2500 threats=1 scans=1 status=ACTIVE alert=0
+OK QUARANTINE two state=ON risk=2500
+OK ROLLBACK applied=3 remaining=2
+ROW one WEST 1500 1 ACTIVE
+COUNT 1
+OK ROLLBACK applied=2 remaining=0
+REPORT total=0 active=0 quarantined=0
+RISK avg=0 median=0 p90=0 min=0 max=0
+THREATS total=0 high=0 zones=0

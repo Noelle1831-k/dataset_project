@@ -1,0 +1,12 @@
+REGISTER team=A
+REGISTER team=B
+UPDATE team=A delta=4 ticks=1
+UPDATE team=B delta=9 ticks=3
+UPDATE team=A delta=8 ticks=2
+ROLLBACK steps=1
+REPORT
+ROLLBACK steps=2
+FILTER sort=name order=asc
+UPDATE team=B delta=7 ticks=4
+ROLLBACK steps=99
+REPORT

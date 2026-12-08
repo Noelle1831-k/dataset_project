@@ -1,0 +1,14 @@
+REPORT id=ghost
+TICK id=ghost sec=5
+ROLLBACK n=3
+REGISTER id=a phase=main turns=1 budget=10 alert=2
+REGISTER id=a phase=main turns=1 budget=10 alert=2
+TICK id=a sec=9
+HOLD id=a
+RESUME id=a
+TICK id=a sec=2
+ROLLBACK n=1
+REPORT id=a
+STATS
+REGISTER id=b phase=main turns=1 budget=5 alert=1
+EXIT

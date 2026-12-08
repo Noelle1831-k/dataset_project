@@ -1,0 +1,10 @@
+REGISTER
+REGISTER car
+REGISTER car=x name=x power=1 grip=1 weight=80 extra=1
+REGISTER car=x name=x power=1=2 grip=1 weight=80
+BOGUS
+ROLLBACK
+REGISTER car=ok name=Ok power=20 grip=20 weight=80
+RUN car=ok angle=20 combo=2 speed=20
+LEADERBOARD limit=1 min_score=0
+EXIT

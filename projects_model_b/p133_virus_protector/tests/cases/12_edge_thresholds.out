@@ -1,0 +1,15 @@
+OK REGISTER t6999 zone=WEST risk=6999
+OK REGISTER t7000 zone=EAST risk=7000
+OK REGISTER t7001 zone=NORTH risk=7001
+OK REGISTER t8499 zone=SOUTH risk=8499
+OK REGISTER t8500 zone=CORE risk=8500
+OK REGISTER t9000 zone=EDGE risk=9000
+OK QUARANTINE t7000 state=ON risk=7000
+OK QUARANTINE t7000 state=OFF risk=7000
+OK QUARANTINE t7001 state=ON risk=7001
+ERR POLICY
+OK SCAN t8499 risk=8500 threats=0 scans=1 status=QUARANTINED alert=0
+OK SCAN t9000 risk=9001 threats=0 scans=1 status=QUARANTINED alert=1
+REPORT total=6 active=3 quarantined=3
+RISK avg=7833 median=7750 p90=8500 min=6999 max=9001
+THREATS total=0 high=3 zones=6

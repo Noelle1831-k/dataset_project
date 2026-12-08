@@ -1,0 +1,993 @@
+OK REGISTER k000 score=34
+OK REGISTER k001 score=36
+OK REGISTER k002 score=38
+OK UPDATE k000 score=49 rev=1
+OK UPDATE k001 score=41 rev=1
+RESULT 0
+STATS count=3 chars=20 mean=42 median=41
+PERCENTILES p25=38 p50=41 p75=49 p90=49
+TAGSTAT unique=2 top=red:3
+OUTLIERS 0
+TOP k000:49
+OK REMOVE k000
+OK ROLLBACK steps=2
+SNIPPET id=k000 title=C0_0 body=uuuuuuu len=7 tags=blue,red desc=- score=49 rev=1 seq=1
+ERR NOT_FOUND
+RESULT 1
+ITEM k000|49|7|blue,red|C0_0
+OK REGISTER k003 score=36
+OK REGISTER k004 score=38
+OK REGISTER k005 score=40
+OK UPDATE k003 score=51 rev=1
+OK UPDATE k004 score=43 rev=1
+RESULT 2
+ITEM k003|51|8|blue,red|C1_0
+ITEM k000|49|7|blue,red|C0_0
+STATS count=6 chars=43 mean=42 median=40
+PERCENTILES p25=38 p50=40 p75=49 p90=51
+TAGSTAT unique=2 top=blue:4
+OUTLIERS 0
+TOP k003:51
+OK REMOVE k003
+OK ROLLBACK steps=2
+SNIPPET id=k003 title=C1_0 body=uuuuuuuu len=8 tags=blue,red desc=- score=51 rev=1 seq=4
+RESULT 0
+RESULT 1
+ITEM k003|51|8|blue,red|C1_0
+OK REGISTER k006 score=38
+OK REGISTER k007 score=40
+OK REGISTER k008 score=42
+OK UPDATE k006 score=53 rev=1
+OK UPDATE k007 score=45 rev=1
+RESULT 2
+ITEM k006|53|9|blue,red|C2_0
+ITEM k003|51|8|blue,red|C1_0
+STATS count=9 chars=69 mean=43 median=42
+PERCENTILES p25=38 p50=42 p75=49 p90=53
+TAGSTAT unique=3 top=blue:5
+OUTLIERS 0
+TOP k006:53
+OK REMOVE k006
+OK ROLLBACK steps=2
+SNIPPET id=k006 title=C2_0 body=uuuuuuuuu len=9 tags=blue,red desc=- score=53 rev=1 seq=7
+STATS count=9 chars=69 mean=43 median=40
+PERCENTILES p25=38 p50=40 p75=49 p90=53
+TAGSTAT unique=3 top=blue:5
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k008|42|9|green|C2_2
+OK REGISTER k009 score=40
+OK REGISTER k010 score=42
+OK REGISTER k011 score=44
+OK UPDATE k009 score=55 rev=1
+OK UPDATE k010 score=47 rev=1
+RESULT 2
+ITEM k008|42|9|green|C2_2
+ITEM k007|40|8|green|C2_1
+STATS count=12 chars=98 mean=44 median=42
+PERCENTILES p25=38 p50=42 p75=49 p90=53
+TAGSTAT unique=3 top=red:8
+OUTLIERS 0
+TOP k009:55
+OK REMOVE k009
+OK ROLLBACK steps=2
+SNIPPET id=k009 title=C3_0 body=uuuuuuuuuu len=10 tags=blue,red desc=- score=55 rev=1 seq=10
+STATS count=12 chars=98 mean=44 median=42
+PERCENTILES p25=38 p50=42 p75=49 p90=53
+TAGSTAT unique=3 top=red:8
+OUTLIERS 0
+TOP -
+RESULT 0
+OK REGISTER k012 score=42
+OK REGISTER k013 score=44
+OK REGISTER k014 score=46
+OK UPDATE k012 score=57 rev=1
+OK UPDATE k013 score=49 rev=1
+RESULT 0
+STATS count=15 chars=130 mean=45 median=44
+PERCENTILES p25=40 p50=44 p75=51 p90=55
+TAGSTAT unique=3 top=blue:9
+OUTLIERS 0
+TOP k012:57
+OK REMOVE k012
+OK ROLLBACK steps=2
+SNIPPET id=k012 title=C4_0 body=uuuuuuuuuuu len=11 tags=blue,red desc=- score=57 rev=1 seq=13
+ERR EXISTS
+RESULT 1
+ITEM k012|57|11|blue,red|C4_0
+OK REGISTER k015 score=44
+OK REGISTER k016 score=46
+OK REGISTER k017 score=48
+OK UPDATE k015 score=59 rev=1
+OK UPDATE k016 score=51 rev=1
+RESULT 2
+ITEM k015|59|12|blue,red|C5_0
+ITEM k012|57|11|blue,red|C4_0
+STATS count=18 chars=165 mean=46 median=44
+PERCENTILES p25=40 p50=44 p75=51 p90=57
+TAGSTAT unique=3 top=blue:10
+OUTLIERS 0
+TOP k015:59
+OK REMOVE k015
+OK ROLLBACK steps=2
+SNIPPET id=k015 title=C5_0 body=uuuuuuuuuuuu len=12 tags=blue,red desc=- score=59 rev=1 seq=17
+STATS count=18 chars=165 mean=46 median=44
+PERCENTILES p25=40 p50=44 p75=51 p90=57
+TAGSTAT unique=3 top=blue:10
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k015|59|12|blue,red|C5_0
+OK REGISTER k018 score=46
+OK REGISTER k019 score=48
+OK REGISTER k020 score=50
+OK UPDATE k018 score=61 rev=1
+OK UPDATE k019 score=53 rev=1
+RESULT 2
+ITEM k018|61|13|blue,red|C6_0
+ITEM k015|59|12|blue,red|C5_0
+STATS count=21 chars=203 mean=47 median=46
+PERCENTILES p25=42 p50=46 p75=53 p90=57
+TAGSTAT unique=3 top=red:13
+OUTLIERS 0
+TOP k018:61
+OK REMOVE k018
+OK ROLLBACK steps=2
+SNIPPET id=k018 title=C6_0 body=uuuuuuuuuuuuu len=13 tags=blue,red desc=- score=61 rev=1 seq=20
+STATS count=21 chars=203 mean=47 median=46
+PERCENTILES p25=42 p50=46 p75=51 p90=57
+TAGSTAT unique=3 top=red:13
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k017|48|12|green|C5_2
+OK REGISTER k021 score=34
+OK REGISTER k022 score=36
+OK REGISTER k023 score=38
+OK UPDATE k021 score=63 rev=1
+OK UPDATE k022 score=41 rev=1
+RESULT 2
+ITEM k017|48|12|green|C5_2
+ITEM k016|46|11|green|C5_1
+STATS count=24 chars=230 mean=47 median=46
+PERCENTILES p25=40 p50=46 p75=51 p90=59
+TAGSTAT unique=3 top=blue:14
+OUTLIERS 0
+TOP k021:63
+OK REMOVE k021
+OK ROLLBACK steps=2
+SNIPPET id=k021 title=C7_0 body=uuuuuuuuuuuuuu len=14 tags=blue,red desc=- score=63 rev=1 seq=23
+ERR EXISTS
+RESULT 0
+OK REGISTER k024 score=36
+OK REGISTER k025 score=38
+OK REGISTER k026 score=40
+OK UPDATE k024 score=65 rev=1
+OK UPDATE k025 score=43 rev=1
+RESULT 0
+STATS count=27 chars=260 mean=47 median=46
+PERCENTILES p25=40 p50=46 p75=53 p90=61
+TAGSTAT unique=3 top=blue:15
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k024
+OK ROLLBACK steps=2
+SNIPPET id=k024 title=C8_0 body=uuuuuuuuuuuuuuu len=15 tags=blue,red desc=- score=65 rev=1 seq=27
+STATS count=27 chars=260 mean=46 median=46
+PERCENTILES p25=40 p50=46 p75=53 p90=61
+TAGSTAT unique=3 top=blue:15
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k024|65|15|blue,red|C8_0
+OK REGISTER k027 score=38
+OK REGISTER k028 score=40
+OK REGISTER k029 score=42
+OK UPDATE k027 score=49 rev=1
+OK UPDATE k028 score=45 rev=1
+RESULT 2
+ITEM k024|65|15|blue,red|C8_0
+ITEM k021|63|14|blue,red|C7_0
+STATS count=30 chars=284 mean=46 median=45
+PERCENTILES p25=40 p50=45 p75=51 p90=59
+TAGSTAT unique=3 top=red:18
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k027
+OK ROLLBACK steps=2
+SNIPPET id=k027 title=C9_0 body=uuuuuuu len=7 tags=blue,red desc=- score=49 rev=1 seq=30
+STATS count=30 chars=284 mean=46 median=44
+PERCENTILES p25=40 p50=44 p75=51 p90=59
+TAGSTAT unique=3 top=red:18
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k024|65|15|blue,red|C8_0
+OK REGISTER k030 score=43
+OK REGISTER k031 score=45
+OK REGISTER k032 score=47
+OK UPDATE k030 score=54 rev=1
+OK UPDATE k031 score=51 rev=1
+RESULT 2
+ITEM k024|65|15|blue,red|C8_0
+ITEM k021|63|14|blue,red|C7_0
+STATS count=33 chars=311 mean=46 median=46
+PERCENTILES p25=40 p50=46 p75=51 p90=59
+TAGSTAT unique=3 top=blue:19
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k030
+OK ROLLBACK steps=2
+SNIPPET id=k030 title=C10_0 body=uuuuuuuu len=8 tags=blue,red desc=- score=54 rev=1 seq=33
+ERR NOT_FOUND
+RESULT 1
+ITEM k017|48|12|green|C5_2
+OK REGISTER k033 score=45
+OK REGISTER k034 score=47
+OK REGISTER k035 score=49
+OK UPDATE k033 score=56 rev=1
+OK UPDATE k034 score=53 rev=1
+RESULT 2
+ITEM k034|53|10|green|C11_1
+ITEM k035|49|11|green|C11_2
+STATS count=36 chars=341 mean=47 median=46
+PERCENTILES p25=40 p50=46 p75=53 p90=59
+TAGSTAT unique=3 top=blue:20
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k033
+OK ROLLBACK steps=2
+SNIPPET id=k033 title=C11_0 body=uuuuuuuuu len=9 tags=blue,red desc=- score=56 rev=1 seq=36
+RESULT 0
+RESULT 0
+OK REGISTER k036 score=47
+OK REGISTER k037 score=49
+OK REGISTER k038 score=51
+OK UPDATE k036 score=58 rev=1
+OK UPDATE k037 score=55 rev=1
+RESULT 0
+STATS count=39 chars=374 mean=47 median=47
+PERCENTILES p25=40 p50=47 p75=54 p90=59
+TAGSTAT unique=3 top=red:23
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k036
+OK ROLLBACK steps=2
+SNIPPET id=k036 title=C12_0 body=uuuuuuuuuu len=10 tags=blue,red desc=- score=58 rev=1 seq=39
+STATS count=39 chars=374 mean=47 median=47
+PERCENTILES p25=40 p50=47 p75=53 p90=59
+TAGSTAT unique=3 top=red:23
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k024|65|15|blue,red|C8_0
+OK REGISTER k039 score=49
+OK REGISTER k040 score=51
+OK REGISTER k041 score=53
+OK UPDATE k039 score=60 rev=1
+OK UPDATE k040 score=57 rev=1
+RESULT 2
+ITEM k024|65|15|blue,red|C8_0
+ITEM k021|63|14|blue,red|C7_0
+STATS count=42 chars=410 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=59
+TAGSTAT unique=3 top=blue:24
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k039
+OK ROLLBACK steps=2
+SNIPPET id=k039 title=C13_0 body=uuuuuuuuuuu len=11 tags=blue,red desc=- score=60 rev=1 seq=42
+ERR EXISTS
+RESULT 1
+ITEM k024|65|15|blue,red|C8_0
+OK REGISTER k042 score=37
+OK REGISTER k043 score=39
+OK REGISTER k044 score=41
+OK UPDATE k042 score=62 rev=1
+OK UPDATE k043 score=45 rev=1
+RESULT 2
+ITEM k024|65|15|blue,red|C8_0
+ITEM k021|63|14|blue,red|C7_0
+STATS count=45 chars=435 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=53 p90=60
+TAGSTAT unique=3 top=blue:25
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k042
+OK ROLLBACK steps=2
+SNIPPET id=k042 title=C14_0 body=uuuuuuuuuuuu len=12 tags=blue,red desc=- score=62 rev=1 seq=46
+STATS count=45 chars=435 mean=48 median=48
+PERCENTILES p25=41 p50=48 p75=53 p90=60
+TAGSTAT unique=3 top=blue:25
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k035|49|11|green|C11_2
+OK REGISTER k045 score=39
+OK REGISTER k046 score=41
+OK REGISTER k047 score=43
+OK UPDATE k045 score=64 rev=1
+OK UPDATE k046 score=47 rev=1
+RESULT 2
+ITEM k035|49|11|green|C11_2
+ITEM k017|48|12|green|C5_2
+STATS count=48 chars=463 mean=48 median=47
+PERCENTILES p25=41 p50=47 p75=53 p90=61
+TAGSTAT unique=3 top=red:28
+OUTLIERS 0
+TOP k024:65
+OK REMOVE k045
+OK ROLLBACK steps=2
+SNIPPET id=k045 title=C15_0 body=uuuuuuuuuuuuu len=13 tags=blue,red desc=- score=64 rev=1 seq=49
+ERR NOT_FOUND
+RESULT 0
+OK REGISTER k048 score=41
+OK REGISTER k049 score=43
+OK REGISTER k050 score=45
+OK UPDATE k048 score=66 rev=1
+OK UPDATE k049 score=49 rev=1
+RESULT 0
+STATS count=51 chars=494 mean=48 median=48
+PERCENTILES p25=41 p50=48 p75=54 p90=61
+TAGSTAT unique=3 top=blue:29
+OUTLIERS 0
+TOP k048:66
+OK REMOVE k048
+OK ROLLBACK steps=2
+SNIPPET id=k048 title=C16_0 body=uuuuuuuuuuuuuu len=14 tags=blue,red desc=- score=66 rev=1 seq=52
+RESULT 0
+RESULT 1
+ITEM k048|66|14|blue,red|C16_0
+OK REGISTER k051 score=43
+OK REGISTER k052 score=45
+OK REGISTER k053 score=47
+OK UPDATE k051 score=68 rev=1
+OK UPDATE k052 score=51 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k048|66|14|blue,red|C16_0
+STATS count=54 chars=528 mean=48 median=47
+PERCENTILES p25=42 p50=47 p75=54 p90=62
+TAGSTAT unique=3 top=blue:30
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k051
+OK ROLLBACK steps=2
+SNIPPET id=k051 title=C17_0 body=uuuuuuuuuuuuuuu len=15 tags=blue,red desc=- score=68 rev=1 seq=55
+RESULT 0
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k054 score=45
+OK REGISTER k055 score=47
+OK REGISTER k056 score=49
+OK UPDATE k054 score=52 rev=1
+OK UPDATE k055 score=53 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k048|66|14|blue,red|C16_0
+STATS count=57 chars=556 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=53 p90=62
+TAGSTAT unique=3 top=red:33
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k054
+OK ROLLBACK steps=2
+SNIPPET id=k054 title=C18_0 body=uuuuuuu len=7 tags=blue,red desc=- score=52 rev=1 seq=58
+STATS count=57 chars=556 mean=48 median=47
+PERCENTILES p25=42 p50=47 p75=53 p90=62
+TAGSTAT unique=3 top=red:33
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k035|49|11|green|C11_2
+OK REGISTER k057 score=47
+OK REGISTER k058 score=49
+OK REGISTER k059 score=51
+OK UPDATE k057 score=54 rev=1
+OK UPDATE k058 score=55 rev=1
+RESULT 2
+ITEM k035|49|11|green|C11_2
+ITEM k017|48|12|green|C5_2
+STATS count=60 chars=587 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=61
+TAGSTAT unique=3 top=blue:34
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k057
+OK ROLLBACK steps=2
+SNIPPET id=k057 title=C19_0 body=uuuuuuuu len=8 tags=blue,red desc=- score=54 rev=1 seq=61
+RESULT 0
+RESULT 0
+OK REGISTER k060 score=49
+OK REGISTER k061 score=51
+OK REGISTER k062 score=53
+OK UPDATE k060 score=56 rev=1
+OK UPDATE k061 score=57 rev=1
+RESULT 0
+STATS count=63 chars=621 mean=49 median=49
+PERCENTILES p25=42 p50=49 p75=54 p90=61
+TAGSTAT unique=3 top=blue:35
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k060
+OK ROLLBACK steps=2
+SNIPPET id=k060 title=C20_0 body=uuuuuuuuu len=9 tags=blue,red desc=- score=56 rev=1 seq=64
+ERR EXISTS
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k063 score=37
+OK REGISTER k064 score=39
+OK REGISTER k065 score=41
+OK UPDATE k063 score=58 rev=1
+OK UPDATE k064 score=45 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k048|66|14|blue,red|C16_0
+STATS count=66 chars=644 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=61
+TAGSTAT unique=3 top=red:38
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k063
+OK ROLLBACK steps=2
+SNIPPET id=k063 title=C21_0 body=uuuuuuuuuu len=10 tags=blue,red desc=- score=58 rev=1 seq=68
+ERR NOT_FOUND
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k066 score=39
+OK REGISTER k067 score=41
+OK REGISTER k068 score=43
+OK UPDATE k066 score=60 rev=1
+OK UPDATE k067 score=47 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k048|66|14|blue,red|C16_0
+STATS count=69 chars=670 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=61
+TAGSTAT unique=3 top=blue:39
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k066
+OK ROLLBACK steps=2
+SNIPPET id=k066 title=C22_0 body=uuuuuuuuuuu len=11 tags=blue,red desc=- score=60 rev=1 seq=71
+ERR EXISTS
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k069 score=41
+OK REGISTER k070 score=43
+OK REGISTER k071 score=45
+OK UPDATE k069 score=62 rev=1
+OK UPDATE k070 score=49 rev=1
+RESULT 2
+ITEM k062|53|13|green|C20_2
+ITEM k061|51|12|green|C20_1
+STATS count=72 chars=699 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=61
+TAGSTAT unique=3 top=blue:40
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k069
+OK ROLLBACK steps=2
+SNIPPET id=k069 title=C23_0 body=uuuuuuuuuuuu len=12 tags=blue,red desc=- score=62 rev=1 seq=75
+ERR NOT_FOUND
+RESULT 0
+OK REGISTER k072 score=43
+OK REGISTER k073 score=45
+OK REGISTER k074 score=47
+OK UPDATE k072 score=64 rev=1
+OK UPDATE k073 score=51 rev=1
+RESULT 0
+STATS count=75 chars=731 mean=49 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=62
+TAGSTAT unique=3 top=red:43
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k072
+OK ROLLBACK steps=2
+SNIPPET id=k072 title=C24_0 body=uuuuuuuuuuuuu len=13 tags=blue,red desc=- score=64 rev=1 seq=78
+STATS count=75 chars=731 mean=48 median=48
+PERCENTILES p25=42 p50=48 p75=54 p90=62
+TAGSTAT unique=3 top=red:43
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k075 score=45
+OK REGISTER k076 score=47
+OK REGISTER k077 score=49
+OK UPDATE k075 score=66 rev=1
+OK UPDATE k076 score=53 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k048|66|14|blue,red|C16_0
+STATS count=78 chars=766 mean=49 median=48
+PERCENTILES p25=43 p50=48 p75=54 p90=62
+TAGSTAT unique=3 top=blue:44
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k075
+OK ROLLBACK steps=2
+SNIPPET id=k075 title=C25_0 body=uuuuuuuuuuuuuu len=14 tags=blue,red desc=- score=66 rev=1 seq=81
+STATS count=78 chars=766 mean=49 median=48
+PERCENTILES p25=43 p50=48 p75=54 p90=62
+TAGSTAT unique=3 top=blue:44
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k078 score=47
+OK REGISTER k079 score=49
+OK REGISTER k080 score=51
+OK UPDATE k078 score=68 rev=1
+OK UPDATE k079 score=55 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=81 chars=804 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=62
+TAGSTAT unique=3 top=blue:45
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k078
+OK ROLLBACK steps=2
+SNIPPET id=k078 title=C26_0 body=uuuuuuuuuuuuuuu len=15 tags=blue,red desc=- score=68 rev=1 seq=84
+STATS count=81 chars=804 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:45
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k081 score=49
+OK REGISTER k082 score=51
+OK REGISTER k083 score=53
+OK UPDATE k081 score=52 rev=1
+OK UPDATE k082 score=57 rev=1
+RESULT 2
+ITEM k062|53|13|green|C20_2
+ITEM k061|51|12|green|C20_1
+STATS count=84 chars=836 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=red:48
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k081
+OK ROLLBACK steps=2
+SNIPPET id=k081 title=C27_0 body=uuuuuuu len=7 tags=blue,red desc=- score=52 rev=1 seq=87
+STATS count=84 chars=836 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=red:48
+OUTLIERS 0
+TOP -
+RESULT 0
+OK REGISTER k084 score=37
+OK REGISTER k085 score=39
+OK REGISTER k086 score=41
+OK UPDATE k084 score=54 rev=1
+OK UPDATE k085 score=45 rev=1
+RESULT 0
+STATS count=87 chars=857 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:49
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k084
+OK ROLLBACK steps=2
+SNIPPET id=k084 title=C28_0 body=uuuuuuuu len=8 tags=blue,red desc=- score=54 rev=1 seq=90
+ERR NOT_FOUND
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k087 score=39
+OK REGISTER k088 score=41
+OK REGISTER k089 score=43
+OK UPDATE k087 score=56 rev=1
+OK UPDATE k088 score=47 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=90 chars=881 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:50
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k087
+OK ROLLBACK steps=2
+SNIPPET id=k087 title=C29_0 body=uuuuuuuuu len=9 tags=blue,red desc=- score=56 rev=1 seq=93
+ERR EXISTS
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k090 score=41
+OK REGISTER k091 score=43
+OK REGISTER k092 score=45
+OK UPDATE k090 score=58 rev=1
+OK UPDATE k091 score=49 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=93 chars=908 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=red:53
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k090
+OK ROLLBACK steps=2
+SNIPPET id=k090 title=C30_0 body=uuuuuuuuuu len=10 tags=blue,red desc=- score=58 rev=1 seq=97
+ERR EXISTS
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k093 score=43
+OK REGISTER k094 score=45
+OK REGISTER k095 score=47
+OK UPDATE k093 score=60 rev=1
+OK UPDATE k094 score=51 rev=1
+RESULT 2
+ITEM k062|53|13|green|C20_2
+ITEM k061|51|12|green|C20_1
+STATS count=96 chars=938 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:54
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k093
+OK ROLLBACK steps=2
+SNIPPET id=k093 title=C31_0 body=uuuuuuuuuuu len=11 tags=blue,red desc=- score=60 rev=1 seq=101
+RESULT 0
+RESULT 0
+OK REGISTER k096 score=45
+OK REGISTER k097 score=47
+OK REGISTER k098 score=49
+OK UPDATE k096 score=62 rev=1
+OK UPDATE k097 score=53 rev=1
+RESULT 0
+STATS count=99 chars=971 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:55
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k096
+OK ROLLBACK steps=2
+SNIPPET id=k096 title=C32_0 body=uuuuuuuuuuuu len=12 tags=blue,red desc=- score=62 rev=1 seq=104
+STATS count=99 chars=971 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:55
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k099 score=47
+OK REGISTER k100 score=49
+OK REGISTER k101 score=51
+OK UPDATE k099 score=64 rev=1
+OK UPDATE k100 score=55 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=102 chars=1007 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=62
+TAGSTAT unique=3 top=red:58
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k099
+OK ROLLBACK steps=2
+SNIPPET id=k099 title=C33_0 body=uuuuuuuuuuuuu len=13 tags=blue,red desc=- score=64 rev=1 seq=107
+ERR NOT_FOUND
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k102 score=49
+OK REGISTER k103 score=51
+OK REGISTER k104 score=53
+OK UPDATE k102 score=66 rev=1
+OK UPDATE k103 score=57 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=105 chars=1046 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=62
+TAGSTAT unique=3 top=blue:59
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k102
+OK ROLLBACK steps=2
+SNIPPET id=k102 title=C34_0 body=uuuuuuuuuuuuuu len=14 tags=blue,red desc=- score=66 rev=1 seq=110
+STATS count=105 chars=1046 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:59
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k105 score=37
+OK REGISTER k106 score=39
+OK REGISTER k107 score=41
+OK UPDATE k105 score=68 rev=1
+OK UPDATE k106 score=45 rev=1
+RESULT 2
+ITEM k062|53|13|green|C20_2
+ITEM k061|51|12|green|C20_1
+STATS count=108 chars=1074 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=63
+TAGSTAT unique=3 top=blue:60
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k105
+OK ROLLBACK steps=2
+SNIPPET id=k105 title=C35_0 body=uuuuuuuuuuuuuuu len=15 tags=blue,red desc=- score=68 rev=1 seq=113
+STATS count=108 chars=1074 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=63
+TAGSTAT unique=3 top=blue:60
+OUTLIERS 0
+TOP -
+RESULT 0
+OK REGISTER k108 score=39
+OK REGISTER k109 score=41
+OK REGISTER k110 score=43
+OK UPDATE k108 score=52 rev=1
+OK UPDATE k109 score=47 rev=1
+RESULT 0
+STATS count=111 chars=1096 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=red:63
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k108
+OK ROLLBACK steps=2
+SNIPPET id=k108 title=C36_0 body=uuuuuuu len=7 tags=blue,red desc=- score=52 rev=1 seq=116
+ERR EXISTS
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k111 score=41
+OK REGISTER k112 score=43
+OK REGISTER k113 score=45
+OK UPDATE k111 score=54 rev=1
+OK UPDATE k112 score=49 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=114 chars=1121 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:64
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k111
+OK ROLLBACK steps=2
+SNIPPET id=k111 title=C37_0 body=uuuuuuuu len=8 tags=blue,red desc=- score=54 rev=1 seq=120
+RESULT 0
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k114 score=43
+OK REGISTER k115 score=45
+OK REGISTER k116 score=47
+OK UPDATE k114 score=56 rev=1
+OK UPDATE k115 score=51 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=117 chars=1149 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:65
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k114
+OK ROLLBACK steps=2
+SNIPPET id=k114 title=C38_0 body=uuuuuuuuu len=9 tags=blue,red desc=- score=56 rev=1 seq=123
+ERR EXISTS
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k117 score=45
+OK REGISTER k118 score=47
+OK REGISTER k119 score=49
+OK UPDATE k117 score=58 rev=1
+OK UPDATE k118 score=53 rev=1
+RESULT 2
+ITEM k062|53|13|green|C20_2
+ITEM k061|51|12|green|C20_1
+STATS count=120 chars=1180 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=red:68
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k117
+OK ROLLBACK steps=2
+SNIPPET id=k117 title=C39_0 body=uuuuuuuuuu len=10 tags=blue,red desc=- score=58 rev=1 seq=127
+ERR EXISTS
+RESULT 0
+OK REGISTER k120 score=47
+OK REGISTER k121 score=49
+OK REGISTER k122 score=51
+OK UPDATE k120 score=60 rev=1
+OK UPDATE k121 score=55 rev=1
+RESULT 0
+STATS count=123 chars=1214 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=62
+TAGSTAT unique=3 top=blue:69
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k120
+OK ROLLBACK steps=2
+SNIPPET id=k120 title=C40_0 body=uuuuuuuuuuu len=11 tags=blue,red desc=- score=60 rev=1 seq=131
+STATS count=123 chars=1214 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:69
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k123 score=49
+OK REGISTER k124 score=51
+OK REGISTER k125 score=53
+OK UPDATE k123 score=62 rev=1
+OK UPDATE k124 score=57 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=126 chars=1251 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=62
+TAGSTAT unique=3 top=blue:70
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k123
+OK ROLLBACK steps=2
+SNIPPET id=k123 title=C41_0 body=uuuuuuuuuuuu len=12 tags=blue,red desc=- score=62 rev=1 seq=134
+STATS count=126 chars=1251 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:70
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k126 score=37
+OK REGISTER k127 score=39
+OK REGISTER k128 score=41
+OK UPDATE k126 score=64 rev=1
+OK UPDATE k127 score=45 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=129 chars=1277 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=red:73
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k126
+OK ROLLBACK steps=2
+SNIPPET id=k126 title=C42_0 body=uuuuuuuuuuuuu len=13 tags=blue,red desc=- score=64 rev=1 seq=137
+ERR EXISTS
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k129 score=39
+OK REGISTER k130 score=41
+OK REGISTER k131 score=43
+OK UPDATE k129 score=66 rev=1
+OK UPDATE k130 score=47 rev=1
+RESULT 2
+ITEM k062|53|13|green|C20_2
+ITEM k125|53|13|green|C41_2
+STATS count=132 chars=1306 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:74
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k129
+OK ROLLBACK steps=2
+SNIPPET id=k129 title=C43_0 body=uuuuuuuuuuuuuu len=14 tags=blue,red desc=- score=66 rev=1 seq=141
+ERR NOT_FOUND
+RESULT 0
+OK REGISTER k132 score=41
+OK REGISTER k133 score=43
+OK REGISTER k134 score=45
+OK UPDATE k132 score=68 rev=1
+OK UPDATE k133 score=49 rev=1
+RESULT 0
+STATS count=135 chars=1338 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=63
+TAGSTAT unique=3 top=blue:75
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k132
+OK ROLLBACK steps=2
+SNIPPET id=k132 title=C44_0 body=uuuuuuuuuuuuuuu len=15 tags=blue,red desc=- score=68 rev=1 seq=144
+RESULT 0
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k135 score=43
+OK REGISTER k136 score=45
+OK REGISTER k137 score=47
+OK UPDATE k135 score=52 rev=1
+OK UPDATE k136 score=51 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=138 chars=1364 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=63
+TAGSTAT unique=3 top=red:78
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k135
+OK ROLLBACK steps=2
+SNIPPET id=k135 title=C45_0 body=uuuuuuu len=7 tags=blue,red desc=- score=52 rev=1 seq=147
+STATS count=138 chars=1364 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=63
+TAGSTAT unique=3 top=red:78
+OUTLIERS 0
+TOP -
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k138 score=45
+OK REGISTER k139 score=47
+OK REGISTER k140 score=49
+OK UPDATE k138 score=54 rev=1
+OK UPDATE k139 score=53 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=141 chars=1393 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:79
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k138
+OK ROLLBACK steps=2
+SNIPPET id=k138 title=C46_0 body=uuuuuuuu len=8 tags=blue,red desc=- score=54 rev=1 seq=150
+RESULT 0
+RESULT 1
+ITEM k062|53|13|green|C20_2
+OK REGISTER k141 score=47
+OK REGISTER k142 score=49
+OK REGISTER k143 score=51
+OK UPDATE k141 score=56 rev=1
+OK UPDATE k142 score=55 rev=1
+RESULT 2
+ITEM k142|55|11|green|C47_1
+ITEM k062|53|13|green|C20_2
+STATS count=144 chars=1425 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:80
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k141
+OK ROLLBACK steps=2
+SNIPPET id=k141 title=C47_0 body=uuuuuuuuu len=9 tags=blue,red desc=- score=56 rev=1 seq=153
+ERR EXISTS
+RESULT 0
+OK REGISTER k144 score=49
+OK REGISTER k145 score=51
+OK REGISTER k146 score=53
+OK UPDATE k144 score=58 rev=1
+OK UPDATE k145 score=57 rev=1
+RESULT 0
+STATS count=147 chars=1460 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=55 p90=62
+TAGSTAT unique=3 top=red:83
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k144
+OK ROLLBACK steps=2
+SNIPPET id=k144 title=C48_0 body=uuuuuuuuuu len=10 tags=blue,red desc=- score=58 rev=1 seq=157
+RESULT 0
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+OK REGISTER k147 score=37
+OK REGISTER k148 score=39
+OK REGISTER k149 score=41
+OK UPDATE k147 score=60 rev=1
+OK UPDATE k148 score=45 rev=1
+RESULT 2
+ITEM k051|68|15|blue,red|C17_0
+ITEM k078|68|15|blue,red|C26_0
+STATS count=150 chars=1484 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:84
+OUTLIERS 0
+TOP k051:68
+OK REMOVE k147
+OK ROLLBACK steps=2
+SNIPPET id=k147 title=C49_0 body=uuuuuuuuuuu len=11 tags=blue,red desc=- score=60 rev=1 seq=160
+ERR NOT_FOUND
+RESULT 1
+ITEM k051|68|15|blue,red|C17_0
+STATS count=150 chars=1484 mean=49 median=49
+PERCENTILES p25=43 p50=49 p75=54 p90=62
+TAGSTAT unique=3 top=blue:84
+OUTLIERS 0
+TOP k051:68,k078:68,k105:68,k132:68,k048:66

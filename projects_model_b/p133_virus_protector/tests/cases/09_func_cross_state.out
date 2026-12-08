@@ -1,0 +1,15 @@
+OK REGISTER alpha zone=WEST risk=7000
+OK SCAN alpha risk=8500 threats=3 scans=1 status=QUARANTINED alert=0
+OK REGISTER beta zone=EAST risk=4000
+ERR POLICY
+OK QUARANTINE beta state=ON risk=4000
+OK SCAN beta risk=4500 threats=1 scans=1 status=QUARANTINED alert=0
+ROW alpha WEST 8500 3 QUARANTINED
+ROW beta EAST 4500 1 QUARANTINED
+COUNT 2
+RANK 1 alpha 8500 3
+RANK 2 beta 4500 1
+SHOWN 2
+REPORT total=2 active=0 quarantined=2
+RISK avg=6500 median=6500 p90=4500 min=4500 max=8500
+THREATS total=4 high=1 zones=2

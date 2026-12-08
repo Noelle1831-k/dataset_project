@@ -1,0 +1,11 @@
+REGISTER id=red phase=setup turns=3 budget=120 alert=30
+REGISTER id=blue phase=main turns=2 budget=90 alert=15
+TICK id=red sec=95
+HOLD id=red
+TICK id=red sec=10
+RESUME id=red
+NEXT id=blue
+FILTER state=ACTIVE
+RANK k=3
+STATS
+EXIT

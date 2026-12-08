@@ -1,0 +1,11 @@
+REGISTER team=Hawks
+REGISTER team=Owls
+UPDATE team=Hawks delta=3 ticks=2
+UPDATE team=Owls delta=6 ticks=1
+ROLLBACK steps=1
+UPDATE team=Owls delta=2 ticks=3
+FILTER min_score=3 sort=ticks order=desc
+LEADERBOARD top=2
+ROLLBACK steps=1
+UPDATE team=Hawks delta=9 ticks=5
+REPORT

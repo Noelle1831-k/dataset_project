@@ -1,0 +1,13 @@
+OK REGISTERED id=X1 tick=1 score=2600
+OK REGISTERED id=X2 tick=2 score=4750
+OK UPDATED id=X1 tick=3 score=7120
+OK RESOLVED id=X2 tick=4
+OK ROLLBACK steps=1 tick=3 records=2
+MATCH n=2
+ROW id=X1 project=CORE module=PARSER severity=CRITICAL status=OPEN occurrences=2 score=7120
+ROW id=X2 project=CORE module=CACHE severity=HIGH status=OPEN occurrences=5 score=4760
+COUNT n=2
+RANK rank=1 id=X1 severity=CRITICAL score=7120
+RANK rank=2 id=X2 severity=HIGH score=4760
+OK ROLLBACK steps=1 tick=2 records=2
+REPORT total=2 open=2 resolved=0 projects=1 sum=7360 mean=3680 median=3680 p90=4750 max=4750 outliers=0 tick=2

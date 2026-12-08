@@ -1,0 +1,11 @@
+REGISTER car=a name=Alpha power=50 grip=50 weight=80
+RUN car=a angle=40 combo=4 speed=100
+ROLLBACK steps=1
+REGISTER car=b name=Beta power=60 grip=60 weight=70
+RUN car=b angle=50 combo=5 speed=120
+ROLLBACK steps=2
+REPORT
+RUN car=a angle=90 combo=10 speed=200
+ROLLBACK steps=1
+LEADERBOARD limit=5 min_score=0
+EXIT

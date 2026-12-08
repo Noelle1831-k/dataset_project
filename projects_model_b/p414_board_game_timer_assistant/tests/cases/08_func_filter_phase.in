@@ -1,0 +1,11 @@
+REGISTER id=a phase=setup turns=2 budget=50 alert=10
+REGISTER id=b phase=main turns=2 budget=50 alert=10
+REGISTER id=c phase=main turns=1 budget=100 alert=50
+TICK id=a sec=45
+TICK id=c sec=55
+HOLD id=b
+FILTER phase=main
+FILTER state=PAUSED
+FILTER alert=yes
+FILTER phase=main state=ACTIVE
+EXIT

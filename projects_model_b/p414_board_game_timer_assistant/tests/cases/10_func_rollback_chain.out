@@ -1,0 +1,15 @@
+OK REGISTER id=a phase=main turns=3 budget=60 alert=15
+OK REGISTER id=b phase=main turns=2 budget=40 alert=10
+OK TICK id=a used=20 remaining=40 turns=3 state=ACTIVE
+OK HOLD id=a state=PAUSED
+ALERT id=b remaining=5
+OK TICK id=b used=35 remaining=5 turns=2 state=ACTIVE
+OK ROLLBACK n=2 restored=2 timers=2
+REPORT id=b phase=main state=ACTIVE turns=2 used=0 budget=40 alert=10 elapsed=0 alerts=0 flagged=no
+STATS count=2 active=2 paused=0 finished=0 alerts=0 mean=10 median=10 p90=0 total_turns=5 ticks=2 rollbacks=1
+ERR RANGE n=6
+STATS count=2 active=2 paused=0 finished=0 alerts=0 mean=10 median=10 p90=0 total_turns=5 ticks=2 rollbacks=1
+ERR DUP id=a
+OK ROLLBACK n=1 restored=1 timers=2
+STATS count=2 active=2 paused=0 finished=0 alerts=0 mean=0 median=0 p90=0 total_turns=5 ticks=2 rollbacks=2
+BYE timers=2
