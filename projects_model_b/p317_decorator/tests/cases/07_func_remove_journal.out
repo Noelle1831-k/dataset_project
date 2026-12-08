@@ -1,0 +1,18 @@
+OK DEFINE id=spoke kind=PATTERN w=5 h=5 ink=200 area=25
+OK FRAME panel=wheel w=30 h=30 area=900
+OK APPLY panel=wheel slot=1 motif=spoke x=0 y=0 scale=100 eff_w=5 eff_h=5 cov_bps=277
+OK APPLY panel=wheel slot=2 motif=spoke x=5 y=5 scale=100 eff_w=5 eff_h=5 cov_bps=277
+OK APPLY panel=wheel slot=3 motif=spoke x=10 y=10 scale=100 eff_w=5 eff_h=5 cov_bps=277
+OK CUSTOMIZE panel=wheel slot=2 field=remove remaining=2
+OK CUSTOMIZE panel=wheel slot=3 field=remove remaining=1
+OK REPORT panel=wheel w=30 h=30 placements=1 area_bps=250000 coverage_bps=277 density=SPARSE mean_area_bps=250000 median_area_bps=250000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=spoke area_bps=250000 share_bps=10000
+OK ROLLBACK panel=wheel reverted=1 depth=4 placements=2
+OK REPORT panel=wheel w=30 h=30 placements=2 area_bps=500000 coverage_bps=555 density=SPARSE mean_area_bps=250000 median_area_bps=250000 outliers=0 top_n=2
+TOP rank=1 slot=1 motif=spoke area_bps=250000 share_bps=5000
+TOP rank=2 slot=3 motif=spoke area_bps=250000 share_bps=5000
+OK ROLLBACK panel=wheel reverted=1 depth=3 placements=3
+OK CUSTOMIZE panel=wheel slot=1 field=remove remaining=2
+OK ROLLBACK panel=wheel reverted=3 depth=1 placements=1
+OK REPORT panel=wheel w=30 h=30 placements=1 area_bps=250000 coverage_bps=277 density=SPARSE mean_area_bps=250000 median_area_bps=250000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=spoke area_bps=250000 share_bps=10000

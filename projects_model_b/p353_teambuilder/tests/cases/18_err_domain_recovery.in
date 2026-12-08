@@ -1,0 +1,18 @@
+ROLLBACK steps=1
+REGISTER team=alpha name=Alpha budget=100
+REGISTER team=alpha name=Alpha budget=100
+RECRUIT team=ghost athlete=g1 role=guard skill=10 stamina=10 salary=0
+RECRUIT team=alpha athlete=a1 role=guard skill=10 stamina=10 salary=0
+RECRUIT team=alpha athlete=a1 role=wing skill=10 stamina=10 salary=0
+RECRUIT team=alpha athlete=a2 role=wing skill=10 stamina=10 salary=999999
+MATCH home=alpha away=beta
+REGISTER team=beta name=Beta budget=100
+MATCH home=alpha away=alpha
+MATCH home=alpha away=beta
+RECRUIT team=beta athlete=b1 role=guard skill=20 stamina=20 salary=0
+RECRUIT team=beta athlete=b2 role=wing skill=20 stamina=20 salary=0
+RECRUIT team=beta athlete=b3 role=post skill=20 stamina=20 salary=0
+MATCH home=alpha away=beta
+ROLLBACK steps=1000
+LEADERBOARD metric=budget
+EXIT

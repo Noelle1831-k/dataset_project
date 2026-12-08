@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p458_battle_squad",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two recruits followed by roster and aggregate inspection."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end recruit, update, drill, rollback and removal workflow."
+    },
+    {
+      "id": "03_func_recruit",
+      "tag": "functional",
+      "in_file": "cases/03_func_recruit.in",
+      "out_file": "cases/03_func_recruit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three roles, a duplicate id, and an invalid role."
+    },
+    {
+      "id": "04_func_update",
+      "tag": "functional",
+      "in_file": "cases/04_func_update.in",
+      "out_file": "cases/04_func_update.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-field, multi-field, zero and maximum update branches."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal, repeated missing removal, and rollback restoration."
+    },
+    {
+      "id": "06_func_drill",
+      "tag": "functional",
+      "in_file": "cases/06_func_drill.in",
+      "out_file": "cases/06_func_drill.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four drill waves exercising win/loss margins and score floors."
+    },
+    {
+      "id": "07_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback.in",
+      "out_file": "cases/07_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback chains, history trim, and unreachable history."
+    },
+    {
+      "id": "08_func_roster",
+      "tag": "functional",
+      "in_file": "cases/08_func_roster.in",
+      "out_file": "cases/08_func_roster.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Role, active, range, sort, order and limit filter combinations."
+    },
+    {
+      "id": "09_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_sort_ties.in",
+      "out_file": "cases/09_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stable id tie-breaking under descending primary sorts."
+    },
+    {
+      "id": "10_func_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats.in",
+      "out_file": "cases/10_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, p90 and outlier rollups over mixed powers."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries, drill guard, and absent rollback history."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 0/999 power and 1/99 cost edges with out-of-range rejects."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative integers, zero cost, malformed id, and zero-stat recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-unit state, full rollback to empty, then equal-key ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continuation and immediate EXIT short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Continue after a rejection, alternate branches, then QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, missing, duplicate, unknown, type and option rejections."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, empty and history failures followed by recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600-command deterministic scale run."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "760-command interleaved mutation and rollback cycles."
+    }
+  ]
+}

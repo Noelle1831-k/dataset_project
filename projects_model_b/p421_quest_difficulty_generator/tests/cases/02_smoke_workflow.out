@@ -1,0 +1,12 @@
+OK REGISTER id=qb score=44 grade=EASY revision=1
+OK REGISTER id=qa score=223 grade=NORMAL revision=2
+OK UPDATE id=qa score=351 grade=HARD revision=3
+OK FILTER count=2
+QUEST id=qa score=351 grade=HARD tier=3
+QUEST id=qb score=44 grade=EASY tier=1
+OK REPORT count=2 mean=197 median=197 p90=351 min=44 max=351
+OK ROLLBACK steps=1 revision=2 restored=1
+OK REMOVE id=qb remaining=1 revision=3
+OK ROLLBACK steps=2 revision=1 restored=2
+OK REPORT count=1 mean=44 median=44 p90=44 min=44 max=44
+OK BYE

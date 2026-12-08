@@ -1,0 +1,21 @@
+OK FRAME panel=solo w=10 h=10 area=100
+OK DEFINE id=one kind=ORNAMENT w=5 h=5 ink=100 area=25
+OK APPLY panel=solo slot=1 motif=one x=0 y=0 scale=100 eff_w=5 eff_h=5 cov_bps=2500
+OK REPORT panel=solo w=10 h=10 placements=1 area_bps=250000 coverage_bps=2500 density=NORMAL mean_area_bps=250000 median_area_bps=250000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=one area_bps=250000 share_bps=10000
+OK REPORT panel=solo w=10 h=10 placements=1 area_bps=250000 coverage_bps=2500 density=NORMAL mean_area_bps=250000 median_area_bps=250000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=one area_bps=250000 share_bps=10000
+OK DEFINE id=aa kind=PATTERN w=10 h=10 ink=200 area=100
+OK DEFINE id=bb kind=BORDER w=20 h=5 ink=200 area=100
+OK DEFINE id=cc kind=FRAME w=50 h=2 ink=200 area=100
+OK FRAME panel=tie w=40 h=40 area=1600
+OK APPLY panel=tie slot=1 motif=aa x=0 y=0 scale=100 eff_w=10 eff_h=10 cov_bps=625
+OK APPLY panel=tie slot=2 motif=bb x=0 y=10 scale=100 eff_w=20 eff_h=5 cov_bps=625
+ERR BAD_ARG
+OK REPORT panel=tie w=40 h=40 placements=2 area_bps=2000000 coverage_bps=1250 density=NORMAL mean_area_bps=1000000 median_area_bps=1000000 outliers=0 top_n=2
+TOP rank=1 slot=1 motif=aa area_bps=1000000 share_bps=5000
+TOP rank=2 slot=2 motif=bb area_bps=1000000 share_bps=5000
+OK FILTER kind=ANY min_ink=200 max_ink=200 count=3
+MOTIF id=aa kind=PATTERN w=10 h=10 ink=200 area=100
+MOTIF id=bb kind=BORDER w=20 h=5 ink=200 area=100
+MOTIF id=cc kind=FRAME w=50 h=2 ink=200 area=100

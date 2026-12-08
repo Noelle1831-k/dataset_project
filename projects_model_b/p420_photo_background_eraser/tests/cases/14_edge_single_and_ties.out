@@ -1,0 +1,17 @@
+OK CREATE id=t1 w=1 h=1 area=1
+OK CREATE id=t2 w=2 h=2 area=4
+OK CREATE id=t3 w=4 h=4 area=16
+OK ERASE id=t1 added=1 erased=1 coverage_bp=10000 rev=1
+OK ERASE id=t2 added=1 erased=1 coverage_bp=2500 rev=1
+OK ERASE id=t3 added=3 erased=3 coverage_bp=1875 rev=1
+OK INSPECT id=t1 size=1x1 bg=#000000 state=ready erased=1 kept=0 coverage_bp=10000 rev=1 rect_ops=1 area_mean=1 area_median=1 last=erase
+OK INSPECT id=t2 size=2x2 bg=#000000 state=editing erased=1 kept=3 coverage_bp=2500 rev=1 rect_ops=1 area_mean=1 area_median=1 last=erase
+OK INSPECT id=t3 size=4x4 bg=#000000 state=editing erased=3 kept=13 coverage_bp=1875 rev=1 rect_ops=1 area_mean=3 area_median=3 last=erase
+OK LEADERBOARD matched=3 shown=3
+ROW rank=1 id=t3 state=editing coverage_bp=1875 erased=3 rev=1
+ROW rank=2 id=t1 state=ready coverage_bp=10000 erased=1 rev=1
+ROW rank=3 id=t2 state=editing coverage_bp=2500 erased=1 rev=1
+OK LEADERBOARD matched=3 shown=3
+ROW rank=1 id=t1 state=ready coverage_bp=10000 erased=1 rev=1
+ROW rank=2 id=t2 state=editing coverage_bp=2500 erased=1 rev=1
+ROW rank=3 id=t3 state=editing coverage_bp=1875 erased=3 rev=1

@@ -1,0 +1,17 @@
+OK DEFINE id=trellis kind=PATTERN w=20 h=20 ink=400 area=400
+OK DEFINE id=rim kind=FRAME w=30 h=30 ink=700 area=900
+OK FRAME panel=poster w=120 h=90 area=10800
+OK APPLY panel=poster slot=1 motif=rim x=10 y=10 scale=200 eff_w=60 eff_h=60 cov_bps=3333
+OK APPLY panel=poster slot=2 motif=trellis x=40 y=30 scale=100 eff_w=20 eff_h=20 cov_bps=370
+OK CUSTOMIZE panel=poster slot=1 field=ink value=250 eff_w=60 eff_h=60
+OK CUSTOMIZE panel=poster slot=2 field=scale value=300 eff_w=60 eff_h=60
+OK REPORT panel=poster w=120 h=90 placements=2 area_bps=72000000 coverage_bps=6666 density=DENSE mean_area_bps=36000000 median_area_bps=36000000 outliers=0 top_n=2
+TOP rank=1 slot=1 motif=rim area_bps=36000000 share_bps=5000
+TOP rank=2 slot=2 motif=trellis area_bps=36000000 share_bps=5000
+OK ROLLBACK panel=poster reverted=1 depth=3 placements=2
+OK REPORT panel=poster w=120 h=90 placements=2 area_bps=40000000 coverage_bps=3703 density=NORMAL mean_area_bps=20000000 median_area_bps=20000000 outliers=0 top_n=2
+TOP rank=1 slot=1 motif=rim area_bps=36000000 share_bps=9000
+TOP rank=2 slot=2 motif=trellis area_bps=4000000 share_bps=1000
+OK FILTER kind=ANY min_ink=200 max_ink=800 count=2
+MOTIF id=rim kind=FRAME w=30 h=30 ink=700 area=900
+MOTIF id=trellis kind=PATTERN w=20 h=20 ink=400 area=400

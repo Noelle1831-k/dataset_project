@@ -1,0 +1,16 @@
+REGISTER id=th1 mode=NOTE level=1 seed=9
+ANSWER id=th1 value=1 latency=0
+REGISTER id=th2 mode=INTERVAL level=5 seed=9
+ANSWER id=th2 value=12 latency=60000
+REGISTER id=th3 mode=NOTE level=1 seed=9999
+ANSWER id=th3 value=2 latency=60000
+REGISTER id=th4 mode=INTERVAL level=5 seed=0
+ANSWER id=th4 value=9 latency=585
+ANSWER id=th4 value=2 latency=159
+INSPECT id=th4
+ANSWER id=th4 value=7 latency=371
+ANSWER id=th4 value=12 latency=796
+INSPECT id=th4
+FILTER mode=ALL min_level=3 max_level=3
+LEADERBOARD k=10 by=ATTEMPTS
+EXIT

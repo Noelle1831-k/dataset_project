@@ -1,0 +1,15 @@
+OK CREATE id=zero w=5 h=5 area=25
+ERR LOW_COVERAGE
+OK CREATE id=at2500 w=8 h=5 area=40
+OK ERASE id=at2500 added=8 erased=8 coverage_bp=2000 rev=1
+ERR LOW_COVERAGE
+OK CREATE id=below w=5 h=5 area=25
+OK ERASE id=below added=4 erased=4 coverage_bp=1600 rev=1
+ERR LOW_COVERAGE
+OK CREATE id=almost w=10 h=10 area=100
+OK ERASE id=almost added=90 erased=90 coverage_bp=9000 rev=1
+OK INSPECT id=almost size=10x10 bg=#000000 state=editing erased=90 kept=10 coverage_bp=9000 rev=1 rect_ops=1 area_mean=90 area_median=90 last=erase
+OK ERASE id=almost added=10 erased=100 coverage_bp=10000 rev=2
+OK INSPECT id=almost size=10x10 bg=#000000 state=ready erased=100 kept=0 coverage_bp=10000 rev=2 rect_ops=2 area_mean=50 area_median=50 last=erase
+OK LEADERBOARD matched=1 shown=1
+ROW rank=1 id=almost state=ready coverage_bp=10000 erased=100 rev=2

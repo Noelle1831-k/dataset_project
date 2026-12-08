@@ -1,0 +1,21 @@
+OK DEFINE id=cell kind=ORNAMENT w=10 h=10 ink=100 area=100
+OK FRAME panel=board w=50 h=50 area=2500
+OK APPLY panel=board slot=1 motif=cell x=0 y=0 scale=100 eff_w=10 eff_h=10 cov_bps=400
+OK APPLY panel=board slot=2 motif=cell x=40 y=40 scale=100 eff_w=10 eff_h=10 cov_bps=400
+OK APPLY panel=board slot=3 motif=cell x=20 y=20 scale=100 eff_w=10 eff_h=10 cov_bps=400
+OK CUSTOMIZE panel=board slot=2 field=remove remaining=2
+OK APPLY panel=board slot=4 motif=cell x=0 y=40 scale=100 eff_w=10 eff_h=10 cov_bps=400
+OK REPORT panel=board w=50 h=50 placements=3 area_bps=3000000 coverage_bps=1200 density=NORMAL mean_area_bps=1000000 median_area_bps=1000000 outliers=0 top_n=3
+TOP rank=1 slot=1 motif=cell area_bps=1000000 share_bps=3333
+TOP rank=2 slot=3 motif=cell area_bps=1000000 share_bps=3333
+TOP rank=3 slot=4 motif=cell area_bps=1000000 share_bps=3333
+OK ROLLBACK panel=board reverted=2 depth=3 placements=3
+OK APPLY panel=board slot=4 motif=cell x=20 y=0 scale=150 eff_w=15 eff_h=15 cov_bps=900
+ERR BAD_ARG
+OK APPLY panel=board slot=5 motif=cell x=35 y=35 scale=150 eff_w=15 eff_h=15 cov_bps=900
+OK REPORT panel=board w=50 h=50 placements=5 area_bps=7500000 coverage_bps=3000 density=NORMAL mean_area_bps=1500000 median_area_bps=1000000 outliers=0 top_n=5
+TOP rank=1 slot=4 motif=cell area_bps=2250000 share_bps=3000
+TOP rank=2 slot=5 motif=cell area_bps=2250000 share_bps=3000
+TOP rank=3 slot=1 motif=cell area_bps=1000000 share_bps=1333
+TOP rank=4 slot=2 motif=cell area_bps=1000000 share_bps=1333
+TOP rank=5 slot=3 motif=cell area_bps=1000000 share_bps=1333

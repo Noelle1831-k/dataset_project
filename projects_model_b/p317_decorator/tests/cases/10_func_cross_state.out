@@ -1,0 +1,26 @@
+OK DEFINE id=dot kind=ORNAMENT w=4 h=4 ink=100 area=16
+OK DEFINE id=line kind=BORDER w=30 h=2 ink=250 area=60
+OK DEFINE id=mesh kind=PATTERN w=12 h=12 ink=450 area=144
+OK FRAME panel=red w=60 h=60 area=3600
+OK FRAME panel=blue w=60 h=60 area=3600
+OK FRAME panel=green w=60 h=60 area=3600
+OK APPLY panel=red slot=1 motif=dot x=0 y=0 scale=100 eff_w=4 eff_h=4 cov_bps=44
+OK APPLY panel=blue slot=1 motif=line x=0 y=0 scale=200 eff_w=60 eff_h=4 cov_bps=666
+OK APPLY panel=green slot=1 motif=mesh x=10 y=10 scale=100 eff_w=12 eff_h=12 cov_bps=400
+OK APPLY panel=red slot=2 motif=line x=10 y=10 scale=100 eff_w=30 eff_h=2 cov_bps=166
+ERR BAD_ARG
+OK CUSTOMIZE panel=green slot=1 field=ink value=900 eff_w=12 eff_h=12
+OK CUSTOMIZE panel=red slot=1 field=remove remaining=1
+OK ROLLBACK panel=green reverted=1 depth=1 placements=1
+OK ROLLBACK panel=red reverted=1 depth=2 placements=2
+OK REPORT panel=red w=60 h=60 placements=2 area_bps=760000 coverage_bps=211 density=SPARSE mean_area_bps=380000 median_area_bps=380000 outliers=0 top_n=2
+TOP rank=1 slot=2 motif=line area_bps=600000 share_bps=7894
+TOP rank=2 slot=1 motif=dot area_bps=160000 share_bps=2105
+OK REPORT panel=blue w=60 h=60 placements=1 area_bps=2400000 coverage_bps=666 density=SPARSE mean_area_bps=2400000 median_area_bps=2400000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=line area_bps=2400000 share_bps=10000
+OK REPORT panel=green w=60 h=60 placements=1 area_bps=1440000 coverage_bps=400 density=SPARSE mean_area_bps=1440000 median_area_bps=1440000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=mesh area_bps=1440000 share_bps=10000
+OK FILTER kind=ANY min_ink=100 max_ink=500 count=3
+MOTIF id=mesh kind=PATTERN w=12 h=12 ink=450 area=144
+MOTIF id=line kind=BORDER w=30 h=2 ink=250 area=60
+MOTIF id=dot kind=ORNAMENT w=4 h=4 ink=100 area=16

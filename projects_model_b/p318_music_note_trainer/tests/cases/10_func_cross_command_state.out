@@ -1,0 +1,27 @@
+OK REGISTER eid=x1 mode=NOTE level=1 items=5
+OK REGISTER eid=x2 mode=NOTE level=2 items=6
+OK REGISTER eid=x3 mode=INTERVAL level=3 items=7
+OK ANSWER eid=x1 q=0 expected=6 value=6 correct=1 accuracy_bp=10000 streak=1 level=1
+OK ANSWER eid=x2 q=0 expected=4 value=5 correct=0 accuracy_bp=0 streak=0 level=2
+OK ANSWER eid=x3 q=0 expected=6 value=6 correct=1 accuracy_bp=10000 streak=1 level=3
+OK ANSWER eid=x1 q=1 expected=1 value=1 correct=1 accuracy_bp=10000 streak=2 level=1
+OK ANSWER eid=x2 q=1 expected=11 value=12 correct=0 accuracy_bp=0 streak=0 level=2
+OK ANSWER eid=x3 q=1 expected=11 value=11 correct=1 accuracy_bp=10000 streak=2 level=3
+OK ANSWER eid=x1 q=2 expected=8 value=8 correct=1 accuracy_bp=10000 streak=0 level=2
+OK ANSWER eid=x2 q=2 expected=6 value=7 correct=0 accuracy_bp=0 streak=0 level=2
+OK LEADERBOARD by=ACCURACY count=3
+RANK pos=1 eid=x1 value=10000 accuracy_bp=10000 attempts=3
+RANK pos=2 eid=x3 value=10000 accuracy_bp=10000 attempts=2
+RANK pos=3 eid=x2 value=0 accuracy_bp=0 attempts=3
+OK ROLLBACK reverted=4 remaining=7
+OK FILTER count=2 mode=NOTE min_level=1 max_level=2
+ITEM eid=x1 mode=NOTE level=1 attempts=2 accuracy_bp=10000
+ITEM eid=x2 mode=NOTE level=2 attempts=1 accuracy_bp=0
+OK LEADERBOARD by=STREAK count=2
+RANK pos=1 eid=x1 value=2 accuracy_bp=10000 attempts=2
+RANK pos=2 eid=x3 value=1 accuracy_bp=10000 attempts=1
+OK REPORT exercises=3 attempts=4 correct=3 accuracy_bp=7500 mean_latency=408 median_latency=460 p90_latency=624
+OK INSPECT eid=x3 mode=INTERVAL level=3 seed=333 attempts=1 correct=1 accuracy_bp=10000 streak=1 best_streak=1 latency_total=533 level_ups=0 status=ACTIVE
+OK ROLLBACK reverted=1 remaining=6
+OK REPORT exercises=3 attempts=3 correct=2 accuracy_bp=6666 mean_latency=336 median_latency=388 p90_latency=533
+OK EXIT

@@ -1,0 +1,11 @@
+OK CREATE id=layers w=6 h=5 area=30
+OK ERASE id=layers added=20 erased=20 coverage_bp=6666 rev=1
+OK REPLACE id=layers bg=#445566 state=editing coverage_bp=6666 rev=2
+OK RESTORE id=layers removed=6 erased=14 coverage_bp=4666 rev=3
+OK ERASE id=layers added=5 erased=19 coverage_bp=6333 rev=4
+OK ROLLBACK id=layers steps=1 rev=4 now=3 erased=14 coverage_bp=4666
+OK INSPECT id=layers size=6x5 bg=#445566 state=editing erased=14 kept=16 coverage_bp=4666 rev=3 rect_ops=2 area_mean=13 area_median=13 last=restore
+OK ROLLBACK id=layers steps=3 rev=3 now=0 erased=0 coverage_bp=0
+OK INSPECT id=layers size=6x5 bg=#010203 state=untouched erased=0 kept=30 coverage_bp=0 rev=0 rect_ops=0 area_mean=0 area_median=0 last=none
+ERR ROLLBACK_RANGE
+OK INSPECT id=layers size=6x5 bg=#010203 state=untouched erased=0 kept=30 coverage_bp=0 rev=0 rect_ops=0 area_mean=0 area_median=0 last=none

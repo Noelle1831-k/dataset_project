@@ -1,0 +1,12 @@
+REGISTER team=undo name=Undo budget=1000
+RECRUIT team=undo athlete=u1 role=guard skill=65 stamina=60 salary=100
+RECRUIT team=undo athlete=u2 role=wing skill=75 stamina=65 salary=100
+TRAIN team=undo athlete=u2 drill=offense
+FILTER team=undo sort=id
+ROLLBACK steps=1
+FILTER team=undo sort=id
+ROLLBACK steps=1
+LEADERBOARD metric=roster
+ROLLBACK steps=1
+LEADERBOARD metric=budget
+EXIT

@@ -1,0 +1,13 @@
+CREATE id=a w=4 h=4 bg=000000
+CREATE id=a w=2 h=2 bg=FFFFFF
+INSPECT id=missing
+ERASE id=a x=0 y=0 w=9 h=1
+ERASE id=a x=3 y=3 w=2 h=2
+REPLACE id=a bg=FF0000
+ROLLBACK id=a steps=1
+ERASE id=a x=0 y=0 w=2 h=2
+REPLACE id=a bg=00FF00
+ROLLBACK id=a steps=1
+INSPECT id=a
+LEADERBOARD state=editing top=2
+EXIT

@@ -1,0 +1,12 @@
+INIT width=9 height=9
+DEPLOY id=X side=blue kind=cavalry x=1 y=1 hp=90 atk=22 range=2
+DEPLOY id=Y side=red kind=artillery x=3 y=1 hp=70 atk=18 range=4
+MOVE id=X x=2 y=1
+STRIKE id=X target=Y
+ROLLBACK steps=1
+DEPLOY id=Z side=blue kind=infantry x=8 y=8 hp=44 atk=12 range=1
+REPORT mode=units sort=id_asc
+STRIKE id=Z target=Y
+REPORT mode=stats
+REPORT mode=leaderboard limit=1
+EXIT

@@ -1,0 +1,20 @@
+REGISTER id=x1 mode=NOTE level=1 seed=111
+REGISTER id=x2 mode=NOTE level=2 seed=222
+REGISTER id=x3 mode=INTERVAL level=3 seed=333
+ANSWER id=x1 value=6 latency=88
+ANSWER id=x2 value=5 latency=388
+ANSWER id=x3 value=6 latency=533
+ANSWER id=x1 value=1 latency=624
+ANSWER id=x2 value=12 latency=244
+ANSWER id=x3 value=11 latency=428
+ANSWER id=x1 value=8 latency=726
+ANSWER id=x2 value=7 latency=504
+LEADERBOARD k=3 by=ACCURACY
+ROLLBACK n=4
+FILTER mode=NOTE min_level=1 max_level=2
+LEADERBOARD k=2 by=STREAK
+REPORT
+INSPECT id=x3
+ROLLBACK n=1
+REPORT
+EXIT

@@ -1,0 +1,10 @@
+OK CREATE id=canvas w=8 h=5 area=40
+OK CREATE id=small w=5 h=5 area=25
+OK ERASE id=canvas added=8 erased=8 coverage_bp=2000 rev=1
+ERR LOW_COVERAGE
+OK ERASE id=small added=4 erased=4 coverage_bp=1600 rev=1
+ERR LOW_COVERAGE
+OK RESTORE id=canvas removed=1 erased=7 coverage_bp=1750 rev=2
+ERR LOW_COVERAGE
+OK INSPECT id=canvas size=8x5 bg=#000000 state=editing erased=7 kept=33 coverage_bp=1750 rev=2 rect_ops=2 area_mean=4 area_median=4 last=restore
+OK INSPECT id=small size=5x5 bg=#111111 state=editing erased=4 kept=21 coverage_bp=1600 rev=1 rect_ops=1 area_mean=4 area_median=4 last=erase

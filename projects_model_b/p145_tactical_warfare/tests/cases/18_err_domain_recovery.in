@@ -1,0 +1,19 @@
+INIT width=5 height=5
+ROLLBACK
+DEPLOY id=A side=blue kind=infantry x=0 y=0 hp=50 atk=20 range=2
+DEPLOY id=A side=red kind=infantry x=1 y=0 hp=100 atk=20 range=2
+DEPLOY id=B side=red kind=infantry x=0 y=0 hp=100 atk=20 range=2
+MOVE id=GHOST x=0 y=1
+REPORT mode=units side=green
+REPORT mode=units minhp=80 maxhp=20
+REPORT mode=units sort=power
+DEPLOY id=C side=blue kind=cavalry x=4 y=4 hp=60 atk=15 range=2
+MOVE id=C x=2 y=4
+MOVE id=A x=3 y=0
+STRIKE id=A target=C
+STRIKE id=C target=A
+STRIKE id=A target=B
+REPORT mode=leaderboard
+ROLLBACK steps=3
+REPORT mode=stats
+EXIT

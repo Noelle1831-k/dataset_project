@@ -1,0 +1,17 @@
+OK REGISTERED team=undo name=Undo budget=1000
+OK RECRUITED athlete=u1 team=undo role=guard skill=65 stamina=60 salary=100
+OK RECRUITED athlete=u2 team=undo role=wing skill=75 stamina=65 salary=100
+OK TRAINED athlete=u2 skill=78 stamina=64 budget=790
+OK FILTER count=2 mean_skill=71 median_skill=71 p90_skill=78 top_skill=78 outliers=0
+ROW athlete=u2 team=undo role=wing skill=78 stamina=64 salary=100
+ROW athlete=u1 team=undo role=guard skill=65 stamina=60 salary=100
+OK ROLLBACK steps=1 restored=1 history=3
+OK FILTER count=2 mean_skill=70 median_skill=70 p90_skill=75 top_skill=75 outliers=0
+ROW athlete=u2 team=undo role=wing skill=75 stamina=65 salary=100
+ROW athlete=u1 team=undo role=guard skill=65 stamina=60 salary=100
+OK ROLLBACK steps=1 restored=1 history=2
+OK LEADERBOARD metric=roster count=1
+RANK pos=1 team=undo value=1
+OK ROLLBACK steps=1 restored=1 history=1
+OK LEADERBOARD metric=budget count=1
+RANK pos=1 team=undo value=1000

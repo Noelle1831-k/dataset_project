@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p318_music_note_trainer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two exercises and answer once each, then inspect and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-exercise workflow with a rollback step and a leaderboard query."
+    },
+    {
+      "id": "03_func_register_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_inspect.in",
+      "out_file": "cases/03_func_register_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration across level/seed extremes followed by per-entity inspection."
+    },
+    {
+      "id": "04_func_answer_scoring",
+      "tag": "functional",
+      "in_file": "cases/04_func_answer_scoring.in",
+      "out_file": "cases/04_func_answer_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Scoring branch coverage: hits, misses and accuracy basis-point rollups."
+    },
+    {
+      "id": "05_func_level_promotion",
+      "tag": "functional",
+      "in_file": "cases/05_func_level_promotion.in",
+      "out_file": "cases/05_func_level_promotion.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Streak gate promotion from level 1 upward, including the capped level."
+    },
+    {
+      "id": "06_func_filter_modes",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_modes.in",
+      "out_file": "cases/06_func_filter_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mode predicates, inclusive level windows and an inverted window."
+    },
+    {
+      "id": "07_func_leaderboard_tiebreak",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_tiebreak.in",
+      "out_file": "cases/07_func_leaderboard_tiebreak.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking: metric desc, accuracy desc, attempts desc, id asc."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained rollbacks across answers and exercise creation records."
+    },
+    {
+      "id": "09_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_stats.in",
+      "out_file": "cases/09_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, even-count median and p90 latency rollups before and after rollback."
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved answers, filters, leaderboards, rollback and report state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty registry queries and an empty-journal rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bounds: value 1/12, latency 0/60000, streak gate at 2 and 3."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero and negative arguments plus out-of-range numeric sweeps."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity, top-K larger than the registry and a no-match filter."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop; trailing commands must never run."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and malformed lines continue the loop; QUIT breaks it."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicates, bad modes, ids and arity errors."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown ids and over-deep rollbacks followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Forty registered exercises with 480 scored answers and periodic queries."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/answer/rollback/query cycles over 26 churn blocks."
+    }
+  ]
+}

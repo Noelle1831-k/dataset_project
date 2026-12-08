@@ -1,0 +1,19 @@
+OK DEFINE id=leaf kind=ORNAMENT w=10 h=10 ink=300 area=100
+OK FRAME panel=chain w=40 h=40 area=1600
+OK APPLY panel=chain slot=1 motif=leaf x=0 y=0 scale=100 eff_w=10 eff_h=10 cov_bps=625
+OK APPLY panel=chain slot=2 motif=leaf x=20 y=0 scale=100 eff_w=10 eff_h=10 cov_bps=625
+OK APPLY panel=chain slot=3 motif=leaf x=0 y=20 scale=100 eff_w=10 eff_h=10 cov_bps=625
+OK CUSTOMIZE panel=chain slot=1 field=ink value=111 eff_w=10 eff_h=10
+OK CUSTOMIZE panel=chain slot=2 field=scale value=200 eff_w=20 eff_h=20
+OK ROLLBACK panel=chain reverted=2 depth=3 placements=3
+OK REPORT panel=chain w=40 h=40 placements=3 area_bps=3000000 coverage_bps=1875 density=NORMAL mean_area_bps=1000000 median_area_bps=1000000 outliers=0 top_n=3
+TOP rank=1 slot=1 motif=leaf area_bps=1000000 share_bps=3333
+TOP rank=2 slot=2 motif=leaf area_bps=1000000 share_bps=3333
+TOP rank=3 slot=3 motif=leaf area_bps=1000000 share_bps=3333
+OK ROLLBACK panel=chain reverted=1 depth=2 placements=2
+ERR NO_HISTORY
+ERR NO_HISTORY
+ERR NO_SLOT
+OK REPORT panel=chain w=40 h=40 placements=2 area_bps=2000000 coverage_bps=1250 density=NORMAL mean_area_bps=1000000 median_area_bps=1000000 outliers=0 top_n=2
+TOP rank=1 slot=1 motif=leaf area_bps=1000000 share_bps=5000
+TOP rank=2 slot=2 motif=leaf area_bps=1000000 share_bps=5000

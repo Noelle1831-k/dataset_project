@@ -1,0 +1,20 @@
+ERR NO_PANEL
+OK DEFINE id=dup kind=PATTERN w=5 h=5 ink=10 area=25
+ERR EXISTS
+OK FRAME panel=board w=40 h=40 area=1600
+ERR EXISTS
+ERR NO_MOTIF
+ERR NO_SLOT
+ERR NO_HISTORY
+OK DEFINE id=real kind=ORNAMENT w=12 h=12 ink=400 area=144
+OK APPLY panel=board slot=1 motif=real x=0 y=0 scale=100 eff_w=12 eff_h=12 cov_bps=900
+ERR BAD_ARG
+OK CUSTOMIZE panel=board slot=1 field=x value=5 eff_w=12 eff_h=12
+OK REPORT panel=board w=40 h=40 placements=1 area_bps=1440000 coverage_bps=900 density=SPARSE mean_area_bps=1440000 median_area_bps=1440000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=real area_bps=1440000 share_bps=10000
+OK CUSTOMIZE panel=board slot=1 field=ink value=50 eff_w=12 eff_h=12
+OK ROLLBACK panel=board reverted=1 depth=2 placements=1
+OK REPORT panel=board w=40 h=40 placements=1 area_bps=1440000 coverage_bps=900 density=SPARSE mean_area_bps=1440000 median_area_bps=1440000 outliers=0 top_n=1
+TOP rank=1 slot=1 motif=real area_bps=1440000 share_bps=10000
+OK CUSTOMIZE panel=board slot=1 field=remove remaining=0
+ERR NO_SLOT

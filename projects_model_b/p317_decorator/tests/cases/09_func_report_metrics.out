@@ -1,0 +1,27 @@
+OK DEFINE id=tiny kind=ORNAMENT w=2 h=2 ink=100 area=4
+OK DEFINE id=small kind=PATTERN w=3 h=3 ink=200 area=9
+OK DEFINE id=mid kind=BORDER w=10 h=10 ink=300 area=100
+OK DEFINE id=huge kind=FRAME w=40 h=40 ink=400 area=1600
+OK FRAME panel=canvas w=100 h=100 area=10000
+OK APPLY panel=canvas slot=1 motif=tiny x=0 y=0 scale=100 eff_w=2 eff_h=2 cov_bps=4
+OK APPLY panel=canvas slot=2 motif=tiny x=5 y=5 scale=100 eff_w=2 eff_h=2 cov_bps=4
+OK APPLY panel=canvas slot=3 motif=tiny x=10 y=10 scale=100 eff_w=2 eff_h=2 cov_bps=4
+OK APPLY panel=canvas slot=4 motif=mid x=20 y=20 scale=100 eff_w=10 eff_h=10 cov_bps=100
+OK APPLY panel=canvas slot=5 motif=huge x=0 y=0 scale=100 eff_w=40 eff_h=40 cov_bps=1600
+OK REPORT panel=canvas w=100 h=100 placements=5 area_bps=17120000 coverage_bps=1712 density=NORMAL mean_area_bps=3424000 median_area_bps=40000 outliers=1 top_n=3
+TOP rank=1 slot=5 motif=huge area_bps=16000000 share_bps=9345
+TOP rank=2 slot=4 motif=mid area_bps=1000000 share_bps=584
+TOP rank=3 slot=1 motif=tiny area_bps=40000 share_bps=23
+OK APPLY panel=canvas slot=6 motif=small x=80 y=80 scale=100 eff_w=3 eff_h=3 cov_bps=9
+OK CUSTOMIZE panel=canvas slot=5 field=scale value=150 eff_w=60 eff_h=60
+OK REPORT panel=canvas w=100 h=100 placements=6 area_bps=37210000 coverage_bps=3721 density=NORMAL mean_area_bps=6201666 median_area_bps=65000 outliers=1 top_n=2
+TOP rank=1 slot=5 motif=huge area_bps=36000000 share_bps=9674
+TOP rank=2 slot=4 motif=mid area_bps=1000000 share_bps=268
+OK FRAME panel=pair w=100 h=100 area=10000
+OK APPLY panel=pair slot=1 motif=tiny x=0 y=0 scale=100 eff_w=2 eff_h=2 cov_bps=4
+OK APPLY panel=pair slot=2 motif=huge x=10 y=10 scale=100 eff_w=40 eff_h=40 cov_bps=1600
+OK REPORT panel=pair w=100 h=100 placements=2 area_bps=16040000 coverage_bps=1604 density=NORMAL mean_area_bps=8020000 median_area_bps=8020000 outliers=0 top_n=1
+TOP rank=1 slot=2 motif=huge area_bps=16000000 share_bps=9975
+OK REPORT panel=pair w=100 h=100 placements=2 area_bps=16040000 coverage_bps=1604 density=NORMAL mean_area_bps=8020000 median_area_bps=8020000 outliers=0 top_n=2
+TOP rank=1 slot=2 motif=huge area_bps=16000000 share_bps=9975
+TOP rank=2 slot=1 motif=tiny area_bps=40000 share_bps=24

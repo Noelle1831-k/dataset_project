@@ -1,0 +1,15 @@
+OK REGISTER id=r1 score=7 grade=EASY revision=1
+OK REGISTER id=r2 score=80 grade=EASY revision=2
+OK REGISTER id=r3 score=521 grade=HARD revision=3
+OK REMOVE id=r2 remaining=2 revision=4
+OK UPDATE id=r1 score=167 grade=NORMAL revision=5
+OK FILTER count=2
+QUEST id=r3 score=521 grade=HARD tier=4
+QUEST id=r1 score=167 grade=NORMAL tier=5
+OK ROLLBACK steps=1 revision=4 restored=1
+OK ROLLBACK steps=1 revision=3 restored=1
+OK REPORT count=3 mean=202 median=80 p90=521 min=7 max=521
+OK ROLLBACK steps=3 revision=0 restored=3
+OK REPORT count=0 mean=0 median=0 p90=0 min=0 max=0
+OK FILTER count=0
+OK BYE

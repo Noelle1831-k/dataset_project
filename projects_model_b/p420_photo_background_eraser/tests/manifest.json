@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p420_photo_background_eraser",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, erase, inspect, and default leaderboard."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-image edit flow with threshold replacement."
+    },
+    {
+      "id": "03_func_create_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_inspect.in",
+      "out_file": "cases/03_func_create_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Creation limits, packed colours, and complete inspection output."
+    },
+    {
+      "id": "04_func_erase_restore",
+      "tag": "functional",
+      "in_file": "cases/04_func_erase_restore.in",
+      "out_file": "cases/04_func_erase_restore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Disjoint and overlapping rectangle bookkeeping."
+    },
+    {
+      "id": "05_func_partial_rects",
+      "tag": "functional",
+      "in_file": "cases/05_func_partial_rects.in",
+      "out_file": "cases/05_func_partial_rects.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Many narrow strips and one-cell edits exercise mask indexing."
+    },
+    {
+      "id": "06_func_replace_policy",
+      "tag": "functional",
+      "in_file": "cases/06_func_replace_policy.in",
+      "out_file": "cases/06_func_replace_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Replacement at the exact 2500 bp threshold plus later mutation."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback suffixes with colour and rectangle replay."
+    },
+    {
+      "id": "08_func_coverage_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_coverage_ties.in",
+      "out_file": "cases/08_func_coverage_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal coverage broken by erased count then identifier."
+    },
+    {
+      "id": "09_func_id_ranking",
+      "tag": "functional",
+      "in_file": "cases/09_func_id_ranking.in",
+      "out_file": "cases/09_func_id_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identifier ranking is ascending and independent of creation order."
+    },
+    {
+      "id": "10_func_state_filter",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_filter.in",
+      "out_file": "cases/10_func_state_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State filter boundaries for untouched, editing, and ready images."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input lines are ignored and an empty leaderboard is valid."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 0/2500/9999/10000 basis-point comparisons."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum canvas, one-cell canvas, lower-case colour, and invalid extents."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-cell edits and three-way ranking ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT terminates before later commands; a second EXIT is unreachable."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank continue, unknown command recovery, mixed case, and QUIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys, bad ranges, and armed recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, bounds, policy, and rollback errors followed by valid edits."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600-command deterministic mixed lifecycle over 40 images."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated edit/undo/query cycles with intentional range errors."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+INIT width=12 height=12
+DEPLOY id=I1 side=blue kind=infantry x=0 y=0 hp=120 atk=25 range=2
+DEPLOY id=I2 side=blue kind=infantry x=1 y=0 hp=80 atk=35 range=1
+DEPLOY id=I3 side=red kind=infantry x=2 y=0 hp=60 atk=15 range=3
+DEPLOY id=C1 side=blue kind=cavalry x=3 y=0 hp=140 atk=20 range=1
+REPORT mode=units side=blue status=active kind=infantry minhp=70 maxhp=150 sort=hp_desc limit=2
+REPORT mode=units sort=atk_desc limit=3
+STRIKE id=I2 target=I3
+STRIKE id=I3 target=I2
+REPORT mode=units status=dead sort=hp_asc
+EXIT

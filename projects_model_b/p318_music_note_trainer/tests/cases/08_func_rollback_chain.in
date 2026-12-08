@@ -1,0 +1,15 @@
+REGISTER id=rb mode=NOTE level=2 seed=21
+REGISTER id=rc mode=INTERVAL level=3 seed=22
+ANSWER id=rb value=1 latency=443
+ANSWER id=rb value=8 latency=826
+ANSWER id=rb value=3 latency=276
+ANSWER id=rb value=3 latency=148
+ROLLBACK n=1
+INSPECT id=rb
+ROLLBACK n=2
+INSPECT id=rb
+FILTER mode=ALL min_level=1 max_level=5
+ROLLBACK n=2
+REPORT
+INSPECT id=rc
+EXIT

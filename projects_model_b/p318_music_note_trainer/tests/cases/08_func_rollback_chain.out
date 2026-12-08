@@ -1,0 +1,17 @@
+OK REGISTER eid=rb mode=NOTE level=2 items=6
+OK REGISTER eid=rc mode=INTERVAL level=3 items=7
+OK ANSWER eid=rb q=0 expected=1 value=1 correct=1 accuracy_bp=10000 streak=1 level=2
+OK ANSWER eid=rb q=1 expected=8 value=8 correct=1 accuracy_bp=10000 streak=2 level=2
+OK ANSWER eid=rb q=2 expected=3 value=3 correct=1 accuracy_bp=10000 streak=0 level=3
+OK ANSWER eid=rb q=3 expected=3 value=3 correct=1 accuracy_bp=10000 streak=1 level=3
+OK ROLLBACK reverted=1 remaining=5
+OK INSPECT eid=rb mode=NOTE level=3 seed=21 attempts=3 correct=3 accuracy_bp=10000 streak=0 best_streak=3 latency_total=1545 level_ups=1 status=ACTIVE
+OK ROLLBACK reverted=2 remaining=3
+OK INSPECT eid=rb mode=NOTE level=2 seed=21 attempts=1 correct=1 accuracy_bp=10000 streak=1 best_streak=1 latency_total=443 level_ups=0 status=ACTIVE
+OK FILTER count=2 mode=ALL min_level=1 max_level=5
+ITEM eid=rb mode=NOTE level=2 attempts=1 accuracy_bp=10000
+ITEM eid=rc mode=INTERVAL level=3 attempts=0 accuracy_bp=0
+OK ROLLBACK reverted=2 remaining=1
+OK REPORT exercises=1 attempts=0 correct=0 accuracy_bp=0 mean_latency=0 median_latency=0 p90_latency=0
+ERR NOT_FOUND
+OK EXIT
