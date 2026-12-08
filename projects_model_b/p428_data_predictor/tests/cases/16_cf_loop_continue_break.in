@@ -1,0 +1,39 @@
+ADD id=loop row=1 label=oops
+PREDICT id=loop row=1
+
+BOGUS id=loop
+ADD id=loop row=3 label=9
+PREDICT id=loop row=1
+ADD id=loop row=4 label=oops
+BOGUS id=loop
+
+PREDICT id=loop row=1
+ADD id=loop row=6 label=18
+BOGUS id=loop
+ADD id=loop row=7 label=oops
+PREDICT id=loop row=1
+
+BOGUS id=loop
+ADD id=loop row=9 label=27
+PREDICT id=loop row=1
+ADD id=loop row=10 label=oops
+BOGUS id=loop
+
+PREDICT id=loop row=1
+ADD id=loop row=12 label=36
+BOGUS id=loop
+DATASET id=loop target=t k=2
+ADD id=loop row=1 label=3
+ADD id=loop row=2 label=6
+ADD id=loop row=3 label=9
+TRAIN id=loop
+EVAL id=loop
+PREDICT id=loop row=2
+UNDO id=loop
+PREDICT id=loop row=9
+UNDO id=loop
+PREDICT id=loop row=9
+UNDO id=loop
+PREDICT id=loop row=9
+REPORT
+QUIT

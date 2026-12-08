@@ -1,0 +1,41 @@
+OK REGISTER id=A
+OK REGISTER id=B
+OK REGISTER id=C
+OK RUN id=A score=570 lap=400 points=570 status=PRO
+OK RUN id=B score=576 lap=303 points=576 status=PRO
+OK RUN id=C score=228 lap=384 points=228 status=ROOKIE
+OK RETIRE id=B
+ROW id=A car=APEX speed=200 grip=40 runs=1 points=570 best=400 status=PRO
+ROW id=C car=NOVA speed=180 grip=80 runs=1 points=228 best=384 status=ROOKIE
+END count=2
+OK ROLLBACK steps=1 rev=6
+OK RUN id=B score=852 lap=312 points=1428 status=ACE
+OK REGISTER id=D
+ROW id=B car=VORTEX speed=240 grip=60 runs=2 points=1428 best=303 status=ACE
+ROW id=A car=APEX speed=200 grip=40 runs=1 points=570 best=400 status=PRO
+ROW id=C car=NOVA speed=180 grip=80 runs=1 points=228 best=384 status=ROOKIE
+ROW id=D car=PHANTOM speed=320 grip=95 runs=0 points=0 best=0 status=ROOKIE
+END count=4
+RACERS 4
+RUNS 4
+POINTS 2226
+MEAN_X10 5565
+MEDIAN 228
+P90 1428
+OUTLIERS 1
+TOP B
+END
+OK ROLLBACK steps=2 rev=6
+ROW id=A car=APEX speed=200 grip=40 runs=1 points=570 best=400 status=PRO
+ROW id=B car=VORTEX speed=240 grip=60 runs=1 points=576 best=303 status=PRO
+ROW id=C car=NOVA speed=180 grip=80 runs=1 points=228 best=384 status=ROOKIE
+END count=3
+RACERS 3
+RUNS 3
+POINTS 1374
+MEAN_X10 4580
+MEDIAN 570
+P90 576
+OUTLIERS 0
+TOP B
+END

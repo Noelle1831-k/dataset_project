@@ -1,0 +1,19 @@
+DATASET id=state target=t k=2
+ADD id=state row=1 label=10
+ADD id=state row=2 label=20
+TRAIN id=state
+EVAL id=state
+ADD id=state row=3 label=70
+EVAL id=state
+PREDICT id=state row=1
+REPORT
+TRAIN id=state
+EVAL id=state
+UNDO id=state
+EVAL id=state
+UNDO id=state
+PREDICT id=state row=2
+TRAIN id=state
+EVAL id=state
+REPORT
+EXIT

@@ -1,0 +1,39 @@
+DATASET id=k15 target=t k=15
+ADD id=k15 row=1 label=2
+ADD id=k15 row=2 label=4
+ADD id=k15 row=3 label=6
+ADD id=k15 row=4 label=8
+ADD id=k15 row=5 label=10
+ADD id=k15 row=6 label=12
+ADD id=k15 row=7 label=14
+ADD id=k15 row=8 label=16
+ADD id=k15 row=9 label=18
+ADD id=k15 row=10 label=20
+ADD id=k15 row=11 label=22
+ADD id=k15 row=12 label=24
+ADD id=k15 row=13 label=26
+ADD id=k15 row=14 label=28
+TRAIN id=k15
+EVAL id=k15
+ADD id=k15 row=15 label=30
+TRAIN id=k15
+EVAL id=k15
+PREDICT id=k15 row=8
+DATASET id=half target=t k=2
+ADD id=half row=1 label=1
+ADD id=half row=-1 label=2
+TRAIN id=half
+PREDICT id=half row=0
+DATASET id=neg target=t k=2
+ADD id=neg row=1 label=-1
+ADD id=neg row=-1 label=-2
+TRAIN id=neg
+PREDICT id=neg row=0
+DATASET id=edges target=t k=1
+ADD id=edges row=1000,-1000 label=1000
+ADD id=edges row=-1000,1000 label=-1000
+TRAIN id=edges
+PREDICT id=edges row=1000,-1000
+EVAL id=edges
+REPORT
+EXIT

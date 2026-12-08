@@ -1,0 +1,22 @@
+DATASET id=single target=t k=15
+ADD id=single row=7 label=-3
+TRAIN id=single
+PREDICT id=single row=0
+EVAL id=single
+DATASET id=flat target=t k=2
+ADD id=flat row=0 label=5
+ADD id=flat row=2 label=5
+ADD id=flat row=4 label=5
+TRAIN id=flat
+EVAL id=flat
+PREDICT id=flat row=1
+DATASET id=near target=t k=2
+ADD id=near row=2 label=8
+ADD id=near row=-2 label=6
+ADD id=near row=1 label=9
+ADD id=near row=-1 label=4
+TRAIN id=near
+PREDICT id=near row=0
+EVAL id=near
+REPORT
+EXIT

@@ -1,0 +1,25 @@
+OK REGISTER id=A
+OK RUN id=A score=428 lap=416 points=428 status=PRO
+OK REGISTER id=B
+OK RUN id=B score=405 lap=322 points=405 status=PRO
+OK RETIRE id=A
+ROW id=B car=NOVA speed=220 grip=70 runs=1 points=405 best=322 status=PRO
+END count=1
+OK ROLLBACK steps=1 rev=4
+ROW id=A car=APEX speed=180 grip=50 runs=1 points=428 best=416 status=PRO
+ROW id=B car=NOVA speed=220 grip=70 runs=1 points=405 best=322 status=PRO
+END count=2
+OK ROLLBACK steps=2 rev=2
+ROW id=A car=APEX speed=180 grip=50 runs=1 points=428 best=416 status=PRO
+END count=1
+ERR NO_HISTORY
+OK ROLLBACK steps=1 rev=1
+RACERS 1
+RUNS 0
+POINTS 0
+MEAN_X10 0
+MEDIAN 0
+P90 0
+OUTLIERS 0
+TOP A
+END

@@ -1,0 +1,14 @@
+OK DATASET id=chain rows=0 k=2 target=v
+OK ADD id=chain rows=1 nf=1
+OK ADD id=chain rows=2 nf=1
+OK ADD id=chain rows=3 nf=1
+OK TRAIN id=chain rows=3 k=2 target=v
+OK UNDO id=chain action=TRAIN rows=3
+ERR STATE
+OK UNDO id=chain action=ADD rows=2
+OK ADD id=chain rows=3 nf=1
+OK TRAIN id=chain rows=3 k=2 target=v
+OK PREDICT id=chain value=30 used=2 dist=2
+OK UNDO id=chain action=TRAIN rows=3
+ERR STATE
+ERR STATE

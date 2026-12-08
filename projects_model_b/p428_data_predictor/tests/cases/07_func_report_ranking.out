@@ -1,0 +1,29 @@
+OK DATASET id=red rows=0 k=1 target=t
+OK ADD id=red rows=1 nf=1
+OK ADD id=red rows=2 nf=1
+OK TRAIN id=red rows=2 k=1 target=t
+OK EVAL id=red mae_bp=100000 exact=0 samples=2
+OK DATASET id=green rows=0 k=2 target=t
+OK ADD id=green rows=1 nf=1
+OK ADD id=green rows=2 nf=1
+OK ADD id=green rows=3 nf=1
+OK TRAIN id=green rows=3 k=2 target=t
+OK EVAL id=green mae_bp=100000 exact=1 samples=3
+OK DATASET id=blue rows=0 k=3 target=t
+OK ADD id=blue rows=1 nf=1
+OK ADD id=blue rows=2 nf=1
+OK ADD id=blue rows=3 nf=1
+OK ADD id=blue rows=4 nf=1
+OK TRAIN id=blue rows=4 k=3 target=t
+OK EVAL id=blue mae_bp=135000 exact=0 samples=4
+RANK 1 id=green mae_bp=100000 exact=1 samples=3
+RANK 2 id=red mae_bp=100000 exact=0 samples=2
+RANK 3 id=blue mae_bp=135000 exact=0 samples=4
+REPORT datasets=3 evaluated=3
+OK ADD id=green rows=4 nf=1
+OK TRAIN id=green rows=4 k=2 target=t
+OK EVAL id=green mae_bp=75000 exact=2 samples=4
+RANK 1 id=green mae_bp=75000 exact=2 samples=4
+RANK 2 id=red mae_bp=100000 exact=0 samples=2
+RANK 3 id=blue mae_bp=135000 exact=0 samples=4
+REPORT datasets=3 evaluated=3

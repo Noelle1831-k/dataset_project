@@ -1,0 +1,18 @@
+DEFINE id=intro sound=kick steps=16
+DEFINE id=groove sound=snare steps=32
+PLACE id=intro step=0 velocity=100
+PLACE id=intro step=8 velocity=110
+PLACE id=groove step=1 velocity=70
+PLACE id=groove step=5 velocity=80
+PLACE id=groove step=9 velocity=90
+CONFIG bpm=128 swing=65 quantize=4
+FILTER order=energy top=2
+REPORT mode=leaderboard metric=energy top=2
+PLACE id=groove step=13 velocity=120
+ROLLBACK count=1
+REPORT id=groove
+REPORT mode=summary
+DEFINE id=outro sound=clap steps=8
+PLACE id=outro step=7 velocity=127
+REPORT id=outro
+EXIT

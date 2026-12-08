@@ -1,0 +1,23 @@
+OK DATASET id=single rows=0 k=15 target=t
+OK ADD id=single rows=1 nf=1
+ERR EMPTY
+ERR STATE
+ERR STATE
+OK DATASET id=flat rows=0 k=2 target=t
+OK ADD id=flat rows=1 nf=1
+OK ADD id=flat rows=2 nf=1
+OK ADD id=flat rows=3 nf=1
+OK TRAIN id=flat rows=3 k=2 target=t
+OK EVAL id=flat mae_bp=0 exact=3 samples=3
+OK PREDICT id=flat value=5 used=2 dist=2
+OK DATASET id=near rows=0 k=2 target=t
+OK ADD id=near rows=1 nf=1
+OK ADD id=near rows=2 nf=1
+OK ADD id=near rows=3 nf=1
+OK ADD id=near rows=4 nf=1
+OK TRAIN id=near rows=4 k=2 target=t
+OK PREDICT id=near value=7 used=2 dist=2
+OK EVAL id=near mae_bp=22500 exact=0 samples=4
+RANK 1 id=flat mae_bp=0 exact=3 samples=3
+RANK 2 id=near mae_bp=22500 exact=0 samples=4
+REPORT datasets=3 evaluated=2

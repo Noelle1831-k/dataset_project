@@ -1,0 +1,38 @@
+OK DEFINE id=p1 sound=kick steps=16
+OK DEFINE id=p2 sound=snare steps=16
+OK DEFINE id=p3 sound=hat steps=16
+OK DEFINE id=p4 sound=kick steps=16
+OK DEFINE id=p5 sound=tom steps=8
+OK PLACE id=p1 step=0 velocity=100 hits=1
+OK PLACE id=p1 step=2 velocity=100 hits=2
+OK PLACE id=p1 step=4 velocity=100 hits=3
+OK PLACE id=p2 step=0 velocity=100 hits=1
+OK PLACE id=p2 step=2 velocity=100 hits=2
+OK PLACE id=p3 step=0 velocity=100 hits=1
+OK PLACE id=p3 step=1 velocity=100 hits=2
+OK PLACE id=p3 step=2 velocity=100 hits=3
+OK PLACE id=p3 step=3 velocity=100 hits=4
+OK PLACE id=p3 step=4 velocity=100 hits=5
+OK PLACE id=p3 step=5 velocity=100 hits=6
+OK PLACE id=p5 step=0 velocity=100 hits=1
+OK PLACE id=p5 step=1 velocity=100 hits=2
+OK PLACE id=p5 step=2 velocity=100 hits=3
+OK PLACE id=p5 step=3 velocity=100 hits=4
+ALERT DENSE id=p5 hits=4 threshold=4
+OK PLACE id=p5 step=4 velocity=100 hits=5
+PATTERN id=p5 sound=tom steps=8 hits=5 density=6250 velocity=100 energy=7362
+PATTERN id=p1 sound=kick steps=16 hits=3 density=1875 velocity=100 energy=2987
+PATTERN id=p2 sound=snare steps=16 hits=2 density=1250 velocity=100 energy=2362
+PATTERN id=p1 sound=kick steps=16 hits=3 density=1875 velocity=100 energy=2987
+PATTERN id=p4 sound=kick steps=16 hits=0 density=0 velocity=0 energy=112
+PATTERN id=p4 sound=kick steps=16 hits=0 density=0 velocity=0 energy=112
+NONE
+PATTERN id=p5 sound=tom steps=8 hits=5 density=6250 velocity=100 energy=7362
+PATTERN id=p3 sound=hat steps=16 hits=6 density=3750 velocity=100 energy=4862
+PATTERN id=p1 sound=kick steps=16 hits=3 density=1875 velocity=100 energy=2987
+RANK 1 id=p5 metric=density score=6250
+RANK 2 id=p3 metric=density score=3750
+RANK 3 id=p1 metric=density score=1875
+RANK 4 id=p2 metric=density score=1250
+RANK 5 id=p4 metric=density score=0
+SUMMARY patterns=5 hits=16 mean_density=2625 median_hits=3 p90_hits=6 mutations=21 placements=16 bpm=120 swing=50 quantize=4

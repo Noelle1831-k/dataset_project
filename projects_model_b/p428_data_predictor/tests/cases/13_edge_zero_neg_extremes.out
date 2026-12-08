@@ -1,0 +1,18 @@
+OK DATASET id=zero rows=0 k=3 target=t
+OK ADD id=zero rows=1 nf=2
+OK ADD id=zero rows=2 nf=2
+OK ADD id=zero rows=3 nf=2
+OK TRAIN id=zero rows=3 k=3 target=t
+OK PREDICT id=zero value=0 used=3 dist=0
+OK EVAL id=zero mae_bp=10000000 exact=1 samples=3
+OK DATASET id=far rows=0 k=2 target=t
+OK ADD id=far rows=1 nf=2
+OK ADD id=far rows=2 nf=2
+OK ADD id=far rows=3 nf=2
+OK TRAIN id=far rows=3 k=2 target=t
+OK PREDICT id=far value=1 used=2 dist=3998
+OK PREDICT id=far value=0 used=2 dist=4000
+OK EVAL id=far mae_bp=70000 exact=0 samples=3
+RANK 1 id=far mae_bp=70000 exact=0 samples=3
+RANK 2 id=zero mae_bp=10000000 exact=1 samples=3
+REPORT datasets=2 evaluated=2

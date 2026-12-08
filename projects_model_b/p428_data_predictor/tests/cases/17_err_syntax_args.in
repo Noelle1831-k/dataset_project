@@ -1,0 +1,28 @@
+DATASET id=x target=y k=2
+NOPE
+DATASET id=x target=y
+DATASET id=x target=y k=abc
+DATASET id=x target=y k=0
+DATASET id=x target=y k=16
+DATASET id= target=y k=2
+DATASET id=bad!name target=y k=2
+DATASET id=x target=y k=2 extra=1
+DATASET id=x id=x2 target=y k=2
+ADD id=x row=1,2
+ADD id=x row=a,2 label=3
+ADD id=x row=1,2,3,4,5,6,7,8,9 label=3
+ADD id=x row=1, label=3
+ADD id=x row=, label=3
+ADD id=x row=1,2 label=9999
+ADD id=x row=1001 label=3
+TRAIN
+TRAIN id=x extra=1
+PREDICT id=x
+EVAL id=x id=x
+REPORT junk
+ADD id=x row=1,2 label=3
+TRAIN id=x
+PREDICT id=x row=1.5,2
+PREDICT id=x row=1,2,3
+REPORT
+EXIT

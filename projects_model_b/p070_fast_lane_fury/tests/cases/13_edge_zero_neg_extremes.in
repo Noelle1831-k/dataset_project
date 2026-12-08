@@ -1,0 +1,18 @@
+REGISTER id=Z1 car=APEX speed=0 grip=50
+REGISTER id=Z2 car=APEX speed=80 grip=-1
+REGISTER id=Z3 car=APEX speed=401 grip=50
+REGISTER id=Z4 car=APEX speed=80 grip=101
+REGISTER id=MIN car=APEX speed=80 grip=0
+REGISTER id=MAX car=PHANTOM speed=400 grip=100
+RUN id=MIN laps=0 boost=0
+RUN id=MIN laps=1 boost=-1
+RUN id=MIN laps=1 boost=41
+FILTER min_speed=401
+FILTER top=0
+ROLLBACK steps=0
+ROLLBACK steps=-1
+RUN id=MIN laps=1 boost=0
+RUN id=MAX laps=60 boost=40
+FILTER min_speed=80 top=1 sort=speed
+REPORT
+EXIT

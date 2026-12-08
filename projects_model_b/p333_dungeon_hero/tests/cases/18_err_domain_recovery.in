@@ -1,0 +1,18 @@
+REGISTER hero=Dom class=paladin hp=10 atk=1 def=1 gold=0 floor=1
+REGISTER hero=Dom class=knight hp=50 atk=8 def=8 gold=4 floor=1
+REGISTER hero=Dom class=knight hp=9 atk=0 def=0 gold=0 floor=1
+ACT hero=Ghost action=attack power=2
+ROLLBACK hero=Dom steps=1
+ACT hero=Dom action=attack power=3
+REGISTER hero=Doomed class=mage hp=1 atk=0 def=0 gold=0 floor=99
+ACT hero=Doomed action=attack power=0
+ACT hero=Doomed action=guard power=1
+FILTER status=ghost
+LEADERBOARD top=2 sort=mana
+ROLLBACK hero=Dom steps=0
+ROLLBACK hero=Dom steps=65
+FILTER min_score=999999999999
+ACT hero=Dom action=guard power=3
+REPORT hero=Dom
+LEADERBOARD top=2 sort=score
+EXIT

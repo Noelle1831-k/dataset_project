@@ -1,0 +1,17 @@
+DATASET id=zero target=t k=3
+ADD id=zero row=0,0 label=-1000
+ADD id=zero row=0,0 label=0
+ADD id=zero row=0,0 label=1000
+TRAIN id=zero
+PREDICT id=zero row=0,0
+EVAL id=zero
+DATASET id=far target=t k=2
+ADD id=far row=-1000,1000 label=-5
+ADD id=far row=1000,-1000 label=5
+ADD id=far row=999,-999 label=6
+TRAIN id=far
+PREDICT id=far row=0,0
+PREDICT id=far row=-1000,-1000
+EVAL id=far
+REPORT
+EXIT

@@ -1,0 +1,19 @@
+DATASET id=wide target=t k=2
+ADD id=wide row=1,2,3 label=60
+ADD id=wide row=2,4,6 label=120
+ADD id=wide row=3,6,9 label=180
+ADD id=wide row=4,8,12 label=240
+TRAIN id=wide
+PREDICT id=wide row=2,4,6
+PREDICT id=wide row=3,3,3
+PREDICT id=wide row=1,2
+EVAL id=wide
+DATASET id=quad target=t k=3
+ADD id=quad row=0,0,0,0 label=1
+ADD id=quad row=1,0,0,0 label=2
+ADD id=quad row=0,1,0,0 label=3
+ADD id=quad row=1,1,1,1 label=4
+TRAIN id=quad
+EVAL id=quad
+REPORT
+EXIT

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p070_fast_lane_fury",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, race, rank, and report one car."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-car workflow with filtered rollback."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All car models, canonical ids, and duplicate rejection."
+    },
+    {
+      "id": "04_func_run",
+      "tag": "functional",
+      "in_file": "cases/04_func_run.in",
+      "out_file": "cases/04_func_run.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated races, boost sweeps, and status changes."
+    },
+    {
+      "id": "05_func_retire",
+      "tag": "functional",
+      "in_file": "cases/05_func_retire.in",
+      "out_file": "cases/05_func_retire.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Retire, query, and reject a missing retirement."
+    },
+    {
+      "id": "06_func_filter_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort.in",
+      "out_file": "cases/06_func_filter_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every ranking key with deterministic id ties."
+    },
+    {
+      "id": "07_func_filter_car_top",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_car_top.in",
+      "out_file": "cases/07_func_filter_car_top.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive speed floor, exact car match, top-K."
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, lower median, p90, outlier, and leader rollup."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Population and revision replay across chained undos."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, remove, undo, and create again."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input, empty queries, and empty-state errors."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Point, speed, grip, lap, boost, and filter thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid zeros and negatives followed by extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One-row queries and equal-point tie breaks."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guarded EXIT rejection, QUIT stop, and ignored tail."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank/unknown/error guards and alternating paths."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed pairs, missing keys, ranges, then recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicates, missing racers, stale history, then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 deterministic commands across all operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 mixed create/update/remove/undo/query cycles."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+INIT
+REGISTER id=D1 owner=A terrain=plains gold=100
+REGISTER id=D1 owner=B terrain=hills
+REGISTER id=D2 owner=A terrain=plains gold=100
+MARCH from=D1 to=D2 troops=1
+MARCH from=D1 to=D1 troops=1
+MARCH from=D1 to=MISSING troops=1
+MARCH from=D1 to=D2 troops=999
+MOBILIZE id=D1 mode=fortify
+MOBILIZE id=D1 mode=develop
+MOBILIZE id=D1 mode=invalid
+REGISTER id=BAD owner=A terrain=swamp
+ROLLBACK n=99
+INSPECT id=D2
+REPORT mode=filter
+REPORT mode=stats

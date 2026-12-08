@@ -1,0 +1,14 @@
+REGISTER id=A
+REGISTER id=A car=APEX speed=abc grip=50
+REGISTER id=A car=APEX speed=100 grip=50 extra=1
+REGISTER id=A id=B car=APEX speed=100 grip=50
+RUN =bad
+FILTER sort=fast
+NOPE id=A
+REPORT extra=1
+REGISTER id=A car=APEX speed=100 grip=50
+RUN id=A laps=0 boost=0
+RUN id=A laps=1 boost=41
+RETIRE id=MISSING
+REPORT
+EXIT

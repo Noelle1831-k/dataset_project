@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p428_data_predictor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "one dataset: create, load, train, predict, eval, report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "two datasets with k=3 and k=1, both evaluated"
+    },
+    {
+      "id": "03_func_dataset_lifecycle",
+      "tag": "functional",
+      "in_file": "cases/03_func_dataset_lifecycle.in",
+      "out_file": "cases/03_func_dataset_lifecycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create/duplicate/unknown/empty-train transitions"
+    },
+    {
+      "id": "04_func_add_predict",
+      "tag": "functional",
+      "in_file": "cases/04_func_add_predict.in",
+      "out_file": "cases/04_func_add_predict.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "k larger than rows, several query vectors"
+    },
+    {
+      "id": "05_func_train_eval",
+      "tag": "functional",
+      "in_file": "cases/05_func_train_eval.in",
+      "out_file": "cases/05_func_train_eval.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "1-NN versus 3-NN evaluation on ordered labels"
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three snapshots undone in sequence"
+    },
+    {
+      "id": "07_func_report_ranking",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_ranking.in",
+      "out_file": "cases/07_func_report_ranking.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three evaluations then invalidation and re-eval"
+    },
+    {
+      "id": "08_func_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_ties.in",
+      "out_file": "cases/08_func_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "equal mae_bp ranked by id, equal distances by label"
+    },
+    {
+      "id": "09_func_multi_feature",
+      "tag": "functional",
+      "in_file": "cases/09_func_multi_feature.in",
+      "out_file": "cases/09_func_multi_feature.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-feature distances and width mismatch guard"
+    },
+    {
+      "id": "10_func_state_transitions",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_transitions.in",
+      "out_file": "cases/10_func_state_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "ADD invalidates eval and training, retrain restores"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, no rows, single row, empty report"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "k=15 exact gate, half-away rounding, label/feature extremes"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all-zero features, negative labels, large distances"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "used=1 clamp, uniform labels, label tie-break"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT mid-stream ignores all trailing commands"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guarded loop with invalid interleaves then QUIT"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax and argument validation sweep with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NOT_FOUND/EXISTS/STATE/EMPTY then repair commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "480 adds, 3 training runs, 90 predictions, 3 evals"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "120 alternating create/train/predict/undo cycles"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+DATASET id=zeta target=t k=1
+ADD id=zeta row=1 label=5
+ADD id=zeta row=2 label=5
+TRAIN id=zeta
+EVAL id=zeta
+DATASET id=alpha target=t k=1
+ADD id=alpha row=1 label=5
+ADD id=alpha row=2 label=5
+TRAIN id=alpha
+EVAL id=alpha
+REPORT
+DATASET id=tie target=t k=1
+ADD id=tie row=1,0 label=9
+ADD id=tie row=-1,0 label=4
+ADD id=tie row=0,1 label=8
+TRAIN id=tie
+PREDICT id=tie row=0,0
+EVAL id=tie
+REPORT
+EXIT

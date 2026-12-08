@@ -1,0 +1,11 @@
+REGISTER hero=Nova class=mage hp=70 atk=15 def=6 gold=10 floor=2
+REGISTER hero=Pike class=knight hp=110 atk=10 def=14 gold=20 floor=1
+ACT hero=Nova action=attack power=8
+ACT hero=Pike action=guard power=4
+ROLLBACK hero=Nova steps=1
+REGISTER hero=Quill class=rogue hp=45 atk=18 def=2 gold=30 floor=4
+ACT hero=Quill action=search power=8
+FILTER min_score=250
+LEADERBOARD top=3 sort=score
+REPORT hero=Nova
+EXIT

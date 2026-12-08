@@ -1,0 +1,14 @@
+ROLLBACK steps=1
+REGISTER id=A car=VORTEX speed=230 grip=70
+REGISTER id=A car=NOVA speed=150 grip=10
+RUN id=GHOST laps=2 boost=0
+RUN id=A laps=1 boost=99
+RETIRE id=GHOST
+RETIRE id=A
+ROLLBACK steps=5
+FILTER
+ROLLBACK
+RUN id=A laps=4 boost=20
+FILTER sort=points top=2
+REPORT
+EXIT

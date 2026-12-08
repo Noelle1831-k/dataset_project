@@ -1,0 +1,11 @@
+OK DEFINE id=61 area=100
+OK DEFINE id=62 area=400
+OK UPDATE id=61 field=w value=30 area=300
+OK REMOVE id=62
+REPORT count=1 total_area=300 mean_area=300 median_area=300 max_area=300 min_area=300 total_fill=10
+OK ROLLBACK steps=3
+REPORT count=1 total_area=100 mean_area=100 median_area=100 max_area=100 min_area=100 total_fill=10
+SHAPE id=61 kind=rect w=10 h=10 fill=10 area=100
+ERR NOT_FOUND
+OK ROLLBACK steps=1
+REPORT count=0 total_area=0 mean_area=0 median_area=0 max_area=0 min_area=0 total_fill=0

@@ -1,0 +1,14 @@
+REGISTER id=A car=APEX speed=180 grip=50
+RUN id=A laps=4 boost=10
+REGISTER id=B car=NOVA speed=220 grip=70
+RUN id=B laps=3 boost=20
+RETIRE id=A
+FILTER sort=id
+ROLLBACK steps=1
+FILTER sort=id
+ROLLBACK steps=2
+FILTER sort=id
+ROLLBACK steps=99
+ROLLBACK
+REPORT
+EXIT

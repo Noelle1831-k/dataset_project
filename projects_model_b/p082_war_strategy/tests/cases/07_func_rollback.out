@@ -1,0 +1,14 @@
+OK INIT turn=0 territories=0
+OK REGISTER id=R1 owner=A terrain=plains turn=0 total=1
+OK REGISTER id=R2 owner=B terrain=hills turn=0 total=2
+OK MOBILIZE id=R1 mode=train troops=140 gold=1800 cost=200 turn=0
+OK MARCH result=REPEL from=R1 to=R2 committed=120 defender_loss=48 captured=0 turn=1
+OK ROLLBACK turn=0 territories=2
+TERRITORY id=R1 owner=A terrain=plains income=100 troops=140 defense=50 fort=0 develop=0 gold=1800
+TERRITORY id=R2 owner=B terrain=hills income=100 troops=100 defense=50 fort=0 develop=0 gold=2000
+OK ROLLBACK turn=0 territories=1
+OK REPORT mode=filter count=1
+T id=R1 owner=A terrain=plains income=100 troops=100 defense=50 fort=0 develop=0 gold=2000
+OK ROLLBACK turn=0 territories=0
+OK REPORT mode=filter count=0
+OK REPORT mode=stats territories=0 owners=0 total_troops=0 total_income=0 total_gold=0 mean_income=0 median_income=0 p90_income=0 min_income=0 max_income=0

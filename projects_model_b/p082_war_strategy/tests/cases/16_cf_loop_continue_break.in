@@ -1,0 +1,13 @@
+INIT
+REGISTER id=C01 owner=A terrain=plains income=50 troops=10
+REGISTER id=C02 owner=A terrain=hills income=150 troops=20
+REGISTER id=C03 owner=B terrain=hills income=250 troops=30
+REGISTER id=C04 owner=B terrain=forest income=350 troops=40
+REPORT mode=filter terrain=hills min_income=100 max_income=250 sort=income
+REPORT mode=filter owner=A min_troops=50
+MOBILIZE id=C01 mode=train troops=1
+MOBILIZE id=C01 mode=fortify troops=1
+ROLLBACK n=2
+REPORT mode=filter sort=id
+REPORT mode=leaderboard k=1
+QUIT

@@ -1,0 +1,13 @@
+OK REGISTER base STABLE
+OK REGISTER probe FRAGILE
+OK UPGRADE base resource 50 STABLE
+OK REMOVE probe
+OK ROLLBACK 1 2
+OK ROLLBACK 2 1
+REPORT planets=1 resource_mean=40 resource_median=40 score_p90=270 score_min=270 score_max=270 hazard=0
+STATUS thriving=0 stable=1 fragile=0 hazard=0
+OUTLIER id=base deviation=0
+OK ROLLBACK 1 0
+ERR HISTORY
+OK REGISTER fresh THRIVING
+OK FILTER 1 fresh

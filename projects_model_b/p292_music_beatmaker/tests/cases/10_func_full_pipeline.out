@@ -1,0 +1,19 @@
+OK DEFINE id=intro sound=kick steps=16
+OK DEFINE id=groove sound=snare steps=32
+OK PLACE id=intro step=0 velocity=100 hits=1
+OK PLACE id=intro step=8 velocity=110 hits=2
+OK PLACE id=groove step=1 velocity=70 hits=1
+OK PLACE id=groove step=5 velocity=80 hits=2
+OK PLACE id=groove step=9 velocity=90 hits=3
+OK CONFIG bpm=128 swing=65 quantize=4
+PATTERN id=intro sound=kick steps=16 hits=2 density=1250 velocity=105 energy=2442
+PATTERN id=groove sound=snare steps=32 hits=3 density=937 velocity=80 energy=1879
+RANK 1 id=intro metric=energy score=2442
+RANK 2 id=groove metric=energy score=1879
+OK PLACE id=groove step=13 velocity=120 hits=4
+OK ROLLBACK count=1 history=8
+PATTERN id=groove sound=snare steps=32 hits=3 density=937 velocity=80 min_step=1 max_step=9
+SUMMARY patterns=2 hits=5 mean_density=1093 median_hits=2 p90_hits=3 mutations=8 placements=5 bpm=128 swing=65 quantize=4
+OK DEFINE id=outro sound=clap steps=8
+OK PLACE id=outro step=7 velocity=127 hits=1
+PATTERN id=outro sound=clap steps=8 hits=1 density=1250 velocity=127 min_step=7 max_step=7

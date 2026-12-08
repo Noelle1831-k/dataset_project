@@ -1,0 +1,16 @@
+OK REGISTER sol THRIVING
+OK REGISTER luna STABLE
+OK REGISTER mars HAZARD
+OK FILTER 2 luna sol
+OK UPGRADE luna civ 60 STABLE
+OK UPGRADE mars danger 100 HAZARD
+OK REMOVE sol
+OK LEADERBOARD 2 luna=365 mars=52
+REPORT planets=2 resource_mean=37 resource_median=37 score_p90=365 score_min=52 score_max=365 hazard=1
+STATUS thriving=0 stable=1 fragile=0 hazard=1
+OUTLIER id=luna deviation=157
+OK ROLLBACK 3 3
+OK FILTER 1 sol
+REPORT planets=3 resource_mean=50 resource_median=45 score_p90=433 score_min=72 score_max=433 hazard=1
+STATUS thriving=1 stable=1 fragile=0 hazard=1
+OUTLIER id=mars deviation=204

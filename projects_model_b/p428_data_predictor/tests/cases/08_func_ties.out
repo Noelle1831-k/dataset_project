@@ -1,0 +1,24 @@
+OK DATASET id=zeta rows=0 k=1 target=t
+OK ADD id=zeta rows=1 nf=1
+OK ADD id=zeta rows=2 nf=1
+OK TRAIN id=zeta rows=2 k=1 target=t
+OK EVAL id=zeta mae_bp=0 exact=2 samples=2
+OK DATASET id=alpha rows=0 k=1 target=t
+OK ADD id=alpha rows=1 nf=1
+OK ADD id=alpha rows=2 nf=1
+OK TRAIN id=alpha rows=2 k=1 target=t
+OK EVAL id=alpha mae_bp=0 exact=2 samples=2
+RANK 1 id=alpha mae_bp=0 exact=2 samples=2
+RANK 2 id=zeta mae_bp=0 exact=2 samples=2
+REPORT datasets=2 evaluated=2
+OK DATASET id=tie rows=0 k=1 target=t
+OK ADD id=tie rows=1 nf=2
+OK ADD id=tie rows=2 nf=2
+OK ADD id=tie rows=3 nf=2
+OK TRAIN id=tie rows=3 k=1 target=t
+OK PREDICT id=tie value=4 used=1 dist=1
+OK EVAL id=tie mae_bp=43333 exact=0 samples=3
+RANK 1 id=alpha mae_bp=0 exact=2 samples=2
+RANK 2 id=zeta mae_bp=0 exact=2 samples=2
+RANK 3 id=tie mae_bp=43333 exact=0 samples=3
+REPORT datasets=3 evaluated=3

@@ -1,0 +1,24 @@
+TRAIN id=missing
+PREDICT id=missing row=1
+EVAL id=missing
+UNDO id=missing
+DATASET id=recover target=t k=3
+DATASET id=recover target=t k=3
+TRAIN id=recover
+ADD id=recover row=1 label=2
+ADD id=recover row=2 label=4
+TRAIN id=recover
+EVAL id=recover
+ADD id=recover row=3 label=9
+EVAL id=recover
+PREDICT id=recover row=1
+TRAIN id=recover
+PREDICT id=recover row=1
+ADD id=recover row=4 label=11
+EVAL id=recover
+TRAIN id=recover
+UNDO id=recover
+TRAIN id=recover
+EVAL id=recover
+REPORT
+EXIT

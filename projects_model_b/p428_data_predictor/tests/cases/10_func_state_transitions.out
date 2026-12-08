@@ -1,0 +1,19 @@
+OK DATASET id=state rows=0 k=2 target=t
+OK ADD id=state rows=1 nf=1
+OK ADD id=state rows=2 nf=1
+OK TRAIN id=state rows=2 k=2 target=t
+OK EVAL id=state mae_bp=100000 exact=0 samples=2
+OK ADD id=state rows=3 nf=1
+ERR STATE
+ERR STATE
+REPORT datasets=1 evaluated=0
+OK TRAIN id=state rows=3 k=2 target=t
+OK EVAL id=state mae_bp=366667 exact=0 samples=3
+OK UNDO id=state action=TRAIN rows=3
+ERR STATE
+OK UNDO id=state action=ADD rows=2
+OK PREDICT id=state value=15 used=2 dist=1
+OK TRAIN id=state rows=2 k=2 target=t
+OK EVAL id=state mae_bp=100000 exact=0 samples=2
+RANK 1 id=state mae_bp=100000 exact=0 samples=2
+REPORT datasets=1 evaluated=1

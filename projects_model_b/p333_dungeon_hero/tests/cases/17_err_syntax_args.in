@@ -1,0 +1,16 @@
+REGISTER hero=A class=knight hp=oops atk=2 def=2 gold=2 floor=2
+REGISTER hero=A class=knight hp=10 atk=2 def=2 gold=2
+REGISTER hero=A class=knight hp=10 atk=2 def=2 gold=2 floor=2 extra=1
+ACT hero=A action=attack
+ACT hero=A action=attack power=-1
+FILTER
+LEADERBOARD top=abc
+ROLLBACK hero=A
+REPORT
+BOGUS
+REGISTER hero=bad$id class=mage hp=2 atk=0 def=0 gold=0 floor=1
+REGISTER hero=Recover class=knight hp=50 atk=6 def=5 gold=2 floor=1
+ACT hero=Recover action=attack power=8
+FILTER min_score=0
+REPORT hero=Recover
+EXIT

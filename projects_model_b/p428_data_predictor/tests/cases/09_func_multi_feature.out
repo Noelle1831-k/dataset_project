@@ -1,0 +1,20 @@
+OK DATASET id=wide rows=0 k=2 target=t
+OK ADD id=wide rows=1 nf=3
+OK ADD id=wide rows=2 nf=3
+OK ADD id=wide rows=3 nf=3
+OK ADD id=wide rows=4 nf=3
+OK TRAIN id=wide rows=4 k=2 target=t
+OK PREDICT id=wide value=90 used=2 dist=6
+OK PREDICT id=wide value=90 used=2 dist=8
+ERR BAD_ARG
+OK EVAL id=wide mae_bp=450000 exact=2 samples=4
+OK DATASET id=quad rows=0 k=3 target=t
+OK ADD id=quad rows=1 nf=4
+OK ADD id=quad rows=2 nf=4
+OK ADD id=quad rows=3 nf=4
+OK ADD id=quad rows=4 nf=4
+OK TRAIN id=quad rows=4 k=3 target=t
+OK EVAL id=quad mae_bp=15000 exact=0 samples=4
+RANK 1 id=quad mae_bp=15000 exact=0 samples=4
+RANK 2 id=wide mae_bp=450000 exact=2 samples=4
+REPORT datasets=2 evaluated=2

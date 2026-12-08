@@ -1,0 +1,16 @@
+OK DATASET id=house rows=0 k=3 target=price
+OK ADD id=house rows=1 nf=2
+OK ADD id=house rows=2 nf=2
+OK ADD id=house rows=3 nf=2
+OK ADD id=house rows=4 nf=2
+OK TRAIN id=house rows=4 k=3 target=price
+OK PREDICT id=house value=250 used=3 dist=10
+OK EVAL id=house mae_bp=1335000 exact=0 samples=4
+OK DATASET id=cars rows=0 k=1 target=mpg
+OK ADD id=cars rows=1 nf=2
+OK ADD id=cars rows=2 nf=2
+OK TRAIN id=cars rows=2 k=1 target=mpg
+OK EVAL id=cars mae_bp=200000 exact=0 samples=2
+RANK 1 id=cars mae_bp=200000 exact=0 samples=2
+RANK 2 id=house mae_bp=1335000 exact=0 samples=4
+REPORT datasets=2 evaluated=2

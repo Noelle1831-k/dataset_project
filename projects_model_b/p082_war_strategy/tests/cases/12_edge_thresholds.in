@@ -1,0 +1,12 @@
+INIT
+REGISTER id=EQ owner=B terrain=plains troops=0 defense=10000
+REGISTER id=AT owner=A terrain=plains troops=200 defense=0
+REGISTER id=ATK owner=A terrain=plains troops=101 defense=0
+MARCH from=AT to=EQ troops=100
+MARCH from=ATK to=EQ troops=101
+REGISTER id=EDGE owner=E terrain=plains income=100
+REPORT mode=filter min_income=100 max_income=100 sort=income
+REPORT mode=filter min_troops=0 max_troops=0 limit=1
+REGISTER id=ZERO owner=Z terrain=coast income=0 troops=0 defense=0 gold=0
+MOBILIZE id=ZERO mode=train troops=1
+REPORT mode=stats

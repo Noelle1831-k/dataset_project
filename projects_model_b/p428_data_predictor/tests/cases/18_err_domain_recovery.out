@@ -1,0 +1,24 @@
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK DATASET id=recover rows=0 k=3 target=t
+ERR EXISTS
+ERR EMPTY
+OK ADD id=recover rows=1 nf=1
+OK ADD id=recover rows=2 nf=1
+ERR EMPTY
+ERR STATE
+OK ADD id=recover rows=3 nf=1
+ERR STATE
+ERR STATE
+OK TRAIN id=recover rows=3 k=3 target=t
+OK PREDICT id=recover value=5 used=3 dist=3
+OK ADD id=recover rows=4 nf=1
+ERR STATE
+OK TRAIN id=recover rows=4 k=3 target=t
+OK UNDO id=recover action=TRAIN rows=4
+OK TRAIN id=recover rows=4 k=3 target=t
+OK EVAL id=recover mae_bp=45000 exact=0 samples=4
+RANK 1 id=recover mae_bp=45000 exact=0 samples=4
+REPORT datasets=1 evaluated=1

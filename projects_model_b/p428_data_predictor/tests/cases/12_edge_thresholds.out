@@ -1,0 +1,40 @@
+OK DATASET id=k15 rows=0 k=15 target=t
+OK ADD id=k15 rows=1 nf=1
+OK ADD id=k15 rows=2 nf=1
+OK ADD id=k15 rows=3 nf=1
+OK ADD id=k15 rows=4 nf=1
+OK ADD id=k15 rows=5 nf=1
+OK ADD id=k15 rows=6 nf=1
+OK ADD id=k15 rows=7 nf=1
+OK ADD id=k15 rows=8 nf=1
+OK ADD id=k15 rows=9 nf=1
+OK ADD id=k15 rows=10 nf=1
+OK ADD id=k15 rows=11 nf=1
+OK ADD id=k15 rows=12 nf=1
+OK ADD id=k15 rows=13 nf=1
+OK ADD id=k15 rows=14 nf=1
+ERR EMPTY
+ERR STATE
+OK ADD id=k15 rows=15 nf=1
+OK TRAIN id=k15 rows=15 k=15 target=t
+OK EVAL id=k15 mae_bp=80000 exact=1 samples=15
+OK PREDICT id=k15 value=16 used=15 dist=56
+OK DATASET id=half rows=0 k=2 target=t
+OK ADD id=half rows=1 nf=1
+OK ADD id=half rows=2 nf=1
+OK TRAIN id=half rows=2 k=2 target=t
+OK PREDICT id=half value=2 used=2 dist=2
+OK DATASET id=neg rows=0 k=2 target=t
+OK ADD id=neg rows=1 nf=1
+OK ADD id=neg rows=2 nf=1
+OK TRAIN id=neg rows=2 k=2 target=t
+OK PREDICT id=neg value=-2 used=2 dist=2
+OK DATASET id=edges rows=0 k=1 target=t
+OK ADD id=edges rows=1 nf=2
+OK ADD id=edges rows=2 nf=2
+OK TRAIN id=edges rows=2 k=1 target=t
+OK PREDICT id=edges value=1000 used=1 dist=0
+OK EVAL id=edges mae_bp=20000000 exact=0 samples=2
+RANK 1 id=k15 mae_bp=80000 exact=1 samples=15
+RANK 2 id=edges mae_bp=20000000 exact=0 samples=2
+REPORT datasets=4 evaluated=2

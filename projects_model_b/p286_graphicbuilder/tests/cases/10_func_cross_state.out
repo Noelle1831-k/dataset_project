@@ -1,0 +1,16 @@
+OK DEFINE id=81 area=10000
+OK DEFINE id=82 area=100
+OK UPDATE id=81 field=fill value=200 area=10000
+TOP 2
+RANK 1 id=81 area=10000 fill=200
+RANK 2 id=82 area=100 fill=200
+COUNT 1
+SHAPE id=81 kind=rect w=100 h=100 fill=200 area=10000
+OK REMOVE id=81
+OK ROLLBACK steps=1
+COUNT 1
+SHAPE id=81 kind=rect w=100 h=100 fill=200 area=10000
+OK UPDATE id=82 field=h value=9 area=900
+OK ROLLBACK steps=1
+SHAPE id=82 kind=path w=100 h=1 fill=200 area=100
+REPORT count=2 total_area=10100 mean_area=5050 median_area=100 max_area=10000 min_area=100 total_fill=400

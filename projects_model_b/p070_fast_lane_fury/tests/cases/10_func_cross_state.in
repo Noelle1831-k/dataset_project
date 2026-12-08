@@ -1,0 +1,17 @@
+REGISTER id=A car=APEX speed=200 grip=40
+REGISTER id=B car=VORTEX speed=240 grip=60
+REGISTER id=C car=NOVA speed=180 grip=80
+RUN id=A laps=5 boost=10
+RUN id=B laps=4 boost=30
+RUN id=C laps=2 boost=0
+RETIRE id=B
+FILTER sort=points
+ROLLBACK steps=1
+RUN id=B laps=6 boost=20
+REGISTER id=D car=PHANTOM speed=320 grip=95
+FILTER sort=points top=4
+REPORT
+ROLLBACK steps=2
+FILTER sort=id
+REPORT
+EXIT

@@ -1,0 +1,18 @@
+OK INIT turn=0 territories=0
+OK REGISTER id=C01 owner=A terrain=plains turn=0 total=1
+OK REGISTER id=C02 owner=A terrain=hills turn=0 total=2
+OK REGISTER id=C03 owner=B terrain=hills turn=0 total=3
+OK REGISTER id=C04 owner=B terrain=forest turn=0 total=4
+OK REPORT mode=filter count=2
+T id=C02 owner=A terrain=hills income=150 troops=20 defense=50 fort=0 develop=0 gold=1000
+T id=C03 owner=B terrain=hills income=250 troops=30 defense=50 fort=0 develop=0 gold=1000
+OK REPORT mode=filter count=0
+OK MOBILIZE id=C01 mode=train troops=11 gold=995 cost=5 turn=0
+ERR BAD_ARG
+OK ROLLBACK turn=0 territories=3
+OK REPORT mode=filter count=3
+T id=C01 owner=A terrain=plains income=50 troops=10 defense=50 fort=0 develop=0 gold=1000
+T id=C02 owner=A terrain=hills income=150 troops=20 defense=50 fort=0 develop=0 gold=1000
+T id=C03 owner=B terrain=hills income=250 troops=30 defense=50 fort=0 develop=0 gold=1000
+OK REPORT mode=leaderboard count=1
+R owner=B territories=1 troops=30 income=250 gold=1000 score=2690

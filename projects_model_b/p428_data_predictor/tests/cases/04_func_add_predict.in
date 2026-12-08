@@ -1,0 +1,11 @@
+DATASET id=probe target=score k=5
+ADD id=probe row=0,0 label=100
+ADD id=probe row=10,0 label=200
+ADD id=probe row=0,10 label=300
+TRAIN id=probe
+PREDICT id=probe row=0,0
+PREDICT id=probe row=10,10
+PREDICT id=probe row=-5,-5
+PREDICT id=probe row=1000,1000
+EVAL id=probe
+EXIT

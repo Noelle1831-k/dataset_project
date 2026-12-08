@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p455_battlezone",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic arena setup, spawn, filter and summary."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Representative multi-command match workflow."
+    },
+    {
+      "id": "03_func_registration",
+      "tag": "functional",
+      "in_file": "cases/03_func_registration.in",
+      "out_file": "cases/03_func_registration.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All profiles register and duplicate ids are rejected."
+    },
+    {
+      "id": "04_func_movement",
+      "tag": "functional",
+      "in_file": "cases/04_func_movement.in",
+      "out_file": "cases/04_func_movement.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Manhattan speed, border clamping and zero-move rejection."
+    },
+    {
+      "id": "05_func_combat",
+      "tag": "functional",
+      "in_file": "cases/05_func_combat.in",
+      "out_file": "cases/05_func_combat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated fire resolves damage, destruction and score."
+    },
+    {
+      "id": "06_func_filtering",
+      "tag": "functional",
+      "in_file": "cases/06_func_filtering.in",
+      "out_file": "cases/06_func_filtering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Kind predicates and alive/dead scans."
+    },
+    {
+      "id": "07_func_reports",
+      "tag": "functional",
+      "in_file": "cases/07_func_reports.in",
+      "out_file": "cases/07_func_reports.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Summary statistics, default ranking and bounded top-K."
+    },
+    {
+      "id": "08_func_undo",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo.in",
+      "out_file": "cases/08_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained snapshot rollback restores consecutive frames."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT resets entities and journal between scenarios."
+    },
+    {
+      "id": "10_func_sorting",
+      "tag": "functional",
+      "in_file": "cases/10_func_sorting.in",
+      "out_file": "cases/10_func_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard tie-breaks by kills, score, hp then id."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Minimum arena with no tanks or journal frames."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact range 6/7, speed bounds and top-K limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero moves, negative deltas and self-target rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-stat tanks sort by id and undo exact history depth."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop and trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, unknown-command continue and clean quit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown keys, missing values, bad types and bad selectors."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors are followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "533-command deterministic scale run."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved spawn/move/fire/rollback/query churn."
+    }
+  ]
+}

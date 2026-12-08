@@ -1,0 +1,29 @@
+DEFINE id=p1 sound=kick steps=16
+DEFINE id=p2 sound=snare steps=16
+DEFINE id=p3 sound=hat steps=16
+DEFINE id=p4 sound=kick steps=16
+DEFINE id=p5 sound=tom steps=8
+PLACE id=p1 step=0
+PLACE id=p1 step=2
+PLACE id=p1 step=4
+PLACE id=p2 step=0
+PLACE id=p2 step=2
+PLACE id=p3 step=0
+PLACE id=p3 step=1
+PLACE id=p3 step=2
+PLACE id=p3 step=3
+PLACE id=p3 step=4
+PLACE id=p3 step=5
+PLACE id=p5 step=0
+PLACE id=p5 step=1
+PLACE id=p5 step=2
+PLACE id=p5 step=3
+PLACE id=p5 step=4
+FILTER sound=all min_hits=2 max_hits=5 order=hits
+FILTER sound=kick order=density top=2
+FILTER min_hits=0 max_hits=0 order=id
+FILTER sound=clap
+FILTER order=energy top=3
+REPORT mode=leaderboard metric=density top=5
+REPORT mode=summary
+EXIT

@@ -1,0 +1,18 @@
+DANCE
+DEFINE id=base sound=kick steps=16
+DEFINE id=missing
+DEFINE id=dup sound=kick steps=16 steps=32
+DEFINE id=extra sound=kick steps=8 extra=1
+DEFINE id=bad_sound sound=violin steps=16
+DEFINE id=bad_int sound=kick steps=sixteen
+DEFINE id=bad_id! sound=kick steps=16
+PLACE id=base step=-2
+PLACE id=base step=abc
+REMOVE id=base step=0
+REPORT mode=leaderboard metric=hits
+REPORT id=base extra=1
+FILTER min_hits=5 max_hits=2
+DEFINE id=ok sound=kick steps=16
+PLACE id=ok step=0
+REPORT id=ok
+EXIT

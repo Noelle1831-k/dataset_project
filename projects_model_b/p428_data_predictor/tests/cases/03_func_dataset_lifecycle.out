@@ -1,0 +1,15 @@
+OK DATASET id=alpha rows=0 k=2 target=y
+OK DATASET id=beta rows=0 k=1 target=z
+REPORT datasets=2 evaluated=0
+ERR EXISTS
+ERR NOT_FOUND
+ERR EMPTY
+OK ADD id=beta rows=1 nf=2
+OK TRAIN id=beta rows=1 k=1 target=z
+OK ADD id=beta rows=2 nf=2
+OK TRAIN id=beta rows=2 k=1 target=z
+OK UNDO id=beta action=TRAIN rows=2
+ERR STATE
+OK TRAIN id=beta rows=2 k=1 target=z
+OK PREDICT id=beta value=9 used=1 dist=0
+REPORT datasets=2 evaluated=0
