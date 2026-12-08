@@ -1,0 +1,24 @@
+OK cash=6000000 revenue=900000 opex=700000 turn=1
+OK action=1 turn=2 cash=5600000 score=8146
+OK action=2 turn=3 cash=5600000 score=8117
+OK action=3 turn=4 cash=5600000 score=7387
+ROW id=1 kind=INVEST amount=400000 turn=1 status=OK
+ROW id=2 kind=HIRE amount=2 turn=2 status=OK
+ROW id=3 kind=PRICE amount=13000 turn=3 status=OK
+END count=3
+OK reverted=3 turn=1 cash=6000000 actions=0
+REPORT score=8000 profit=200000 margin_bp=2222 verdict=PROFITABLE
+STATE cash=6000000 revenue=900000 opex=700000 price_bp=10000 staff=0 market_bp=10000 turn=1 actions=0 status=ACTIVE
+ALERT count=0 flags=NONE
+OK action=4 turn=2 cash=5700000 score=8270
+ERR NOT_FOUND
+OK reverted=1 turn=1 cash=6000000 actions=0
+REPORT score=8000 profit=200000 margin_bp=2222 verdict=PROFITABLE
+STATE cash=6000000 revenue=900000 opex=700000 price_bp=10000 staff=0 market_bp=10000 turn=1 actions=0 status=ACTIVE
+ALERT count=0 flags=NONE
+ROW id=1 kind=INVEST amount=400000 turn=1 status=VOID
+ROW id=2 kind=HIRE amount=2 turn=2 status=VOID
+ROW id=3 kind=PRICE amount=13000 turn=3 status=VOID
+ROW id=4 kind=MARKET amount=300000 turn=1 status=VOID
+END count=4
+STATS count=0 sum=0 mean=0 median=0 p90=0 max=0 min=0 outliers=0

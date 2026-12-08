@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p280_financemaster",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialise, invest once, evaluate and roll up."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two actions, a settlement batch and a query."
+    },
+    {
+      "id": "03_func_actions_matrix",
+      "tag": "functional",
+      "in_file": "cases/03_func_actions_matrix.in",
+      "out_file": "cases/03_func_actions_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every action kind applied once."
+    },
+    {
+      "id": "04_func_pricing_elastic",
+      "tag": "functional",
+      "in_file": "cases/04_func_pricing_elastic.in",
+      "out_file": "cases/04_func_pricing_elastic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Price index sweep through elasticity and penalties."
+    },
+    {
+      "id": "05_func_hiring_capacity",
+      "tag": "functional",
+      "in_file": "cases/05_func_hiring_capacity.in",
+      "out_file": "cases/05_func_hiring_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hiring changes staff, opex and baseline revenue."
+    },
+    {
+      "id": "06_func_cost_cut_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_cost_cut_chain.in",
+      "out_file": "cases/06_func_cost_cut_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cost cutting down to zero opex and past it."
+    },
+    {
+      "id": "07_func_market_momentum",
+      "tag": "functional",
+      "in_file": "cases/07_func_market_momentum.in",
+      "out_file": "cases/07_func_market_momentum.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Momentum spend, clamping and margin recovery."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollbacks, voided ledger rows and new commits."
+    },
+    {
+      "id": "09_func_query_sorting",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_sorting.in",
+      "out_file": "cases/09_func_query_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Amount ties, multi-key sort and top-K limits."
+    },
+    {
+      "id": "10_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_rollup.in",
+      "out_file": "cases/10_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, p90 and outlier detection."
+    },
+    {
+      "id": "11_func_step_batches",
+      "tag": "functional",
+      "in_file": "cases/11_func_step_batches.in",
+      "out_file": "cases/11_func_step_batches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default, single and maximum turn batches."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, uninitialised guards and an empty ledger."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact price boundaries and the above/below sweeps."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero seed capital, bankruptcy and rollback recovery."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row statistics and equal-amount ties."
+    },
+    {
+      "id": "16_edge_limits",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_limits.in",
+      "out_file": "cases/16_edge_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Out-of-range turn counts, undo depth, limits and amounts."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Immediate EXIT and QUIT short-circuits."
+    },
+    {
+      "id": "18_cf_loop_guard",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_guard.in",
+      "out_file": "cases/18_cf_loop_guard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and bad branches alternating with recovery."
+    },
+    {
+      "id": "19_cf_branch_alts",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_branch_alts.in",
+      "out_file": "cases/19_cf_branch_alts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid/invalid branches and bankruptcy guard."
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed numbers, missing args and bad modes, then recovery."
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Policy and fund violations each followed by a legal action."
+    },
+    {
+      "id": "22_err_state_guards",
+      "tag": "error_handling",
+      "in_file": "cases/22_err_state_guards.in",
+      "out_file": "cases/22_err_state_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ordering guards: not-init, already-init, empty undo, bankrupt."
+    },
+    {
+      "id": "23_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/23_stress_scale.in",
+      "out_file": "cases/23_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "560 seeded random commands plus reporting tail."
+    },
+    {
+      "id": "24_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/24_stress_adversarial_churn.in",
+      "out_file": "cases/24_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Interleaved create/rollback/query cycles across 40 turns."
+    }
+  ]
+}
