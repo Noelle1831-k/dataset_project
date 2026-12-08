@@ -1,0 +1,16 @@
+OK ADD id=j1 total=1
+OK ADD id=j2 total=2
+OK ADD id=j3 total=3
+OK UPDATE id=j2 field=cost value=410
+OK REMOVE id=j1 remaining=2
+OK UPDATE id=j3 field=dur value=12
+OK ROLLBACK restored=2 depth=4
+ROUTE id=j2 mode=TRAIN dist=12000 dur=25 cost=410 score=4123
+OK ROLLBACK restored=2 depth=2
+REPORT count=2 dist=16400 dur=45 cost=590 mean=3061 median=3061 p90=2055
+MODES BUS=1 TRAIN=1 CAR=0 WALK=0 BIKE=0
+OK ROLLBACK restored=1 depth=1
+OK ADD id=j4 total=2
+FILTER count=2
+ROUTE id=j1 mode=BUS dist=4400 dur=20 cost=140 score=2055
+ROUTE id=j4 mode=WALK dist=700 dur=9 cost=0 score=777

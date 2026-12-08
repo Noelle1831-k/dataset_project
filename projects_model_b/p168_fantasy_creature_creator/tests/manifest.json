@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p168_fantasy_creature_creator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create three creatures then dump, score and rank them."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, evolve twice, inspect, roll back one step, re-inspect."
+    },
+    {
+      "id": "03_func_create_evolve",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_evolve.in",
+      "out_file": "cases/03_func_create_evolve.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Evolve all four parts of one creature and verify playout."
+    },
+    {
+      "id": "04_func_remove_readd",
+      "tag": "functional",
+      "in_file": "cases/04_func_remove_readd.in",
+      "out_file": "cases/04_func_remove_readd.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove, re-create under the same id and re-rank."
+    },
+    {
+      "id": "05_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/05_func_rollback_chain.in",
+      "out_file": "cases/05_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Charge the journal then unwind it in decreasing chunks."
+    },
+    {
+      "id": "06_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_predicates.in",
+      "out_file": "cases/06_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every predicate dimension including impossible conjunctions."
+    },
+    {
+      "id": "07_func_filter_sort_limit",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_sort_limit.in",
+      "out_file": "cases/07_func_filter_sort_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sort keys, both orders and limit caps."
+    },
+    {
+      "id": "08_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_ties.in",
+      "out_file": "cases/08_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard tie-breaks, k boundaries and full ordering."
+    },
+    {
+      "id": "09_func_stats_distribution",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_distribution.in",
+      "out_file": "cases/09_func_stats_distribution.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd-count median, p90 and species-scoped rollups."
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count median across a mixed create/evolve/remove/undo sequence."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries against an empty registry and blank-line tolerance."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Colour, tier and pattern bounds with off-by-one violations."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, zero, signed and extreme numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical scores resolved strictly by name then id."
+    },
+    {
+      "id": "15_edge_journal_cap",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_journal_cap.in",
+      "out_file": "cases/15_edge_journal_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback larger than the journal depth is clamped, not failed."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Explicit EXIT stops the loop before trailing commands run."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, QUIT short-circuit and trailing commands after QUIT."
+    },
+    {
+      "id": "18_cf_error_recovery",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_error_recovery.in",
+      "out_file": "cases/18_cf_error_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating failures and successes keep the engine alive."
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, unknown keys, bad types and odd species."
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NOT_FOUND, RANGE and duplicate id errors followed by valid recovery."
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 8000,
+      "description": "600 deterministic commands across every verb."
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 8000,
+      "description": "Interleaved create/evolve/remove/undo/query churn cycles."
+    }
+  ]
+}

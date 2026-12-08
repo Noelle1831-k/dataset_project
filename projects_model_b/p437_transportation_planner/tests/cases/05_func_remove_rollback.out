@@ -1,0 +1,19 @@
+OK ADD id=r1 total=1
+OK ADD id=r2 total=2
+OK ADD id=r3 total=3
+OK ADD id=r4 total=4
+OK ADD id=r5 total=5
+OK ADD id=r6 total=6
+OK REMOVE id=r3 remaining=5
+OK REMOVE id=r5 remaining=4
+OK ROLLBACK restored=1 depth=7
+ROUTE id=r5 mode=BIKE dist=2600 dur=14 cost=40 score=1805
+OK ROLLBACK restored=2 depth=5
+FILTER count=5
+ROUTE id=r1 mode=BUS dist=3000 dur=18 cost=120 score=1562
+ROUTE id=r2 mode=TRAIN dist=7000 dur=22 cost=300 score=2799
+ROUTE id=r3 mode=CAR dist=9000 dur=16 cost=650 score=3999
+ROUTE id=r4 mode=WALK dist=1500 dur=20 cost=0 score=749
+ROUTE id=r5 mode=BIKE dist=2600 dur=14 cost=40 score=1805
+REPORT count=5 dist=23100 dur=90 cost=1110 mean=2182 median=1805 p90=2799
+MODES BUS=1 TRAIN=1 CAR=1 WALK=1 BIKE=1

@@ -1,0 +1,8 @@
+REGISTER id=a1 channel=NET severity=88 confidence=9700 bytes=2048
+REGISTER id=a2 channel=PROC severity=30 confidence=4000
+UPDATE id=a2 severity=95 confidence=9900
+CONTAIN id=a1 mode=CLEAR
+FILTER sort=score
+ROLLBACK steps=1
+INSPECT id=a2
+EXIT

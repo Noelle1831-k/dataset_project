@@ -1,0 +1,13 @@
+LOAD id=red bars=8 base=140 style=heat
+LOAD id=blue bars=8 base=140 style=wave
+SET id=red bar=3 old=139 new=40
+SET id=blue bar=3 old=139 new=240
+FILTER count=2
+TRACK id=blue mean_x100=15225 style=wave bars=8
+TRACK id=red mean_x100=12725 style=heat bars=8
+LEADERBOARD metric=variance count=2
+RANK pos=1 id=blue value=110443
+RANK pos=2 id=red value=109193
+ROLLBACK id=red bar=3 bpm=139
+FILTER count=1
+TRACK id=red mean_x100=13962 style=heat bars=8

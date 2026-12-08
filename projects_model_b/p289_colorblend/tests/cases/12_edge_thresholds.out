@@ -1,0 +1,10 @@
+CREATED id=z strength=0 alert=TRANSPARENT
+CREATED id=one strength=0 alert=NORMAL
+CREATED id=nine strength=9998 alert=NORMAL
+CREATED id=full strength=10000 alert=OPAQUE
+FILTER count=1 ids=z
+FILTER count=1 ids=one
+FILTER count=1 ids=nine
+FILTER count=2 ids=nine,full
+REPORT count=4 mean_opacity=5000 median_opacity=5000 p90_opacity=10000 outliers=0
+LEADERBOARD count=4 ids=full,nine,one,z

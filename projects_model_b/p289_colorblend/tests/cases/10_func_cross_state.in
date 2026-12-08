@@ -1,0 +1,15 @@
+CREATE low #000000 0 0 horizontal
+CREATE high #FFFFFF 10000 10000 horizontal
+CREATE mid #888888 5000 5000 vertical
+REPORT
+UPDATE low opacity=9000 position=10000
+UPDATE high opacity=2000 position=0
+REPORT
+FILTER minopacity=2000 maxopacity=9000
+LEADERBOARD 2
+REMOVE mid
+REPORT
+ROLLBACK 3
+REPORT
+LEADERBOARD 3
+EXIT

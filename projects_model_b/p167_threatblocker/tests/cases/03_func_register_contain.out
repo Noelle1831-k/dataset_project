@@ -1,0 +1,11 @@
+OK REGISTER id=s1 score=63 status=ACTIVE auto=0
+OK REGISTER id=s2 score=36 status=ACTIVE auto=0
+OK REGISTER id=s3 score=5 status=ACTIVE auto=0
+OK CONTAIN id=s1 status=BLOCKED score=63
+OK CONTAIN id=s2 status=QUARANTINED score=36
+OK CONTAIN id=s3 status=CLEARED score=5
+OK FILTER count=1
+ROW id=s2 channel=PROC score=36 status=QUARANTINED bytes=20
+OK FILTER count=1
+ROW id=s3 channel=FILE score=5 status=CLEARED bytes=30
+OK REPORT scope=ALL count=3 mean=34 median=36 p90=36 outliers=1 bytes=60

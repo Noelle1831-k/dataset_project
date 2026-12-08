@@ -1,0 +1,11 @@
+CREATED id=red strength=0 alert=TRANSPARENT
+CREATED id=green strength=3750 alert=NORMAL
+CREATED id=blue strength=10000 alert=OPAQUE
+REMOVED id=green remaining=2
+FILTER count=2 ids=red,blue
+LEADERBOARD count=2 ids=blue,red
+ROLLBACK applied=1 remaining=3
+REPORT id=green color=#00FF00 opacity=5000 position=5000 direction=vertical strength=3750 alert=NORMAL
+FILTER count=1 ids=green
+REMOVED id=red remaining=2
+REPORT count=2 mean_opacity=7500 median_opacity=7500 p90_opacity=10000 outliers=0

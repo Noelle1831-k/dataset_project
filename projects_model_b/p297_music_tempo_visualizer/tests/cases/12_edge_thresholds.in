@@ -1,0 +1,11 @@
+LOAD id=floor bpm=40 bars=4 style=wave
+LOAD id=ceil bpm=240 bars=32 style=bars
+SET id=floor bar=0 bpm=20
+SET id=ceil bar=31 bpm=300
+REPORT id=floor
+REPORT id=ceil
+VISUALIZE id=ceil mode=heat width=8
+FILTER min_bpm=20 max_bpm=20
+FILTER min_bpm=300 max_bpm=300
+LEADERBOARD metric=mean k=1
+EXIT

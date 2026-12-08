@@ -1,0 +1,14 @@
+OK REGISTER id=f1 score=99 status=BLOCKED auto=1
+OK REGISTER id=f2 score=5 status=ACTIVE auto=0
+OK REGISTER id=f3 score=50 status=ACTIVE auto=0
+OK REGISTER id=f4 score=100 status=BLOCKED auto=1
+OK FILTER count=1
+ROW id=f1 channel=NET score=99 status=BLOCKED bytes=100
+OK FILTER count=1
+ROW id=f2 channel=NET score=5 status=ACTIVE bytes=200
+OK FILTER count=2
+ROW id=f1 channel=NET score=99 status=BLOCKED bytes=100
+ROW id=f3 channel=PROC score=50 status=ACTIVE bytes=300
+OK FILTER count=2
+ROW id=f4 channel=FILE score=100 status=BLOCKED bytes=400
+ROW id=f1 channel=NET score=99 status=BLOCKED bytes=100

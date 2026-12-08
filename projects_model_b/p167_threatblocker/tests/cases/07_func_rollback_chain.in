@@ -1,0 +1,10 @@
+REGISTER id=r1 channel=NET severity=10 confidence=10000
+UPDATE id=r1 severity=50
+CONTAIN id=r1 mode=QUARANTINE
+UPDATE id=r1 bytes=555
+ROLLBACK steps=1
+INSPECT id=r1
+ROLLBACK steps=2
+INSPECT id=r1
+ROLLBACK steps=9
+REGISTER id=r2 channel=FILE severity=1 confidence=1

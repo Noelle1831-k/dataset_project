@@ -1,0 +1,10 @@
+FILTER count=0 ids=-
+CREATED id=c1 strength=0 alert=NORMAL
+ERR BAD_ARG
+REPORT id=c1 color=#000001 opacity=1 position=1 direction=horizontal strength=0 alert=NORMAL
+CREATED id=c2 strength=9998 alert=NORMAL
+FILTER count=1 ids=c1
+FILTER count=1 ids=c2
+ERR NOT_FOUND
+REPORT count=2 mean_opacity=5000 median_opacity=5000 p90_opacity=9999 outliers=0
+LEADERBOARD count=1 ids=c2

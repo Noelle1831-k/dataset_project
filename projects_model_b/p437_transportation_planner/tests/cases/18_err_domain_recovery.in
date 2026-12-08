@@ -1,0 +1,16 @@
+INSPECT id=missing
+REMOVE id=missing
+UPDATE id=missing field=dist value=10
+ADD id=rec1 mode=HYPERLOOP dist=900 dur=9 cost=90
+ADD id=rec1 mode=BUS dist=900 dur=9 cost=90
+ADD id=rec1 mode=TRAIN dist=1500 dur=11 cost=120
+ROLLBACK n=5
+FILTER
+UPDATE id=rec1 field=dur value=0
+UPDATE id=rec1 field=dur value=7
+REMOVE id=rec1
+FILTER
+ROLLBACK n=2
+FILTER
+REPORT
+EXIT

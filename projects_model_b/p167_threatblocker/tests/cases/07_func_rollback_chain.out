@@ -1,0 +1,10 @@
+OK REGISTER id=r1 score=10 status=ACTIVE auto=0
+OK UPDATE id=r1 score=50 status=ACTIVE auto=0
+OK CONTAIN id=r1 status=QUARANTINED score=50
+OK UPDATE id=r1 score=50 status=QUARANTINED auto=0
+OK ROLLBACK steps=1 entities=1
+OK INSPECT id=r1 channel=NET severity=50 confidence=10000 score=50 status=QUARANTINED bytes=0
+OK ROLLBACK steps=2 entities=1
+OK INSPECT id=r1 channel=NET severity=10 confidence=10000 score=10 status=ACTIVE bytes=0
+ERR INSUFFICIENT_HISTORY
+OK REGISTER id=r2 score=0 status=ACTIVE auto=0

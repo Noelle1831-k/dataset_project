@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p324_retail_empire",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Open one store, buy, price, sell and inspect."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-store campaign and sales workflow."
+    },
+    {
+      "id": "03_func_open_buy",
+      "tag": "functional",
+      "in_file": "cases/03_func_open_buy.in",
+      "out_file": "cases/03_func_open_buy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted average inventory across repeated buys."
+    },
+    {
+      "id": "04_func_price_sales",
+      "tag": "functional",
+      "in_file": "cases/04_func_price_sales.in",
+      "out_file": "cases/04_func_price_sales.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Price sensitivity and two selling turns."
+    },
+    {
+      "id": "05_func_campaign",
+      "tag": "functional",
+      "in_file": "cases/05_func_campaign.in",
+      "out_file": "cases/05_func_campaign.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Campaign lift expires after its configured days."
+    },
+    {
+      "id": "06_func_step_multi",
+      "tag": "functional",
+      "in_file": "cases/06_func_step_multi.in",
+      "out_file": "cases/06_func_step_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-store stepping with canonical report ordering."
+    },
+    {
+      "id": "07_func_undo",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo.in",
+      "out_file": "cases/07_func_undo.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback chain and over-range recovery."
+    },
+    {
+      "id": "08_func_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_report.in",
+      "out_file": "cases/08_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All report renderers in one state."
+    },
+    {
+      "id": "09_func_rank",
+      "tag": "functional",
+      "in_file": "cases/09_func_rank.in",
+      "out_file": "cases/09_func_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard tie-breaks by revenue and id."
+    },
+    {
+      "id": "10_func_region",
+      "tag": "functional",
+      "in_file": "cases/10_func_region.in",
+      "out_file": "cases/10_func_region.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Region filter with populated and empty matches."
+    },
+    {
+      "id": "11_func_inventory_cycle",
+      "tag": "functional",
+      "in_file": "cases/11_func_inventory_cycle.in",
+      "out_file": "cases/11_func_inventory_cycle.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sell-then-rebuy inventory valuation cycle."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and absent-state reports plus empty undo."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive and exclusive numeric thresholds."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tiny and huge integer values with zero campaign lift."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-store statistics and oversized top-K request."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops parsing before later commands are consumed."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank and invalid lines skipped while the loop continues."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity and numeric token rejection."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by successful recovery commands."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "720 deterministic mixed operations over twelve stores."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "560 interleaved create/update/sell/campaign/undo cycles."
+    }
+  ]
+}

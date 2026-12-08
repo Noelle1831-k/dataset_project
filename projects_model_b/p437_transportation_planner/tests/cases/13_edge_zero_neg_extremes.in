@@ -1,0 +1,12 @@
+ADD id=z1 mode=BUS dist=2500 dur=12 cost=0
+ADD id=z2 mode=TRAIN dist=2500 dur=12 cost=0
+FILTER maxcost=0 sort=id
+ADD id=z3 mode=BUS dist=-5 dur=12 cost=0
+ADD id=z4 mode=BUS dist=2500 dur=0 cost=0
+ADD id=z5 mode=BUS dist=2500 dur=12 cost=-1
+FILTER k=-1
+FILTER minscore=-1
+ROLLBACK n=-3
+REPORT
+ROLLBACK n=1
+INSPECT id=z2

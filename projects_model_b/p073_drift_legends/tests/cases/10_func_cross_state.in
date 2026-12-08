@@ -1,0 +1,10 @@
+REGISTER driver=x car=ae86 speed=90 angle=30 combo=2
+REGISTER driver=x car=rx7 speed=300 angle=90 combo=20
+UPDATE driver=x speed=150 angle=35 combo=4
+REGISTER driver=y car=s15 speed=150 angle=35 combo=4
+ROLLBACK steps=1
+FILTER car=all min_score=0
+REMOVE driver=y
+ROLLBACK steps=3
+LEADERBOARD top=3
+EXIT

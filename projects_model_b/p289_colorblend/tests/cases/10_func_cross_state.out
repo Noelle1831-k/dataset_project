@@ -1,0 +1,14 @@
+CREATED id=low strength=0 alert=TRANSPARENT
+CREATED id=high strength=10000 alert=OPAQUE
+CREATED id=mid strength=3750 alert=NORMAL
+REPORT count=3 mean_opacity=5000 median_opacity=5000 p90_opacity=10000 outliers=0
+UPDATED id=low strength=9000 alert=TRAILING
+UPDATED id=high strength=1000 alert=LEADING
+REPORT count=3 mean_opacity=5333 median_opacity=5000 p90_opacity=9000 outliers=0
+FILTER count=3 ids=high,mid,low
+LEADERBOARD count=2 ids=low,mid
+REMOVED id=mid remaining=2
+REPORT count=2 mean_opacity=5500 median_opacity=5500 p90_opacity=9000 outliers=0
+ROLLBACK applied=3 remaining=3
+REPORT count=3 mean_opacity=5000 median_opacity=5000 p90_opacity=10000 outliers=0
+LEADERBOARD count=3 ids=high,mid,low

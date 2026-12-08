@@ -1,0 +1,9 @@
+OK REGISTER id=a1 score=85 status=BLOCKED auto=1
+OK REGISTER id=a2 score=12 status=ACTIVE auto=0
+OK UPDATE id=a2 score=94 status=BLOCKED auto=1
+OK CONTAIN id=a1 status=CLEARED score=85
+OK FILTER count=2
+ROW id=a2 channel=PROC score=94 status=BLOCKED bytes=0
+ROW id=a1 channel=NET score=85 status=CLEARED bytes=2048
+OK ROLLBACK steps=1 entities=2
+OK INSPECT id=a2 channel=PROC severity=95 confidence=9900 score=94 status=BLOCKED bytes=0

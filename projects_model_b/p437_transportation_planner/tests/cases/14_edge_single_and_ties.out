@@ -1,0 +1,19 @@
+OK ADD id=t3 total=1
+OK ADD id=t1 total=2
+OK ADD id=t2 total=3
+FILTER count=3
+ROUTE id=t1 mode=BUS dist=1000 dur=1 cost=0 score=9990
+ROUTE id=t3 mode=BUS dist=1000 dur=1 cost=0 score=9990
+ROUTE id=t2 mode=BUS dist=1000 dur=1 cost=1 score=9891
+RANK count=3
+RANKED rank=1 id=t1 mode=BUS score=9990
+RANKED rank=2 id=t3 mode=BUS score=9990
+RANKED rank=3 id=t2 mode=BUS score=9891
+ROUTE id=t2 mode=BUS dist=1000 dur=1 cost=1 score=9891
+REPORT count=3 dist=3000 dur=3 cost=1 mean=9957 median=9990 p90=9990
+MODES BUS=3 TRAIN=0 CAR=0 WALK=0 BIKE=0
+OK REMOVE id=t1 remaining=2
+FILTER count=2
+ROUTE id=t2 mode=BUS dist=1000 dur=1 cost=1 score=9891
+ROUTE id=t3 mode=BUS dist=1000 dur=1 cost=0 score=9990
+ERR NOT_FOUND

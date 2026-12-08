@@ -1,0 +1,9 @@
+LOAD id=tape bars=6 base=100 style=wave
+SET id=tape bar=2 old=103 new=130
+SET id=tape bar=2 old=130 new=170
+SET id=tape bar=2 old=170 new=210
+ROLLBACK id=tape bar=2 bpm=170
+ROLLBACK id=tape bar=2 bpm=130
+REPORT id=tape n=6 min=97 max=130 mean_x100=10433 median_x2=199 var_x100=13422 peak=130 style=wave
+ROLLBACK id=tape bar=2 bpm=103
+ERR EMPTY

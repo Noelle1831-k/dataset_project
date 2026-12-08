@@ -1,0 +1,9 @@
+LOAD id=red bpm=140 bars=8 style=heat
+LOAD id=blue bpm=140 bars=8 style=wave
+SET id=red bar=3 bpm=40
+SET id=blue bar=3 bpm=240
+FILTER min_bpm=100 max_bpm=200
+LEADERBOARD metric=variance k=2
+ROLLBACK id=red
+FILTER min_bpm=100 max_bpm=200 style=heat
+EXIT

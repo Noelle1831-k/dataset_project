@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p167_threatblocker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single registration, inspection and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, auto-block, contain, rollback workflow"
+    },
+    {
+      "id": "03_func_register_contain",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_contain.in",
+      "out_file": "cases/03_func_register_contain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "containment modes and status filters"
+    },
+    {
+      "id": "04_func_update_policy",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_policy.in",
+      "out_file": "cases/04_func_update_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "auto-block escalation and metric revisions"
+    },
+    {
+      "id": "05_func_filter_channels",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_channels.in",
+      "out_file": "cases/05_func_filter_channels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "channel, status and inclusive score windows"
+    },
+    {
+      "id": "06_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_sort_ties.in",
+      "out_file": "cases/06_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "identical scores resolve by ascending id in every sort mode"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stacked rollbacks restore successive snapshots"
+    },
+    {
+      "id": "08_func_inspect_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_inspect_report.in",
+      "out_file": "cases/08_func_inspect_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "even-count median, p90 and scoped rollups"
+    },
+    {
+      "id": "09_func_leaderboard_limit",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_limit.in",
+      "out_file": "cases/09_func_leaderboard_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "top-K leaderboards with fixed limits"
+    },
+    {
+      "id": "10_func_state_transitions",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_transitions.in",
+      "out_file": "cases/10_func_state_transitions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "legal transitions, repeated-state conflicts and re-blocking"
+    },
+    {
+      "id": "11_func_cross_command",
+      "tag": "functional",
+      "in_file": "cases/11_func_cross_command.in",
+      "out_file": "cases/11_func_cross_command.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "state carried across every command family"
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty registry queries and a rollback on empty history"
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact 20/40/85 boundaries for quarantine, block and auto-block"
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, maximum values and negative or oversized arguments"
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-sample and equal-pair median behaviour"
+    },
+    {
+      "id": "16_edge_history_cap",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_history_cap.in",
+      "out_file": "cases/16_edge_history_cap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "journal cap of 64 snapshots with stacked rollbacks"
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops the stream before trailing lines"
+    },
+    {
+      "id": "18_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_loop_continue_break.in",
+      "out_file": "cases/18_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank/short-circuit lines continue, QUIT breaks, trailing args rejected"
+    },
+    {
+      "id": "19_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_syntax_args.in",
+      "out_file": "cases/19_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, range, duplicate and lookup failures with recovery"
+    },
+    {
+      "id": "20_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_domain_recovery.in",
+      "out_file": "cases/20_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "policy denials and conflicts followed by valid recovery"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scale run: bulk triage: registrations, updates, filters, reports and rollbacks"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "churn run: adversarial churn across containment, rollback and query paths"
+    }
+  ]
+}

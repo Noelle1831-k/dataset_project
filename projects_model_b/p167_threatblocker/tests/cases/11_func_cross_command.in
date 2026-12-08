@@ -1,0 +1,9 @@
+REGISTER id=k1 channel=NET severity=30 confidence=9000 bytes=64
+REGISTER id=k2 channel=PROC severity=95 confidence=10000 bytes=83
+UPDATE id=k1 severity=70 confidence=10000
+REPORT
+ROLLBACK steps=1
+FILTER min_score=70
+INSPECT id=k1
+CONTAIN id=k2 mode=CLEAR
+REPORT channel=PROC

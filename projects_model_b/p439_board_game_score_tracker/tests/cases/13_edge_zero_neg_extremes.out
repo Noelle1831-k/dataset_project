@@ -1,0 +1,13 @@
+OK REGISTER id=121 name=n game=chess score=0 plays=0
+OK UPDATE id=121 score=0 delta=-500 plays=1 clamped=1 alert=0
+OK UPDATE id=121 score=0 delta=-500 plays=2 clamped=1 alert=0
+OK REPORT game=chess count=1 total=0 min=0 max=0 mean_bp=0 median_bp=0 p90=0 outliers=0
+OK FILTER game=chess min_score=-10000 count=1
+ROW id=121 name=n score=0 plays=2
+OK FILTER game=chess min_score=0 count=1
+ROW id=121 name=n score=0 plays=2
+OK FILTER game=chess min_score=1 count=0
+OK UPDATE id=121 score=500 delta=500 plays=3 clamped=0 alert=0
+OK UPDATE id=121 score=1000 delta=500 plays=4 clamped=0 alert=1
+OK REPORT game=chess count=1 total=1000 min=1000 max=1000 mean_bp=10000000 median_bp=10000000 p90=1000 outliers=0
+BYE

@@ -1,0 +1,13 @@
+ADD id=j1 mode=BUS dist=4400 dur=20 cost=140
+ADD id=j2 mode=TRAIN dist=12000 dur=25 cost=450
+ADD id=j3 mode=CAR dist=6300 dur=14 cost=520
+UPDATE id=j2 field=cost value=410
+REMOVE id=j1
+UPDATE id=j3 field=dur value=12
+ROLLBACK n=2
+INSPECT id=j2
+ROLLBACK n=2
+REPORT
+ROLLBACK n=1
+ADD id=j4 mode=WALK dist=700 dur=9 cost=0
+FILTER sort=id

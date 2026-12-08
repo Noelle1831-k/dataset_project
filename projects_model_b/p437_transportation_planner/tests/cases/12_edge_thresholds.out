@@ -1,0 +1,20 @@
+OK ADD id=th1 total=1
+OK ADD id=th2 total=2
+OK ADD id=th3 total=3
+OK ADD id=th4 total=4
+OK ADD id=th5 total=5
+FILTER count=2
+ROUTE id=th2 mode=BUS dist=1000000 dur=1 cost=0 score=10000
+ROUTE id=th1 mode=WALK dist=1000 dur=1 cost=0 score=9990
+FILTER count=1
+ROUTE id=th2 mode=BUS dist=1000000 dur=1 cost=0 score=10000
+FILTER count=1
+ROUTE id=th2 mode=BUS dist=1000000 dur=1 cost=0 score=10000
+FILTER count=5
+ROUTE id=th2 mode=BUS dist=1000000 dur=1 cost=0 score=10000
+ROUTE id=th1 mode=WALK dist=1000 dur=1 cost=0 score=9990
+ROUTE id=th4 mode=TRAIN dist=1000000 dur=100000 cost=10000000 score=49
+ROUTE id=th5 mode=BIKE dist=1 dur=1 cost=0 score=9
+ROUTE id=th3 mode=CAR dist=1 dur=100000 cost=10000000 score=0
+REPORT count=5 dist=2001002 dur=200003 cost=20000000 mean=4009 median=49 p90=9990
+MODES BUS=1 TRAIN=1 CAR=1 WALK=1 BIKE=1

@@ -1,0 +1,13 @@
+ADD id=r1 mode=BUS dist=3000 dur=18 cost=120
+ADD id=r2 mode=TRAIN dist=7000 dur=22 cost=300
+ADD id=r3 mode=CAR dist=9000 dur=16 cost=650
+ADD id=r4 mode=WALK dist=1500 dur=20 cost=0
+ADD id=r5 mode=BIKE dist=2600 dur=14 cost=40
+ADD id=r6 mode=BUS dist=4100 dur=26 cost=150
+REMOVE id=r3
+REMOVE id=r5
+ROLLBACK n=1
+INSPECT id=r5
+ROLLBACK n=2
+FILTER sort=id
+REPORT

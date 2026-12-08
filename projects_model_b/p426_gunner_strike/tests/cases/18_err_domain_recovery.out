@@ -1,0 +1,19 @@
+OK INIT level=1 enemies=3 hp=100 ammo=3 score=10 pos=0,0 turn=0
+ERR NOT_FOUND
+ERR AMMO
+ERR SCORE
+OK ENGAGE target=1 weapon=rifle damage=25 hp_left=9 status=alive score=10 ammo=0 turn=1
+OK MOVE dir=north steps=1 pos=0,1 turn=2
+OK ROLLBACK turn=1 score=10 depth=1
+ERR AMMO
+OK QUERY matched=3 shown=3
+ENEMY id=1 kind=grunt hp=9 max=34 pos=5,6 bounty=21 status=alive
+ENEMY id=2 kind=elite hp=61 max=61 pos=0,3 bounty=47 status=alive
+ENEMY id=3 kind=grunt hp=34 max=34 pos=3,0 bounty=21 status=alive
+END QUERY
+OK REPORT
+RUN turns=1 kills=0 moves=0 upgrades=0 rollbacks=1 depth=1
+COMBAT hp=100/100 ammo=0 score=10 damage=25 upgrades=0/0/0
+ENEMIES total=3 alive=3 dead=0 hp_sum=104 hp_mean=34 hp_median=34 hp_p90=61
+SCORE value=10 best_bounty=47
+BYE

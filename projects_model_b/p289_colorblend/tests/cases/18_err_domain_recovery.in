@@ -1,0 +1,17 @@
+CREATE dup #010101 1000 1000 horizontal
+CREATE dup #020202 2000 2000 vertical
+UPDATE ghost opacity=1
+REMOVE ghost
+UPDATE dup foo=1
+UPDATE dup opacity=3000 direction=radial
+UPDATE dup opacity=3000 direction=radial
+FILTER minopacity=9000 maxopacity=1000
+ROLLBACK 0
+REPORT dup
+REMOVE dup
+ROLLBACK 2
+REPORT dup
+UPDATE dup opacity=4000
+FILTER
+REPORT
+EXIT

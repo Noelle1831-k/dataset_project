@@ -1,0 +1,19 @@
+REGISTER
+REGISTER id=a1
+REGISTER id=a1 channel=NET
+REGISTER id=a1 channel=NET severity=50
+REGISTER id=a1 channel=NET severity=50 confidence=5000 junk
+REGISTER id=a1 channel=NET severity=50 confidence=5000 =x
+REGISTER id=a1 channel=NET severity=50 confidence=5000 extra=1
+REGISTER id=a1 channel=XX severity=50 confidence=5000
+REGISTER id=a1 channel=NET severity=abc confidence=5000
+REGISTER id=dup channel=NET severity=1 confidence=1
+REGISTER id=dup channel=NET severity=1 confidence=1
+INSPECT id=ghost
+CONTAIN id=ghost mode=BLOCK
+UPDATE id=ghost severity=3
+ROLLBACK steps=0
+ROLLBACK steps=65
+NOPE
+REGISTER id=good channel=NET severity=60 confidence=10000 bytes=8
+INSPECT id=good

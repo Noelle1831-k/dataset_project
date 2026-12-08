@@ -1,0 +1,12 @@
+LOAD id=floor bars=4 base=40 style=wave
+LOAD id=ceil bars=32 base=240 style=bars
+SET id=floor bar=0 old=37 new=20
+SET id=ceil bar=31 old=239 new=300
+REPORT id=floor n=4 min=20 max=43 mean_x100=3550 median_x2=79 var_x100=8225 peak=43 style=wave
+REPORT id=ceil n=32 min=237 max=300 mean_x100=24187 median_x2=480 var_x100=11304 peak=300 style=bars
+VISUAL id=ceil mode=heat width=8 peak=300
+SPARK --------
+FILTER count=0
+FILTER count=0
+LEADERBOARD metric=mean count=1
+RANK pos=1 id=ceil value=24187

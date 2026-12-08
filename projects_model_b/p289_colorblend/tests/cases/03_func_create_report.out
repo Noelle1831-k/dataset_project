@@ -1,0 +1,11 @@
+CREATED id=base strength=3750 alert=NORMAL
+REPORT id=base color=#AA0000 opacity=5000 position=5000 direction=horizontal strength=3750 alert=NORMAL
+CREATED id=top strength=10000 alert=OPAQUE
+CREATED id=lead strength=5000 alert=OPAQUE
+FILTER count=1 ids=top
+FILTER count=2 ids=lead,top
+LEADERBOARD count=3 ids=top,lead,base
+UPDATED id=base strength=4800 alert=NORMAL
+REPORT id=base color=#AA0000 opacity=8000 position=2000 direction=horizontal strength=4800 alert=NORMAL
+REMOVED id=top remaining=2
+REPORT count=2 mean_opacity=9000 median_opacity=9000 p90_opacity=10000 outliers=0

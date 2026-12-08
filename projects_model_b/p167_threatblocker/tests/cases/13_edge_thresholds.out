@@ -1,0 +1,26 @@
+OK REGISTER id=t19 score=19 status=ACTIVE auto=0
+ERR POLICY_DENIED
+ERR POLICY_DENIED
+OK REGISTER id=t20 score=20 status=ACTIVE auto=0
+ERR POLICY_DENIED
+OK CONTAIN id=t20 status=QUARANTINED score=20
+OK REGISTER id=t39 score=39 status=ACTIVE auto=0
+ERR POLICY_DENIED
+OK CONTAIN id=t39 status=QUARANTINED score=39
+OK REGISTER id=t40 score=40 status=ACTIVE auto=0
+OK CONTAIN id=t40 status=BLOCKED score=40
+OK CONTAIN id=t40 status=QUARANTINED score=40
+OK REGISTER id=t84 score=84 status=ACTIVE auto=0
+OK CONTAIN id=t84 status=BLOCKED score=84
+OK CONTAIN id=t84 status=QUARANTINED score=84
+OK REGISTER id=t85 score=85 status=BLOCKED auto=1
+ERR STATE_CONFLICT
+OK CONTAIN id=t85 status=QUARANTINED score=85
+OK FILTER count=6
+ROW id=t19 channel=NET score=19 status=ACTIVE bytes=0
+ROW id=t20 channel=NET score=20 status=QUARANTINED bytes=0
+ROW id=t39 channel=NET score=39 status=QUARANTINED bytes=0
+ROW id=t40 channel=NET score=40 status=QUARANTINED bytes=0
+ROW id=t84 channel=NET score=84 status=QUARANTINED bytes=0
+ROW id=t85 channel=NET score=85 status=QUARANTINED bytes=0
+OK REPORT scope=ALL count=6 mean=47 median=39 p90=84 outliers=2 bytes=0

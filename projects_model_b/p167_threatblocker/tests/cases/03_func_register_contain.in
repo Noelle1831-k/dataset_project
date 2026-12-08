@@ -1,0 +1,9 @@
+REGISTER id=s1 channel=NET severity=70 confidence=9000 bytes=10
+REGISTER id=s2 channel=PROC severity=45 confidence=8000 bytes=20
+REGISTER id=s3 channel=FILE severity=10 confidence=5000 bytes=30
+CONTAIN id=s1 mode=BLOCK
+CONTAIN id=s2 mode=QUARANTINE
+CONTAIN id=s3 mode=CLEAR
+FILTER status=QUARANTINED
+FILTER channel=FILE
+REPORT
