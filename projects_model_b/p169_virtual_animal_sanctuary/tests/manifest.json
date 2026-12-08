@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p169_virtual_animal_sanctuary",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty rollup, one rescue, one care session, final rollup."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full happy-path workflow across rescue, care, release and queries."
+    },
+    {
+      "id": "03_func_rescue_care",
+      "tag": "functional",
+      "in_file": "cases/03_func_rescue_care.in",
+      "out_file": "cases/03_func_rescue_care.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every species family enters and receives each care kind."
+    },
+    {
+      "id": "04_func_release_policy",
+      "tag": "functional",
+      "in_file": "cases/04_func_release_policy.in",
+      "out_file": "cases/04_func_release_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Wellbeing floor 80 gate plus repeat-release refusal."
+    },
+    {
+      "id": "05_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_predicates.in",
+      "out_file": "cases/05_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conjunction of species, habitat, status and wellbeing predicates."
+    },
+    {
+      "id": "06_func_leaderboard_sort",
+      "tag": "functional",
+      "in_file": "cases/06_func_leaderboard_sort.in",
+      "out_file": "cases/06_func_leaderboard_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ranking with identifier tie-breaks and top clamp."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Chained rollback restores pre-mutation snapshots in order."
+    },
+    {
+      "id": "08_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/08_func_stats_rollup.in",
+      "out_file": "cases/08_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even and odd cohort means, medians, p90 and outlier counts."
+    },
+    {
+      "id": "09_func_capacity_pressure",
+      "tag": "functional",
+      "in_file": "cases/09_func_capacity_pressure.in",
+      "out_file": "cases/09_func_capacity_pressure.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aviary capacity of four, refusal on overflow, release frees a slot."
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State survives interleaved mutations, queries and rollbacks."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every query on an empty sanctuary returns a defined shape."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 79 versus 80 wellbeing floor and 0/100 range endpoints."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, oversized, padded and zero values are rejected safely."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single resident then an exact score tie resolved by identifier."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the stream, so trailing commands never run."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and failures fall through; the loop continues then breaks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, missing keys, duplicates and unknown commands."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain rejections followed by successful recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic mixed commands over a recycled resident pool."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, care, release, double rollback and query cycles."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+INIT rounds=5 maxhp=300 combo=2
+SPAWN id=loop_a atk=5
+SPAWN id=loop_b atk=4
+SPAWN id=loop_c atk=3
+
+STRIKE attacker=loop_b target=loop_b power=3 combo=1
+# alternating stance
+GUARD id=loop_c mode=hold
+REPORT sort=hp limit=2
+STRIKE attacker=loop_b target=loop_b power=6 combo=1
+
+# alternating stance
+GUARD id=loop_c mode=dodge
+REPORT sort=hp limit=2
+STRIKE attacker=loop_b target=loop_b power=9 combo=1
+# alternating stance
+GUARD id=loop_c mode=hold
+
+REPORT sort=hp limit=2
+UNDO steps=3
+REPORT scope=active
+EXIT

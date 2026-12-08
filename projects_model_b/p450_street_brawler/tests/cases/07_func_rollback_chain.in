@@ -1,0 +1,15 @@
+INIT rounds=3 maxhp=200 combo=2
+SPAWN id=a atk=12
+SPAWN id=b atk=12
+SPAWN id=c atk=9
+STRIKE attacker=a target=b power=22 combo=2
+STRIKE attacker=b target=c power=18 combo=3
+GUARD id=c mode=hold
+STRIKE attacker=a target=c power=25 combo=1
+REPORT sort=score
+UNDO steps=2
+REPORT sort=id
+STRIKE attacker=c target=a power=16 combo=1
+UNDO steps=1
+REPORT
+EXIT

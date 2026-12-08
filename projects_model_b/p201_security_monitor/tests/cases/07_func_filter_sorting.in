@@ -1,0 +1,11 @@
+REGISTER id=s01 src=10.5.0.1 dst=10.5.0.2 proto=tcp bytes=3072 port=49152
+REGISTER id=s02 src=10.5.0.3 dst=10.5.0.4 proto=tcp bytes=3072 port=49152
+REGISTER id=s03 src=10.5.0.5 dst=10.5.0.6 proto=udp bytes=3072 port=50000
+REGISTER id=s04 src=10.5.0.7 dst=10.5.0.8 proto=icmp bytes=1024 port=1
+REGISTER id=s05 src=10.5.0.9 dst=10.5.0.10 proto=tcp bytes=8192 port=22
+FILTER sort=score order=asc
+FILTER sort=score order=desc
+FILTER sort=bytes order=desc limit=3
+FILTER sort=id order=desc
+FILTER proto=tcp sort=bytes order=asc
+EXIT

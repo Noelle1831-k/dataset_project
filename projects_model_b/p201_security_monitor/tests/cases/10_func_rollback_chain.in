@@ -1,0 +1,16 @@
+REGISTER id=c01 src=10.8.0.1 dst=10.8.0.2 proto=tcp bytes=1024 port=22
+REGISTER id=c02 src=10.8.0.3 dst=10.8.0.4 proto=udp bytes=2048 port=53
+UPDATE id=c01 bytes=6291456
+REGISTER id=c03 src=10.8.0.5 dst=10.8.0.6 proto=icmp bytes=4096 port=7
+REMOVE id=c02
+REPORT
+ROLLBACK
+REPORT
+ROLLBACK
+ROLLBACK
+ROLLBACK
+REPORT
+ROLLBACK
+REGISTER id=c04 src=10.8.0.7 dst=10.8.0.8 proto=tcp bytes=1024 port=22
+FILTER
+EXIT

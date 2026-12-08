@@ -1,0 +1,13 @@
+CREATE id=base root=C scale=major
+TRANSPOSE id=base by=2
+TRANSPOSE id=base by=3
+CREATE id=guest root=G scale=minor tempo=180
+REMOVE id=base
+FILTER
+ROLLBACK steps=2
+INSPECT id=base
+FILTER
+ROLLBACK steps=3
+FILTER
+LEADERBOARD
+EXIT

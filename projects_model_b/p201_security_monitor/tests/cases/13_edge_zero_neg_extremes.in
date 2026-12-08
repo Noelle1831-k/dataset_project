@@ -1,0 +1,10 @@
+REGISTER id=zero src=0.0.0.0 dst=255.255.255.255 proto=udp bytes=0 port=65535
+REGISTER id=max src=10.10.0.1 dst=10.10.0.2 proto=icmp bytes=1000000000 port=1
+REGISTER id=cap src=10.10.0.3 dst=10.10.0.4 proto=tcp bytes=999999999 port=22
+REGISTER id=neg src=10.10.0.5 dst=10.10.0.6 proto=tcp bytes=-5 port=22
+REGISTER id=plus src=10.10.0.7 dst=10.10.0.8 proto=tcp bytes=+12 port=22
+REGISTER id=port0 src=10.10.0.9 dst=10.10.0.10 proto=tcp bytes=1 port=0
+REGISTER id=portbig src=10.10.0.11 dst=10.10.0.12 proto=tcp bytes=1 port=65536
+FILTER sort=bytes asc limit=2
+REPORT
+EXIT

@@ -1,0 +1,9 @@
+OK REGISTER id=f001 bytes=4096 score=212 severity=LOW alert=0
+OK REGISTER id=f002 bytes=65536 score=214 severity=LOW alert=0
+FLOW id=f002 src=192.168.1.7 dst=10.0.0.9 proto=udp bytes=65536 port=50000 score=214 severity=LOW
+FLOW id=f001 src=10.0.0.5 dst=10.0.0.9 proto=tcp bytes=4096 port=22 score=212 severity=LOW
+TOTAL matched=2 shown=2
+RANK pos=1 id=f002 score=214 severity=LOW
+RANK pos=2 id=f001 score=212 severity=LOW
+TOTAL ranked=2
+REPORT flows=2 alerts=0 bytes_total=69632 bytes_mean=34816 bytes_median=34816 bytes_p95=65536 severity=CRITICAL:0,HIGH:0,MEDIUM:0,LOW:2 protos=icmp:0,tcp:1,udp:1

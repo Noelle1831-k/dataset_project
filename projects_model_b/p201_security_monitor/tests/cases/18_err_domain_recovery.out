@@ -1,0 +1,13 @@
+OK REGISTER id=dup bytes=4096 score=212 severity=LOW alert=0
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK action=REGISTER id=dup depth=0
+OK REGISTER id=ok1 bytes=8192 score=62 severity=LOW alert=0
+OK UPDATE id=ok1 bytes=3145728 score=4038 severity=CRITICAL alert=1
+OK ROLLBACK action=UPDATE id=ok1 depth=1
+OK ROLLBACK action=REGISTER id=ok1 depth=0
+REPORT flows=0 alerts=0 bytes_total=0 bytes_mean=0 bytes_median=0 bytes_p95=0 severity=CRITICAL:0,HIGH:0,MEDIUM:0,LOW:0 protos=icmp:0,tcp:0,udp:0
+OK REGISTER id=ok2 bytes=1024 score=173 severity=LOW alert=0
+FLOW id=ok2 src=10.14.0.7 dst=10.14.0.8 proto=tcp bytes=1024 port=3389 score=173 severity=LOW
+TOTAL matched=1 shown=1

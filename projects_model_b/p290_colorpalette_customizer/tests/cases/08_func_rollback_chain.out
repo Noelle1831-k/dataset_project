@@ -1,0 +1,10 @@
+OK REGISTER id=p hue=10 sat=10 light=10 contrast=50
+OK REGISTER id=q hue=20 sat=20 light=20 contrast=50
+OK ADJUST id=p hue=10 sat=40 light=10 contrast=50
+OK REMOVE id=q remaining=1
+REPORT count=1 mean_sat=40 median_light=10 p90_vibrancy=190 mean_contrast=50 hue_span=0
+OK ROLLBACK steps=2 history=2 count=2
+REPORT count=2 mean_sat=15 median_light=15 p90_vibrancy=160 mean_contrast=50 hue_span=10
+OK ROLLBACK steps=1 history=1 count=1
+FILTER count=1 ids=p
+REPORT count=1 mean_sat=10 median_light=10 p90_vibrancy=130 mean_contrast=50 hue_span=0

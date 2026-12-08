@@ -1,0 +1,11 @@
+REGISTER id=a hue=0 sat=50 light=50
+REGISTER id=b hue=90 sat=70 light=40
+REGISTER id=c hue=180 sat=30 light=60
+ADJUST id=b light_delta=25
+FILTER min_light=50
+REMOVE id=a
+LEADERBOARD metric=light limit=2
+ROLLBACK steps=3
+FILTER min_hue=0 max_hue=359
+REPORT
+EXIT

@@ -1,0 +1,15 @@
+CREATE id=good root=C scale=major tempo=100
+CREATE id=good root=D scale=minor
+CREATE id=badscale root=C scale=harmonic
+CREATE id=badroot root=H scale=major
+CREATE id=badrange root=C scale=major tempo=500
+TRANSPOSE id=missing by=1
+REMOVE id=missing
+ROLLBACK steps=9
+FILTER scale=unknown
+LEADERBOARD limit=99
+INSPECT id=good
+TRANSPOSE id=good by=5
+FILTER
+ROLLBACK steps=1
+EXIT

@@ -1,0 +1,11 @@
+OK REGISTER id=u01 bytes=0 score=20 severity=LOW alert=0
+OK UPDATE id=u01 bytes=204800 score=620 severity=MEDIUM alert=0
+OK UPDATE id=u01 bytes=504832 score=1499 severity=MEDIUM alert=0
+OK UPDATE id=u01 bytes=1000000000 score=4020 severity=CRITICAL alert=1
+OK UPDATE id=u01 bytes=0 score=20 severity=LOW alert=0
+OK REGISTER id=u02 bytes=0 score=188 severity=LOW alert=0
+OK UPDATE id=u02 bytes=1048576 score=3260 severity=CRITICAL alert=1
+FLOW id=u02 src=10.2.0.3 dst=10.2.0.4 proto=icmp bytes=1048576 port=23 score=3260 severity=CRITICAL
+FLOW id=u01 src=10.2.0.1 dst=10.2.0.2 proto=tcp bytes=0 port=2000 score=20 severity=LOW
+TOTAL matched=2 shown=2
+REPORT flows=2 alerts=1 bytes_total=1048576 bytes_mean=524288 bytes_median=524288 bytes_p95=1048576 severity=CRITICAL:1,HIGH:0,MEDIUM:0,LOW:1 protos=icmp:1,tcp:1,udp:0

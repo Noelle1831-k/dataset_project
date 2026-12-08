@@ -1,0 +1,7 @@
+DEFINE suite=low kind=unit cases=1 coverage=0
+DEFINE suite=high kind=stress cases=100000 coverage=10000
+UPDATE suite=low cases=100000 coverage=10000
+UPDATE suite=high cases=1 coverage=0
+FILTER min_cov=0 max_cases=100000 order=id
+RANK metric=deficit limit=2
+REPORT

@@ -1,0 +1,13 @@
+CREATE a 2 2 0
+CREATE b 3 3 1
+CREATE c 4 4 2
+RANK mean asc 1 2 4
+RANK mean desc 5 2 2
+RANK mean desc 3 0 0
+APPLY a adjust 0 100
+APPLY a adjust 1 -100
+INSPECT a
+ROLLBACK a 1
+RANK mean desc 0
+RANK mean desc 3 -1 2
+EXIT

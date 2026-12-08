@@ -1,0 +1,13 @@
+OK REGISTER r1
+OK REGISTER r2
+OK UPDATE r1 power 55
+OK REMOVE r2
+OK REGISTER r3
+OK ROLLBACK 2
+FILTER 2
+R r1 DPS 55 10 10
+R r2 HEAL 20 20 20
+OK ROLLBACK 1
+ERR DUP_ID
+OK ROLLBACK 2
+REPORT total=0 tank=0 heal=0 dps=0 support=0 avg_power_bp=0 avg_synergy_bp=0 best=NONE best_score=0

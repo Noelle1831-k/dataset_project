@@ -1,0 +1,18 @@
+OK REGISTER id=q01 bytes=1048576 score=3102 severity=CRITICAL alert=1
+OK REGISTER id=q02 bytes=1048576 score=3094 severity=CRITICAL alert=1
+OK REGISTER id=q03 bytes=1048576 score=3090 severity=CRITICAL alert=1
+OK REGISTER id=q04 bytes=1048576 score=3272 severity=CRITICAL alert=1
+OK REGISTER id=q05 bytes=1048576 score=3264 severity=CRITICAL alert=1
+OK REGISTER id=q06 bytes=1048576 score=3230 severity=CRITICAL alert=1
+FLOW id=q04 src=10.15.0.7 dst=10.15.0.8 proto=tcp bytes=1048576 port=23 score=3272 severity=CRITICAL
+FLOW id=q05 src=10.15.0.9 dst=10.15.0.10 proto=udp bytes=1048576 port=445 score=3264 severity=CRITICAL
+FLOW id=q06 src=10.15.0.11 dst=10.15.0.12 proto=icmp bytes=1048576 port=3389 score=3230 severity=CRITICAL
+FLOW id=q01 src=10.15.0.1 dst=10.15.0.2 proto=tcp bytes=1048576 port=50000 score=3102 severity=CRITICAL
+FLOW id=q02 src=10.15.0.3 dst=10.15.0.4 proto=udp bytes=1048576 port=50000 score=3094 severity=CRITICAL
+FLOW id=q03 src=10.15.0.5 dst=10.15.0.6 proto=icmp bytes=1048576 port=50000 score=3090 severity=CRITICAL
+TOTAL matched=6 shown=6
+RANK pos=1 id=q04 score=3272 severity=CRITICAL
+RANK pos=2 id=q05 score=3264 severity=CRITICAL
+RANK pos=3 id=q06 score=3230 severity=CRITICAL
+TOTAL ranked=3
+REPORT flows=6 alerts=6 bytes_total=6291456 bytes_mean=1048576 bytes_median=1048576 bytes_p95=1048576 severity=CRITICAL:6,HIGH:0,MEDIUM:0,LOW:0 protos=icmp:2,tcp:2,udp:2

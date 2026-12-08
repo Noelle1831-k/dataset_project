@@ -1,0 +1,12 @@
+OK DEFINE api total=1
+OK DEFINE core total=2
+OK UPDATE api cases=45 coverage=7500
+FILTER 2
+ROW core kind=unit cases=15 coverage=9500
+ROW api kind=integration cases=45 coverage=7500
+RANK 2
+ROW 1 id=api score=112
+ROW 2 id=core score=7
+OK REMOVE core total=1
+OK ROLLBACK steps=1 total=2
+REPORT count=2 cases=60 mean_cov=8500 median_cov=7500 p90_cov=7500 outliers=0

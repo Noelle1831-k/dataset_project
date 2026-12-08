@@ -1,0 +1,19 @@
+REGISTER
+REGISTER id=x src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=1
+REGISTER id=x id=x src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=1 port=22
+REGISTER id=x src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=1 port=22 extra=1
+REGISTER id=x src=1.2.3.4 dst=5.6.7.8 proto=sctp bytes=1 port=22
+REGISTER id= src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=1 port=22
+REGISTER id=x src=1.2.3.4.5 dst=5.6.7.8 proto=tcp bytes=1 port=22
+REGISTER id=x src=1.2.3.300 dst=5.6.7.8 proto=tcp bytes=1 port=22
+REGISTER id=bad!id src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=1 port=22
+REGISTER id=x src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=abc port=22
+REGISTER id=x src=1.2.3.4 dst=5.6.7.8 proto=tcp bytes=1 port=22
+FILTER sort=size
+FILTER min_score=-1
+FILTER bogus=1
+LEADERBOARD
+LEADERBOARD k=101
+REPORT extra=1
+NOPE
+EXIT

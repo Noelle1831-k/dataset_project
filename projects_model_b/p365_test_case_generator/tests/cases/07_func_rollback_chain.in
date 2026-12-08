@@ -1,0 +1,10 @@
+DEFINE suite=one kind=unit cases=10 coverage=1000
+DEFINE suite=two kind=unit cases=20 coverage=2000
+DEFINE suite=three kind=edge cases=30 coverage=3000
+REMOVE suite=two
+UPDATE suite=one coverage=9000
+ROLLBACK steps=1
+ROLLBACK steps=2
+REPORT
+ROLLBACK steps=1
+FILTER order=id

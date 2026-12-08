@@ -1,0 +1,9 @@
+DEFINE suite=api kind=integration cases=40 coverage=7000
+DEFINE suite=core kind=unit cases=15 coverage=9500
+UPDATE suite=api cases=45 coverage=7500
+FILTER order=coverage_desc
+RANK metric=deficit
+REMOVE suite=core
+ROLLBACK steps=1
+REPORT
+QUIT

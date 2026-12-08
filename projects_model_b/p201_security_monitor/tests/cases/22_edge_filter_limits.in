@@ -1,0 +1,10 @@
+REGISTER id=z1 src=10.16.0.1 dst=10.16.0.2 proto=tcp bytes=0 port=1024
+REGISTER id=z2 src=10.16.0.3 dst=10.16.0.4 proto=udp bytes=1024 port=1024
+REGISTER id=z3 src=10.16.0.5 dst=10.16.0.6 proto=icmp bytes=2048 port=1024
+FILTER limit=0
+FILTER limit=1 sort=id order=asc
+FILTER min_score=10000
+FILTER max_score=0
+LEADERBOARD k=100
+REPORT
+EXIT

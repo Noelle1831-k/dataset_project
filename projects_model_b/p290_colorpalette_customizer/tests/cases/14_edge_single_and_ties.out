@@ -1,0 +1,11 @@
+OK REGISTER id=only hue=359 sat=0 light=100 contrast=0
+REPORT count=1 mean_sat=0 median_light=100 p90_vibrancy=50 mean_contrast=0 hue_span=0
+LEADERBOARD metric=vibrancy top=only
+OK REGISTER id=aa hue=0 sat=25 light=75 contrast=50
+OK REGISTER id=ab hue=0 sat=25 light=75 contrast=50
+LEADERBOARD metric=sat top=aa,ab,only
+OK REMOVE id=only remaining=2
+OK REMOVE id=aa remaining=1
+REPORT count=1 mean_sat=25 median_light=75 p90_vibrancy=175 mean_contrast=50 hue_span=0
+OK ROLLBACK steps=2 history=3 count=3
+REPORT count=3 mean_sat=16 median_light=75 p90_vibrancy=175 mean_contrast=33 hue_span=359

@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p201_security_monitor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register two flows then filter, rank and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, rescore, rank, report, rollback and quit."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration across protocols, ports and volume bands."
+    },
+    {
+      "id": "04_func_update_rescore",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_rescore.in",
+      "out_file": "cases/04_func_update_rescore.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update sweeps volume through every severity band and cap."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removals preserve ordering and recount aggregates."
+    },
+    {
+      "id": "06_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_predicates.in",
+      "out_file": "cases/06_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate combinations, ranges and empty result sets."
+    },
+    {
+      "id": "07_func_filter_sorting",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_sorting.in",
+      "out_file": "cases/07_func_filter_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sort keys, directions and id tie-breaks with equal values."
+    },
+    {
+      "id": "08_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard.in",
+      "out_file": "cases/08_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ties resolved by score, bytes then id."
+    },
+    {
+      "id": "09_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_stats.in",
+      "out_file": "cases/09_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Median, percentile and histogram rollups over odd and even sizes."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshots unwind across register, update and remove."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty state and blank lines across every read-only command."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 599/600/1499/1500/2999/3000 severity and alert sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, maximum, signed and out-of-range numeric arguments."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row state, equal scores and port point boundaries."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits trailing junk after a valid session."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors inside the loop, case folding and guard clauses."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, missing keys and out-of-range arguments."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate and missing ids followed by clean recovery paths."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 registrations plus interleaved filter/report/update/rollback."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn."
+    },
+    {
+      "id": "21_func_register_protocols",
+      "tag": "functional",
+      "in_file": "cases/21_func_register_protocols.in",
+      "out_file": "cases/21_func_register_protocols.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Protocol base weights and sensitive-service port bonuses."
+    },
+    {
+      "id": "22_edge_filter_limits",
+      "tag": "boundary",
+      "in_file": "cases/22_edge_filter_limits.in",
+      "out_file": "cases/22_edge_filter_limits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero limits, impossible ranges and k above the table size."
+    }
+  ]
+}

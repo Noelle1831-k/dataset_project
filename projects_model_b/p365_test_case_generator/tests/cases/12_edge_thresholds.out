@@ -1,0 +1,23 @@
+OK DEFINE a total=1
+OK DEFINE b total=2
+OK DEFINE c total=3
+FILTER 1
+ROW a kind=unit cases=1 coverage=0
+FILTER 1
+ROW b kind=unit cases=2 coverage=10000
+FILTER 2
+ROW a kind=unit cases=1 coverage=0
+ROW b kind=unit cases=2 coverage=10000
+FILTER 1
+ROW b kind=unit cases=2 coverage=10000
+FILTER 3
+ROW a kind=unit cases=1 coverage=0
+ROW c kind=edge cases=100000 coverage=5000
+ROW b kind=unit cases=2 coverage=10000
+RANK 3
+ROW 1 id=c score=500000
+ROW 2 id=a score=10
+ROW 3 id=b score=0
+REPORT count=3 cases=100003 mean_cov=5000 median_cov=5000 p90_cov=5000 outliers=2
+FLAG a coverage=0
+FLAG b coverage=10000

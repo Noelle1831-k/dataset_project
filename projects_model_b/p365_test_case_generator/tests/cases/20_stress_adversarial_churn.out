@@ -1,0 +1,2428 @@
+OK DEFINE c000 total=1
+OK DEFINE c001 total=2
+OK DEFINE c002 total=3
+OK UPDATE c000 cases=100 coverage=776
+OK UPDATE c001 cases=101 coverage=6284
+OK UPDATE c001 cases=101 coverage=6182
+FILTER 1
+ROW c001 kind=integration cases=101 coverage=6182
+FILTER 1
+ROW c001 kind=integration cases=101 coverage=6182
+OK REMOVE c000 total=2
+ERR NOT_FOUND
+OK ROLLBACK steps=1 total=3
+OK ROLLBACK steps=1 total=3
+OK ROLLBACK steps=1 total=3
+RANK 3
+ROW 1 id=c001 score=949
+ROW 2 id=c002 score=949
+ROW 3 id=c000 score=922
+RANK 3
+ROW 1 id=c002 score=102
+ROW 2 id=c001 score=101
+ROW 3 id=c000 score=100
+REPORT count=3 cases=303 mean_cov=689 median_cov=694 p90_cov=694 outliers=0
+OK DEFINE c003 total=4
+OK DEFINE c004 total=5
+OK DEFINE c005 total=6
+OK UPDATE c003 cases=121 coverage=5960
+OK UPDATE c005 cases=123 coverage=265
+OK UPDATE c000 cases=100 coverage=7203
+FILTER 2
+ROW c000 kind=unit cases=100 coverage=7203
+ROW c003 kind=stress cases=121 coverage=5960
+FILTER 2
+ROW c000 kind=unit cases=100 coverage=7203
+ROW c003 kind=stress cases=121 coverage=5960
+OK REMOVE c002 total=5
+ERR NOT_FOUND
+OK ROLLBACK steps=1 total=6
+OK ROLLBACK steps=2 total=6
+OK ROLLBACK steps=2 total=5
+RANK 4
+ROW 1 id=c004 score=936
+ROW 2 id=c003 score=839
+ROW 3 id=c000 score=776
+ROW 4 id=c002 score=694
+RANK 4
+ROW 1 id=c004 score=936
+ROW 2 id=c003 score=839
+ROW 3 id=c000 score=776
+ROW 4 id=c002 score=694
+REPORT count=5 cases=546 mean_cov=768 median_cov=776 p90_cov=839 outliers=0
+OK DEFINE c006 total=6
+OK DEFINE c007 total=7
+OK DEFINE c008 total=8
+ERR NOT_FOUND
+OK UPDATE c001 cases=101 coverage=1700
+OK UPDATE c000 cases=100 coverage=906
+FILTER 0
+FILTER 0
+OK REMOVE c001 total=7
+OK REMOVE c007 total=6
+OK ROLLBACK steps=2 total=8
+OK ROLLBACK steps=1 total=8
+OK ROLLBACK steps=1 total=8
+RANK 4
+ROW 1 id=c008 score=1372
+ROW 2 id=c007 score=1275
+ROW 3 id=c006 score=1178
+ROW 4 id=c004 score=936
+RANK 4
+ROW 1 id=c008 score=144
+ROW 2 id=c007 score=143
+ROW 3 id=c006 score=142
+ROW 4 id=c004 score=122
+REPORT count=8 cases=975 mean_cov=958 median_cov=839 p90_cov=1275 outliers=0
+OK DEFINE c009 total=9
+OK DEFINE c010 total=10
+OK DEFINE c011 total=11
+OK UPDATE c006 cases=142 coverage=6300
+OK UPDATE c000 cases=100 coverage=5304
+OK UPDATE c006 cases=142 coverage=6714
+FILTER 1
+ROW c006 kind=edge cases=142 coverage=6714
+FILTER 5
+ROW c006 kind=edge cases=142 coverage=6714
+ROW c000 kind=unit cases=100 coverage=5304
+ROW c011 kind=stress cases=165 coverage=1711
+ROW c010 kind=edge cases=164 coverage=1614
+ROW c009 kind=integration cases=163 coverage=1517
+ERR NOT_FOUND
+OK REMOVE c001 total=10
+OK ROLLBACK steps=1 total=11
+OK ROLLBACK steps=2 total=11
+OK ROLLBACK steps=1 total=11
+RANK 4
+ROW 1 id=c009 score=1382
+ROW 2 id=c010 score=1375
+ROW 3 id=c011 score=1367
+ROW 4 id=c006 score=1252
+RANK 4
+ROW 1 id=c011 score=165
+ROW 2 id=c010 score=164
+ROW 3 id=c009 score=163
+ROW 4 id=c008 score=144
+REPORT count=11 cases=1467 mean_cov=1137 median_cov=1178 p90_cov=1614 outliers=0
+OK DEFINE c012 total=12
+OK DEFINE c013 total=13
+OK DEFINE c014 total=14
+OK UPDATE c011 cases=165 coverage=6835
+OK UPDATE c001 cases=101 coverage=7315
+OK UPDATE c009 cases=163 coverage=9038
+FILTER 5
+ROW c009 kind=integration cases=163 coverage=9038
+ROW c001 kind=integration cases=101 coverage=7315
+ROW c011 kind=stress cases=165 coverage=6835
+ROW c014 kind=edge cases=186 coverage=2050
+ROW c013 kind=integration cases=185 coverage=1953
+FILTER 3
+ROW c009 kind=integration cases=163 coverage=9038
+ROW c001 kind=integration cases=101 coverage=7315
+ROW c011 kind=stress cases=165 coverage=6835
+OK REMOVE c003 total=13
+OK REMOVE c013 total=12
+OK ROLLBACK steps=2 total=14
+OK ROLLBACK steps=2 total=14
+OK ROLLBACK steps=2 total=13
+RANK 4
+ROW 1 id=c013 score=185
+ROW 2 id=c012 score=184
+ROW 3 id=c011 score=165
+ROW 4 id=c010 score=164
+RANK 4
+ROW 1 id=c012 score=1498
+ROW 2 id=c013 score=1488
+ROW 3 id=c009 score=1382
+ROW 4 id=c010 score=1375
+REPORT count=13 cases=1836 mean_cov=1255 median_cov=1275 p90_cov=1711 outliers=0
+OK DEFINE c015 total=14
+OK DEFINE c016 total=15
+OK DEFINE c017 total=16
+OK UPDATE c001 cases=101 coverage=5873
+OK UPDATE c006 cases=142 coverage=5032
+OK UPDATE c010 cases=164 coverage=3096
+FILTER 0
+FILTER 2
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c006 kind=edge cases=142 coverage=5032
+OK REMOVE c012 total=15
+OK REMOVE c011 total=14
+OK ROLLBACK steps=1 total=15
+OK ROLLBACK steps=1 total=16
+OK ROLLBACK steps=2 total=16
+RANK 4
+ROW 1 id=c017 score=207
+ROW 2 id=c016 score=206
+ROW 3 id=c015 score=205
+ROW 4 id=c013 score=185
+RANK 4
+ROW 1 id=c001 score=5873
+ROW 2 id=c017 score=2389
+ROW 3 id=c016 score=2292
+ROW 4 id=c015 score=2195
+REPORT count=16 cases=2454 mean_cov=1779 median_cov=1517 p90_cov=2292 outliers=1
+FLAG c001 coverage=5873
+OK DEFINE c018 total=17
+OK DEFINE c019 total=18
+OK DEFINE c020 total=19
+OK UPDATE c016 cases=206 coverage=4367
+OK UPDATE c002 cases=102 coverage=1437
+OK UPDATE c020 cases=228 coverage=9023
+FILTER 2
+ROW c020 kind=unit cases=228 coverage=9023
+ROW c001 kind=integration cases=101 coverage=5873
+FILTER 2
+ROW c020 kind=unit cases=228 coverage=9023
+ROW c001 kind=integration cases=101 coverage=5873
+OK REMOVE c010 total=18
+OK REMOVE c001 total=17
+OK ROLLBACK steps=2 total=19
+OK ROLLBACK steps=1 total=19
+OK ROLLBACK steps=1 total=19
+RANK 4
+ROW 1 id=c020 score=228
+ROW 2 id=c019 score=227
+ROW 3 id=c018 score=226
+ROW 4 id=c017 score=207
+RANK 4
+ROW 1 id=c018 score=1687
+ROW 2 id=c019 score=1672
+ROW 3 id=c020 score=1658
+ROW 4 id=c015 score=1600
+REPORT count=19 cases=3135 mean_cov=2023 median_cov=1711 p90_cov=2728 outliers=2
+FLAG c001 coverage=5873
+FLAG c016 coverage=4367
+OK DEFINE c021 total=20
+OK DEFINE c022 total=21
+OK DEFINE c023 total=22
+OK UPDATE c008 cases=144 coverage=8587
+OK UPDATE c016 cases=206 coverage=3209
+OK UPDATE c015 cases=205 coverage=4233
+FILTER 2
+ROW c008 kind=unit cases=144 coverage=8587
+ROW c001 kind=integration cases=101 coverage=5873
+FILTER 1
+ROW c008 kind=unit cases=144 coverage=8587
+OK REMOVE c022 total=21
+ERR NOT_FOUND
+OK ROLLBACK steps=1 total=22
+OK ROLLBACK steps=2 total=22
+OK ROLLBACK steps=1 total=22
+RANK 4
+ROW 1 id=c021 score=1760
+ROW 2 id=c022 score=1743
+ROW 3 id=c023 score=1726
+ROW 4 id=c018 score=1687
+RANK 4
+ROW 1 id=c001 score=5873
+ROW 2 id=c016 score=4367
+ROW 3 id=c023 score=3067
+ROW 4 id=c022 score=2970
+REPORT count=22 cases=3879 mean_cov=2152 median_cov=1856 p90_cov=2970 outliers=2
+FLAG c001 coverage=5873
+FLAG c016 coverage=4367
+OK DEFINE c024 total=23
+OK DEFINE c025 total=24
+OK DEFINE c026 total=25
+OK UPDATE c025 cases=269 coverage=5797
+OK UPDATE c015 cases=205 coverage=4903
+OK UPDATE c003 cases=121 coverage=7186
+FILTER 0
+FILTER 2
+ROW c003 kind=stress cases=121 coverage=7186
+ROW c001 kind=integration cases=101 coverage=5873
+ERR NOT_FOUND
+OK REMOVE c026 total=24
+OK ROLLBACK steps=2 total=25
+OK ROLLBACK steps=1 total=25
+OK ROLLBACK steps=2 total=24
+RANK 4
+ROW 1 id=c025 score=269
+ROW 2 id=c024 score=268
+ROW 3 id=c023 score=249
+ROW 4 id=c022 score=248
+RANK 4
+ROW 1 id=c024 score=1819
+ROW 2 id=c025 score=1799
+ROW 3 id=c021 score=1760
+ROW 4 id=c022 score=1743
+REPORT count=24 cases=4416 mean_cov=2244 median_cov=1953 p90_cov=3212 outliers=3
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c016 coverage=4367
+OK DEFINE c027 total=25
+OK DEFINE c028 total=26
+OK DEFINE c029 total=27
+OK UPDATE c015 cases=205 coverage=5421
+OK UPDATE c012 cases=184 coverage=9842
+OK UPDATE c022 cases=248 coverage=2361
+FILTER 3
+ROW c012 kind=unit cases=184 coverage=9842
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c015 kind=stress cases=205 coverage=5421
+FILTER 5
+ROW c012 kind=unit cases=184 coverage=9842
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c015 kind=stress cases=205 coverage=5421
+ROW c016 kind=unit cases=206 coverage=4367
+ROW c029 kind=integration cases=291 coverage=3745
+OK REMOVE c025 total=26
+OK REMOVE c008 total=25
+OK ROLLBACK steps=1 total=26
+OK ROLLBACK steps=1 total=27
+OK ROLLBACK steps=2 total=27
+RANK 4
+ROW 1 id=c027 score=1863
+ROW 2 id=c028 score=1842
+ROW 3 id=c029 score=1820
+ROW 4 id=c024 score=1819
+RANK 4
+ROW 1 id=c001 score=5873
+ROW 2 id=c015 score=5421
+ROW 3 id=c016 score=4367
+ROW 4 id=c029 score=3745
+REPORT count=27 cases=5286 mean_cov=2519 median_cov=2534 p90_cov=3745 outliers=7
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c003 coverage=839
+FLAG c004 coverage=936
+FLAG c015 coverage=5421
+FLAG c016 coverage=4367
+OK DEFINE c030 total=28
+OK DEFINE c031 total=29
+OK DEFINE c032 total=30
+OK UPDATE c027 cases=289 coverage=6052
+OK UPDATE c004 cases=122 coverage=4330
+OK UPDATE c004 cases=122 coverage=9298
+FILTER 4
+ROW c004 kind=unit cases=122 coverage=9298
+ROW c027 kind=stress cases=289 coverage=6052
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c015 kind=stress cases=205 coverage=5421
+FILTER 1
+ROW c004 kind=unit cases=122 coverage=9298
+OK REMOVE c032 total=29
+OK REMOVE c015 total=28
+OK ROLLBACK steps=1 total=29
+OK ROLLBACK steps=1 total=30
+OK ROLLBACK steps=1 total=30
+RANK 4
+ROW 1 id=c030 score=1894
+ROW 2 id=c031 score=1870
+ROW 3 id=c032 score=1845
+ROW 4 id=c028 score=1842
+RANK 4
+ROW 1 id=c032 score=312
+ROW 2 id=c031 score=311
+ROW 3 id=c030 score=310
+ROW 4 id=c029 score=291
+REPORT count=30 cases=6219 mean_cov=2863 median_cov=2728 p90_cov=4367 outliers=9
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c003 coverage=839
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c015 coverage=5421
+FLAG c016 coverage=4367
+FLAG c027 coverage=6052
+OK DEFINE c033 total=31
+OK DEFINE c034 total=32
+OK DEFINE c035 total=33
+OK UPDATE c021 cases=247 coverage=2137
+OK UPDATE c027 cases=289 coverage=1220
+OK UPDATE c018 cases=226 coverage=333
+FILTER 5
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c015 kind=stress cases=205 coverage=5421
+ROW c035 kind=stress cases=333 coverage=4423
+ROW c016 kind=unit cases=206 coverage=4367
+ROW c004 kind=unit cases=122 coverage=4330
+FILTER 1
+ROW c001 kind=integration cases=101 coverage=5873
+OK REMOVE c006 total=32
+OK REMOVE c019 total=31
+OK ROLLBACK steps=1 total=32
+OK ROLLBACK steps=2 total=33
+OK ROLLBACK steps=2 total=33
+RANK 4
+ROW 1 id=c035 score=333
+ROW 2 id=c034 score=332
+ROW 3 id=c033 score=331
+ROW 4 id=c032 score=312
+RANK 4
+ROW 1 id=c027 score=6052
+ROW 2 id=c001 score=5873
+ROW 3 id=c015 score=5421
+ROW 4 id=c035 score=4423
+REPORT count=33 cases=7215 mean_cov=2996 median_cov=2970 p90_cov=4367 outliers=9
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c003 coverage=839
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c015 coverage=5421
+FLAG c027 coverage=6052
+OK DEFINE c036 total=34
+OK DEFINE c037 total=35
+OK DEFINE c038 total=36
+OK UPDATE c029 cases=291 coverage=1611
+OK UPDATE c000 cases=100 coverage=3207
+OK UPDATE c003 cases=121 coverage=3589
+FILTER 0
+FILTER 3
+ROW c027 kind=stress cases=289 coverage=6052
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c015 kind=stress cases=205 coverage=5421
+OK REMOVE c036 total=35
+OK REMOVE c030 total=34
+OK ROLLBACK steps=2 total=36
+OK ROLLBACK steps=2 total=36
+OK ROLLBACK steps=1 total=36
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c030 score=1894
+ROW 4 id=c034 score=1883
+RANK 4
+ROW 1 id=c038 score=354
+ROW 2 id=c037 score=353
+ROW 3 id=c036 score=352
+ROW 4 id=c035 score=333
+REPORT count=36 cases=8274 mean_cov=3135 median_cov=3067 p90_cov=4665 outliers=13
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c003 coverage=839
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c015 coverage=5421
+FLAG c027 coverage=6052
+FLAG c037 coverage=4665
+FLAG c038 coverage=4762
+OK DEFINE c039 total=37
+OK DEFINE c040 total=38
+OK DEFINE c041 total=39
+OK UPDATE c003 cases=121 coverage=3461
+OK UPDATE c013 cases=185 coverage=8794
+OK UPDATE c011 cases=165 coverage=8433
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8794
+ROW c011 kind=stress cases=165 coverage=8433
+ROW c027 kind=stress cases=289 coverage=6052
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c015 kind=stress cases=205 coverage=5421
+FILTER 2
+ROW c013 kind=integration cases=185 coverage=8794
+ROW c011 kind=stress cases=165 coverage=8433
+OK REMOVE c018 total=38
+OK REMOVE c011 total=37
+OK ROLLBACK steps=1 total=38
+OK ROLLBACK steps=2 total=39
+OK ROLLBACK steps=1 total=39
+RANK 4
+ROW 1 id=c041 score=375
+ROW 2 id=c040 score=374
+ROW 3 id=c039 score=373
+ROW 4 id=c038 score=354
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+REPORT count=39 cases=9396 mean_cov=3346 median_cov=3461 p90_cov=5004 outliers=14
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c015 coverage=5421
+FLAG c027 coverage=6052
+FLAG c039 coverage=4907
+FLAG c040 coverage=5004
+FLAG c041 coverage=5101
+OK DEFINE c042 total=40
+OK DEFINE c043 total=41
+OK DEFINE c044 total=42
+OK UPDATE c018 cases=226 coverage=2450
+OK UPDATE c035 cases=333 coverage=6136
+OK UPDATE c031 cases=311 coverage=2138
+FILTER 5
+ROW c035 kind=stress cases=333 coverage=6136
+ROW c027 kind=stress cases=289 coverage=6052
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c044 kind=unit cases=396 coverage=5440
+ROW c015 kind=stress cases=205 coverage=5421
+FILTER 5
+ROW c035 kind=stress cases=333 coverage=6136
+ROW c027 kind=stress cases=289 coverage=6052
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c044 kind=unit cases=396 coverage=5440
+ROW c015 kind=stress cases=205 coverage=5421
+OK REMOVE c032 total=41
+OK REMOVE c020 total=40
+OK ROLLBACK steps=2 total=42
+OK ROLLBACK steps=2 total=42
+OK ROLLBACK steps=1 total=42
+RANK 4
+ROW 1 id=c044 score=396
+ROW 2 id=c043 score=395
+ROW 3 id=c042 score=394
+ROW 4 id=c041 score=375
+RANK 4
+ROW 1 id=c044 score=396
+ROW 2 id=c043 score=395
+ROW 3 id=c042 score=394
+ROW 4 id=c041 score=375
+REPORT count=42 cases=10581 mean_cov=3488 median_cov=3648 p90_cov=5246 outliers=18
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=1953
+FLAG c015 coverage=5421
+FLAG c027 coverage=6052
+FLAG c040 coverage=5004
+FLAG c041 coverage=5101
+FLAG c042 coverage=5246
+FLAG c043 coverage=5343
+FLAG c044 coverage=5440
+OK DEFINE c045 total=43
+OK DEFINE c046 total=44
+OK DEFINE c047 total=45
+OK UPDATE c013 cases=185 coverage=8441
+OK UPDATE c006 cases=142 coverage=3098
+OK UPDATE c041 cases=375 coverage=2887
+FILTER 1
+ROW c013 kind=integration cases=185 coverage=8441
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c027 kind=stress cases=289 coverage=6052
+ROW c001 kind=integration cases=101 coverage=5873
+ROW c047 kind=stress cases=417 coverage=5779
+ROW c046 kind=edge cases=416 coverage=5682
+OK REMOVE c047 total=44
+OK REMOVE c033 total=43
+OK ROLLBACK steps=2 total=45
+OK ROLLBACK steps=1 total=45
+OK ROLLBACK steps=1 total=45
+RANK 4
+ROW 1 id=c013 score=8441
+ROW 2 id=c027 score=6052
+ROW 3 id=c001 score=5873
+ROW 4 id=c047 score=5779
+RANK 4
+ROW 1 id=c047 score=417
+ROW 2 id=c046 score=416
+ROW 3 id=c045 score=415
+ROW 4 id=c044 score=396
+REPORT count=45 cases=11829 mean_cov=3779 median_cov=3987 p90_cov=5585 outliers=18
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c015 coverage=5421
+FLAG c027 coverage=6052
+FLAG c043 coverage=5343
+FLAG c044 coverage=5440
+FLAG c045 coverage=5585
+FLAG c046 coverage=5682
+FLAG c047 coverage=5779
+OK DEFINE c048 total=46
+OK DEFINE c049 total=47
+OK DEFINE c050 total=48
+ERR NOT_FOUND
+OK UPDATE c027 cases=289 coverage=1874
+OK UPDATE c006 cases=142 coverage=3155
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c050 kind=edge cases=438 coverage=6118
+ROW c049 kind=integration cases=437 coverage=6021
+ROW c048 kind=unit cases=436 coverage=5924
+ROW c001 kind=integration cases=101 coverage=5873
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c050 kind=edge cases=438 coverage=6118
+ROW c049 kind=integration cases=437 coverage=6021
+ROW c048 kind=unit cases=436 coverage=5924
+ROW c001 kind=integration cases=101 coverage=5873
+OK REMOVE c038 total=47
+ERR NOT_FOUND
+OK ROLLBACK steps=1 total=48
+OK ROLLBACK steps=2 total=48
+OK ROLLBACK steps=2 total=46
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+REPORT count=46 cases=12265 mean_cov=3825 median_cov=3987 p90_cov=5682 outliers=19
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c015 coverage=5421
+FLAG c027 coverage=6052
+FLAG c043 coverage=5343
+FLAG c044 coverage=5440
+FLAG c045 coverage=5585
+FLAG c046 coverage=5682
+FLAG c047 coverage=5779
+FLAG c048 coverage=5924
+OK DEFINE c051 total=47
+OK DEFINE c052 total=48
+OK DEFINE c053 total=49
+OK UPDATE c048 cases=436 coverage=6975
+OK UPDATE c023 cases=249 coverage=7114
+OK UPDATE c031 cases=311 coverage=9133
+FILTER 2
+ROW c031 kind=stress cases=311 coverage=9133
+ROW c013 kind=integration cases=185 coverage=8441
+FILTER 4
+ROW c031 kind=stress cases=311 coverage=9133
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c023 kind=stress cases=249 coverage=7114
+ROW c048 kind=unit cases=436 coverage=6975
+OK REMOVE c013 total=48
+OK REMOVE c040 total=47
+OK ROLLBACK steps=2 total=49
+OK ROLLBACK steps=1 total=49
+OK ROLLBACK steps=2 total=49
+RANK 4
+ROW 1 id=c013 score=8441
+ROW 2 id=c053 score=6457
+ROW 3 id=c052 score=6360
+ROW 4 id=c051 score=6263
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+REPORT count=49 cases=13639 mean_cov=3981 median_cov=4229 p90_cov=5924 outliers=20
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c027 coverage=6052
+FLAG c045 coverage=5585
+FLAG c046 coverage=5682
+FLAG c047 coverage=5779
+FLAG c048 coverage=5924
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+OK DEFINE c054 total=50
+OK DEFINE c055 total=51
+OK DEFINE c056 total=52
+OK UPDATE c021 cases=247 coverage=9585
+OK UPDATE c018 cases=226 coverage=2252
+OK UPDATE c017 cases=207 coverage=7392
+FILTER 5
+ROW c021 kind=integration cases=247 coverage=9585
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c017 kind=integration cases=207 coverage=7392
+ROW c056 kind=unit cases=480 coverage=6796
+ROW c055 kind=stress cases=479 coverage=6699
+FILTER 5
+ROW c021 kind=integration cases=247 coverage=9585
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c017 kind=integration cases=207 coverage=7392
+ROW c056 kind=unit cases=480 coverage=6796
+ROW c055 kind=stress cases=479 coverage=6699
+OK REMOVE c008 total=51
+OK REMOVE c034 total=50
+OK ROLLBACK steps=2 total=52
+OK ROLLBACK steps=1 total=52
+OK ROLLBACK steps=2 total=52
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+RANK 4
+ROW 1 id=c013 score=8441
+ROW 2 id=c056 score=6796
+ROW 3 id=c055 score=6699
+ROW 4 id=c054 score=6602
+REPORT count=52 cases=15076 mean_cov=4137 median_cov=4326 p90_cov=6263 outliers=24
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c027 coverage=6052
+FLAG c046 coverage=5682
+FLAG c047 coverage=5779
+FLAG c048 coverage=5924
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+OK DEFINE c057 total=53
+OK DEFINE c058 total=54
+OK DEFINE c059 total=55
+OK UPDATE c008 cases=144 coverage=6137
+ERR NOT_FOUND
+OK UPDATE c031 cases=311 coverage=6694
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c059 kind=stress cases=501 coverage=7135
+ROW c058 kind=edge cases=500 coverage=7038
+ROW c057 kind=integration cases=499 coverage=6941
+ROW c056 kind=unit cases=480 coverage=6796
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c059 kind=stress cases=501 coverage=7135
+ROW c058 kind=edge cases=500 coverage=7038
+ROW c057 kind=integration cases=499 coverage=6941
+ROW c056 kind=unit cases=480 coverage=6796
+OK REMOVE c043 total=54
+OK REMOVE c007 total=53
+OK ROLLBACK steps=2 total=55
+OK ROLLBACK steps=2 total=55
+OK ROLLBACK steps=2 total=53
+RANK 4
+ROW 1 id=c013 score=8441
+ROW 2 id=c057 score=6941
+ROW 3 id=c056 score=6796
+ROW 4 id=c055 score=6699
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+REPORT count=53 cases=15575 mean_cov=4190 median_cov=4330 p90_cov=6360 outliers=24
+FLAG c000 coverage=776
+FLAG c001 coverage=5873
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c008 coverage=1372
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c027 coverage=6052
+FLAG c047 coverage=5779
+FLAG c048 coverage=5924
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+OK DEFINE c060 total=54
+OK DEFINE c061 total=55
+OK DEFINE c062 total=56
+OK UPDATE c008 cases=144 coverage=4069
+OK UPDATE c044 cases=396 coverage=5832
+OK UPDATE c015 cases=205 coverage=1871
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c062 kind=edge cases=522 coverage=7474
+ROW c061 kind=integration cases=521 coverage=7377
+ROW c060 kind=unit cases=520 coverage=7280
+ROW c057 kind=integration cases=499 coverage=6941
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c062 kind=edge cases=522 coverage=7474
+ROW c061 kind=integration cases=521 coverage=7377
+ROW c060 kind=unit cases=520 coverage=7280
+ROW c057 kind=integration cases=499 coverage=6941
+OK REMOVE c040 total=55
+OK REMOVE c037 total=54
+OK ROLLBACK steps=1 total=55
+OK ROLLBACK steps=1 total=56
+OK ROLLBACK steps=1 total=56
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+REPORT count=56 cases=17138 mean_cov=4416 median_cov=4367 p90_cov=6699 outliers=26
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c027 coverage=6052
+FLAG c048 coverage=5924
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+OK DEFINE c063 total=57
+OK DEFINE c064 total=58
+OK DEFINE c065 total=59
+OK UPDATE c060 cases=520 coverage=5852
+OK UPDATE c001 cases=101 coverage=374
+OK UPDATE c017 cases=207 coverage=9796
+FILTER 5
+ROW c017 kind=integration cases=207 coverage=9796
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c065 kind=integration cases=543 coverage=7813
+ROW c064 kind=unit cases=542 coverage=7716
+ROW c063 kind=stress cases=541 coverage=7619
+FILTER 5
+ROW c017 kind=integration cases=207 coverage=9796
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c065 kind=integration cases=543 coverage=7813
+ROW c064 kind=unit cases=542 coverage=7716
+ROW c063 kind=stress cases=541 coverage=7619
+ERR NOT_FOUND
+OK REMOVE c011 total=58
+OK ROLLBACK steps=1 total=59
+OK ROLLBACK steps=1 total=59
+OK ROLLBACK steps=2 total=59
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+RANK 4
+ROW 1 id=c013 score=8441
+ROW 2 id=c065 score=7813
+ROW 3 id=c064 score=7716
+ROW 4 id=c063 score=7619
+REPORT count=59 cases=18764 mean_cov=4584 median_cov=4568 p90_cov=7280 outliers=29
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+OK DEFINE c066 total=60
+OK DEFINE c067 total=61
+OK DEFINE c068 total=62
+OK UPDATE c031 cases=311 coverage=4572
+OK UPDATE c031 cases=311 coverage=5882
+OK UPDATE c007 cases=143 coverage=5265
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c068 kind=unit cases=564 coverage=8152
+ROW c067 kind=stress cases=563 coverage=8055
+ROW c066 kind=edge cases=562 coverage=7958
+ROW c065 kind=integration cases=543 coverage=7813
+FILTER 5
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c068 kind=unit cases=564 coverage=8152
+ROW c067 kind=stress cases=563 coverage=8055
+ROW c066 kind=edge cases=562 coverage=7958
+ROW c065 kind=integration cases=543 coverage=7813
+OK REMOVE c039 total=61
+OK REMOVE c008 total=60
+OK ROLLBACK steps=2 total=62
+OK ROLLBACK steps=1 total=62
+OK ROLLBACK steps=1 total=62
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+RANK 4
+ROW 1 id=c036 score=1912
+ROW 2 id=c033 score=1910
+ROW 3 id=c039 score=1899
+ROW 4 id=c030 score=1894
+REPORT count=62 cases=20453 mean_cov=4761 median_cov=4665 p90_cov=7474 outliers=33
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=1614
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+OK DEFINE c069 total=63
+OK DEFINE c070 total=64
+OK DEFINE c071 total=65
+OK UPDATE c010 cases=164 coverage=6203
+OK UPDATE c016 cases=206 coverage=4945
+OK UPDATE c002 cases=102 coverage=5372
+FILTER 5
+ROW c071 kind=stress cases=585 coverage=8491
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c070 kind=edge cases=584 coverage=8394
+ROW c069 kind=integration cases=583 coverage=8297
+ROW c068 kind=unit cases=564 coverage=8152
+FILTER 5
+ROW c071 kind=stress cases=585 coverage=8491
+ROW c013 kind=integration cases=185 coverage=8441
+ROW c070 kind=edge cases=584 coverage=8394
+ROW c069 kind=integration cases=583 coverage=8297
+ROW c068 kind=unit cases=564 coverage=8152
+OK REMOVE c031 total=64
+OK REMOVE c007 total=63
+OK ROLLBACK steps=1 total=64
+OK ROLLBACK steps=2 total=65
+OK ROLLBACK steps=1 total=65
+RANK 4
+ROW 1 id=c071 score=585
+ROW 2 id=c070 score=584
+ROW 3 id=c069 score=583
+ROW 4 id=c068 score=564
+RANK 4
+ROW 1 id=c071 score=585
+ROW 2 id=c070 score=584
+ROW 3 id=c069 score=583
+ROW 4 id=c068 score=564
+REPORT count=65 cases=22205 mean_cov=4999 median_cov=5004 p90_cov=7813 outliers=34
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+OK DEFINE c072 total=66
+OK DEFINE c073 total=67
+OK DEFINE c074 total=68
+OK UPDATE c041 cases=375 coverage=3321
+OK UPDATE c044 cases=396 coverage=4072
+OK UPDATE c022 cases=248 coverage=737
+FILTER 5
+ROW c074 kind=edge cases=606 coverage=8830
+ROW c073 kind=integration cases=605 coverage=8733
+ROW c072 kind=unit cases=604 coverage=8636
+ROW c071 kind=stress cases=585 coverage=8491
+ROW c013 kind=integration cases=185 coverage=8441
+FILTER 5
+ROW c074 kind=edge cases=606 coverage=8830
+ROW c073 kind=integration cases=605 coverage=8733
+ROW c072 kind=unit cases=604 coverage=8636
+ROW c071 kind=stress cases=585 coverage=8491
+ROW c013 kind=integration cases=185 coverage=8441
+OK REMOVE c022 total=67
+OK REMOVE c065 total=66
+OK ROLLBACK steps=1 total=67
+OK ROLLBACK steps=1 total=68
+OK ROLLBACK steps=1 total=68
+RANK 4
+ROW 1 id=c041 score=2504
+ROW 2 id=c044 score=2347
+ROW 3 id=c036 score=1912
+ROW 4 id=c033 score=1910
+RANK 4
+ROW 1 id=c074 score=8830
+ROW 2 id=c073 score=8733
+ROW 3 id=c072 score=8636
+ROW 4 id=c071 score=8491
+REPORT count=68 cases=24020 mean_cov=5112 median_cov=4907 p90_cov=8152 outliers=37
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c041 coverage=3321
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+OK DEFINE c075 total=69
+OK DEFINE c076 total=70
+OK DEFINE c077 total=71
+ERR NOT_FOUND
+OK UPDATE c009 cases=163 coverage=4038
+OK UPDATE c008 cases=144 coverage=5418
+FILTER 5
+ROW c077 kind=integration cases=627 coverage=9169
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+ROW c073 kind=integration cases=605 coverage=8733
+FILTER 5
+ROW c077 kind=integration cases=627 coverage=9169
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+ROW c073 kind=integration cases=605 coverage=8733
+OK REMOVE c028 total=70
+OK REMOVE c008 total=69
+OK ROLLBACK steps=1 total=70
+OK ROLLBACK steps=2 total=71
+OK ROLLBACK steps=2 total=70
+RANK 4
+ROW 1 id=c041 score=2504
+ROW 2 id=c044 score=2347
+ROW 3 id=c036 score=1912
+ROW 4 id=c033 score=1910
+RANK 4
+ROW 1 id=c076 score=9072
+ROW 2 id=c075 score=8975
+ROW 3 id=c074 score=8830
+ROW 4 id=c073 score=8733
+REPORT count=70 cases=25271 mean_cov=5224 median_cov=5004 p90_cov=8394 outliers=39
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c028 coverage=3648
+FLAG c041 coverage=3321
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+OK DEFINE c078 total=71
+OK DEFINE c079 total=72
+OK DEFINE c080 total=73
+OK UPDATE c080 cases=648 coverage=1270
+OK UPDATE c031 cases=311 coverage=5423
+OK UPDATE c042 cases=394 coverage=2272
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+OK REMOVE c069 total=72
+OK REMOVE c061 total=71
+OK ROLLBACK steps=2 total=73
+OK ROLLBACK steps=2 total=73
+OK ROLLBACK steps=2 total=72
+RANK 4
+ROW 1 id=c079 score=647
+ROW 2 id=c078 score=646
+ROW 3 id=c076 score=626
+ROW 4 id=c075 score=625
+RANK 4
+ROW 1 id=c041 score=2504
+ROW 2 id=c044 score=2347
+ROW 3 id=c036 score=1912
+ROW 4 id=c033 score=1910
+REPORT count=72 cases=26564 mean_cov=5339 median_cov=5246 p90_cov=8441 outliers=41
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c028 coverage=3648
+FLAG c029 coverage=3745
+FLAG c041 coverage=3321
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+OK DEFINE c081 total=73
+OK DEFINE c082 total=74
+OK DEFINE c083 total=75
+OK UPDATE c044 cases=396 coverage=3703
+OK UPDATE c054 cases=478 coverage=5417
+OK UPDATE c051 cases=457 coverage=8282
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+OK REMOVE c039 total=74
+OK REMOVE c061 total=73
+OK ROLLBACK steps=2 total=75
+OK ROLLBACK steps=2 total=75
+OK ROLLBACK steps=1 total=75
+RANK 4
+ROW 1 id=c079 score=9411
+ROW 2 id=c078 score=9314
+ROW 3 id=c076 score=9072
+ROW 4 id=c075 score=8975
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c082 score=6179
+ROW 3 id=c083 score=6123
+ROW 4 id=c041 score=2504
+REPORT count=75 cases=28568 mean_cov=5155 median_cov=5004 p90_cov=8441 outliers=45
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=2873
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c028 coverage=3648
+FLAG c041 coverage=3321
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+OK DEFINE c084 total=76
+OK DEFINE c085 total=77
+OK DEFINE c086 total=78
+OK UPDATE c021 cases=247 coverage=8128
+OK UPDATE c086 cases=690 coverage=9987
+OK UPDATE c065 cases=543 coverage=4421
+FILTER 5
+ROW c086 kind=edge cases=690 coverage=9987
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+FILTER 5
+ROW c086 kind=edge cases=690 coverage=9987
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+OK REMOVE c053 total=77
+OK REMOVE c041 total=76
+OK ROLLBACK steps=1 total=77
+OK ROLLBACK steps=2 total=78
+OK ROLLBACK steps=1 total=78
+RANK 4
+ROW 1 id=c079 score=9411
+ROW 2 id=c078 score=9314
+ROW 3 id=c076 score=9072
+ROW 4 id=c075 score=8975
+RANK 4
+ROW 1 id=c079 score=9411
+ROW 2 id=c078 score=9314
+ROW 3 id=c076 score=9072
+ROW 4 id=c075 score=8975
+REPORT count=78 cases=30635 mean_cov=5066 median_cov=4907 p90_cov=8441 outliers=48
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c041 coverage=3321
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+OK DEFINE c087 total=79
+OK DEFINE c088 total=80
+OK DEFINE c089 total=81
+OK UPDATE c019 cases=227 coverage=3251
+OK UPDATE c087 cases=709 coverage=2297
+OK UPDATE c042 cases=394 coverage=4595
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+ERR NOT_FOUND
+OK REMOVE c018 total=80
+OK ROLLBACK steps=2 total=81
+OK ROLLBACK steps=1 total=81
+OK ROLLBACK steps=2 total=80
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+REPORT count=80 cases=32054 mean_cov=4974 median_cov=4762 p90_cov=8441 outliers=50
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c003 coverage=3461
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c041 coverage=3321
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+OK DEFINE c090 total=81
+OK DEFINE c091 total=82
+OK DEFINE c092 total=83
+OK UPDATE c052 cases=458 coverage=1281
+OK UPDATE c091 cases=731 coverage=3865
+OK UPDATE c047 cases=417 coverage=7514
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+OK REMOVE c053 total=82
+OK REMOVE c091 total=81
+OK ROLLBACK steps=2 total=83
+OK ROLLBACK steps=1 total=83
+OK ROLLBACK steps=2 total=83
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+REPORT count=83 cases=34247 mean_cov=4858 median_cov=4665 p90_cov=8394 outliers=54
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c025 coverage=3309
+FLAG c041 coverage=3321
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+OK DEFINE c093 total=84
+OK DEFINE c094 total=85
+OK DEFINE c095 total=86
+OK UPDATE c036 cases=352 coverage=6905
+ERR NOT_FOUND
+OK UPDATE c095 cases=753 coverage=7170
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+OK REMOVE c069 total=85
+OK REMOVE c068 total=84
+OK ROLLBACK steps=1 total=85
+OK ROLLBACK steps=2 total=86
+OK ROLLBACK steps=1 total=86
+RANK 4
+ROW 1 id=c079 score=9411
+ROW 2 id=c078 score=9314
+ROW 3 id=c076 score=9072
+ROW 4 id=c075 score=8975
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+REPORT count=86 cases=36503 mean_cov=4762 median_cov=4568 p90_cov=8394 outliers=56
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c024 coverage=3212
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+OK DEFINE c096 total=87
+OK DEFINE c097 total=88
+OK DEFINE c098 total=89
+ERR NOT_FOUND
+OK UPDATE c064 cases=542 coverage=9456
+OK UPDATE c096 cases=772 coverage=5494
+FILTER 5
+ROW c064 kind=unit cases=542 coverage=9456
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+FILTER 5
+ROW c064 kind=unit cases=542 coverage=9456
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+OK REMOVE c067 total=88
+OK REMOVE c010 total=87
+OK ROLLBACK steps=1 total=88
+OK ROLLBACK steps=2 total=89
+OK ROLLBACK steps=2 total=88
+RANK 4
+ROW 1 id=c097 score=773
+ROW 2 id=c096 score=772
+ROW 3 id=c095 score=753
+ROW 4 id=c094 score=752
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+REPORT count=88 cases=38048 mean_cov=4708 median_cov=4423 p90_cov=8394 outliers=57
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=2445
+OK DEFINE c099 total=89
+OK DEFINE c100 total=90
+OK DEFINE c101 total=91
+OK UPDATE c045 cases=415 coverage=1235
+OK UPDATE c088 cases=710 coverage=1307
+OK UPDATE c068 cases=564 coverage=2422
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+FILTER 5
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c074 kind=edge cases=606 coverage=8830
+OK REMOVE c016 total=90
+OK REMOVE c087 total=89
+OK ROLLBACK steps=1 total=90
+OK ROLLBACK steps=2 total=91
+OK ROLLBACK steps=2 total=91
+RANK 4
+ROW 1 id=c101 score=795
+ROW 2 id=c100 score=794
+ROW 3 id=c099 score=793
+ROW 4 id=c097 score=773
+RANK 4
+ROW 1 id=c079 score=9411
+ROW 2 id=c078 score=9314
+ROW 3 id=c076 score=9072
+ROW 4 id=c075 score=8975
+REPORT count=91 cases=40430 mean_cov=4645 median_cov=4367 p90_cov=8394 outliers=61
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c072 coverage=8636
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=2445
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+OK DEFINE c102 total=92
+OK DEFINE c103 total=93
+OK DEFINE c104 total=94
+OK UPDATE c102 cases=814 coverage=9965
+OK UPDATE c072 cases=604 coverage=3258
+OK UPDATE c061 cases=521 coverage=231
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+OK REMOVE c031 total=93
+OK REMOVE c075 total=92
+OK ROLLBACK steps=1 total=93
+OK ROLLBACK steps=1 total=94
+OK ROLLBACK steps=1 total=94
+RANK 4
+ROW 1 id=c102 score=9965
+ROW 2 id=c079 score=9411
+ROW 3 id=c078 score=9314
+ROW 4 id=c076 score=9072
+RANK 4
+ROW 1 id=c081 score=6234
+ROW 2 id=c084 score=6197
+ROW 3 id=c082 score=6179
+ROW 4 id=c087 score=6146
+REPORT count=94 cases=42875 mean_cov=4613 median_cov=4326 p90_cov=8297 outliers=61
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c023 coverage=3067
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=2445
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+FLAG c102 coverage=9965
+OK DEFINE c105 total=95
+OK DEFINE c106 total=96
+OK DEFINE c107 total=97
+OK UPDATE c097 cases=773 coverage=1364
+OK UPDATE c064 cases=542 coverage=9166
+OK UPDATE c072 cases=604 coverage=2425
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c064 kind=unit cases=542 coverage=9166
+ROW c076 kind=unit cases=626 coverage=9072
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c064 kind=unit cases=542 coverage=9166
+ROW c076 kind=unit cases=626 coverage=9072
+OK REMOVE c045 total=96
+OK REMOVE c032 total=95
+OK ROLLBACK steps=1 total=96
+OK ROLLBACK steps=1 total=97
+OK ROLLBACK steps=2 total=97
+RANK 4
+ROW 1 id=c102 score=9965
+ROW 2 id=c079 score=9411
+ROW 3 id=c078 score=9314
+ROW 4 id=c076 score=9072
+RANK 4
+ROW 1 id=c102 score=9965
+ROW 2 id=c079 score=9411
+ROW 3 id=c078 score=9314
+ROW 4 id=c076 score=9072
+REPORT count=97 cases=45383 mean_cov=4566 median_cov=4229 p90_cov=8297 outliers=60
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=1364
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+FLAG c102 coverage=9965
+OK DEFINE c108 total=98
+OK DEFINE c109 total=99
+OK DEFINE c110 total=100
+ERR NOT_FOUND
+OK UPDATE c104 cases=816 coverage=7791
+OK UPDATE c106 cases=836 coverage=1591
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c075 kind=stress cases=625 coverage=8975
+OK REMOVE c094 total=99
+OK REMOVE c063 total=98
+OK ROLLBACK steps=2 total=100
+OK ROLLBACK steps=1 total=100
+OK ROLLBACK steps=1 total=100
+RANK 4
+ROW 1 id=c110 score=858
+ROW 2 id=c109 score=857
+ROW 3 id=c108 score=856
+ROW 4 id=c107 score=837
+RANK 4
+ROW 1 id=c102 score=9965
+ROW 2 id=c079 score=9411
+ROW 3 id=c078 score=9314
+ROW 4 id=c076 score=9072
+REPORT count=100 cases=47954 mean_cov=4543 median_cov=4072 p90_cov=8297 outliers=61
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c027 coverage=6052
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=1364
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+FLAG c102 coverage=9965
+OK DEFINE c111 total=101
+OK DEFINE c112 total=102
+OK DEFINE c113 total=103
+OK UPDATE c091 cases=731 coverage=9051
+ERR NOT_FOUND
+OK UPDATE c079 cases=647 coverage=5899
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c091 kind=stress cases=731 coverage=9051
+ROW c075 kind=stress cases=625 coverage=8975
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+ROW c091 kind=stress cases=731 coverage=9051
+ROW c075 kind=stress cases=625 coverage=8975
+OK REMOVE c109 total=102
+OK REMOVE c085 total=101
+OK ROLLBACK steps=1 total=102
+OK ROLLBACK steps=2 total=103
+OK ROLLBACK steps=1 total=103
+RANK 4
+ROW 1 id=c097 score=6675
+ROW 2 id=c081 score=6234
+ROW 3 id=c084 score=6197
+ROW 4 id=c082 score=6179
+RANK 4
+ROW 1 id=c097 score=6675
+ROW 2 id=c081 score=6234
+ROW 3 id=c084 score=6197
+ROW 4 id=c082 score=6179
+REPORT count=103 cases=50588 mean_cov=4531 median_cov=4084 p90_cov=8152 outliers=61
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c027 coverage=6052
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=1364
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+FLAG c102 coverage=9965
+OK DEFINE c114 total=104
+OK DEFINE c115 total=105
+OK DEFINE c116 total=106
+OK UPDATE c008 cases=144 coverage=8901
+OK UPDATE c030 cases=310 coverage=2002
+OK UPDATE c076 cases=626 coverage=7114
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c008 kind=unit cases=144 coverage=8901
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c075 kind=stress cases=625 coverage=8975
+ROW c008 kind=unit cases=144 coverage=8901
+OK REMOVE c083 total=105
+OK REMOVE c079 total=104
+OK ROLLBACK steps=2 total=106
+OK ROLLBACK steps=2 total=106
+OK ROLLBACK steps=2 total=105
+RANK 4
+ROW 1 id=c097 score=6675
+ROW 2 id=c081 score=6234
+ROW 3 id=c084 score=6197
+ROW 4 id=c082 score=6179
+RANK 4
+ROW 1 id=c102 score=9965
+ROW 2 id=c079 score=9411
+ROW 3 id=c078 score=9314
+ROW 4 id=c076 score=9072
+REPORT count=105 cases=52385 mean_cov=4529 median_cov=4140 p90_cov=8152 outliers=61
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c027 coverage=6052
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=1364
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+FLAG c102 coverage=9965
+OK DEFINE c117 total=106
+OK DEFINE c118 total=107
+OK DEFINE c119 total=108
+ERR NOT_FOUND
+OK UPDATE c012 cases=184 coverage=9414
+OK UPDATE c081 cases=667 coverage=6658
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c012 kind=unit cases=184 coverage=9414
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+FILTER 5
+ROW c102 kind=edge cases=814 coverage=9965
+ROW c012 kind=unit cases=184 coverage=9414
+ROW c079 kind=stress cases=647 coverage=9411
+ROW c078 kind=edge cases=646 coverage=9314
+ROW c076 kind=unit cases=626 coverage=9072
+OK REMOVE c047 total=107
+OK REMOVE c085 total=106
+OK ROLLBACK steps=2 total=108
+OK ROLLBACK steps=1 total=108
+OK ROLLBACK steps=2 total=107
+RANK 4
+ROW 1 id=c118 score=920
+ROW 2 id=c117 score=919
+ROW 3 id=c115 score=899
+ROW 4 id=c114 score=898
+RANK 4
+ROW 1 id=c118 score=920
+ROW 2 id=c117 score=919
+ROW 3 id=c115 score=899
+ROW 4 id=c114 score=898
+REPORT count=107 cases=54224 mean_cov=4534 median_cov=4229 p90_cov=8152 outliers=61
+FLAG c000 coverage=776
+FLAG c002 coverage=694
+FLAG c006 coverage=1178
+FLAG c007 coverage=1275
+FLAG c009 coverage=1517
+FLAG c010 coverage=6203
+FLAG c011 coverage=1711
+FLAG c012 coverage=1856
+FLAG c013 coverage=8441
+FLAG c017 coverage=2389
+FLAG c018 coverage=2534
+FLAG c019 coverage=2631
+FLAG c020 coverage=2728
+FLAG c021 coverage=8128
+FLAG c022 coverage=2970
+FLAG c027 coverage=6052
+FLAG c051 coverage=6263
+FLAG c052 coverage=6360
+FLAG c053 coverage=6457
+FLAG c054 coverage=6602
+FLAG c055 coverage=6699
+FLAG c056 coverage=6796
+FLAG c057 coverage=6941
+FLAG c060 coverage=7280
+FLAG c061 coverage=7377
+FLAG c062 coverage=7474
+FLAG c063 coverage=7619
+FLAG c064 coverage=7716
+FLAG c065 coverage=7813
+FLAG c066 coverage=7958
+FLAG c067 coverage=8055
+FLAG c068 coverage=8152
+FLAG c069 coverage=8297
+FLAG c070 coverage=8394
+FLAG c071 coverage=8491
+FLAG c073 coverage=8733
+FLAG c074 coverage=8830
+FLAG c075 coverage=8975
+FLAG c076 coverage=9072
+FLAG c078 coverage=9314
+FLAG c079 coverage=9411
+FLAG c081 coverage=653
+FLAG c082 coverage=750
+FLAG c083 coverage=847
+FLAG c084 coverage=992
+FLAG c085 coverage=1089
+FLAG c086 coverage=1186
+FLAG c087 coverage=1331
+FLAG c088 coverage=1428
+FLAG c090 coverage=1670
+FLAG c091 coverage=1767
+FLAG c092 coverage=1864
+FLAG c093 coverage=2009
+FLAG c094 coverage=2106
+FLAG c095 coverage=2203
+FLAG c096 coverage=2348
+FLAG c097 coverage=1364
+FLAG c099 coverage=2687
+FLAG c100 coverage=2784
+FLAG c101 coverage=2881
+FLAG c102 coverage=9965

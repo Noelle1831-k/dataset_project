@@ -1,0 +1,12 @@
+register id=g01 src=10.13.0.1 dst=10.13.0.2 proto=TCP bytes=8192 port=443
+report
+UPDATE
+FILTER proto=sctp
+LEADERBOARD k=0
+register id=g02 src=10.13.0.3 dst=10.13.0.4 proto=UDP bytes=0 port=53
+FILTER min_score=0 sort=id order=asc
+UPDATE id=g02 bytes=1048576
+FILTER proto=udp
+REPORT
+QUIT
+AFTER QUIT

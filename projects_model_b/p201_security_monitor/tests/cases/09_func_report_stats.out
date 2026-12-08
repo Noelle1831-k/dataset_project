@@ -1,0 +1,12 @@
+OK REGISTER id=m01 bytes=0 score=200 severity=LOW alert=0
+OK REGISTER id=m02 bytes=1024 score=45 severity=LOW alert=0
+OK REGISTER id=m03 bytes=2048 score=44 severity=LOW alert=0
+OK REGISTER id=m04 bytes=4096 score=62 severity=LOW alert=0
+OK REGISTER id=m05 bytes=8192 score=46 severity=LOW alert=0
+OK REGISTER id=m06 bytes=8192 score=54 severity=LOW alert=0
+OK REGISTER id=m07 bytes=999999 score=2946 severity=HIGH alert=1
+REPORT flows=7 alerts=1 bytes_total=1023551 bytes_mean=146221 bytes_median=4096 bytes_p95=999999 severity=CRITICAL:0,HIGH:1,MEDIUM:0,LOW:6 protos=icmp:2,tcp:3,udp:2
+OK REMOVE id=m04 remaining=6
+REPORT flows=6 alerts=1 bytes_total=1019455 bytes_mean=169909 bytes_median=5120 bytes_p95=999999 severity=CRITICAL:0,HIGH:1,MEDIUM:0,LOW:5 protos=icmp:2,tcp:2,udp:2
+OK REMOVE id=m03 remaining=5
+REPORT flows=5 alerts=1 bytes_total=1017407 bytes_mean=203481 bytes_median=8192 bytes_p95=999999 severity=CRITICAL:0,HIGH:1,MEDIUM:0,LOW:4 protos=icmp:1,tcp:2,udp:2

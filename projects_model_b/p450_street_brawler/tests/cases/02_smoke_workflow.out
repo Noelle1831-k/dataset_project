@@ -1,0 +1,19 @@
+OK INIT rounds=4 maxhp=150 combo=2 revision=0
+OK SPAWN id=a hp=150 atk=14 revision=1
+OK SPAWN id=b hp=150 atk=12 revision=2
+OK SPAWN id=c hp=150 atk=11 revision=3
+OK STRIKE attacker=a target=b damage=21 hp=129 combo=no meter=10 score=21 revision=4
+OK GUARD id=b mode=hold revision=5
+OK STRIKE attacker=c target=b damage=15 hp=114 combo=yes meter=20 score=15 revision=6
+OK STRIKE attacker=a target=c damage=48 hp=102 combo=yes meter=40 score=69 revision=7
+OK GUARD id=c mode=dodge revision=8
+REPORT count=2 scope=all sort=hp
+FIGHTER id=a hp=150 maxhp=150 atk=14 status=active guard=none meter=40 score=69 kos=0
+FIGHTER id=b hp=114 maxhp=150 atk=12 status=active guard=none meter=0 score=0 kos=0
+SUMMARY count=3 active=3 ko=0 total_score=84 mean_score=28 median_score=15 max_score=69
+OK UNDO steps=2 revision=6 fighters=3
+REPORT count=3 scope=active sort=id
+FIGHTER id=a hp=150 maxhp=150 atk=14 status=active guard=none meter=10 score=21 kos=0
+FIGHTER id=b hp=114 maxhp=150 atk=12 status=active guard=none meter=0 score=0 kos=0
+FIGHTER id=c hp=150 maxhp=150 atk=11 status=active guard=none meter=20 score=15 kos=0
+SUMMARY count=3 active=3 ko=0 total_score=36 mean_score=12 median_score=15 max_score=21

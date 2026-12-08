@@ -1,0 +1,16 @@
+OK DEFINE a total=1
+OK DEFINE b total=2
+OK DEFINE c total=3
+OK DEFINE d total=4
+OK DEFINE e total=5
+REPORT count=5 cases=15 mean_cov=5000 median_cov=5000 p90_cov=9000 outliers=4
+FLAG a coverage=0
+FLAG b coverage=1000
+FLAG d coverage=9000
+FLAG e coverage=10000
+FILTER 5
+ROW a kind=unit cases=1 coverage=0
+ROW b kind=unit cases=2 coverage=1000
+ROW c kind=edge cases=3 coverage=5000
+ROW d kind=edge cases=4 coverage=9000
+ROW e kind=stress cases=5 coverage=10000

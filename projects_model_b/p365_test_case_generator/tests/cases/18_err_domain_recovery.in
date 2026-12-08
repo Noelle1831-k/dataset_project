@@ -1,0 +1,13 @@
+DEFINE suite=a kind=unit cases=1 coverage=1
+DEFINE suite=a kind=edge cases=2 coverage=2
+UPDATE suite=missing cases=2
+REMOVE suite=missing
+UPDATE suite=a
+UPDATE suite=a cases=0
+ROLLBACK steps=0
+REPORT
+UPDATE suite=a coverage=7000
+REMOVE suite=a
+REPORT
+ROLLBACK steps=2
+REPORT

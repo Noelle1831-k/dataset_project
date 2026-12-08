@@ -1,0 +1,10 @@
+OK REGISTER id=a hue=0 sat=50 light=50 contrast=50
+OK REGISTER id=b hue=90 sat=70 light=40 contrast=50
+OK REGISTER id=c hue=180 sat=30 light=60 contrast=50
+OK ADJUST id=b hue=90 sat=70 light=65 contrast=50
+FILTER count=3 ids=a,b,c
+OK REMOVE id=a remaining=2
+LEADERBOARD metric=light top=b,c
+OK ROLLBACK steps=3 history=2 count=2
+FILTER count=2 ids=a,b
+REPORT count=2 mean_sat=60 median_light=45 p90_vibrancy=280 mean_contrast=50 hue_span=90

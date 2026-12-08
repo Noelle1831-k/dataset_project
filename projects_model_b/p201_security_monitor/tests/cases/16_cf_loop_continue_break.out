@@ -1,0 +1,13 @@
+OK REGISTER id=g01 bytes=8192 score=74 severity=LOW alert=0
+REPORT flows=1 alerts=0 bytes_total=8192 bytes_mean=8192 bytes_median=8192 bytes_p95=8192 severity=CRITICAL:0,HIGH:0,MEDIUM:0,LOW:1 protos=icmp:0,tcp:1,udp:0
+ERR SYNTAX
+ERR BAD_ARG
+ERR BAD_ARG
+OK REGISTER id=g02 bytes=0 score=42 severity=LOW alert=0
+FLOW id=g01 src=10.13.0.1 dst=10.13.0.2 proto=tcp bytes=8192 port=443 score=74 severity=LOW
+FLOW id=g02 src=10.13.0.3 dst=10.13.0.4 proto=udp bytes=0 port=53 score=42 severity=LOW
+TOTAL matched=2 shown=2
+OK UPDATE id=g02 bytes=1048576 score=3114 severity=CRITICAL alert=1
+FLOW id=g02 src=10.13.0.3 dst=10.13.0.4 proto=udp bytes=1048576 port=53 score=3114 severity=CRITICAL
+TOTAL matched=1 shown=1
+REPORT flows=2 alerts=1 bytes_total=1056768 bytes_mean=528384 bytes_median=528384 bytes_p95=1048576 severity=CRITICAL:1,HIGH:0,MEDIUM:0,LOW:1 protos=icmp:0,tcp:1,udp:1

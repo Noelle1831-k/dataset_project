@@ -1,0 +1,11 @@
+CREATE id=x root=3 scale=dorian tempo=150
+FILTER min_span=10
+INSPECT id=x
+TRANSPOSE id=x by=-5
+LEADERBOARD limit=1
+CREATE id=y root=8 scale=chromatic tempo=90
+FILTER root=8
+REMOVE id=x
+ROLLBACK steps=2
+INSPECT id=y
+EXIT

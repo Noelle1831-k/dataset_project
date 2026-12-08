@@ -1,0 +1,11 @@
+REGISTER id=d01 src=10.3.0.1 dst=10.3.0.2 proto=tcp bytes=100 port=1
+REGISTER id=d02 src=10.3.0.3 dst=10.3.0.4 proto=udp bytes=200 port=2
+REGISTER id=d03 src=10.3.0.5 dst=10.3.0.6 proto=icmp bytes=300 port=3
+REGISTER id=d04 src=10.3.0.7 dst=10.3.0.8 proto=tcp bytes=400 port=4
+REGISTER id=d05 src=10.3.0.9 dst=10.3.0.10 proto=udp bytes=500 port=5
+REMOVE id=d02
+REMOVE id=d05
+FILTER sort=id order=asc
+REPORT
+LEADERBOARD k=2
+EXIT

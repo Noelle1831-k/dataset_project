@@ -1,0 +1,28 @@
+OK INIT rounds=5 maxhp=300 combo=2 revision=0
+OK SPAWN id=loop_a hp=300 atk=5 revision=1
+OK SPAWN id=loop_b hp=300 atk=4 revision=2
+OK SPAWN id=loop_c hp=300 atk=3 revision=3
+ERR STATE
+OK GUARD id=loop_c mode=hold revision=4
+REPORT count=2 scope=all sort=hp
+FIGHTER id=loop_a hp=300 maxhp=300 atk=5 status=active guard=none meter=0 score=0 kos=0
+FIGHTER id=loop_b hp=300 maxhp=300 atk=4 status=active guard=none meter=0 score=0 kos=0
+SUMMARY count=3 active=3 ko=0 total_score=0 mean_score=0 median_score=0 max_score=0
+ERR STATE
+OK GUARD id=loop_c mode=dodge revision=5
+REPORT count=2 scope=all sort=hp
+FIGHTER id=loop_a hp=300 maxhp=300 atk=5 status=active guard=none meter=0 score=0 kos=0
+FIGHTER id=loop_b hp=300 maxhp=300 atk=4 status=active guard=none meter=0 score=0 kos=0
+SUMMARY count=3 active=3 ko=0 total_score=0 mean_score=0 median_score=0 max_score=0
+ERR STATE
+OK GUARD id=loop_c mode=hold revision=6
+REPORT count=2 scope=all sort=hp
+FIGHTER id=loop_a hp=300 maxhp=300 atk=5 status=active guard=none meter=0 score=0 kos=0
+FIGHTER id=loop_b hp=300 maxhp=300 atk=4 status=active guard=none meter=0 score=0 kos=0
+SUMMARY count=3 active=3 ko=0 total_score=0 mean_score=0 median_score=0 max_score=0
+OK UNDO steps=3 revision=3 fighters=3
+REPORT count=3 scope=active sort=id
+FIGHTER id=loop_a hp=300 maxhp=300 atk=5 status=active guard=none meter=0 score=0 kos=0
+FIGHTER id=loop_b hp=300 maxhp=300 atk=4 status=active guard=none meter=0 score=0 kos=0
+FIGHTER id=loop_c hp=300 maxhp=300 atk=3 status=active guard=none meter=0 score=0 kos=0
+SUMMARY count=3 active=3 ko=0 total_score=0 mean_score=0 median_score=0 max_score=0

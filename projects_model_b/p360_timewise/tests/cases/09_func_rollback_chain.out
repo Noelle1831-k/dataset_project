@@ -1,0 +1,10 @@
+OK REGISTER id=a status=OPEN progress_bps=0 remaining=20
+OK PROGRESS id=a status=ACTIVE progress_bps=5000 remaining=10
+OK REMOVE id=a
+OK REGISTER id=b status=OPEN progress_bps=0 remaining=30
+OK ROLLBACK n=2 remaining_history=2
+OK FILTER count=1
+TASK id=a title=one priority=1 estimate=20 spent=10 progress_bps=5000 status=ACTIVE
+OK REPORT tasks=1 open=0 active=1 done=0 estimate=20 spent=10 completion_bps=5000 avg_priority_bps=10000 median_priority=1 p90_estimate=20
+OK ROLLBACK n=1 remaining_history=1
+OK REPORT tasks=1 open=1 active=0 done=0 estimate=20 spent=0 completion_bps=0 avg_priority_bps=10000 median_priority=1 p90_estimate=20

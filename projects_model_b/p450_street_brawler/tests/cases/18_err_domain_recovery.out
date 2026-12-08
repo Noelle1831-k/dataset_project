@@ -1,0 +1,19 @@
+OK INIT rounds=2 maxhp=100 combo=2 revision=0
+OK SPAWN id=hero hp=100 atk=10 revision=1
+OK SPAWN id=rival hp=100 atk=8 revision=2
+ERR EXISTS
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR METER
+ERR RANGE
+ERR NOT_FOUND
+OK STRIKE attacker=hero target=rival damage=21 hp=79 combo=yes meter=20 score=21 revision=3
+OK GUARD id=rival mode=dodge revision=4
+REPORT count=2 scope=all sort=score
+FIGHTER id=hero hp=100 maxhp=100 atk=10 status=active guard=none meter=20 score=21 kos=0
+FIGHTER id=rival hp=79 maxhp=100 atk=8 status=active guard=dodge meter=0 score=0 kos=0
+SUMMARY count=2 active=2 ko=0 total_score=21 mean_score=10 median_score=10 max_score=21
+OK UNDO steps=1 revision=3 fighters=2
+REPORT count=1 scope=id sort=id
+FIGHTER id=rival hp=79 maxhp=100 atk=8 status=active guard=none meter=0 score=0 kos=0
+SUMMARY count=1 active=1 ko=0 total_score=0 mean_score=0 median_score=0 max_score=0

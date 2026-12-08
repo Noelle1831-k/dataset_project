@@ -1,0 +1,13 @@
+REGISTER id=dup src=10.14.0.1 dst=10.14.0.2 proto=tcp bytes=4096 port=22
+REGISTER id=dup src=10.14.0.3 dst=10.14.0.4 proto=udp bytes=4096 port=53
+UPDATE id=ghost bytes=1
+REMOVE id=ghost
+ROLLBACK
+REGISTER id=ok1 src=10.14.0.5 dst=10.14.0.6 proto=icmp bytes=8192 port=7
+UPDATE id=ok1 bytes=3145728
+ROLLBACK
+ROLLBACK
+REPORT
+REGISTER id=ok2 src=10.14.0.7 dst=10.14.0.8 proto=tcp bytes=1024 port=3389
+FILTER sort=score order=desc
+EXIT

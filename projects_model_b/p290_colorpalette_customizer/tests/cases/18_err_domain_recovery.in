@@ -1,0 +1,12 @@
+REGISTER id=dup hue=0 sat=0 light=0
+REGISTER id=dup hue=1 sat=1 light=1
+ADJUST id=missing sat_delta=1
+REMOVE id=missing
+ROLLBACK steps=1
+FILTER min_sat=90 max_sat=10
+LEADERBOARD metric=invalid
+LEADERBOARD metric=sat limit=0
+ADJUST id=dup sat_delta=25
+REGISTER id=fresh hue=200 sat=45 light=65
+REPORT
+EXIT

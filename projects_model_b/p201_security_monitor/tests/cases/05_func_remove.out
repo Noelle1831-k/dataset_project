@@ -1,0 +1,15 @@
+OK REGISTER id=d01 bytes=100 score=50 severity=LOW alert=0
+OK REGISTER id=d02 bytes=200 score=42 severity=LOW alert=0
+OK REGISTER id=d03 bytes=300 score=38 severity=LOW alert=0
+OK REGISTER id=d04 bytes=400 score=50 severity=LOW alert=0
+OK REGISTER id=d05 bytes=500 score=42 severity=LOW alert=0
+OK REMOVE id=d02 remaining=4
+OK REMOVE id=d05 remaining=3
+FLOW id=d01 src=10.3.0.1 dst=10.3.0.2 proto=tcp bytes=100 port=1 score=50 severity=LOW
+FLOW id=d03 src=10.3.0.5 dst=10.3.0.6 proto=icmp bytes=300 port=3 score=38 severity=LOW
+FLOW id=d04 src=10.3.0.7 dst=10.3.0.8 proto=tcp bytes=400 port=4 score=50 severity=LOW
+TOTAL matched=3 shown=3
+REPORT flows=3 alerts=0 bytes_total=800 bytes_mean=266 bytes_median=300 bytes_p95=400 severity=CRITICAL:0,HIGH:0,MEDIUM:0,LOW:3 protos=icmp:1,tcp:2,udp:0
+RANK pos=1 id=d04 score=50 severity=LOW
+RANK pos=2 id=d01 score=50 severity=LOW
+TOTAL ranked=2

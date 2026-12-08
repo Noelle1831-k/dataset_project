@@ -1,0 +1,19 @@
+OK INIT rounds=3 maxhp=80 combo=2 revision=0
+OK SPAWN id=alpha hp=80 atk=11 revision=1
+OK SPAWN id=beta hp=80 atk=9 revision=2
+OK SPAWN id=gamma hp=80 atk=13 revision=3
+OK SPAWN id=delta hp=80 atk=7 revision=4
+OK STRIKE attacker=gamma target=beta damage=63 hp=17 combo=yes meter=40 score=63 revision=5
+OK STRIKE attacker=alpha target=beta damage=19 hp=0 combo=yes meter=20 score=69 revision=6
+OK STRIKE attacker=delta target=alpha damage=100 hp=0 combo=yes meter=50 score=150 revision=7
+REPORT count=2 scope=active sort=score
+FIGHTER id=delta hp=80 maxhp=80 atk=7 status=active guard=none meter=50 score=150 kos=1
+FIGHTER id=gamma hp=80 maxhp=80 atk=13 status=active guard=none meter=40 score=63 kos=0
+SUMMARY count=2 active=2 ko=0 total_score=213 mean_score=106 median_score=106 max_score=150
+REPORT count=1 scope=all sort=hp
+FIGHTER id=delta hp=80 maxhp=80 atk=7 status=active guard=none meter=50 score=150 kos=1
+SUMMARY count=4 active=2 ko=2 total_score=282 mean_score=70 median_score=66 max_score=150
+REPORT count=2 scope=ko sort=id
+FIGHTER id=alpha hp=0 maxhp=80 atk=11 status=ko guard=none meter=20 score=69 kos=1
+FIGHTER id=beta hp=0 maxhp=80 atk=9 status=ko guard=none meter=0 score=0 kos=0
+SUMMARY count=2 active=0 ko=2 total_score=69 mean_score=34 median_score=34 max_score=69

@@ -1,0 +1,12 @@
+REGISTER id=p01 src=10.4.0.1 dst=10.4.0.2 proto=tcp bytes=2097152 port=22
+REGISTER id=p02 src=10.4.0.3 dst=10.4.0.4 proto=udp bytes=4096 port=53
+REGISTER id=p03 src=10.4.0.5 dst=10.4.0.6 proto=icmp bytes=0 port=7
+REGISTER id=p04 src=10.4.0.7 dst=10.4.0.8 proto=tcp bytes=65536 port=8080
+REGISTER id=p05 src=10.4.0.9 dst=10.4.0.10 proto=udp bytes=128 port=3389
+FILTER proto=udp
+FILTER min_score=1500
+FILTER max_score=700
+FILTER proto=tcp min_score=600 max_score=4000 sort=bytes order=desc
+FILTER proto=icmp min_score=9999
+FILTER limit=2 sort=id order=asc
+EXIT

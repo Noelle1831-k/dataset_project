@@ -1,0 +1,13 @@
+REGISTER id=tie-a src=10.11.0.1 dst=10.11.0.2 proto=tcp bytes=2048 port=49152
+REPORT
+FILTER
+REGISTER id=tie-b src=10.11.0.3 dst=10.11.0.4 proto=tcp bytes=2048 port=49152
+REGISTER id=tie-c src=10.11.0.5 dst=10.11.0.6 proto=tcp bytes=2048 port=49152
+REGISTER id=pb0 src=10.11.0.7 dst=10.11.0.8 proto=tcp bytes=0 port=49151
+REGISTER id=pb1 src=10.11.0.9 dst=10.11.0.10 proto=tcp bytes=0 port=49152
+REGISTER id=pb2 src=10.11.0.11 dst=10.11.0.12 proto=tcp bytes=0 port=1023
+REGISTER id=pb3 src=10.11.0.13 dst=10.11.0.14 proto=tcp bytes=0 port=1024
+FILTER sort=score order=asc
+FILTER sort=id order=desc limit=3
+LEADERBOARD k=2
+EXIT

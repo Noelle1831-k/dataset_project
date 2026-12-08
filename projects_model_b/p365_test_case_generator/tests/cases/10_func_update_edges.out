@@ -1,0 +1,13 @@
+OK DEFINE low total=1
+OK DEFINE high total=2
+OK UPDATE low cases=100000 coverage=10000
+OK UPDATE high cases=1 coverage=0
+FILTER 2
+ROW high kind=stress cases=1 coverage=0
+ROW low kind=unit cases=100000 coverage=10000
+RANK 2
+ROW 1 id=high score=10
+ROW 2 id=low score=0
+REPORT count=2 cases=100001 mean_cov=5000 median_cov=0 p90_cov=0 outliers=2
+FLAG high coverage=0
+FLAG low coverage=10000

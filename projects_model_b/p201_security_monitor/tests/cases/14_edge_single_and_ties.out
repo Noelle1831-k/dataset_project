@@ -1,0 +1,25 @@
+OK REGISTER id=tie-a bytes=2048 score=36 severity=LOW alert=0
+REPORT flows=1 alerts=0 bytes_total=2048 bytes_mean=2048 bytes_median=2048 bytes_p95=2048 severity=CRITICAL:0,HIGH:0,MEDIUM:0,LOW:1 protos=icmp:0,tcp:1,udp:0
+FLOW id=tie-a src=10.11.0.1 dst=10.11.0.2 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+TOTAL matched=1 shown=1
+OK REGISTER id=tie-b bytes=2048 score=36 severity=LOW alert=0
+OK REGISTER id=tie-c bytes=2048 score=36 severity=LOW alert=0
+OK REGISTER id=pb0 bytes=0 score=20 severity=LOW alert=0
+OK REGISTER id=pb1 bytes=0 score=30 severity=LOW alert=0
+OK REGISTER id=pb2 bytes=0 score=50 severity=LOW alert=0
+OK REGISTER id=pb3 bytes=0 score=20 severity=LOW alert=0
+FLOW id=pb0 src=10.11.0.7 dst=10.11.0.8 proto=tcp bytes=0 port=49151 score=20 severity=LOW
+FLOW id=pb3 src=10.11.0.13 dst=10.11.0.14 proto=tcp bytes=0 port=1024 score=20 severity=LOW
+FLOW id=pb1 src=10.11.0.9 dst=10.11.0.10 proto=tcp bytes=0 port=49152 score=30 severity=LOW
+FLOW id=tie-a src=10.11.0.1 dst=10.11.0.2 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+FLOW id=tie-b src=10.11.0.3 dst=10.11.0.4 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+FLOW id=tie-c src=10.11.0.5 dst=10.11.0.6 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+FLOW id=pb2 src=10.11.0.11 dst=10.11.0.12 proto=tcp bytes=0 port=1023 score=50 severity=LOW
+TOTAL matched=7 shown=7
+FLOW id=tie-c src=10.11.0.5 dst=10.11.0.6 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+FLOW id=tie-b src=10.11.0.3 dst=10.11.0.4 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+FLOW id=tie-a src=10.11.0.1 dst=10.11.0.2 proto=tcp bytes=2048 port=49152 score=36 severity=LOW
+TOTAL matched=7 shown=3
+RANK pos=1 id=pb2 score=50 severity=LOW
+RANK pos=2 id=tie-a score=36 severity=LOW
+TOTAL ranked=2

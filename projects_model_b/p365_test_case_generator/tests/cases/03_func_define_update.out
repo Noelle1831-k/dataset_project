@@ -1,0 +1,13 @@
+OK DEFINE a total=1
+OK DEFINE b total=2
+OK DEFINE c total=3
+OK UPDATE b cases=60 coverage=5000
+OK UPDATE b cases=60 coverage=5600
+OK UPDATE a cases=8 coverage=1800
+FILTER 3
+ROW a kind=unit cases=8 coverage=1800
+ROW b kind=integration cases=60 coverage=5600
+ROW c kind=stress cases=500 coverage=9000
+REPORT count=3 cases=568 mean_cov=5466 median_cov=5600 p90_cov=5600 outliers=2
+FLAG a coverage=1800
+FLAG c coverage=9000
