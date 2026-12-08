@@ -1,0 +1,15 @@
+OK REGISTER id=M1 score=917 grade=excellent
+OK REGISTER id=M2 score=594 grade=watch
+FILTER count=2
+PROJECT id=M1 complexity=120 duplication=700 coverage=9300 style=9100 score=917 grade=excellent
+PROJECT id=M2 complexity=680 duplication=3900 coverage=6100 style=7200 score=594 grade=watch
+OK UPDATE id=M2 field=duplication value=2900 score=619 grade=watch
+OK UPDATE id=M2 field=coverage value=7000 score=650 grade=watch
+REPORT id=M2 complexity=680 duplication=2900 coverage=7000 style=7200 score=650 grade=watch alerts=STYLE
+LEADERBOARD count=2
+RANK 1 id=M1 score=917
+RANK 2 id=M2 score=650
+OK REMOVE id=M1
+ROLLBACK applied=3 history=2
+FILTER count=1
+PROJECT id=M1 complexity=120 duplication=700 coverage=9300 style=9100 score=917 grade=excellent

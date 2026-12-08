@@ -1,0 +1,223 @@
+DEFINE base0 csv x:int,y:str
+APPEND base0 0|k0
+APPEND base0 1|k1
+APPEND base0 2|k2
+APPEND base0 3|k3
+APPEND base0 4|k4
+APPEND base0 5|k5
+APPEND base0 6|k6
+APPEND base0 7|k0
+APPEND base0 8|k1
+APPEND base0 9|k2
+DEFINE base1 csv x:int,y:str
+APPEND base1 0|k1
+APPEND base1 1|k2
+APPEND base1 2|k3
+APPEND base1 3|k4
+APPEND base1 4|k5
+APPEND base1 5|k6
+APPEND base1 6|k0
+APPEND base1 7|k1
+APPEND base1 8|k2
+APPEND base1 9|k3
+DEFINE base2 csv x:int,y:str
+APPEND base2 0|k2
+APPEND base2 1|k3
+APPEND base2 2|k4
+APPEND base2 3|k5
+APPEND base2 4|k6
+APPEND base2 5|k0
+APPEND base2 6|k1
+APPEND base2 7|k2
+APPEND base2 8|k3
+APPEND base2 9|k4
+DEFINE base3 csv x:int,y:str
+APPEND base3 0|k3
+APPEND base3 1|k4
+APPEND base3 2|k5
+APPEND base3 3|k6
+APPEND base3 4|k0
+APPEND base3 5|k1
+APPEND base3 6|k2
+APPEND base3 7|k3
+APPEND base3 8|k4
+APPEND base3 9|k5
+DEFINE base4 csv x:int,y:str
+APPEND base4 0|k4
+APPEND base4 1|k5
+APPEND base4 2|k6
+APPEND base4 3|k0
+APPEND base4 4|k1
+APPEND base4 5|k2
+APPEND base4 6|k3
+APPEND base4 7|k4
+APPEND base4 8|k5
+APPEND base4 9|k6
+DEFINE base5 csv x:int,y:str
+APPEND base5 0|k5
+APPEND base5 1|k6
+APPEND base5 2|k0
+APPEND base5 3|k1
+APPEND base5 4|k2
+APPEND base5 5|k3
+APPEND base5 6|k4
+APPEND base5 7|k5
+APPEND base5 8|k6
+APPEND base5 9|k0
+DEFINE base6 csv x:int,y:str
+APPEND base6 0|k6
+APPEND base6 1|k0
+APPEND base6 2|k1
+APPEND base6 3|k2
+APPEND base6 4|k3
+APPEND base6 5|k4
+APPEND base6 6|k5
+APPEND base6 7|k6
+APPEND base6 8|k0
+APPEND base6 9|k1
+DEFINE base7 csv x:int,y:str
+APPEND base7 0|k0
+APPEND base7 1|k1
+APPEND base7 2|k2
+APPEND base7 3|k3
+APPEND base7 4|k4
+APPEND base7 5|k5
+APPEND base7 6|k6
+APPEND base7 7|k0
+APPEND base7 8|k1
+APPEND base7 9|k2
+DEFINE tmp0 csv x:int,y:str
+APPEND tmp0 -12|v0
+APPEND tmp0 13|v1
+APPEND tmp0 0|v2
+APPEND tmp0 9|v3
+CONVERT tmp0 tmp0_view json y:str,x:int
+APPEND tmp0_view 12|w0
+APPEND tmp0_view 2|w1
+APPEND tmp0_view 13|w2
+FILTER base0 x ge 0
+RANK base0 x 3
+REPORT base0 x
+ROLLBACK 9
+DEFINE tmp1 csv x:int,y:str
+APPEND tmp1 6|v0
+APPEND tmp1 14|v1
+APPEND tmp1 15|v2
+APPEND tmp1 -18|v3
+CONVERT tmp1 tmp1_view json y:str,x:int
+APPEND tmp1_view 16|w0
+APPEND tmp1_view 30|w1
+APPEND tmp1_view 17|w2
+FILTER base1 x ge 0
+RANK base1 x 3
+REPORT base1 x
+ROLLBACK 9
+DEFINE tmp2 csv x:int,y:str
+APPEND tmp2 9|v0
+APPEND tmp2 8|v1
+APPEND tmp2 -8|v2
+APPEND tmp2 -3|v3
+CONVERT tmp2 tmp2_view json y:str,x:int
+APPEND tmp2_view 25|w0
+APPEND tmp2_view 15|w1
+APPEND tmp2_view 2|w2
+FILTER base2 x ge 0
+RANK base2 x 3
+REPORT base2 x
+ROLLBACK 9
+DEFINE tmp3 csv x:int,y:str
+APPEND tmp3 8|v0
+APPEND tmp3 13|v1
+APPEND tmp3 -9|v2
+APPEND tmp3 -4|v3
+CONVERT tmp3 tmp3_view json y:str,x:int
+APPEND tmp3_view 9|w0
+APPEND tmp3_view 12|w1
+APPEND tmp3_view 20|w2
+FILTER base3 x ge 0
+RANK base3 x 3
+REPORT base3 x
+ROLLBACK 9
+DEFINE tmp4 csv x:int,y:str
+APPEND tmp4 -4|v0
+APPEND tmp4 -20|v1
+APPEND tmp4 -8|v2
+APPEND tmp4 -19|v3
+CONVERT tmp4 tmp4_view json y:str,x:int
+APPEND tmp4_view 25|w0
+APPEND tmp4_view 7|w1
+APPEND tmp4_view 22|w2
+FILTER base4 x ge 0
+RANK base4 x 3
+REPORT base4 x
+ROLLBACK 9
+DEFINE tmp5 csv x:int,y:str
+APPEND tmp5 6|v0
+APPEND tmp5 10|v1
+APPEND tmp5 5|v2
+APPEND tmp5 5|v3
+CONVERT tmp5 tmp5_view json y:str,x:int
+APPEND tmp5_view 24|w0
+APPEND tmp5_view 7|w1
+APPEND tmp5_view 3|w2
+FILTER base5 x ge 0
+RANK base5 x 3
+REPORT base5 x
+ROLLBACK 9
+DEFINE tmp6 csv x:int,y:str
+APPEND tmp6 -17|v0
+APPEND tmp6 1|v1
+APPEND tmp6 10|v2
+APPEND tmp6 16|v3
+CONVERT tmp6 tmp6_view json y:str,x:int
+APPEND tmp6_view 6|w0
+APPEND tmp6_view 12|w1
+APPEND tmp6_view 21|w2
+FILTER base6 x ge 0
+RANK base6 x 3
+REPORT base6 x
+ROLLBACK 9
+DEFINE tmp7 csv x:int,y:str
+APPEND tmp7 9|v0
+APPEND tmp7 14|v1
+APPEND tmp7 -13|v2
+APPEND tmp7 0|v3
+CONVERT tmp7 tmp7_view json y:str,x:int
+APPEND tmp7_view 27|w0
+APPEND tmp7_view 23|w1
+APPEND tmp7_view 28|w2
+FILTER base7 x ge 0
+RANK base7 x 3
+REPORT base7 x
+ROLLBACK 9
+DEFINE tmp8 csv x:int,y:str
+APPEND tmp8 -19|v0
+APPEND tmp8 16|v1
+APPEND tmp8 -17|v2
+APPEND tmp8 8|v3
+CONVERT tmp8 tmp8_view json y:str,x:int
+APPEND tmp8_view 20|w0
+APPEND tmp8_view 14|w1
+APPEND tmp8_view 30|w2
+FILTER base0 x ge 0
+RANK base0 x 3
+REPORT base0 x
+ROLLBACK 9
+DEFINE tmp9 csv x:int,y:str
+APPEND tmp9 -16|v0
+APPEND tmp9 -8|v1
+APPEND tmp9 -3|v2
+APPEND tmp9 6|v3
+CONVERT tmp9 tmp9_view json y:str,x:int
+APPEND tmp9_view 10|w0
+APPEND tmp9_view 29|w1
+APPEND tmp9_view 0|w2
+FILTER base1 x ge 0
+RANK base1 x 3
+REPORT base1 x
+ROLLBACK 9
+APPEND base0 99|last
+APPEND base1 99|last
+APPEND base2 99|last
+APPEND base3 99|last
+REPORT base0 x

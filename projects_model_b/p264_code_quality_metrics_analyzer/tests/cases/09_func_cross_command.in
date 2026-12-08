@@ -1,0 +1,11 @@
+REGISTER id=M1 complexity=120 duplication=700 coverage=9300 style=9100
+REGISTER id=M2 complexity=680 duplication=3900 coverage=6100 style=7200
+FILTER field=coverage min=6000 max=9400
+UPDATE id=M2 field=duplication value=2900
+UPDATE id=M2 field=coverage value=7000
+REPORT id=M2
+LEADERBOARD k=2
+REMOVE id=M1
+ROLLBACK steps=3
+FILTER field=coverage min=9000 max=10000
+EXIT

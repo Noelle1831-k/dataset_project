@@ -1,0 +1,12 @@
+   
+REGISTER loop1 bpm=80 duration=10000 style=wave color=amber
+BOGUS
+REGISTER loop1 bpm=80 duration=10000 style=wave color=amber
+
+UPDATE loop1 bpm=100
+FILTER bpm>=100
+ROLLBACK 2
+FILTER bpm>=80
+REPORT id=loop1
+QUIT
+REPORT id=loop1

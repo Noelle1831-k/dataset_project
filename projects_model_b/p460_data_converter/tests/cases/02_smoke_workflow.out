@@ -1,0 +1,10 @@
+OK DEFINE id=raw format=json cols=2
+OK APPEND id=raw rows=1
+OK APPEND id=raw rows=2
+OK CONVERT id=clean source=raw format=csv rows=2 cols=2
+ERR TYPE
+ROW row=1 data=south|9
+OK FILTER id=clean col=label matched=1
+STAT id=clean col=qty count=2 sum=13 min=4 max=9 mean=6 median=4 p90=9
+OK ROLLBACK steps=2 restored=2 datasets=1
+STAT id=raw col=qty count=1 sum=4 min=4 max=4 mean=4 median=4 p90=4

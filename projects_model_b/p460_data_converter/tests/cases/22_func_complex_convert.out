@@ -1,0 +1,11 @@
+OK DEFINE id=chain format=csv cols=3
+OK APPEND id=chain rows=1
+OK APPEND id=chain rows=2
+OK APPEND id=chain rows=3
+OK CONVERT id=c1 source=chain format=json rows=3 cols=2
+ERR TYPE
+ERR NOT_FOUND
+STAT id=c1 col=n count=3 sum=0 min=-3 max=2 mean=0 median=1 p90=2
+ERR NOT_FOUND
+OK ROLLBACK steps=2 restored=2 datasets=1
+STAT id=chain col=n count=2 sum=3 min=1 max=2 mean=1 median=1 p90=2

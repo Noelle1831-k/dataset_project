@@ -1,0 +1,14 @@
+INIT unit=X1 team=ALPHA weapon=SNIPER hp=400 armor=15
+INIT unit=X2 team=BETA weapon=SHOTGUN hp=250 armor=35
+INIT unit=X3 team=ALPHA weapon=SMG hp=500 armor=5
+INIT unit=X4 team=BETA weapon=RIFLE hp=180 armor=50
+ENGAGE attacker=X1 target=X4 tactic=FLANK
+SECURE unit=X3 zone=BRAVO
+ENGAGE attacker=X2 target=X3 tactic=ASSAULT
+QUERY view=UNITS status=ACTIVE sort=SCORE order=DESC
+SECURE unit=X3 zone=BRAVO
+REPORT metric=SCORE limit=4
+ROLLBACK steps=3
+QUERY view=UNITS
+QUERY view=ZONES
+EXIT

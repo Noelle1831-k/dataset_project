@@ -1,0 +1,19 @@
+OK REGISTER id=aa
+OK REGISTER id=ab
+OK REGISTER id=ac
+FILTER count=2
+ROW id=aa score=4109 peak=472 energy=1067 complexity=91 band=high
+ROW id=ab score=4113 peak=472 energy=1069 complexity=91 band=high
+FILTER count=3
+ROW id=aa score=4109 peak=472 energy=1067 complexity=91 band=high
+ROW id=ab score=4113 peak=472 energy=1069 complexity=91 band=high
+ROW id=ac score=4116 peak=472 energy=1070 complexity=91 band=high
+FILTER count=1
+ROW id=ac score=4116 peak=472 energy=1070 complexity=91 band=high
+OK ROLLBACK steps=1 remaining=2
+FILTER count=2
+ROW id=aa score=4109 peak=472 energy=1067 complexity=91 band=high
+ROW id=ab score=4113 peak=472 energy=1069 complexity=91 band=high
+REPORT tracks=2 score_mean=4111 score_median=4111 score_p90=4113 peak_mean=472 energy_total=2136 complexity_max=91 focus_low=0 focus_mid=0 focus_high=2
+STYLE bar=0 particle=0 radial=0 wave=2
+COLOR amber=0 cyan=2 ice=0 lime=0 magenta=0

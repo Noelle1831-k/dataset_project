@@ -1,0 +1,11 @@
+OK DEFINE id=d format=csv cols=2
+OK APPEND id=d rows=1
+ERR EXISTS
+ERR TYPE
+ERR EXISTS
+OK APPEND id=d rows=2
+ERR TYPE
+OK CONVERT id=dd source=d format=csv rows=2 cols=2
+ERR TYPE
+ERR NOT_FOUND
+STAT id=d col=x count=2 sum=3 min=1 max=2 mean=1 median=1 p90=2

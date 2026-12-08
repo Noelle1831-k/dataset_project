@@ -1,0 +1,16 @@
+INIT unit=D1 team=ALPHA weapon=RIFLE
+INIT unit=D2 team=BETA weapon=SNIPER
+INIT unit=D3 team=ALPHA weapon=SHOTGUN
+ENGAGE attacker=NOPE target=D1
+ENGAGE attacker=D1 target=D2 tactic=FLANK
+ENGAGE attacker=D1 target=D1
+ENGAGE attacker=D1 target=D3
+SECURE unit=DOWNED zone=ALPHA
+ROLLBACK steps=7
+ENGAGE attacker=D2 target=D1 tactic=ASSAULT
+SECURE unit=D1 zone=BRAVO
+QUERY view=STATE
+ROLLBACK steps=2
+QUERY view=STATE
+INIT unit=D1 team=BETA weapon=SMG
+EXIT

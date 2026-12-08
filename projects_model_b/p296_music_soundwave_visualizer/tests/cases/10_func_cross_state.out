@@ -1,0 +1,17 @@
+OK REGISTER id=s1
+OK REGISTER id=s2
+OK UPDATE id=s1 changes=2
+FILTER count=1
+ROW id=s1 score=3963 peak=868 energy=1530 complexity=97 band=mid
+OK REMOVE id=s2
+OK ROLLBACK steps=1 remaining=3
+FILTER count=1
+ROW id=s2 score=5970 peak=867 energy=2105 complexity=100 band=low
+OK UPDATE id=s2 changes=2
+REPORT tracks=2 score_mean=4064 score_median=4064 score_p90=4166 peak_mean=620 energy_total=2379 complexity_max=100 focus_low=0 focus_mid=2 focus_high=0
+STYLE bar=0 particle=0 radial=1 wave=1
+COLOR amber=0 cyan=0 ice=0 lime=1 magenta=1
+OK ROLLBACK steps=2 remaining=2
+FILTER count=2
+ROW id=s1 score=3614 peak=998 energy=1054 complexity=99 band=mid
+ROW id=s2 score=5970 peak=867 energy=2105 complexity=100 band=low

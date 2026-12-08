@@ -1,0 +1,12 @@
+REGISTER s1 bpm=88 duration=88000 style=wave color=cyan zoom=100
+REGISTER s2 bpm=132 duration=132000 style=bar color=magenta zoom=100
+UPDATE s1 duration=176000 color=lime
+FILTER color=lime
+REMOVE s2
+ROLLBACK 1
+FILTER bpm>=100 sort=score order=desc
+UPDATE s2 bpm=200 style=radial
+REPORT
+ROLLBACK 2
+FILTER score>=0 limit=2
+EXIT

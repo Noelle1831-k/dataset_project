@@ -1,0 +1,7 @@
+DEFINE raw csv txt:str,num:int,flag:bool
+APPEND raw yes|0|true
+APPEND raw no|1|false
+CONVERT raw cast csv txt:bool,num:str,flag:int
+CONVERT cast cast2 json txt:int,num:bool
+FILTER cast2 txt eq 1
+REPORT cast flag

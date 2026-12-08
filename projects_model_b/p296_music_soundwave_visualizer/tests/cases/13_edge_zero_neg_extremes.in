@@ -1,0 +1,10 @@
+REGISTER zero bpm=0 duration=1000 style=wave color=cyan
+REGISTER neg bpm=-1 duration=1000 style=wave color=cyan
+REGISTER ok bpm=120 duration=120000 style=bar color=lime zoom=100
+FILTER bpm>-1 limit=100
+ROLLBACK -1
+FILTER score>=0 limit=101
+REGISTER abcdefghijklmnopq bpm=100 duration=1000 style=wave color=cyan
+REGISTER huge bpm=999999999999999999999 duration=1000 style=wave color=cyan
+REPORT id=ok
+EXIT

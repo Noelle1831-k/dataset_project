@@ -1,0 +1,13 @@
+INIT unit=W1 team=ALPHA weapon=RIFLE hp=220 armor=25
+INIT unit=W2 team=BETA weapon=SHOTGUN hp=180 armor=5
+INIT unit=W3 team=ALPHA weapon=SNIPER hp=400 armor=0
+INIT unit=W4 team=BETA weapon=SMG hp=600 armor=15
+SECURE unit=W1 zone=CHARLIE
+SECURE unit=W4 zone=CHARLIE
+ENGAGE attacker=W3 target=W2 tactic=FLANK
+ENGAGE attacker=W2 target=W3 tactic=COVER
+QUERY view=ZONES
+REPORT metric=DAMAGE limit=2
+ROLLBACK steps=2
+QUERY view=UNITS sort=HP
+EXIT

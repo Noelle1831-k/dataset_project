@@ -1,0 +1,8 @@
+OK DEFINE id=raw format=csv cols=3
+OK APPEND id=raw rows=1
+OK APPEND id=raw rows=2
+OK CONVERT id=cast source=raw format=csv rows=2 cols=3
+OK CONVERT id=cast2 source=cast format=json rows=2 cols=2
+ROW row=0 data=1|false
+OK FILTER id=cast2 col=txt matched=1
+STAT id=cast col=flag count=2 sum=1 min=0 max=1 mean=0 median=0 p90=1

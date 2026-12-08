@@ -1,0 +1,14 @@
+OK INIT unit=H1 team=ALPHA weapon=RIFLE hp=300 armor=20 tick=0
+OK INIT unit=H2 team=BETA weapon=SNIPER hp=300 armor=20 tick=0
+OK INIT unit=H3 team=ALPHA weapon=SMG hp=300 armor=20 tick=0
+HIT attacker=H1 target=H2 tactic=ASSAULT damage=192 hp_left=108 status=ACTIVE tick=1
+SECURE unit=H3 zone=CHARLIE team=ALPHA pressure=18 holder=NONE tick=2
+STATE tick=2 units=3 active=3 zones_alpha=0 zones_beta=0 history=5
+OK ROLLBACK steps=1 tick=1 units=3
+STATE tick=1 units=3 active=3 zones_alpha=0 zones_beta=0 history=4
+OK ROLLBACK steps=2 tick=0 units=2
+STATE tick=0 units=2 active=2 zones_alpha=0 zones_beta=0 history=2
+ERR ROLLBACK
+RANK n=1 id=H1 team=ALPHA metric=HP value=300
+RANK n=2 id=H2 team=BETA metric=HP value=300
+SUMMARY count=2 damage=0 kills=0 hp_mean=300 hp_median=300 hp_p90=300 outliers=0 history=2

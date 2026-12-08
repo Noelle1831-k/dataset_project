@@ -1,0 +1,17 @@
+OK DEFINE id=one format=csv cols=1
+OK APPEND id=one rows=1
+STAT id=one col=v count=1 sum=42 min=42 max=42 mean=42 median=42 p90=42
+RANK pos=1 row=0 value=42
+OK RANK id=one col=v shown=1
+OK DEFINE id=ties format=csv cols=2
+OK APPEND id=ties rows=1
+OK APPEND id=ties rows=2
+OK APPEND id=ties rows=3
+RANK pos=1 row=0 value=8
+RANK pos=2 row=1 value=8
+RANK pos=3 row=2 value=8
+OK RANK id=ties col=v shown=3
+ROW row=0 data=8|0
+ROW row=1 data=8|1
+ROW row=2 data=8|2
+OK FILTER id=ties col=v matched=3

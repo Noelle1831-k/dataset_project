@@ -1,0 +1,13 @@
+REGISTER id=Z0 complexity=0 duplication=0 coverage=0 style=0
+REGISTER id=ZMAX complexity=1000 duplication=10000 coverage=10000 style=10000
+UPDATE id=Z0 field=complexity value=-1
+UPDATE id=Z0 field=coverage value=10001
+REGISTER id=BAD complexity=-1 duplication=0 coverage=0 style=0
+REGISTER id=BAD complexity=0 duplication=-1 coverage=0 style=0
+REGISTER id=BAD complexity=0 duplication=0 coverage=0 style=0
+UPDATE id=BAD field=complexity value=abc
+FILTER field=coverage min=-1 max=0
+LEADERBOARD k=0
+ROLLBACK steps=0
+REPORT id=ZMAX
+EXIT

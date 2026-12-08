@@ -1,0 +1,18 @@
+OK REGISTER id=a
+OK REGISTER id=b
+OK REGISTER id=c
+OK UPDATE id=b changes=1
+OK REMOVE id=a
+FILTER count=0
+OK ROLLBACK steps=1 remaining=4
+FILTER count=1
+ROW id=a score=5157 peak=926 energy=1543 complexity=91 band=low
+OK ROLLBACK steps=2 remaining=2
+REPORT tracks=2 score_mean=5154 score_median=5154 score_p90=5157 peak_mean=867 energy_total=3527 complexity_max=91 focus_low=1 focus_mid=1 focus_high=0
+STYLE bar=1 particle=0 radial=0 wave=1
+COLOR amber=1 cyan=1 ice=0 lime=0 magenta=0
+ERR NOT_FOUND
+OK ROLLBACK steps=1 remaining=1
+REPORT tracks=1 score_mean=5157 score_median=5157 score_p90=5157 peak_mean=926 energy_total=1543 complexity_max=91 focus_low=1 focus_mid=0 focus_high=0
+STYLE bar=0 particle=0 radial=0 wave=1
+COLOR amber=0 cyan=1 ice=0 lime=0 magenta=0

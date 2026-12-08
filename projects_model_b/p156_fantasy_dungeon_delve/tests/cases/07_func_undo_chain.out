@@ -1,0 +1,21 @@
+OK INIT chain 3 100
+OK PLACE chain 1 TRAP 1 1
+OK PLACE chain 2 TRAP 2 2
+OK PLACE chain 3 TRAP 3 3
+RUN chain CLEAR 3 6 316
+JOURNAL chain entries=4
+ENTRY 1 PLACE
+ENTRY 2 PLACE
+ENTRY 3 PLACE
+ENTRY 4 DELVE
+UNDO chain DELVE 4
+UNDO chain PLACE 3
+UNDO chain PLACE 2
+ROOM 1 TRAP 1 1
+ROOM 2 EMPTY
+ROOM 3 EMPTY
+JOURNAL chain entries=1
+ENTRY 1 PLACE
+UNDO chain PLACE 1
+ERR NO_HISTORY
+STATE chain depth=3 gold=100 runs=0 score=0 cleared=0 filled=0

@@ -1,0 +1,14 @@
+OK REGISTER id=R1 score=855 grade=excellent
+OK REGISTER id=R2 score=752 grade=healthy
+OK UPDATE id=R1 field=coverage value=6000 score=767 grade=healthy
+OK REMOVE id=R2
+OK UPDATE id=R1 field=style value=6000 score=705 grade=healthy
+ROLLBACK applied=2 history=3
+REPORT id=R1 complexity=200 duplication=1000 coverage=6000 style=8500 score=767 grade=healthy alerts=COV
+REPORT id=R2 complexity=400 duplication=2000 coverage=7500 style=8000 score=752 grade=healthy alerts=NONE
+FILTER count=2
+PROJECT id=R1 complexity=200 duplication=1000 coverage=6000 style=8500 score=767 grade=healthy
+PROJECT id=R2 complexity=400 duplication=2000 coverage=7500 style=8000 score=752 grade=healthy
+ROLLBACK applied=3 history=0
+ERR NOT_FOUND
+ERR NOT_FOUND

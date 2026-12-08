@@ -1,0 +1,8 @@
+DEFINE source csv id:int,tag:str,score:int,flag:bool
+APPEND source 1|red|5|true
+APPEND source 2|blue|8|false
+APPEND source 3|green|2|true
+CONVERT source ordered json flag:bool,tag:str,score:int
+CONVERT ordered text xml score:str,flag:str,tag:str
+FILTER text flag eq true
+REPORT ordered score

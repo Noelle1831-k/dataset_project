@@ -1,0 +1,10 @@
+OK DEFINE id=source format=csv cols=4
+OK APPEND id=source rows=1
+OK APPEND id=source rows=2
+OK APPEND id=source rows=3
+OK CONVERT id=ordered source=source format=json rows=3 cols=3
+OK CONVERT id=text source=ordered format=xml rows=3 cols=3
+ROW row=0 data=5|true|red
+ROW row=2 data=2|true|green
+OK FILTER id=text col=flag matched=2
+STAT id=ordered col=score count=3 sum=15 min=2 max=8 mean=5 median=5 p90=8

@@ -1,0 +1,26 @@
+OK INIT unit=X1 team=ALPHA weapon=SNIPER hp=400 armor=15 tick=0
+OK INIT unit=X2 team=BETA weapon=SHOTGUN hp=250 armor=35 tick=0
+OK INIT unit=X3 team=ALPHA weapon=SMG hp=500 armor=5 tick=0
+OK INIT unit=X4 team=BETA weapon=RIFLE hp=180 armor=50 tick=0
+HIT attacker=X1 target=X4 tactic=FLANK damage=180 hp_left=0 status=DOWN tick=1
+SECURE unit=X3 zone=BRAVO team=ALPHA pressure=18 holder=NONE tick=2
+HIT attacker=X2 target=X3 tactic=ASSAULT damage=266 hp_left=234 status=ACTIVE tick=3
+UNIT id=X1 team=ALPHA weapon=SNIPER hp=400/400 armor=15 damage=180 kills=1 status=ACTIVE zone=-
+UNIT id=X2 team=BETA weapon=SHOTGUN hp=250/250 armor=35 damage=266 kills=0 status=ACTIVE zone=-
+UNIT id=X3 team=ALPHA weapon=SMG hp=234/500 armor=5 damage=0 kills=0 status=ACTIVE zone=BRAVO
+COUNT view=UNITS n=3
+SECURE unit=X3 zone=BRAVO team=ALPHA pressure=36 holder=NONE tick=4
+RANK n=1 id=X1 team=ALPHA metric=SCORE value=380
+RANK n=2 id=X2 team=BETA metric=SCORE value=366
+RANK n=3 id=X3 team=ALPHA metric=SCORE value=100
+RANK n=4 id=X4 team=BETA metric=SCORE value=0
+SUMMARY count=4 damage=446 kills=1 hp_mean=221 hp_median=242 hp_p90=400 outliers=1 history=4
+OK ROLLBACK steps=3 tick=1 units=4
+UNIT id=X1 team=ALPHA weapon=SNIPER hp=400/400 armor=15 damage=180 kills=1 status=ACTIVE zone=-
+UNIT id=X2 team=BETA weapon=SHOTGUN hp=250/250 armor=35 damage=0 kills=0 status=ACTIVE zone=-
+UNIT id=X3 team=ALPHA weapon=SMG hp=500/500 armor=5 damage=0 kills=0 status=ACTIVE zone=-
+UNIT id=X4 team=BETA weapon=RIFLE hp=0/180 armor=50 damage=0 kills=0 status=DOWN zone=-
+COUNT view=UNITS n=4
+ZONE name=ALPHA pressure=0 holder=NONE
+ZONE name=BRAVO pressure=0 holder=NONE
+ZONE name=CHARLIE pressure=0 holder=NONE

@@ -1,0 +1,16 @@
+OK INIT unit=BND1 team=ALPHA weapon=RIFLE hp=100 armor=80 tick=0
+OK INIT unit=BND2 team=BETA weapon=SNIPER hp=100 armor=0 tick=0
+SECURE unit=BND1 zone=BRAVO team=ALPHA pressure=15 holder=NONE tick=1
+SECURE unit=BND1 zone=BRAVO team=ALPHA pressure=30 holder=NONE tick=2
+SECURE unit=BND1 zone=BRAVO team=ALPHA pressure=45 holder=NONE tick=3
+SECURE unit=BND1 zone=BRAVO team=ALPHA pressure=60 holder=ALPHA tick=4
+ZONE name=ALPHA pressure=0 holder=NONE
+ZONE name=BRAVO pressure=60 holder=ALPHA
+ZONE name=CHARLIE pressure=0 holder=NONE
+HIT attacker=BND2 target=BND1 tactic=ASSAULT damage=64 hp_left=36 status=ACTIVE tick=5
+UNIT id=BND2 team=BETA weapon=SNIPER hp=100/100 armor=0 damage=64 kills=0 status=ACTIVE zone=-
+COUNT view=UNITS n=1
+UNIT id=BND2 team=BETA weapon=SNIPER hp=100/100 armor=0 damage=64 kills=0 status=ACTIVE zone=-
+COUNT view=UNITS n=1
+UNIT id=BND1 team=ALPHA weapon=RIFLE hp=36/100 armor=80 damage=0 kills=0 status=ACTIVE zone=BRAVO
+COUNT view=UNITS n=1

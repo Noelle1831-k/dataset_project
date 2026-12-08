@@ -1,0 +1,14 @@
+OK DEFINE id=feed format=json cols=3
+OK APPEND id=feed rows=1
+OK APPEND id=feed rows=2
+OK APPEND id=feed rows=3
+OK CONVERT id=view source=feed format=csv rows=3 cols=3
+ROW row=0 data=true|6|10
+ROW row=2 data=true|9|12
+OK FILTER id=view col=enabled matched=2
+STAT id=view col=amount count=3 sum=19 min=4 max=9 mean=6 median=6 p90=9
+RANK pos=1 row=2 value=9
+RANK pos=2 row=0 value=6
+OK RANK id=view col=amount shown=2
+OK ROLLBACK steps=3 restored=3 datasets=1
+STAT id=feed col=amount count=1 sum=6 min=6 max=6 mean=6 median=6 p90=6

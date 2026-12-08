@@ -1,0 +1,20 @@
+OK INIT unit=W1 team=ALPHA weapon=RIFLE hp=220 armor=25 tick=0
+OK INIT unit=W2 team=BETA weapon=SHOTGUN hp=180 armor=5 tick=0
+OK INIT unit=W3 team=ALPHA weapon=SNIPER hp=400 armor=0 tick=0
+OK INIT unit=W4 team=BETA weapon=SMG hp=600 armor=15 tick=0
+SECURE unit=W1 zone=CHARLIE team=ALPHA pressure=15 holder=NONE tick=1
+SECURE unit=W4 zone=CHARLIE team=BETA pressure=-3 holder=NONE tick=2
+HIT attacker=W3 target=W2 tactic=FLANK damage=180 hp_left=0 status=DOWN tick=3
+ERR INACTIVE
+ZONE name=ALPHA pressure=0 holder=NONE
+ZONE name=BRAVO pressure=0 holder=NONE
+ZONE name=CHARLIE pressure=-3 holder=NONE
+RANK n=1 id=W3 team=ALPHA metric=DAMAGE value=180
+RANK n=2 id=W1 team=ALPHA metric=DAMAGE value=0
+SUMMARY count=4 damage=180 kills=1 hp_mean=305 hp_median=310 hp_p90=600 outliers=1 history=4
+OK ROLLBACK steps=2 tick=1 units=4
+UNIT id=W2 team=BETA weapon=SHOTGUN hp=180/180 armor=5 damage=0 kills=0 status=ACTIVE zone=-
+UNIT id=W1 team=ALPHA weapon=RIFLE hp=220/220 armor=25 damage=0 kills=0 status=ACTIVE zone=CHARLIE
+UNIT id=W3 team=ALPHA weapon=SNIPER hp=400/400 armor=0 damage=0 kills=0 status=ACTIVE zone=-
+UNIT id=W4 team=BETA weapon=SMG hp=600/600 armor=15 damage=0 kills=0 status=ACTIVE zone=-
+COUNT view=UNITS n=4

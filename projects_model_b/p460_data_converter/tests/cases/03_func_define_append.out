@@ -1,0 +1,11 @@
+OK DEFINE id=inventory format=xml cols=3
+OK APPEND id=inventory rows=1
+OK APPEND id=inventory rows=2
+OK APPEND id=inventory rows=3
+ROW row=0 data=A-1|3|true
+ROW row=2 data=C-3|7|true
+OK FILTER id=inventory col=active matched=2
+STAT id=inventory col=units count=3 sum=10 min=0 max=7 mean=3 median=3 p90=7
+OK DEFINE id=audit format=csv cols=2
+OK APPEND id=audit rows=1
+STAT id=audit col=value count=1 sum=-12 min=-12 max=-12 mean=-12 median=-12 p90=-12

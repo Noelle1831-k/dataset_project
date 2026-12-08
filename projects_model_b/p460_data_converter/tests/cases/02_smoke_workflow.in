@@ -1,0 +1,10 @@
+DEFINE raw json qty:int,label:str
+APPEND raw 4|north
+APPEND raw 9|south
+CONVERT raw clean csv label:str,qty:int
+APPEND clean 12|east
+FILTER clean label ne north
+REPORT clean qty
+ROLLBACK 2
+REPORT raw qty
+EXIT

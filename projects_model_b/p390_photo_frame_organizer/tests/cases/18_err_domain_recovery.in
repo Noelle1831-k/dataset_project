@@ -1,0 +1,13 @@
+REGISTER id=d1 name=framed1 theme=dom width=100 height=100 rating=50 status=active tags=
+REGISTER id=d1 name=framed1 theme=dom width=200 height=200 rating=60 status=active tags=
+UPDATE id=absent rating=10
+REMOVE id=absent
+INSPECT id=absent
+UPDATE id=d1 status=hung
+UPDATE id=d1 tags=a,b,c,d,e,f,g,h,i
+ROLLBACK version=999
+REGISTER id=d2 name=delta theme=dom width=200 height=200 rating=60
+FILTER min_rating=50
+ROLLBACK version=0
+INSPECT id=d1
+EXIT

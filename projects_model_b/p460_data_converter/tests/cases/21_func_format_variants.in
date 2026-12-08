@@ -1,0 +1,8 @@
+DEFINE f1 csv a:int,b:str
+APPEND f1 1|1
+APPEND f1 2|0
+CONVERT f1 f2 json b:str,a:int
+CONVERT f2 f3 xml a:str,b:str
+CONVERT f3 f4 csv a:int,b:bool
+FILTER f4 b eq true
+REPORT f4 a

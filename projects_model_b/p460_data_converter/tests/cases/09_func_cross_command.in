@@ -1,0 +1,10 @@
+DEFINE feed json id:int,amount:int,enabled:bool
+APPEND feed 10|6|true
+APPEND feed 11|4|false
+APPEND feed 12|9|true
+CONVERT feed view csv enabled:bool,amount:int,id:str
+FILTER view enabled eq true
+REPORT view amount
+RANK view amount 2
+ROLLBACK 3
+REPORT feed amount

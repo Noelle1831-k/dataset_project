@@ -1,0 +1,16 @@
+OK DEFINE id=edge format=csv cols=1
+OK APPEND id=edge rows=1
+OK APPEND id=edge rows=2
+OK APPEND id=edge rows=3
+ERR TYPE
+ROW row=0 data=-1000000000
+OK FILTER id=edge col=v matched=1
+ROW row=0 data=-1000000000
+ROW row=1 data=0
+OK FILTER id=edge col=v matched=2
+ROW row=1 data=0
+OK FILTER id=edge col=v matched=1
+ROW row=1 data=0
+ROW row=2 data=1000000000
+OK FILTER id=edge col=v matched=2
+STAT id=edge col=v count=3 sum=0 min=-1000000000 max=1000000000 mean=0 median=0 p90=1000000000

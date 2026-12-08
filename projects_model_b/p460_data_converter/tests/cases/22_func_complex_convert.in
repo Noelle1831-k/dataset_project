@@ -1,0 +1,11 @@
+DEFINE chain csv n:int,s:str,on:bool
+APPEND chain 1|yes|true
+APPEND chain 2|no|false
+APPEND chain -3|1|true
+CONVERT chain c1 json s:bool,n:int
+CONVERT c1 c2 xml s:int,n:bool
+CONVERT c2 c3 csv s:str,n:bool
+REPORT c1 n
+FILTER c3 n eq true
+ROLLBACK 2
+REPORT chain n

@@ -1,0 +1,15 @@
+OK INIT unit=D1 team=ALPHA weapon=RIFLE hp=300 armor=20 tick=0
+OK INIT unit=D2 team=BETA weapon=SNIPER hp=300 armor=20 tick=0
+OK INIT unit=D3 team=ALPHA weapon=SHOTGUN hp=300 armor=20 tick=0
+ERR NOT_FOUND
+HIT attacker=D1 target=D2 tactic=FLANK damage=220 hp_left=80 status=ACTIVE tick=1
+ERR SELF_TARGET
+ERR SAME_TEAM
+ERR NOT_FOUND
+ERR ROLLBACK
+HIT attacker=D2 target=D1 tactic=ASSAULT damage=256 hp_left=44 status=ACTIVE tick=2
+SECURE unit=D1 zone=BRAVO team=ALPHA pressure=15 holder=NONE tick=3
+STATE tick=3 units=3 active=3 zones_alpha=0 zones_beta=0 history=6
+OK ROLLBACK steps=2 tick=1 units=3
+STATE tick=1 units=3 active=3 zones_alpha=0 zones_beta=0 history=4
+ERR DUPLICATE

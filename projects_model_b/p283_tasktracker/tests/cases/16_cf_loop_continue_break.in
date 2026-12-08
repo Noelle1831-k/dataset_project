@@ -1,0 +1,15 @@
+REGISTER r Ready 3 10 0
+REGISTER s Second 2 10 20
+FILTER status=DONE
+UPDATE ghost progress=10
+UPDATE r progress=50 priority=4
+FILTER min_priority=4
+REMOVE ghost
+REMOVE s
+ROLLBACK 0
+ROLLBACK 1
+FILTER
+REPORT
+REMOVE r
+ROLLBACK 3
+QUIT

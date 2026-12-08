@@ -1,0 +1,296 @@
+OK INIT unit=C01 team=ALPHA weapon=SMG hp=300 armor=20 tick=0
+OK INIT unit=C02 team=BETA weapon=SNIPER hp=300 armor=20 tick=0
+OK INIT unit=C03 team=ALPHA weapon=SHOTGUN hp=300 armor=20 tick=0
+OK INIT unit=C04 team=BETA weapon=RIFLE hp=300 armor=20 tick=0
+OK INIT unit=C05 team=ALPHA weapon=SMG hp=300 armor=20 tick=0
+OK INIT unit=C06 team=BETA weapon=SNIPER hp=300 armor=20 tick=0
+OK INIT unit=C07 team=ALPHA weapon=SHOTGUN hp=300 armor=20 tick=0
+OK INIT unit=C08 team=BETA weapon=RIFLE hp=300 armor=20 tick=0
+OK INIT unit=C09 team=ALPHA weapon=SMG hp=300 armor=20 tick=0
+OK INIT unit=C10 team=BETA weapon=SNIPER hp=300 armor=20 tick=0
+OK ROLLBACK steps=1 tick=0 units=9
+HIT attacker=C02 target=C05 tactic=FLANK damage=294 hp_left=6 status=ACTIVE tick=1
+HIT attacker=C03 target=C08 tactic=COVER damage=168 hp_left=132 status=ACTIVE tick=2
+HIT attacker=C04 target=C01 tactic=ASSAULT damage=192 hp_left=108 status=ACTIVE tick=3
+HIT attacker=C05 target=C04 tactic=FLANK damage=165 hp_left=135 status=ACTIVE tick=4
+SECURE unit=C06 zone=CHARLIE team=BETA pressure=-10 holder=NONE tick=5
+SECURE unit=C07 zone=ALPHA team=ALPHA pressure=13 holder=NONE tick=6
+SECURE unit=C08 zone=BRAVO team=BETA pressure=-15 holder=NONE tick=7
+UNIT id=C01 team=ALPHA weapon=SMG hp=108/300 armor=20 damage=0 kills=0 status=ACTIVE zone=-
+UNIT id=C06 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=0 kills=0 status=ACTIVE zone=CHARLIE
+UNIT id=C07 team=ALPHA weapon=SHOTGUN hp=300/300 armor=20 damage=0 kills=0 status=ACTIVE zone=ALPHA
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=294
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=192
+RANK n=3 id=C03 team=ALPHA metric=DAMAGE value=168
+RANK n=4 id=C05 team=ALPHA metric=DAMAGE value=165
+SUMMARY count=9 damage=819 kills=0 hp_mean=209 hp_median=300 hp_p90=300 outliers=1 history=9
+TEAM name=BETA units=4 active=4 hp=867/1200 damage=486 kills=0 zones=0 score=448
+SECURE unit=C05 zone=CHARLIE team=ALPHA pressure=8 holder=NONE tick=8
+OK ROLLBACK steps=1 tick=7 units=9
+HIT attacker=C04 target=C01 tactic=FLANK damage=108 hp_left=0 status=DOWN tick=8
+HIT attacker=C05 target=C04 tactic=COVER damage=108 hp_left=27 status=ACTIVE tick=9
+HIT attacker=C06 target=C07 tactic=ASSAULT damage=256 hp_left=44 status=ACTIVE tick=10
+ERR NOT_FOUND
+SECURE unit=C08 zone=CHARLIE team=BETA pressure=-25 holder=NONE tick=11
+SECURE unit=C09 zone=ALPHA team=ALPHA pressure=31 holder=NONE tick=12
+ERR NOT_FOUND
+UNIT id=C07 team=ALPHA weapon=SHOTGUN hp=44/300 armor=20 damage=0 kills=0 status=ACTIVE zone=ALPHA
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=0 kills=0 status=ACTIVE zone=CHARLIE
+UNIT id=C09 team=ALPHA weapon=SMG hp=300/300 armor=20 damage=0 kills=0 status=ACTIVE zone=ALPHA
+COUNT view=UNITS n=3
+RANK n=1 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C02 team=BETA metric=DAMAGE value=294
+RANK n=3 id=C05 team=ALPHA metric=DAMAGE value=273
+RANK n=4 id=C06 team=BETA metric=DAMAGE value=256
+SUMMARY count=9 damage=1291 kills=1 hp_mean=156 hp_median=132 hp_p90=300 outliers=4 history=9
+TEAM name=BETA units=4 active=4 hp=759/1200 damage=850 kills=1 zones=0 score=535
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=11 units=9
+HIT attacker=C06 target=C07 tactic=FLANK damage=44 hp_left=0 status=DOWN tick=12
+ERR NOT_FOUND
+HIT attacker=C08 target=C03 tactic=ASSAULT damage=192 hp_left=108 status=ACTIVE tick=13
+HIT attacker=C09 target=C06 tactic=FLANK damage=165 hp_left=135 status=ACTIVE tick=14
+ERR NOT_FOUND
+ERR INACTIVE
+SECURE unit=C02 zone=BRAVO team=BETA pressure=-25 holder=NONE tick=15
+UNIT id=C09 team=ALPHA weapon=SMG hp=300/300 armor=20 damage=165 kills=0 status=ACTIVE zone=-
+UNIT id=C03 team=ALPHA weapon=SHOTGUN hp=108/300 armor=20 damage=168 kills=0 status=ACTIVE zone=-
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=192 kills=0 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C02 team=BETA metric=DAMAGE value=294
+RANK n=4 id=C05 team=ALPHA metric=DAMAGE value=273
+SUMMARY count=9 damage=1692 kills=2 hp_mean=112 hp_median=108 hp_p90=300 outliers=6 history=9
+TEAM name=BETA units=4 active=4 hp=594/1200 damage=1086 kills=2 zones=0 score=608
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=14 units=9
+HIT attacker=C08 target=C03 tactic=FLANK damage=108 hp_left=0 status=DOWN tick=15
+HIT attacker=C09 target=C06 tactic=COVER damage=108 hp_left=27 status=ACTIVE tick=16
+ERR NOT_FOUND
+ERR INACTIVE
+SECURE unit=C02 zone=CHARLIE team=BETA pressure=-35 holder=NONE tick=17
+ERR INACTIVE
+SECURE unit=C04 zone=BRAVO team=BETA pressure=-30 holder=NONE tick=18
+UNIT id=C05 team=ALPHA weapon=SMG hp=6/300 armor=20 damage=273 kills=0 status=ACTIVE zone=-
+UNIT id=C09 team=ALPHA weapon=SMG hp=300/300 armor=20 damage=273 kills=0 status=ACTIVE zone=-
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=294 kills=0 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C08 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C02 team=BETA metric=DAMAGE value=294
+SUMMARY count=9 damage=1908 kills=3 hp_mean=88 hp_median=27 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=4 hp=486/1200 damage=1194 kills=3 zones=0 score=669
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=17 units=9
+ERR NOT_FOUND
+ERR INACTIVE
+HIT attacker=C02 target=C05 tactic=ASSAULT damage=6 hp_left=0 status=DOWN tick=18
+ERR INACTIVE
+SECURE unit=C04 zone=CHARLIE team=BETA pressure=-50 holder=NONE tick=19
+ERR INACTIVE
+SECURE unit=C06 zone=BRAVO team=BETA pressure=-25 holder=NONE tick=20
+UNIT id=C09 team=ALPHA weapon=SMG hp=300/300 armor=20 damage=273 kills=0 status=ACTIVE zone=-
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1914 kills=4 hp_mean=87 hp_median=27 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=4 hp=486/1200 damage=1200 kills=4 zones=0 score=720
+SECURE unit=C09 zone=CHARLIE team=ALPHA pressure=-32 holder=NONE tick=21
+OK ROLLBACK steps=1 tick=20 units=9
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+SECURE unit=C06 zone=CHARLIE team=BETA pressure=-60 holder=BETA tick=21
+ERR INACTIVE
+SECURE unit=C08 zone=BRAVO team=BETA pressure=-40 holder=NONE tick=22
+UNIT id=C09 team=ALPHA weapon=SMG hp=300/300 armor=20 damage=273 kills=0 status=ACTIVE zone=-
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1914 kills=4 hp_mean=87 hp_median=27 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=4 hp=486/1200 damage=1200 kills=4 zones=1 score=1020
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=21 units=9
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+ERR NOT_FOUND
+SECURE unit=C08 zone=CHARLIE team=BETA pressure=-75 holder=BETA tick=22
+SECURE unit=C09 zone=ALPHA team=ALPHA pressure=31 holder=NONE tick=23
+ERR NOT_FOUND
+UNIT id=C09 team=ALPHA weapon=SMG hp=300/300 armor=20 damage=273 kills=0 status=ACTIVE zone=ALPHA
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1914 kills=4 hp_mean=87 hp_median=27 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=4 hp=486/1200 damage=1200 kills=4 zones=1 score=1020
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=22 units=9
+ERR INACTIVE
+ERR NOT_FOUND
+ERR INACTIVE
+HIT attacker=C09 target=C06 tactic=FLANK damage=27 hp_left=0 status=DOWN tick=23
+ERR NOT_FOUND
+ERR INACTIVE
+SECURE unit=C02 zone=BRAVO team=BETA pressure=-35 holder=NONE tick=24
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=BRAVO
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=23 units=9
+ERR INACTIVE
+ERR INACTIVE
+ERR NOT_FOUND
+ERR INACTIVE
+SECURE unit=C02 zone=CHARLIE team=BETA pressure=-85 holder=BETA tick=24
+ERR INACTIVE
+SECURE unit=C04 zone=BRAVO team=BETA pressure=-40 holder=NONE tick=25
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=BRAVO
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=24 units=9
+ERR NOT_FOUND
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+SECURE unit=C04 zone=CHARLIE team=BETA pressure=-100 holder=BETA tick=25
+ERR INACTIVE
+ERR INACTIVE
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+SECURE unit=C09 zone=CHARLIE team=ALPHA pressure=-82 holder=BETA tick=26
+OK ROLLBACK steps=1 tick=25 units=9
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+SECURE unit=C08 zone=BRAVO team=BETA pressure=-40 holder=NONE tick=26
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=BRAVO
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=25 units=9
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+ERR NOT_FOUND
+SECURE unit=C08 zone=CHARLIE team=BETA pressure=-100 holder=BETA tick=26
+SECURE unit=C09 zone=ALPHA team=ALPHA pressure=31 holder=NONE tick=27
+ERR NOT_FOUND
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=26 units=9
+ERR INACTIVE
+ERR NOT_FOUND
+ERR INACTIVE
+ERR INACTIVE
+ERR NOT_FOUND
+ERR INACTIVE
+SECURE unit=C02 zone=BRAVO team=BETA pressure=-35 holder=NONE tick=27
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=BRAVO
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=26 units=9
+ERR INACTIVE
+ERR INACTIVE
+ERR NOT_FOUND
+ERR INACTIVE
+SECURE unit=C02 zone=CHARLIE team=BETA pressure=-100 holder=BETA tick=27
+ERR INACTIVE
+SECURE unit=C04 zone=BRAVO team=BETA pressure=-40 holder=NONE tick=28
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=BRAVO
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+ERR INACTIVE
+OK ROLLBACK steps=1 tick=27 units=9
+ERR NOT_FOUND
+ERR INACTIVE
+ERR INACTIVE
+ERR INACTIVE
+SECURE unit=C04 zone=CHARLIE team=BETA pressure=-100 holder=BETA tick=28
+ERR INACTIVE
+ERR INACTIVE
+UNIT id=C02 team=BETA weapon=SNIPER hp=300/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C04 team=BETA weapon=RIFLE hp=27/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+UNIT id=C08 team=BETA weapon=RIFLE hp=132/300 armor=20 damage=300 kills=1 status=ACTIVE zone=CHARLIE
+COUNT view=UNITS n=3
+RANK n=1 id=C02 team=BETA metric=DAMAGE value=300
+RANK n=2 id=C04 team=BETA metric=DAMAGE value=300
+RANK n=3 id=C06 team=BETA metric=DAMAGE value=300
+RANK n=4 id=C08 team=BETA metric=DAMAGE value=300
+SUMMARY count=9 damage=1941 kills=5 hp_mean=84 hp_median=0 hp_p90=300 outliers=8 history=9
+TEAM name=BETA units=4 active=3 hp=459/1200 damage=1200 kills=4 zones=1 score=920
+SECURE unit=C09 zone=CHARLIE team=ALPHA pressure=-82 holder=BETA tick=29
+STATE tick=29 units=9 active=4 zones_alpha=0 zones_beta=1 history=38

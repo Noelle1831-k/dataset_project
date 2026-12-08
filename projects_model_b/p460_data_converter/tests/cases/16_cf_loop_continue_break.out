@@ -1,0 +1,17 @@
+OK DEFINE id=scan format=csv cols=2
+OK APPEND id=scan rows=1
+OK APPEND id=scan rows=2
+OK APPEND id=scan rows=3
+OK FILTER id=scan col=v matched=0
+ROW row=0 data=1|true
+ROW row=1 data=2|false
+ROW row=2 data=3|true
+OK FILTER id=scan col=v matched=3
+ROW row=1 data=2|false
+OK FILTER id=scan col=ok matched=1
+ROW row=1 data=2|false
+ROW row=2 data=3|true
+OK FILTER id=scan col=v matched=2
+RANK pos=1 row=2 value=3
+RANK pos=2 row=1 value=2
+OK RANK id=scan col=v shown=2

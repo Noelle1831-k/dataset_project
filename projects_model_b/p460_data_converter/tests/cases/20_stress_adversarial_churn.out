@@ -1,0 +1,333 @@
+OK DEFINE id=base0 format=csv cols=2
+OK APPEND id=base0 rows=1
+OK APPEND id=base0 rows=2
+OK APPEND id=base0 rows=3
+OK APPEND id=base0 rows=4
+OK APPEND id=base0 rows=5
+OK APPEND id=base0 rows=6
+OK APPEND id=base0 rows=7
+OK APPEND id=base0 rows=8
+OK APPEND id=base0 rows=9
+OK APPEND id=base0 rows=10
+OK DEFINE id=base1 format=csv cols=2
+OK APPEND id=base1 rows=1
+OK APPEND id=base1 rows=2
+OK APPEND id=base1 rows=3
+OK APPEND id=base1 rows=4
+OK APPEND id=base1 rows=5
+OK APPEND id=base1 rows=6
+OK APPEND id=base1 rows=7
+OK APPEND id=base1 rows=8
+OK APPEND id=base1 rows=9
+OK APPEND id=base1 rows=10
+OK DEFINE id=base2 format=csv cols=2
+OK APPEND id=base2 rows=1
+OK APPEND id=base2 rows=2
+OK APPEND id=base2 rows=3
+OK APPEND id=base2 rows=4
+OK APPEND id=base2 rows=5
+OK APPEND id=base2 rows=6
+OK APPEND id=base2 rows=7
+OK APPEND id=base2 rows=8
+OK APPEND id=base2 rows=9
+OK APPEND id=base2 rows=10
+OK DEFINE id=base3 format=csv cols=2
+OK APPEND id=base3 rows=1
+OK APPEND id=base3 rows=2
+OK APPEND id=base3 rows=3
+OK APPEND id=base3 rows=4
+OK APPEND id=base3 rows=5
+OK APPEND id=base3 rows=6
+OK APPEND id=base3 rows=7
+OK APPEND id=base3 rows=8
+OK APPEND id=base3 rows=9
+OK APPEND id=base3 rows=10
+OK DEFINE id=base4 format=csv cols=2
+OK APPEND id=base4 rows=1
+OK APPEND id=base4 rows=2
+OK APPEND id=base4 rows=3
+OK APPEND id=base4 rows=4
+OK APPEND id=base4 rows=5
+OK APPEND id=base4 rows=6
+OK APPEND id=base4 rows=7
+OK APPEND id=base4 rows=8
+OK APPEND id=base4 rows=9
+OK APPEND id=base4 rows=10
+OK DEFINE id=base5 format=csv cols=2
+OK APPEND id=base5 rows=1
+OK APPEND id=base5 rows=2
+OK APPEND id=base5 rows=3
+OK APPEND id=base5 rows=4
+OK APPEND id=base5 rows=5
+OK APPEND id=base5 rows=6
+OK APPEND id=base5 rows=7
+OK APPEND id=base5 rows=8
+OK APPEND id=base5 rows=9
+OK APPEND id=base5 rows=10
+OK DEFINE id=base6 format=csv cols=2
+OK APPEND id=base6 rows=1
+OK APPEND id=base6 rows=2
+OK APPEND id=base6 rows=3
+OK APPEND id=base6 rows=4
+OK APPEND id=base6 rows=5
+OK APPEND id=base6 rows=6
+OK APPEND id=base6 rows=7
+OK APPEND id=base6 rows=8
+OK APPEND id=base6 rows=9
+OK APPEND id=base6 rows=10
+OK DEFINE id=base7 format=csv cols=2
+OK APPEND id=base7 rows=1
+OK APPEND id=base7 rows=2
+OK APPEND id=base7 rows=3
+OK APPEND id=base7 rows=4
+OK APPEND id=base7 rows=5
+OK APPEND id=base7 rows=6
+OK APPEND id=base7 rows=7
+OK APPEND id=base7 rows=8
+OK APPEND id=base7 rows=9
+OK APPEND id=base7 rows=10
+OK DEFINE id=tmp0 format=csv cols=2
+OK APPEND id=tmp0 rows=1
+OK APPEND id=tmp0 rows=2
+OK APPEND id=tmp0 rows=3
+OK APPEND id=tmp0 rows=4
+OK CONVERT id=tmp0_view source=tmp0 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k0
+ROW row=1 data=1|k1
+ROW row=2 data=2|k2
+ROW row=3 data=3|k3
+ROW row=4 data=4|k4
+ROW row=5 data=5|k5
+ROW row=6 data=6|k6
+ROW row=7 data=7|k0
+ROW row=8 data=8|k1
+ROW row=9 data=9|k2
+OK FILTER id=base0 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base0 col=x shown=3
+STAT id=base0 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=8
+OK DEFINE id=tmp1 format=csv cols=2
+OK APPEND id=tmp1 rows=1
+OK APPEND id=tmp1 rows=2
+OK APPEND id=tmp1 rows=3
+OK APPEND id=tmp1 rows=4
+OK CONVERT id=tmp1_view source=tmp1 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k1
+ROW row=1 data=1|k2
+ROW row=2 data=2|k3
+ROW row=3 data=3|k4
+ROW row=4 data=4|k5
+ROW row=5 data=5|k6
+ROW row=6 data=6|k0
+ROW row=7 data=7|k1
+ROW row=8 data=8|k2
+ROW row=9 data=9|k3
+OK FILTER id=base1 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base1 col=x shown=3
+STAT id=base1 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=8
+OK DEFINE id=tmp2 format=csv cols=2
+OK APPEND id=tmp2 rows=1
+OK APPEND id=tmp2 rows=2
+OK APPEND id=tmp2 rows=3
+OK APPEND id=tmp2 rows=4
+OK CONVERT id=tmp2_view source=tmp2 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k2
+ROW row=1 data=1|k3
+ROW row=2 data=2|k4
+ROW row=3 data=3|k5
+ROW row=4 data=4|k6
+ROW row=5 data=5|k0
+ROW row=6 data=6|k1
+ROW row=7 data=7|k2
+ROW row=8 data=8|k3
+ROW row=9 data=9|k4
+OK FILTER id=base2 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base2 col=x shown=3
+STAT id=base2 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=8
+OK DEFINE id=tmp3 format=csv cols=2
+OK APPEND id=tmp3 rows=1
+OK APPEND id=tmp3 rows=2
+OK APPEND id=tmp3 rows=3
+OK APPEND id=tmp3 rows=4
+OK CONVERT id=tmp3_view source=tmp3 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k3
+ROW row=1 data=1|k4
+ROW row=2 data=2|k5
+ROW row=3 data=3|k6
+ROW row=4 data=4|k0
+ROW row=5 data=5|k1
+ROW row=6 data=6|k2
+ROW row=7 data=7|k3
+ROW row=8 data=8|k4
+ROW row=9 data=9|k5
+OK FILTER id=base3 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base3 col=x shown=3
+STAT id=base3 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=7
+OK DEFINE id=tmp4 format=csv cols=2
+OK APPEND id=tmp4 rows=1
+OK APPEND id=tmp4 rows=2
+OK APPEND id=tmp4 rows=3
+OK APPEND id=tmp4 rows=4
+OK CONVERT id=tmp4_view source=tmp4 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k4
+ROW row=1 data=1|k5
+ROW row=2 data=2|k6
+ROW row=3 data=3|k0
+ROW row=4 data=4|k1
+ROW row=5 data=5|k2
+ROW row=6 data=6|k3
+ROW row=7 data=7|k4
+ROW row=8 data=8|k5
+ROW row=9 data=9|k6
+OK FILTER id=base4 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base4 col=x shown=3
+STAT id=base4 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=7
+OK DEFINE id=tmp5 format=csv cols=2
+OK APPEND id=tmp5 rows=1
+OK APPEND id=tmp5 rows=2
+OK APPEND id=tmp5 rows=3
+OK APPEND id=tmp5 rows=4
+OK CONVERT id=tmp5_view source=tmp5 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k5
+ROW row=1 data=1|k6
+ROW row=2 data=2|k0
+ROW row=3 data=3|k1
+ROW row=4 data=4|k2
+ROW row=5 data=5|k3
+ROW row=6 data=6|k4
+ROW row=7 data=7|k5
+ROW row=8 data=8|k6
+ROW row=9 data=9|k0
+OK FILTER id=base5 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base5 col=x shown=3
+STAT id=base5 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=7
+OK DEFINE id=tmp6 format=csv cols=2
+OK APPEND id=tmp6 rows=1
+OK APPEND id=tmp6 rows=2
+OK APPEND id=tmp6 rows=3
+OK APPEND id=tmp6 rows=4
+OK CONVERT id=tmp6_view source=tmp6 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k6
+ROW row=1 data=1|k0
+ROW row=2 data=2|k1
+OK FILTER id=base6 col=x matched=3
+RANK pos=1 row=2 value=2
+RANK pos=2 row=1 value=1
+RANK pos=3 row=0 value=0
+OK RANK id=base6 col=x shown=3
+STAT id=base6 col=x count=3 sum=3 min=0 max=2 mean=1 median=1 p90=2
+OK ROLLBACK steps=9 restored=9 datasets=7
+OK DEFINE id=tmp7 format=csv cols=2
+OK APPEND id=tmp7 rows=1
+OK APPEND id=tmp7 rows=2
+OK APPEND id=tmp7 rows=3
+OK APPEND id=tmp7 rows=4
+OK CONVERT id=tmp7_view source=tmp7 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK steps=9 restored=9 datasets=6
+OK DEFINE id=tmp8 format=csv cols=2
+OK APPEND id=tmp8 rows=1
+OK APPEND id=tmp8 rows=2
+OK APPEND id=tmp8 rows=3
+OK APPEND id=tmp8 rows=4
+OK CONVERT id=tmp8_view source=tmp8 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k0
+ROW row=1 data=1|k1
+ROW row=2 data=2|k2
+ROW row=3 data=3|k3
+ROW row=4 data=4|k4
+ROW row=5 data=5|k5
+ROW row=6 data=6|k6
+ROW row=7 data=7|k0
+ROW row=8 data=8|k1
+ROW row=9 data=9|k2
+OK FILTER id=base0 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base0 col=x shown=3
+STAT id=base0 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=6
+OK DEFINE id=tmp9 format=csv cols=2
+OK APPEND id=tmp9 rows=1
+OK APPEND id=tmp9 rows=2
+OK APPEND id=tmp9 rows=3
+OK APPEND id=tmp9 rows=4
+OK CONVERT id=tmp9_view source=tmp9 format=json rows=4 cols=2
+ERR TYPE
+ERR TYPE
+ERR TYPE
+ROW row=0 data=0|k1
+ROW row=1 data=1|k2
+ROW row=2 data=2|k3
+ROW row=3 data=3|k4
+ROW row=4 data=4|k5
+ROW row=5 data=5|k6
+ROW row=6 data=6|k0
+ROW row=7 data=7|k1
+ROW row=8 data=8|k2
+ROW row=9 data=9|k3
+OK FILTER id=base1 col=x matched=10
+RANK pos=1 row=9 value=9
+RANK pos=2 row=8 value=8
+RANK pos=3 row=7 value=7
+OK RANK id=base1 col=x shown=3
+STAT id=base1 col=x count=10 sum=45 min=0 max=9 mean=4 median=4 p90=8
+OK ROLLBACK steps=9 restored=9 datasets=6
+OK APPEND id=base0 rows=11
+OK APPEND id=base1 rows=11
+OK APPEND id=base2 rows=11
+OK APPEND id=base3 rows=11
+STAT id=base0 col=x count=11 sum=144 min=0 max=99 mean=13 median=5 p90=9

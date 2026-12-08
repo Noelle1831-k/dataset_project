@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p156_fantasy_dungeon_delve",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single dungeon build, one clearing delve and state readback"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two dungeons, mixed outcomes, rollback and journal inspection"
+    },
+    {
+      "id": "03_func_init_place",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_place.in",
+      "out_file": "cases/03_func_init_place.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three kinds, case-insensitive words, identifier alphabet variants"
+    },
+    {
+      "id": "04_func_overwrite",
+      "tag": "functional",
+      "in_file": "cases/04_func_overwrite.in",
+      "out_file": "cases/04_func_overwrite.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Overwrite replaces a slot and each undo restores the previous layer"
+    },
+    {
+      "id": "05_func_delve_kinds",
+      "tag": "functional",
+      "in_file": "cases/05_func_delve_kinds.in",
+      "out_file": "cases/05_func_delve_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "TRAP +10, PUZZLE floor, MONSTER +5 hazard formulas and budget decay"
+    },
+    {
+      "id": "06_func_delve_defeat",
+      "tag": "functional",
+      "in_file": "cases/06_func_delve_defeat.in",
+      "out_file": "cases/06_func_delve_defeat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Defeat stops mid-run, score halves loot, undo rewinds the run counters"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four-deep rollback chain then history exhaustion recovery"
+    },
+    {
+      "id": "08_func_eval",
+      "tag": "functional",
+      "in_file": "cases/08_func_eval.in",
+      "out_file": "cases/08_func_eval.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Balance basis points across reward-heavy, danger-heavy and empty designs"
+    },
+    {
+      "id": "09_func_query",
+      "tag": "functional",
+      "in_file": "cases/09_func_query.in",
+      "out_file": "cases/09_func_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every query mode plus delve-driven state transitions"
+    },
+    {
+      "id": "10_func_top",
+      "tag": "functional",
+      "in_file": "cases/10_func_top.in",
+      "out_file": "cases/10_func_top.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reward-desc, threat-asc, slot-asc leaderboard truncation"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, an empty room table, zero power and empty journal"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact < versus <= sweeps on power and balance basis points"
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, out-of-bounds and signed-token extremes"
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard and best-dungeon ties resolved by canonical tie-breakers"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lower-case command, unknown verb, then EXIT short-circuits later lines"
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-slot continue, mid-run break on defeat and recovery on more power"
+    },
+    {
+      "id": "17_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alternating.in",
+      "out_file": "cases/17_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating clear/defeat branches sharing one dungeon state"
+    },
+    {
+      "id": "18_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax.in",
+      "out_file": "cases/18_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, verb and type faults each answered with one ERR line"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain faults followed by valid recovery commands in the same session"
+    },
+    {
+      "id": "20_err_query",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_query.in",
+      "out_file": "cases/20_err_query.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Query-mode, top-K bound and unknown-dungeon error surfaces"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six dungeons and 600 deterministic mixed commands"
+    },
+    {
+      "id": "22_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_churn.in",
+      "out_file": "cases/22_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, overwrite, delve, rollback and query churn"
+    }
+  ]
+}

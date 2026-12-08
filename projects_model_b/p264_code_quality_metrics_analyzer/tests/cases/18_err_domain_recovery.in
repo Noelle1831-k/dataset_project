@@ -1,0 +1,12 @@
+REGISTER id=REC complexity=1000 duplication=10000 coverage=0 style=0
+REPORT id=REC
+UPDATE id=MISSING field=coverage value=8000
+REMOVE id=MISSING
+REGISTER id=REC complexity=0 duplication=1 coverage=2 style=3
+UPDATE id=REC field=coverage value=10001
+UPDATE id=REC field=coverage value=8900
+REPORT id=REC
+FILTER field=coverage min=9000 max=8000
+ROLLBACK steps=1
+REPORT id=REC
+EXIT

@@ -1,0 +1,9 @@
+OK DEFINE id=j format=csv cols=1
+OK APPEND id=j rows=1
+OK APPEND id=j rows=2
+OK CONVERT id=jj source=j format=csv rows=2 cols=1
+OK APPEND id=jj rows=3
+OK ROLLBACK steps=2 restored=2 datasets=1
+STAT id=j col=x count=2 sum=3 min=1 max=2 mean=1 median=1 p90=2
+OK ROLLBACK steps=3 restored=3 datasets=0
+ERR NOT_FOUND

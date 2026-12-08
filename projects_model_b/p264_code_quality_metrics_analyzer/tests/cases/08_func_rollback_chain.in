@@ -1,0 +1,13 @@
+REGISTER id=R1 complexity=200 duplication=1000 coverage=8500 style=8500
+REGISTER id=R2 complexity=400 duplication=2000 coverage=7500 style=8000
+UPDATE id=R1 field=coverage value=6000
+REMOVE id=R2
+UPDATE id=R1 field=style value=6000
+ROLLBACK steps=2
+REPORT id=R1
+REPORT id=R2
+FILTER field=coverage min=0 max=10000
+ROLLBACK steps=10
+REPORT id=R1
+REPORT id=R2
+EXIT

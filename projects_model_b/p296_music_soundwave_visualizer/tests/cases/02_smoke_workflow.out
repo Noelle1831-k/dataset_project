@@ -1,0 +1,14 @@
+OK REGISTER id=alpha
+OK REGISTER id=beta
+OK UPDATE id=alpha changes=1
+FILTER count=2
+ROW id=alpha score=5922 peak=891 energy=2273 complexity=100 band=high
+ROW id=beta score=5103 peak=846 energy=1624 complexity=92 band=high
+OK REMOVE id=beta
+REPORT tracks=1 score_mean=5922 score_median=5922 score_p90=5922 peak_mean=891 energy_total=2273 complexity_max=100 focus_low=0 focus_mid=0 focus_high=1
+STYLE bar=0 particle=0 radial=0 wave=1
+COLOR amber=0 cyan=1 ice=0 lime=0 magenta=0
+OK ROLLBACK steps=1 remaining=3
+REPORT tracks=2 score_mean=5512 score_median=5512 score_p90=5922 peak_mean=868 energy_total=3897 complexity_max=100 focus_low=0 focus_mid=0 focus_high=2
+STYLE bar=0 particle=0 radial=1 wave=1
+COLOR amber=0 cyan=1 ice=0 lime=0 magenta=1

@@ -1,0 +1,9 @@
+OK DEFINE id=f1 format=csv cols=2
+OK APPEND id=f1 rows=1
+OK APPEND id=f1 rows=2
+OK CONVERT id=f2 source=f1 format=json rows=2 cols=2
+OK CONVERT id=f3 source=f2 format=xml rows=2 cols=2
+OK CONVERT id=f4 source=f3 format=csv rows=2 cols=2
+ROW row=0 data=1|true
+OK FILTER id=f4 col=b matched=1
+STAT id=f4 col=a count=2 sum=3 min=1 max=2 mean=1 median=1 p90=2

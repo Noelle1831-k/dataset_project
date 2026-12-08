@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p454_puzzle_blast",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialization, state rendering, cell lookup, filter and rank basics."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A scoring swap followed by a rollback and report refresh."
+    },
+    {
+      "id": "03_func_commands",
+      "tag": "functional",
+      "in_file": "cases/03_func_commands.in",
+      "out_file": "cases/03_func_commands.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercises every read command on one initialized board."
+    },
+    {
+      "id": "04_func_swap_clear",
+      "tag": "functional",
+      "in_file": "cases/04_func_swap_clear.in",
+      "out_file": "cases/04_func_swap_clear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A simple adjacent swap clears a run and advances score."
+    },
+    {
+      "id": "05_func_cascade",
+      "tag": "functional",
+      "in_file": "cases/05_func_cascade.in",
+      "out_file": "cases/05_func_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A seeded swap triggers a multi-cascade reaction and rank update."
+    },
+    {
+      "id": "06_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_undo_chain.in",
+      "out_file": "cases/06_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two saved moves, a deep double rollback, then an empty-history error."
+    },
+    {
+      "id": "07_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_ties.in",
+      "out_file": "cases/07_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard ordering covers all-zero ties and post-clear ties."
+    },
+    {
+      "id": "08_func_filter_cell",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_cell.in",
+      "out_file": "cases/08_func_filter_cell.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cell and color filter paths before and after a resolution."
+    },
+    {
+      "id": "09_func_report_median",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_median.in",
+      "out_file": "cases/09_func_report_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three gains produce an exact integer average and median report."
+    },
+    {
+      "id": "10_func_reinit",
+      "tag": "functional",
+      "in_file": "cases/10_func_reinit.in",
+      "out_file": "cases/10_func_reinit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reinitialization replaces state and clears the undo journal."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are ignored and trailing input after EXIT is not processed."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum, maximum and one-past threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, zero, oversized and edge coordinates are rejected safely."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-entry and complete tie leaderboards across two palettes."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops immediately and all later commands remain unread."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank/error continue paths reach valid commands before EXIT break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad token counts and non-integers are followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "State, no-match and no-history errors recover into valid operations."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred mixed queries, swaps, reports and rollbacks at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twenty-five interleaved create/update/rollback/query/report cycles."
+    }
+  ]
+}

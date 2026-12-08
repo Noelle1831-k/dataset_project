@@ -1,0 +1,23 @@
+OK DEFINE id=m format=csv cols=3
+OK APPEND id=m rows=1
+OK APPEND id=m rows=2
+OK APPEND id=m rows=3
+OK APPEND id=m rows=4
+ROW row=0 data=7|red|true
+ROW row=2 data=7|green|true
+ROW row=3 data=10|red|false
+OK FILTER id=m col=value matched=3
+ROW row=1 data=3|blue|false
+OK FILTER id=m col=value matched=1
+ROW row=0 data=7|red|true
+ROW row=2 data=7|green|true
+OK FILTER id=m col=value matched=2
+ROW row=1 data=3|blue|false
+ROW row=3 data=10|red|false
+OK FILTER id=m col=value matched=2
+ROW row=0 data=7|red|true
+ROW row=3 data=10|red|false
+OK FILTER id=m col=label matched=2
+ROW row=1 data=3|blue|false
+ROW row=3 data=10|red|false
+OK FILTER id=m col=flag matched=2

@@ -1,0 +1,10 @@
+OK DEFINE id=z format=csv cols=2
+OK APPEND id=z rows=1
+OK APPEND id=z rows=2
+OK APPEND id=z rows=3
+STAT id=z col=v count=3 sum=4 min=-3 max=7 mean=1 median=0 p90=7
+ROW row=2 data=-3|neg
+OK FILTER id=z col=v matched=1
+ERR ARG
+OK APPEND id=z rows=4
+STAT id=z col=v count=4 sum=-5 min=-9 max=7 mean=-1 median=-3 p90=7

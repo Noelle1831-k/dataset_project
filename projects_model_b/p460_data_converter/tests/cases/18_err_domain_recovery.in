@@ -1,0 +1,11 @@
+DEFINE d csv x:int,y:str
+APPEND d 1|alpha
+CONVERT d d csv x:int
+APPEND d abc|beta
+DEFINE d json x:int
+APPEND d 2|beta
+CONVERT d bad csv y:int
+CONVERT d dd csv y:str,x:int
+APPEND dd 3|gamma
+FILTER missing x eq 1
+REPORT d x
