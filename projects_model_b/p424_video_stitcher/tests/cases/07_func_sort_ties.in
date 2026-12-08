@@ -1,0 +1,9 @@
+REGISTER id=z duration=1000 fps=30 width=1280 height=720 bitrate=7000 quality=800
+REGISTER id=a duration=1000 fps=30 width=1280 height=720 bitrate=7000 quality=800
+REGISTER id=m duration=2000 fps=30 width=1280 height=720 bitrate=7000 quality=600
+QUERY mode=filter sort=duration order=desc limit=3
+QUERY mode=filter sort=id order=desc
+QUERY mode=filter sort=fps order=asc
+STITCH project=q1 clips=z,a,m mode=cut overlap=0
+QUERY mode=rank metric=total limit=1
+EXIT

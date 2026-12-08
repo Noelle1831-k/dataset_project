@@ -1,0 +1,14 @@
+REGISTER id=e1 path=/e/1 bytes=0 files=0 tier=logs depth=0 status=active
+REGISTER id=e2 path=/e/2 bytes=2000000000000 files=100000000 tier=logs depth=64 status=active
+REGISTER id=e3 path=/e/3 bytes=500 files=5 tier=logs depth=0 status=active
+FILTER min_bytes=500 max_bytes=500 limit=1
+FILTER min_bytes=501 limit=5
+FILTER max_bytes=499 limit=5
+FILTER min_bytes=600 max_bytes=500
+FILTER depth=0 limit=50
+FILTER depth=64 limit=50
+FILTER limit=50
+REGISTER id=e4 path=/e/4 bytes=2000000000001 files=1 tier=logs depth=0 status=active
+REGISTER id=e5 path=/e/5 bytes=1 files=100000001 tier=logs depth=0 status=active
+REGISTER id=e6 path=/e/6 bytes=1 files=1 tier=logs depth=65 status=active
+EXIT

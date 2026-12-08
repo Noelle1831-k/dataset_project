@@ -1,0 +1,14 @@
+REGISTER id=a duration=90000 fps=30 width=1920 height=1080 bitrate=8000 quality=600
+REGISTER id=b duration=90000 fps=30 width=1920 height=1080 bitrate=8000 quality=600
+REGISTER id=c duration=90001 fps=30 width=1920 height=1080 bitrate=8000 quality=600
+REGISTER id=d duration=90000 fps=30 width=1920 height=1080 bitrate=8000 quality=599
+STITCH project=exactlong clips=a,b mode=cut overlap=0
+STITCH project=overlong clips=a,c mode=cut overlap=0
+STITCH project=exactsmooth clips=a,b mode=cut overlap=0
+STITCH project=lowsmooth clips=a,d mode=cut overlap=0
+STITCH project=clampfade clips=c,d mode=fade overlap=2000
+STITCH project=clampwipe clips=c,d mode=wipe overlap=2000
+INSPECT project=exactlong
+INSPECT project=overlong
+INSPECT project=clampwipe
+EXIT

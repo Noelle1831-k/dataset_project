@@ -1,0 +1,12 @@
+OK REGISTER id=a clips=1
+OK REGISTER id=b clips=2
+OK REGISTER id=c clips=3
+OK STITCH project=show clips=3 total=2600 smooth=6930 mode=wipe clamped=0 alerts=NONE
+OK UPDATE id=b projects=1
+PROJECT id=show clips=a,b,c mode=wipe total=2700 smooth=6930 overlap=200 clamped=0 alerts=NONE
+OK QUERY mode=filter count=2
+CLIP id=b duration=1500 fps=30 res=1920x1080 bitrate=9000 quality=850
+CLIP id=c duration=700 fps=30 res=1920x1080 bitrate=9000 quality=950
+OK ROLLBACK steps=1 remaining=4
+PROJECT id=show clips=a,b,c mode=wipe total=2600 smooth=6930 overlap=200 clamped=0 alerts=NONE
+ERR IN_USE

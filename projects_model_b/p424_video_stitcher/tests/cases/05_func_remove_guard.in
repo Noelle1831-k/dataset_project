@@ -1,0 +1,10 @@
+REGISTER id=a duration=500 fps=30 width=1280 height=720 bitrate=5000 quality=800
+REGISTER id=b duration=500 fps=30 width=1280 height=720 bitrate=5000 quality=800
+STITCH project=p clips=a,b mode=fade overlap=100
+REMOVE id=a
+REMOVE id=b
+INSPECT project=p
+ROLLBACK steps=2
+REMOVE id=b
+INSPECT history
+EXIT

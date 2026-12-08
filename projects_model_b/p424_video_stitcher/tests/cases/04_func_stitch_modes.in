@@ -1,0 +1,12 @@
+REGISTER id=a duration=1000 fps=30 width=1920 height=1080 bitrate=8000 quality=800
+REGISTER id=b duration=600 fps=25 width=1280 height=720 bitrate=6000 quality=900
+REGISTER id=c duration=900 fps=60 width=3840 height=2160 bitrate=16000 quality=700
+STITCH project=cut1 clips=a,b,c mode=cut overlap=0
+STITCH project=fade1 clips=a,b,c mode=fade overlap=400
+STITCH project=wipe1 clips=a,b,c mode=wipe overlap=500
+INSPECT project=cut1
+INSPECT project=fade1
+INSPECT project=wipe1
+STITCH project=fade1 clips=c,b,a mode=fade overlap=100
+INSPECT project=fade1
+EXIT

@@ -1,0 +1,10 @@
+OK REGISTER B1
+OK REGISTER B2
+OK UPDATE B1
+OK REMOVE B2
+REPORT count=1 avg_cost=999 avg_min=10 median_min=10 max_km=10 best=B1
+OK ROLLBACK 2
+ROUTE id=B1 from=N to=M km=10 min=10 cost=100 mode=WALK xfers=0 score=9908
+ROUTE id=B2 from=N to=M km=20 min=20 cost=200 mode=BUS xfers=1 score=9536
+OK ROLLBACK 2
+REPORT count=0 avg_cost=0 avg_min=0 median_min=0 max_km=0 best=NONE

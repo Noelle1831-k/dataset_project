@@ -1,0 +1,12 @@
+OK REGISTER id=state score=5480 status=FAIR version=1 policy=FAIL
+OK UPDATE id=state score=5480 status=FAIR version=2 policy=FAIL
+OK UPDATE id=state score=6680 status=FAIR version=3 policy=OK
+OK REMOVE id=state
+OK ROLLBACK steps=2
+COUNT 1
+REC id=state service=vault score=5480 status=FAIR age=30 version=2 policy=FAIL
+OK UPDATE id=state score=5480 status=FAIR version=3 policy=FAIL
+COUNT 1
+REC id=state service=locked score=5480 status=FAIR age=30 version=3 policy=FAIL
+TOP 1
+RANK rank=1 id=state score=5480 age=30 status=FAIR

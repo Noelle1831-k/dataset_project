@@ -1,0 +1,18 @@
+OK REGISTER id=z clips=1
+OK REGISTER id=a clips=2
+OK REGISTER id=m clips=3
+OK QUERY mode=filter count=3
+CLIP id=m duration=2000 fps=30 res=1280x720 bitrate=7000 quality=600
+CLIP id=a duration=1000 fps=30 res=1280x720 bitrate=7000 quality=800
+CLIP id=z duration=1000 fps=30 res=1280x720 bitrate=7000 quality=800
+OK QUERY mode=filter count=3
+CLIP id=z duration=1000 fps=30 res=1280x720 bitrate=7000 quality=800
+CLIP id=m duration=2000 fps=30 res=1280x720 bitrate=7000 quality=600
+CLIP id=a duration=1000 fps=30 res=1280x720 bitrate=7000 quality=800
+OK QUERY mode=filter count=3
+CLIP id=a duration=1000 fps=30 res=1280x720 bitrate=7000 quality=800
+CLIP id=m duration=2000 fps=30 res=1280x720 bitrate=7000 quality=600
+CLIP id=z duration=1000 fps=30 res=1280x720 bitrate=7000 quality=800
+OK STITCH project=q1 clips=3 total=4000 smooth=7330 mode=cut clamped=0 alerts=NONE
+OK QUERY mode=rank metric=total count=1
+RANK rank=1 project=q1 value=4000

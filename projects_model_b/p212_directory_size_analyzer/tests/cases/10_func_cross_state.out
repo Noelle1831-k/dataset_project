@@ -1,0 +1,19 @@
+OK REGISTER id=x1 count=1 total=10000
+OK REGISTER id=x2 count=2 total=30000
+OK FILTER count=2 total=30000 shown=2
+ROW rank=1 id=x2 path=/z/x2 tier=media bytes=20000 files=20 depth=0 status=active
+ROW rank=2 id=x1 path=/z/x1 tier=media bytes=10000 files=10 depth=0 status=active
+OK UPDATE id=x1 bytes=10000 files=10 depth=0 tier=media status=archived
+OK FILTER count=1 total=10000 shown=1
+ROW rank=1 id=x1 path=/z/x1 tier=media bytes=10000 files=10 depth=0 status=archived
+OK REPORT count=2 total=30000 mean=15000 median=15000 p90=10000 max=20000 min=10000 outliers=0 tiers=1 pressure=ok
+TIER bytes=30000 count=2 name=media
+TOP rank=1 id=x2 bytes=20000
+TOP rank=2 id=x1 bytes=10000
+OK REMOVE id=x2 removed=20000 count=1 total=10000
+OK ROLLBACK steps=2 undone=UPDATE count=2 total=30000 depth=2
+OK INSPECT id=x1 path=/z/x1 tier=media bytes=10000 files=10 depth=0 status=active rank=2 of=2 share_bp=3333
+OK REPORT count=2 total=30000 mean=15000 median=15000 p90=10000 max=20000 min=10000 outliers=0 tiers=1 pressure=ok
+TIER bytes=30000 count=2 name=media
+TOP rank=1 id=x2 bytes=20000
+TOP rank=2 id=x1 bytes=10000

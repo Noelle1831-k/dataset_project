@@ -1,0 +1,20 @@
+OK REGISTER id=one count=1 total=123456789
+OK REPORT count=1 total=123456789 mean=123456789 median=123456789 p90=123456789 max=123456789 min=123456789 outliers=0 tiers=1 pressure=ok
+TIER bytes=123456789 count=1 name=media
+TOP rank=1 id=one bytes=123456789
+OK INSPECT id=one path=/solo tier=media bytes=123456789 files=42 depth=5 status=active rank=1 of=1 share_bp=10000
+OK REGISTER id=tie2 count=2 total=123457489
+OK REGISTER id=tie1 count=3 total=123458189
+OK REPORT count=3 total=123458189 mean=41152729 median=700 p90=700 max=123456789 min=700 outliers=1 tiers=2 pressure=ok
+TIER bytes=123456789 count=1 name=media
+TIER bytes=1400 count=2 name=logs
+TOP rank=1 id=one bytes=123456789
+TOP rank=2 id=tie1 bytes=700
+TOP rank=3 id=tie2 bytes=700
+OK FILTER count=3 total=123458189 shown=2
+ROW rank=1 id=one path=/solo tier=media bytes=123456789 files=42 depth=5 status=active
+ROW rank=2 id=tie1 path=/tie/1 tier=logs bytes=700 files=7 depth=0 status=active
+OK FILTER count=3 total=123458189 shown=2
+ROW rank=1 id=tie1 path=/tie/1 tier=logs bytes=700 files=7 depth=0 status=active
+ROW rank=2 id=tie2 path=/tie/2 tier=logs bytes=700 files=7 depth=0 status=active
+OK INSPECT id=tie1 path=/tie/1 tier=logs bytes=700 files=7 depth=0 status=active rank=2 of=3 share_bp=0

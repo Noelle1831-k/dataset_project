@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p396_space_shooter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, inspect state, spawn and fire."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A compact kill, move, upgrade and report flow."
+    },
+    {
+      "id": "03_func_init_report",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_report.in",
+      "out_file": "cases/03_func_init_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT resets ship state and supports bounds."
+    },
+    {
+      "id": "04_func_spawn_fire",
+      "tag": "functional",
+      "in_file": "cases/04_func_spawn_fire.in",
+      "out_file": "cases/04_func_spawn_fire.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three enemy classes, partial hits and one kill."
+    },
+    {
+      "id": "05_func_move_fuel",
+      "tag": "functional",
+      "in_file": "cases/05_func_move_fuel.in",
+      "out_file": "cases/05_func_move_fuel.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fuel costs, zero movement and diagonal travel."
+    },
+    {
+      "id": "06_func_upgrade_credits",
+      "tag": "functional",
+      "in_file": "cases/06_func_upgrade_credits.in",
+      "out_file": "cases/06_func_upgrade_credits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Boss rewards fund capped ship upgrades."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback restores journal checkpoints."
+    },
+    {
+      "id": "08_func_filter_scan",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_scan.in",
+      "out_file": "cases/08_func_filter_scan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter by class, lifecycle and hp floor."
+    },
+    {
+      "id": "09_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard.in",
+      "out_file": "cases/09_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K ordering by hp, class rank and id."
+    },
+    {
+      "id": "10_func_stats_median",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_median.in",
+      "out_file": "cases/10_func_stats_median.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean and median shift as targets are destroyed."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty reports, ignored blanks and immediate exit."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive and exclusive boundary sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero damage, negative coordinates and recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single records and multi-key class ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT with args is rejected before EXIT stops."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, alternating reports and EOF."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, types and arguments recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery actions."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Six hundred varied commands over 180 targets."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved create, fire, move, rollback and reports."
+    },
+    {
+      "id": "21_func_report_matrix",
+      "tag": "functional",
+      "in_file": "cases/21_func_report_matrix.in",
+      "out_file": "cases/21_func_report_matrix.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every report mode across populated and empty filters."
+    },
+    {
+      "id": "22_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/22_func_cross_state.in",
+      "out_file": "cases/22_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state and journal interaction."
+    }
+  ]
+}

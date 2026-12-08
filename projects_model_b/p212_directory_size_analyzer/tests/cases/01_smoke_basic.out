@@ -1,0 +1,14 @@
+OK REGISTER id=root count=1 total=0
+OK REGISTER id=logs count=2 total=2048
+OK REGISTER id=media count=3 total=902048
+OK FILTER count=3 total=902048 shown=2
+ROW rank=1 id=media path=/home/u/media tier=media bytes=900000 files=120 depth=3 status=active
+ROW rank=2 id=logs path=/var/log tier=logs bytes=2048 files=7 depth=2 status=active
+OK REPORT count=3 total=902048 mean=300682 median=2048 p90=2048 max=900000 min=0 outliers=1 tiers=3 pressure=ok
+TIER bytes=900000 count=1 name=media
+TIER bytes=2048 count=1 name=logs
+TIER bytes=0 count=1 name=root
+TOP rank=1 id=media bytes=900000
+TOP rank=2 id=logs bytes=2048
+TOP rank=3 id=root bytes=0
+OK INSPECT id=logs path=/var/log tier=logs bytes=2048 files=7 depth=2 status=active rank=2 of=3 share_bp=22

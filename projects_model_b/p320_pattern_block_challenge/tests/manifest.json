@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p320_pattern_block_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "basic init, place, hint report, exit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mixed block workflow with two-step rollback"
+    },
+    {
+      "id": "03_func_init_levels",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_levels.in",
+      "out_file": "cases/03_func_init_levels.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "level geometry across minimum, middle, maximum levels"
+    },
+    {
+      "id": "04_func_place_kinds",
+      "tag": "functional",
+      "in_file": "cases/04_func_place_kinds.in",
+      "out_file": "cases/04_func_place_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all four block kinds and multiple rotations"
+    },
+    {
+      "id": "05_func_move_rotation",
+      "tag": "functional",
+      "in_file": "cases/05_func_move_rotation.in",
+      "out_file": "cases/05_func_move_rotation.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "move with kept rotation, explicit rotation, occupancy recovery"
+    },
+    {
+      "id": "06_func_remove_status",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_status.in",
+      "out_file": "cases/06_func_remove_status.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tombstone lifecycle and repeated removal rejection"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "chained move/remove rollback and over-large undo"
+    },
+    {
+      "id": "08_func_report_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_filters.in",
+      "out_file": "cases/08_func_report_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "kind/status filters, empty results, and top-K report"
+    },
+    {
+      "id": "09_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_sort_ties.in",
+      "out_file": "cases/09_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-key tie-breaking across area, kind, and position"
+    },
+    {
+      "id": "10_func_complete_hint",
+      "tag": "functional",
+      "in_file": "cases/10_func_complete_hint.in",
+      "out_file": "cases/10_func_complete_hint.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "complete-board hint then rollback exposes an empty cell"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty board stats, empty filter, and empty undo"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "maximum ids/level/coordinates, limit maxima, exact completion"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero/negative id, rotation, coordinate, level, and option bounds"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-record sort stability and undo-to-empty board"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "early EXIT short-circuit with blank line and pre-init guard"
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "continued processing after each guarded error, then QUIT"
+    },
+    {
+      "id": "17_cf_alt_exit",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_alt_exit.in",
+      "out_file": "cases/17_cf_alt_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating branch path through QUIT and trailing EOF lines"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed key/value syntax, duplicate keys, bad tokens, unknown command"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pre-init guards, duplicate/occupied/not-found/bounds, then recovery"
+    },
+    {
+      "id": "20_err_type_bounds",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_type_bounds.in",
+      "out_file": "cases/20_err_type_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "enum, level, id, rotation, coordinate, and option upper bounds"
+    },
+    {
+      "id": "21_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/21_stress_scale.in",
+      "out_file": "cases/21_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "657-command fill/churn workload with reports and rollback"
+    },
+    {
+      "id": "22_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/22_stress_adversarial_churn.in",
+      "out_file": "cases/22_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "501-command interleaved 50-cycle create/update/remove/rollback/query"
+    }
+  ]
+}

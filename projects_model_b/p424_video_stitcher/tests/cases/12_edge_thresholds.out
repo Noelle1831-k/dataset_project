@@ -1,0 +1,13 @@
+OK REGISTER id=a clips=1
+OK REGISTER id=b clips=2
+OK REGISTER id=c clips=3
+OK REGISTER id=d clips=4
+OK STITCH project=exactlong clips=2 total=180000 smooth=6000 mode=cut clamped=0 alerts=NONE
+OK STITCH project=overlong clips=2 total=180001 smooth=6000 mode=cut clamped=0 alerts=LONG_FORM
+OK STITCH project=exactsmooth clips=2 total=180000 smooth=6000 mode=cut clamped=0 alerts=NONE
+OK STITCH project=lowsmooth clips=2 total=180000 smooth=5990 mode=cut clamped=0 alerts=LOW_SMOOTHNESS
+OK STITCH project=clampfade clips=2 total=178001 smooth=6110 mode=fade clamped=0 alerts=NONE
+OK STITCH project=clampwipe clips=2 total=178001 smooth=6070 mode=wipe clamped=0 alerts=NONE
+PROJECT id=exactlong clips=a,b mode=cut total=180000 smooth=6000 overlap=0 clamped=0 alerts=NONE
+PROJECT id=overlong clips=a,c mode=cut total=180001 smooth=6000 overlap=0 clamped=0 alerts=LONG_FORM
+PROJECT id=clampwipe clips=c,d mode=wipe total=178001 smooth=6070 overlap=2000 clamped=0 alerts=NONE

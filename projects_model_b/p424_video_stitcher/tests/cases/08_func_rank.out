@@ -1,0 +1,17 @@
+OK REGISTER id=a clips=1
+OK REGISTER id=b clips=2
+OK REGISTER id=c clips=3
+OK STITCH project=long clips=3 total=3600 smooth=4550 mode=cut clamped=0 alerts=LOW_SMOOTHNESS
+OK STITCH project=short clips=2 total=1900 smooth=6580 mode=fade clamped=0 alerts=NONE
+OK STITCH project=third clips=2 total=2300 smooth=7030 mode=wipe clamped=0 alerts=NONE
+OK QUERY mode=rank metric=total count=3
+RANK rank=1 project=long value=3600
+RANK rank=2 project=third value=2300
+RANK rank=3 project=short value=1900
+OK QUERY mode=rank metric=smooth count=2
+RANK rank=1 project=third value=7030
+RANK rank=2 project=short value=6580
+OK QUERY mode=rank metric=clips count=3
+RANK rank=1 project=long value=3
+RANK rank=2 project=short value=2
+RANK rank=3 project=third value=2

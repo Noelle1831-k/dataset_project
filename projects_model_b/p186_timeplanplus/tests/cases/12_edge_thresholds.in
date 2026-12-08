@@ -1,0 +1,16 @@
+TASK mode=add id=a title=A priority=1 estimate=1 deadline=1
+PROGRESS id=a minutes=1
+TASK mode=add id=b title=B priority=5 estimate=480 deadline=365
+SLOT id=a start=0 minutes=240
+SLOT id=b start=1200 minutes=240
+SLOT id=b start=1440 minutes=1
+SLOT id=b start=1 minutes=0
+HABIT id=h target=1 action=check
+HABIT id=h target=30 action=check
+HABIT id=h target=0 action=check
+QUERY state=all sort=ratio limit=100
+QUERY state=all sort=ratio limit=101
+ROLLBACK steps=51
+ROLLBACK steps=50
+REPORT
+QUIT

@@ -1,0 +1,8 @@
+REGISTER id=a1 path=/srv/a1 bytes=1000 files=10 tier=cache depth=1 status=active
+REGISTER id=a2 path=/srv/a2 bytes=3000 files=30 tier=docs depth=2 status=archived
+FILTER order=asc limit=5
+UPDATE id=a1 bytes=1500 files=15
+REMOVE id=a2
+ROLLBACK steps=1
+REPORT
+EXIT

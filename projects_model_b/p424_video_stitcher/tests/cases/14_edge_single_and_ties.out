@@ -1,0 +1,13 @@
+OK REGISTER id=a clips=1
+OK REGISTER id=b clips=2
+OK REGISTER id=c clips=3
+OK QUERY mode=filter count=3
+CLIP id=a duration=600 fps=30 res=1280x720 bitrate=5000 quality=700
+CLIP id=b duration=600 fps=30 res=1280x720 bitrate=5000 quality=700
+CLIP id=c duration=600 fps=30 res=1280x720 bitrate=5000 quality=700
+OK STITCH project=single clips=2 total=1200 smooth=7000 mode=cut clamped=0 alerts=NONE
+OK STITCH project=single clips=2 total=1200 smooth=7000 mode=cut clamped=0 alerts=NONE
+PROJECT id=single clips=a,b mode=cut total=1200 smooth=7000 overlap=0 clamped=0 alerts=NONE
+OK QUERY mode=stats scope=clips metric=duration count=3 mean=600 median=600 p90=600 outliers=0
+OK QUERY mode=rank metric=total count=1
+RANK rank=1 project=single value=1200

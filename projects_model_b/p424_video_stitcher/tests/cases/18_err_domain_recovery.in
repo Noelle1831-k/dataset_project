@@ -1,0 +1,12 @@
+REGISTER id=a duration=500 fps=24 width=640 height=360 bitrate=1200 quality=500
+REGISTER id=b duration=600 fps=30 width=1280 height=720 bitrate=4000 quality=700
+REGISTER id=a duration=500 fps=24 width=640 height=360 bitrate=1200 quality=500
+UPDATE id=ghost duration=100
+STITCH project=p clips=a,b mode=cut overlap=0
+REMOVE id=a
+STITCH project=p clips=a,ghost mode=fade overlap=100
+ROLLBACK steps=99
+UPDATE id=a duration=700
+INSPECT project=p
+QUERY mode=rank metric=smooth limit=1
+EXIT

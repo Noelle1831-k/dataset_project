@@ -1,0 +1,11 @@
+REGISTER id=a duration=900 fps=24 width=1280 height=720 bitrate=5000 quality=700
+REGISTER id=b duration=1400 fps=30 width=1920 height=1080 bitrate=9000 quality=850
+REGISTER id=c duration=700 fps=30 width=1920 height=1080 bitrate=9000 quality=950
+STITCH project=show clips=a,b,c mode=wipe overlap=200
+UPDATE id=b duration=1500
+INSPECT project=show
+QUERY mode=filter min_quality=800 sort=duration order=desc
+ROLLBACK steps=1
+INSPECT project=show
+REMOVE id=c
+EXIT

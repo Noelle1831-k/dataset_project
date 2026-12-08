@@ -1,0 +1,10 @@
+REGISTER id=a duration=1200 fps=30 width=1920 height=1080 bitrate=8000 quality=880
+REGISTER id=b duration=900 fps=24 width=1280 height=720 bitrate=5000 quality=700
+REGISTER id=c duration=1500 fps=60 width=3840 height=2160 bitrate=18000 quality=950
+STITCH project=long clips=a,b,c mode=cut overlap=0
+STITCH project=short clips=b,a mode=fade overlap=200
+STITCH project=third clips=c,a mode=wipe overlap=400
+QUERY mode=rank metric=total limit=3
+QUERY mode=rank metric=smooth limit=2
+QUERY mode=rank metric=clips limit=5
+EXIT

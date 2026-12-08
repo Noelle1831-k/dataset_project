@@ -1,0 +1,11 @@
+OK REGISTER id=gone score=5120 status=FAIR version=1 policy=FAIL
+OK REMOVE id=gone
+COUNT 0
+OK REGISTER id=gone score=6080 status=FAIR version=1 policy=OK
+COUNT 1
+REC id=gone service=social score=6080 status=FAIR age=5 version=1 policy=OK
+OK ROLLBACK steps=1
+COUNT 0
+OK ROLLBACK steps=1
+COUNT 1
+REC id=gone service=social score=5120 status=FAIR age=10 version=1 policy=FAIL

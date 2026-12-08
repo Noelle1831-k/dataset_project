@@ -1,0 +1,15 @@
+ADD id=c1 title=C1 prio=3 est=4 due=10
+ADD id=c2 title=C2 prio=3 est=4 due=100
+ADD id=c3 title=C3 prio=7 est=4 due=400
+ADD id=c4 title=C4 prio=7 est=4 due=40
+FILTER prio_min=3 due_max=100
+MOVE id=c1 to=DOING
+MOVE id=c2 to=DOING
+MOVE id=c3 to=BLOCKED
+FILTER status=DOING prio_min=3 due_max=50
+FILTER status=BLOCKED
+FILTER due_max=0
+LEADERBOARD k=1
+TICK n=41
+FILTER due_max=40
+EXIT

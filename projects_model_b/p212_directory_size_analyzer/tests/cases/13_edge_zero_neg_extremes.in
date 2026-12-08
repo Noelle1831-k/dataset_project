@@ -1,0 +1,11 @@
+REGISTER id=z1 path=/z/1 bytes=0 files=0 tier=cache depth=0 status=active
+REGISTER id=z2 path=/z/2 bytes=0 files=0 tier=cache depth=0 status=active
+REGISTER id=z3 path=/z/3 bytes=7 files=1 tier=cache depth=0 status=active
+REPORT
+INSPECT id=z1
+FILTER min_bytes=0 max_bytes=0 limit=5
+UPDATE id=z1 bytes=0
+REGISTER id=z4 path=/z/4 bytes=-1 files=1 tier=cache depth=0 status=active
+UPDATE id=z1 bytes=5 files=-2
+INSPECT id=z4
+EXIT

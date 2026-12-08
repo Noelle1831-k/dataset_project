@@ -1,0 +1,12 @@
+OK REGISTER C1
+OK REGISTER C2
+PLAN 1 id=C2 score=9504 min=60 cost=2800 mode=BUS
+PLAN 2 id=C1 score=8980 min=55 cost=6000 mode=CAR
+OK UPDATE C2
+ROUTE id=C1 from=ELM to=OAK km=70 min=55 cost=6000 mode=CAR xfers=1 score=8980
+ROUTE id=C2 from=ELM to=OAK km=65 min=60 cost=2800 mode=FERRY xfers=3 score=8864
+PLAN 1 id=C1 score=8980 min=55 cost=6000 mode=CAR
+PLAN 2 id=C2 score=8864 min=60 cost=2800 mode=FERRY
+OK REMOVE C1
+OK ROLLBACK 2
+REPORT count=2 avg_cost=4400 avg_min=57 median_min=57 max_km=70 best=C2

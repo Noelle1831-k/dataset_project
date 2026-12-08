@@ -1,0 +1,14 @@
+OK TASK ADD t01
+ERR EXISTS
+OK TASK ADD t02
+OK TASK REMOVE t02
+RESULT count=1
+ROW t01 Job1 p=3 due=20 done=0 est=60 bp=0 state=OPEN
+OK ROLLBACK 1 history=2
+RESULT count=2
+ROW t01 Job1 p=3 due=20 done=0 est=60 bp=0 state=OPEN
+ROW t02 Job2 p=5 due=3 done=0 est=15 bp=0 state=OPEN
+OK TASK REMOVE t01
+RESULT count=1
+ROW t02 Job2 p=5 due=3 done=0 est=15 bp=0 state=OPEN
+REPORT tasks=1 open=1 done=0 progress_bp=0 priority_mean_x100=500 priority_median=5 habits=0 checks=0 best_streak=0 slots=0 slot_minutes=0

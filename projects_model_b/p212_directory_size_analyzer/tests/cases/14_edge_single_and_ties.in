@@ -1,0 +1,10 @@
+REGISTER id=one path=/solo bytes=123456789 files=42 tier=media depth=5 status=active
+REPORT
+INSPECT id=one
+REGISTER id=tie2 path=/tie/2 bytes=700 files=7 tier=logs depth=0 status=active
+REGISTER id=tie1 path=/tie/1 bytes=700 files=7 tier=logs depth=0 status=active
+REPORT
+FILTER min_bytes=700 limit=2
+FILTER sort=bytes order=asc limit=2
+INSPECT id=tie1
+EXIT

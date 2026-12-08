@@ -1,0 +1,12 @@
+UNKNOWN x=1
+REGISTER id=a duration
+REGISTER id=a id=b duration=100 fps=30 width=16 height=16 bitrate=100 quality=1
+REGISTER id=a foo=1
+REGISTER id= duration=100 fps=30 width=16 height=16 bitrate=100 quality=1
+UPDATE id=a
+QUERY mode=filter limit=0
+STITCH project=p clips=a,b mode=cut overlap=50
+ROLLBACK steps=0
+REGISTER id=a duration=500 fps=24 width=640 height=360 bitrate=1200 quality=500
+INSPECT clip=a
+EXIT

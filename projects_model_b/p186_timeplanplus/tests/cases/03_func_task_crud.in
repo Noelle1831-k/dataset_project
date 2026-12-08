@@ -1,0 +1,10 @@
+TASK mode=add id=t01 title=Job1 priority=3 estimate=60 deadline=20
+TASK mode=add id=t01 title=Job1 priority=3 estimate=60 deadline=20
+TASK mode=add id=t02 title=Job2 priority=5 estimate=15 deadline=3
+TASK mode=remove id=t02
+QUERY state=all sort=id limit=0
+ROLLBACK steps=1
+QUERY state=all sort=id limit=0
+TASK mode=remove id=t01
+QUERY state=all sort=id limit=0
+REPORT

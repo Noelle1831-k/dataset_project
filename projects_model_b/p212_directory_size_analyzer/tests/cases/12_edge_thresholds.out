@@ -1,0 +1,22 @@
+OK REGISTER id=e1 count=1 total=0
+OK REGISTER id=e2 count=2 total=2000000000000
+OK REGISTER id=e3 count=3 total=2000000000500
+OK FILTER count=1 total=500 shown=1
+ROW rank=1 id=e3 path=/e/3 tier=logs bytes=500 files=5 depth=0 status=active
+OK FILTER count=1 total=2000000000000 shown=1
+ROW rank=1 id=e2 path=/e/2 tier=logs bytes=2000000000000 files=100000000 depth=64 status=active
+OK FILTER count=1 total=0 shown=1
+ROW rank=1 id=e1 path=/e/1 tier=logs bytes=0 files=0 depth=0 status=active
+ERR RANGE
+OK FILTER count=2 total=500 shown=2
+ROW rank=1 id=e3 path=/e/3 tier=logs bytes=500 files=5 depth=0 status=active
+ROW rank=2 id=e1 path=/e/1 tier=logs bytes=0 files=0 depth=0 status=active
+OK FILTER count=1 total=2000000000000 shown=1
+ROW rank=1 id=e2 path=/e/2 tier=logs bytes=2000000000000 files=100000000 depth=64 status=active
+OK FILTER count=3 total=2000000000500 shown=3
+ROW rank=1 id=e2 path=/e/2 tier=logs bytes=2000000000000 files=100000000 depth=64 status=active
+ROW rank=2 id=e3 path=/e/3 tier=logs bytes=500 files=5 depth=0 status=active
+ROW rank=3 id=e1 path=/e/1 tier=logs bytes=0 files=0 depth=0 status=active
+ERR RANGE
+ERR RANGE
+ERR RANGE

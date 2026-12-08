@@ -1,0 +1,11 @@
+REGISTER id=x1 path=/z/x1 bytes=10000 files=10 tier=media depth=0 status=active
+REGISTER id=x2 path=/z/x2 bytes=20000 files=20 tier=media depth=0 status=active
+FILTER sort=bytes order=desc limit=2
+UPDATE id=x1 bytes=10000 files=10 depth=0 tier=media status=archived
+FILTER status=archived limit=5
+REPORT
+REMOVE id=x2
+ROLLBACK steps=2
+INSPECT id=x1
+REPORT
+EXIT

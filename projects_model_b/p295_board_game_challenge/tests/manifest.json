@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p295_board_game_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, move, inspect and rank one challenge."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two scenarios with rollback and status query."
+    },
+    {
+      "id": "03_func_init_entities",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_entities.in",
+      "out_file": "cases/03_func_init_entities.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Difficulty variants and duplicate registration."
+    },
+    {
+      "id": "04_func_move_scoring",
+      "tag": "functional",
+      "in_file": "cases/04_func_move_scoring.in",
+      "out_file": "cases/04_func_move_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Weighted scoring and single-step rollback."
+    },
+    {
+      "id": "05_func_completion",
+      "tag": "functional",
+      "in_file": "cases/05_func_completion.in",
+      "out_file": "cases/05_func_completion.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Completion wins and undo reopens the challenge."
+    },
+    {
+      "id": "06_func_failure_energy",
+      "tag": "functional",
+      "in_file": "cases/06_func_failure_energy.in",
+      "out_file": "cases/06_func_failure_energy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Energy exhaustion fails the attempt."
+    },
+    {
+      "id": "07_func_failure_limit",
+      "tag": "functional",
+      "in_file": "cases/07_func_failure_limit.in",
+      "out_file": "cases/07_func_failure_limit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Turn limit failure and restoration."
+    },
+    {
+      "id": "08_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_undo_chain.in",
+      "out_file": "cases/08_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long rollback chain ending in empty history."
+    },
+    {
+      "id": "09_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_filters.in",
+      "out_file": "cases/09_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combined difficulty, status and score filters."
+    },
+    {
+      "id": "10_func_query_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/10_func_query_sort_ties.in",
+      "out_file": "cases/10_func_query_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking and top-K truncation."
+    },
+    {
+      "id": "11_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/11_func_stats_rollup.in",
+      "out_file": "cases/11_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even median, percentile and deterministic best."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and empty registry aggregates."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact target, energy and turn-limit boundaries."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero resources, maximum fields and rejected negatives."
+    },
+    {
+      "id": "15_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_and_ties.in",
+      "out_file": "cases/15_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-row top-K and equal-score ordering."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ignored trailing input after EXIT and guarded QUIT."
+    },
+    {
+      "id": "17_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue_break.in",
+      "out_file": "cases/17_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, failed actions and repeated undos."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, malformed fields and bad bounds."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Missing entities followed by valid recovery flows."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Ninety scenarios, four hundred moves and repeated queries."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved move, undo, score and filter cycles."
+    }
+  ]
+}

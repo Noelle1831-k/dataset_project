@@ -1,0 +1,15 @@
+REGISTER id=c1 path=/c/1 bytes=100 files=1 tier=logs depth=0 status=active
+REGISTER id=c2 path=/c/2 bytes=200 files=2 tier=logs depth=0 status=active
+REGISTER id=c3 path=/c/3 bytes=300 files=3 tier=logs depth=0 status=active
+UPDATE id=c2 bytes=250 files=2
+REMOVE id=c3
+REPORT
+ROLLBACK steps=2
+INSPECT id=c2
+ROLLBACK steps=1
+REPORT
+UPDATE id=c1 bytes=50
+REMOVE id=c2
+ROLLBACK steps=2
+FILTER limit=5
+EXIT

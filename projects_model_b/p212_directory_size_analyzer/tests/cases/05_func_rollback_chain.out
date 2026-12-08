@@ -1,0 +1,22 @@
+OK REGISTER id=c1 count=1 total=100
+OK REGISTER id=c2 count=2 total=300
+OK REGISTER id=c3 count=3 total=600
+OK UPDATE id=c2 bytes=250 files=2 depth=0 tier=logs status=active
+OK REMOVE id=c3 removed=300 count=2 total=350
+OK REPORT count=2 total=350 mean=175 median=175 p90=100 max=250 min=100 outliers=0 tiers=1 pressure=ok
+TIER bytes=350 count=2 name=logs
+TOP rank=1 id=c2 bytes=250
+TOP rank=2 id=c1 bytes=100
+OK ROLLBACK steps=2 undone=UPDATE count=3 total=600 depth=3
+OK INSPECT id=c2 path=/c/2 tier=logs bytes=200 files=2 depth=0 status=active rank=2 of=3 share_bp=3333
+OK ROLLBACK steps=1 undone=REGISTER count=2 total=300 depth=2
+OK REPORT count=2 total=300 mean=150 median=150 p90=100 max=200 min=100 outliers=0 tiers=1 pressure=ok
+TIER bytes=300 count=2 name=logs
+TOP rank=1 id=c2 bytes=200
+TOP rank=2 id=c1 bytes=100
+OK UPDATE id=c1 bytes=50 files=1 depth=0 tier=logs status=active
+OK REMOVE id=c2 removed=200 count=1 total=50
+OK ROLLBACK steps=2 undone=UPDATE count=2 total=300 depth=2
+OK FILTER count=2 total=300 shown=2
+ROW rank=1 id=c2 path=/c/2 tier=logs bytes=200 files=2 depth=0 status=active
+ROW rank=2 id=c1 path=/c/1 tier=logs bytes=100 files=1 depth=0 status=active

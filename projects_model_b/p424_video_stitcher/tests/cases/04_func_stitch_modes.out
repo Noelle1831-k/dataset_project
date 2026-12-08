@@ -1,0 +1,11 @@
+OK REGISTER id=a clips=1
+OK REGISTER id=b clips=2
+OK REGISTER id=c clips=3
+OK STITCH project=cut1 clips=3 total=2500 smooth=4320 mode=cut clamped=0 alerts=LOW_SMOOTHNESS
+OK STITCH project=fade1 clips=3 total=1900 smooth=4440 mode=fade clamped=2 alerts=LOW_SMOOTHNESS
+OK STITCH project=wipe1 clips=3 total=2100 smooth=4400 mode=wipe clamped=2 alerts=LOW_SMOOTHNESS
+PROJECT id=cut1 clips=a,b,c mode=cut total=2500 smooth=4320 overlap=0 clamped=0 alerts=LOW_SMOOTHNESS
+PROJECT id=fade1 clips=a,b,c mode=fade total=1900 smooth=4440 overlap=400 clamped=2 alerts=LOW_SMOOTHNESS
+PROJECT id=wipe1 clips=a,b,c mode=wipe total=2100 smooth=4400 overlap=500 clamped=2 alerts=LOW_SMOOTHNESS
+OK STITCH project=fade1 clips=3 total=2300 smooth=4440 mode=fade clamped=0 alerts=LOW_SMOOTHNESS
+PROJECT id=fade1 clips=c,b,a mode=fade total=2300 smooth=4440 overlap=100 clamped=0 alerts=LOW_SMOOTHNESS

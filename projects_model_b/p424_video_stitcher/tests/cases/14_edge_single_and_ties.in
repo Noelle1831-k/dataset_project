@@ -1,0 +1,10 @@
+REGISTER id=a duration=600 fps=30 width=1280 height=720 bitrate=5000 quality=700
+REGISTER id=b duration=600 fps=30 width=1280 height=720 bitrate=5000 quality=700
+REGISTER id=c duration=600 fps=30 width=1280 height=720 bitrate=5000 quality=700
+QUERY mode=filter min_duration=600 max_duration=600 sort=duration
+STITCH project=single clips=a,b mode=cut overlap=0
+STITCH project=single clips=a,b mode=cut overlap=0
+INSPECT project=single
+QUERY mode=stats scope=clips metric=duration
+QUERY mode=rank metric=total limit=1
+EXIT

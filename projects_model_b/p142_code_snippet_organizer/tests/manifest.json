@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p142_code_snippet_organizer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two registrations, a language filter and a small board."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, update, remove then roll the journal back."
+    },
+    {
+      "id": "03_func_register_batch",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_batch.in",
+      "out_file": "cases/03_func_register_batch.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Batch registration across languages with id ordering."
+    },
+    {
+      "id": "04_func_update_versions",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_versions.in",
+      "out_file": "cases/04_func_update_versions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated updates bump versions and rewrite tags."
+    },
+    {
+      "id": "05_func_remove_tally",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_tally.in",
+      "out_file": "cases/05_func_remove_tally.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal keeps the language tally consistent."
+    },
+    {
+      "id": "06_func_filter_window",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_window.in",
+      "out_file": "cases/06_func_filter_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score window sweeps including inverted and empty limits."
+    },
+    {
+      "id": "07_func_filter_tag_lang",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_tag_lang.in",
+      "out_file": "cases/07_func_filter_tag_lang.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tag and language predicates combined."
+    },
+    {
+      "id": "08_func_sort_tiebreaks",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort_tiebreaks.in",
+      "out_file": "cases/08_func_sort_tiebreaks.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores fall back to ascending id."
+    },
+    {
+      "id": "09_func_leaderboard_topk",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_topk.in",
+      "out_file": "cases/09_func_leaderboard_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K boards before and after a removal."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stacked rollbacks across register, update and remove."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty catalogue queries plus blank-line padding."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact min/max equality and adjacent bound sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, maximum and out-of-range numeric extremes."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single entity and fully tied score groups."
+    },
+    {
+      "id": "15_edge_limit_bounds",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_limit_bounds.in",
+      "out_file": "cases/15_edge_limit_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Limit clamp at 0, 1, 50 and the rejected 51."
+    },
+    {
+      "id": "16_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_early_exits.in",
+      "out_file": "cases/16_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the session before later commands."
+    },
+    {
+      "id": "17_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_loop_continue.in",
+      "out_file": "cases/17_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are skipped while rollbacks drain."
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate keys, junk tokens and bad values then recovery."
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors each followed by a valid command."
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic commands at scale."
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback cycles."
+    }
+  ]
+}

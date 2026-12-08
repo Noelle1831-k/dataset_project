@@ -1,0 +1,16 @@
+OK REGISTER id=solo score=3920 status=FAIR version=1 policy=FAIL
+COUNT 1
+REC id=solo service=one score=3920 status=FAIR age=1 version=1 policy=FAIL
+TOP 1
+RANK rank=1 id=solo score=3920 age=1 status=FAIR
+ERR EXISTS
+OK REGISTER id=zeta score=10000 status=STRONG version=1 policy=OK
+OK REGISTER id=alpha score=10000 status=STRONG version=1 policy=OK
+TOP 3
+RANK rank=1 id=alpha score=10000 age=10 status=STRONG
+RANK rank=2 id=zeta score=10000 age=20 status=STRONG
+RANK rank=3 id=solo score=3920 age=1 status=FAIR
+OK ROLLBACK steps=1
+TOP 2
+RANK rank=1 id=zeta score=10000 age=20 status=STRONG
+RANK rank=2 id=solo score=3920 age=1 status=FAIR

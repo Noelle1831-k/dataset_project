@@ -1,0 +1,11 @@
+REGISTER id=a duration=1000 fps=30 width=1280 height=720 bitrate=5000 quality=700
+
+BROKEN
+INSPECT clip=a
+UPDATE id=missing duration=10
+QUERY mode=filter min_duration=999
+STITCH project=p clips=a,a mode=cut overlap=0
+STITCH project=p clips=a,b mode=cut overlap=0
+INSPECT history
+QUIT
+REGISTER id=late duration=100 fps=1 width=16 height=16 bitrate=1 quality=1

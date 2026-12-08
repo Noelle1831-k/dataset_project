@@ -1,0 +1,12 @@
+OK REGISTER id=a clips=1
+OK REGISTER id=b clips=2
+ERR EXISTS
+ERR NOT_FOUND
+OK STITCH project=p clips=2 total=1100 smooth=4568 mode=cut clamped=0 alerts=LOW_SMOOTHNESS
+ERR IN_USE
+ERR NOT_FOUND
+ERR RANGE
+OK UPDATE id=a projects=1
+PROJECT id=p clips=a,b mode=cut total=1300 smooth=4568 overlap=0 clamped=0 alerts=LOW_SMOOTHNESS
+OK QUERY mode=rank metric=smooth count=1
+RANK rank=1 project=p value=4568

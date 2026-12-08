@@ -1,0 +1,10 @@
+REGISTER id=min duration=100 fps=1 width=16 height=16 bitrate=100 quality=0
+REGISTER id=max duration=600000 fps=240 width=7680 height=4320 bitrate=200000 quality=1000
+REGISTER id=x duration=-1 fps=30 width=1920 height=1080 bitrate=8000 quality=800
+REGISTER id=y duration=600001 fps=0 width=0 height=1080 bitrate=8000 quality=800
+REGISTER id=z duration=100 fps=30 width=1920 height=1080 bitrate=8000 quality=1001
+QUERY mode=filter sort=quality order=desc
+QUERY mode=stats scope=clips metric=duration
+STITCH project=p clips=min,max mode=wipe overlap=0
+INSPECT project=p
+EXIT

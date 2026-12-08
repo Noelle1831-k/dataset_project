@@ -1,0 +1,11 @@
+OK REGISTER id=min clips=1
+OK REGISTER id=max clips=2
+ERR ARG
+ERR ARG
+ERR ARG
+OK QUERY mode=filter count=2
+CLIP id=max duration=600000 fps=240 res=7680x4320 bitrate=200000 quality=1000
+CLIP id=min duration=100 fps=1 res=16x16 bitrate=100 quality=0
+OK QUERY mode=stats scope=clips metric=duration count=2 mean=300050 median=300050 p90=100 outliers=0
+OK STITCH project=p clips=2 total=600100 smooth=0 mode=wipe clamped=0 alerts=LONG_FORM|LOW_SMOOTHNESS
+PROJECT id=p clips=min,max mode=wipe total=600100 smooth=0 overlap=0 clamped=0 alerts=LONG_FORM|LOW_SMOOTHNESS

@@ -1,0 +1,12 @@
+REGISTER id=f1 path=/a/f1 bytes=100 files=1 tier=logs depth=1 status=active
+REGISTER id=f2 path=/a/f2 bytes=200 files=2 tier=media depth=2 status=archived
+REGISTER id=f3 path=/a/f3 bytes=300 files=3 tier=logs depth=2 status=active
+REGISTER id=f4 path=/a/f4 bytes=0 files=0 tier=cache depth=0 status=active
+REGISTER id=f5 path=/a/f5 bytes=1000 files=10 tier=media depth=3 status=active
+REGISTER id=f6 path=/a/f6 bytes=700 files=7 tier=logs depth=1 status=archived
+FILTER tier=logs min_bytes=150 limit=10
+FILTER min_bytes=100 max_bytes=300 order=asc limit=10
+FILTER status=archived sort=files limit=5
+FILTER depth=2 limit=50
+FILTER tier=media max_bytes=100 limit=5
+EXIT

@@ -1,0 +1,13 @@
+OK REGISTER id=a1 count=1 total=1000
+OK REGISTER id=a2 count=2 total=4000
+OK FILTER count=2 total=4000 shown=2
+ROW rank=1 id=a1 path=/srv/a1 tier=cache bytes=1000 files=10 depth=1 status=active
+ROW rank=2 id=a2 path=/srv/a2 tier=docs bytes=3000 files=30 depth=2 status=archived
+OK UPDATE id=a1 bytes=1500 files=15 depth=1 tier=cache status=active
+OK REMOVE id=a2 removed=3000 count=1 total=1500
+OK ROLLBACK steps=1 undone=REMOVE count=2 total=4500 depth=3
+OK REPORT count=2 total=4500 mean=2250 median=2250 p90=1500 max=3000 min=1500 outliers=0 tiers=2 pressure=ok
+TIER bytes=3000 count=1 name=docs
+TIER bytes=1500 count=1 name=cache
+TOP rank=1 id=a2 bytes=3000
+TOP rank=2 id=a1 bytes=1500
