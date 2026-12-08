@@ -1,0 +1,11 @@
+OK REGISTER id=one rev=1 len=1300
+OK REGISTER id=two rev=2 len=4950
+OK REGISTER id=three rev=3 len=200
+OK REMOVE id=two rev=4
+ERR NOT_FOUND
+OK FILTER total=2 shown=2
+CLIP id=one source=s1 start=0 end=1300 len=1300 priority=1 score=4000
+CLIP id=three source=s1 start=2000 end=2200 len=200 priority=3 score=8000
+OK REPORT count=2 total_len=1500 mean_len=750 median_len=750 p90_len=200 min_len=200 max_len=1300 avg_score=6000 long_clips=0
+OK REGISTER id=two rev=5 len=10
+OK REPORT count=3 total_len=1510 mean_len=503 median_len=200 p90_len=200 min_len=10 max_len=1300 avg_score=4003 long_clips=0

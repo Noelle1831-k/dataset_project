@@ -1,0 +1,30 @@
+OK REGISTER id=loop0 rev=1 len=100
+OK REGISTER id=loop1 rev=2 len=101
+OK REGISTER id=loop2 rev=3 len=102
+OK REGISTER id=loop3 rev=4 len=103
+OK REGISTER id=loop4 rev=5 len=104
+OK REGISTER id=loop5 rev=6 len=105
+OK REGISTER id=loop6 rev=7 len=106
+OK REGISTER id=loop7 rev=8 len=107
+OK UPDATE id=loop0 rev=9 len=2000
+OK UPDATE id=loop1 rev=10 len=2001
+OK UPDATE id=loop2 rev=11 len=2002
+OK UPDATE id=loop3 rev=12 len=2003
+OK UPDATE id=loop4 rev=13 len=2004
+OK UPDATE id=loop5 rev=14 len=2005
+OK UPDATE id=loop6 rev=15 len=2006
+OK UPDATE id=loop7 rev=16 len=2007
+OK REMOVE id=loop3 rev=17
+ERR NOT_FOUND
+OK FILTER total=7 shown=4
+CLIP id=loop0 source=cam start=0 end=2000 len=2000 priority=2 score=9000
+CLIP id=loop1 source=cam start=0 end=2001 len=2001 priority=3 score=8999
+CLIP id=loop2 source=cam start=0 end=2002 len=2002 priority=4 score=8998
+CLIP id=loop4 source=cam start=0 end=2004 len=2004 priority=1 score=8996
+OK REPORT count=7 total_len=14025 mean_len=2003 median_len=2004 p90_len=2006 min_len=2000 max_len=2007 avg_score=8996 long_clips=0
+ERR UNKNOWN
+OK REPORT count=7 total_len=14025 mean_len=2003 median_len=2004 p90_len=2006 min_len=2000 max_len=2007 avg_score=8996 long_clips=0
+OK ROLLBACK rev=2 count=2
+OK FILTER total=2 shown=2
+CLIP id=loop1 source=cam start=10 end=111 len=101 priority=1 score=1000
+CLIP id=loop0 source=cam start=0 end=100 len=100 priority=0 score=0

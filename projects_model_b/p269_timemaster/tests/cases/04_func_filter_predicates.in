@@ -1,0 +1,13 @@
+INIT budget=500
+ADD id=P1 duration=20 priority=3 deadline=200
+ADD id=A1 duration=30 priority=7 deadline=100
+PROGRESS id=A1 delta=10
+ADD id=D1 duration=20 priority=9 deadline=50
+PROGRESS id=D1 delta=20
+FILTER status=pending
+FILTER status=active
+FILTER status=done
+FILTER min_priority=7
+FILTER status=pending min_priority=5
+REPORT
+EXIT

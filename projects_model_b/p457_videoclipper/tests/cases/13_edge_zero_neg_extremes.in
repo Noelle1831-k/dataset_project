@@ -1,0 +1,19 @@
+REGISTER zero src 0 0 1 1
+REGISTER negstart src -5 10 1 1
+REGISTER negend src 0 -1 1 1
+REGISTER pri_neg src 0 5 -1 0
+REGISTER score_neg src 0 5 1 -1
+REGISTER pri_hi src 0 5 10 0
+REGISTER score_hi src 0 5 1 10001
+REGISTER ok0 src 0 5 0 0
+REGISTER big src 0 86400000 1 1
+REGISTER huge src 0 999999999 1 1
+FILTER src -1 10 len asc 5
+FILTER src 10 -1 len asc 5
+FILTER src 10 5 len asc 5
+FILTER src 0 10 bogus asc 5
+FILTER src 0 10 len up 5
+FILTER src 0 10 len asc 0
+ROLLBACK -1
+ROLLBACK 99
+REPORT

@@ -1,0 +1,20 @@
+OK REGISTERED core 1200
+OK REGISTERED io 340
+OK REGISTERED db 760
+OK REGISTERED api 980
+OK DEPEND core io 1
+OK DEPEND core db 2
+OK DEPEND api core 3
+OK ANALYZE nodes=4 edges=3 cycles=0 roots=1 leaves=2 density=2500
+EDGE api>core
+EDGE core>db
+EDGE core>io
+OK INSPECT core loc=1200 out=2 in=1 deps=db,io
+OK IMPACT db dependents=2 direct=1 fanout=0
+DEPENDENTS api,core
+OK METRICS nodes=4 loc_total=3280 mean=82000 median=980 p90=1200 outliers=0
+LOC_RANGE min=340 max=1200 spread=860
+OK LEADERBOARD 3
+1 core in=1 out=2 loc=1200
+2 db in=1 out=0 loc=760
+3 io in=1 out=0 loc=340

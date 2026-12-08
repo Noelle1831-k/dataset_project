@@ -1,0 +1,15 @@
+OK INIT budget=100
+OK ADD id=A
+OK ADD id=B
+ERR CAPACITY
+OK PROGRESS id=A progress=40 status=active
+ERR CAPACITY
+OK PROGRESS id=A progress=60 status=done
+ERR DONE
+OK PROGRESS id=B progress=1 status=active
+OK ROLLBACK steps=1
+ERR CAPACITY
+OK REPORT tasks=2 pending=1 active=0 done=1
+STAT planned=100 used=60 remaining=40 utilization_bp=6000
+SCORE avg=6000 median=6000 p90=6000 max=6000 priority_median=5
+BYE

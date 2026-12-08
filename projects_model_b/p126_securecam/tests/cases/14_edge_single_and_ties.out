@@ -1,0 +1,18 @@
+OK REGISTER id=solo zone=only priority=1
+OK EVENT id=solo severity=2 kind=ACCESS risk=6 alerts=0
+MATCH count=1
+CAM id=solo zone=only status=ONLINE priority=1 risk=6 events=1 alerts=0
+OK REGISTER id=tie-a zone=z priority=1
+OK REGISTER id=tie-b zone=z priority=1
+OK EVENT id=tie-a severity=2 kind=ACCESS risk=6 alerts=0
+OK EVENT id=tie-b severity=2 kind=ACCESS risk=6 alerts=0
+MATCH count=2
+CAM id=solo zone=only status=ONLINE priority=1 risk=6 events=1 alerts=0
+CAM id=tie-a zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+MATCH count=2
+CAM id=solo zone=only status=ONLINE priority=1 risk=6 events=1 alerts=0
+CAM id=tie-a zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+MATCH count=2
+CAM id=solo zone=only status=ONLINE priority=1 risk=6 events=1 alerts=0
+CAM id=tie-a zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+REPORT cameras=3 online=3 offline=0 tampered=0 events=3 alerts=0 meanrisk=6 medianrisk=6 p90risk=6 highrisk=0

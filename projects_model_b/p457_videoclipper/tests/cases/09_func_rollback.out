@@ -1,0 +1,13 @@
+OK REGISTER id=a rev=1 len=1000
+OK REGISTER id=b rev=2 len=2000
+OK UPDATE id=a rev=3 len=700
+OK REMOVE id=b rev=4
+OK ROLLBACK rev=2 count=2
+OK INSPECT id=b source=cam start=0 end=2000 len=2000 priority=2 score=2000 rev=2
+OK INSPECT id=a source=cam start=0 end=1000 len=1000 priority=1 score=1000 rev=2
+ERR RANGE
+OK ROLLBACK rev=1 count=1
+OK REPORT count=1 total_len=1000 mean_len=1000 median_len=1000 p90_len=1000 min_len=1000 max_len=1000 avg_score=1000 long_clips=0
+OK REGISTER id=c rev=2 len=100
+OK ROLLBACK rev=0 count=0
+OK FILTER total=0 shown=0

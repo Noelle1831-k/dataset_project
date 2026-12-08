@@ -1,0 +1,20 @@
+OK INIT budget=500
+OK ADD id=P1
+OK ADD id=A1
+OK PROGRESS id=A1 progress=10 status=active
+OK ADD id=D1
+OK PROGRESS id=D1 progress=20 status=done
+OK FILTER count=1 shown=1
+TASK id=P1 name=task status=pending priority=3 duration=20 progress=0 deadline=200 score=3000
+OK FILTER count=1 shown=1
+TASK id=A1 name=task status=active priority=7 duration=30 progress=10 deadline=100 score=7333
+OK FILTER count=1 shown=1
+TASK id=D1 name=task status=done priority=9 duration=20 progress=20 deadline=50 score=10000
+OK FILTER count=2 shown=2
+TASK id=D1 name=task status=done priority=9 duration=20 progress=20 deadline=50 score=10000
+TASK id=A1 name=task status=active priority=7 duration=30 progress=10 deadline=100 score=7333
+OK FILTER count=0 shown=0
+OK REPORT tasks=3 pending=1 active=1 done=1
+STAT planned=70 used=30 remaining=470 utilization_bp=600
+SCORE avg=6777 median=7333 p90=7333 max=10000 priority_median=7
+BYE

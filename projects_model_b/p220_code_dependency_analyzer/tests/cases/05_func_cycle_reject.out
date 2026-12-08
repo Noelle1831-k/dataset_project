@@ -1,0 +1,23 @@
+OK REGISTERED a 10
+OK REGISTERED b 20
+OK REGISTERED c 30
+OK REGISTERED d 40
+OK DEPEND a b 1
+OK DEPEND b c 2
+OK DEPEND c d 3
+ERR CYCLE DEPEND d a
+ERR CYCLE DEPEND c a
+OK DEPEND a c 4
+ERR EDGE DEPEND b b
+ERR CYCLE DEPEND d c
+OK INSPECT a loc=10 out=2 in=0 deps=b,c
+OK LEADERBOARD 4
+1 c in=2 out=1 loc=30
+2 d in=1 out=0 loc=40
+3 b in=1 out=1 loc=20
+4 a in=0 out=2 loc=10
+OK ROLLBACK 1 4 3
+OK ANALYZE nodes=4 edges=3 cycles=0 roots=1 leaves=1 density=2500
+EDGE a>b
+EDGE b>c
+EDGE c>d

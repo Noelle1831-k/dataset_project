@@ -1,0 +1,16 @@
+OK REGISTER id=x1 zone=dock priority=3
+OK REGISTER id=x2 zone=dock priority=1
+OK EVENT id=x1 severity=5 kind=TAMPER risk=31 alerts=0
+OK REMOVE id=x1
+OK REGISTER id=x1 zone=dock priority=2
+OK EVENT id=x1 severity=2 kind=ACCESS risk=9 alerts=0
+OK UPDATE id=x2 status=OFFLINE priority=4 risk=49
+OK ROLLBACK steps=2 remaining=5
+MATCH count=2
+CAM id=x1 zone=dock status=ONLINE priority=2 risk=3 events=0 alerts=0
+CAM id=x2 zone=dock status=ONLINE priority=1 risk=0 events=0 alerts=0
+OK ROLLBACK steps=2 remaining=3
+MATCH count=2
+CAM id=x1 zone=dock status=ONLINE priority=3 risk=31 events=1 alerts=0
+CAM id=x2 zone=dock status=ONLINE priority=1 risk=0 events=0 alerts=0
+REPORT cameras=2 online=2 offline=0 tampered=0 events=1 alerts=0 meanrisk=15 medianrisk=15 p90risk=31 highrisk=0

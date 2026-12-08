@@ -1,0 +1,21 @@
+OK REGISTERED dup 10
+ERR DUP REGISTER dup
+ERR NOENT REMOVE missing
+ERR NOENT DEPEND dup missing
+ERR NOENT DEPEND missing dup
+OK REGISTERED other 30
+ERR EDGE DEPEND dup dup
+OK DEPEND dup other 1
+ERR EDGE DEPEND dup other
+ERR CYCLE DEPEND other dup
+ERR NOENT UNDEPEND other dup
+ERR NOENT UNDEPEND other dup
+OK INSPECT dup loc=10 out=1 in=0 deps=other
+OK ANALYZE nodes=2 edges=1 cycles=0 roots=1 leaves=1 density=5000
+EDGE dup>other
+OK ROLLBACK 1 2 0
+OK ROLLBACK 1 1 0
+OK ANALYZE nodes=1 edges=0 cycles=0 roots=1 leaves=1 density=0
+ERR DUP REGISTER dup
+OK LEADERBOARD 2
+1 dup in=0 out=0 loc=10

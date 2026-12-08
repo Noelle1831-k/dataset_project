@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p302_duplicate_file_finder",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Index duplicate pair and inspect both reports."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Break a duplicate group, then restore through rollback."
+    },
+    {
+      "id": "03_func_index_update_filter",
+      "tag": "functional",
+      "in_file": "cases/03_func_index_update_filter.in",
+      "out_file": "cases/03_func_index_update_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Index paths, update fields, and filter views."
+    },
+    {
+      "id": "04_func_report_sorting",
+      "tag": "functional",
+      "in_file": "cases/04_func_report_sorting.in",
+      "out_file": "cases/04_func_report_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise reclaim, size, hash and keep ordering."
+    },
+    {
+      "id": "05_func_remove_groups",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_groups.in",
+      "out_file": "cases/05_func_remove_groups.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove members and observe group extinction."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undo a multi-step update/remove chain."
+    },
+    {
+      "id": "07_func_stats",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats.in",
+      "out_file": "cases/07_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Compute median, p90, outlier and rate rollups."
+    },
+    {
+      "id": "08_func_filter_branches",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_branches.in",
+      "out_file": "cases/08_func_filter_branches.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every filter predicate and bounded viewport."
+    },
+    {
+      "id": "09_func_group_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_group_ties.in",
+      "out_file": "cases/09_func_group_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie-break equal reclaim groups and top-K slicing."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Move a file between groups, remove, rollback, and summarize."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty-state reports and zero/empty rollback behavior."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive size thresholds, zero-byte files and limit bounds."
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Maximum sizes, rejects, and inverted ranges after recovery."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single records, equal names, path tie-breaks and removal."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and EXIT short-circuit trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating guards, updates, removals and QUIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax and argument failures followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing, empty and range errors then recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic mixed operations at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn."
+    }
+  ]
+}

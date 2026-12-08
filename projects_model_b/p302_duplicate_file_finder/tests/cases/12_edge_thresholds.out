@@ -1,0 +1,21 @@
+OK INDEX id=E1 active=1
+OK INDEX id=E2 active=2
+OK INDEX id=E3 active=3
+FILTER matched=2 shown=2
+FILE id=E1 name=z1 size=0 hash=aaaaaaaa path=/z/1
+FILE id=E2 name=z2 size=0 hash=aaaaaaaa path=/z/2
+FILTER matched=3 shown=3
+FILE id=E3 name=one size=1 hash=bbbbbbbb path=/z/3
+FILE id=E1 name=z1 size=0 hash=aaaaaaaa path=/z/1
+FILE id=E2 name=z2 size=0 hash=aaaaaaaa path=/z/2
+FILTER matched=3 shown=1
+FILE id=E3 name=one size=1 hash=bbbbbbbb path=/z/3
+REPORT groups=1 duplicates=1 reclaim=0
+GROUP size=0 hash=aaaaaaaa count=2 reclaim=0 keep=E1
+FILE id=E1 name=z1 path=/z/1
+FILE id=E2 name=z2 path=/z/2
+REPORT groups=1 duplicates=1 reclaim=0
+GROUP size=0 hash=aaaaaaaa count=2 reclaim=0 keep=E1
+FILE id=E1 name=z1 path=/z/1
+FILE id=E2 name=z2 path=/z/2
+BYE active=3 history=3

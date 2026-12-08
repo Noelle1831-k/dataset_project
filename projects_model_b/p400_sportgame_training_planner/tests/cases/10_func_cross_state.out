@@ -1,0 +1,15 @@
+OK INIT athlete=x sport=RUN equipment=BASIC
+OK INIT athlete=y sport=SWIM equipment=ADVANCED
+OK PLAN id=P0001 athlete=x goal=ENDURANCE sets=4 reps=14 target=320
+OK PLAN id=P0002 athlete=y goal=SPEED sets=6 reps=12 target=175
+OK COMPLETE athlete=x session=P0001 score=286 total=286 fatigue=6
+OK COMPLETE athlete=y session=P0002 score=131 total=131 fatigue=4
+OK PLAN id=P0003 athlete=x goal=STRENGTH sets=6 reps=8 target=367
+OK COMPLETE athlete=x session=P0003 score=360 total=646 fatigue=13
+OK ROLLBACK athlete=x restored=1 total=286 fatigue=6
+OK REPORT athlete=x sport=RUN sessions=1 total=286 avg=286 best=286 median=286 fatigue=6 band=STEADY
+OK COMPLETE athlete=x session=P0003 score=305 total=591 fatigue=12
+OK LEADERBOARD count=2
+#1 athlete=x sport=RUN total=591 sessions=2
+#2 athlete=y sport=SWIM total=131 sessions=1
+OK INSPECT session=P0003 athlete=x goal=STRENGTH status=COMPLETED score=305

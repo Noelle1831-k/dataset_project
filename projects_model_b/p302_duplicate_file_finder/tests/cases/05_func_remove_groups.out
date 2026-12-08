@@ -1,0 +1,11 @@
+OK INDEX id=R1 active=1
+OK INDEX id=R2 active=2
+OK INDEX id=R3 active=3
+OK REMOVE id=R2 active=2
+REPORT groups=1 duplicates=1 reclaim=20
+GROUP size=20 hash=abcdabcd count=2 reclaim=20 keep=R1
+FILE id=R1 name=r1.txt path=/r1
+FILE id=R3 name=r3.txt path=/r3
+OK REMOVE id=R1 active=1
+REPORT groups=0 duplicates=0 reclaim=0
+BYE active=1 history=5

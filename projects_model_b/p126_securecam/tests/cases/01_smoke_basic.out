@@ -1,0 +1,10 @@
+OK REGISTER id=cam-alpha zone=north priority=2
+OK REGISTER id=cam-beta zone=south priority=4
+MATCH count=2
+CAM id=cam-beta zone=south status=ONLINE priority=4 risk=9 events=0 alerts=0
+CAM id=cam-alpha zone=north status=ONLINE priority=2 risk=3 events=0 alerts=0
+REPORT cameras=2 online=2 offline=0 tampered=0 events=0 alerts=0 meanrisk=6 medianrisk=6 p90risk=9 highrisk=0
+OK EVENT id=cam-alpha severity=3 kind=TAMPER risk=18 alerts=0
+MATCH count=2
+CAM id=cam-alpha zone=north status=ONLINE priority=2 risk=18 events=1 alerts=0
+CAM id=cam-beta zone=south status=ONLINE priority=4 risk=9 events=0 alerts=0

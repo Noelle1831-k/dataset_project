@@ -1,0 +1,17 @@
+BADCOMMAND
+REGISTER id=Q
+REGISTER id=Q name=N speed=fast flow=1 occ=1
+REGISTER id=Q name=N speed=300 flow=1 occ=1
+REGISTER id=Q name=N speed=1 flow=1 occ=1 extra=2
+UPDATE id=Q speed=1 flow=1 occ=1
+REMOVE id=Q
+REPORT id=Q
+FILTER min_speed=80 max_speed=20
+FILTER status=UNKNOWN
+FILTER limit=0
+LEADERBOARD top=0
+ROLLBACK
+ROLLBACK steps=01
+REGISTER id=Q name=Recovered speed=100 flow=100 occ=100
+REPORT id=Q
+EXIT

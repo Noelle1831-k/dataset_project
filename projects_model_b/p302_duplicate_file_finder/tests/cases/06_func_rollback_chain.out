@@ -1,0 +1,13 @@
+OK INDEX id=K1 active=1
+OK INDEX id=K2 active=2
+OK UPDATE id=K1 active=2
+OK REMOVE id=K2 active=1
+REPORT groups=0 duplicates=0 reclaim=0
+OK ROLLBACK applied=2 active=2 history=2
+REPORT groups=1 duplicates=1 reclaim=10
+GROUP size=10 hash=cafecafe count=2 reclaim=10 keep=K1
+FILE id=K1 name=k1.txt path=/k/k1.txt
+FILE id=K2 name=k2.txt path=/k/k2.txt
+OK ROLLBACK applied=2 active=0 history=0
+REPORT groups=0 duplicates=0 reclaim=0
+BYE active=0 history=0

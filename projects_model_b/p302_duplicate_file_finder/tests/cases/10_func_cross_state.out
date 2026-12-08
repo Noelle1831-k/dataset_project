@@ -1,0 +1,17 @@
+OK INDEX id=X1 active=1
+OK INDEX id=X2 active=2
+OK INDEX id=X3 active=3
+OK UPDATE id=X3 active=3
+REPORT groups=1 duplicates=2 reclaim=16
+GROUP size=8 hash=01010101 count=3 reclaim=16 keep=X1
+FILE id=X1 name=x1.dat path=/x/1
+FILE id=X2 name=x2.dat path=/x/2
+FILE id=X3 name=x3.dat path=/x/3
+OK REMOVE id=X1 active=2
+REPORT groups=1 duplicates=1 reclaim=8
+GROUP size=8 hash=01010101 count=2 reclaim=8 keep=X2
+FILE id=X2 name=x2.dat path=/x/2
+FILE id=X3 name=x3.dat path=/x/3
+OK ROLLBACK applied=1 active=3 history=4
+STATS files=3 groups=1 duplicates=2 reclaim=16 mean_size=8 median_size=8 p90_size=8 outliers=0 dup_rate_bp=6666
+BYE active=3 history=4

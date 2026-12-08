@@ -1,0 +1,11 @@
+REGISTER gate-01 lobby 3
+UPDATE gate-01 OFFLINE 4
+EVENT gate-01 4 ACCESS
+REGISTER door-02 lobby 2
+EVENT door-02 5 TAMPER
+EVENT gate-01 3 TAMPER
+FILTER zone=lobby sort=risk top=3
+REPORT
+ROLLBACK 2
+FILTER sort=id top=10
+QUIT

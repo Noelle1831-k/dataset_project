@@ -1,0 +1,14 @@
+OK REGISTER id=gate-01 zone=lobby priority=3
+OK UPDATE id=gate-01 status=OFFLINE priority=4 risk=49
+OK EVENT id=gate-01 severity=4 kind=ACCESS risk=61 alerts=0
+OK REGISTER id=door-02 zone=lobby priority=2
+OK EVENT id=door-02 severity=5 kind=TAMPER risk=28 alerts=0
+OK EVENT id=gate-01 severity=3 kind=TAMPER risk=76 alerts=0
+MATCH count=2
+CAM id=gate-01 zone=lobby status=OFFLINE priority=4 risk=76 events=2 alerts=0
+CAM id=door-02 zone=lobby status=ONLINE priority=2 risk=28 events=1 alerts=0
+REPORT cameras=2 online=1 offline=1 tampered=0 events=3 alerts=0 meanrisk=52 medianrisk=52 p90risk=76 highrisk=0
+OK ROLLBACK steps=2 remaining=4
+MATCH count=2
+CAM id=door-02 zone=lobby status=ONLINE priority=2 risk=3 events=0 alerts=0
+CAM id=gate-01 zone=lobby status=OFFLINE priority=4 risk=61 events=1 alerts=0

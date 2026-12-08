@@ -1,0 +1,18 @@
+OK REGISTER id=ok zone=z priority=2
+ERR DUPLICATE
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR RANGE
+ERR BAD_RANGE
+ERR BAD_RANGE
+ERR BAD_STATUS
+OK EVENT id=ok severity=3 kind=TAMPER risk=18 alerts=0
+OK UPDATE id=ok status=TAMPERED priority=4 risk=144
+MATCH count=1
+CAM id=ok zone=z status=TAMPERED priority=4 risk=144 events=1 alerts=0
+REPORT cameras=1 online=0 offline=0 tampered=1 events=1 alerts=0 meanrisk=144 medianrisk=144 p90risk=144 highrisk=1
+OK ROLLBACK steps=2 remaining=1
+MATCH count=1
+CAM id=ok zone=z status=ONLINE priority=2 risk=3 events=0 alerts=0
+REPORT cameras=1 online=1 offline=0 tampered=0 events=0 alerts=0 meanrisk=3 medianrisk=3 p90risk=3 highrisk=0

@@ -1,0 +1,22 @@
+OK REGISTER id=f-a zone=north priority=1
+OK REGISTER id=f-b zone=south priority=2
+OK REGISTER id=f-c zone=north priority=3
+OK REGISTER id=f-d zone=north priority=4
+OK EVENT id=f-a severity=3 kind=TAMPER risk=15 alerts=0
+OK EVENT id=f-b severity=2 kind=ACCESS risk=9 alerts=0
+OK EVENT id=f-c severity=5 kind=NETWORK risk=16 alerts=0
+OK EVENT id=f-d severity=5 kind=TAMPER risk=34 alerts=0
+OK UPDATE id=f-c status=OFFLINE priority=3 risk=56
+MATCH count=3
+CAM id=f-c zone=north status=OFFLINE priority=3 risk=56 events=1 alerts=0
+CAM id=f-d zone=north status=ONLINE priority=4 risk=34 events=1 alerts=0
+CAM id=f-a zone=north status=ONLINE priority=1 risk=15 events=1 alerts=0
+MATCH count=3
+CAM id=f-a zone=north status=ONLINE priority=1 risk=15 events=1 alerts=0
+CAM id=f-b zone=south status=ONLINE priority=2 risk=9 events=1 alerts=0
+CAM id=f-d zone=north status=ONLINE priority=4 risk=34 events=1 alerts=0
+MATCH count=2
+CAM id=f-c zone=north status=OFFLINE priority=3 risk=56 events=1 alerts=0
+CAM id=f-d zone=north status=ONLINE priority=4 risk=34 events=1 alerts=0
+MATCH count=0
+REPORT cameras=4 online=3 offline=1 tampered=0 events=4 alerts=0 meanrisk=28 medianrisk=24 p90risk=56 highrisk=0

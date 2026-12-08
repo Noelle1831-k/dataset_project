@@ -1,0 +1,17 @@
+INIT budget=1
+ADD id=Z duration=1 priority=9 deadline=0 name=x
+ADD id=Y duration=0 priority=1
+ADD id=1bad duration=1 priority=1
+ADD id=TOOLONGIDENTIFIER duration=1 priority=1
+PROGRESS id=Z delta=600
+PROGRESS id=Z delta=1
+PROGRESS id=Z delta=-1
+INIT budget=0
+INIT budget=10000
+ADD id=N duration=600 priority=9 deadline=10000
+ADD id=M duration=600 priority=1
+PROGRESS id=N delta=600
+FILTER min_priority=-1
+FILTER min_priority=9 top=1000
+REPORT
+EXIT

@@ -1,0 +1,16 @@
+REGISTER id=1601 title=Base priority=2 duration=30 window=600-700 category=WORK
+REGISTER id=1601 title=Dup priority=3 duration=10 window=600-700 category=WORK
+REMOVE id=1699
+UPDATE id=1699 priority=5
+REGISTER id=1602 title=NoRoom priority=4 duration=80 window=600-610 category=LEARN
+REGISTER id=1603 title=BadCat priority=1 duration=10 window=600-700 category=SPORT
+REGISTER id=1604 title=BadState priority=1 duration=10 window=600-700 category=WORK status=PAUSED
+ROLLBACK steps=9
+UPDATE id=1601 duration=200
+ROLLBACK steps=1
+FILTER
+UPDATE id=1601 status=DONE
+REMOVE id=1601
+ROLLBACK steps=3
+FILTER
+EXIT

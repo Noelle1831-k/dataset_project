@@ -1,0 +1,19 @@
+INIT budget=100
+ADD id=A duration=50 priority=5
+ADD id=A duration=10 priority=1
+ADD id=B duration=51 priority=9
+PROGRESS id=MISSING delta=2
+PROGRESS id=A delta=0
+ADD id=C duration=10 priority=4
+REMOVE id=C
+ADD id=C duration=10 priority=4
+ADD id=D duration=20 priority=7
+PROGRESS id=D delta=1
+REMOVE id=D
+REMOVE id=NOPE
+ROLLBACK steps=200
+REPORT
+FILTER top=2
+ROLLBACK steps=1
+REPORT
+EXIT

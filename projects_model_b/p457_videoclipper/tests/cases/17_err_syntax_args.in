@@ -1,0 +1,21 @@
+REGISTER
+REGISTER onlyfive src 0 1 1
+UPDATE a 0 1 1
+REMOVE
+ROLLBACK
+FILTER * 0 1 len asc
+INSPECT
+REPORT extra
+REGISTER !bad src 0 1 1 1
+REGISTER a !bad 0 1 1 1
+REGISTER a src 0 1 one 1
+UPDATE a zero 1 1 1
+FILTER * zero 1 len asc 3
+FILTER * 0 1 bogus asc 3
+FILTER * 0 1 len bad 3
+FILTER * 0 1 len asc zero
+NOPE
+REGISTER recover src 0 4000 2 5000
+UPDATE recover 100 500 3 7000
+FILTER * 0 999999 score desc 3
+REPORT

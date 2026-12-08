@@ -1,0 +1,15 @@
+REGISTER f-a north 1
+REGISTER f-b south 2
+REGISTER f-c north 3
+REGISTER f-d north 4
+EVENT f-a 3 TAMPER
+EVENT f-b 2 ACCESS
+EVENT f-c 5 NETWORK
+EVENT f-d 5 TAMPER
+UPDATE f-c OFFLINE 3
+FILTER zone=north minrisk=15 sort=risk top=5
+FILTER status=online sort=id top=10
+FILTER minrisk=34 sort=events top=2
+FILTER zone=* status=* minrisk=100 top=3
+REPORT
+EXIT

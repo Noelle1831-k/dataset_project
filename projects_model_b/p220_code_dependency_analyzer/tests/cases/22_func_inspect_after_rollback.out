@@ -1,0 +1,16 @@
+OK REGISTERED one 11
+OK REGISTERED two 22
+OK DEPEND one two 1
+OK INSPECT one loc=11 out=1 in=0 deps=two
+OK REGISTERED three 33
+OK DEPEND three one 2
+OK INSPECT three loc=33 out=1 in=0 deps=one
+OK ROLLBACK 1 3 1
+OK INSPECT one loc=11 out=1 in=0 deps=two
+OK ROLLBACK 1 2 1
+OK INSPECT one loc=11 out=1 in=0 deps=two
+OK REMOVE one 1 1
+OK INSPECT two loc=22 out=0 in=0 deps=-
+OK ROLLBACK 1 2 1
+OK ANALYZE nodes=2 edges=1 cycles=0 roots=1 leaves=1 density=5000
+EDGE one>two

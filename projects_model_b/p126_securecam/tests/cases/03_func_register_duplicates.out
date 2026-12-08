@@ -1,0 +1,16 @@
+OK REGISTER id=cam-a zone=north priority=2
+OK REGISTER id=cam-b zone=north priority=4
+ERR DUPLICATE
+OK REGISTER id=cam-c zone=east priority=5
+OK UPDATE id=cam-b status=OFFLINE priority=3 risk=46
+OK UPDATE id=cam-a status=ONLINE priority=2 risk=3
+MATCH count=3
+CAM id=cam-a zone=north status=ONLINE priority=2 risk=3 events=0 alerts=0
+CAM id=cam-b zone=north status=OFFLINE priority=3 risk=46 events=0 alerts=0
+CAM id=cam-c zone=east status=ONLINE priority=5 risk=12 events=0 alerts=0
+OK REMOVE id=cam-c
+MATCH count=2
+CAM id=cam-a zone=north status=ONLINE priority=2 risk=3 events=0 alerts=0
+CAM id=cam-b zone=north status=OFFLINE priority=3 risk=46 events=0 alerts=0
+OK REGISTER id=cam-c zone=east priority=3
+REPORT cameras=3 online=2 offline=1 tampered=0 events=0 alerts=0 meanrisk=18 medianrisk=6 p90risk=46 highrisk=0

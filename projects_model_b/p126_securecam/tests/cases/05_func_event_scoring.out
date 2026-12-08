@@ -1,0 +1,12 @@
+OK REGISTER id=e1 zone=yard priority=1
+OK EVENT id=e1 severity=5 kind=TAMPER risk=25 alerts=0
+OK EVENT id=e1 severity=5 kind=TAMPER risk=50 alerts=0
+OK EVENT id=e1 severity=4 kind=ACCESS risk=62 alerts=0
+OK EVENT id=e1 severity=3 kind=TAMPER risk=77 alerts=0
+OK EVENT id=e1 severity=5 kind=TAMPER risk=102 alerts=1
+MATCH count=1
+CAM id=e1 zone=yard status=ONLINE priority=1 risk=102 events=5 alerts=1
+OK REGISTER id=e2 zone=gate priority=5
+OK UPDATE id=e2 status=TAMPERED priority=5 risk=132
+OK EVENT id=e2 severity=1 kind=MOTION risk=133 alerts=0
+REPORT cameras=2 online=1 offline=0 tampered=1 events=6 alerts=1 meanrisk=117 medianrisk=117 p90risk=133 highrisk=2

@@ -1,0 +1,20 @@
+OK REGISTER id=tiny rev=1 len=1
+OK REGISTER id=edge rev=2 len=299999
+OK REGISTER id=exact rev=3 len=300000
+OK REGISTER id=over rev=4 len=300001
+ALERT LONG_CLIP id=over len=300001
+OK REGISTER id=maxdur rev=5 len=3600000
+ALERT LONG_CLIP id=maxdur len=3600000
+ERR RANGE
+ERR RANGE
+ERR ARG
+ERR ARG
+OK FILTER total=3 shown=3
+CLIP id=edge source=src start=0 end=299999 len=299999 priority=9 score=10000
+CLIP id=exact source=src start=0 end=300000 len=300000 priority=9 score=10000
+CLIP id=over source=src start=0 end=300001 len=300001 priority=9 score=10000
+OK FILTER total=1 shown=1
+CLIP id=over source=src start=0 end=300001 len=300001 priority=9 score=10000
+OK FILTER total=1 shown=1
+CLIP id=tiny source=src start=0 end=1 len=1 priority=0 score=0
+OK REPORT count=5 total_len=4500001 mean_len=900000 median_len=300000 p90_len=300001 min_len=1 max_len=3600000 avg_score=8000 long_clips=2

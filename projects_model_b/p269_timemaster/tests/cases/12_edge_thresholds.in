@@ -1,0 +1,13 @@
+INIT budget=16
+ADD id=T1 duration=8 priority=1 deadline=10000
+ADD id=T2 duration=8 priority=9 deadline=0
+FILTER min_priority=1 top=1
+FILTER min_priority=9 top=2
+PROGRESS id=T1 delta=7
+PROGRESS id=T1 delta=1
+PROGRESS id=T2 delta=8
+PROGRESS id=T2 delta=0
+FILTER top=1000
+REPORT
+ROLLBACK steps=200
+EXIT

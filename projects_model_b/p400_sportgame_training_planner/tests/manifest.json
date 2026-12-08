@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p400_sportgame_training_planner",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single athlete plan, completion and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two athletes, three plans and ranking."
+    },
+    {
+      "id": "03_func_init",
+      "tag": "functional",
+      "in_file": "cases/03_func_init.in",
+      "out_file": "cases/03_func_init.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sport/equipment combinations and profile rejects."
+    },
+    {
+      "id": "04_func_plans",
+      "tag": "functional",
+      "in_file": "cases/04_func_plans.in",
+      "out_file": "cases/04_func_plans.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All goals and equipment-adjusted sets/reps."
+    },
+    {
+      "id": "05_func_complete",
+      "tag": "functional",
+      "in_file": "cases/05_func_complete.in",
+      "out_file": "cases/05_func_complete.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Effort sweep and completion state guard."
+    },
+    {
+      "id": "06_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback.in",
+      "out_file": "cases/06_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback chain, reopened plan and recompletion."
+    },
+    {
+      "id": "07_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard.in",
+      "out_file": "cases/07_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ranking, sport filter and top-K."
+    },
+    {
+      "id": "08_func_report",
+      "tag": "functional",
+      "in_file": "cases/08_func_report.in",
+      "out_file": "cases/08_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd/even medians and report after rollback."
+    },
+    {
+      "id": "09_func_inspect",
+      "tag": "functional",
+      "in_file": "cases/09_func_inspect.in",
+      "out_file": "cases/09_func_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Athlete/session inspect branches and validation."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state with rollback and replay."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty store, blank lines and missing lookups."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 100/300/600 band boundaries and min/max loads."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, overflow-length and extreme values."
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-value leaders and deterministic id ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT stops the stream before later commands."
+    },
+    {
+      "id": "16_cf_alternating",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_alternating.in",
+      "out_file": "cases/16_cf_alternating.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating valid/error branches keep the loop alive."
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys and unknown verbs."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain rejects followed by successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred seeded scaling operations."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five hundred seeded create/rollback churn operations."
+    }
+  ]
+}

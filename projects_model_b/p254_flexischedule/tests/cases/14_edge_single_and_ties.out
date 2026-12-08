@@ -1,0 +1,17 @@
+OK REGISTER id=1201 slot=500-525 status=ACTIVE
+OK REGISTER id=1202 slot=525-550 status=ACTIVE
+OK REGISTER id=1203 slot=550-575 status=ACTIVE
+OK REGISTER id=1204 slot=575-600 status=DONE
+TASK id=1201 title=SameA priority=3 duration=25 category=WORK status=ACTIVE slot=500-525 slack=175
+TASK id=1202 title=SameB priority=3 duration=25 category=WORK status=ACTIVE slot=525-550 slack=175
+TASK id=1203 title=SameC priority=3 duration=25 category=WORK status=ACTIVE slot=550-575 slack=175
+TASK id=1204 title=SameD priority=3 duration=25 category=HEALTH status=DONE slot=575-600 slack=175
+COUNT n=4
+RANK pos=1 id=1201 title=SameA metric=priority value=3
+RANK pos=2 id=1202 title=SameB metric=priority value=3
+RANK pos=3 id=1203 title=SameC metric=priority value=3
+RANK pos=4 id=1204 title=SameD metric=priority value=3
+COUNT n=4
+RANK pos=1 id=1201 title=SameA metric=duration value=25
+COUNT n=1
+REPORT total=4 active=3 done=1 util_bp=520 avg_priority_bp=6000 median_duration=25 p90_duration=25 earliest=500 latest=550

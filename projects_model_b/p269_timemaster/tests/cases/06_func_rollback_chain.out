@@ -1,0 +1,19 @@
+OK INIT budget=700
+OK ADD id=A
+OK ADD id=B
+OK PROGRESS id=A progress=25 status=active
+OK REMOVE id=B
+OK ADD id=C
+OK ROLLBACK steps=2
+OK FILTER count=2 shown=2
+TASK id=B name=task status=pending priority=8 duration=50 progress=0 deadline=0 score=8000
+TASK id=A name=task status=active priority=5 duration=100 progress=25 deadline=0 score=5250
+OK ROLLBACK steps=2
+OK PROGRESS id=A progress=10 status=active
+OK ROLLBACK steps=1
+ERR RANGE
+OK ROLLBACK steps=1
+OK REPORT tasks=0 pending=0 active=0 done=0
+STAT planned=0 used=0 remaining=700 utilization_bp=0
+SCORE avg=0 median=0 p90=0 max=0 priority_median=0
+BYE

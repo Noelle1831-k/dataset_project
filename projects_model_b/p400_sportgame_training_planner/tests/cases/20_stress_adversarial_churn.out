@@ -1,0 +1,687 @@
+OK INIT athlete=c0 sport=RUN equipment=NONE
+OK INIT athlete=c1 sport=SWIM equipment=BASIC
+OK INIT athlete=c2 sport=CYCLE equipment=ADVANCED
+OK INIT athlete=c3 sport=ROW equipment=NONE
+OK INIT athlete=c4 sport=RUN equipment=BASIC
+OK PLAN id=P0001 athlete=c0 goal=ENDURANCE sets=3 reps=12 target=80
+OK COMPLETE athlete=c0 session=P0001 score=49 total=49 fatigue=3
+OK ROLLBACK athlete=c0 restored=1 total=0 fatigue=0
+OK COMPLETE athlete=c0 session=P0001 score=50 total=50 fatigue=3
+OK REPORT athlete=c0 sport=RUN sessions=1 total=50 avg=50 best=50 median=50 fatigue=3 band=ROOKIE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=50 fatigue=3 completed=1 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=50 sessions=1
+#2 athlete=c1 sport=SWIM total=0 sessions=0
+#3 athlete=c2 sport=CYCLE total=0 sessions=0
+ERR STATE
+OK PLAN id=P0002 athlete=c1 goal=SPEED sets=5 reps=10 target=145
+OK COMPLETE athlete=c1 session=P0002 score=93 total=93 fatigue=3
+OK ROLLBACK athlete=c1 restored=1 total=0 fatigue=0
+OK COMPLETE athlete=c1 session=P0002 score=100 total=100 fatigue=4
+OK REPORT athlete=c1 sport=SWIM sessions=1 total=100 avg=100 best=100 median=100 fatigue=4 band=STEADY
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=100 fatigue=4 completed=1 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=100 sessions=1
+#2 athlete=c0 sport=RUN total=50 sessions=1
+#3 athlete=c2 sport=CYCLE total=0 sessions=0
+ERR STATE
+OK PLAN id=P0003 athlete=c2 goal=STRENGTH sets=7 reps=10 target=226
+OK COMPLETE athlete=c2 session=P0003 score=159 total=159 fatigue=4
+OK ROLLBACK athlete=c2 restored=1 total=0 fatigue=0
+OK COMPLETE athlete=c2 session=P0003 score=172 total=172 fatigue=4
+OK REPORT athlete=c2 sport=CYCLE sessions=1 total=172 avg=172 best=172 median=172 fatigue=4 band=STEADY
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=172 fatigue=4 completed=1 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c2 sport=CYCLE total=172 sessions=1
+#2 athlete=c1 sport=SWIM total=100 sessions=1
+#3 athlete=c0 sport=RUN total=50 sessions=1
+ERR STATE
+OK PLAN id=P0004 athlete=c3 goal=RECOVERY sets=2 reps=10 target=323
+OK COMPLETE athlete=c3 session=P0004 score=227 total=227 fatigue=4
+OK ROLLBACK athlete=c3 restored=1 total=0 fatigue=0
+OK COMPLETE athlete=c3 session=P0004 score=256 total=256 fatigue=5
+OK REPORT athlete=c3 sport=ROW sessions=1 total=256 avg=256 best=256 median=256 fatigue=5 band=STEADY
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=256 fatigue=5 completed=1 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c3 sport=ROW total=256 sessions=1
+#2 athlete=c2 sport=CYCLE total=172 sessions=1
+#3 athlete=c1 sport=SWIM total=100 sessions=1
+ERR STATE
+OK PLAN id=P0005 athlete=c4 goal=ENDURANCE sets=4 reps=14 target=435
+OK COMPLETE athlete=c4 session=P0005 score=344 total=344 fatigue=5
+OK ROLLBACK athlete=c4 restored=1 total=0 fatigue=0
+OK COMPLETE athlete=c4 session=P0005 score=388 total=388 fatigue=6
+OK REPORT athlete=c4 sport=RUN sessions=1 total=388 avg=388 best=388 median=388 fatigue=6 band=STRONG
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=388 fatigue=6 completed=1 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c4 sport=RUN total=388 sessions=1
+#2 athlete=c3 sport=ROW total=256 sessions=1
+#3 athlete=c2 sport=CYCLE total=172 sessions=1
+ERR STATE
+OK PLAN id=P0006 athlete=c0 goal=SPEED sets=4 reps=8 target=562
+OK COMPLETE athlete=c0 session=P0006 score=468 total=518 fatigue=9
+OK ROLLBACK athlete=c0 restored=1 total=50 fatigue=3
+OK COMPLETE athlete=c0 session=P0006 score=541 total=591 fatigue=10
+OK REPORT athlete=c0 sport=RUN sessions=2 total=591 avg=295 best=541 median=295 fatigue=10 band=STRONG
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=591 fatigue=10 completed=2 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=591 sessions=2
+#2 athlete=c4 sport=RUN total=388 sessions=1
+#3 athlete=c3 sport=ROW total=256 sessions=1
+ERR STATE
+OK PLAN id=P0007 athlete=c1 goal=STRENGTH sets=6 reps=8 target=705
+OK COMPLETE athlete=c1 session=P0007 score=639 total=739 fatigue=10
+OK ROLLBACK athlete=c1 restored=1 total=100 fatigue=4
+OK COMPLETE athlete=c1 session=P0007 score=385 total=485 fatigue=7
+OK REPORT athlete=c1 sport=SWIM sessions=2 total=485 avg=242 best=385 median=242 fatigue=7 band=STRONG
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=485 fatigue=7 completed=2 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=591 sessions=2
+#2 athlete=c1 sport=SWIM total=485 sessions=2
+#3 athlete=c4 sport=RUN total=388 sessions=1
+ERR STATE
+OK PLAN id=P0008 athlete=c2 goal=RECOVERY sets=4 reps=14 target=863
+OK COMPLETE athlete=c2 session=P0008 score=833 total=1005 fatigue=11
+OK ROLLBACK athlete=c2 restored=1 total=172 fatigue=4
+OK COMPLETE athlete=c2 session=P0008 score=540 total=712 fatigue=8
+OK REPORT athlete=c2 sport=CYCLE sessions=2 total=712 avg=356 best=540 median=356 fatigue=8 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=712 fatigue=8 completed=2 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c2 sport=CYCLE total=712 sessions=2
+#2 athlete=c0 sport=RUN total=591 sessions=2
+#3 athlete=c1 sport=SWIM total=485 sessions=2
+ERR STATE
+OK PLAN id=P0009 athlete=c3 goal=ENDURANCE sets=3 reps=12 target=1036
+OK COMPLETE athlete=c3 session=P0009 score=537 total=793 fatigue=8
+OK ROLLBACK athlete=c3 restored=1 total=256 fatigue=5
+OK COMPLETE athlete=c3 session=P0009 score=734 total=990 fatigue=10
+OK REPORT athlete=c3 sport=ROW sessions=2 total=990 avg=495 best=734 median=495 fatigue=10 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=990 fatigue=10 completed=2 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c3 sport=ROW total=990 sessions=2
+#2 athlete=c2 sport=CYCLE total=712 sessions=2
+#3 athlete=c0 sport=RUN total=591 sessions=2
+ERR STATE
+OK PLAN id=P0010 athlete=c4 goal=SPEED sets=5 reps=10 target=1225
+OK COMPLETE athlete=c4 session=P0010 score=722 total=1110 fatigue=9
+OK ROLLBACK athlete=c4 restored=1 total=388 fatigue=6
+OK COMPLETE athlete=c4 session=P0010 score=967 total=1355 fatigue=11
+OK REPORT athlete=c4 sport=RUN sessions=2 total=1355 avg=677 best=967 median=677 fatigue=11 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=1355 fatigue=11 completed=2 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c4 sport=RUN total=1355 sessions=2
+#2 athlete=c3 sport=ROW total=990 sessions=2
+#3 athlete=c2 sport=CYCLE total=712 sessions=2
+ERR STATE
+OK PLAN id=P0011 athlete=c0 goal=STRENGTH sets=5 reps=6 target=1430
+OK COMPLETE athlete=c0 session=P0011 score=922 total=1513 fatigue=14
+OK ROLLBACK athlete=c0 restored=1 total=591 fatigue=10
+OK COMPLETE athlete=c0 session=P0011 score=1251 total=1842 fatigue=16
+OK REPORT athlete=c0 sport=RUN sessions=3 total=1842 avg=614 best=1251 median=541 fatigue=16 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=1842 fatigue=16 completed=3 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=1842 sessions=3
+#2 athlete=c4 sport=RUN total=1355 sessions=2
+#3 athlete=c3 sport=ROW total=990 sessions=2
+ERR STATE
+OK PLAN id=P0012 athlete=c1 goal=RECOVERY sets=3 reps=12 target=234
+OK COMPLETE athlete=c1 session=P0012 score=175 total=660 fatigue=12
+OK ROLLBACK athlete=c1 restored=1 total=485 fatigue=7
+OK COMPLETE athlete=c1 session=P0012 score=231 total=716 fatigue=14
+OK REPORT athlete=c1 sport=SWIM sessions=3 total=716 avg=238 best=385 median=231 fatigue=14 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=716 fatigue=14 completed=3 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=1842 sessions=3
+#2 athlete=c4 sport=RUN total=1355 sessions=2
+#3 athlete=c3 sport=ROW total=990 sessions=2
+ERR STATE
+OK PLAN id=P0013 athlete=c2 goal=ENDURANCE sets=5 reps=16 target=133
+OK COMPLETE athlete=c2 session=P0013 score=122 total=834 fatigue=13
+OK ROLLBACK athlete=c2 restored=1 total=712 fatigue=8
+OK COMPLETE athlete=c2 session=P0013 score=90 total=802 fatigue=11
+OK REPORT athlete=c2 sport=CYCLE sessions=3 total=802 avg=267 best=540 median=172 fatigue=11 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=802 fatigue=11 completed=3 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=1842 sessions=3
+#2 athlete=c4 sport=RUN total=1355 sessions=2
+#3 athlete=c3 sport=ROW total=990 sessions=2
+ERR STATE
+OK PLAN id=P0014 athlete=c3 goal=SPEED sets=4 reps=8 target=210
+OK COMPLETE athlete=c3 session=P0014 score=184 total=1174 fatigue=16
+OK ROLLBACK athlete=c3 restored=1 total=990 fatigue=10
+OK COMPLETE athlete=c3 session=P0014 score=138 total=1128 fatigue=14
+OK REPORT athlete=c3 sport=ROW sessions=3 total=1128 avg=376 best=734 median=256 fatigue=14 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=1128 fatigue=14 completed=3 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=1842 sessions=3
+#2 athlete=c4 sport=RUN total=1355 sessions=2
+#3 athlete=c3 sport=ROW total=1128 sessions=3
+ERR STATE
+OK PLAN id=P0015 athlete=c4 goal=STRENGTH sets=6 reps=8 target=302
+OK COMPLETE athlete=c4 session=P0015 score=283 total=1638 fatigue=18
+OK ROLLBACK athlete=c4 restored=1 total=1355 fatigue=11
+OK COMPLETE athlete=c4 session=P0015 score=223 total=1578 fatigue=16
+OK REPORT athlete=c4 sport=RUN sessions=3 total=1578 avg=526 best=967 median=388 fatigue=16 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=1578 fatigue=16 completed=3 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=1842 sessions=3
+#2 athlete=c4 sport=RUN total=1578 sessions=3
+#3 athlete=c3 sport=ROW total=1128 sessions=3
+ERR STATE
+OK PLAN id=P0016 athlete=c0 goal=RECOVERY sets=2 reps=10 target=409
+OK COMPLETE athlete=c0 session=P0016 score=401 total=2243 fatigue=23
+OK ROLLBACK athlete=c0 restored=1 total=1842 fatigue=16
+OK COMPLETE athlete=c0 session=P0016 score=328 total=2170 fatigue=21
+OK REPORT athlete=c0 sport=RUN sessions=4 total=2170 avg=542 best=1251 median=434 fatigue=21 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=2170 fatigue=21 completed=4 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=2170 sessions=4
+#2 athlete=c4 sport=RUN total=1578 sessions=3
+#3 athlete=c3 sport=ROW total=1128 sessions=3
+ERR STATE
+OK PLAN id=P0017 athlete=c1 goal=ENDURANCE sets=4 reps=14 target=532
+OK COMPLETE athlete=c1 session=P0017 score=295 total=1011 fatigue=17
+OK ROLLBACK athlete=c1 restored=1 total=716 fatigue=14
+OK COMPLETE athlete=c1 session=P0017 score=476 total=1192 fatigue=20
+OK REPORT athlete=c1 sport=SWIM sessions=4 total=1192 avg=298 best=476 median=308 fatigue=20 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=1192 fatigue=20 completed=4 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=2170 sessions=4
+#2 athlete=c4 sport=RUN total=1578 sessions=3
+#3 athlete=c1 sport=SWIM total=1192 sessions=4
+ERR STATE
+OK PLAN id=P0018 athlete=c2 goal=SPEED sets=6 reps=12 target=670
+OK COMPLETE athlete=c2 session=P0018 score=413 total=1215 fatigue=14
+OK ROLLBACK athlete=c2 restored=1 total=802 fatigue=11
+OK COMPLETE athlete=c2 session=P0018 score=661 total=1463 fatigue=18
+OK REPORT athlete=c2 sport=CYCLE sessions=4 total=1463 avg=365 best=661 median=356 fatigue=18 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=1463 fatigue=18 completed=4 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=2170 sessions=4
+#2 athlete=c4 sport=RUN total=1578 sessions=3
+#3 athlete=c2 sport=CYCLE total=1463 sessions=4
+ERR STATE
+OK PLAN id=P0019 athlete=c3 goal=STRENGTH sets=5 reps=6 target=824
+OK COMPLETE athlete=c3 session=P0019 score=550 total=1678 fatigue=18
+OK ROLLBACK athlete=c3 restored=1 total=1128 fatigue=14
+OK COMPLETE athlete=c3 session=P0019 score=451 total=1579 fatigue=17
+OK REPORT athlete=c3 sport=ROW sessions=4 total=1579 avg=394 best=734 median=353 fatigue=17 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=1579 fatigue=17 completed=4 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=2170 sessions=4
+#2 athlete=c3 sport=ROW total=1579 sessions=4
+#3 athlete=c4 sport=RUN total=1578 sessions=3
+ERR STATE
+OK PLAN id=P0020 athlete=c4 goal=RECOVERY sets=3 reps=12 target=993
+OK COMPLETE athlete=c4 session=P0020 score=723 total=2301 fatigue=21
+OK ROLLBACK athlete=c4 restored=1 total=1578 fatigue=16
+OK COMPLETE athlete=c4 session=P0020 score=624 total=2202 fatigue=20
+OK REPORT athlete=c4 sport=RUN sessions=4 total=2202 avg=550 best=967 median=506 fatigue=20 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=2202 fatigue=20 completed=4 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c4 sport=RUN total=2202 sessions=4
+#2 athlete=c0 sport=RUN total=2170 sessions=4
+#3 athlete=c3 sport=ROW total=1579 sessions=4
+ERR STATE
+OK PLAN id=P0021 athlete=c0 goal=ENDURANCE sets=3 reps=12 target=1178
+OK COMPLETE athlete=c0 session=P0021 score=939 total=3109 fatigue=26
+OK ROLLBACK athlete=c0 restored=1 total=2170 fatigue=21
+OK COMPLETE athlete=c0 session=P0021 score=845 total=3015 fatigue=26
+OK REPORT athlete=c0 sport=RUN sessions=5 total=3015 avg=603 best=1251 median=541 fatigue=26 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=3015 fatigue=26 completed=5 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3015 sessions=5
+#2 athlete=c4 sport=RUN total=2202 sessions=4
+#3 athlete=c3 sport=ROW total=1579 sessions=4
+ERR STATE
+OK PLAN id=P0022 athlete=c1 goal=SPEED sets=5 reps=10 target=1378
+OK COMPLETE athlete=c1 session=P0022 score=1183 total=2375 fatigue=26
+OK ROLLBACK athlete=c1 restored=1 total=1192 fatigue=20
+OK COMPLETE athlete=c1 session=P0022 score=1100 total=2292 fatigue=25
+OK REPORT athlete=c1 sport=SWIM sessions=5 total=2292 avg=458 best=1100 median=385 fatigue=25 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=2292 fatigue=25 completed=5 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3015 sessions=5
+#2 athlete=c1 sport=SWIM total=2292 sessions=5
+#3 athlete=c4 sport=RUN total=2202 sessions=4
+ERR STATE
+OK PLAN id=P0023 athlete=c2 goal=STRENGTH sets=7 reps=10 target=226
+OK COMPLETE athlete=c2 session=P0023 score=224 total=1687 fatigue=25
+OK ROLLBACK athlete=c2 restored=1 total=1463 fatigue=18
+OK COMPLETE athlete=c2 session=P0023 score=215 total=1678 fatigue=24
+OK REPORT athlete=c2 sport=CYCLE sessions=5 total=1678 avg=335 best=661 median=215 fatigue=24 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=1678 fatigue=24 completed=5 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3015 sessions=5
+#2 athlete=c1 sport=SWIM total=2292 sessions=5
+#3 athlete=c4 sport=RUN total=2202 sessions=4
+ERR STATE
+OK PLAN id=P0024 athlete=c3 goal=RECOVERY sets=2 reps=10 target=372
+OK COMPLETE athlete=c3 session=P0024 score=369 total=1948 fatigue=24
+OK ROLLBACK athlete=c3 restored=1 total=1579 fatigue=17
+OK COMPLETE athlete=c3 session=P0024 score=362 total=1941 fatigue=24
+OK REPORT athlete=c3 sport=ROW sessions=5 total=1941 avg=388 best=734 median=362 fatigue=24 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=1941 fatigue=24 completed=5 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3015 sessions=5
+#2 athlete=c1 sport=SWIM total=2292 sessions=5
+#3 athlete=c4 sport=RUN total=2202 sessions=4
+ERR STATE
+OK PLAN id=P0025 athlete=c4 goal=ENDURANCE sets=4 reps=14 target=193
+OK COMPLETE athlete=c4 session=P0025 score=118 total=2320 fatigue=23
+OK ROLLBACK athlete=c4 restored=1 total=2202 fatigue=20
+OK COMPLETE athlete=c4 session=P0025 score=118 total=2320 fatigue=23
+OK REPORT athlete=c4 sport=RUN sessions=5 total=2320 avg=464 best=967 median=388 fatigue=23 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=2320 fatigue=23 completed=5 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3015 sessions=5
+#2 athlete=c4 sport=RUN total=2320 sessions=5
+#3 athlete=c1 sport=SWIM total=2292 sessions=5
+ERR STATE
+OK PLAN id=P0026 athlete=c0 goal=SPEED sets=4 reps=8 target=280
+OK COMPLETE athlete=c0 session=P0026 score=178 total=3193 fatigue=30
+OK ROLLBACK athlete=c0 restored=1 total=3015 fatigue=26
+OK COMPLETE athlete=c0 session=P0026 score=184 total=3199 fatigue=30
+OK REPORT athlete=c0 sport=RUN sessions=6 total=3199 avg=533 best=1251 median=434 fatigue=30 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=3199 fatigue=30 completed=6 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3199 sessions=6
+#2 athlete=c4 sport=RUN total=2320 sessions=5
+#3 athlete=c1 sport=SWIM total=2292 sessions=5
+ERR STATE
+OK PLAN id=P0027 athlete=c1 goal=STRENGTH sets=6 reps=8 target=384
+OK COMPLETE athlete=c1 session=P0027 score=269 total=2561 fatigue=29
+OK ROLLBACK athlete=c1 restored=1 total=2292 fatigue=25
+OK COMPLETE athlete=c1 session=P0027 score=284 total=2576 fatigue=30
+OK REPORT athlete=c1 sport=SWIM sessions=6 total=2576 avg=429 best=1100 median=334 fatigue=30 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=2576 fatigue=30 completed=6 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3199 sessions=6
+#2 athlete=c1 sport=SWIM total=2576 sessions=6
+#3 athlete=c4 sport=RUN total=2320 sessions=5
+ERR STATE
+OK PLAN id=P0028 athlete=c2 goal=RECOVERY sets=4 reps=14 target=502
+OK COMPLETE athlete=c2 session=P0028 score=385 total=2063 fatigue=29
+OK ROLLBACK athlete=c2 restored=1 total=1678 fatigue=24
+OK COMPLETE athlete=c2 session=P0028 score=415 total=2093 fatigue=30
+OK REPORT athlete=c2 sport=CYCLE sessions=6 total=2093 avg=348 best=661 median=315 fatigue=30 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=2093 fatigue=30 completed=6 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3199 sessions=6
+#2 athlete=c1 sport=SWIM total=2576 sessions=6
+#3 athlete=c4 sport=RUN total=2320 sessions=5
+ERR STATE
+OK PLAN id=P0029 athlete=c3 goal=ENDURANCE sets=3 reps=12 target=636
+OK COMPLETE athlete=c3 session=P0029 score=517 total=2458 fatigue=30
+OK ROLLBACK athlete=c3 restored=1 total=1941 fatigue=24
+OK COMPLETE athlete=c3 session=P0029 score=568 total=2509 fatigue=30
+OK REPORT athlete=c3 sport=ROW sessions=6 total=2509 avg=418 best=734 median=406 fatigue=30 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=2509 fatigue=30 completed=6 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3199 sessions=6
+#2 athlete=c1 sport=SWIM total=2576 sessions=6
+#3 athlete=c3 sport=ROW total=2509 sessions=6
+ERR STATE
+OK PLAN id=P0030 athlete=c4 goal=SPEED sets=5 reps=10 target=785
+OK COMPLETE athlete=c4 session=P0030 score=694 total=3014 fatigue=29
+OK ROLLBACK athlete=c4 restored=1 total=2320 fatigue=23
+OK COMPLETE athlete=c4 session=P0030 score=773 total=3093 fatigue=30
+OK REPORT athlete=c4 sport=RUN sessions=6 total=3093 avg=515 best=967 median=506 fatigue=30 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=3093 fatigue=30 completed=6 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3199 sessions=6
+#2 athlete=c4 sport=RUN total=3093 sessions=6
+#3 athlete=c1 sport=SWIM total=2576 sessions=6
+ERR STATE
+OK PLAN id=P0031 athlete=c0 goal=STRENGTH sets=5 reps=6 target=950
+OK COMPLETE athlete=c0 session=P0031 score=890 total=4089 fatigue=37
+OK ROLLBACK athlete=c0 restored=1 total=3199 fatigue=30
+OK COMPLETE athlete=c0 session=P0031 score=529 total=3728 fatigue=33
+OK REPORT athlete=c0 sport=RUN sessions=7 total=3728 avg=532 best=1251 median=529 fatigue=33 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=3728 fatigue=33 completed=7 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3728 sessions=7
+#2 athlete=c4 sport=RUN total=3093 sessions=6
+#3 athlete=c1 sport=SWIM total=2576 sessions=6
+ERR STATE
+OK PLAN id=P0032 athlete=c1 goal=RECOVERY sets=3 reps=12 target=1130
+OK COMPLETE athlete=c1 session=P0032 score=1139 total=3715 fatigue=38
+OK ROLLBACK athlete=c1 restored=1 total=2576 fatigue=30
+OK COMPLETE athlete=c1 session=P0032 score=720 total=3296 fatigue=34
+OK REPORT athlete=c1 sport=SWIM sessions=7 total=3296 avg=470 best=1100 median=385 fatigue=34 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=3296 fatigue=34 completed=7 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3728 sessions=7
+#2 athlete=c1 sport=SWIM total=3296 sessions=7
+#3 athlete=c4 sport=RUN total=3093 sessions=6
+ERR STATE
+OK PLAN id=P0033 athlete=c2 goal=ENDURANCE sets=5 reps=16 target=1326
+OK COMPLETE athlete=c2 session=P0033 score=762 total=2855 fatigue=33
+OK ROLLBACK athlete=c2 restored=1 total=2093 fatigue=30
+OK COMPLETE athlete=c2 session=P0033 score=974 total=3067 fatigue=35
+OK REPORT athlete=c2 sport=CYCLE sessions=7 total=3067 avg=438 best=974 median=415 fatigue=35 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=3067 fatigue=35 completed=7 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3728 sessions=7
+#2 athlete=c1 sport=SWIM total=3296 sessions=7
+#3 athlete=c4 sport=RUN total=3093 sessions=6
+ERR STATE
+OK PLAN id=P0034 athlete=c3 goal=SPEED sets=4 reps=8 target=218
+OK COMPLETE athlete=c3 session=P0034 score=143 total=2652 fatigue=34
+OK ROLLBACK athlete=c3 restored=1 total=2509 fatigue=30
+OK COMPLETE athlete=c3 session=P0034 score=182 total=2691 fatigue=36
+OK REPORT athlete=c3 sport=ROW sessions=7 total=2691 avg=384 best=734 median=362 fatigue=36 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=2691 fatigue=36 completed=7 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3728 sessions=7
+#2 athlete=c1 sport=SWIM total=3296 sessions=7
+#3 athlete=c4 sport=RUN total=3093 sessions=6
+ERR STATE
+OK PLAN id=P0035 athlete=c4 goal=STRENGTH sets=6 reps=8 target=359
+OK COMPLETE athlete=c4 session=P0035 score=259 total=3352 fatigue=34
+OK ROLLBACK athlete=c4 restored=1 total=3093 fatigue=30
+OK COMPLETE athlete=c4 session=P0035 score=331 total=3424 fatigue=36
+OK REPORT athlete=c4 sport=RUN sessions=7 total=3424 avg=489 best=967 median=388 fatigue=36 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=3424 fatigue=36 completed=7 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3728 sessions=7
+#2 athlete=c4 sport=RUN total=3424 sessions=7
+#3 athlete=c1 sport=SWIM total=3296 sessions=7
+ERR STATE
+OK PLAN id=P0036 athlete=c0 goal=RECOVERY sets=2 reps=10 target=176
+OK COMPLETE athlete=c0 session=P0036 score=137 total=3865 fatigue=38
+OK ROLLBACK athlete=c0 restored=1 total=3728 fatigue=33
+OK COMPLETE athlete=c0 session=P0036 score=175 total=3903 fatigue=40
+OK REPORT athlete=c0 sport=RUN sessions=8 total=3903 avg=487 best=1251 median=428 fatigue=40 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=3903 fatigue=40 completed=8 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3903 sessions=8
+#2 athlete=c4 sport=RUN total=3424 sessions=7
+#3 athlete=c1 sport=SWIM total=3296 sessions=7
+ERR STATE
+OK PLAN id=P0037 athlete=c1 goal=ENDURANCE sets=4 reps=14 target=259
+OK COMPLETE athlete=c1 session=P0037 score=226 total=3522 fatigue=40
+OK ROLLBACK athlete=c1 restored=1 total=3296 fatigue=34
+OK COMPLETE athlete=c1 session=P0037 score=156 total=3452 fatigue=37
+OK REPORT athlete=c1 sport=SWIM sessions=8 total=3452 avg=431 best=1100 median=334 fatigue=37 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=3452 fatigue=37 completed=8 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3903 sessions=8
+#2 athlete=c1 sport=SWIM total=3452 sessions=8
+#3 athlete=c4 sport=RUN total=3424 sessions=7
+ERR STATE
+OK PLAN id=P0038 athlete=c2 goal=SPEED sets=6 reps=12 target=358
+OK COMPLETE athlete=c2 session=P0038 score=333 total=3400 fatigue=41
+OK ROLLBACK athlete=c2 restored=1 total=3067 fatigue=35
+OK COMPLETE athlete=c2 session=P0038 score=247 total=3314 fatigue=39
+OK REPORT athlete=c2 sport=CYCLE sessions=8 total=3314 avg=414 best=974 median=331 fatigue=39 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=3314 fatigue=39 completed=8 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3903 sessions=8
+#2 athlete=c1 sport=SWIM total=3452 sessions=8
+#3 athlete=c4 sport=RUN total=3424 sessions=7
+ERR STATE
+OK PLAN id=P0039 athlete=c3 goal=STRENGTH sets=5 reps=6 target=472
+OK COMPLETE athlete=c3 session=P0039 score=455 total=3146 fatigue=43
+OK ROLLBACK athlete=c3 restored=1 total=2691 fatigue=36
+OK COMPLETE athlete=c3 session=P0039 score=346 total=3037 fatigue=41
+OK REPORT athlete=c3 sport=ROW sessions=8 total=3037 avg=379 best=734 median=354 fatigue=41 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=3037 fatigue=41 completed=8 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=3903 sessions=8
+#2 athlete=c1 sport=SWIM total=3452 sessions=8
+#3 athlete=c4 sport=RUN total=3424 sessions=7
+ERR STATE
+OK PLAN id=P0040 athlete=c4 goal=RECOVERY sets=3 reps=12 target=602
+OK COMPLETE athlete=c4 session=P0040 score=316 total=3740 fatigue=39
+OK ROLLBACK athlete=c4 restored=1 total=3424 fatigue=36
+OK COMPLETE athlete=c4 session=P0040 score=496 total=3920 fatigue=42
+OK REPORT athlete=c4 sport=RUN sessions=8 total=3920 avg=490 best=967 median=442 fatigue=42 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=3920 fatigue=42 completed=8 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c4 sport=RUN total=3920 sessions=8
+#2 athlete=c0 sport=RUN total=3903 sessions=8
+#3 athlete=c1 sport=SWIM total=3452 sessions=8
+ERR STATE
+OK PLAN id=P0041 athlete=c0 goal=ENDURANCE sets=3 reps=12 target=746
+OK COMPLETE athlete=c0 session=P0041 score=434 total=4337 fatigue=43
+OK ROLLBACK athlete=c0 restored=1 total=3903 fatigue=40
+OK COMPLETE athlete=c0 session=P0041 score=672 total=4575 fatigue=46
+OK REPORT athlete=c0 sport=RUN sessions=9 total=4575 avg=508 best=1251 median=529 fatigue=46 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=4575 fatigue=46 completed=9 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4575 sessions=9
+#2 athlete=c4 sport=RUN total=3920 sessions=8
+#3 athlete=c1 sport=SWIM total=3452 sessions=8
+ERR STATE
+OK PLAN id=P0042 athlete=c1 goal=SPEED sets=5 reps=10 target=907
+OK COMPLETE athlete=c1 session=P0042 score=592 total=4044 fatigue=41
+OK ROLLBACK athlete=c1 restored=1 total=3452 fatigue=37
+OK COMPLETE athlete=c1 session=P0042 score=900 total=4352 fatigue=44
+OK REPORT athlete=c1 sport=SWIM sessions=9 total=4352 avg=483 best=1100 median=385 fatigue=44 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=4352 fatigue=44 completed=9 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4575 sessions=9
+#2 athlete=c1 sport=SWIM total=4352 sessions=9
+#3 athlete=c4 sport=RUN total=3920 sessions=8
+ERR STATE
+OK PLAN id=P0043 athlete=c2 goal=STRENGTH sets=7 reps=10 target=1082
+OK COMPLETE athlete=c2 session=P0043 score=774 total=4088 fatigue=44
+OK ROLLBACK athlete=c2 restored=1 total=3314 fatigue=39
+OK COMPLETE athlete=c2 session=P0043 score=622 total=3936 fatigue=42
+OK REPORT athlete=c2 sport=CYCLE sessions=9 total=3936 avg=437 best=974 median=415 fatigue=42 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=3936 fatigue=42 completed=9 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4575 sessions=9
+#2 athlete=c1 sport=SWIM total=4352 sessions=9
+#3 athlete=c2 sport=CYCLE total=3936 sessions=9
+ERR STATE
+OK PLAN id=P0044 athlete=c3 goal=RECOVERY sets=2 reps=10 target=1274
+OK COMPLETE athlete=c3 session=P0044 score=985 total=4022 fatigue=46
+OK ROLLBACK athlete=c3 restored=1 total=3037 fatigue=41
+OK COMPLETE athlete=c3 session=P0044 score=820 total=3857 fatigue=45
+OK REPORT athlete=c3 sport=ROW sessions=9 total=3857 avg=428 best=820 median=362 fatigue=45 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=3857 fatigue=45 completed=9 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4575 sessions=9
+#2 athlete=c1 sport=SWIM total=4352 sessions=9
+#3 athlete=c2 sport=CYCLE total=3936 sessions=9
+ERR STATE
+OK PLAN id=P0045 athlete=c4 goal=ENDURANCE sets=4 reps=14 target=210
+OK COMPLETE athlete=c4 session=P0045 score=188 total=4108 fatigue=48
+OK ROLLBACK athlete=c4 restored=1 total=3920 fatigue=42
+OK COMPLETE athlete=c4 session=P0045 score=167 total=4087 fatigue=47
+OK REPORT athlete=c4 sport=RUN sessions=9 total=4087 avg=454 best=967 median=388 fatigue=47 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=4087 fatigue=47 completed=9 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4575 sessions=9
+#2 athlete=c1 sport=SWIM total=4352 sessions=9
+#3 athlete=c4 sport=RUN total=4087 sessions=9
+ERR STATE
+OK PLAN id=P0046 athlete=c0 goal=SPEED sets=4 reps=8 target=347
+OK COMPLETE athlete=c0 session=P0046 score=320 total=4895 fatigue=53
+OK ROLLBACK athlete=c0 restored=1 total=4575 fatigue=46
+OK COMPLETE athlete=c0 session=P0046 score=289 total=4864 fatigue=52
+OK REPORT athlete=c0 sport=RUN sessions=10 total=4864 avg=486 best=1251 median=428 fatigue=52 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=4864 fatigue=52 completed=10 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4864 sessions=10
+#2 athlete=c1 sport=SWIM total=4352 sessions=9
+#3 athlete=c4 sport=RUN total=4087 sessions=9
+ERR STATE
+OK PLAN id=P0047 athlete=c1 goal=STRENGTH sets=6 reps=8 target=499
+OK COMPLETE athlete=c1 session=P0047 score=491 total=4843 fatigue=51
+OK ROLLBACK athlete=c1 restored=1 total=4352 fatigue=44
+OK COMPLETE athlete=c1 session=P0047 score=461 total=4813 fatigue=51
+OK REPORT athlete=c1 sport=SWIM sessions=10 total=4813 avg=481 best=1100 median=423 fatigue=51 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=4813 fatigue=51 completed=10 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4864 sessions=10
+#2 athlete=c1 sport=SWIM total=4813 sessions=10
+#3 athlete=c4 sport=RUN total=4087 sessions=9
+ERR STATE
+OK PLAN id=P0048 athlete=c2 goal=RECOVERY sets=4 reps=14 target=238
+OK COMPLETE athlete=c2 session=P0048 score=137 total=4073 fatigue=45
+OK ROLLBACK athlete=c2 restored=1 total=3936 fatigue=42
+OK COMPLETE athlete=c2 session=P0048 score=247 total=4183 fatigue=49
+OK REPORT athlete=c2 sport=CYCLE sessions=10 total=4183 avg=418 best=974 median=331 fatigue=49 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=4183 fatigue=49 completed=10 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4864 sessions=10
+#2 athlete=c1 sport=SWIM total=4813 sessions=10
+#3 athlete=c2 sport=CYCLE total=4183 sessions=10
+ERR STATE
+OK PLAN id=P0049 athlete=c3 goal=ENDURANCE sets=3 reps=12 target=332
+OK COMPLETE athlete=c3 session=P0049 score=204 total=4061 fatigue=48
+OK ROLLBACK athlete=c3 restored=1 total=3857 fatigue=45
+OK COMPLETE athlete=c3 session=P0049 score=194 total=4051 fatigue=48
+OK REPORT athlete=c3 sport=ROW sessions=10 total=4051 avg=405 best=820 median=354 fatigue=48 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=4051 fatigue=48 completed=10 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4864 sessions=10
+#2 athlete=c1 sport=SWIM total=4813 sessions=10
+#3 athlete=c2 sport=CYCLE total=4183 sessions=10
+ERR STATE
+OK PLAN id=P0050 athlete=c4 goal=SPEED sets=5 reps=10 target=442
+OK COMPLETE athlete=c4 session=P0050 score=299 total=4386 fatigue=51
+OK ROLLBACK athlete=c4 restored=1 total=4087 fatigue=47
+OK COMPLETE athlete=c4 session=P0050 score=299 total=4386 fatigue=51
+OK REPORT athlete=c4 sport=RUN sessions=10 total=4386 avg=438 best=967 median=359 fatigue=51 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=4386 fatigue=51 completed=10 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=4864 sessions=10
+#2 athlete=c1 sport=SWIM total=4813 sessions=10
+#3 athlete=c4 sport=RUN total=4386 sessions=10
+ERR STATE
+OK PLAN id=P0051 athlete=c0 goal=STRENGTH sets=5 reps=6 target=567
+OK COMPLETE athlete=c0 session=P0051 score=415 total=5279 fatigue=57
+OK ROLLBACK athlete=c0 restored=1 total=4864 fatigue=52
+OK COMPLETE athlete=c0 session=P0051 score=420 total=5284 fatigue=57
+OK REPORT athlete=c0 sport=RUN sessions=11 total=5284 avg=480 best=1251 median=420 fatigue=57 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=5284 fatigue=57 completed=11 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=5284 sessions=11
+#2 athlete=c1 sport=SWIM total=4813 sessions=10
+#3 athlete=c4 sport=RUN total=4386 sessions=10
+ERR STATE
+OK PLAN id=P0052 athlete=c1 goal=RECOVERY sets=3 reps=12 target=708
+OK COMPLETE athlete=c1 session=P0052 score=561 total=5374 fatigue=56
+OK ROLLBACK athlete=c1 restored=1 total=4813 fatigue=51
+OK COMPLETE athlete=c1 session=P0052 score=589 total=5402 fatigue=57
+OK REPORT athlete=c1 sport=SWIM sessions=11 total=5402 avg=491 best=1100 median=461 fatigue=57 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=5402 fatigue=57 completed=11 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5402 sessions=11
+#2 athlete=c0 sport=RUN total=5284 sessions=11
+#3 athlete=c4 sport=RUN total=4386 sessions=10
+ERR STATE
+OK PLAN id=P0053 athlete=c2 goal=ENDURANCE sets=5 reps=16 target=864
+OK COMPLETE athlete=c2 session=P0053 score=754 total=4937 fatigue=55
+OK ROLLBACK athlete=c2 restored=1 total=4183 fatigue=49
+OK COMPLETE athlete=c2 session=P0053 score=797 total=4980 fatigue=56
+OK REPORT athlete=c2 sport=CYCLE sessions=11 total=4980 avg=452 best=974 median=415 fatigue=56 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=4980 fatigue=56 completed=11 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5402 sessions=11
+#2 athlete=c0 sport=RUN total=5284 sessions=11
+#3 athlete=c2 sport=CYCLE total=4980 sessions=11
+ERR STATE
+OK PLAN id=P0054 athlete=c3 goal=SPEED sets=4 reps=8 target=1035
+OK COMPLETE athlete=c3 session=P0054 score=949 total=5000 fatigue=55
+OK ROLLBACK athlete=c3 restored=1 total=4051 fatigue=48
+OK COMPLETE athlete=c3 session=P0054 score=1032 total=5083 fatigue=55
+OK REPORT athlete=c3 sport=ROW sessions=11 total=5083 avg=462 best=1032 median=362 fatigue=55 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=5083 fatigue=55 completed=11 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5402 sessions=11
+#2 athlete=c0 sport=RUN total=5284 sessions=11
+#3 athlete=c3 sport=ROW total=5083 sessions=11
+ERR STATE
+OK PLAN id=P0055 athlete=c4 goal=STRENGTH sets=6 reps=8 target=1222
+OK COMPLETE athlete=c4 session=P0055 score=1209 total=5595 fatigue=58
+OK ROLLBACK athlete=c4 restored=1 total=4386 fatigue=51
+OK COMPLETE athlete=c4 session=P0055 score=708 total=5094 fatigue=54
+OK REPORT athlete=c4 sport=RUN sessions=11 total=5094 avg=463 best=967 median=388 fatigue=54 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=5094 fatigue=54 completed=11 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5402 sessions=11
+#2 athlete=c0 sport=RUN total=5284 sessions=11
+#3 athlete=c4 sport=RUN total=5094 sessions=11
+ERR STATE
+OK PLAN id=P0056 athlete=c0 goal=RECOVERY sets=2 reps=10 target=202
+OK COMPLETE athlete=c0 session=P0056 score=114 total=5398 fatigue=60
+OK ROLLBACK athlete=c0 restored=1 total=5284 fatigue=57
+OK COMPLETE athlete=c0 session=P0056 score=136 total=5420 fatigue=61
+OK REPORT athlete=c0 sport=RUN sessions=12 total=5420 avg=451 best=1251 median=374 fatigue=61 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=5420 fatigue=61 completed=12 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=5420 sessions=12
+#2 athlete=c1 sport=SWIM total=5402 sessions=11
+#3 athlete=c4 sport=RUN total=5094 sessions=11
+ERR STATE
+OK PLAN id=P0057 athlete=c1 goal=ENDURANCE sets=4 reps=14 target=334
+OK COMPLETE athlete=c1 session=P0057 score=214 total=5616 fatigue=61
+OK ROLLBACK athlete=c1 restored=1 total=5402 fatigue=57
+OK COMPLETE athlete=c1 session=P0057 score=261 total=5663 fatigue=62
+OK REPORT athlete=c1 sport=SWIM sessions=12 total=5663 avg=471 best=1100 median=423 fatigue=62 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=5663 fatigue=62 completed=12 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5663 sessions=12
+#2 athlete=c0 sport=RUN total=5420 sessions=12
+#3 athlete=c4 sport=RUN total=5094 sessions=11
+ERR STATE
+OK PLAN id=P0058 athlete=c2 goal=SPEED sets=6 reps=12 target=483
+OK COMPLETE athlete=c2 session=P0058 score=341 total=5321 fatigue=60
+OK ROLLBACK athlete=c2 restored=1 total=4980 fatigue=56
+OK COMPLETE athlete=c2 session=P0058 score=414 total=5394 fatigue=62
+OK REPORT athlete=c2 sport=CYCLE sessions=12 total=5394 avg=449 best=974 median=414 fatigue=62 band=ELITE
+OK INSPECT athlete=c2 sport=CYCLE equipment=ADVANCED total=5394 fatigue=62 completed=12 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5663 sessions=12
+#2 athlete=c0 sport=RUN total=5420 sessions=12
+#3 athlete=c2 sport=CYCLE total=5394 sessions=12
+ERR STATE
+OK PLAN id=P0059 athlete=c3 goal=STRENGTH sets=5 reps=6 target=217
+OK COMPLETE athlete=c3 session=P0059 score=165 total=5248 fatigue=60
+OK ROLLBACK athlete=c3 restored=1 total=5083 fatigue=55
+OK COMPLETE athlete=c3 session=P0059 score=204 total=5287 fatigue=62
+OK REPORT athlete=c3 sport=ROW sessions=12 total=5287 avg=440 best=1032 median=354 fatigue=62 band=ELITE
+OK INSPECT athlete=c3 sport=ROW equipment=NONE total=5287 fatigue=62 completed=12 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5663 sessions=12
+#2 athlete=c0 sport=RUN total=5420 sessions=12
+#3 athlete=c2 sport=CYCLE total=5394 sessions=12
+ERR STATE
+OK PLAN id=P0060 athlete=c4 goal=RECOVERY sets=3 reps=12 target=307
+OK COMPLETE athlete=c4 session=P0060 score=254 total=5348 fatigue=60
+OK ROLLBACK athlete=c4 restored=1 total=5094 fatigue=54
+OK COMPLETE athlete=c4 session=P0060 score=312 total=5406 fatigue=61
+OK REPORT athlete=c4 sport=RUN sessions=12 total=5406 avg=450 best=967 median=359 fatigue=61 band=ELITE
+OK INSPECT athlete=c4 sport=RUN equipment=BASIC total=5406 fatigue=61 completed=12 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=5663 sessions=12
+#2 athlete=c0 sport=RUN total=5420 sessions=12
+#3 athlete=c4 sport=RUN total=5406 sessions=12
+ERR STATE
+OK PLAN id=P0061 athlete=c0 goal=ENDURANCE sets=3 reps=12 target=412
+OK COMPLETE athlete=c0 session=P0061 score=363 total=5783 fatigue=67
+OK ROLLBACK athlete=c0 restored=1 total=5420 fatigue=61
+OK COMPLETE athlete=c0 session=P0061 score=243 total=5663 fatigue=64
+OK REPORT athlete=c0 sport=RUN sessions=13 total=5663 avg=435 best=1251 median=328 fatigue=64 band=ELITE
+OK INSPECT athlete=c0 sport=RUN equipment=NONE total=5663 fatigue=64 completed=13 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c0 sport=RUN total=5663 sessions=13
+#2 athlete=c1 sport=SWIM total=5663 sessions=12
+#3 athlete=c4 sport=RUN total=5406 sessions=12
+ERR STATE
+OK PLAN id=P0062 athlete=c1 goal=SPEED sets=5 reps=10 target=533
+OK COMPLETE athlete=c1 session=P0062 score=507 total=6170 fatigue=69
+OK ROLLBACK athlete=c1 restored=1 total=5663 fatigue=62
+OK COMPLETE athlete=c1 session=P0062 score=363 total=6026 fatigue=66
+OK REPORT athlete=c1 sport=SWIM sessions=13 total=6026 avg=463 best=1100 median=385 fatigue=66 band=ELITE
+OK INSPECT athlete=c1 sport=SWIM equipment=BASIC total=6026 fatigue=66 completed=13 pending=0
+OK LEADERBOARD count=3
+#1 athlete=c1 sport=SWIM total=6026 sessions=13
+#2 athlete=c0 sport=RUN total=5663 sessions=13
+#3 athlete=c4 sport=RUN total=5406 sessions=12
+ERR STATE

@@ -1,0 +1,12 @@
+INIT budget=300
+ADD id=A duration=50 priority=5 deadline=100 name=alpha
+ADD id=B duration=30 priority=9 deadline=500 name=beta
+PROGRESS id=A delta=20
+PROGRESS id=B delta=30
+REMOVE id=A
+ADD id=C duration=10 priority=1 deadline=0
+REMOVE id=C
+ROLLBACK steps=1
+FILTER top=10
+REPORT
+EXIT

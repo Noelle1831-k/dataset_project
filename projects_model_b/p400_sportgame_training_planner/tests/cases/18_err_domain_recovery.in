@@ -1,0 +1,19 @@
+INIT athlete=d sport=RUN equipment=NONE
+INIT athlete=d sport=SWIM equipment=BASIC
+PLAN athlete=ghost goal=ENDURANCE readiness=50 minutes=30
+PLAN athlete=d goal=YOGA readiness=50 minutes=30
+PLAN athlete=d goal=speed readiness=50 minutes=30
+PLAN athlete=d goal=ENDURANCE readiness=50 minutes=30
+COMPLETE athlete=ghost session=P0001 effort=20
+COMPLETE athlete=d session=P9999 effort=20
+COMPLETE athlete=d session=P0001 effort=100
+COMPLETE athlete=d session=P0001 effort=100
+ROLLBACK athlete=d steps=11
+ROLLBACK athlete=d steps=5
+ROLLBACK athlete=d steps=1
+REPORT athlete=d
+INSPECT session=P0001
+PLAN athlete=d goal=RECOVERY readiness=60 minutes=45
+COMPLETE athlete=d session=P0002 effort=50
+LEADERBOARD
+EXIT

@@ -1,0 +1,8 @@
+INDEX id=F1 name=keep.log size=400 hash=1234abcd path=/logs/keep.log
+INDEX id=F2 name=copy.log size=400 hash=1234abcd path=/backup/copy.log
+REPORT
+UPDATE id=F2 hash=9999dead
+REPORT
+ROLLBACK steps=1
+FILTER hash=1234abcd limit=5
+EXIT

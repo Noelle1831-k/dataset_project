@@ -1,0 +1,21 @@
+
+BOGUS id=Q
+
+REGISTER id=Q name=Loop
+
+FILTER min_speed=50 max_speed=20
+
+REGISTER id=L1 name=LoopOne speed=100 flow=0 occ=0
+UPDATE id=L1 speed=10 flow=1000 occ=2000
+
+FILTER status=busy
+ROLLBACK steps=1
+
+LEADERBOARD top=1
+FILTER status=FREE limit=1
+
+REPORT id=L1
+NOOP a=1 b=2
+REGISTER id=L2 name=LoopTwo speed=200 flow=10000 occ=10000
+REPORT
+

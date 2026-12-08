@@ -1,0 +1,26 @@
+INIT budget=1000
+ADD id=L0 duration=10 priority=1 deadline=0
+ADD id=L1 duration=11 priority=2 deadline=10
+ADD id=L2 duration=12 priority=3 deadline=20
+ADD id=L3 duration=13 priority=4 deadline=30
+ADD id=L4 duration=14 priority=5 deadline=40
+ADD id=L5 duration=15 priority=6 deadline=50
+ADD id=L6 duration=16 priority=7 deadline=60
+ADD id=L7 duration=17 priority=8 deadline=70
+PROGRESS id=L0 delta=5
+FILTER status=pending top=1
+FILTER status=done min_priority=0
+FILTER status=pending top=2
+FILTER status=pending top=3
+FILTER status=done min_priority=2
+FILTER status=pending top=4
+FILTER status=pending top=5
+FILTER status=done min_priority=4
+FILTER status=pending top=6
+FILTER status=pending top=7
+FILTER status=done min_priority=6
+FILTER status=pending top=8
+PROGRESS id=L1 delta=11
+FILTER sort=deadline top=4
+REPORT
+EXIT

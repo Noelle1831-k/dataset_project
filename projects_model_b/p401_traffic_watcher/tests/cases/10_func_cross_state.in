@@ -1,0 +1,12 @@
+REGISTER id=C1 name=Cedar speed=100 flow=0 occ=0
+REGISTER id=C2 name=Elm speed=50 flow=0 occ=8000
+FILTER status=GRIDLOCK
+UPDATE id=C2 speed=100 flow=0 occ=1000
+LEADERBOARD top=3
+ROLLBACK steps=1
+FILTER max_occ=1000
+REMOVE id=C1
+REPORT
+ROLLBACK steps=2
+REPORT
+EXIT

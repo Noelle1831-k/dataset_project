@@ -1,0 +1,16 @@
+OK REGISTER id=r1 tick=1
+OK REGISTER id=r2 tick=2
+OK REGISTER id=r3 tick=3
+OK REMOVE id=r2 tick=4
+OK REMOVE id=r3 tick=5
+OK ROLLBACK steps=2 tick=3
+SEARCH count=3
+CARD id=r1 name=Relic qty=2 cond=EXCELLENT folder=trade tag=rare value=80 score=112
+CARD id=r2 name=RelicTwo qty=1 cond=MINT folder=trade tag=rare value=150 score=150
+CARD id=r3 name=Spare qty=5 cond=PLAYED folder=box tag=staple value=3 score=3
+OK ROLLBACK steps=1 tick=2
+REPORT cards=2 units=3 value=310 score=262 avg=131 tick=2
+CONDS MINT=1 NEAR_MINT=0 EXCELLENT=1 GOOD=0 PLAYED=0
+LEADER count=2
+LEADER 1 id=r2 score=150
+LEADER 2 id=r1 score=112

@@ -1,0 +1,11 @@
+OK REGISTER id=u1 zone=zone1 priority=1
+OK REGISTER id=u2 zone=zone1 priority=3
+OK UPDATE id=u1 status=OFFLINE priority=5 risk=52
+OK UPDATE id=u1 status=TAMPERED priority=2 risk=123
+OK UPDATE id=u2 status=ONLINE priority=4 risk=9
+ERR BAD_PRIORITY
+ERR NOT_FOUND
+MATCH count=1
+CAM id=u1 zone=zone1 status=TAMPERED priority=2 risk=123 events=0 alerts=0
+MATCH count=0
+REPORT cameras=2 online=1 offline=0 tampered=1 events=0 alerts=0 meanrisk=66 medianrisk=66 p90risk=123 highrisk=1

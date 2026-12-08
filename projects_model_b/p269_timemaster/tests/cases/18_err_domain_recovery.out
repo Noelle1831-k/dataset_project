@@ -1,0 +1,25 @@
+OK INIT budget=100
+OK ADD id=A
+ERR DUP
+ERR CAPACITY
+ERR NOT_FOUND
+ERR ARG
+OK ADD id=C
+OK REMOVE id=C
+OK ADD id=C
+OK ADD id=D
+OK PROGRESS id=D progress=1 status=active
+ERR STATE
+ERR NOT_FOUND
+ERR RANGE
+OK REPORT tasks=3 pending=2 active=1 done=0
+STAT planned=80 used=1 remaining=99 utilization_bp=100
+SCORE avg=5350 median=5000 p90=5000 max=7050 priority_median=5
+OK FILTER count=3 shown=2
+TASK id=D name=task status=active priority=7 duration=20 progress=1 deadline=0 score=7050
+TASK id=A name=task status=pending priority=5 duration=50 progress=0 deadline=0 score=5000
+OK ROLLBACK steps=1
+OK REPORT tasks=3 pending=3 active=0 done=0
+STAT planned=80 used=0 remaining=100 utilization_bp=0
+SCORE avg=5333 median=5000 p90=5000 max=7000 priority_median=5
+BYE

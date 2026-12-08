@@ -1,0 +1,16 @@
+INIT athlete=rr sport=RUN equipment=BASIC
+PLAN athlete=rr goal=ENDURANCE readiness=50 minutes=30
+PLAN athlete=rr goal=SPEED readiness=70 minutes=25
+PLAN athlete=rr goal=RECOVERY readiness=30 minutes=40
+COMPLETE athlete=rr session=P0001 effort=60
+COMPLETE athlete=rr session=P0002 effort=80
+COMPLETE athlete=rr session=P0003 effort=40
+ROLLBACK athlete=rr steps=2
+REPORT athlete=rr
+INSPECT session=P0003
+COMPLETE athlete=rr session=P0003 effort=70
+PLAN athlete=rr goal=ENDURANCE readiness=80 minutes=50
+COMPLETE athlete=rr session=P0004 effort=100
+ROLLBACK athlete=rr steps=1
+REPORT athlete=rr
+EXIT

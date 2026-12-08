@@ -1,0 +1,16 @@
+OK REGISTER id=t-a zone=z priority=1
+OK REGISTER id=t-b zone=z priority=1
+OK REGISTER id=t-c zone=z priority=1
+OK EVENT id=t-a severity=2 kind=ACCESS risk=6 alerts=0
+OK EVENT id=t-b severity=2 kind=ACCESS risk=6 alerts=0
+OK EVENT id=t-c severity=2 kind=ACCESS risk=6 alerts=0
+MATCH count=2
+CAM id=t-a zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+CAM id=t-b zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+MATCH count=2
+CAM id=t-a zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+CAM id=t-b zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+MATCH count=2
+CAM id=t-a zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+CAM id=t-b zone=z status=ONLINE priority=1 risk=6 events=1 alerts=0
+REPORT cameras=3 online=3 offline=0 tampered=0 events=3 alerts=0 meanrisk=6 medianrisk=6 p90risk=6 highrisk=0

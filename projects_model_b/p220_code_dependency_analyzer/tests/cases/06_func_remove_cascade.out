@@ -1,0 +1,28 @@
+OK REGISTERED hub 700
+OK REGISTERED l1 100
+OK REGISTERED l2 200
+OK REGISTERED l3 300
+OK DEPEND hub l1 1
+OK DEPEND hub l2 2
+OK DEPEND hub l3 3
+OK DEPEND l1 l2 4
+OK DEPEND l2 l3 5
+ERR CYCLE DEPEND l3 hub
+OK ANALYZE nodes=4 edges=5 cycles=0 roots=1 leaves=1 density=4166
+EDGE hub>l1
+EDGE hub>l2
+EDGE hub>l3
+EDGE l1>l2
+EDGE l2>l3
+OK REMOVE hub 3 3
+OK ANALYZE nodes=3 edges=2 cycles=0 roots=1 leaves=1 density=3333
+EDGE l1>l2
+EDGE l2>l3
+OK INSPECT l2 loc=200 out=1 in=1 deps=l3
+OK ROLLBACK 1 4 5
+OK ANALYZE nodes=4 edges=5 cycles=0 roots=1 leaves=1 density=4166
+EDGE hub>l1
+EDGE hub>l2
+EDGE hub>l3
+EDGE l1>l2
+EDGE l2>l3

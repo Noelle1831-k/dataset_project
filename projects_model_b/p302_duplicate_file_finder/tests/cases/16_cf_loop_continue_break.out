@@ -1,0 +1,21 @@
+OK INDEX id=L1 active=1
+OK INDEX id=L2 active=2
+OK INDEX id=L3 active=3
+OK INDEX id=L4 active=4
+FILTER matched=1 shown=1
+FILE id=L4 name=l4 size=4 hash=22222222 path=/l4
+OK UPDATE id=L4 active=4
+REPORT groups=1 duplicates=2 reclaim=6
+GROUP size=3 hash=11111111 count=3 reclaim=6 keep=L1
+FILE id=L1 name=l1 path=/l1
+FILE id=L2 name=l2 path=/l2
+FILE id=L3 name=l3 path=/l3
+OK REMOVE id=L1 active=3
+OK ROLLBACK applied=1 active=4 history=5
+FILTER matched=4 shown=2
+FILE id=L4 name=l4 size=4 hash=11111111 path=/l4
+FILE id=L1 name=l1 size=3 hash=11111111 path=/l1
+OK UPDATE id=L2 active=4
+OK REMOVE id=L3 active=3
+STATS files=3 groups=0 duplicates=0 reclaim=0 mean_size=335 median_size=4 p90_size=4 outliers=1 dup_rate_bp=0
+BYE active=3 history=7

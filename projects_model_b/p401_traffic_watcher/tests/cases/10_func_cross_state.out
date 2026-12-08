@@ -1,0 +1,14 @@
+OK REGISTER id=C1 status=FREE score=0
+OK REGISTER id=C2 status=HEAVY score=6300
+OK FILTER count=0
+OK UPDATE id=C2 status=FREE score=600
+OK LEADERBOARD count=2
+RANK rank=1 id=C2 score=600 status=FREE
+RANK rank=2 id=C1 score=0 status=FREE
+OK ROLLBACK applied=1 remaining=2
+OK FILTER count=1
+ROW id=C1 score=0 status=FREE speed=100 occ=0
+OK REMOVE id=C1
+OK REPORT count=1 free=0 busy=0 heavy=1 gridlock=0 avg_speed=50 avg_occ=8000 avg_score=6300 median_speed=50 p90_score=6300 top_id=C2
+OK ROLLBACK applied=2 remaining=1
+OK REPORT count=1 free=1 busy=0 heavy=0 gridlock=0 avg_speed=100 avg_occ=0 avg_score=0 median_speed=100 p90_score=0 top_id=C1

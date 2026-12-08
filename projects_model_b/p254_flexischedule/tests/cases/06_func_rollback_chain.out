@@ -1,0 +1,15 @@
+OK REGISTER id=501 slot=540-560 status=ACTIVE
+OK REGISTER id=502 slot=560-580 status=ACTIVE
+OK REGISTER id=503 slot=580-600 status=ACTIVE
+OK UPDATE id=502 slot=560-580 status=ACTIVE
+OK REMOVE id=501 remaining=2
+OK ROLLBACK steps=2 remaining=3
+TASK id=501 title=A priority=1 duration=20 category=WORK status=ACTIVE slot=540-560 slack=60
+TASK id=502 title=B priority=2 duration=20 category=LEARN status=ACTIVE slot=560-580 slack=60
+TASK id=503 title=C priority=3 duration=20 category=HEALTH status=ACTIVE slot=580-600 slack=60
+COUNT n=3
+OK ROLLBACK steps=1 remaining=2
+TASK id=501 title=A priority=1 duration=20 category=WORK status=ACTIVE slot=540-560 slack=60
+TASK id=502 title=B priority=2 duration=20 category=LEARN status=ACTIVE slot=560-580 slack=60
+COUNT n=2
+REPORT total=2 active=2 done=0 util_bp=277 avg_priority_bp=3000 median_duration=20 p90_duration=20 earliest=540 latest=560

@@ -1,0 +1,15 @@
+INDEX id=L1 name=l1 size=3 hash=11111111 path=/l1
+INDEX id=L2 name=l2 size=3 hash=11111111 path=/l2
+INDEX id=L3 name=l3 size=3 hash=11111111 path=/l3
+INDEX id=L4 name=l4 size=4 hash=22222222 path=/l4
+FILTER min_size=4
+UPDATE id=L4 hash=11111111
+REPORT top=1
+REMOVE id=L1
+ROLLBACK steps=1
+FILTER prefix=l limit=2
+UPDATE id=L2 size=999
+REMOVE id=L3
+REPORT mode=stats
+QUIT
+REPORT

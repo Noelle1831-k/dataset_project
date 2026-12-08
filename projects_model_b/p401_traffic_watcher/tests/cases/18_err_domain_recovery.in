@@ -1,0 +1,15 @@
+REGISTER id=D name=Hub speed=100 flow=0 occ=0
+REGISTER id=D name=Hub speed=100 flow=0 occ=0
+UPDATE id=D speed=30 flow=3000 occ=7000
+ROLLBACK steps=1
+ROLLBACK steps=3
+REMOVE id=D
+ROLLBACK steps=1
+UPDATE id=D speed=1 flow=1 occ=1
+REMOVE id=D
+REGISTER id=D name=Hub speed=0 flow=0 occ=1000
+REGISTER id=E name=East speed=200 flow=9999 occ=10000
+ROLLBACK steps=2
+REPORT
+FILTER
+EXIT

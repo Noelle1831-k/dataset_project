@@ -1,0 +1,14 @@
+INIT athlete=x sport=RUN equipment=BASIC
+INIT athlete=y sport=SWIM equipment=ADVANCED
+PLAN athlete=x goal=ENDURANCE readiness=60 minutes=40
+PLAN athlete=y goal=SPEED readiness=50 minutes=25
+COMPLETE athlete=x session=P0001 effort=70
+COMPLETE athlete=y session=P0002 effort=30
+PLAN athlete=x goal=STRENGTH readiness=85 minutes=35
+COMPLETE athlete=x session=P0003 effort=90
+ROLLBACK athlete=x steps=1
+REPORT athlete=x
+COMPLETE athlete=x session=P0003 effort=60
+LEADERBOARD
+INSPECT session=P0003
+EXIT

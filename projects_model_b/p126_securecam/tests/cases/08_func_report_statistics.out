@@ -1,0 +1,17 @@
+OK REGISTER id=s1 zone=z priority=1
+OK REGISTER id=s2 zone=z priority=1
+OK REGISTER id=s3 zone=z priority=2
+OK REGISTER id=s4 zone=z priority=4
+OK REGISTER id=s5 zone=z priority=5
+OK EVENT id=s2 severity=1 kind=TAMPER risk=5 alerts=0
+OK EVENT id=s3 severity=2 kind=TAMPER risk=13 alerts=0
+OK EVENT id=s4 severity=3 kind=TAMPER risk=24 alerts=0
+OK EVENT id=s5 severity=4 kind=TAMPER risk=32 alerts=0
+OK UPDATE id=s5 status=TAMPERED priority=5 risk=152
+MATCH count=5
+CAM id=s5 zone=z status=TAMPERED priority=5 risk=152 events=1 alerts=0
+CAM id=s4 zone=z status=ONLINE priority=4 risk=24 events=1 alerts=0
+CAM id=s3 zone=z status=ONLINE priority=2 risk=13 events=1 alerts=0
+CAM id=s2 zone=z status=ONLINE priority=1 risk=5 events=1 alerts=0
+CAM id=s1 zone=z status=ONLINE priority=1 risk=0 events=0 alerts=0
+REPORT cameras=5 online=4 offline=0 tampered=1 events=4 alerts=0 meanrisk=38 medianrisk=13 p90risk=152 highrisk=1

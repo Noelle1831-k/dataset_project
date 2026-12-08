@@ -1,0 +1,16 @@
+OK REGISTER id=x rev=1 len=1200
+OK REGISTER id=y rev=2 len=4800
+OK FILTER total=2 shown=2
+CLIP id=y source=reel start=0 end=4800 len=4800 priority=4 score=8200
+CLIP id=x source=reel start=0 end=1200 len=1200 priority=1 score=3000
+OK UPDATE id=x rev=3 len=1300
+OK ROLLBACK rev=2 count=2
+OK INSPECT id=x source=reel start=0 end=1200 len=1200 priority=1 score=3000 rev=2
+OK REGISTER id=z rev=3 len=700
+OK REMOVE id=x rev=4
+OK REPORT count=2 total_len=5500 mean_len=2750 median_len=2750 p90_len=700 min_len=700 max_len=4800 avg_score=9050 long_clips=0
+OK FILTER total=2 shown=2
+CLIP id=z source=other start=0 end=700 len=700 priority=5 score=9900
+CLIP id=y source=reel start=0 end=4800 len=4800 priority=4 score=8200
+OK ROLLBACK rev=1 count=1
+OK REPORT count=1 total_len=1200 mean_len=1200 median_len=1200 p90_len=1200 min_len=1200 max_len=1200 avg_score=3000 long_clips=0

@@ -1,0 +1,19 @@
+OK INDEX id=G1 active=1
+OK INDEX id=G2 active=2
+OK INDEX id=G3 active=3
+OK INDEX id=H1 active=4
+OK INDEX id=H2 active=5
+OK INDEX id=I1 active=6
+OK INDEX id=I2 active=7
+REPORT groups=3 duplicates=4 reclaim=200
+GROUP size=100 hash=aaaaaaaa count=2 reclaim=100 keep=H1
+FILE id=H1 name=h.bin path=/d/h.bin
+FILE id=H2 name=i.bin path=/e/i.bin
+GROUP size=50 hash=99999999 count=3 reclaim=100 keep=G2
+FILE id=G2 name=a.bin path=/b/a.bin
+FILE id=G3 name=m.bin path=/c/m.bin
+FILE id=G1 name=z.bin path=/a/z.bin
+GROUP size=0 hash=00000000 count=2 reclaim=0 keep=I1
+FILE id=I1 name=i1.bin path=/f/i1.bin
+FILE id=I2 name=i2.bin path=/g/i2.bin
+BYE active=7 history=7

@@ -1,0 +1,17 @@
+OK REGISTERED p 10
+OK REGISTERED q 20
+OK REGISTERED r 30
+OK DEPEND p q 1
+OK DEPEND q r 2
+OK DEPEND p r 3
+OK UNDEPEND q r 2
+ERR NOENT UNDEPEND q r
+ERR CYCLE DEPEND r p
+OK DEPEND q r 3
+OK ANALYZE nodes=3 edges=3 cycles=0 roots=1 leaves=1 density=5000
+EDGE p>q
+EDGE p>r
+EDGE q>r
+OK INSPECT p loc=10 out=2 in=0 deps=q,r
+OK IMPACT r dependents=2 direct=2 fanout=0
+DEPENDENTS p,q

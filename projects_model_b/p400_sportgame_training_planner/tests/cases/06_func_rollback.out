@@ -1,0 +1,15 @@
+OK INIT athlete=rr sport=RUN equipment=BASIC
+OK PLAN id=P0001 athlete=rr goal=ENDURANCE sets=4 reps=14 target=210
+OK PLAN id=P0002 athlete=rr goal=SPEED sets=5 reps=10 target=225
+OK PLAN id=P0003 athlete=rr goal=RECOVERY sets=3 reps=12 target=200
+OK COMPLETE athlete=rr session=P0001 score=182 total=182 fatigue=6
+OK COMPLETE athlete=rr session=P0002 score=214 total=396 fatigue=13
+OK COMPLETE athlete=rr session=P0003 score=149 total=545 fatigue=18
+OK ROLLBACK athlete=rr restored=2 total=182 fatigue=6
+OK REPORT athlete=rr sport=RUN sessions=1 total=182 avg=182 best=182 median=182 fatigue=6 band=STEADY
+OK INSPECT session=P0003 athlete=rr goal=RECOVERY status=PENDING score=0
+OK COMPLETE athlete=rr session=P0003 score=179 total=361 fatigue=12
+OK PLAN id=P0004 athlete=rr goal=ENDURANCE sets=4 reps=14 target=500
+OK COMPLETE athlete=rr session=P0004 score=514 total=875 fatigue=20
+OK ROLLBACK athlete=rr restored=1 total=361 fatigue=12
+OK REPORT athlete=rr sport=RUN sessions=2 total=361 avg=180 best=182 median=180 fatigue=12 band=STRONG

@@ -1,0 +1,11 @@
+INIT budget=600
+ADD id=A duration=120 priority=6 deadline=240 name=plan
+ADD id=B duration=60 priority=9 deadline=60 name=urgent
+PROGRESS id=B delta=20
+REMOVE id=A
+ADD id=C duration=45 priority=4 name=review
+ROLLBACK steps=2
+PROGRESS id=A delta=130
+FILTER sort=score top=10
+REPORT
+EXIT

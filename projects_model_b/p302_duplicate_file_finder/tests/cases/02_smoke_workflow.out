@@ -1,0 +1,13 @@
+OK INDEX id=F1 active=1
+OK INDEX id=F2 active=2
+REPORT groups=1 duplicates=1 reclaim=400
+GROUP size=400 hash=1234abcd count=2 reclaim=400 keep=F2
+FILE id=F2 name=copy.log path=/backup/copy.log
+FILE id=F1 name=keep.log path=/logs/keep.log
+OK UPDATE id=F2 active=2
+REPORT groups=0 duplicates=0 reclaim=0
+OK ROLLBACK applied=1 active=2 history=2
+FILTER matched=2 shown=2
+FILE id=F2 name=copy.log size=400 hash=1234abcd path=/backup/copy.log
+FILE id=F1 name=keep.log size=400 hash=1234abcd path=/logs/keep.log
+BYE active=2 history=2

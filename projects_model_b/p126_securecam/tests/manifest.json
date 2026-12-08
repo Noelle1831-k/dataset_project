@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p126_securecam",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, list, report, and score a basic event."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "End-to-end camera lifecycle with rollback and quit."
+    },
+    {
+      "id": "03_func_register_duplicates",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_duplicates.in",
+      "out_file": "cases/03_func_register_duplicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration normalization, duplicate rejection, and reinsertion."
+    },
+    {
+      "id": "04_func_update_state",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_state.in",
+      "out_file": "cases/04_func_update_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Status and priority transitions with invalid recovery."
+    },
+    {
+      "id": "05_func_event_scoring",
+      "tag": "functional",
+      "in_file": "cases/05_func_event_scoring.in",
+      "out_file": "cases/05_func_event_scoring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact event load arithmetic and alert threshold crossing."
+    },
+    {
+      "id": "06_func_filter_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort_ties.in",
+      "out_file": "cases/06_func_filter_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-risk tie-breaking across all three sort modes."
+    },
+    {
+      "id": "07_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_predicates.in",
+      "out_file": "cases/07_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zone, status, and minimum-risk conjunctions with empty results."
+    },
+    {
+      "id": "08_func_report_statistics",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_statistics.in",
+      "out_file": "cases/08_func_report_statistics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, p90, and high-risk aggregation."
+    },
+    {
+      "id": "09_func_rollback_chains",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chains.in",
+      "out_file": "cases/09_func_rollback_chains.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested snapshot replay, empty rollback, and post-replay state."
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove, recreate, journal replay, and identifier resurrection."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries, blank-line skipping, and post-exit ignore."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alert boundary at 99/100, status penalty, and risk cap."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, signed, and out-of-range numeric sweeps."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-camera top-K and multi-key tied rankings."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early exit short-circuiting with unread trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue behavior and explicit loop break."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Unknown commands, arity, identifiers, types, keys, and options."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery and replay."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "500-plus deterministic mixed command workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, rollback, filter, report cycles."
+    }
+  ]
+}

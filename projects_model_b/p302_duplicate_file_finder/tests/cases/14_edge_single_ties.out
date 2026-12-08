@@ -1,0 +1,21 @@
+OK INDEX id=N1 active=1
+REPORT groups=0 duplicates=0 reclaim=0
+FILTER matched=1 shown=1
+FILE id=N1 name=same.txt size=5 hash=abcdef12 path=/b/same.txt
+OK INDEX id=N2 active=2
+OK INDEX id=N3 active=3
+FILTER matched=3 shown=3
+FILE id=N1 name=same.txt size=5 hash=abcdef12 path=/b/same.txt
+FILE id=N2 name=same.txt size=5 hash=abcdef12 path=/a/same.txt
+FILE id=N3 name=same.txt size=5 hash=abcdef12 path=/c/same.txt
+REPORT groups=1 duplicates=2 reclaim=10
+GROUP size=5 hash=abcdef12 count=3 reclaim=10 keep=N2
+FILE id=N2 name=same.txt path=/a/same.txt
+FILE id=N1 name=same.txt path=/b/same.txt
+FILE id=N3 name=same.txt path=/c/same.txt
+OK REMOVE id=N2 active=2
+REPORT groups=1 duplicates=1 reclaim=5
+GROUP size=5 hash=abcdef12 count=2 reclaim=5 keep=N1
+FILE id=N1 name=same.txt path=/b/same.txt
+FILE id=N3 name=same.txt path=/c/same.txt
+BYE active=2 history=4

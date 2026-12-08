@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p220_code_dependency_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "core graph registration and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create/link/unlink/remove/rollback flow"
+    },
+    {
+      "id": "03_func_register_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_inspect.in",
+      "out_file": "cases/03_func_register_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inspect retyping and loc extremes"
+    },
+    {
+      "id": "04_func_depend_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_depend_chain.in",
+      "out_file": "cases/04_func_depend_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "transitive chain impact reporting"
+    },
+    {
+      "id": "05_func_cycle_reject",
+      "tag": "functional",
+      "in_file": "cases/05_func_cycle_reject.in",
+      "out_file": "cases/05_func_cycle_reject.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cycle screening rejects back edges"
+    },
+    {
+      "id": "06_func_remove_cascade",
+      "tag": "functional",
+      "in_file": "cases/06_func_remove_cascade.in",
+      "out_file": "cases/06_func_remove_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cascade delete of incident edges"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step rollback replay"
+    },
+    {
+      "id": "08_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_ties.in",
+      "out_file": "cases/08_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "rank tie-breaks by loc then name"
+    },
+    {
+      "id": "09_func_impact_transitive",
+      "tag": "functional",
+      "in_file": "cases/09_func_impact_transitive.in",
+      "out_file": "cases/09_func_impact_transitive.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "reverse reachability counts"
+    },
+    {
+      "id": "10_func_metrics_rollup",
+      "tag": "functional",
+      "in_file": "cases/10_func_metrics_rollup.in",
+      "out_file": "cases/10_func_metrics_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "mean median p90 aggregations"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty graph guards for every query"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive bounds sweeps at limits"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and overflow-adjacent tokens"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "singleton graph and equal rank keys"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT break and repeated undo"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity and token syntax failures"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain errors then valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "scaled graph with 130 modules"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved churn and rollback cycles"
+    },
+    {
+      "id": "21_func_undepend_rejoin",
+      "tag": "functional",
+      "in_file": "cases/21_func_undepend_rejoin.in",
+      "out_file": "cases/21_func_undepend_rejoin.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "edge removal then re-add cycle check"
+    },
+    {
+      "id": "22_func_inspect_after_rollback",
+      "tag": "functional",
+      "in_file": "cases/22_func_inspect_after_rollback.in",
+      "out_file": "cases/22_func_inspect_after_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inspect reflects rolled back state"
+    }
+  ]
+}

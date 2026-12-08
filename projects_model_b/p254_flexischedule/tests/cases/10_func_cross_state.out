@@ -1,0 +1,10 @@
+OK REGISTER id=901 slot=600-630 status=ACTIVE
+OK REGISTER id=902 slot=630-660 status=ACTIVE
+OK UPDATE id=901 slot=600-630 status=DONE
+OK REGISTER id=903 slot=600-630 status=ACTIVE
+OK REMOVE id=903 remaining=2
+OK ROLLBACK steps=2 remaining=2
+TASK id=901 title=One priority=2 duration=30 category=WORK status=DONE slot=600-630 slack=90
+TASK id=902 title=Two priority=4 duration=30 category=WORK status=ACTIVE slot=630-660 slack=90
+COUNT n=2
+REPORT total=2 active=1 done=1 util_bp=208 avg_priority_bp=6000 median_duration=30 p90_duration=30 earliest=630 latest=630
