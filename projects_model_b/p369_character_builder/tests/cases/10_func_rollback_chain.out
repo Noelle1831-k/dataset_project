@@ -1,0 +1,16 @@
+OK CREATE id=a level=1 xp=0 points=3 score=259
+OK CREATE id=b level=1 xp=0 points=3 score=271
+OK TRAIN id=a xp_gain=250 level=2 xp=150 points=5
+OK EQUIP id=b slot=WEAPON item=STAFF bonus=5
+OK TRAIN id=b stat=INT gain=2 level=1 xp=0 points=1
+OK REPORT count=2 mean=347 median=347 p90=374 min=320 max=374
+RANK rank=1 id=a score=374 level=2 name=Alpha
+RANK rank=2 id=b score=320 level=1 name=Beta
+OK ROLLBACK n=2 remaining=3
+CHAR id=b name=Beta race=ELF class=MAGE level=1 xp=0 points=3 STR=3 AGI=8 INT=12 VIT=3 WEAPON=NONE ARMOR=NONE TRINKET=NONE score=271
+OK ROLLBACK n=2 remaining=1
+OK REPORT count=1 mean=259 median=259 p90=259 min=259 max=259
+RANK rank=1 id=a score=259 level=1 name=Alpha
+ERR BAD_ARG history=1
+OK REPORT count=1 mean=259 median=259 p90=259 min=259 max=259
+RANK rank=1 id=a score=259 level=1 name=Alpha

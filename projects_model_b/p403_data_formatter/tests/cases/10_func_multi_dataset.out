@@ -1,0 +1,20 @@
+OK DEFINE left cols=2
+OK DEFINE right cols=2
+OK APPEND left rows=1
+OK APPEND right rows=1
+OK APPEND right rows=2
+OK FILTER right kept=2
+OK FORMAT left sort rows=1
+OK ROLLBACK right version=3
+OK REPORT left rows=1 unique=1
+COL a sum=4 min=4 max=4 median=4
+COL b sum=4 min=4 max=4 median=4
+OK REPORT right rows=2 unique=1
+COL a sum=-4 min=-2 max=-2 median=-2
+COL b sum=14 min=7 max=7 median=7
+LEADERBOARD metric=unique count=2
+RANK pos=1 id=left value=1
+RANK pos=2 id=right value=1
+LEADERBOARD metric=sum count=2
+RANK pos=1 id=right value=10
+RANK pos=2 id=left value=8

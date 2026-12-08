@@ -1,0 +1,10 @@
+INIT terrain=hills supplies=0 morale=100
+REGISTER id=lo type=infantry strength=1 sector=9 stance=assault
+REGISTER id=hi type=artillery strength=1000 sector=9 stance=flank
+FILTER min_strength=1 max_strength=1
+FILTER min_strength=1000 max_strength=1000
+UPDATE id=lo strength=1000
+FILTER sector=9 sort=strength
+ENGAGE sector=9 enemy=1000
+ROLLBACK steps=1
+REPORT

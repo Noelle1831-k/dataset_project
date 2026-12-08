@@ -1,0 +1,17 @@
+OK INIT terrain=plains supplies=400 morale=55
+OK REGISTER id=s1 type=infantry strength=100 sector=2 stance=assault total=1
+OK REGISTER id=s2 type=cavalry strength=80 sector=3 stance=flank total=2
+OK REGISTER id=s3 type=artillery strength=120 sector=2 stance=defend total=3
+OK UPDATE id=s2 strength=150 sector=4 stance=flank total=3
+OK FILTER count=1
+SQUAD id=s2 type=cavalry strength=150 sector=4 stance=flank score=1500
+OK UPDATE id=s3 strength=120 sector=2 stance=assault total=3
+OK ROLLBACK steps=2 depth=3 total=3 supplies=400 morale=55
+OK FILTER count=3
+SQUAD id=s1 type=infantry strength=100 sector=2 stance=assault score=1000
+SQUAD id=s2 type=cavalry strength=80 sector=3 stance=flank score=800
+SQUAD id=s3 type=artillery strength=120 sector=2 stance=defend score=1200
+ERR DUPLICATE
+OK UPDATE id=s2 strength=80 sector=6 stance=flank total=3
+OK FILTER count=0
+OK REPORT squads=3 sectors=2 total_strength=300 mean_strength=100 median_strength=100 min_strength=80 max_strength=120 avg_score=1000 top_id=s3 top_score=1200 battles=0 wins=0 losses=0

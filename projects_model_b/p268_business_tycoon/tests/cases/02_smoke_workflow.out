@@ -1,0 +1,16 @@
+OK INIT capital=20000 turn=0 staff=0
+OK HIRED id=e1 role=ENG skill=55 salary=300 staff=1
+OK HIRED id=e2 role=OPS skill=70 salary=250 staff=2
+OK HIRED id=e3 role=SALES skill=80 salary=400 staff=3
+OK UPDATED id=e2 role=OPS skill=70 salary=275 staff=3
+OK STEP turn=1 sold=200 revenue=7000 cost=1475 capital=25525
+REPORT turn=1 capital=25525 revenue=7000 cost=1475 profit=5525 staff=3
+METRICS mean_skill=68 median_salary=300 capacity=670
+FILTER role=SALES count=1
+EMP rank=1 id=e3 role=SALES skill=80 salary=400
+OK ROLLBACK steps=1 turn=0 capital=20000 staff=3
+REPORT turn=0 capital=20000 revenue=0 cost=0 profit=0 staff=3
+METRICS mean_skill=68 median_salary=300 capacity=670
+EMP rank=1 id=e3 role=SALES skill=80 salary=400
+EMP rank=2 id=e2 role=OPS skill=70 salary=275
+EMP rank=3 id=e1 role=ENG skill=55 salary=300

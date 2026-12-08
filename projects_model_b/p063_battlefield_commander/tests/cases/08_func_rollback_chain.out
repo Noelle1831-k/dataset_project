@@ -1,0 +1,19 @@
+OK INIT terrain=forest supplies=250 morale=50
+OK REGISTER id=r1 type=infantry strength=100 sector=1 stance=assault total=1
+OK REGISTER id=r2 type=cavalry strength=80 sector=1 stance=defend total=2
+OK ENGAGE sector=1 enemy=30 result=victory force=342 enemy_power=300 casualties=90 routed=0 supplies=240 morale=54 battles=1
+OK UPDATE id=r1 strength=130 sector=1 stance=assault total=2
+OK FILTER count=2
+SQUAD id=r1 type=infantry strength=130 sector=1 stance=assault score=1325
+SQUAD id=r2 type=cavalry strength=40 sector=1 stance=defend score=425
+OK ROLLBACK steps=2 depth=2 total=2 supplies=250 morale=50
+OK FILTER count=2
+SQUAD id=r1 type=infantry strength=100 sector=1 stance=assault score=1000
+SQUAD id=r2 type=cavalry strength=80 sector=1 stance=defend score=800
+OK ROLLBACK steps=1 depth=1 total=1 supplies=250 morale=50
+OK REPORT squads=1 sectors=1 total_strength=100 mean_strength=100 median_strength=100 min_strength=100 max_strength=100 avg_score=1000 top_id=r1 top_score=1000 battles=0 wins=0 losses=0
+OK ROLLBACK steps=1 depth=0 total=0 supplies=250 morale=50
+OK REGISTER id=r3 type=artillery strength=50 sector=2 stance=flank total=1
+OK REPORT squads=1 sectors=1 total_strength=50 mean_strength=50 median_strength=50 min_strength=50 max_strength=50 avg_score=500 top_id=r3 top_score=500 battles=0 wins=0 losses=0
+OK ROLLBACK steps=1 depth=0 total=0 supplies=250 morale=50
+OK REPORT squads=0 sectors=0 total_strength=0 mean_strength=0 median_strength=0 min_strength=0 max_strength=0 avg_score=0 top_id=- top_score=0 battles=0 wins=0 losses=0

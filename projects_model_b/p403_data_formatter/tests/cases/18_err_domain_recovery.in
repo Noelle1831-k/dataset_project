@@ -1,0 +1,19 @@
+DEFINE id=t name=T cols=a,b
+APPEND id=missing vals=1,2
+APPEND id=t vals=1,2
+REPORT id=missing
+REPORT id=t
+ROLLBACK id=t steps=1
+APPEND id=t vals=-3,4
+DEFINE id=t name=Again cols=x
+DEFINE id=u name=U cols=x
+APPEND id=u vals=8
+FILTER id=t col=9 min=0 max=1
+FILTER id=t col=0 min=-4 max=2
+FORMAT id=t action=shuffle
+FORMAT id=t action=reverse
+LEADERBOARD metric=bad top=2
+LEADERBOARD metric=unique top=2
+REPORT id=t
+REPORT id=u
+EXIT

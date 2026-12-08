@@ -1,0 +1,20 @@
+OK REGISTER j1 role=cowboy score=270
+OK REGISTER j2 role=outlaw score=267
+OK REGISTER j3 role=deputy score=213
+OK UPDATE j1 hp=120
+OK REMOVE j2
+OK ENGAGE j1->j3 shots=1 hits=0 damage=0 target_hp=70 status=up
+OK ROLLBACK steps=1 remaining=5
+FILTER count=2 up=2 mean_hp=95 median_score=271
+C j1 name=Jake role=cowboy hp=120 ammo=5 acc=6500 bounty=100 kills=0 status=up score=330
+C j3 name=Lulu role=deputy hp=70 ammo=3 acc=5800 bounty=60 kills=0 status=up score=213
+OK ROLLBACK steps=2 remaining=3
+FILTER count=3 up=3 mean_hp=80 median_score=267
+C j1 name=Jake role=cowboy hp=90 ammo=5 acc=6500 bounty=100 kills=0 status=up score=270
+C j2 name=Kit role=outlaw hp=80 ammo=5 acc=7000 bounty=220 kills=0 status=up score=267
+C j3 name=Lulu role=deputy hp=70 ammo=3 acc=5800 bounty=60 kills=0 status=up score=213
+ERR HISTORY
+FILTER count=3 up=3 mean_hp=80 median_score=267
+C j1 name=Jake role=cowboy hp=90 ammo=5 acc=6500 bounty=100 kills=0 status=up score=270
+C j2 name=Kit role=outlaw hp=80 ammo=5 acc=7000 bounty=220 kills=0 status=up score=267
+C j3 name=Lulu role=deputy hp=70 ammo=3 acc=5800 bounty=60 kills=0 status=up score=213

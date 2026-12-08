@@ -1,0 +1,12 @@
+OK REGISTER id=r1 frames=1
+OK REGISTER id=r2 frames=2
+OK REGISTER id=r3 frames=3
+OK REMOVE id=r2 remaining=2
+ERR NOT_FOUND
+OK REGISTER id=r2 frames=3
+OK FILTER field=width count=3 ids=r2,r1,r3
+OK STITCH project=after band=STRIP width=1613 height=500 pixels=806500 quality=9400 grade=PRISTINE frames=3
+OK REMOVE id=r1 remaining=2
+OK REMOVE id=r3 remaining=1
+OK REPORT project=after band=STRIP frames=3 width=1613 height=500 pixels=806500 quality=9400 grade=PRISTINE rank=1
+OK REPORT scope=frames count=1 min_exposure=4400 max_exposure=4400 mean_exposure=4400 median_exposure=4400 mean_tint=1 min_overlap=25

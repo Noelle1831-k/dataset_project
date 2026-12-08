@@ -1,0 +1,15 @@
+
+DEFINE id=l name=Loop cols=a,b
+APPEND id=l vals=1,2
+APPEND id=l vals=3,4
+APPEND id=l vals=5,6
+FILTER id=l col=1 min=2 max=6
+FILTER id=l col=0 min=0 max=1
+FILTER id=l col=0 min=9 max=10
+FORMAT id=l action=sort col=0
+REPORT id=l
+
+ROLLBACK id=l steps=2
+REPORT id=l
+LEADERBOARD metric=sum top=2
+QUIT

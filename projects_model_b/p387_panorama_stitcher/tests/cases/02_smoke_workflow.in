@@ -1,0 +1,12 @@
+REGISTER id=left width=1600 height=900 exposure=6100 rotation=1 overlap=18 tint=6
+REGISTER id=mid width=1600 height=900 exposure=5900 rotation=-2 overlap=22 tint=2
+REGISTER id=right width=1600 height=900 exposure=6400 rotation=4 overlap=26 tint=9
+STITCH project=sweep frames=left,mid,right mode=wide
+UPDATE id=mid exposure=7200 rotation=-6
+FILTER field=exposure min=6000 sort=rotation order=desc limit=2
+REPORT scope=projects
+ROLLBACK steps=2
+REPORT scope=frames
+STITCH project=sweep frames=left,right mode=crop
+REPORT project=sweep
+QUIT

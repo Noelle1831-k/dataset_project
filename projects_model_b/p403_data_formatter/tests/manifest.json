@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p403_data_formatter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "define, append, report, and ranked output"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "cross-command workflow ending at QUIT"
+    },
+    {
+      "id": "03_func_define_append",
+      "tag": "functional",
+      "in_file": "cases/03_func_define_append.in",
+      "out_file": "cases/03_func_define_append.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-column schema and append width"
+    },
+    {
+      "id": "04_func_filter_bounds",
+      "tag": "functional",
+      "in_file": "cases/04_func_filter_bounds.in",
+      "out_file": "cases/04_func_filter_bounds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive filters on two different columns"
+    },
+    {
+      "id": "05_func_format_sort",
+      "tag": "functional",
+      "in_file": "cases/05_func_format_sort.in",
+      "out_file": "cases/05_func_format_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stable multi-key sorting with duplicate sort keys"
+    },
+    {
+      "id": "06_func_format_dedupe_reverse",
+      "tag": "functional",
+      "in_file": "cases/06_func_format_dedupe_reverse.in",
+      "out_file": "cases/06_func_format_dedupe_reverse.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "first-occurrence dedupe and double reversal"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "nested rollback chains after append and filter mutations"
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "odd and even medians with negative values"
+    },
+    {
+      "id": "09_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_ties.in",
+      "out_file": "cases/09_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "aggregate ties resolved by ascending identifier"
+    },
+    {
+      "id": "10_func_multi_dataset",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_dataset.in",
+      "out_file": "cases/10_func_multi_dataset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "independent state across two registered tables"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty-table statistics and no-snapshot rollback"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive bounds, range limits, and inverted range"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "signed extremes, zero, and negative medians"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-cell tables, exact ties, and top-K boundary"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT must stop immediately and ignore trailing lines"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, repeated branch selection, and QUIT"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "syntax, type, width, and option errors with recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain failures followed by successful recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "deterministic high-volume command and data scale"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create, mutate, rollback, and query cycles"
+    }
+  ]
+}

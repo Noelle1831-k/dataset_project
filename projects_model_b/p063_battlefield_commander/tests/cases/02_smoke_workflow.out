@@ -1,0 +1,12 @@
+OK INIT terrain=forest supplies=220 morale=70
+OK REGISTER id=alpha type=infantry strength=120 sector=1 stance=defend total=1
+OK REGISTER id=bravo type=cavalry strength=90 sector=1 stance=assault total=2
+OK UPDATE id=alpha strength=140 sector=2 stance=defend total=2
+OK FILTER count=1
+SQUAD id=alpha type=infantry strength=140 sector=2 stance=defend score=1400
+OK ENGAGE sector=1 enemy=12 result=victory force=318 enemy_power=120 casualties=27 routed=0 supplies=215 morale=74 battles=1
+OK ROLLBACK steps=2 depth=2 total=2 supplies=220 morale=70
+OK FILTER count=2
+SQUAD id=alpha type=infantry strength=120 sector=1 stance=defend score=1200
+SQUAD id=bravo type=cavalry strength=90 sector=1 stance=assault score=900
+OK REPORT squads=2 sectors=1 total_strength=210 mean_strength=105 median_strength=105 min_strength=90 max_strength=120 avg_score=1050 top_id=alpha top_score=1200 battles=0 wins=0 losses=0

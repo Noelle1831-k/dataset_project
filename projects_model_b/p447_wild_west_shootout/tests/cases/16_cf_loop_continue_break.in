@@ -1,0 +1,12 @@
+# guard clauses should continue the loop
+
+BOGUS x=1
+REGISTER id=c1 name=Cora role=deputy hp=75 ammo=4 acc=7000 bounty=200
+FILTER sort=hp
+REGISTER id=c2 name=C2 role=outlaw hp=65 ammo=3 acc=6600 bounty=300
+REGISTER id=c2 name=C2 role=outlaw hp=65 ammo=3 acc=6600 bounty=300
+UPDATE id=c1 field=hp value=88
+ENGAGE id=c1 target=c2 weapon=revolver shots=1 distance=near
+ROLLBACK steps=09
+LEADERBOARD metric=hp
+EXIT

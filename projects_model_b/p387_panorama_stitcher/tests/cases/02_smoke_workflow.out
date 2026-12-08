@@ -1,0 +1,11 @@
+OK REGISTER id=left frames=1
+OK REGISTER id=mid frames=2
+OK REGISTER id=right frames=3
+OK STITCH project=sweep band=WIDE width=4032 height=1080 pixels=4354560 quality=9250 grade=PRISTINE frames=3
+OK UPDATE id=mid exposure=7200 rotation=-6 tint=2
+OK FILTER field=exposure count=2 ids=right,left
+OK REPORT scope=projects count=1 best=sweep best_quality=9250 mean_quality=9250 total_pixels=4354560
+OK ROLLBACK steps=2 depth=3 frames=3 projects=0
+OK REPORT scope=frames count=3 min_exposure=5900 max_exposure=6400 mean_exposure=6133 median_exposure=6100 mean_tint=5 min_overlap=18
+OK STITCH project=sweep band=CROP width=2784 height=765 pixels=2129760 quality=9324 grade=PRISTINE frames=2
+OK REPORT project=sweep band=CROP frames=2 width=2784 height=765 pixels=2129760 quality=9324 grade=PRISTINE rank=1

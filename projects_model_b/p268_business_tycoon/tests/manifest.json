@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p268_business_tycoon",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialise, hire one engineer, step one turn, and report."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full hire-update-step-report-rollback workflow."
+    },
+    {
+      "id": "03_func_hiring",
+      "tag": "functional",
+      "in_file": "cases/03_func_hiring.in",
+      "out_file": "cases/03_func_hiring.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hire every role, reject a duplicate id, and update a new hire."
+    },
+    {
+      "id": "04_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_remove.in",
+      "out_file": "cases/04_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise skill-only, salary-only, and combined edit branches."
+    },
+    {
+      "id": "05_func_step_economy",
+      "tag": "functional",
+      "in_file": "cases/05_func_step_economy.in",
+      "out_file": "cases/05_func_step_economy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Run several turns with changing demand, price, and marketing."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback one and then two more mutations, checking restored staff."
+    },
+    {
+      "id": "07_func_report_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_sort.in",
+      "out_file": "cases/07_func_report_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verify skill, salary, and id ranking with deliberate ties."
+    },
+    {
+      "id": "08_func_role_filter",
+      "tag": "functional",
+      "in_file": "cases/08_func_role_filter.in",
+      "out_file": "cases/08_func_role_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter each role, recover from a bad role token, and filter empty scope."
+    },
+    {
+      "id": "09_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/09_func_cross_state.in",
+      "out_file": "cases/09_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state changes across steps, edits, add, and rollback."
+    },
+    {
+      "id": "10_func_alerts",
+      "tag": "functional",
+      "in_file": "cases/10_func_alerts.in",
+      "out_file": "cases/10_func_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trigger NO_STAFF, LOW_CAPITAL, and CAPACITY_LIMIT branches."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty report, blank lines, and an immediate clean exit."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sweep price 50/51, zero demand, and min/max staff values."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Reject negatives and overflows, then use legal zero and maximum values."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "One employee followed by equal skill and salary keys."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid EXIT arguments continue, then QUIT short-circuits later input."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating errors and valid commands keep the loop alive."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed fields, duplicates, unknown keys, and type failures."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A deterministic 505-command scale run with scores, reports, and turnover."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved hire/edit/remove/rollback/query cycles under churn."
+    }
+  ]
+}

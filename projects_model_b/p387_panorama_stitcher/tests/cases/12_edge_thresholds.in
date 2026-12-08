@@ -1,0 +1,12 @@
+REGISTER id=t0 width=1 height=1 exposure=0 rotation=-180 overlap=0 tint=-100
+REGISTER id=t1 width=20000 height=20000 exposure=10000 rotation=180 overlap=100 tint=100
+REGISTER id=t2 width=1000 height=600 exposure=5000 rotation=0 overlap=90 tint=0
+STITCH project=extreme frames=t0,t1 mode=wide
+FILTER field=exposure min=0 max=0
+FILTER field=exposure min=10000 max=10000
+FILTER field=overlap min=90 max=90
+FILTER field=rotation min=-180 max=180
+FILTER field=width min=5 max=4
+FILTER field=exposure min=0 max=10000 limit=64
+FILTER limit=0
+EXIT

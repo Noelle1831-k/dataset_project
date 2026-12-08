@@ -1,0 +1,14 @@
+OK DEFINE r cols=1
+OK APPEND r rows=1
+OK APPEND r rows=2
+OK APPEND r rows=3
+OK APPEND r rows=4
+OK ROLLBACK r version=3
+OK APPEND r rows=3
+OK REPORT r rows=3 unique=3
+COL x sum=12 min=1 max=9 median=2
+OK FILTER r kept=1
+OK ROLLBACK r version=4
+OK ROLLBACK r version=1
+OK REPORT r rows=0 unique=0
+COL x sum=0 min=0 max=0 median=0

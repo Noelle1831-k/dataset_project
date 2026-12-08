@@ -1,0 +1,14 @@
+INIT terrain=plains supplies=400 morale=55
+REGISTER id=s1 type=infantry strength=100 sector=2 stance=assault
+REGISTER id=s2 type=cavalry strength=80 sector=3 stance=flank
+REGISTER id=s3 type=artillery strength=120 sector=2 stance=defend
+UPDATE id=s2 strength=150 sector=4
+FILTER type=cavalry
+UPDATE id=s3 stance=assault
+ROLLBACK steps=2
+FILTER sort=name
+REGISTER id=s2 type=infantry strength=5 sector=1 stance=defend
+UPDATE id=s2 sector=6
+FILTER sector=4
+REPORT
+EXIT

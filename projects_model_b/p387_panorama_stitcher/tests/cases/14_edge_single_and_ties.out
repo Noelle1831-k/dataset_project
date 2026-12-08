@@ -1,0 +1,12 @@
+OK REGISTER id=tie0 frames=1
+OK REGISTER id=tie1 frames=2
+OK REGISTER id=tie2 frames=3
+OK REGISTER id=tie3 frames=4
+OK REGISTER id=tie4 frames=5
+OK FILTER field=exposure count=5 ids=tie0,tie1,tie2,tie3,tie4
+OK STITCH project=tieall band=STRIP width=4200 height=600 pixels=2520000 quality=9600 grade=PRISTINE frames=5
+OK STITCH project=tie_small band=STRIP width=1800 height=600 pixels=1080000 quality=9600 grade=PRISTINE frames=2
+OK FILTER field=width count=2 ids=tie0,tie1
+OK FILTER field=height count=5 ids=tie0,tie1,tie2,tie3,tie4
+OK REPORT scope=projects count=2 best=tieall best_quality=9600 mean_quality=9600 total_pixels=3600000
+OK REPORT project=tie_small band=STRIP frames=2 width=1800 height=600 pixels=1080000 quality=9600 grade=PRISTINE rank=2

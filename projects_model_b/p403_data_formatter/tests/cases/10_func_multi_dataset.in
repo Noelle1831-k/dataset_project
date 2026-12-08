@@ -1,0 +1,13 @@
+DEFINE id=left name=Left cols=a,b
+DEFINE id=right name=Right cols=a,b
+APPEND id=left vals=4,4
+APPEND id=right vals=-2,7
+APPEND id=right vals=-2,7
+FILTER id=right col=1 min=0 max=9
+FORMAT id=left action=sort col=1
+ROLLBACK id=right steps=1
+REPORT id=left
+REPORT id=right
+LEADERBOARD metric=unique top=5
+LEADERBOARD metric=sum top=5
+EXIT

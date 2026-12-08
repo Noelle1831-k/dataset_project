@@ -1,0 +1,15 @@
+REGISTER id=h0 width=700 height=400 exposure=4000 rotation=0 overlap=10 tint=0
+REGISTER id=h1 width=760 height=430 exposure=4500 rotation=1 overlap=20 tint=1
+REGISTER id=h2 width=820 height=460 exposure=5000 rotation=2 overlap=30 tint=2
+REGISTER id=h3 width=880 height=490 exposure=5500 rotation=3 overlap=40 tint=3
+STITCH project=a frames=h0,h1
+STITCH project=b frames=h1,h2
+STITCH project=c frames=h2,h3
+STITCH project=d frames=h0,h1,h2,h3
+STITCH project=e frames=h0,h3
+STITCH project=f frames=h0,h2
+REPORT scope=frames
+REPORT scope=projects
+REPORT project=d
+REPORT project=f
+EXIT

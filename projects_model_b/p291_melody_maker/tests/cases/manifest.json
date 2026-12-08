@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p291_melody_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register, append twice, report, then exit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "small edit and undo workflow"
+    },
+    {
+      "id": "03_func_register_variants",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_variants.in",
+      "out_file": "cases/03_func_register_variants.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all presets plus duplicate registration"
+    },
+    {
+      "id": "04_func_append_notes",
+      "tag": "functional",
+      "in_file": "cases/04_func_append_notes.in",
+      "out_file": "cases/04_func_append_notes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "canonical pitch decoding and duration range"
+    },
+    {
+      "id": "05_func_update_fields",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_fields.in",
+      "out_file": "cases/05_func_update_fields.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "independent and combined note field updates"
+    },
+    {
+      "id": "06_func_removes",
+      "tag": "functional",
+      "in_file": "cases/06_func_removes.in",
+      "out_file": "cases/06_func_removes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single removal, all removal, and undo after removal"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "three-level undo chain followed by empty journal"
+    },
+    {
+      "id": "08_func_query_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_query_filters.in",
+      "out_file": "cases/08_func_query_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "style, instrument, count-range, and limit predicates"
+    },
+    {
+      "id": "09_func_query_sorting",
+      "tag": "functional",
+      "in_file": "cases/09_func_query_sorting.in",
+      "out_file": "cases/09_func_query_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stable index tie-breaking across sort keys"
+    },
+    {
+      "id": "10_func_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/10_func_leaderboard.in",
+      "out_file": "cases/10_func_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "leaderboard metrics, filtering, limits, and ties"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty collection and zero-note track semantics"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inclusive tempo, duration, velocity, and count limits"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "MIDI extremes, long durations, and quiet/loud velocities"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single-note tracks with exact ranking ties"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops output immediately and ignores trailing lines"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank-line continuation and guarded error recovery"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "malformed fields followed by a valid recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "unknown id, duplicate id, index bounds, empty journal"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "575-command scale run: 30 tracks, batch edits, reports, and queries"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved register/append/update/undo/remove/undo cycles"
+    }
+  ]
+}

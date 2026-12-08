@@ -1,0 +1,12 @@
+DEFINE id=one name=One cols=only
+APPEND id=one vals=7
+REPORT id=one
+APPEND id=one vals=7
+APPEND id=one vals=7
+FORMAT id=one action=sort col=0
+FORMAT id=one action=dedupe
+REPORT id=one
+DEFINE id=two name=Two cols=only
+APPEND id=two vals=7
+LEADERBOARD metric=sum top=20
+EXIT

@@ -1,0 +1,16 @@
+
+   
+	
+REGISTER id=l1 width=900 height=600 exposure=4500 rotation=0 overlap=20 tint=0
+
+report scope=frames
+FILTER field=exposure sort=exposure order=desc limit=0
+FILTER field=width min=800
+FILTER field=width max=700
+REGISTER id=l2 width=950 height=620 exposure=4600 rotation=1 overlap=22 tint=1
+update id=l2 exposure=4700
+UPDATE id=l2 exposure=4800
+FILTER field=exposure min=4500 max=4800 limit=1
+REPORT project=none
+
+EXIT

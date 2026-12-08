@@ -1,0 +1,18 @@
+REGISTER id=d1 width=1000 height=700 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=d1 width=1000 height=700 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=bad width=0 height=700 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=bad2 width=1000 height=30000 exposure=5000 rotation=0 overlap=20 tint=0
+UPDATE id=d1 exposure=-5
+STITCH project=pd frames=d1,missing
+STITCH project=pd frames=d1,d1
+REGISTER id=d2 width=1100 height=720 exposure=5200 rotation=2 overlap=25 tint=2
+STITCH project=pd frames=d1,d2
+STITCH project=pd frames=d2,d1
+UPDATE id=d1 exposure=9000
+FILTER field=exposure min=9000 sort=exposure
+REPORT project=pd
+REMOVE id=d2
+REPORT project=pd
+ROLLBACK steps=1
+REPORT scope=frames
+EXIT

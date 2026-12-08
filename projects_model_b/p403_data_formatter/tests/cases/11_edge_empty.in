@@ -1,0 +1,10 @@
+DEFINE id=e name=Empty cols=a,b
+REPORT id=e
+FILTER id=e col=0 min=-1000000000 max=1000000000
+FORMAT id=e action=dedupe
+REPORT id=e
+ROLLBACK id=e steps=0
+ROLLBACK id=e steps=1
+LEADERBOARD metric=rows top=1
+REPORT id=e
+EXIT

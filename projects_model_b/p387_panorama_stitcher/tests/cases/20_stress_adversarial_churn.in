@@ -1,0 +1,300 @@
+REGISTER id=c0 width=800 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=c1 width=900 height=650 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=c0 width=692 height=520 exposure=9171 rotation=-107 overlap=61 tint=-32
+STITCH project=cyc0 frames=c0,c1,c0 mode=wide
+FILTER field=exposure min=4719 sort=tint limit=2
+UPDATE id=c0 tint=-74
+ROLLBACK steps=2
+REPORT project=cyc0
+REMOVE id=c0
+REMOVE id=c0
+REPORT scope=projects
+REGISTER id=c3 width=544 height=441 exposure=3403 rotation=105 overlap=24 tint=-22
+STITCH project=cyc1 frames=c3,c0,c1 mode=linear
+FILTER field=exposure min=2059 sort=tint limit=2
+UPDATE id=c3 tint=66
+ROLLBACK steps=1
+REPORT project=cyc0
+REPORT scope=projects
+REGISTER id=c6 width=618 height=523 exposure=400 rotation=-97 overlap=1 tint=-17
+STITCH project=cyc2 frames=c3,c1,c6 mode=linear
+FILTER field=exposure min=343 sort=tint limit=2
+UPDATE id=c6 tint=64
+ROLLBACK steps=3
+REPORT project=cyc2
+REPORT scope=projects
+REGISTER id=c9 width=1492 height=974 exposure=8653 rotation=-18 overlap=84 tint=95
+STITCH project=cyc3 frames=c3,c6,c0 mode=wide
+FILTER field=exposure min=3259 sort=tint limit=2
+UPDATE id=c9 tint=81
+ROLLBACK steps=0
+REPORT project=cyc3
+REPORT scope=projects
+REGISTER id=c12 width=1346 height=1007 exposure=7351 rotation=151 overlap=16 tint=90
+STITCH project=cyc4 frames=c0,c6,c3 mode=wide
+FILTER field=exposure min=1636 sort=tint limit=2
+UPDATE id=c12 tint=4
+ROLLBACK steps=99
+REPORT project=cyc0
+REPORT scope=projects
+REGISTER id=c15 width=1301 height=641 exposure=1658 rotation=19 overlap=28 tint=0
+STITCH project=cyc5 frames=c6,c15,c3 mode=wide
+FILTER field=exposure min=4237 sort=tint limit=2
+UPDATE id=c15 tint=-35
+ROLLBACK steps=99
+REPORT project=cyc0
+REMOVE id=c15
+REMOVE id=c15
+REPORT scope=projects
+REGISTER id=c18 width=705 height=827 exposure=5460 rotation=2 overlap=9 tint=50
+STITCH project=cyc6 frames=c6,c1,c12 mode=linear
+FILTER field=exposure min=1607 sort=tint limit=2
+UPDATE id=c18 tint=15
+ROLLBACK steps=0
+REPORT project=cyc6
+REPORT scope=projects
+REGISTER id=c21 width=527 height=450 exposure=4624 rotation=-178 overlap=7 tint=-97
+STITCH project=cyc7 frames=c9,c1,c0 mode=wide
+FILTER field=exposure min=3441 sort=tint limit=2
+UPDATE id=c21 tint=-64
+ROLLBACK steps=2
+REPORT project=cyc4
+REPORT scope=projects
+REGISTER id=c24 width=1456 height=707 exposure=1354 rotation=-145 overlap=57 tint=15
+STITCH project=cyc8 frames=c18,c21,c24 mode=crop
+FILTER field=exposure min=2215 sort=tint limit=2
+UPDATE id=c24 tint=-76
+ROLLBACK steps=2
+REPORT project=cyc4
+REPORT scope=projects
+REGISTER id=c27 width=788 height=771 exposure=7702 rotation=3 overlap=66 tint=-14
+STITCH project=cyc9 frames=c27,c24,c18 mode=linear
+FILTER field=exposure min=4918 sort=tint limit=2
+UPDATE id=c27 tint=36
+ROLLBACK steps=99
+REPORT project=cyc2
+REPORT scope=projects
+REGISTER id=c30 width=1438 height=591 exposure=7461 rotation=-132 overlap=86 tint=-100
+STITCH project=cyc10 frames=c12,c3,c1 mode=linear
+FILTER field=exposure min=1624 sort=tint limit=2
+UPDATE id=c30 tint=-79
+ROLLBACK steps=0
+REPORT project=cyc8
+REMOVE id=c30
+REMOVE id=c30
+REPORT scope=projects
+REGISTER id=c33 width=948 height=843 exposure=5046 rotation=-113 overlap=36 tint=63
+STITCH project=cyc11 frames=c33,c24,c12 mode=crop
+FILTER field=exposure min=3646 sort=tint limit=2
+UPDATE id=c33 tint=72
+ROLLBACK steps=2
+REPORT project=cyc4
+REPORT scope=projects
+REGISTER id=c36 width=1364 height=493 exposure=54 rotation=-123 overlap=26 tint=-13
+STITCH project=cyc12 frames=c36,c3,c6 mode=crop
+FILTER field=exposure min=2885 sort=tint limit=2
+UPDATE id=c36 tint=-27
+ROLLBACK steps=2
+REPORT project=cyc5
+REPORT scope=projects
+REGISTER id=c39 width=715 height=879 exposure=4445 rotation=-84 overlap=26 tint=-70
+STITCH project=cyc13 frames=c6,c21,c24 mode=crop
+FILTER field=exposure min=1633 sort=tint limit=2
+UPDATE id=c39 tint=92
+ROLLBACK steps=0
+REPORT project=cyc3
+REPORT scope=projects
+REGISTER id=c42 width=944 height=730 exposure=1570 rotation=14 overlap=26 tint=-61
+STITCH project=cyc14 frames=c12,c24,c3 mode=linear
+FILTER field=exposure min=2376 sort=tint limit=2
+UPDATE id=c42 tint=-29
+ROLLBACK steps=1
+REPORT project=cyc1
+REPORT scope=projects
+REGISTER id=c45 width=583 height=422 exposure=5811 rotation=36 overlap=31 tint=14
+STITCH project=cyc15 frames=c9,c33,c27 mode=linear
+FILTER field=exposure min=548 sort=tint limit=2
+UPDATE id=c45 tint=-18
+ROLLBACK steps=3
+REPORT project=cyc9
+REMOVE id=c45
+REMOVE id=c45
+REPORT scope=projects
+REGISTER id=c48 width=1785 height=411 exposure=7076 rotation=-47 overlap=81 tint=55
+STITCH project=cyc16 frames=c12,c27,c21 mode=wide
+FILTER field=exposure min=4204 sort=tint limit=2
+UPDATE id=c48 tint=60
+ROLLBACK steps=2
+REPORT project=cyc3
+REPORT scope=projects
+REGISTER id=c51 width=1019 height=872 exposure=168 rotation=45 overlap=6 tint=42
+STITCH project=cyc17 frames=c42,c51,c6 mode=crop
+FILTER field=exposure min=1048 sort=tint limit=2
+UPDATE id=c51 tint=-94
+ROLLBACK steps=99
+REPORT project=cyc4
+REPORT scope=projects
+REGISTER id=c54 width=1269 height=451 exposure=261 rotation=68 overlap=47 tint=79
+STITCH project=cyc18 frames=c6,c12,c42 mode=wide
+FILTER field=exposure min=2342 sort=tint limit=2
+UPDATE id=c54 tint=97
+ROLLBACK steps=2
+REPORT project=cyc11
+REPORT scope=projects
+REGISTER id=c57 width=525 height=1200 exposure=5486 rotation=18 overlap=44 tint=-97
+STITCH project=cyc19 frames=c24,c18,c48 mode=wide
+FILTER field=exposure min=2512 sort=tint limit=2
+UPDATE id=c57 tint=62
+ROLLBACK steps=1
+REPORT project=cyc5
+REPORT scope=projects
+REGISTER id=c60 width=1463 height=684 exposure=2641 rotation=-52 overlap=22 tint=-34
+STITCH project=cyc20 frames=c42,c48,c36 mode=wide
+FILTER field=exposure min=2224 sort=tint limit=2
+UPDATE id=c60 tint=-54
+ROLLBACK steps=1
+REPORT project=cyc14
+REMOVE id=c60
+REMOVE id=c60
+REPORT scope=projects
+REGISTER id=c63 width=1453 height=918 exposure=9598 rotation=-140 overlap=23 tint=-70
+STITCH project=cyc21 frames=c12,c27,c18 mode=crop
+FILTER field=exposure min=4561 sort=tint limit=2
+UPDATE id=c63 tint=-43
+ROLLBACK steps=3
+REPORT project=cyc18
+REPORT scope=projects
+REGISTER id=c66 width=1185 height=411 exposure=9260 rotation=-136 overlap=3 tint=5
+STITCH project=cyc22 frames=c18,c9,c27 mode=wide
+FILTER field=exposure min=4023 sort=tint limit=2
+UPDATE id=c66 tint=41
+ROLLBACK steps=1
+REPORT project=cyc12
+REPORT scope=projects
+REGISTER id=c69 width=1751 height=660 exposure=9587 rotation=177 overlap=84 tint=44
+STITCH project=cyc23 frames=c1,c42,c36 mode=linear
+FILTER field=exposure min=317 sort=tint limit=2
+UPDATE id=c69 tint=46
+ROLLBACK steps=99
+REPORT project=cyc6
+REPORT scope=projects
+REGISTER id=c72 width=1713 height=709 exposure=1912 rotation=48 overlap=69 tint=-9
+STITCH project=cyc24 frames=c21,c9,c27 mode=crop
+FILTER field=exposure min=3165 sort=tint limit=2
+UPDATE id=c72 tint=85
+ROLLBACK steps=0
+REPORT project=cyc12
+REPORT scope=projects
+REGISTER id=c75 width=514 height=907 exposure=8285 rotation=14 overlap=72 tint=95
+STITCH project=cyc25 frames=c48,c3,c21 mode=linear
+FILTER field=exposure min=794 sort=tint limit=2
+UPDATE id=c75 tint=50
+ROLLBACK steps=1
+REPORT project=cyc15
+REMOVE id=c75
+REMOVE id=c75
+REPORT scope=projects
+REGISTER id=c78 width=1440 height=1107 exposure=6980 rotation=49 overlap=38 tint=30
+STITCH project=cyc26 frames=c6,c57,c1 mode=crop
+FILTER field=exposure min=3327 sort=tint limit=2
+UPDATE id=c78 tint=22
+ROLLBACK steps=2
+REPORT project=cyc2
+REPORT scope=projects
+REGISTER id=c81 width=717 height=406 exposure=8634 rotation=-167 overlap=4 tint=-64
+STITCH project=cyc27 frames=c42,c48,c33 mode=wide
+FILTER field=exposure min=509 sort=tint limit=2
+UPDATE id=c81 tint=-99
+ROLLBACK steps=3
+REPORT project=cyc25
+REPORT scope=projects
+REGISTER id=c84 width=1340 height=964 exposure=7543 rotation=180 overlap=8 tint=10
+STITCH project=cyc28 frames=c33,c63,c84 mode=linear
+FILTER field=exposure min=257 sort=tint limit=2
+UPDATE id=c84 tint=12
+ROLLBACK steps=0
+REPORT project=cyc15
+REPORT scope=projects
+REGISTER id=c87 width=1266 height=930 exposure=4988 rotation=127 overlap=9 tint=99
+STITCH project=cyc29 frames=c1,c48,c84 mode=linear
+FILTER field=exposure min=2487 sort=tint limit=2
+UPDATE id=c87 tint=30
+ROLLBACK steps=3
+REPORT project=cyc2
+REPORT scope=projects
+REGISTER id=c90 width=1338 height=755 exposure=500 rotation=79 overlap=14 tint=48
+STITCH project=cyc30 frames=c18,c1,c42 mode=wide
+FILTER field=exposure min=4203 sort=tint limit=2
+UPDATE id=c90 tint=44
+ROLLBACK steps=2
+REPORT project=cyc26
+REMOVE id=c90
+REMOVE id=c90
+REPORT scope=projects
+REGISTER id=c93 width=1148 height=1084 exposure=4494 rotation=109 overlap=4 tint=-50
+STITCH project=cyc31 frames=c21,c78,c66 mode=wide
+FILTER field=exposure min=713 sort=tint limit=2
+UPDATE id=c93 tint=-55
+ROLLBACK steps=3
+REPORT project=cyc6
+REPORT scope=projects
+REGISTER id=c96 width=1681 height=676 exposure=9400 rotation=11 overlap=66 tint=89
+STITCH project=cyc32 frames=c69,c93,c39 mode=wide
+FILTER field=exposure min=4994 sort=tint limit=2
+UPDATE id=c96 tint=-44
+ROLLBACK steps=1
+REPORT project=cyc13
+REPORT scope=projects
+REGISTER id=c99 width=830 height=976 exposure=7416 rotation=139 overlap=59 tint=73
+STITCH project=cyc33 frames=c69,c84,c81 mode=wide
+FILTER field=exposure min=1756 sort=tint limit=2
+UPDATE id=c99 tint=-55
+ROLLBACK steps=1
+REPORT project=cyc13
+REPORT scope=projects
+REGISTER id=c102 width=930 height=849 exposure=3843 rotation=149 overlap=40 tint=-11
+STITCH project=cyc34 frames=c9,c102,c96 mode=wide
+FILTER field=exposure min=4973 sort=tint limit=2
+UPDATE id=c102 tint=-54
+ROLLBACK steps=1
+REPORT project=cyc2
+REPORT scope=projects
+REGISTER id=c105 width=552 height=925 exposure=2823 rotation=97 overlap=31 tint=72
+STITCH project=cyc35 frames=c42,c39,c66 mode=wide
+FILTER field=exposure min=2639 sort=tint limit=2
+UPDATE id=c105 tint=77
+ROLLBACK steps=1
+REPORT project=cyc27
+REMOVE id=c105
+REMOVE id=c105
+REPORT scope=projects
+REGISTER id=c108 width=665 height=1135 exposure=5852 rotation=-80 overlap=40 tint=-15
+STITCH project=cyc36 frames=c6,c33,c21 mode=wide
+FILTER field=exposure min=3947 sort=tint limit=2
+UPDATE id=c108 tint=95
+ROLLBACK steps=1
+REPORT project=cyc4
+REPORT scope=projects
+REGISTER id=c111 width=840 height=860 exposure=7930 rotation=-130 overlap=20 tint=-29
+STITCH project=cyc37 frames=c33,c3,c24 mode=wide
+FILTER field=exposure min=533 sort=tint limit=2
+UPDATE id=c111 tint=9
+ROLLBACK steps=1
+REPORT project=cyc15
+REPORT scope=projects
+REGISTER id=c114 width=656 height=1007 exposure=137 rotation=116 overlap=25 tint=86
+STITCH project=cyc38 frames=c69,c0,c36 mode=wide
+FILTER field=exposure min=654 sort=tint limit=2
+UPDATE id=c114 tint=-72
+ROLLBACK steps=1
+REPORT project=cyc27
+REPORT scope=projects
+REGISTER id=c117 width=969 height=1128 exposure=821 rotation=170 overlap=32 tint=85
+STITCH project=cyc39 frames=c96,c51,c27 mode=crop
+FILTER field=exposure min=4029 sort=tint limit=2
+UPDATE id=c117 tint=-36
+ROLLBACK steps=3
+REPORT project=cyc4
+REPORT scope=projects
+REPORT scope=frames
+EXIT

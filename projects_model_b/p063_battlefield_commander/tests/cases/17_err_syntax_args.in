@@ -1,0 +1,18 @@
+INIT terrain=plains
+INIT terrain=lava supplies=10 morale=10
+INIT terrain=plains supplies=100 morale=40
+REGISTER id=c1 type=infantry strength
+REGISTER id=c1 type=infantry strength=10 sector=1 stance=defend
+REGISTER id=c1 type=infantry strength=20 sector=2 stance=flank
+WALK
+UPDATE id=c1
+UPDATE id=c1 strength=11 sector=2 stance=defend extra=1
+FILTER sort=height
+FILTER top=0
+ENGAGE sector=1 enemy=-1
+ROLLBACK steps=0
+UPDATE id=c1 strength=30 stance=assault
+FILTER sort=score
+ROLLBACK steps=1
+REPORT
+EXIT

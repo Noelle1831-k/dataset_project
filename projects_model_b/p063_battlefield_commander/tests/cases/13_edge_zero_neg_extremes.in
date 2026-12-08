@@ -1,0 +1,13 @@
+INIT terrain=desert supplies=1000 morale=0
+REGISTER id=z0 type=artillery strength=1 sector=1 stance=defend
+ENGAGE sector=1 enemy=1
+REPORT
+UPDATE id=z0 strength=1000
+FILTER min_strength=0 max_strength=0
+FILTER min_strength=0 max_strength=1000 sort=score
+ROLLBACK steps=1
+FILTER min_strength=-1
+REGISTER id=bad type=infantry strength=-5 sector=1 stance=defend
+FILTER top=-1
+REPORT
+EXIT

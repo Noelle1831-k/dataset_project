@@ -1,0 +1,16 @@
+INIT terrain=forest supplies=180 morale=60
+REGISTER id=n1 type=infantry strength=70 sector=2 stance=assault
+REGISTER id=n2 type=cavalry strength=110 sector=5 stance=flank
+REGISTER id=n3 type=artillery strength=90 sector=2 stance=defend
+FILTER sector=2 sort=strength top=1
+ENGAGE sector=2 enemy=8
+UPDATE id=n2 sector=2 stance=assault
+FILTER sector=2 sort=score
+ROLLBACK steps=2
+FILTER sector=5
+INIT terrain=desert supplies=90 morale=90
+REPORT
+REGISTER id=z1 type=infantry strength=5 sector=9 stance=defend
+ENGAGE sector=9 enemy=1000
+FILTER sector=9 sort=name
+EXIT

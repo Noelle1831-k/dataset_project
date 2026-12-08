@@ -1,0 +1,13 @@
+OK DEFINE alpha cols=2
+OK DEFINE beta cols=2
+OK APPEND alpha rows=1
+OK APPEND beta rows=1
+OK FILTER alpha kept=0
+OK FORMAT beta dedupe rows=1
+OK ROLLBACK alpha version=2
+OK REPORT alpha rows=1 unique=1
+COL x sum=-5 min=-5 max=-5 median=-5
+COL y sum=8 min=8 max=8 median=8
+LEADERBOARD metric=unique count=2
+RANK pos=1 id=alpha value=1
+RANK pos=2 id=beta value=1

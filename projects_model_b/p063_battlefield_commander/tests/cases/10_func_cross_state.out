@@ -1,0 +1,21 @@
+OK INIT terrain=forest supplies=180 morale=60
+OK REGISTER id=n1 type=infantry strength=70 sector=2 stance=assault total=1
+OK REGISTER id=n2 type=cavalry strength=110 sector=5 stance=flank total=2
+OK REGISTER id=n3 type=artillery strength=90 sector=2 stance=defend total=3
+OK FILTER count=1
+SQUAD id=n3 type=artillery strength=90 sector=2 stance=defend score=900
+OK ENGAGE sector=2 enemy=8 result=victory force=345 enemy_power=80 casualties=37 routed=0 supplies=170 morale=64 battles=1
+OK UPDATE id=n2 strength=110 sector=2 stance=assault total=3
+OK FILTER count=3
+SQUAD id=n2 type=cavalry strength=110 sector=2 stance=assault score=1100
+SQUAD id=n3 type=artillery strength=69 sector=2 stance=defend score=715
+SQUAD id=n1 type=infantry strength=54 sector=2 stance=assault score=565
+OK ROLLBACK steps=2 depth=3 total=3 supplies=180 morale=60
+OK FILTER count=1
+SQUAD id=n2 type=cavalry strength=110 sector=5 stance=flank score=1100
+OK INIT terrain=desert supplies=90 morale=90
+OK REPORT squads=0 sectors=0 total_strength=0 mean_strength=0 median_strength=0 min_strength=0 max_strength=0 avg_score=0 top_id=- top_score=0 battles=0 wins=0 losses=0
+OK REGISTER id=z1 type=infantry strength=5 sector=9 stance=defend total=1
+OK ENGAGE sector=9 enemy=1000 result=defeat force=278 enemy_power=10000 casualties=2 routed=0 supplies=75 morale=84 battles=1
+OK FILTER count=1
+SQUAD id=z1 type=infantry strength=3 sector=9 stance=defend score=15

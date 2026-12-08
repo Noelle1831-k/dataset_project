@@ -1,0 +1,12 @@
+DEFINE id=d name=Dedupe cols=a,b
+APPEND id=d vals=1,2
+APPEND id=d vals=1,2
+APPEND id=d vals=-3,4
+APPEND id=d vals=1,2
+FORMAT id=d action=dedupe
+REPORT id=d
+FORMAT id=d action=reverse
+FORMAT id=d action=reverse
+ROLLBACK id=d steps=2
+REPORT id=d
+EXIT

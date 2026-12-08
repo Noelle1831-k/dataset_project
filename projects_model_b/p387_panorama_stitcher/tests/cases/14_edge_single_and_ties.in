@@ -1,0 +1,13 @@
+REGISTER id=tie0 width=1000 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=tie1 width=1000 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=tie2 width=1000 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=tie3 width=1000 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=tie4 width=1000 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+FILTER field=exposure sort=exposure order=desc
+STITCH project=tieall frames=tie0,tie1,tie2,tie3,tie4
+STITCH project=tie_small frames=tie4,tie3
+FILTER field=width sort=exposure order=desc limit=2
+FILTER field=height sort=tint order=asc
+REPORT scope=projects
+REPORT project=tie_small
+EXIT

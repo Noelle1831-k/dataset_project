@@ -1,0 +1,8 @@
+REGISTER id=bare1 width=800 height=600 exposure=5000 rotation=0 overlap=20 tint=0
+REGISTER id=bare2 width=900 height=700 exposure=5000 rotation=0 overlap=20 tint=0
+UPDATE id=bare1 tint=-100
+FILTER field=tint min=-100 max=-100
+REPORT project=missing
+STITCH project=dup frames=bare1,bare2
+REPORT project=dup
+EXIT

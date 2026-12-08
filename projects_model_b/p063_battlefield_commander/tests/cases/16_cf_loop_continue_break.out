@@ -1,0 +1,21 @@
+OK INIT terrain=plains supplies=90 morale=30
+OK REGISTER id=q1 type=infantry strength=25 sector=7 stance=defend total=1
+OK REGISTER id=q2 type=cavalry strength=25 sector=8 stance=assault total=2
+ERR ARG
+OK FILTER count=1
+SQUAD id=q1 type=infantry strength=25 sector=7 stance=defend score=250
+OK UPDATE id=q1 strength=50 sector=7 stance=defend total=2
+OK FILTER count=1
+SQUAD id=q1 type=infantry strength=50 sector=7 stance=defend score=500
+OK ENGAGE sector=7 enemy=10 result=victory force=144 enemy_power=100 casualties=21 routed=0 supplies=85 morale=34 battles=1
+OK FILTER count=1
+SQUAD id=q1 type=infantry strength=29 sector=7 stance=defend score=315
+OK UPDATE id=q2 strength=25 sector=7 stance=flank total=2
+OK FILTER count=2
+SQUAD id=q1 type=infantry strength=29 sector=7 stance=defend score=315
+SQUAD id=q2 type=cavalry strength=25 sector=7 stance=flank score=250
+OK ROLLBACK steps=1 depth=4 total=2 supplies=85 morale=34
+OK FILTER count=1
+SQUAD id=q1 type=infantry strength=29 sector=7 stance=defend score=315
+ERR ARG
+OK REPORT squads=2 sectors=2 total_strength=54 mean_strength=27 median_strength=27 min_strength=25 max_strength=29 avg_score=282 top_id=q1 top_score=315 battles=1 wins=1 losses=0

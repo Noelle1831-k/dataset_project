@@ -1,0 +1,10 @@
+DEFINE id=alpha name=Main cols=x,y
+DEFINE id=beta name=Side cols=u,v
+APPEND id=alpha vals=-5,8
+APPEND id=beta vals=4,4
+FILTER id=alpha col=0 min=-4 max=9
+FORMAT id=beta action=dedupe
+ROLLBACK id=alpha steps=1
+REPORT id=alpha
+LEADERBOARD metric=unique top=2
+QUIT

@@ -1,0 +1,25 @@
+OK DEFINE t cols=2
+ERR NOT_FOUND
+OK APPEND t rows=1
+ERR NOT_FOUND
+OK REPORT t rows=1 unique=1
+COL a sum=1 min=1 max=1 median=1
+COL b sum=2 min=2 max=2 median=2
+OK ROLLBACK t version=1
+OK APPEND t rows=1
+ERR ARG
+OK DEFINE u cols=1
+OK APPEND u rows=1
+ERR ARG
+OK FILTER t kept=1
+ERR ARG
+OK FORMAT t reverse rows=1
+ERR ARG
+LEADERBOARD metric=unique count=2
+RANK pos=1 id=t value=1
+RANK pos=2 id=u value=1
+OK REPORT t rows=1 unique=1
+COL a sum=-3 min=-3 max=-3 median=-3
+COL b sum=4 min=4 max=4 median=4
+OK REPORT u rows=1 unique=1
+COL x sum=8 min=8 max=8 median=8

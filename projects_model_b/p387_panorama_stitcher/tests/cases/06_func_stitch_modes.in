@@ -1,0 +1,13 @@
+REGISTER id=s1 width=1000 height=500 exposure=5000 rotation=0 overlap=40 tint=0
+REGISTER id=s2 width=1100 height=620 exposure=5100 rotation=8 overlap=50 tint=2
+REGISTER id=s3 width=900 height=480 exposure=4900 rotation=-8 overlap=60 tint=-2
+STITCH project=plan_linear frames=s1,s2,s3 mode=linear
+REPORT project=plan_linear
+STITCH project=plan_wide frames=s1,s2,s3 mode=wide
+REPORT project=plan_wide
+STITCH project=plan_crop frames=s1,s2,s3 mode=crop
+REPORT project=plan_crop
+REPORT scope=projects
+FILTER field=height max=480
+FILTER field=overlap min=50 sort=overlap order=desc
+EXIT

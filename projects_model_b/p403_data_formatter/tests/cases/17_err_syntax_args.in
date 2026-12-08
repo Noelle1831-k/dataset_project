@@ -1,0 +1,26 @@
+DEFINE id=x name=n cols=a,b extra=1
+DEFINE id=x name=n cols=a,b
+APPEND id=x vals=1
+APPEND id=x vals=1,2,3
+APPEND id=x vals=one,2
+APPEND id=x vals=1,2
+APPEND id=x id=y vals=1,2
+APPEND id=x vals
+FILTER id=x col=2 min=0 max=1
+FILTER id=x col=0 min=5 max=1
+FILTER id=x col=0 min=0 max=4
+FORMAT id=x action=sort
+FORMAT id=x action=shuffle
+FORMAT id=x action=dedupe col=0
+ROLLBACK id=x steps=-1
+ROLLBACK id=x steps=9
+ROLLBACK id=x steps=0
+LEADERBOARD metric=bogus top=2
+LEADERBOARD metric=sum top=0
+DEFINE id=x name=dup cols=a,b
+DEFINE id=bad! name=n cols=a
+DEFINE id=z name=n cols=a,a
+BOGUS a=b
+EXIT extra=1
+REPORT id=x
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=min name=Min role=townsfolk hp=1 ammo=0 acc=0 bounty=0
+REGISTER id=max name=Max role=deputy hp=200 ammo=50 acc=10000 bounty=1000000
+FILTER min_hp=1 max_hp=1
+FILTER min_hp=200 max_hp=200
+FILTER min_hp=2 max_hp=199
+UPDATE id=min field=hp value=1
+UPDATE id=min field=hp value=201
+UPDATE id=min field=ammo value=0
+UPDATE id=min field=acc value=10000
+UPDATE id=min field=bounty value=1000000
+ENGAGE id=min target=max weapon=revolver shots=0 distance=near
+FILTER min_hp=100 max_hp=200 sort=hp order=desc
+LEADERBOARD metric=bounty
+EXIT

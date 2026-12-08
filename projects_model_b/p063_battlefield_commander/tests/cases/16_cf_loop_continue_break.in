@@ -1,0 +1,16 @@
+INIT terrain=plains supplies=90 morale=30
+REGISTER id=q1 type=infantry strength=25 sector=7 stance=defend
+REGISTER id=q2 type=cavalry strength=25 sector=8 stance=assault
+FILTER min_strength=50 max_strength=10
+FILTER type=infantry top=1
+UPDATE id=q1 strength=50
+FILTER min_strength=50
+ENGAGE sector=7 enemy=10
+FILTER sector=7 sort=score
+UPDATE id=q2 sector=7 stance=flank
+FILTER sector=7 sort=strength
+ROLLBACK steps=1
+FILTER sector=7
+ROLLBACK steps=99
+REPORT
+EXIT

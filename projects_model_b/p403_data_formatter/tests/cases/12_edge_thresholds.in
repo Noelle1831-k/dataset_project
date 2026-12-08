@@ -1,0 +1,14 @@
+DEFINE id=b name=Bounds cols=a,b
+APPEND id=b vals=-1000000000,1000000000
+APPEND id=b vals=-1,0
+APPEND id=b vals=0,1
+APPEND id=b vals=1,2
+FILTER id=b col=0 min=-1 max=1
+FILTER id=b col=1 min=0 max=1
+FILTER id=b col=0 min=2 max=1
+FILTER id=b col=0 min=0 max=0
+FILTER id=b col=0 min=-1000000000 max=1000000000
+REPORT id=b
+LEADERBOARD metric=rows top=20
+LEADERBOARD metric=rows top=1
+EXIT

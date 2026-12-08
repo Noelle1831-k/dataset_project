@@ -1,0 +1,17 @@
+OK DEFINE l cols=2
+OK APPEND l rows=1
+OK APPEND l rows=2
+OK APPEND l rows=3
+OK FILTER l kept=3
+OK FILTER l kept=1
+OK FILTER l kept=0
+OK FORMAT l sort rows=0
+OK REPORT l rows=0 unique=0
+COL a sum=0 min=0 max=0 median=0
+COL b sum=0 min=0 max=0 median=0
+OK ROLLBACK l version=6
+OK REPORT l rows=1 unique=1
+COL a sum=1 min=1 max=1 median=1
+COL b sum=2 min=2 max=2 median=2
+LEADERBOARD metric=sum count=1
+RANK pos=1 id=l value=3

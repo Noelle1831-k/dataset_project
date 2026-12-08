@@ -1,0 +1,18 @@
+REGISTER id=f1 width=1200 height=800 exposure=3000 rotation=0 overlap=0 tint=0
+REGISTER id=f2 width=1200 height=800 exposure=5000 rotation=0 overlap=0 tint=0
+UPDATE id=f1 exposure=0
+FILTER field=exposure min=0 max=0
+UPDATE id=f1 exposure=2500
+FILTER field=exposure min=2500 max=2500
+UPDATE id=f1 exposure=9999
+FILTER field=exposure min=9999 max=9999
+UPDATE id=f1 exposure=10000
+FILTER field=exposure min=10000 max=10000
+UPDATE id=f1 exposure=5000
+FILTER field=exposure min=5000 max=5000
+UPDATE id=f2 rotation=180
+UPDATE id=f2 rotation=-180
+UPDATE id=f2 tint=100
+UPDATE id=f2 tint=-100
+REPORT scope=frames
+EXIT

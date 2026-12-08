@@ -1,0 +1,14 @@
+OK INIT terrain=hills supplies=0 morale=100
+OK REGISTER id=lo type=infantry strength=1 sector=9 stance=assault total=1
+OK REGISTER id=hi type=artillery strength=1000 sector=9 stance=flank total=2
+OK FILTER count=1
+SQUAD id=lo type=infantry strength=1 sector=9 stance=assault score=10
+OK FILTER count=1
+SQUAD id=hi type=artillery strength=1000 sector=9 stance=flank score=10000
+OK UPDATE id=lo strength=1000 sector=9 stance=assault total=2
+OK FILTER count=2
+SQUAD id=hi type=artillery strength=1000 sector=9 stance=flank score=10000
+SQUAD id=lo type=infantry strength=1000 sector=9 stance=assault score=10000
+ERR SUPPLIES
+OK ROLLBACK steps=1 depth=2 total=2 supplies=0 morale=100
+OK REPORT squads=2 sectors=1 total_strength=1001 mean_strength=500 median_strength=500 min_strength=1 max_strength=1000 avg_score=5005 top_id=hi top_score=10000 battles=0 wins=0 losses=0

@@ -1,0 +1,17 @@
+OK REGISTER id=f1 frames=1
+OK REGISTER id=f2 frames=2
+OK UPDATE id=f1 exposure=0 rotation=0 tint=0
+OK FILTER field=exposure count=1 ids=f1
+OK UPDATE id=f1 exposure=2500 rotation=0 tint=0
+OK FILTER field=exposure count=1 ids=f1
+OK UPDATE id=f1 exposure=9999 rotation=0 tint=0
+OK FILTER field=exposure count=1 ids=f1
+OK UPDATE id=f1 exposure=10000 rotation=0 tint=0
+OK FILTER field=exposure count=1 ids=f1
+OK UPDATE id=f1 exposure=5000 rotation=0 tint=0
+OK FILTER field=exposure count=2 ids=f1,f2
+OK UPDATE id=f2 exposure=5000 rotation=180 tint=0
+OK UPDATE id=f2 exposure=5000 rotation=-180 tint=0
+OK UPDATE id=f2 exposure=5000 rotation=-180 tint=100
+OK UPDATE id=f2 exposure=5000 rotation=-180 tint=-100
+OK REPORT scope=frames count=2 min_exposure=5000 max_exposure=5000 mean_exposure=5000 median_exposure=5000 mean_tint=-50 min_overlap=0

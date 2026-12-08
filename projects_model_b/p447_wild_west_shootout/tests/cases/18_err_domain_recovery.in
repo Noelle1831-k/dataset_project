@@ -1,0 +1,18 @@
+REGISTER id=o1 name=O1 role=outlaw hp=100 ammo=2 acc=10000 bounty=100
+REGISTER id=tiny name=Tiny role=townsfolk hp=1 ammo=1 acc=100 bounty=77
+REGISTER id=o3 name=O3 role=deputy hp=70 ammo=3 acc=6000 bounty=30
+REGISTER id=o4 name=O4 role=marshal hp=50 ammo=2 acc=500 bounty=0
+REGISTER id=o5 name=O5 role=cowboy hp=50 ammo=2 acc=500 bounty=0 weapon=slingshot
+REGISTER id=o1 name=Dup role=cowboy hp=20 ammo=1 acc=100 bounty=0
+ENGAGE id=o1 target=ghost weapon=revolver shots=1 distance=near
+ENGAGE id=o1 target=o1 weapon=revolver shots=1 distance=near
+ENGAGE id=o1 target=tiny weapon=revolver shots=3 distance=far
+ENGAGE id=o1 target=tiny weapon=shotgun shots=1 distance=near
+UPDATE id=tiny field=hp value=1
+UPDATE id=o1 field=ammo value=6
+ROLLBACK steps=99
+REMOVE id=ghost
+FILTER status=down
+LEADERBOARD metric=kills
+REMOVE id=o3
+EXIT

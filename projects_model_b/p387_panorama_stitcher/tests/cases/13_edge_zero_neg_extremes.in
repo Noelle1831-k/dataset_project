@@ -1,0 +1,10 @@
+REGISTER id=neg width=1 height=1 exposure=0 rotation=-1 overlap=0 tint=-100
+UPDATE id=neg rotation=-180 tint=-100
+STITCH project=n1 frames=neg,neg
+STITCH project=n2 frames=neg
+FILTER field=height min=0 max=0
+FILTER field=tint min=-100 max=-100 sort=tint order=desc
+REPORT scope=frames
+ROLLBACK steps=0
+ROLLBACK steps=-1
+EXIT

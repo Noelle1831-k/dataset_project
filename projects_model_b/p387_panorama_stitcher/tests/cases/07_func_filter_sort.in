@@ -1,0 +1,12 @@
+REGISTER id=g0 width=500 height=300 exposure=3000 rotation=-2 overlap=0 tint=-3
+REGISTER id=g1 width=510 height=305 exposure=3700 rotation=-1 overlap=9 tint=-2
+REGISTER id=g2 width=520 height=310 exposure=4400 rotation=0 overlap=18 tint=-1
+REGISTER id=g3 width=530 height=315 exposure=5100 rotation=1 overlap=27 tint=0
+REGISTER id=g4 width=540 height=320 exposure=5800 rotation=2 overlap=36 tint=1
+FILTER field=exposure sort=exposure desc
+FILTER field=rotation sort=rotation order=desc limit=2
+FILTER field=width min=520 max=530 sort=width
+FILTER field=tint min=-3 max=0 sort=exposure order=desc
+FILTER field=overlap min=36 sort=tint limit=1
+FILTER field=height min=310 sort=height order=desc limit=3
+EXIT

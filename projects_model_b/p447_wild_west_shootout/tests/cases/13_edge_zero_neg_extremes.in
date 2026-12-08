@@ -1,0 +1,10 @@
+REGISTER id=zero name=Zero role=townsfolk hp=1 ammo=0 acc=0 bounty=0
+REGISTER id=full name=Full role=deputy hp=200 ammo=50 acc=10000 bounty=1000000
+UPDATE id=full field=bounty value=0
+UPDATE id=full field=acc value=10000
+UPDATE id=full field=hp value=-5
+REGISTER id=bad name=Neg role=cowboy hp=-1 ammo=0 acc=0 bounty=0
+UPDATE id=zero field=ammo value=-1
+FILTER min_hp=0 max_hp=200 sort=score order=desc
+LEADERBOARD metric=accuracy
+EXIT

@@ -1,0 +1,11 @@
+REGISTER id=x1 width=1200 height=700 exposure=4500 rotation=-4 overlap=15 tint=-2
+REGISTER id=x2 width=1250 height=720 exposure=4800 rotation=3 overlap=25 tint=4
+STITCH project=first frames=x1,x2
+UPDATE id=x2 exposure=9000
+STITCH project=second frames=x1,x2 mode=wide
+STITCH project=third frames=x1,x2 mode=crop
+REPORT scope=projects
+REPORT project=first
+REPORT project=third
+FILTER field=exposure min=4700 max=9100 sort=exposure order=desc
+EXIT
