@@ -1,0 +1,10 @@
+NOPE
+REGISTER id=x
+REGISTER id=x origin=y destination=z mode=bus distance_m=1 duration_min=1 cost_cents=1 seats=2 extra=3
+UPDATE id=missing duration_min=abc
+PLAN origin=a destination=b max_duration=zero budget_cents=1
+REGISTER id=a! origin=x destination=y mode=bus distance_m=1 duration_min=1 cost_cents=1 seats=2
+REGISTER id=ok1 origin=a destination=b mode=bus distance_m=100 duration_min=10 cost_cents=100 seats=20
+FILTER
+UPDATE id=ok1 duration_min=20
+REPORT

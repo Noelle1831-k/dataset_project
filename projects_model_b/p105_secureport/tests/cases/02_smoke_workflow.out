@@ -1,0 +1,9 @@
+OK REGISTER id=dns
+OK REGISTER id=db
+OK UPDATE id=db TIER=GUEST
+OK REMOVE id=dns
+ENTRY id=dns port=53 proto=UDP peer=resolver tier=TRUSTED risk=100 status=removed
+FILTER count=1
+REPORT active=1 blocked=0 mean=500 median=500 min=500 max=500 p90=500
+OK ROLLBACK applied=2
+REPORT active=2 blocked=0 mean=300 median=100 min=100 max=500 p90=100

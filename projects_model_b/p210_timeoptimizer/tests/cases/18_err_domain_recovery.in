@@ -1,0 +1,14 @@
+ADD id=a dur=10 prio=1 due=100
+ADD id=a dur=20 prio=2 due=200
+ADD id=b dur=5 prio=2 due=50 deps=ghost
+ADD id=b dur=5 prio=2 due=50 deps=b
+ADD id=b dur=5 prio=2 due=50 deps=a
+ADD id=c dur=5 prio=2 due=50 deps=b
+UPDATE id=c deps=c
+UPDATE id=ghost dur=1
+REMOVE id=ghost
+UPDATE id=c deps=- done=1
+ROLLBACK version=2
+FILTER
+ADD id=z dur=1 prio=1 due=1
+REPORT

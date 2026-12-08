@@ -1,0 +1,15 @@
+OK REGISTER dead 0 CRITICAL
+ALERT dead
+OK REGISTER weak 4000 CRITICAL
+ALERT weak
+OK REGISTER mid 6000 LOW
+OK REGISTER strong 9400 HIGH
+REPORT files=4 lines=750 covered=187 coverage_bps=2493 mean_bps=4850 median_bps=5000 p90_bps=6000 critical=2 low=1 moderate=0 high=1
+RESULT 2
+weak ./lib/weak.py 4000 CRITICAL
+dead ./lib/dead.py 0 CRITICAL
+RESULT 1
+mid ./lib/mid.py 6000 LOW
+RESULT 0
+RESULT 1
+strong ./lib/strong.py 9400 HIGH

@@ -1,0 +1,12 @@
+OK REGISTER zeta 2500 CRITICAL
+ALERT zeta
+OK REGISTER alpha 8000 MODERATE
+OK UPDATE zeta 5000 LOW
+RESULT 1
+zeta ./z.py 5000 LOW
+LEADERBOARD 1
+1 zeta ./z.py 5000 LOW
+OK ROLLBACK 1 2
+OK REMOVE alpha
+OK ROLLBACK 1 1
+REPORT files=1 lines=80 covered=20 coverage_bps=2500 mean_bps=2500 median_bps=2500 p90_bps=2500 critical=1 low=0 moderate=0 high=0

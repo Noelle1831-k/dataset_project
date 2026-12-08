@@ -1,0 +1,20 @@
+INIT name=policy budget=1000 target=3 turn=0
+REGISTERED id=c sector=civil priority=1 cost=100
+REGISTERED id=d sector=defense priority=2 cost=200
+REGISTERED id=r sector=research priority=5 cost=50
+REGISTERED id=i sector=infra priority=4 cost=250
+ACT id=c turn=1 progress=9 applied=9 budget=990 status=active
+ACT id=d turn=2 progress=11 applied=11 budget=980 status=active
+ACT id=r turn=3 progress=10 applied=10 budget=970 status=active
+ACT id=i turn=4 progress=9 applied=9 budget=960 status=active
+ACT id=c turn=5 progress=100 applied=91 budget=859 status=complete
+EVAL count=4 done=1 target=3 victory=0 mean=571 median=347 p90=1500
+SCORE id=c score=1500 grade=C status=complete ratio_bp=10000
+SCORE id=r score=580 grade=D status=active ratio_bp=2000
+SCORE id=d score=115 grade=F status=active ratio_bp=550
+SCORE id=i score=90 grade=F status=active ratio_bp=360
+STATE name=policy turn=5 budget=859 target=3 plans=4 done=1
+PLAN id=c sector=civil priority=1 cost=100 progress=100 spent=111 status=complete
+PLAN id=d sector=defense priority=2 cost=200 progress=11 spent=10 status=active
+PLAN id=i sector=infra priority=4 cost=250 progress=9 spent=10 status=active
+PLAN id=r sector=research priority=5 cost=50 progress=10 spent=10 status=active

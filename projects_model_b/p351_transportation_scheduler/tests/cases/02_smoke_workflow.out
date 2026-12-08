@@ -1,0 +1,9 @@
+OK REGISTER w1
+OK REGISTER w2
+OK UPDATE w1
+FILTER count=2
+TRIP id=w2 mode=car origin=home destination=clinic distance_m=1200 duration_min=6 cost_cents=350 seats=20
+TRIP id=w1 mode=walk origin=home destination=clinic distance_m=900 duration_min=12 cost_cents=0 seats=1
+OK REMOVE w2
+OK ROLLBACK 2
+REPORT count=2 total_distance_m=2100 total_duration_min=18 total_cost_cents=350 mean_cost_cents=175 median_cost_cents=0 p90_duration_min=12 outliers=0 bus=0 car=1 rail=0 walk=1

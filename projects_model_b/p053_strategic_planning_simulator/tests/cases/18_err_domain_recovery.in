@@ -1,0 +1,13 @@
+INIT name=domain budget=20 target=2
+REGISTER id=a sector=infra priority=1 cost=10
+ACT id=a amount=15
+ACT id=missing amount=1
+REGISTER id=a sector=civil priority=1 cost=5
+ACT id=a amount=21
+UNDO steps=2
+EVAL id=zz
+ACT id=a amount=15
+EVAL
+STATE
+UNDO steps=1
+EXIT

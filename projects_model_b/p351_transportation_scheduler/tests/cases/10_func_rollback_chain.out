@@ -1,0 +1,11 @@
+OK REGISTER k1
+OK REGISTER k2
+OK UPDATE k1
+OK UPDATE k2
+OK ROLLBACK 3
+FILTER count=1
+TRIP id=k1 mode=bus origin=n destination=s distance_m=500 duration_min=5 cost_cents=100 seats=20
+OK ROLLBACK 1
+ERR BAD_ROLLBACK
+ERR BAD_ROLLBACK
+REPORT count=0 total_distance_m=0 total_duration_min=0 total_cost_cents=0 mean_cost_cents=0 median_cost_cents=0 p90_duration_min=0 outliers=0 bus=0 car=0 rail=0 walk=0

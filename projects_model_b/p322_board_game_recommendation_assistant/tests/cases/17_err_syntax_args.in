@@ -1,0 +1,18 @@
+REGISTER
+REGISTER id=x name=X min_players=1
+REGISTER id=x id=y name=X min_players=1 max_players=2 minutes=10 complexity=1 rating=1 themes=solo
+REGISTER id=x name=Bad! min_players=1 max_players=2 minutes=10 complexity=1 rating=1 themes=solo
+PREF players=1 minutes=5 complexity=2 extra=3
+PREF players=1 minutes=5 complexity=2 players=3
+PREF players=abc minutes=5 complexity=2
+PREF minutes=5 complexity=2
+PREF players=1 minutes=5 complexity=2 junk
+PREF players=1 minutes=5 complexity=2 themes=
+WAT id=x
+STATS extra=1
+ROLLBACK
+UPDATE id=x
+REGISTER id=ok name=Ok min_players=1 max_players=4 minutes=30 complexity=2 rating=60 themes=coop
+PREF players=2 minutes=30 complexity=2 themes=coop top=1
+RECOMMEND
+EXIT

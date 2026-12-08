@@ -1,0 +1,8 @@
+REGISTER id=z0 origin=zero destination=zero mode=walk distance_m=0 duration_min=1 cost_cents=0 seats=0
+REGISTER id=z1 origin=max destination=max mode=car distance_m=2000000 duration_min=10000 cost_cents=10000000 seats=1000
+FILTER max_cost=0
+REPORT
+REGISTER id=neg origin=z destination=z mode=walk distance_m=-1 duration_min=1 cost_cents=0
+FILTER max_duration=0
+UPDATE id=z0 seats=1001
+ROLLBACK steps=0

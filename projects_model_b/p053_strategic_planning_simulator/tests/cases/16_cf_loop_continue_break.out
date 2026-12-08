@@ -1,0 +1,16 @@
+INIT name=continue budget=500 target=2 turn=0
+REGISTERED id=a sector=civil priority=2 cost=100
+ERR UNKNOWN
+ERR RANGE
+ERR RANGE
+ACT id=a turn=1 progress=47 applied=47 budget=450 status=active
+REGISTERED id=b sector=defense priority=4 cost=80
+ACT id=b turn=2 progress=44 applied=44 budget=410 status=active
+ERR UNDO
+QUERY matched=2 shown=2 sort=progress top=2
+RESULT rank=1 id=a score=846 progress=47 status=active
+RESULT rank=2 id=b score=1485 progress=44 status=active
+ERR UNKNOWN
+EVAL count=2 done=0 target=2 victory=0 mean=1165 median=1165 p90=1485
+SCORE id=b score=1485 grade=C status=active ratio_bp=5500
+SCORE id=a score=846 grade=D status=active ratio_bp=4700

@@ -1,0 +1,12 @@
+OK REGISTER id=docA lang=EN status=PENDING total=20
+OK UPDATE id=docA status=READY progress=20 quality=9200 attempts=1
+OK FINALIZE id=docA status=FINALIZED score=9520
+OK REGISTER id=docB lang=ES status=PENDING total=10
+OK UPDATE id=docB status=ACTIVE progress=6 quality=7100 attempts=1
+OK REMOVE id=docB status=REMOVED
+OK ROLLBACK id=docB steps=1 status=ACTIVE
+JOB id=docA lang=EN status=FINALIZED progress=20/20 quality=9200 score=9520
+JOB id=docB lang=ES status=ACTIVE progress=6/10 quality=7100 score=7060
+COUNT matched=2 shown=2
+REPORT jobs=2 active=1 finalized=1 coverage_bps=8666 avg_quality=8150 median_quality=8150 p90_quality=7100 mean_score=8290 outliers=0
+TOP id=docA score=9520

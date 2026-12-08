@@ -1,0 +1,15 @@
+INIT name=rollback budget=400 target=2 turn=0
+REGISTERED id=x sector=research priority=3 cost=150
+REGISTERED id=y sector=infra priority=2 cost=90
+ACT id=x turn=1 progress=31 applied=31 budget=370 status=active
+ACT id=y turn=2 progress=18 applied=18 budget=350 status=active
+ACT id=x turn=3 progress=73 applied=42 budget=310 status=active
+UNDO steps=2 budget=370 turn=1 remaining=1
+STATE name=rollback turn=1 budget=370 target=2 plans=2 done=0
+PLAN id=x sector=research priority=3 cost=150 progress=31 spent=30 status=active
+PLAN id=y sector=infra priority=2 cost=90 progress=0 spent=0 status=pending
+UNDO steps=1 budget=400 turn=0 remaining=0
+ERR UNDO
+EVAL count=2 done=0 target=2 victory=0 mean=0 median=0 p90=0
+SCORE id=x score=0 grade=F status=pending ratio_bp=0
+SCORE id=y score=0 grade=F status=pending ratio_bp=0

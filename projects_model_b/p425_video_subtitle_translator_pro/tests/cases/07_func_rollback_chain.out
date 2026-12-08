@@ -1,0 +1,12 @@
+OK REGISTER id=z1 lang=EN status=PENDING total=25
+OK UPDATE id=z1 status=ACTIVE progress=5 quality=3000 attempts=1
+OK UPDATE id=z1 status=ACTIVE progress=10 quality=6000 attempts=2
+OK UPDATE id=z1 status=ACTIVE progress=20 quality=9000 attempts=3
+OK ROLLBACK id=z1 steps=1 status=ACTIVE
+JOB id=z1 lang=EN status=ACTIVE progress=10/25 quality=6000 score=5760
+COUNT matched=1 shown=1
+OK ROLLBACK id=z1 steps=2 status=PENDING
+JOB id=z1 lang=EN status=PENDING progress=0/25 quality=0 score=1040
+COUNT matched=1 shown=1
+REPORT jobs=1 active=0 finalized=0 coverage_bps=0 avg_quality=0 median_quality=0 p90_quality=0 mean_score=1040 outliers=0
+TOP id=z1 score=1040

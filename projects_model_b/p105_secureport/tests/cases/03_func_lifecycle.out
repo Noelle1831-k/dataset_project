@@ -1,0 +1,10 @@
+OK REGISTER id=alpha
+OK REGISTER id=beta
+ERR DUPLICATE
+ENTRY id=alpha port=8080 proto=TCP peer=host-a tier=TRUSTED risk=120 status=active
+FILTER count=1
+ENTRY id=beta port=8443 proto=UDP peer=host-b tier=GUEST risk=640 status=active
+FILTER count=1
+RANK rank=1 id=beta risk=640
+RANK rank=2 id=alpha risk=120
+LEADERBOARD count=2

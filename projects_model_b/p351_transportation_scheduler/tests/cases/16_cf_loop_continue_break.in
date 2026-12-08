@@ -1,0 +1,10 @@
+
+FILTER mode=bus
+REGISTER id=k1 origin=a destination=b mode=bus distance_m=1 duration_min=1 cost_cents=1
+
+REGISTER id=k2 origin=a destination=b mode=walk distance_m=1 duration_min=1 cost_cents=1
+FILTER origin=a destination=b max_duration=1 max_cost=1
+REPORT mode=walk
+REMOVE id=k1
+FILTER
+QUIT

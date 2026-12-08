@@ -1,0 +1,16 @@
+OK REGISTER id=c1 lang=ES status=PENDING total=60
+OK REGISTER id=c2 lang=ES status=PENDING total=12
+OK UPDATE id=c1 status=READY progress=60 quality=9500 attempts=1
+OK FINALIZE id=c1 status=FINALIZED score=9700
+ERR STATE
+JOB id=c1 lang=ES status=FINALIZED progress=60/60 quality=9500 score=9700
+COUNT matched=1 shown=1
+OK REMOVE id=c2 status=REMOVED
+OK ROLLBACK id=c2 steps=1 status=PENDING
+OK UPDATE id=c2 status=READY progress=12 quality=8400 attempts=1
+OK FINALIZE id=c2 status=FINALIZED score=9040
+JOB id=c2 lang=ES status=FINALIZED progress=12/12 quality=8400 score=9040
+JOB id=c1 lang=ES status=FINALIZED progress=60/60 quality=9500 score=9700
+COUNT matched=2 shown=2
+REPORT jobs=2 active=0 finalized=2 coverage_bps=10000 avg_quality=8950 median_quality=8950 p90_quality=8400 mean_score=9370 outliers=0
+TOP id=c1 score=9700

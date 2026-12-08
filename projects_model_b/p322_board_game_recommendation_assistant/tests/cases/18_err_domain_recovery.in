@@ -1,0 +1,19 @@
+ROLLBACK steps=1
+REGISTER id=a name=A min_players=2 max_players=4 minutes=45 complexity=2 rating=70 themes=strategy
+REGISTER id=a name=A2 min_players=2 max_players=4 minutes=45 complexity=2 rating=70 themes=strategy
+UPDATE id=missing rating=50
+UPDATE id=a rating=101
+REMOVE id=missing
+ROLLBACK steps=3
+ROLLBACK steps=-1
+STATS
+UPDATE id=a rating=90
+PREF players=3 minutes=60 complexity=2 top=0
+PREF players=3 minutes=60 complexity=2 top=2
+RECOMMEND
+REGISTER id=b name=B min_players=1 max_players=2 minutes=30 complexity=1 rating=40 themes=family
+ROllback steps=2
+RECOMMEND
+ROLLBACK steps=99
+STATS
+EXIT

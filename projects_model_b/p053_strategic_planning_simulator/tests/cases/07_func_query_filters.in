@@ -1,0 +1,12 @@
+INIT name=filters budget=700 target=4
+REGISTER id=low sector=civil priority=1 cost=100
+REGISTER id=mid sector=defense priority=3 cost=100
+REGISTER id=high sector=research priority=5 cost=100
+REGISTER id=infra sector=infra priority=2 cost=100
+ACT id=low amount=10
+ACT id=mid amount=30
+ACT id=high amount=50
+QUERY sector=research
+QUERY min_score=800
+QUERY sector=defense min_score=900 top=3
+EXIT

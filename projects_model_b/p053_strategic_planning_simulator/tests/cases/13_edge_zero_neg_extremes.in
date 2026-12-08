@@ -1,0 +1,9 @@
+INIT name=zero budget=0 target=1
+REGISTER id=z sector=infra priority=1 cost=1
+ACT id=z amount=1
+EVAL
+QUERY min_score=0 top=1
+REGISTER id=bad sector=infra priority=0 cost=1
+REGISTER id=bad sector=infra priority=6 cost=1
+UNDO steps=1
+EXIT

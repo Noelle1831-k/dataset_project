@@ -1,0 +1,12 @@
+OK REGISTER r1
+OK REGISTER r2
+OK REMOVE r1
+FILTER count=1
+TRIP id=r2 mode=walk origin=x destination=y distance_m=80 duration_min=15 cost_cents=0 seats=20
+OK ROLLBACK 1
+FILTER count=2
+TRIP id=r1 mode=bus origin=x destination=y distance_m=100 duration_min=9 cost_cents=50 seats=20
+TRIP id=r2 mode=walk origin=x destination=y distance_m=80 duration_min=15 cost_cents=0 seats=20
+OK REMOVE r2
+OK ROLLBACK 1
+REPORT count=1 total_distance_m=80 total_duration_min=15 total_cost_cents=0 mean_cost_cents=0 median_cost_cents=0 p90_duration_min=15 outliers=0 bus=0 car=0 rail=0 walk=1

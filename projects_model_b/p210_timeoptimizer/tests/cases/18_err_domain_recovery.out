@@ -1,0 +1,14 @@
+OK ADD id=a version=1
+ERR CONFLICT
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ADD id=b version=2
+OK ADD id=c version=3
+ERR ARG
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK UPDATE id=c version=4
+ROLLBACK restored=2 version=5
+FILTER count=2 ids=a,b
+OK ADD id=z version=6
+REPORT tasks=3 done=0 pending=3 total=16 avg=5 median=5 p90=10 late=0 total_late=0 version=6

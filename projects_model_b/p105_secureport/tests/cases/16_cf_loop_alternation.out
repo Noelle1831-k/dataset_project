@@ -1,0 +1,11 @@
+OK REGISTER id=loop
+ENTRY id=loop port=7000 proto=TCP peer=p tier=TRUSTED risk=200 status=active
+FILTER count=1
+OK UPDATE id=loop RISK=701
+ENTRY id=loop port=7000 proto=TCP peer=p tier=TRUSTED risk=701 status=active
+FILTER count=1
+OK UPDATE id=loop TIER=GUEST
+OK ROLLBACK applied=1
+ENTRY id=loop port=7000 proto=TCP peer=p tier=TRUSTED risk=701 status=active
+FILTER count=1
+REPORT active=1 blocked=1 mean=701 median=701 min=701 max=701 p90=701

@@ -1,0 +1,9 @@
+REGISTER one 1001 TCP n1 TRUSTED 10
+REGISTER two 1002 TCP n2 GUEST 20
+REMOVE one
+REMOVE two
+FILTER status = removed
+REMOVE one
+ROLLBACK 1
+FILTER status = active
+EXIT

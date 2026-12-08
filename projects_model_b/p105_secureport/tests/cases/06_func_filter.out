@@ -1,0 +1,19 @@
+OK REGISTER id=p1
+OK REGISTER id=p2
+OK REGISTER id=p3
+ENTRY id=p2 port=100 proto=UDP peer=peer2 tier=GUEST risk=700 status=active
+ENTRY id=p3 port=65535 proto=TCP peer=peer3 tier=UNKNOWN risk=1000 status=active
+FILTER count=2
+ENTRY id=p1 port=1 proto=TCP peer=peer1 tier=TRUSTED risk=10 status=active
+ENTRY id=p2 port=100 proto=UDP peer=peer2 tier=GUEST risk=700 status=active
+FILTER count=2
+ENTRY id=p2 port=100 proto=UDP peer=peer2 tier=GUEST risk=700 status=active
+ENTRY id=p3 port=65535 proto=TCP peer=peer3 tier=UNKNOWN risk=1000 status=active
+FILTER count=2
+ENTRY id=p1 port=1 proto=TCP peer=peer1 tier=TRUSTED risk=10 status=active
+FILTER count=1
+ENTRY id=p2 port=100 proto=UDP peer=peer2 tier=GUEST risk=700 status=active
+FILTER count=1
+ENTRY id=p2 port=100 proto=UDP peer=peer2 tier=GUEST risk=700 status=active
+ENTRY id=p3 port=65535 proto=TCP peer=peer3 tier=UNKNOWN risk=1000 status=active
+FILTER count=2

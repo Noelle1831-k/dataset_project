@@ -1,0 +1,16 @@
+INIT name=stateful budget=600 target=1 turn=0
+REGISTERED id=one sector=infra priority=1 cost=40
+REGISTERED id=two sector=research priority=5 cost=60
+ACT id=one turn=1 progress=18 applied=18 budget=580 status=active
+ACT id=two turn=2 progress=52 applied=52 budget=530 status=active
+ACT id=one turn=3 progress=40 applied=22 budget=500 status=complete
+STATE name=stateful turn=3 budget=500 target=1 plans=2 done=1
+PLAN id=one sector=infra priority=1 cost=40 progress=40 spent=50 status=complete
+PLAN id=two sector=research priority=5 cost=60 progress=52 spent=50 status=active
+UNDO steps=3 budget=600 turn=0 remaining=0
+EVAL count=2 done=0 target=1 victory=0 mean=0 median=0 p90=0
+SCORE id=one score=0 grade=F status=pending ratio_bp=0
+SCORE id=two score=0 grade=F status=pending ratio_bp=0
+STATE name=stateful turn=0 budget=600 target=1 plans=2 done=0
+PLAN id=one sector=infra priority=1 cost=40 progress=0 spent=0 status=pending
+PLAN id=two sector=research priority=5 cost=60 progress=0 spent=0 status=pending

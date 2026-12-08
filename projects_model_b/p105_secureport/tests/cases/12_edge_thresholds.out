@@ -1,0 +1,19 @@
+OK REGISTER id=low
+OK REGISTER id=hit
+OK REGISTER id=high
+ENTRY id=low port=1 proto=TCP peer=p tier=TRUSTED risk=699 status=active
+FILTER count=1
+ENTRY id=hit port=2 proto=TCP peer=p tier=GUEST risk=700 status=active
+ENTRY id=low port=1 proto=TCP peer=p tier=TRUSTED risk=699 status=active
+FILTER count=2
+ENTRY id=high port=3 proto=TCP peer=p tier=UNKNOWN risk=701 status=active
+ENTRY id=hit port=2 proto=TCP peer=p tier=GUEST risk=700 status=active
+FILTER count=2
+ENTRY id=high port=3 proto=TCP peer=p tier=UNKNOWN risk=701 status=active
+FILTER count=1
+ENTRY id=hit port=2 proto=TCP peer=p tier=GUEST risk=700 status=active
+FILTER count=1
+REPORT active=3 blocked=2 mean=700 median=700 min=699 max=701 p90=700
+RANK rank=1 id=high risk=701
+RANK rank=2 id=hit risk=700
+LEADERBOARD count=2

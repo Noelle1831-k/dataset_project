@@ -1,0 +1,11 @@
+OK REGISTER id=one
+OK REGISTER id=two
+OK REMOVE id=one
+OK REMOVE id=two
+ENTRY id=one port=1001 proto=TCP peer=n1 tier=TRUSTED risk=10 status=removed
+ENTRY id=two port=1002 proto=TCP peer=n2 tier=GUEST risk=20 status=removed
+FILTER count=2
+ERR NOT_FOUND
+OK ROLLBACK applied=1
+ENTRY id=two port=1002 proto=TCP peer=n2 tier=GUEST risk=20 status=active
+FILTER count=1

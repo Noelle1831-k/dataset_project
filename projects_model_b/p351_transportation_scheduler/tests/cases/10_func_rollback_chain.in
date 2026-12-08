@@ -1,0 +1,10 @@
+REGISTER id=k1 origin=n destination=s mode=bus distance_m=500 duration_min=5 cost_cents=100 seats=20
+REGISTER id=k2 origin=n destination=s mode=rail distance_m=500 duration_min=4 cost_cents=200 seats=20
+UPDATE id=k1 cost_cents=50
+UPDATE id=k2 seats=200
+ROLLBACK steps=3
+FILTER
+ROLLBACK steps=1
+ROLLBACK steps=1
+ROLLBACK steps=1
+REPORT

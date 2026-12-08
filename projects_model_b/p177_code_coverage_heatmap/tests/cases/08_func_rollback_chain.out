@@ -1,0 +1,10 @@
+OK REGISTER a 3000 CRITICAL
+ALERT a
+OK REGISTER b 6000 LOW
+OK UPDATE a 7500 MODERATE
+OK REMOVE b
+OK ROLLBACK 2 1
+REPORT files=1 lines=100 covered=30 coverage_bps=3000 mean_bps=3000 median_bps=3000 p90_bps=3000 critical=1 low=0 moderate=0 high=0
+OK ROLLBACK 1 1
+LEADERBOARD 1
+1 a ./a.py 3000 CRITICAL

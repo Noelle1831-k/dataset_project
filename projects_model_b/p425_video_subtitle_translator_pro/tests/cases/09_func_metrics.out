@@ -1,0 +1,16 @@
+OK REGISTER id=m1 lang=EN status=PENDING total=20
+OK REGISTER id=m2 lang=EN status=PENDING total=40
+OK REGISTER id=m3 lang=FR status=PENDING total=30
+OK REGISTER id=m4 lang=DE status=PENDING total=10
+OK UPDATE id=m1 status=ACTIVE progress=10 quality=7000 attempts=1
+OK UPDATE id=m2 status=REVIEW progress=40 quality=3000 attempts=1
+OK UPDATE id=m3 status=READY progress=30 quality=10000 attempts=1
+OK FINALIZE id=m3 status=FINALIZED score=10000
+OK UPDATE id=m4 status=PENDING progress=0 quality=8800 attempts=1
+REPORT jobs=4 active=1 finalized=1 coverage_bps=8000 avg_quality=7200 median_quality=7900 p90_quality=8800 mean_score=7195 outliers=0
+TOP id=m3 score=10000
+JOB id=m3 lang=FR status=FINALIZED progress=30/30 quality=10000 score=10000
+JOB id=m1 lang=EN status=ACTIVE progress=10/20 quality=7000 score=6700
+COUNT matched=4 shown=2
+REPORT jobs=4 active=1 finalized=1 coverage_bps=8000 avg_quality=7200 median_quality=7900 p90_quality=8800 mean_score=7195 outliers=0
+TOP id=m3 score=10000

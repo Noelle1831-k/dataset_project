@@ -1,0 +1,21 @@
+INIT name=ranks budget=800 target=2 turn=0
+REGISTERED id=aa sector=defense priority=2 cost=100
+REGISTERED id=bb sector=defense priority=2 cost=100
+REGISTERED id=cc sector=civil priority=2 cost=50
+ACT id=aa turn=1 progress=22 applied=22 budget=780 status=active
+ACT id=bb turn=2 progress=22 applied=22 budget=760 status=active
+ACT id=cc turn=3 progress=38 applied=38 budget=720 status=active
+QUERY matched=3 shown=3 sort=score top=3
+RESULT rank=1 id=cc score=1368 progress=38 status=active
+RESULT rank=2 id=aa score=462 progress=22 status=active
+RESULT rank=3 id=bb score=462 progress=22 status=active
+QUERY matched=3 shown=2 sort=progress top=2
+RESULT rank=1 id=cc score=1368 progress=38 status=active
+RESULT rank=2 id=aa score=462 progress=22 status=active
+QUERY matched=3 shown=2 sort=id top=2
+RESULT rank=1 id=aa score=462 progress=22 status=active
+RESULT rank=2 id=bb score=462 progress=22 status=active
+EVAL count=3 done=0 target=2 victory=0 mean=764 median=462 p90=1368
+SCORE id=cc score=1368 grade=C status=active ratio_bp=7600
+SCORE id=aa score=462 grade=F status=active ratio_bp=2200
+SCORE id=bb score=462 grade=F status=active ratio_bp=2200

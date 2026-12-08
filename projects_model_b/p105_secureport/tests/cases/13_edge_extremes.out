@@ -1,0 +1,11 @@
+OK REGISTER id=zero
+OK REGISTER id=max
+OK UPDATE id=zero PORT=65535
+OK UPDATE id=max RISK=0
+ENTRY id=max port=65535 proto=UDP peer=p tier=UNKNOWN risk=0 status=active
+ENTRY id=zero port=65535 proto=TCP peer=p tier=TRUSTED risk=0 status=active
+FILTER count=2
+ENTRY id=max port=65535 proto=UDP peer=p tier=UNKNOWN risk=0 status=active
+ENTRY id=zero port=65535 proto=TCP peer=p tier=TRUSTED risk=0 status=active
+FILTER count=2
+REPORT active=2 blocked=0 mean=0 median=0 min=0 max=0 p90=0

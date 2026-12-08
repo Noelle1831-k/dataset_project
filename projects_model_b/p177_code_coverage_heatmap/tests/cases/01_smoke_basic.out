@@ -1,0 +1,9 @@
+OK REGISTER auth 8000 MODERATE
+OK REGISTER api 4000 CRITICAL
+ALERT api
+REPORT files=2 lines=320 covered=176 coverage_bps=5500 mean_bps=6000 median_bps=6000 p90_bps=4000 critical=1 low=0 moderate=1 high=0
+LEADERBOARD 2
+1 api ./src/api.py 4000 CRITICAL
+2 auth ./src/auth.py 8000 MODERATE
+RESULT 1
+auth ./src/auth.py 8000 MODERATE

@@ -1,0 +1,12 @@
+REGISTER id=c1 lang=ES segments=60 chars=900
+REGISTER id=c2 lang=ES segments=12 chars=30
+UPDATE id=c1 progress=60 quality=9500
+FINALIZE id=c1
+UPDATE id=c1 quality=9900
+FILTER status=FINALIZED
+REMOVE id=c2
+ROLLBACK id=c2 steps=1
+UPDATE id=c2 progress=12 quality=8400
+FINALIZE id=c2
+FILTER lang=ES sort=score order=asc
+REPORT

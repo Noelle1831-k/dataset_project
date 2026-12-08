@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p351_transportation_scheduler",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, filter, plan, report, and exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state, update, remove, rollback, and quit."
+    },
+    {
+      "id": "03_func_register_filter",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_filter.in",
+      "out_file": "cases/03_func_register_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register and every FILTER predicate combination."
+    },
+    {
+      "id": "04_func_update_plan",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_plan.in",
+      "out_file": "cases/04_func_update_plan.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update multiple fields then plan under alternate bounds."
+    },
+    {
+      "id": "05_func_remove_rollback",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_rollback.in",
+      "out_file": "cases/05_func_remove_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove followed by immediate rollback replay."
+    },
+    {
+      "id": "06_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/06_func_report_stats.in",
+      "out_file": "cases/06_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd-count totals, mean, lower median, p90, outlier, and mode counts."
+    },
+    {
+      "id": "07_func_mode_filter",
+      "tag": "functional",
+      "in_file": "cases/07_func_mode_filter.in",
+      "out_file": "cases/07_func_mode_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mode-specific and compound predicates."
+    },
+    {
+      "id": "08_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_sort_ties.in",
+      "out_file": "cases/08_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duration, cost, then id tie-breaking order."
+    },
+    {
+      "id": "09_func_plan_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_plan_ties.in",
+      "out_file": "cases/09_func_plan_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Lowest score and id tie-break plus no-plan branches."
+    },
+    {
+      "id": "10_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_chain.in",
+      "out_file": "cases/10_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback chain returning to the empty state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries, blank lines, and empty-journal rollback."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive threshold checks at the boundary."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero bounds, maximum values, and negative input rejection."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, exact plan score fit, and updated cost boundary."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT must short-circuit all following commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line skipping and guarded compound filters across state changes."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed verbs, missing/extra keys, and bad numbers followed by recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate ids, immutable fields, missing records, and over-rollback."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic 483-command scale workload."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn."
+    }
+  ]
+}

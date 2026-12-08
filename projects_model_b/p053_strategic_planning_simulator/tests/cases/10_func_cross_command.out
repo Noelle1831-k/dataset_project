@@ -1,0 +1,15 @@
+INIT name=cross budget=1000 target=2 turn=0
+REGISTERED id=first sector=defense priority=5 cost=200
+ACT id=first turn=1 progress=110 applied=110 budget=900 status=active
+UNDO steps=1 budget=1000 turn=0 remaining=0
+REGISTERED id=second sector=civil priority=2 cost=50
+ACT id=second turn=1 progress=23 applied=23 budget=975 status=active
+ACT id=first turn=2 progress=198 applied=198 budget=795 status=active
+QUERY matched=2 shown=2 sort=score top=100
+RESULT rank=1 id=first score=2970 progress=198 status=active
+RESULT rank=2 id=second score=828 progress=23 status=active
+EVAL count=1 done=0 target=2 victory=0 mean=2970 median=2970 p90=2970
+SCORE id=first score=2970 grade=A status=active ratio_bp=9900
+STATE name=cross turn=2 budget=795 target=2 plans=2 done=0
+PLAN id=first sector=defense priority=5 cost=200 progress=198 spent=180 status=active
+PLAN id=second sector=civil priority=2 cost=50 progress=23 spent=25 status=active

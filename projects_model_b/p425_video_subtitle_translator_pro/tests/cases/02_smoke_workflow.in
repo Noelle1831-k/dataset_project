@@ -1,0 +1,10 @@
+REGISTER id=docA lang=EN segments=20 chars=500
+UPDATE id=docA progress=20 quality=9200
+FINALIZE id=docA
+REGISTER id=docB lang=ES segments=10 chars=160
+UPDATE id=docB progress=6 quality=7100
+REMOVE id=docB
+ROLLBACK id=docB steps=1
+FILTER sort=score order=desc
+REPORT
+QUIT

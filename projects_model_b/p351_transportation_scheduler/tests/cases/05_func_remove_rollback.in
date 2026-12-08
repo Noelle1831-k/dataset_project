@@ -1,0 +1,9 @@
+REGISTER id=r1 origin=x destination=y mode=bus distance_m=100 duration_min=9 cost_cents=50 seats=20
+REGISTER id=r2 origin=x destination=y mode=walk distance_m=80 duration_min=15 cost_cents=0 seats=20
+REMOVE id=r1
+FILTER
+ROLLBACK steps=1
+FILTER
+REMOVE id=r2
+ROLLBACK steps=1
+REPORT mode=walk
