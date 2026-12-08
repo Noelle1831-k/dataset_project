@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p391_photo_mosaic_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "register two tiles, place and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "end-to-end mosaic workflow with undo"
+    },
+    {
+      "id": "03_func_tile_registry",
+      "tag": "functional",
+      "in_file": "cases/03_func_tile_registry.in",
+      "out_file": "cases/03_func_tile_registry.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "tile upsert, restock and filter registry"
+    },
+    {
+      "id": "04_func_place_overwrite",
+      "tag": "functional",
+      "in_file": "cases/04_func_place_overwrite.in",
+      "out_file": "cases/04_func_place_overwrite.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "overwrite accounting and rollback of placements"
+    },
+    {
+      "id": "05_func_clear_stock",
+      "tag": "functional",
+      "in_file": "cases/05_func_clear_stock.in",
+      "out_file": "cases/05_func_clear_stock.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "clear restores stock and blocks double clear"
+    },
+    {
+      "id": "06_func_filter_window",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_window.in",
+      "out_file": "cases/06_func_filter_window.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "colour window filtering, top-K and distance order"
+    },
+    {
+      "id": "07_func_report_modes",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_modes.in",
+      "out_file": "cases/07_func_report_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "same layout scored under LUMA, RGB and MIX"
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stacked rollbacks across two mosaics"
+    },
+    {
+      "id": "09_func_leaderboard_multi",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_multi.in",
+      "out_file": "cases/09_func_leaderboard_multi.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-mosaic ranking via reports and filters"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "shared tile stock across mosaics"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty canvases, filters and no-history undo"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "stock and cell index boundaries plus exact fits"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, maximum, out-of-range and huge grid extremes"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single cell plus equal-distance tie ordering"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "blank lines, EXIT/QUIT short circuit"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "alternating place/clear/undo sweep"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "arity, numeric, ident and range errors then recovery"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "missing ids, empty cells, duplicates and recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "760 deterministic mixed commands over five mosaics"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 interleaved create/place/clear/undo/query cycles"
+    }
+  ]
+}

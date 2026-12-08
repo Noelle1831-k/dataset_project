@@ -1,0 +1,13 @@
+CREATE id=guarded board=ISLAND players=4 difficulty=4 resources=120
+MISSION id=guarded name=a target=30 type=CONQUER
+FILTER field=score op=gte value=999 limit=1
+FILTER field=score op=gte value=999 board=RACE limit=1
+FILTER field=resources op=eq value=120 board=ISLAND sort=id limit=5
+FILTER field=difficulty op=lte value=0 limit=5
+LEADERBOARD k=10 board=SIEGE
+SCORE id=guarded
+CONFIG id=guarded key=difficulty value=1
+CONFIG id=guarded key=resources value=0
+SCORE id=guarded
+FILTER field=score op=lt value=0 limit=5
+EXIT

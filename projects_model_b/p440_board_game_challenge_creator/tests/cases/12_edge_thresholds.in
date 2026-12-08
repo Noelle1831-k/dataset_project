@@ -1,0 +1,30 @@
+CREATE id=t480 board=ISLAND players=4 difficulty=5 resources=200
+MISSION id=t480 name=a target=99 type=CONQUER
+MISSION id=t480 name=b target=66 type=CONQUER
+CREATE id=t380 board=SIEGE players=4 difficulty=3 resources=200
+MISSION id=t380 name=a target=99 type=CONQUER
+MISSION id=t380 name=b target=16 type=CONQUER
+CREATE id=t280 board=TRADE players=3 difficulty=2 resources=150
+MISSION id=t280 name=a target=25 type=CONQUER
+MISSION id=t280 name=b target=25 type=CONQUER
+CREATE id=t180 board=RACE players=2 difficulty=1 resources=50
+MISSION id=t180 name=a target=10 type=CONQUER
+CREATE id=t179 board=RACE players=2 difficulty=1 resources=50
+MISSION id=t179 name=a target=9 type=CONQUER
+SCORE id=t480
+SCORE id=t380
+SCORE id=t280
+SCORE id=t180
+SCORE id=t179
+FILTER field=score op=gte value=480 limit=10
+FILTER field=score op=gte value=479 limit=10
+FILTER field=score op=lt value=180 limit=10
+CREATE id=crowd board=DUNGEON players=6 difficulty=5 resources=299
+MISSION id=crowd name=a target=5 type=CONQUER
+MISSION id=crowd name=b target=5 type=CONQUER
+MISSION id=crowd name=c target=5 type=CONQUER
+SCORE id=crowd
+CONFIG id=crowd key=resources value=300
+SCORE id=crowd
+LEADERBOARD k=10
+EXIT

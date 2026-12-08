@@ -1,0 +1,13 @@
+OK REGISTER cid=p1 role=TANK total=1
+OK REGISTER cid=p2 role=DPS total=2
+OK FORM pid=duo members=2
+OK EVAL pid=duo score=1690 avg_power=500 avg_sync=350 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK UPDATE cid=p2 field=power value=900
+OK EVAL pid=duo score=1890 avg_power=600 avg_sync=350 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK UPDATE cid=p1 field=tier value=5
+OK UPDATE cid=p1 field=synergy value=900
+OK EVAL pid=duo score=2150 avg_power=600 avg_sync=650 roles=2 harmony=0 members=2 alerts=ROLE_IMBALANCE+NO_SYNERGY
+ERR BAD_ARG power_range
+ERR BAD_ARG tier_range
+ERR BAD_FIELD field=role
+ERR NOT_FOUND cid=ghost

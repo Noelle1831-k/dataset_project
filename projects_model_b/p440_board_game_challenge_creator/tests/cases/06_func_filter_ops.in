@@ -1,0 +1,13 @@
+CREATE id=f1 board=ISLAND players=2 difficulty=1 resources=100
+CREATE id=f2 board=DUNGEON players=4 difficulty=3 resources=200
+CREATE id=f3 board=TRADE players=6 difficulty=5 resources=300
+CREATE id=f4 board=SIEGE players=3 difficulty=2 resources=0
+CREATE id=f5 board=RACE players=5 difficulty=4 resources=500
+MISSION id=f3 name=goal target=50 type=CONQUER
+FILTER field=players op=gte value=4 sort=players limit=10
+FILTER field=difficulty op=lte value=2 sort=difficulty limit=10
+FILTER field=resources op=lt value=100 sort=resources limit=10
+FILTER field=missions op=gt value=0 sort=missions limit=10
+FILTER field=targets op=eq value=50 board=TRADE limit=5
+FILTER field=score op=gte value=300 sort=score limit=10
+EXIT

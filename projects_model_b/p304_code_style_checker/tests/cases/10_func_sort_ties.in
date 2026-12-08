@@ -1,0 +1,10 @@
+REGISTER F080 src/q.py PY 100
+REGISTER F081 src/b.py PY 100
+REGISTER F082 src/a.py PY 100
+AUDIT F080 1 0 0 0
+AUDIT F081 1 0 0 0
+AUDIT F082 1 0 0 0
+FILTER sort=score order=desc
+FILTER sort=score order=asc limit=2
+FILTER sort=path order=desc limit=2
+LEADERBOARD 3

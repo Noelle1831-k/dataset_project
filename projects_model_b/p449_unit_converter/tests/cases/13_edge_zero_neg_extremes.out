@@ -1,0 +1,14 @@
+OK DEFINED id=trunc
+OK DEFINED id=neg_off
+RESULT id=trunc value=-999999 out=-7 from=n to=n
+RESULT id=trunc value=-1000000 out=-8 from=n to=n
+RESULT id=trunc value=-1000001 out=-8 from=n to=n
+RESULT id=trunc value=999999 out=-7 from=n to=n
+RESULT id=neg_off value=-5000000 out=-1005000000 from=n to=n
+RESULT id=neg_off value=5000000 out=-995000000 from=n to=n
+STATS count=2 total_uses=6 mean_factor=500000 median_uses=2 max_uses=4
+ITEM id=neg_off category=scale from=n to=n factor=1000000 offset=-1000000000 uses=2
+ITEM id=trunc category=scale from=n to=n factor=1 offset=-7 uses=4
+TOP count=2
+RANK rank=1 id=trunc category=scale uses=4
+RANK rank=2 id=neg_off category=scale uses=2

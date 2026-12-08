@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p449_unit_converter",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basic registrations, conversions, filter and ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stateful workflow ending in a three-step rollback."
+    },
+    {
+      "id": "03_func_define_convert",
+      "tag": "functional",
+      "in_file": "cases/03_func_define_convert.in",
+      "out_file": "cases/03_func_define_convert.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every core command exercised across three categories."
+    },
+    {
+      "id": "04_func_update_rule",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_rule.in",
+      "out_file": "cases/04_func_update_rule.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Updates alter successive conversion results."
+    },
+    {
+      "id": "05_func_remove_missing",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_missing.in",
+      "out_file": "cases/05_func_remove_missing.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal, missing lookup recovery and identifier reuse behavior."
+    },
+    {
+      "id": "06_func_filter_source",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_source.in",
+      "out_file": "cases/06_func_filter_source.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate source filtering with lexical ordering."
+    },
+    {
+      "id": "07_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_ties.in",
+      "out_file": "cases/07_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal-use ranking resolves by ascending identifier."
+    },
+    {
+      "id": "08_func_rollback_single",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_single.in",
+      "out_file": "cases/08_func_rollback_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single rollback restores the exact pre-update rule."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback removes conversion and removal effects."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved counters and chained rollback across categories."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty state and blank-line handling produce safe aggregates."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive factor, offset and k boundaries plus just-over values."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative conversion division truncates consistently toward zero."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-record counts and partial rollback of repeated uses."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed exit is rejected, then EXIT terminates before dead commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating failures and valid recoveries before an early QUIT."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, arity and type errors followed by controlled recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures leave state intact and later rollback recovers it."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "588 deterministic mixed operations over twelve records."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deterministic create/update/remove/rollback/query churn cycles."
+    }
+  ]
+}

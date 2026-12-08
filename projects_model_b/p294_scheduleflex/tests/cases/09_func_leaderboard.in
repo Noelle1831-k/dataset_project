@@ -1,0 +1,13 @@
+REGISTER id=p1 name=one prio=50 dur=40 deadline=300
+REGISTER id=p2 name=two prio=50 dur=30 deadline=300
+REGISTER id=p3 name=three prio=50 dur=20 deadline=300
+REGISTER id=p4 name=four prio=90 dur=10 deadline=300
+REGISTER id=p5 name=five prio=10 dur=50 deadline=300
+SCHEDULE id=p3 start=0
+SCHEDULE id=p5 start=30
+FILTER sort=prio order=desc limit=3
+FILTER sort=prio order=desc
+FILTER sort=dur order=desc limit=2
+FILTER sort=start order=asc status=SCHEDULED
+FILTER sort=id order=desc limit=2
+FILTER sort=deadline order=asc limit=1

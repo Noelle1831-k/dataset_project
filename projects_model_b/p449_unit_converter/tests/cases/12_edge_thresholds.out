@@ -1,0 +1,19 @@
+OK DEFINED id=lo
+OK DEFINED id=hi
+ERR BAD_INT
+ERR BAD_INT
+ERR BAD_INT
+ERR BAD_INT
+OK UPDATED id=hi factor=1000000000 offset=-1000000000
+ERR BAD_INT
+ERR BAD_INT
+ERR BAD_INT
+TOP count=2
+RANK rank=1 id=hi category=length uses=0
+RANK rank=2 id=lo category=length uses=0
+RESULT id=lo value=0 out=-1000000000 from=a to=b
+RESULT id=hi value=0 out=-1000000000 from=b to=a
+STATS count=2 total_uses=2 mean_factor=500000000 median_uses=1 max_uses=1
+ITEM id=hi category=length from=b to=a factor=1000000000 offset=-1000000000 uses=1
+ITEM id=lo category=length from=a to=b factor=1 offset=-1000000000 uses=1
+OK ROLLBACK steps=1 records=2 seq=5

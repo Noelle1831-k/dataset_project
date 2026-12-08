@@ -1,0 +1,20 @@
+OK REGISTER cid=tov role=TANK total=1
+OK REGISTER cid=lyn role=HEALER total=2
+OK REGISTER cid=kaz role=DPS total=3
+OK REGISTER cid=mira role=SUPPORT total=4
+OK FORM pid=vanguard members=3
+OK FORM pid=skirmish members=2
+OK EVAL pid=vanguard score=2096 avg_power=633 avg_sync=340 roles=3 harmony=1 members=3 alerts=NONE
+OK EVAL pid=skirmish score=2000 avg_power=615 avg_sync=470 roles=2 harmony=0 members=2 alerts=ROLE_IMBALANCE+NO_SYNERGY
+OK LEADERBOARD k=4 shown=2
+RANK 1 pid=vanguard score=2096 roles=3 harmony=1
+RANK 2 pid=skirmish score=2000 roles=2 harmony=0
+OK UPDATE cid=lyn field=synergy value=800
+OK STATS chars=4 parties=2 mean_power=577 median_power=555 mean_sync=485 top_score=2189 top_pid=vanguard
+OK REMOVE cid=mira parties_touched=1 total=3
+OK LEADERBOARD k=4 shown=2
+RANK 1 pid=vanguard score=2189 roles=3 harmony=1
+RANK 2 pid=skirmish score=2090 roles=1 harmony=0
+OK ROLLBACK n=2 seq=6
+OK ROLLBACK n=1 seq=5
+OK STATS chars=4 parties=1 mean_power=577 median_power=555 mean_sync=415 top_score=2096 top_pid=vanguard

@@ -1,0 +1,8 @@
+DEFINE id=tmp category=time from=min to=s factor=60000000 offset=0
+REMOVE id=tmp
+CONVERT id=tmp value=5
+FILTER category=time
+DEFINE id=tmp2 category=time from=h to=min factor=60000000 offset=0
+CONVERT id=tmp2 value=2
+LEADERBOARD category=time k=2
+EXIT

@@ -1,0 +1,10 @@
+OK REGISTER a
+OK REGISTER b
+TASK id=b name=beta prio=20 dur=20 deadline=200 status=UNSCHEDULED start=-1 end=-1
+OK UPDATE a prio=15
+TASK id=a name=alpha prio=15 dur=10 deadline=100 status=UNSCHEDULED start=-1 end=-1
+OK ROLLBACK 1
+TASK id=a name=alpha prio=10 dur=10 deadline=100 status=UNSCHEDULED start=-1 end=-1
+OK ROLLBACK 2
+NONE
+REPORT count=0 scheduled=0 unscheduled=0 prio_mean_bp=0 dur_mean=0 median_prio=0 p90_prio=0 planned=0 util_bp=0

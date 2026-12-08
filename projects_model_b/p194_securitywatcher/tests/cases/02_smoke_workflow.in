@@ -1,0 +1,9 @@
+REGISTER id=a1 name=agent kind=process risk=88
+REGISTER id=a2 name=cfg kind=file risk=42
+REGISTER id=a3 name=auth kind=log risk=57
+QUARANTINE id=a1
+UPDATE id=a2 status=removed
+FILTER status=active sort=risk
+ROLLBACK count=2
+REPORT
+EXIT

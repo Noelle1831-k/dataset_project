@@ -1,0 +1,21 @@
+OK TILE tid=k1 r=30 g=60 b=90 stock=5
+OK TILE tid=k2 r=200 g=100 b=0 stock=5
+OK MOSAIC mid=rb cells=9 mode=MIX
+OK PLACE mid=rb cell=0 tid=k1 stock_left=4
+OK PLACE mid=rb cell=1 tid=k2 stock_left=4
+OK CLEAR mid=rb cell=0
+OK PLACE mid=rb cell=0 tid=k2 stock_left=3
+OK PLACE mid=rb cell=2 tid=k1 stock_left=4
+REPORT mid=rb cells=9 filled=3 coverage_bp=3333 mode=MIX mean_delta=293 p50_delta=324 p90_delta=324 score=2304
+OK ROLLBACK mid=rb reverted=1 filled=2
+REPORT mid=rb cells=9 filled=2 coverage_bp=2222 mode=MIX mean_delta=324 p50_delta=324 p90_delta=324 score=1493
+OK ROLLBACK mid=rb reverted=2 filled=2
+REPORT mid=rb cells=9 filled=2 coverage_bp=2222 mode=MIX mean_delta=189 p50_delta=189 p90_delta=54 score=1829
+OK ROLLBACK mid=rb reverted=2 filled=0
+REPORT mid=rb cells=9 filled=0 coverage_bp=0 mode=MIX mean_delta=0 p50_delta=0 p90_delta=0 score=0
+ERR EMPTY
+OK MOSAIC mid=rb2 cells=4 mode=RGB
+OK PLACE mid=rb2 cell=3 tid=k1 stock_left=4
+OK ROLLBACK mid=rb2 reverted=1 filled=0
+OK PLACE mid=rb2 cell=3 tid=k1 stock_left=4
+REPORT mid=rb2 cells=4 filled=1 coverage_bp=2500 mode=RGB mean_delta=237 p50_delta=237 p90_delta=237 score=1725

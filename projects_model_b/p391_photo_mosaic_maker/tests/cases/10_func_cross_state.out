@@ -1,0 +1,17 @@
+OK TILE tid=x1 r=70 g=80 b=90 stock=1
+OK MOSAIC mid=xa cells=4 mode=LUMA
+OK MOSAIC mid=xb cells=4 mode=LUMA
+OK PLACE mid=xa cell=0 tid=x1 stock_left=0
+ERR NO_STOCK
+ERR EMPTY
+ERR NO_STOCK
+REPORT mid=xa cells=4 filled=1 coverage_bp=2500 mode=LUMA mean_delta=152 p50_delta=152 p90_delta=152 score=1931
+REPORT mid=xb cells=4 filled=0 coverage_bp=0 mode=LUMA mean_delta=0 p50_delta=0 p90_delta=0 score=0
+OK ROLLBACK mid=xa reverted=1 filled=0
+OK PLACE mid=xa cell=3 tid=x1 stock_left=0
+ERR NO_STOCK
+REPORT mid=xa cells=4 filled=1 coverage_bp=2500 mode=LUMA mean_delta=177 p50_delta=177 p90_delta=177 score=1686
+REPORT mid=xb cells=4 filled=0 coverage_bp=0 mode=LUMA mean_delta=0 p50_delta=0 p90_delta=0 score=0
+OK CLEAR mid=xa cell=3
+OK PLACE mid=xa cell=3 tid=x1 stock_left=0
+REPORT mid=xa cells=4 filled=1 coverage_bp=2500 mode=LUMA mean_delta=177 p50_delta=177 p90_delta=177 score=1686

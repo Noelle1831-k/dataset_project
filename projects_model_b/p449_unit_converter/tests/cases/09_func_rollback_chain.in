@@ -1,0 +1,10 @@
+DEFINE id=one category=mass from=kg to=g factor=1000 offset=0
+DEFINE id=two category=mass from=g to=mg factor=1000 offset=0
+DEFINE id=three category=mass from=t to=kg factor=1000 offset=0
+CONVERT id=one value=7
+CONVERT id=two value=9
+REMOVE id=three
+ROLLBACK steps=2
+FILTER category=mass
+LEADERBOARD category=mass k=5
+EXIT

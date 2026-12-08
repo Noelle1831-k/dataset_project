@@ -1,0 +1,14 @@
+OK DEFINED id=c2f
+OK DEFINED id=f2c
+RESULT id=c2f value=1000000 out=1832000 from=c to=f
+ERR BAD_INT
+OK UPDATED id=c2f factor=1800000 offset=32001
+RESULT id=c2f value=0 out=32001 from=c to=f
+OK REMOVED id=f2c
+OK ROLLBACK steps=3 records=2 seq=6
+STATS count=2 total_uses=1 mean_factor=1177778 median_uses=0 max_uses=1
+ITEM id=c2f category=temperature from=c to=f factor=1800000 offset=32000 uses=1
+ITEM id=f2c category=temperature from=f to=c factor=555556 offset=-17778 uses=0
+TOP count=2
+RANK rank=1 id=c2f category=temperature uses=1
+RANK rank=2 id=f2c category=temperature uses=0

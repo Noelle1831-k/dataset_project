@@ -1,0 +1,10 @@
+CREATE id=harbor board=TRADE players=4 difficulty=3 resources=200
+CONFIG id=harbor key=resources value=400
+MISSION id=harbor name=deliver target=30 type=COLLECT
+MISSION id=harbor name=escort target=25 type=ESCORT
+SCORE id=harbor
+FILTER field=missions op=gte value=2 sort=score limit=3
+ROLLBACK n=2
+SCORE id=harbor
+LEADERBOARD k=3
+EXIT

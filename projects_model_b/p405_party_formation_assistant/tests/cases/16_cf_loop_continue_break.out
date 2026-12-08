@@ -1,0 +1,14 @@
+OK REGISTER cid=c1 role=TANK total=1
+ERR UNKNOWN cmd=BOGUS
+ERR UNKNOWN cmd=c1
+OK REGISTER cid=c2 role=HEALER total=2
+OK FORM pid=cp members=2
+OK EVAL pid=cp score=1640 avg_power=450 avg_sync=400 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK EVAL pid=cp score=1640 avg_power=450 avg_sync=400 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+ERR BAD_ARG power_range
+OK UPDATE cid=c2 field=power value=600
+OK EVAL pid=cp score=1840 avg_power=550 avg_sync=400 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK ROLLBACK n=1 seq=3
+OK EVAL pid=cp score=1640 avg_power=450 avg_sync=400 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK LEADERBOARD k=1 shown=1
+RANK 1 pid=cp score=1640 roles=2 harmony=1

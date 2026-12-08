@@ -1,0 +1,15 @@
+REGISTER cid=r1 role=TANK power=500 synergy=300 tier=2
+REGISTER cid=r2 role=DPS power=600 synergy=400 tier=3
+FORM pid=keep members=r1,r2
+EVAL pid=keep
+UPDATE cid=r1 field=power value=900
+EVAL pid=keep
+ROLLBACK n=1
+EVAL pid=keep
+REMOVE cid=r2
+ROLLBACK n=2
+EVAL pid=keep
+LEADERBOARD k=3
+ROLLBACK n=9
+EVAL
+ROLLBACK n=1

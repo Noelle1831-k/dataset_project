@@ -1,0 +1,17 @@
+OK DEFINED id=mps2kph
+OK DEFINED id=kph2mph
+OK DEFINED id=sec2min
+RESULT id=mps2kph value=1000000 out=3600000 from=mps to=kph
+RESULT id=kph2mph value=1000000 out=621371 from=kph to=mph
+RESULT id=sec2min value=3600000 out=60001 from=s to=min
+OK UPDATED id=sec2min factor=16666 offset=0
+OK REMOVED id=kph2mph
+OK ROLLBACK steps=3 records=3 seq=8
+STATS count=2 total_uses=2 mean_factor=2110685 median_uses=1 max_uses=1
+ITEM id=kph2mph category=speed from=kph to=mph factor=621371 offset=0 uses=1
+ITEM id=mps2kph category=speed from=mps to=kph factor=3600000 offset=0 uses=1
+TOP count=1
+RANK rank=1 id=sec2min category=time uses=0
+OK ROLLBACK steps=4 records=1 seq=8
+STATS count=1 total_uses=0 mean_factor=3600000 median_uses=0 max_uses=0
+ITEM id=mps2kph category=speed from=mps to=kph factor=3600000 offset=0 uses=0

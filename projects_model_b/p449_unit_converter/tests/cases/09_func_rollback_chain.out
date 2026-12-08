@@ -1,0 +1,15 @@
+OK DEFINED id=one
+OK DEFINED id=two
+OK DEFINED id=three
+RESULT id=one value=7 out=0 from=kg to=g
+RESULT id=two value=9 out=0 from=g to=mg
+OK REMOVED id=three
+OK ROLLBACK steps=2 records=3 seq=6
+STATS count=3 total_uses=1 mean_factor=1000 median_uses=0 max_uses=1
+ITEM id=one category=mass from=kg to=g factor=1000 offset=0 uses=1
+ITEM id=three category=mass from=t to=kg factor=1000 offset=0 uses=0
+ITEM id=two category=mass from=g to=mg factor=1000 offset=0 uses=0
+TOP count=3
+RANK rank=1 id=one category=mass uses=1
+RANK rank=2 id=three category=mass uses=0
+RANK rank=3 id=two category=mass uses=0

@@ -1,0 +1,14 @@
+REGISTER id=neg name=bad prio=-1 dur=10 deadline=50
+REGISTER id=zero name=bad prio=0 dur=0 deadline=50
+REGISTER id=late name=bad prio=10 dur=1 deadline=-5
+REGISTER id=huge name=bad prio=999999999 dur=1 deadline=10
+REGISTER id=big name=bad prio=50 dur=999999999 deadline=20
+REGISTER id=ok name=tiny prio=0 dur=1 deadline=1
+SCHEDULE id=ok start=0
+SCHEDULE id=ok start=-1
+SCHEDULE id=ok start=1
+WINDOW begin=-1 end=1440
+WINDOW begin=0 end=999999999
+FILTER field=start op=eq value=-1
+FILTER field=deadline op=lt value=0
+REPORT

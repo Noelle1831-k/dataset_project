@@ -1,0 +1,15 @@
+REGISTER cid=s1 role=TANK power=200 synergy=100 tier=1
+REGISTER cid=s2 role=DPS power=400 synergy=300 tier=2
+REGISTER cid=s3 role=HEALER power=600 synergy=500 tier=3
+REGISTER cid=s4 role=SUPPORT power=800 synergy=700 tier=4
+REGISTER cid=s5 role=DPS power=1000 synergy=900 tier=5
+EVAL
+FORM pid=first members=s1,s2,s3
+FORM pid=second members=s4,s5
+EVAL
+EVAL pid=first
+UPDATE cid=s5 field=power value=0
+EVAL
+LEADERBOARD k=2
+REMOVE cid=s4
+EVAL

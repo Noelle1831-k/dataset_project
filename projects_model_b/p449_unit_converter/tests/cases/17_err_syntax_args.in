@@ -1,0 +1,13 @@
+NOPE one=two
+DEFINE id=bad category=length from=a to=b factor=1
+DEFINE id=bad category=length from=a to=b factor=1 offset=0 extra=9
+DEFINE id=bad category=length from=a to=b factor=x offset=0
+DEFINE id=ok category=length from=a to=b factor=10 offset=0
+DEFINE id=ok category=length from=a to=b factor=10 offset=0
+ UPDATE id=ok factor=11 extra
+REMOVE id=ok
+REMOVE id=ok
+FILTER
+FILTER category=length unwanted=1
+LEADERBOARD category=length k=abc
+EXIT

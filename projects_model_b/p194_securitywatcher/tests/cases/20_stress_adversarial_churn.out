@@ -1,0 +1,600 @@
+OK REGISTER id=c01_01 risk=20 status=active
+OK REGISTER id=c01_02 risk=33 status=active
+OK REGISTER id=c01_03 risk=46 status=active
+OK UPDATE id=c01_01 risk=9 status=active
+OK QUARANTINE id=c01_01 status=quarantined
+ROW id=c01_03 name=n01_03 kind=file risk=46 status=active
+ROW id=c01_02 name=n01_02 kind=process risk=33 status=active
+ROW id=c01_01 name=n01_01 kind=log risk=9 status=quarantined
+TOTAL n=3
+OK ROLLBACK restored=1 remaining=4
+REPORT total=3 active=3 quarantined=0 removed=0 alerts=0 avg_bp=2933 median_bp=3300 p90=46 health=7067
+OK UPDATE id=c01_02 risk=33 status=removed
+ROW id=c01_02 name=n01_02 kind=process risk=33 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=3
+OK REGISTER id=c02_01 risk=27 status=active
+OK REGISTER id=c02_02 risk=40 status=active
+OK REGISTER id=c02_03 risk=53 status=active
+OK UPDATE id=c02_01 risk=18 status=active
+OK QUARANTINE id=c02_01 status=quarantined
+ROW id=c02_03 name=n02_03 kind=log risk=53 status=active
+ROW id=c01_03 name=n01_03 kind=file risk=46 status=active
+ROW id=c02_02 name=n02_02 kind=file risk=40 status=active
+ROW id=c01_02 name=n01_02 kind=process risk=33 status=active
+ROW id=c01_01 name=n01_01 kind=log risk=20 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=7
+REPORT total=6 active=6 quarantined=0 removed=0 alerts=0 avg_bp=3500 median_bp=3650 p90=53 health=6500
+OK UPDATE id=c02_02 risk=40 status=removed
+ROW id=c02_02 name=n02_02 kind=file risk=40 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=6
+OK REGISTER id=c03_01 risk=34 status=active
+OK REGISTER id=c03_02 risk=47 status=active
+OK REGISTER id=c03_03 risk=60 status=active
+OK UPDATE id=c03_01 risk=27 status=active
+OK QUARANTINE id=c03_01 status=quarantined
+ROW id=c03_03 name=n03_03 kind=process risk=60 status=active
+ROW id=c02_03 name=n02_03 kind=log risk=53 status=active
+ROW id=c03_02 name=n03_02 kind=log risk=47 status=active
+ROW id=c01_03 name=n01_03 kind=file risk=46 status=active
+ROW id=c02_02 name=n02_02 kind=file risk=40 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=10
+REPORT total=9 active=9 quarantined=0 removed=0 alerts=0 avg_bp=3922 median_bp=4000 p90=60 health=6078
+OK UPDATE id=c03_02 risk=47 status=removed
+ROW id=c03_02 name=n03_02 kind=log risk=47 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=9
+OK REGISTER id=c04_01 risk=41 status=active
+OK REGISTER id=c04_02 risk=54 status=active
+OK REGISTER id=c04_03 risk=67 status=active
+OK UPDATE id=c04_01 risk=36 status=active
+OK QUARANTINE id=c04_01 status=quarantined
+ROW id=c04_03 name=n04_03 kind=file risk=67 status=active
+ROW id=c03_03 name=n03_03 kind=process risk=60 status=active
+ROW id=c04_02 name=n04_02 kind=process risk=54 status=active
+ROW id=c02_03 name=n02_03 kind=log risk=53 status=active
+ROW id=c03_02 name=n03_02 kind=log risk=47 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=13
+REPORT total=12 active=12 quarantined=0 removed=0 alerts=0 avg_bp=4308 median_bp=4300 p90=60 health=5692
+OK UPDATE id=c04_02 risk=54 status=removed
+ROW id=c04_02 name=n04_02 kind=process risk=54 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=12
+OK REGISTER id=c05_01 risk=48 status=active
+OK REGISTER id=c05_02 risk=61 status=active
+OK REGISTER id=c05_03 risk=74 status=active
+OK UPDATE id=c05_01 risk=45 status=active
+OK QUARANTINE id=c05_01 status=quarantined
+ROW id=c05_03 name=n05_03 kind=log risk=74 status=active
+ROW id=c04_03 name=n04_03 kind=file risk=67 status=active
+ROW id=c05_02 name=n05_02 kind=file risk=61 status=active
+ROW id=c03_03 name=n03_03 kind=process risk=60 status=active
+ROW id=c04_02 name=n04_02 kind=process risk=54 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=16
+REPORT total=15 active=15 quarantined=0 removed=0 alerts=0 avg_bp=4680 median_bp=4600 p90=67 health=5320
+OK UPDATE id=c05_02 risk=61 status=removed
+ROW id=c05_02 name=n05_02 kind=file risk=61 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=15
+OK REGISTER id=c06_01 risk=55 status=active
+OK REGISTER id=c06_02 risk=68 status=active
+OK REGISTER id=c06_03 risk=81 status=active
+OK UPDATE id=c06_01 risk=54 status=active
+OK QUARANTINE id=c06_01 status=quarantined
+ROW id=c06_03 name=n06_03 kind=process risk=81 status=active
+ROW id=c05_03 name=n05_03 kind=log risk=74 status=active
+ROW id=c06_02 name=n06_02 kind=log risk=68 status=active
+ROW id=c04_03 name=n04_03 kind=file risk=67 status=active
+ROW id=c05_02 name=n05_02 kind=file risk=61 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=19
+REPORT total=18 active=18 quarantined=0 removed=0 alerts=1 avg_bp=5044 median_bp=5050 p90=74 health=4706
+OK UPDATE id=c06_02 risk=68 status=removed
+ROW id=c06_02 name=n06_02 kind=log risk=68 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=18
+OK REGISTER id=c07_01 risk=62 status=active
+OK REGISTER id=c07_02 risk=75 status=active
+OK REGISTER id=c07_03 risk=88 status=active
+OK UPDATE id=c07_01 risk=63 status=active
+OK QUARANTINE id=c07_01 status=quarantined
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+ROW id=c06_03 name=n06_03 kind=process risk=81 status=active
+ROW id=c07_02 name=n07_02 kind=process risk=75 status=active
+ROW id=c05_03 name=n05_03 kind=log risk=74 status=active
+ROW id=c06_02 name=n06_02 kind=log risk=68 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=22
+REPORT total=21 active=21 quarantined=0 removed=0 alerts=3 avg_bp=5404 median_bp=5400 p90=75 health=3846
+OK UPDATE id=c07_02 risk=75 status=removed
+ROW id=c07_02 name=n07_02 kind=process risk=75 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=21
+OK REGISTER id=c08_01 risk=69 status=active
+OK REGISTER id=c08_02 risk=82 status=active
+OK REGISTER id=c08_03 risk=95 status=active
+OK UPDATE id=c08_01 risk=72 status=active
+OK QUARANTINE id=c08_01 status=quarantined
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+ROW id=c08_02 name=n08_02 kind=file risk=82 status=active
+ROW id=c06_03 name=n06_03 kind=process risk=81 status=active
+ROW id=c07_02 name=n07_02 kind=process risk=75 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=25
+REPORT total=24 active=24 quarantined=0 removed=0 alerts=5 avg_bp=5762 median_bp=5750 p90=82 health=2988
+OK UPDATE id=c08_02 risk=82 status=removed
+ROW id=c08_02 name=n08_02 kind=file risk=82 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=24
+OK REGISTER id=c09_01 risk=76 status=active
+OK REGISTER id=c09_02 risk=89 status=active
+OK REGISTER id=c09_03 risk=1 status=active
+OK UPDATE id=c09_01 risk=81 status=active
+OK QUARANTINE id=c09_01 status=quarantined
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+ROW id=c08_02 name=n08_02 kind=file risk=82 status=active
+ROW id=c06_03 name=n06_03 kind=process risk=81 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=28
+REPORT total=27 active=27 quarantined=0 removed=0 alerts=7 avg_bp=5744 median_bp=6000 p90=88 health=2506
+OK UPDATE id=c09_02 risk=89 status=removed
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=27
+OK REGISTER id=c10_01 risk=83 status=active
+OK REGISTER id=c10_02 risk=96 status=active
+OK REGISTER id=c10_03 risk=8 status=active
+OK UPDATE id=c10_01 risk=90 status=active
+OK QUARANTINE id=c10_01 status=quarantined
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c10_01 name=n10_01 kind=log risk=90 status=quarantined
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=31
+REPORT total=30 active=30 quarantined=0 removed=0 alerts=9 avg_bp=5800 median_bp=6050 p90=89 health=1950
+OK UPDATE id=c10_02 risk=96 status=removed
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=30
+OK REGISTER id=c11_01 risk=90 status=active
+OK REGISTER id=c11_02 risk=2 status=active
+OK REGISTER id=c11_03 risk=15 status=active
+OK UPDATE id=c11_01 risk=99 status=active
+OK QUARANTINE id=c11_01 status=quarantined
+ROW id=c11_01 name=n11_01 kind=process risk=99 status=quarantined
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=34
+REPORT total=33 active=33 quarantined=0 removed=0 alerts=10 avg_bp=5603 median_bp=6000 p90=89 health=1897
+OK UPDATE id=c11_02 risk=2 status=removed
+ROW id=c11_02 name=n11_02 kind=file risk=2 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=33
+OK REGISTER id=c12_01 risk=97 status=active
+OK REGISTER id=c12_02 risk=9 status=active
+OK REGISTER id=c12_03 risk=22 status=active
+OK UPDATE id=c12_01 risk=7 status=active
+OK QUARANTINE id=c12_01 status=quarantined
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=37
+REPORT total=36 active=36 quarantined=0 removed=0 alerts=10 avg_bp=5216 median_bp=5450 p90=89 health=2284
+OK UPDATE id=c12_02 risk=9 status=removed
+ROW id=c12_02 name=n12_02 kind=log risk=9 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=36
+OK REGISTER id=c13_01 risk=3 status=active
+OK REGISTER id=c13_02 risk=16 status=active
+OK REGISTER id=c13_03 risk=29 status=active
+OK UPDATE id=c13_01 risk=16 status=active
+OK QUARANTINE id=c13_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=40
+REPORT total=39 active=39 quarantined=0 removed=0 alerts=11 avg_bp=5202 median_bp=5400 p90=90 health=2048
+OK UPDATE id=c13_02 risk=16 status=removed
+ROW id=c13_02 name=n13_02 kind=process risk=16 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=39
+OK REGISTER id=c14_01 risk=10 status=active
+OK REGISTER id=c14_02 risk=23 status=active
+OK REGISTER id=c14_03 risk=36 status=active
+OK UPDATE id=c14_01 risk=25 status=active
+OK QUARANTINE id=c14_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=43
+REPORT total=42 active=42 quarantined=0 removed=0 alerts=11 avg_bp=5000 median_bp=5050 p90=89 health=2250
+OK UPDATE id=c14_02 risk=23 status=removed
+ROW id=c14_02 name=n14_02 kind=file risk=23 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=42
+OK REGISTER id=c15_01 risk=17 status=active
+OK REGISTER id=c15_02 risk=30 status=active
+OK REGISTER id=c15_03 risk=43 status=active
+OK UPDATE id=c15_01 risk=34 status=active
+OK QUARANTINE id=c15_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=46
+REPORT total=45 active=45 quarantined=0 removed=0 alerts=11 avg_bp=4871 median_bp=4700 p90=89 health=2379
+OK UPDATE id=c15_02 risk=30 status=removed
+ROW id=c15_02 name=n15_02 kind=log risk=30 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=45
+OK REGISTER id=c16_01 risk=24 status=active
+OK REGISTER id=c16_02 risk=37 status=active
+OK REGISTER id=c16_03 risk=50 status=active
+OK UPDATE id=c16_01 risk=43 status=active
+OK QUARANTINE id=c16_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=49
+REPORT total=48 active=48 quarantined=0 removed=0 alerts=11 avg_bp=4802 median_bp=4650 p90=89 health=2448
+OK UPDATE id=c16_02 risk=37 status=removed
+ROW id=c16_02 name=n16_02 kind=process risk=37 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=48
+OK REGISTER id=c17_01 risk=31 status=active
+OK REGISTER id=c17_02 risk=44 status=active
+OK REGISTER id=c17_03 risk=57 status=active
+OK UPDATE id=c17_01 risk=52 status=active
+OK QUARANTINE id=c17_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=52
+REPORT total=51 active=51 quarantined=0 removed=0 alerts=11 avg_bp=4782 median_bp=4700 p90=88 health=2468
+OK UPDATE id=c17_02 risk=44 status=removed
+ROW id=c17_02 name=n17_02 kind=file risk=44 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=51
+OK REGISTER id=c18_01 risk=38 status=active
+OK REGISTER id=c18_02 risk=51 status=active
+OK REGISTER id=c18_03 risk=64 status=active
+OK UPDATE id=c18_01 risk=61 status=active
+OK QUARANTINE id=c18_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=55
+REPORT total=54 active=54 quarantined=0 removed=0 alerts=11 avg_bp=4803 median_bp=4750 p90=88 health=2447
+OK UPDATE id=c18_02 risk=51 status=removed
+ROW id=c18_02 name=n18_02 kind=log risk=51 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=54
+OK REGISTER id=c19_01 risk=45 status=active
+OK REGISTER id=c19_02 risk=58 status=active
+OK REGISTER id=c19_03 risk=71 status=active
+OK UPDATE id=c19_01 risk=70 status=active
+OK QUARANTINE id=c19_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=58
+REPORT total=57 active=57 quarantined=0 removed=0 alerts=11 avg_bp=4859 median_bp=4800 p90=88 health=2391
+OK UPDATE id=c19_02 risk=58 status=removed
+ROW id=c19_02 name=n19_02 kind=process risk=58 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=57
+OK REGISTER id=c20_01 risk=52 status=active
+OK REGISTER id=c20_02 risk=65 status=active
+OK REGISTER id=c20_03 risk=78 status=active
+OK UPDATE id=c20_01 risk=79 status=active
+OK QUARANTINE id=c20_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=61
+REPORT total=60 active=60 quarantined=0 removed=0 alerts=13 avg_bp=4945 median_bp=4900 p90=83 health=1805
+OK UPDATE id=c20_02 risk=65 status=removed
+ROW id=c20_02 name=n20_02 kind=file risk=65 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=60
+OK REGISTER id=c21_01 risk=59 status=active
+OK REGISTER id=c21_02 risk=72 status=active
+OK REGISTER id=c21_03 risk=85 status=active
+OK UPDATE id=c21_01 risk=88 status=active
+OK QUARANTINE id=c21_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=64
+REPORT total=63 active=63 quarantined=0 removed=0 alerts=14 avg_bp=5055 median_bp=5100 p90=88 health=1445
+OK UPDATE id=c21_02 risk=72 status=removed
+ROW id=c21_02 name=n21_02 kind=log risk=72 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=63
+OK REGISTER id=c22_01 risk=66 status=active
+OK REGISTER id=c22_02 risk=79 status=active
+OK REGISTER id=c22_03 risk=92 status=active
+OK UPDATE id=c22_01 risk=97 status=active
+OK QUARANTINE id=c22_01 status=quarantined
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c22_01 name=n22_01 kind=log risk=97 status=quarantined
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c22_03 name=n22_03 kind=file risk=92 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=67
+REPORT total=66 active=66 quarantined=0 removed=0 alerts=16 avg_bp=5187 median_bp=5250 p90=89 health=813
+OK UPDATE id=c22_02 risk=79 status=removed
+ROW id=c22_02 name=n22_02 kind=process risk=79 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=66
+OK REGISTER id=c23_01 risk=73 status=active
+OK REGISTER id=c23_02 risk=86 status=active
+OK REGISTER id=c23_03 risk=99 status=active
+OK UPDATE id=c23_01 risk=5 status=active
+OK QUARANTINE id=c23_01 status=quarantined
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c22_03 name=n22_03 kind=file risk=92 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=70
+REPORT total=69 active=69 quarantined=0 removed=0 alerts=17 avg_bp=5192 median_bp=5300 p90=89 health=558
+OK UPDATE id=c23_02 risk=86 status=removed
+ROW id=c23_02 name=n23_02 kind=file risk=86 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=69
+OK REGISTER id=c24_01 risk=80 status=active
+OK REGISTER id=c24_02 risk=93 status=active
+OK REGISTER id=c24_03 risk=5 status=active
+OK UPDATE id=c24_01 risk=14 status=active
+OK QUARANTINE id=c24_01 status=quarantined
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c24_02 name=n24_02 kind=log risk=93 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=73
+REPORT total=72 active=72 quarantined=0 removed=0 alerts=18 avg_bp=5226 median_bp=5350 p90=89 health=274
+OK UPDATE id=c24_02 risk=93 status=removed
+ROW id=c24_02 name=n24_02 kind=log risk=93 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=72
+OK REGISTER id=c25_01 risk=87 status=active
+OK REGISTER id=c25_02 risk=100 status=active
+OK REGISTER id=c25_03 risk=12 status=active
+OK UPDATE id=c25_01 risk=23 status=active
+OK QUARANTINE id=c25_01 status=quarantined
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=76
+REPORT total=75 active=75 quarantined=0 removed=0 alerts=20 avg_bp=5285 median_bp=5400 p90=90 health=0
+OK UPDATE id=c25_02 risk=100 status=removed
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=75
+OK REGISTER id=c26_01 risk=94 status=active
+OK REGISTER id=c26_02 risk=6 status=active
+OK REGISTER id=c26_03 risk=19 status=active
+OK UPDATE id=c26_01 risk=32 status=active
+OK QUARANTINE id=c26_01 status=quarantined
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=79
+REPORT total=78 active=78 quarantined=0 removed=0 alerts=21 avg_bp=5237 median_bp=5350 p90=90 health=0
+OK UPDATE id=c26_02 risk=6 status=removed
+ROW id=c26_02 name=n26_02 kind=file risk=6 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=78
+OK REGISTER id=c27_01 risk=0 status=active
+OK REGISTER id=c27_02 risk=13 status=active
+OK REGISTER id=c27_03 risk=26 status=active
+OK UPDATE id=c27_01 risk=41 status=active
+OK QUARANTINE id=c27_01 status=quarantined
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=82
+REPORT total=81 active=81 quarantined=0 removed=0 alerts=22 avg_bp=5218 median_bp=5300 p90=90 health=0
+OK UPDATE id=c27_02 risk=13 status=removed
+ROW id=c27_02 name=n27_02 kind=log risk=13 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=81
+OK REGISTER id=c28_01 risk=7 status=active
+OK REGISTER id=c28_02 risk=20 status=active
+OK REGISTER id=c28_03 risk=33 status=active
+OK UPDATE id=c28_01 risk=50 status=active
+OK QUARANTINE id=c28_01 status=quarantined
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=85
+REPORT total=84 active=84 quarantined=0 removed=0 alerts=22 avg_bp=5105 median_bp=5150 p90=90 health=0
+OK UPDATE id=c28_02 risk=20 status=removed
+ROW id=c28_02 name=n28_02 kind=process risk=20 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=84
+OK REGISTER id=c29_01 risk=14 status=active
+OK REGISTER id=c29_02 risk=27 status=active
+OK REGISTER id=c29_03 risk=40 status=active
+OK UPDATE id=c29_01 risk=59 status=active
+OK QUARANTINE id=c29_01 status=quarantined
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=88
+REPORT total=87 active=87 quarantined=0 removed=0 alerts=22 avg_bp=5025 median_bp=5100 p90=90 health=0
+OK UPDATE id=c29_02 risk=27 status=removed
+ROW id=c29_02 name=n29_02 kind=file risk=27 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=87
+OK REGISTER id=c30_01 risk=21 status=active
+OK REGISTER id=c30_02 risk=34 status=active
+OK REGISTER id=c30_03 risk=47 status=active
+OK UPDATE id=c30_01 risk=68 status=active
+OK QUARANTINE id=c30_01 status=quarantined
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+TOTAL n=5
+OK ROLLBACK restored=1 remaining=91
+REPORT total=90 active=90 quarantined=0 removed=0 alerts=22 avg_bp=4973 median_bp=4900 p90=89 health=0
+OK UPDATE id=c30_02 risk=34 status=removed
+ROW id=c30_02 name=n30_02 kind=log risk=34 status=removed
+TOTAL n=1
+OK ROLLBACK restored=2 remaining=90
+ROW id=c01_01 name=n01_01 kind=log risk=20 status=active
+ROW id=c01_02 name=n01_02 kind=process risk=33 status=active
+ROW id=c01_03 name=n01_03 kind=file risk=46 status=active
+ROW id=c02_01 name=n02_01 kind=process risk=27 status=active
+ROW id=c02_02 name=n02_02 kind=file risk=40 status=active
+ROW id=c02_03 name=n02_03 kind=log risk=53 status=active
+ROW id=c03_01 name=n03_01 kind=file risk=34 status=active
+ROW id=c03_02 name=n03_02 kind=log risk=47 status=active
+ROW id=c03_03 name=n03_03 kind=process risk=60 status=active
+ROW id=c04_01 name=n04_01 kind=log risk=41 status=active
+ROW id=c04_02 name=n04_02 kind=process risk=54 status=active
+ROW id=c04_03 name=n04_03 kind=file risk=67 status=active
+ROW id=c05_01 name=n05_01 kind=process risk=48 status=active
+ROW id=c05_02 name=n05_02 kind=file risk=61 status=active
+ROW id=c05_03 name=n05_03 kind=log risk=74 status=active
+ROW id=c06_01 name=n06_01 kind=file risk=55 status=active
+ROW id=c06_02 name=n06_02 kind=log risk=68 status=active
+ROW id=c06_03 name=n06_03 kind=process risk=81 status=active
+ROW id=c07_01 name=n07_01 kind=log risk=62 status=active
+ROW id=c07_02 name=n07_02 kind=process risk=75 status=active
+ROW id=c07_03 name=n07_03 kind=file risk=88 status=active
+ROW id=c08_01 name=n08_01 kind=process risk=69 status=active
+ROW id=c08_02 name=n08_02 kind=file risk=82 status=active
+ROW id=c08_03 name=n08_03 kind=log risk=95 status=active
+ROW id=c09_01 name=n09_01 kind=file risk=76 status=active
+ROW id=c09_02 name=n09_02 kind=log risk=89 status=active
+ROW id=c09_03 name=n09_03 kind=process risk=1 status=active
+ROW id=c10_01 name=n10_01 kind=log risk=83 status=active
+ROW id=c10_02 name=n10_02 kind=process risk=96 status=active
+ROW id=c10_03 name=n10_03 kind=file risk=8 status=active
+ROW id=c11_01 name=n11_01 kind=process risk=90 status=active
+ROW id=c11_02 name=n11_02 kind=file risk=2 status=active
+ROW id=c11_03 name=n11_03 kind=log risk=15 status=active
+ROW id=c12_01 name=n12_01 kind=file risk=97 status=active
+ROW id=c12_02 name=n12_02 kind=log risk=9 status=active
+ROW id=c12_03 name=n12_03 kind=process risk=22 status=active
+ROW id=c13_01 name=n13_01 kind=log risk=3 status=active
+ROW id=c13_02 name=n13_02 kind=process risk=16 status=active
+ROW id=c13_03 name=n13_03 kind=file risk=29 status=active
+ROW id=c14_01 name=n14_01 kind=process risk=10 status=active
+ROW id=c14_02 name=n14_02 kind=file risk=23 status=active
+ROW id=c14_03 name=n14_03 kind=log risk=36 status=active
+ROW id=c15_01 name=n15_01 kind=file risk=17 status=active
+ROW id=c15_02 name=n15_02 kind=log risk=30 status=active
+ROW id=c15_03 name=n15_03 kind=process risk=43 status=active
+ROW id=c16_01 name=n16_01 kind=log risk=24 status=active
+ROW id=c16_02 name=n16_02 kind=process risk=37 status=active
+ROW id=c16_03 name=n16_03 kind=file risk=50 status=active
+ROW id=c17_01 name=n17_01 kind=process risk=31 status=active
+ROW id=c17_02 name=n17_02 kind=file risk=44 status=active
+ROW id=c17_03 name=n17_03 kind=log risk=57 status=active
+ROW id=c18_01 name=n18_01 kind=file risk=38 status=active
+ROW id=c18_02 name=n18_02 kind=log risk=51 status=active
+ROW id=c18_03 name=n18_03 kind=process risk=64 status=active
+ROW id=c19_01 name=n19_01 kind=log risk=45 status=active
+ROW id=c19_02 name=n19_02 kind=process risk=58 status=active
+ROW id=c19_03 name=n19_03 kind=file risk=71 status=active
+ROW id=c20_01 name=n20_01 kind=process risk=52 status=active
+ROW id=c20_02 name=n20_02 kind=file risk=65 status=active
+ROW id=c20_03 name=n20_03 kind=log risk=78 status=active
+ROW id=c21_01 name=n21_01 kind=file risk=59 status=active
+ROW id=c21_02 name=n21_02 kind=log risk=72 status=active
+ROW id=c21_03 name=n21_03 kind=process risk=85 status=active
+ROW id=c22_01 name=n22_01 kind=log risk=66 status=active
+ROW id=c22_02 name=n22_02 kind=process risk=79 status=active
+ROW id=c22_03 name=n22_03 kind=file risk=92 status=active
+ROW id=c23_01 name=n23_01 kind=process risk=73 status=active
+ROW id=c23_02 name=n23_02 kind=file risk=86 status=active
+ROW id=c23_03 name=n23_03 kind=log risk=99 status=active
+ROW id=c24_01 name=n24_01 kind=file risk=80 status=active
+ROW id=c24_02 name=n24_02 kind=log risk=93 status=active
+ROW id=c24_03 name=n24_03 kind=process risk=5 status=active
+ROW id=c25_01 name=n25_01 kind=log risk=87 status=active
+ROW id=c25_02 name=n25_02 kind=process risk=100 status=active
+ROW id=c25_03 name=n25_03 kind=file risk=12 status=active
+ROW id=c26_01 name=n26_01 kind=process risk=94 status=active
+ROW id=c26_02 name=n26_02 kind=file risk=6 status=active
+ROW id=c26_03 name=n26_03 kind=log risk=19 status=active
+ROW id=c27_01 name=n27_01 kind=file risk=0 status=active
+ROW id=c27_02 name=n27_02 kind=log risk=13 status=active
+ROW id=c27_03 name=n27_03 kind=process risk=26 status=active
+ROW id=c28_01 name=n28_01 kind=log risk=7 status=active
+ROW id=c28_02 name=n28_02 kind=process risk=20 status=active
+ROW id=c28_03 name=n28_03 kind=file risk=33 status=active
+ROW id=c29_01 name=n29_01 kind=process risk=14 status=active
+ROW id=c29_02 name=n29_02 kind=file risk=27 status=active
+ROW id=c29_03 name=n29_03 kind=log risk=40 status=active
+ROW id=c30_01 name=n30_01 kind=file risk=21 status=active
+ROW id=c30_02 name=n30_02 kind=log risk=34 status=active
+ROW id=c30_03 name=n30_03 kind=process risk=47 status=active
+TOTAL n=90
+REPORT total=90 active=90 quarantined=0 removed=0 alerts=22 avg_bp=4921 median_bp=4750 p90=89 health=0

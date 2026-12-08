@@ -1,0 +1,16 @@
+CREATE id=r1 board=ISLAND players=3 difficulty=2 resources=100
+CREATE id=r2 board=DUNGEON players=4 difficulty=3 resources=200
+CONFIG id=r1 key=resources value=700
+MISSION id=r2 name=boss target=45 type=CONQUER
+SCORE id=r1
+SCORE id=r2
+ROLLBACK n=1
+SCORE id=r2
+ROLLBACK n=2
+SCORE id=r1
+FILTER field=score op=gte value=0 limit=10
+ROLLBACK n=1
+CREATE id=r3 board=TRADE players=2 difficulty=1 resources=0
+ROLLBACK n=1
+FILTER field=score op=gte value=0 limit=10
+EXIT

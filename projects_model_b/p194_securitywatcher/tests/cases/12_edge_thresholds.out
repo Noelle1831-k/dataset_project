@@ -1,0 +1,15 @@
+OK REGISTER id=h1 risk=74 status=active
+OK REGISTER id=h2 risk=75 status=active
+OK REGISTER id=h3 risk=76 status=active
+REPORT total=3 active=3 quarantined=0 removed=0 alerts=2 avg_bp=7500 median_bp=7500 p90=76 health=2000
+ROW id=h3 name=high kind=log risk=76 status=active
+ROW id=h2 name=edge kind=file risk=75 status=active
+TOTAL n=2
+OK QUARANTINE id=h2 status=quarantined
+REPORT total=3 active=2 quarantined=1 removed=0 alerts=1 avg_bp=7500 median_bp=7500 p90=76 health=2250
+OK UPDATE id=h3 risk=76 status=quarantined
+REPORT total=3 active=1 quarantined=2 removed=0 alerts=0 avg_bp=7500 median_bp=7500 p90=76 health=2500
+ROW id=h1 name=low kind=process risk=74 status=active
+TOTAL n=1
+OK ROLLBACK restored=1 remaining=4
+REPORT total=3 active=2 quarantined=1 removed=0 alerts=1 avg_bp=7500 median_bp=7500 p90=76 health=2250

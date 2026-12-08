@@ -1,0 +1,18 @@
+OK REGISTER id=b1 risk=10 status=active
+OK REGISTER id=b2 risk=20 status=active
+OK REGISTER id=b3 risk=30 status=active
+OK UPDATE id=b1 risk=80 status=active
+OK QUARANTINE id=b2 status=quarantined
+OK UPDATE id=b3 risk=30 status=removed
+OK ROLLBACK restored=1 remaining=5
+ROW id=b1 name=alpha kind=process risk=80 status=active
+ROW id=b3 name=gamma kind=log risk=30 status=active
+ROW id=b2 name=beta kind=file risk=20 status=quarantined
+TOTAL n=3
+OK ROLLBACK restored=2 remaining=3
+ROW id=b3 name=gamma kind=log risk=30 status=active
+ROW id=b2 name=beta kind=file risk=20 status=active
+ROW id=b1 name=alpha kind=process risk=10 status=active
+TOTAL n=3
+OK ROLLBACK restored=3 remaining=0
+REPORT total=0 active=0 quarantined=0 removed=0 alerts=0 avg_bp=0 median_bp=0 p90=0 health=10000

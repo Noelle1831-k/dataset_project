@@ -1,0 +1,16 @@
+REGISTER cid=tov role=TANK power=700 synergy=200 tier=4
+REGISTER cid=lyn role=HEALER power=380 synergy=520 tier=2
+REGISTER cid=kaz role=DPS power=820 synergy=300 tier=5
+REGISTER cid=mira role=SUPPORT power=410 synergy=640 tier=3
+FORM pid=vanguard members=tov,lyn,kaz
+FORM pid=skirmish members=kaz,mira
+EVAL pid=vanguard
+EVAL pid=skirmish
+LEADERBOARD k=4
+UPDATE cid=lyn field=synergy value=800
+EVAL
+REMOVE cid=mira
+LEADERBOARD k=4
+ROLLBACK n=2
+ROLLBACK n=1
+EVAL

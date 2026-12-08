@@ -1,0 +1,13 @@
+REGISTER id=b1 name=alpha kind=process risk=10
+REGISTER id=b2 name=beta kind=file risk=20
+REGISTER id=b3 name=gamma kind=log risk=30
+UPDATE id=b1 risk=80
+QUARANTINE id=b2
+UPDATE id=b3 status=removed
+ROLLBACK count=1
+FILTER
+ROLLBACK count=2
+FILTER
+ROLLBACK count=3
+REPORT
+EXIT

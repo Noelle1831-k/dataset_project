@@ -1,0 +1,13 @@
+OK REGISTER id=l1 risk=74 status=active
+OK REGISTER id=l2 risk=75 status=active
+ROW id=l2 name=scan2 kind=file risk=75 status=active
+TOTAL n=1
+OK UPDATE id=l1 risk=76 status=active
+ROW id=l1 name=scan kind=process risk=76 status=active
+ROW id=l2 name=scan2 kind=file risk=75 status=active
+TOTAL n=2
+OK QUARANTINE id=l1 status=quarantined
+ROW id=l2 name=scan2 kind=file risk=75 status=active
+TOTAL n=1
+OK ROLLBACK restored=1 remaining=3
+REPORT total=2 active=2 quarantined=0 removed=0 alerts=2 avg_bp=7550 median_bp=7550 p90=76 health=1950

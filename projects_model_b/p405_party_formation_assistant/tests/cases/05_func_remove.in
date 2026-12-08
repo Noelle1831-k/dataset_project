@@ -1,0 +1,15 @@
+REGISTER cid=a role=TANK power=600 synergy=300 tier=3
+REGISTER cid=b role=HEALER power=300 synergy=600 tier=3
+REGISTER cid=c role=DPS power=700 synergy=200 tier=3
+FORM pid=trio members=a,b,c
+FORM pid=pair members=a,c
+EVAL pid=trio
+REMOVE cid=b
+EVAL pid=trio
+REMOVE cid=a
+REMOVE cid=c
+EVAL pid=pair
+LEADERBOARD k=2
+ROLLBACK n=3
+LEADERBOARD k=2
+REMOVE cid=c

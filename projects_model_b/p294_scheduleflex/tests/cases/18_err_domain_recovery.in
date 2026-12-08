@@ -1,0 +1,19 @@
+ROLLBACK
+REGISTER id=a name=alpha prio=10 dur=20 deadline=100
+REGISTER id=a name=again prio=20 dur=30 deadline=200
+UPDATE id=ghost field=prio value=30
+UPDATE id=a field=prio value=101
+UPDATE id=a field=field value=1
+SCHEDULE id=a start=90
+SCHEDULE id=ghost start=0
+WINDOW begin=50 end=100
+REGISTER id=b name=beta prio=40 dur=30 deadline=200
+SCHEDULE id=b start=50
+SCHEDULE id=b start=0
+WINDOW begin=0 end=100
+REMOVE id=ghost
+REMOVE id=b
+SCHEDULE id=a start=10
+ROLLBACK steps=1000
+REPORT
+FILTER

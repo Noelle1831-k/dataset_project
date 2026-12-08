@@ -1,0 +1,16 @@
+OK REGISTER id=m1 risk=0 status=active
+OK REGISTER id=m2 risk=10 status=active
+OK REGISTER id=m3 risk=20 status=active
+OK REGISTER id=m4 risk=80 status=active
+OK REGISTER id=m5 risk=81 status=active
+OK REGISTER id=m6 risk=90 status=active
+OK QUARANTINE id=m6 status=quarantined
+OK UPDATE id=m5 risk=81 status=removed
+REPORT total=6 active=4 quarantined=1 removed=1 alerts=1 avg_bp=4683 median_bp=5000 p90=90 health=5067
+ROW id=m6 name=f kind=log risk=90 status=quarantined
+ROW id=m5 name=e kind=file risk=81 status=removed
+ROW id=m4 name=d kind=process risk=80 status=active
+ROW id=m3 name=c kind=log risk=20 status=active
+ROW id=m2 name=b kind=file risk=10 status=active
+ROW id=m1 name=a kind=process risk=0 status=active
+TOTAL n=6

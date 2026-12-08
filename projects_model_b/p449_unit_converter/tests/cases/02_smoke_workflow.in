@@ -1,0 +1,11 @@
+DEFINE id=c2f category=temperature from=c to=f factor=1800000 offset=32000
+DEFINE id=f2c category=temperature from=f to=c factor=555556 offset=-17778
+CONVERT id=c2f value=1000000
+CONVERT id=f2c value=32000000
+UPDATE id=c2f offset=32001
+CONVERT id=c2f value=0
+REMOVE id=f2c
+ROLLBACK steps=3
+FILTER category=temperature
+LEADERBOARD category=temperature k=3
+EXIT

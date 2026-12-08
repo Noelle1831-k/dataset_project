@@ -1,0 +1,21 @@
+OK REGISTER solo
+REPORT count=1 scheduled=0 unscheduled=1 prio_mean_bp=770000 dur_mean=33 median_prio=77 p90_prio=77 planned=0 util_bp=0
+OK SCHEDULE solo 0 33
+REPORT count=1 scheduled=1 unscheduled=0 prio_mean_bp=770000 dur_mean=33 median_prio=77 p90_prio=77 planned=33 util_bp=32
+OK REGISTER t1
+OK REGISTER t2
+OK REGISTER t3
+OK REGISTER t4
+OK REGISTER t5
+TASK id=solo name=only prio=77 dur=33 deadline=500 status=SCHEDULED start=0 end=33
+TASK id=t1 name=tie prio=33 dur=20 deadline=400 status=UNSCHEDULED start=-1 end=-1
+TASK id=t2 name=tie prio=33 dur=20 deadline=400 status=UNSCHEDULED start=-1 end=-1
+TASK id=t3 name=tie prio=33 dur=30 deadline=300 status=UNSCHEDULED start=-1 end=-1
+TASK id=t4 name=tie prio=33 dur=30 deadline=300 status=UNSCHEDULED start=-1 end=-1
+TASK id=t5 name=tie prio=33 dur=40 deadline=200 status=UNSCHEDULED start=-1 end=-1
+TASK id=t5 name=tie prio=33 dur=40 deadline=200 status=UNSCHEDULED start=-1 end=-1
+TASK id=solo name=only prio=77 dur=33 deadline=500 status=SCHEDULED start=0 end=33
+TASK id=t3 name=tie prio=33 dur=30 deadline=300 status=UNSCHEDULED start=-1 end=-1
+TASK id=t5 name=tie prio=33 dur=40 deadline=200 status=UNSCHEDULED start=-1 end=-1
+TASK id=t3 name=tie prio=33 dur=30 deadline=300 status=UNSCHEDULED start=-1 end=-1
+REPORT count=6 scheduled=1 unscheduled=5 prio_mean_bp=403333 dur_mean=28 median_prio=33 p90_prio=77 planned=33 util_bp=32

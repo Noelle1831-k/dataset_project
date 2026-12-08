@@ -1,0 +1,17 @@
+OK DEFINED id=x
+ERR UNKNOWN_COMMAND
+ERR NOT_FOUND
+ERR BAD_INT
+STATS count=1 total_uses=0 mean_factor=2 median_uses=0 max_uses=0
+ITEM id=x category=length from=a to=b factor=2 offset=0 uses=0
+OK DEFINED id=y
+ERR NO_HISTORY
+RESULT id=x value=-5 out=0 from=a to=b
+OK UPDATED id=x factor=2 offset=-2
+TOP count=1
+RANK rank=1 id=x category=length uses=1
+OK REMOVED id=y
+OK ROLLBACK steps=1 records=2 seq=5
+STATS count=2 total_uses=1 mean_factor=2 median_uses=0 max_uses=1
+ITEM id=x category=length from=a to=b factor=2 offset=-2 uses=1
+ITEM id=y category=length from=b to=a factor=3 offset=0 uses=0

@@ -1,0 +1,14 @@
+   
+REGISTER id=a name=alpha prio=10 dur=10 deadline=100
+
+REGISTER id=b name=beta prio=20 dur=20 deadline=200
+FILTER field=prio op=gte value=15
+UPDATE id=a field=prio value=15
+FILTER field=prio op=lte value=15
+ROLLBACK steps=1
+FILTER field=prio op=lt value=15
+ROLLBACK steps=9
+FILTER
+REPORT
+QUIT
+REMOVE id=a

@@ -1,0 +1,26 @@
+OK TILE tid=loop r=40 g=50 b=60 stock=8
+OK MOSAIC mid=lp cells=16 mode=LUMA
+OK PLACE mid=lp cell=0 tid=loop stock_left=7
+OK CLEAR mid=lp cell=0
+ERR EMPTY
+OK ROLLBACK mid=lp reverted=1 filled=1
+OK PLACE mid=lp cell=1 tid=loop stock_left=6
+OK PLACE mid=lp cell=2 tid=loop stock_left=5
+OK PLACE mid=lp cell=3 tid=loop stock_left=4
+OK CLEAR mid=lp cell=3
+ERR EMPTY
+OK PLACE mid=lp cell=4 tid=loop stock_left=4
+OK ROLLBACK mid=lp reverted=1 filled=3
+OK PLACE mid=lp cell=5 tid=loop stock_left=4
+OK PLACE mid=lp cell=6 tid=loop stock_left=3
+OK CLEAR mid=lp cell=6
+ERR EMPTY
+OK PLACE mid=lp cell=7 tid=loop stock_left=3
+OK PLACE mid=lp cell=8 tid=loop stock_left=2
+OK ROLLBACK mid=lp reverted=1 filled=5
+REPORT mid=lp cells=16 filled=5 coverage_bp=3125 mode=LUMA mean_delta=178 p50_delta=192 p90_delta=219 score=2443
+OK FILTER count=1 tiles=1
+TILE tid=loop dist=231 stock=3
+OK FILTER count=1 tiles=1
+TILE tid=loop dist=231 stock=3
+REPORT mid=lp cells=16 filled=5 coverage_bp=3125 mode=LUMA mean_delta=178 p50_delta=192 p90_delta=219 score=2443

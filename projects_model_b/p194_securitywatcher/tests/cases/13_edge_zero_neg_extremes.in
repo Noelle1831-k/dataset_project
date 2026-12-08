@@ -1,0 +1,11 @@
+REGISTER id=z name=zero kind=process risk=0
+REGISTER id=o name=max kind=file risk=100
+UPDATE id=z risk=0
+UPDATE id=o status=quarantined
+UPDATE id=z risk=-1
+UPDATE id=z risk=101
+REGISTER id=x name=x kind=log risk=101
+FILTER min_risk=0 max_risk=0
+FILTER sort=risk order=asc limit=1
+REPORT
+EXIT

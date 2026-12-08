@@ -1,0 +1,15 @@
+CREATE id=b1 board=ISLAND players=2 difficulty=1 resources=0
+CREATE id=b2 board=DUNGEON players=3 difficulty=2 resources=50
+CREATE id=b3 board=TRADE players=4 difficulty=3 resources=150
+CREATE id=b4 board=SIEGE players=5 difficulty=4 resources=400
+CREATE id=b5 board=RACE players=6 difficulty=5 resources=9999
+CONFIG id=b2 key=board value=SIEGE
+CONFIG id=b2 key=players value=5
+CONFIG id=b2 key=difficulty value=5
+CONFIG id=b2 key=resources value=250
+SCORE id=b2
+FILTER field=players op=eq value=5 sort=id limit=10
+CONFIG id=b3 key=resources value=0
+SCORE id=b3
+LEADERBOARD k=10 board=RACE
+EXIT

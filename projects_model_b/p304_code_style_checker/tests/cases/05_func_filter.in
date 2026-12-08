@@ -1,0 +1,13 @@
+REGISTER F030 src/z.py PY 60
+REGISTER F031 src/y.js JS 50
+REGISTER F032 src/x.cpp CPP 100
+REGISTER F033 src/w.c C 20
+AUDIT F030 0 0 0 0
+AUDIT F031 1 0 0 0
+AUDIT F032 10 5 2 1
+AUDIT F033 50 20 10 4
+FILTER status=CLEAN
+FILTER lang=PY grade=A
+FILTER min_score=6000 max_score=9000 sort=score order=desc limit=2
+FILTER sort=path order=asc
+FILTER path=src/missing.py

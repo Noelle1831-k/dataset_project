@@ -1,0 +1,16 @@
+OK REGISTER id=d1 risk=50 status=active
+ERR DUPLICATE_ID
+ERR BAD_KIND
+OK REGISTER id=d3 risk=10 status=active
+ERR NOT_FOUND
+OK QUARANTINE id=d1 status=quarantined
+ERR BAD_STATUS
+OK UPDATE id=d3 risk=70 status=active
+ROW id=d1 name=one kind=process risk=50 status=quarantined
+TOTAL n=1
+ERR NO_HISTORY
+OK UPDATE id=d1 risk=50 status=removed
+ROW id=d3 name=three kind=log risk=70 status=active
+ROW id=d1 name=one kind=process risk=50 status=removed
+TOTAL n=2
+REPORT total=2 active=1 quarantined=0 removed=1 alerts=0 avg_bp=6000 median_bp=6000 p90=70 health=4000

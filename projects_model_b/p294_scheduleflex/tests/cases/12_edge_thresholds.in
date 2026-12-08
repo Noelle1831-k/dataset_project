@@ -1,0 +1,17 @@
+REGISTER id=lo name=low prio=0 dur=1 deadline=0
+REGISTER id=hi name=high prio=100 dur=480 deadline=10080
+REGISTER id=m1 name=mid1 prio=1 dur=479 deadline=10080
+REGISTER id=m2 name=mid2 prio=99 dur=479 deadline=10080
+SCHEDULE id=hi start=9600
+SCHEDULE id=m1 start=9601
+REGISTER id=m3 name=mid3 prio=50 dur=479 deadline=10080
+SCHEDULE id=m3 start=9602
+REGISTER id=z name=zero prio=50 dur=1 deadline=10080
+SCHEDULE id=z start=0
+WINDOW begin=1 end=10080
+UPDATE id=lo field=prio value=101
+UPDATE id=hi field=dur value=481
+UPDATE id=lo field=deadline value=-1
+WINDOW begin=100 end=100
+WINDOW begin=0 end=10081
+FILTER sort=start order=asc

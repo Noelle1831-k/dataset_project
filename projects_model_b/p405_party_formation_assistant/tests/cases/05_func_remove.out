@@ -1,0 +1,17 @@
+OK REGISTER cid=a role=TANK total=1
+OK REGISTER cid=b role=HEALER total=2
+OK REGISTER cid=c role=DPS total=3
+OK FORM pid=trio members=3
+OK FORM pid=pair members=2
+OK EVAL pid=trio score=1922 avg_power=533 avg_sync=366 roles=3 harmony=1 members=3 alerts=NONE
+OK REMOVE cid=b parties_touched=1 total=2
+OK EVAL pid=trio score=1890 avg_power=650 avg_sync=250 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK REMOVE cid=a parties_touched=2 total=1
+OK REMOVE cid=c parties_touched=2 total=0
+ERR NOT_FOUND pid=pair
+ERR EMPTY parties
+OK ROLLBACK n=3 seq=5
+OK LEADERBOARD k=2 shown=2
+RANK 1 pid=trio score=1922 roles=3 harmony=1
+RANK 2 pid=pair score=1890 roles=2 harmony=1
+OK REMOVE cid=c parties_touched=2 total=2

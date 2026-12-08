@@ -1,0 +1,22 @@
+OK REGISTER lo
+OK REGISTER hi
+OK REGISTER m1
+OK REGISTER m2
+OK SCHEDULE hi 9600 10080
+ERR CONFLICT
+OK REGISTER m3
+ERR CONFLICT
+OK REGISTER z
+OK SCHEDULE z 0 1
+ERR CONFLICT
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+ERR RANGE
+TASK id=lo name=low prio=0 dur=1 deadline=0 status=UNSCHEDULED start=-1 end=-1
+TASK id=m1 name=mid1 prio=1 dur=479 deadline=10080 status=UNSCHEDULED start=-1 end=-1
+TASK id=m2 name=mid2 prio=99 dur=479 deadline=10080 status=UNSCHEDULED start=-1 end=-1
+TASK id=m3 name=mid3 prio=50 dur=479 deadline=10080 status=UNSCHEDULED start=-1 end=-1
+TASK id=z name=zero prio=50 dur=1 deadline=10080 status=SCHEDULED start=0 end=1
+TASK id=hi name=high prio=100 dur=480 deadline=10080 status=SCHEDULED start=9600 end=10080

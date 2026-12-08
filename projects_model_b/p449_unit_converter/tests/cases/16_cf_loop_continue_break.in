@@ -1,0 +1,15 @@
+DEFINE id=x category=length from=a to=b factor=2 offset=0
+bad token
+CONVERT id=missing value=4
+UPDATE id=x factor=0
+FILTER category=length
+DEFINE id=y category=length from=b to=a factor=3 offset=0
+ROLLBACK steps=9
+CONVERT id=x value=-5
+UPDATE id=x offset=-2
+LEADERBOARD category=length k=1
+
+REMOVE id=y
+ROLLBACK steps=1
+FILTER category=length
+QUIT

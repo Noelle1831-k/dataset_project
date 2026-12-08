@@ -1,0 +1,13 @@
+REGISTER id=h1 name=low kind=process risk=74
+REGISTER id=h2 name=edge kind=file risk=75
+REGISTER id=h3 name=high kind=log risk=76
+REPORT
+FILTER min_risk=75
+QUARANTINE id=h2
+REPORT
+UPDATE id=h3 status=quarantined
+REPORT
+FILTER max_risk=74
+ROLLBACK count=1
+REPORT
+EXIT

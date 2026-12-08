@@ -1,0 +1,23 @@
+OK REGISTER id=F100 path=src/t9300.py lang=PY lines=100
+OK REGISTER id=F101 path=src/t9250.py lang=PY lines=100
+OK REGISTER id=F102 path=src/t9050.py lang=PY lines=100
+OK REGISTER id=F103 path=src/t8500.py lang=PY lines=50
+OK REGISTER id=F104 path=src/t7500.py lang=PY lines=50
+OK REGISTER id=F105 path=src/t6000.py lang=PY lines=50
+OK REGISTER id=F106 path=src/t7000.py lang=PY lines=50
+OK REGISTER id=F107 path=src/clean.py lang=PY lines=100
+OK AUDIT id=F100 score=9300 grade=A status=REVIEW
+OK AUDIT id=F101 score=9250 grade=B status=REVIEW
+OK AUDIT id=F102 score=9050 grade=B status=REVIEW
+OK AUDIT id=F103 score=8500 grade=B status=REVIEW
+OK AUDIT id=F104 score=7500 grade=C status=REVIEW
+OK AUDIT id=F105 score=6000 grade=D status=BLOCK
+OK AUDIT id=F106 score=7000 grade=D status=REVIEW
+OK AUDIT id=F107 score=10000 grade=A status=CLEAN
+OK FILTER count=0
+OK FILTER count=1
+ROW id=F104 path=src/t7500.py lang=PY lines=50 score=7500 grade=C status=REVIEW audits=1
+OK FILTER count=1
+ROW id=F105 path=src/t6000.py lang=PY lines=50 score=6000 grade=D status=BLOCK audits=1
+FILE id=F106 path=src/t7000.py lang=PY lines=50 score=7000 grade=D status=REVIEW audits=1
+VARS indent=0 naming=0 unused=60 docs=0

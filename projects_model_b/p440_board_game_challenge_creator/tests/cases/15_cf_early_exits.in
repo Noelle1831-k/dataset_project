@@ -1,0 +1,9 @@
+CREATE id=before board=ISLAND players=4 difficulty=3 resources=200
+SCORE id=before
+LEADERBOARD k=1
+EXIT
+CREATE id=after board=RACE players=2 difficulty=1 resources=0
+SCORE id=after
+ROLLBACK n=1
+FILTER field=score op=gte value=0
+LEADERBOARD k=10

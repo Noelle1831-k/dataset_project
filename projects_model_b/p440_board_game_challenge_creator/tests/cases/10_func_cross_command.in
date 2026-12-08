@@ -1,0 +1,13 @@
+CREATE id=chain board=SIEGE players=4 difficulty=4 resources=180
+SCORE id=chain
+MISSION id=chain name=breach target=55 type=CONQUER
+SCORE id=chain
+CONFIG id=chain key=resources value=20
+SCORE id=chain
+FILTER field=score op=lte value=200 sort=score limit=5
+ROLLBACK n=2
+SCORE id=chain
+CONFIG id=chain key=difficulty value=5
+SCORE id=chain
+LEADERBOARD k=2
+EXIT

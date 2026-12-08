@@ -1,0 +1,16 @@
+OK CREATE id=r1 score=213 tier=FRAGILE
+OK CREATE id=r2 score=265 tier=FRAGILE
+OK CONFIG id=r1 rev=3
+OK MISSION id=r2 missions=1 targets=45
+OK SCORE id=r1 score=230 tier=FRAGILE alerts=NONE
+OK SCORE id=r2 score=310 tier=BALANCED alerts=NONE
+OK ROLLBACK restored=1 rev=3
+OK SCORE id=r2 score=265 tier=FRAGILE alerts=NONE
+OK ROLLBACK restored=2 rev=1
+OK SCORE id=r1 score=213 tier=FRAGILE alerts=NONE
+OK FILTER count=1
+ROW id=r1 board=ISLAND players=3 difficulty=2 resources=100 missions=0 targets=0 score=213 tier=FRAGILE
+OK ROLLBACK restored=1 rev=0
+OK CREATE id=r3 score=145 tier=BROKEN
+OK ROLLBACK restored=1 rev=0
+OK FILTER count=0

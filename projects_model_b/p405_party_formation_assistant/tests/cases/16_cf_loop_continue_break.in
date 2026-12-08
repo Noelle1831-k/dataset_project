@@ -1,0 +1,15 @@
+REGISTER cid=c1 role=TANK power=500 synergy=300 tier=2
+   
+BOGUS
+c1 power=5
+REGISTER cid=c2 role=HEALER power=400 synergy=500 tier=2
+FORM pid=cp members=c1,c2
+EVAL pid=cp
+EVAL pid=cp
+UPDATE cid=c2 field=power value=-3
+UPDATE cid=c2 field=power value=600
+EVAL pid=cp
+ROLLBACK n=1
+EVAL pid=cp
+LEADERBOARD k=1
+QUIT

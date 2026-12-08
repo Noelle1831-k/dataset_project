@@ -1,0 +1,14 @@
+ROLLBACK steps=1
+CONVERT id=none value=10
+UPDATE id=none factor=5
+REMOVE id=none
+DEFINE id=ok category=length from=m to=ft factor=3280840 offset=0
+ROLLBACK steps=2
+CONVERT id=ok value=1000000
+ROLLBACK steps=1
+UPDATE id=ok offset=-1
+FILTER category=length
+LEADERBOARD category=length k=3
+ROLLBACK steps=1
+FILTER category=length
+EXIT

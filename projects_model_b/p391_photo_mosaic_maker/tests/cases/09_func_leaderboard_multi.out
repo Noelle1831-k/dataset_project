@@ -1,0 +1,19 @@
+OK TILE tid=q1 r=5 g=5 b=5 stock=10
+OK TILE tid=q2 r=250 g=250 b=250 stock=10
+OK TILE tid=q3 r=128 g=128 b=128 stock=10
+OK MOSAIC mid=top1 cells=1 mode=LUMA
+OK MOSAIC mid=top2 cells=1 mode=RGB
+OK MOSAIC mid=top3 cells=1 mode=MIX
+OK PLACE mid=top1 cell=0 tid=q1 stock_left=9
+OK PLACE mid=top2 cell=0 tid=q2 stock_left=9
+OK PLACE mid=top3 cell=0 tid=q3 stock_left=9
+REPORT mid=top1 cells=1 filled=1 coverage_bp=10000 mode=LUMA mean_delta=29 p50_delta=29 p90_delta=29 score=9804
+REPORT mid=top2 cells=1 filled=1 coverage_bp=10000 mode=RGB mean_delta=706 p50_delta=706 p90_delta=706 score=772
+REPORT mid=top3 cells=1 filled=1 coverage_bp=10000 mode=MIX mean_delta=340 p50_delta=340 p90_delta=340 score=5464
+OK MOSAIC mid=top4 cells=4 mode=MIX
+OK PLACE mid=top4 cell=0 tid=q2 stock_left=8
+OK PLACE mid=top4 cell=1 tid=q2 stock_left=7
+OK PLACE mid=top4 cell=2 tid=q3 stock_left=8
+REPORT mid=top4 cells=4 filled=3 coverage_bp=7500 mode=MIX mean_delta=428 p50_delta=469 p90_delta=469 score=3395
+OK FILTER count=1 tiles=3
+TILE tid=q3 dist=0 stock=8

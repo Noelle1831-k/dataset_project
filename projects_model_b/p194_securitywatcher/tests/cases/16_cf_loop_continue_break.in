@@ -1,0 +1,13 @@
+
+REGISTER id=l1 name=scan kind=process risk=74
+
+REGISTER id=l2 name=scan2 kind=file risk=75
+FILTER min_risk=75
+UPDATE id=l1 risk=76
+FILTER min_risk=75 status=active
+QUARANTINE id=l1
+FILTER status=active min_risk=75
+ROLLBACK count=1
+REPORT
+QUIT
+FILTER

@@ -1,0 +1,14 @@
+REGISTER id=d1 name=one kind=process risk=50
+REGISTER id=d1 name=dup kind=file risk=10
+REGISTER id=d2 name=two kind=driver risk=10
+REGISTER id=d3 name=three kind=log risk=10
+QUARANTINE id=missing
+QUARANTINE id=d1
+UPDATE id=d3 status=holding
+UPDATE id=d3 risk=70
+FILTER status=quarantined
+ROLLBACK count=99
+UPDATE id=d1 status=removed
+FILTER
+REPORT
+EXIT

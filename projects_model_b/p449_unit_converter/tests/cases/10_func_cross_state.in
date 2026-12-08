@@ -1,0 +1,14 @@
+DEFINE id=mps2kph category=speed from=mps to=kph factor=3600000 offset=0
+DEFINE id=kph2mph category=speed from=kph to=mph factor=621371 offset=0
+DEFINE id=sec2min category=time from=s to=min factor=16667 offset=0
+CONVERT id=mps2kph value=1000000
+CONVERT id=kph2mph value=1000000
+CONVERT id=sec2min value=3600000
+UPDATE id=sec2min factor=16666
+REMOVE id=kph2mph
+ROLLBACK steps=3
+FILTER category=speed
+LEADERBOARD category=time
+ROLLBACK steps=4
+FILTER category=speed
+EXIT

@@ -1,0 +1,10 @@
+REGISTER id=u1 name=oldname kind=process risk=10
+REGISTER id=u2 name=worker kind=file risk=44
+UPDATE id=u1 risk=73
+UPDATE id=u1 name=newname
+UPDATE id=u2 status=quarantined
+UPDATE id=u2 risk=95
+FILTER status=active sort=risk desc
+FILTER status=quarantined sort=id
+REPORT
+EXIT

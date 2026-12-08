@@ -1,0 +1,15 @@
+OK REGISTER cid=r1 role=TANK total=1
+OK REGISTER cid=r2 role=DPS total=2
+OK FORM pid=keep members=2
+OK EVAL pid=keep score=1790 avg_power=550 avg_sync=350 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK UPDATE cid=r1 field=power value=900
+OK EVAL pid=keep score=2190 avg_power=750 avg_sync=350 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK ROLLBACK n=1 seq=3
+OK EVAL pid=keep score=1790 avg_power=550 avg_sync=350 roles=2 harmony=1 members=2 alerts=ROLE_IMBALANCE
+OK REMOVE cid=r2 parties_touched=1 total=1
+OK ROLLBACK n=2 seq=2
+ERR NOT_FOUND pid=keep
+ERR EMPTY parties
+OK ROLLBACK n=2 seq=0
+OK STATS chars=0 parties=0 mean_power=0 median_power=0 mean_sync=0 top_score=0 top_pid=NONE
+ERR EMPTY journal
