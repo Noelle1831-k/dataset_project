@@ -1,0 +1,42 @@
+OK REGISTER ds=flow label=Flow
+OK ADD ds=flow value=-3 n=1
+OK ADD ds=flow value=0 n=2
+OK ADD ds=flow value=3 n=3
+OK ADD ds=flow value=6 n=4
+OK ADD ds=flow value=9 n=5
+OK ADD ds=flow value=-6 n=6
+OK ADD ds=flow value=12 n=7
+FILTER ds=flow lo=0 hi=6 in=3 below=2 above=2 ratio10000=4285
+FREQ ds=flow rows=7
+ROW value=-6 count=1
+ROW value=-3 count=1
+ROW value=0 count=1
+ROW value=3 count=1
+ROW value=6 count=1
+ROW value=9 count=1
+ROW value=12 count=1
+FILTER ds=flow lo=3 hi=3 in=1 below=3 above=3 ratio10000=1428
+LEADERBOARD ds=flow k=2
+RANK rank=1 value=-6 count=1 share10000=1428
+RANK rank=2 value=-3 count=1 share10000=1428
+FILTER ds=flow lo=-6 hi=-3 in=2 below=0 above=5 ratio10000=2857
+FREQ ds=flow rows=7
+ROW value=-6 count=1
+ROW value=-3 count=1
+ROW value=0 count=1
+ROW value=3 count=1
+ROW value=6 count=1
+ROW value=9 count=1
+ROW value=12 count=1
+FILTER ds=flow lo=7 hi=9 in=1 below=5 above=1 ratio10000=1428
+FREQ ds=flow rows=7
+ROW value=-6 count=1
+ROW value=-3 count=1
+ROW value=0 count=1
+ROW value=3 count=1
+ROW value=6 count=1
+ROW value=9 count=1
+ROW value=12 count=1
+ROLLBACK undone=2 version=6
+STATS ds=flow n=5 distinct=5 sum=15 mean100=300 median100=300 mode=-3 min=-3 max=9
+INSPECT ds=flow label=Flow n=5 distinct=5 created=1 version=6 journal=6 last=ADD

@@ -1,0 +1,20 @@
+OK REGISTER client=B1 budget=300000 risk=mid
+OK ADVISE client=B1 product=bond amount=100000 free=200000 score=303000
+OK ADVISE client=B1 product=fund amount=50000 free=150000 score=305250
+OK ROLLBACK reverted=2 remaining=1
+REPORT client=B1
+NAME Base
+BUDGET 300000
+INVESTED 0
+FREE 300000
+RISK mid
+GAIN 0
+YIELD_BPS 0
+SCORE 300000
+END
+OK ADVISE client=B1 product=fund amount=70000 free=230000 score=303150
+OK ROLLBACK reverted=2 remaining=0
+ERR NOT_FOUND
+ERR EMPTY
+OK REGISTER client=B2 budget=10 risk=low
+BYE

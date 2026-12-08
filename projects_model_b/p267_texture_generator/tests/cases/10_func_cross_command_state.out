@@ -1,0 +1,21 @@
+OK DEFINE id=cs_a
+OK DEFINE id=cs_b
+FILTER count=1
+ITEM id=cs_b blend=NORMAL tiling=CLAMP scale=5 octaves=3 contrast=66 seed=22
+OK UPDATE id=cs_a
+FILTER count=1
+ITEM id=cs_a blend=ADD tiling=SEAMLESS scale=4 octaves=2 contrast=77 seed=21
+LEADERBOARD key=contrast top=2
+RANK pos=1 id=cs_a value=77
+RANK pos=2 id=cs_b value=66
+OK REMOVE id=cs_b
+REPORT ALL count=1
+STATS avg_contrast=77 avg_scale=4 avg_octaves=2 seam_bp=10000 checksum=70718
+OK ROLLBACK steps=2 restored=2
+FILTER count=2
+ITEM id=cs_a blend=NORMAL tiling=SEAMLESS scale=4 octaves=2 contrast=33 seed=21
+ITEM id=cs_b blend=NORMAL tiling=CLAMP scale=5 octaves=3 contrast=66 seed=22
+REPORT ALL count=2
+STATS avg_contrast=49 avg_scale=4 avg_octaves=2 seam_bp=5000 checksum=144938
+LEADERBOARD key=octaves top=1
+RANK pos=1 id=cs_b value=3

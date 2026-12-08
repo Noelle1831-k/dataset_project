@@ -1,0 +1,11 @@
+REGISTER client=B1 name=Base budget=300000 risk=mid
+ADVISE client=B1 product=bond amount=100000
+ADVISE client=B1 product=fund amount=50000
+ROLLBACK steps=2
+REPORT client=B1
+ADVISE client=B1 product=fund amount=70000
+ROLLBACK steps=10
+REPORT client=B1
+ROLLBACK
+REGISTER client=B2 name=Next budget=10 risk=low
+EXIT

@@ -1,0 +1,17 @@
+OK DEFINE id=stone
+OK DEFINE id=sand
+OK DEFINE id=rust
+OK UPDATE id=sand
+FILTER count=3
+ITEM id=rust blend=MULTIPLY tiling=SEAMLESS scale=12 octaves=6 contrast=88 seed=13
+ITEM id=stone blend=OVERLAY tiling=SEAMLESS scale=6 octaves=4 contrast=65 seed=11
+ITEM id=sand blend=NORMAL tiling=CLAMP scale=5 octaves=2 contrast=45 seed=12
+LEADERBOARD key=scale top=2
+RANK pos=1 id=rust value=12
+RANK pos=2 id=stone value=6
+REPORT id=rust blend=MULTIPLY tiling=SEAMLESS
+METRICS mean=167 median=177 min=102 max=212 spread=110 energy=29078 coverage_bp=8437 unique=31 checksum=89247
+HISTOGRAM b0=0 b1=0 b2=0 b3=1562 b4=2187 b5=3750 b6=2500 b7=0
+OK ROLLBACK steps=1 restored=3
+FILTER count=1
+ITEM id=rust blend=MULTIPLY tiling=SEAMLESS scale=12 octaves=6 contrast=88 seed=13

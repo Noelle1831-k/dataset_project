@@ -1,0 +1,18 @@
+DEFINE id=rec_a seed=1
+DEFINE id=rec_a seed=2
+UPDATE id=missing_a contrast=10
+DEFINE id=rec_b seed=5
+REMOVE id=missing_b
+FILTER sort=contrast
+ROLLBACK steps=10
+UPDATE id=rec_b contrast=70
+ROLLBACK steps=1
+REPORT id=rec_b
+REPORT mode=ALL
+LEADERBOARD key=nope
+LEADERBOARD key=seed top=1
+REMOVE id=rec_a
+REMOVE id=rec_b
+REPORT mode=ALL
+LEADERBOARD key=seed
+EXIT

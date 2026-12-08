@@ -1,0 +1,14 @@
+OK REGISTER ds=chain label=Chain
+OK ADD ds=chain value=1 n=1
+OK ADD ds=chain value=2 n=2
+OK ADD ds=chain value=3 n=3
+OK REGISTER ds=side label=Side
+OK ADD ds=side value=8 n=1
+INSPECT ds=chain label=Chain n=3 distinct=3 created=1 version=6 journal=6 last=ADD
+ROLLBACK undone=3 version=3
+INSPECT ds=chain label=Chain n=2 distinct=2 created=1 version=3 journal=3 last=ADD
+ERR NO_ID
+OK ADD ds=chain value=4 n=3
+ROLLBACK undone=0 version=4
+ROLLBACK undone=4 version=0
+ERR NO_ID

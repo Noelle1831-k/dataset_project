@@ -1,0 +1,12 @@
+OK INIT budget=1000
+OK RECRUIT id=s01 cost=170 budget=830
+OK MISSION id=eq target=150
+OK MISSION id=under target=149
+OK MISSION id=over target=151
+OK ASSIGN sniper=s01 mission=eq power=150 target=150
+OK FIRE mission=eq result=SUCCESS power=150 target=150 reward=100 budget=930
+OK ASSIGN sniper=s01 mission=under power=150 target=149
+OK FIRE mission=under result=SUCCESS power=150 target=149 reward=100 budget=1030
+OK ASSIGN sniper=s01 mission=over power=150 target=151
+OK FIRE mission=over result=FAIL power=150 target=151 penalty=15 budget=1015
+REPORT budget=1015 snipers=1 missions=3 cleared=2 failed=1 mean_skill=50 median_skill=50 p90_skill=50 elite=0 success_pct=66

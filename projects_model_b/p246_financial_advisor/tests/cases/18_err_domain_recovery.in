@@ -1,0 +1,14 @@
+REGISTER client=D1 name=Dup budget=100000 risk=low
+REGISTER client=D1 name=Again budget=1 risk=low
+ADVISE client=GHOST product=cash amount=10
+ADVISE client=D1 product=gold amount=10
+ADVISE client=D1 product=equity amount=10
+ADVISE client=D1 product=cash amount=100001
+ADVISE client=D1 product=cash amount=40000
+ADVISE client=D1 product=cash amount=9999
+REPORT client=D1
+FILTER
+LEADERBOARD k=1
+ROLLBACK steps=2
+REPORT client=D1
+EXIT

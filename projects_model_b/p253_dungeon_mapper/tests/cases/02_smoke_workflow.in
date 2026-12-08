@@ -1,0 +1,14 @@
+INIT width=10 height=10 budget=180
+PLACE id=r1 kind=room x=0 y=0 value=50 risk=30
+PLACE id=c1 kind=corridor x=1 y=0 value=6 risk=10
+PLACE id=t1 kind=trap x=2 y=0 value=0 risk=90
+PLACE id=t2 kind=treasure x=3 y=0 value=90 risk=15
+LINK from=r1 to=c1
+LINK from=c1 to=t1
+LINK from=c1 to=t2
+QUERY kind=all min_value=1 max_risk=95 sort=risk top=4
+REMOVE id=t1
+REPORT
+ROLLBACK steps=2
+REPORT
+EXIT

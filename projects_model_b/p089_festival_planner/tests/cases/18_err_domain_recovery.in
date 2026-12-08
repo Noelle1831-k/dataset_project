@@ -1,0 +1,16 @@
+REPORT
+BOOK id=d0 name=Early genre=rock fee=1 draw=1
+INIT budget=120000 capacity=900 weather=40 competition=60
+BOOK id=d1 name=Dawn genre=pop fee=2000 draw=500
+BOOK id=d1 name=Dusk genre=rock fee=9000 draw=800
+REMOVE id=ghost
+UPDATE id=d1 status=retired
+UPDATE id=d1 fee=0
+RUN tickets=0 price=0 promo=0
+REMOVE id=d1
+RUN tickets=100 price=20 promo=0
+ROLLBACK steps=99
+BOOK id=d2 name=Drift genre=jazz fee=300 draw=200
+REPORT mode=lineup
+ROLLBACK steps=1
+REPORT

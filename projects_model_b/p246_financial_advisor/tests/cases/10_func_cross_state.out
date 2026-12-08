@@ -1,0 +1,26 @@
+OK REGISTER client=X1 budget=400000 risk=high
+OK ADVISE client=X1 product=equity amount=80000 free=320000 score=405600
+OK ADVISE client=X1 product=fund amount=120000 free=200000 score=411000
+OK ROLLBACK reverted=1 remaining=2
+CLIENT X1 high 400000 405600
+COUNT 1
+RANK 1 X1 405600
+STATS count=1 mean=405600 median=405600 top=405600
+COUNT 1
+OK ROLLBACK reverted=2 remaining=0
+OK REGISTER client=X1 budget=250000 risk=mid
+OK ADVISE client=X1 product=fund amount=100000 free=150000 score=254500
+REPORT client=X1
+NAME Reuse
+BUDGET 250000
+INVESTED 100000
+FREE 150000
+RISK mid
+GAIN 4500
+YIELD_BPS 180
+SCORE 254500
+ALLOC fund 100000 450 4500
+END
+CLIENT X1 mid 250000 254500
+COUNT 1
+BYE

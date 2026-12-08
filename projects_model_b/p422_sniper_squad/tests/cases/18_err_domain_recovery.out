@@ -1,0 +1,20 @@
+OK INIT budget=300
+OK RECRUIT id=s1 cost=140 budget=160
+ERR DUP
+ERR BUDGET
+OK MISSION id=m1 target=86
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ASSIGN sniper=s1 mission=m1 power=120 target=86
+OK FIRE mission=m1 result=SUCCESS power=120 target=86 reward=100 budget=260
+ERR CONFLICT
+ERR NOT_FOUND
+ERR ROLLBACK
+ERR RANGE
+OK ROLLBACK steps=1 budget=160 snipers=1 missions=1 history=3
+ERR NOT_FOUND
+OK RECRUIT id=s2 cost=110 budget=50
+OK MISSION id=m2 target=48
+OK ASSIGN sniper=s2 mission=m2 power=90 target=48
+OK FIRE mission=m2 result=SUCCESS power=90 target=48 reward=50 budget=100
+MISSION id=m2 threat=40 difficulty=1 reward=50 status=CLEARED sniper=s2

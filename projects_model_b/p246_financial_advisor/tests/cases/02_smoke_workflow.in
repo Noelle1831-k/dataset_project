@@ -1,0 +1,13 @@
+REGISTER client=C001 name=Alice budget=200000 risk=mid
+REGISTER client=C002 name=Bob budget=50000 risk=low
+REGISTER client=C003 name=Carol budget=900000 risk=high
+ADVISE client=C001 product=bond amount=40000
+ADVISE client=C002 product=cash amount=20000
+ADVISE client=C003 product=equity amount=300000
+ADVISE client=C003 product=bond amount=100000
+FILTER
+LEADERBOARD k=3
+ROLLBACK steps=1
+REPORT client=C003
+FILTER risk=high
+EXIT

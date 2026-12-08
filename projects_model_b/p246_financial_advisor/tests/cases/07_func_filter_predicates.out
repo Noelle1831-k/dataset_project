@@ -1,0 +1,19 @@
+OK REGISTER client=P1 budget=100000 risk=low
+OK REGISTER client=P2 budget=250000 risk=mid
+OK REGISTER client=P3 budget=700000 risk=high
+OK REGISTER client=P4 budget=90000 risk=low
+OK ADVISE client=P1 product=cash amount=60000 free=40000 score=100600
+OK ADVISE client=P2 product=fund amount=125000 free=125000 score=255625
+OK ADVISE client=P3 product=equity amount=350000 free=350000 score=724500
+CLIENT P1 low 100000 100600
+CLIENT P4 low 90000 90000
+COUNT 2
+CLIENT P2 mid 250000 255625
+COUNT 1
+CLIENT P2 mid 250000 255625
+COUNT 1
+CLIENT P3 high 700000 724500
+COUNT 1
+EMPTY
+COUNT 0
+BYE

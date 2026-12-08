@@ -1,0 +1,12 @@
+REGISTER client=X1 name=Cross budget=400000 risk=high
+ADVISE client=X1 product=equity amount=80000
+ADVISE client=X1 product=fund amount=120000
+ROLLBACK steps=1
+FILTER sort=score
+LEADERBOARD k=2
+ROLLBACK steps=2
+REGISTER client=X1 name=Reuse budget=250000 risk=mid
+ADVISE client=X1 product=fund amount=100000
+REPORT client=X1
+FILTER product=fund
+EXIT

@@ -1,0 +1,21 @@
+OK DEFINE id=rb_a
+OK DEFINE id=rb_b
+OK DEFINE id=rb_c
+OK UPDATE id=rb_a
+OK REMOVE id=rb_b
+OK UPDATE id=rb_c
+OK ROLLBACK steps=1 restored=2
+FILTER count=2
+ITEM id=rb_a blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=80 seed=1
+ITEM id=rb_c blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=30 seed=3
+REPORT ALL count=2
+STATS avg_contrast=55 avg_scale=4 avg_octaves=3 seam_bp=0 checksum=150096
+OK ROLLBACK steps=2 restored=3
+FILTER count=3
+ITEM id=rb_a blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=10 seed=1
+ITEM id=rb_b blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=20 seed=2
+ITEM id=rb_c blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=30 seed=3
+OK ROLLBACK steps=2 restored=1
+FILTER count=1
+ITEM id=rb_a blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=10 seed=1
+OK ROLLBACK steps=1 restored=0

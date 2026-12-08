@@ -1,0 +1,21 @@
+OK DEFINE id=tile_a
+OK DEFINE id=tile_b
+OK DEFINE id=tile_c
+OK REMOVE id=tile_b
+FILTER count=2
+ITEM id=tile_a blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=10 seed=1
+ITEM id=tile_c blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=30 seed=3
+REPORT ALL count=2
+STATS avg_contrast=20 avg_scale=4 avg_octaves=3 seam_bp=0 checksum=139992
+OK DEFINE id=tile_b
+FILTER count=3
+ITEM id=tile_b blend=NORMAL tiling=SEAMLESS scale=32 octaves=3 contrast=99 seed=99
+ITEM id=tile_c blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=30 seed=3
+ITEM id=tile_a blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=10 seed=1
+REPORT id=tile_b blend=NORMAL tiling=SEAMLESS
+METRICS mean=148 median=139 min=100 max=206 spread=106 energy=23173 coverage_bp=6875 unique=31 checksum=75186
+HISTOGRAM b0=0 b1=0 b2=0 b3=3125 b4=3125 b5=2187 b6=1562 b7=0
+OK REMOVE id=tile_c
+OK REMOVE id=tile_a
+FILTER count=1
+ITEM id=tile_b blend=NORMAL tiling=SEAMLESS scale=32 octaves=3 contrast=99 seed=99

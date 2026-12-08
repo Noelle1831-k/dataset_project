@@ -1,0 +1,17 @@
+REGISTER rec Rec
+STATS ghost
+FREQ ghost
+INSPECT ghost
+STATS rec
+FILTER rec 0 5
+ADD rec 4
+ADD rec 4
+ADD rec -1
+STATS rec
+REGISTER rec Dup
+ROLLBACK 1
+INSPECT rec
+ADD rec 100
+ROLLBACK 2
+INSPECT rec
+FREQ rec

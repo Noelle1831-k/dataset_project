@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p061_racing_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two racers, aggregate report, and an ordered leaderboard."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration, tuning, simulation, query, and quit workflow."
+    },
+    {
+      "id": "03_func_setup_tuning",
+      "tag": "functional",
+      "in_file": "cases/03_func_setup_tuning.in",
+      "out_file": "cases/03_func_setup_tuning.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Default setup, multi-field tune, scoped report, and vehicle filter."
+    },
+    {
+      "id": "04_func_advance_progress",
+      "tag": "functional",
+      "in_file": "cases/04_func_advance_progress.in",
+      "out_file": "cases/04_func_advance_progress.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick progress, status counts, and ranking after repeated advances."
+    },
+    {
+      "id": "05_func_finish_rank",
+      "tag": "functional",
+      "in_file": "cases/05_func_finish_rank.in",
+      "out_file": "cases/05_func_finish_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Finish-line capping, finish ticks, and finished-only ranking."
+    },
+    {
+      "id": "06_func_filters",
+      "tag": "functional",
+      "in_file": "cases/06_func_filters.in",
+      "out_file": "cases/06_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Conjunctive predicates, empty result, and top-K truncation."
+    },
+    {
+      "id": "07_func_remove_report",
+      "tag": "functional",
+      "in_file": "cases/07_func_remove_report.in",
+      "out_file": "cases/07_func_remove_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal, counter updates, and restoration of a removed racer."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback chain, popped frames, and over-range recovery."
+    },
+    {
+      "id": "09_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_ties.in",
+      "out_file": "cases/09_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal progress with deterministic identifier tie-breaking."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Dry tank, boost consumption, refuelling, and cross-command state."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries and mutations against an empty engine."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact skill/fuel/boost bounds and the fuel=5 versus fuel=4 branch."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and oversized boundary values followed by valid recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single racer saturation, one-row ranking, and zero-row scopes."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line skip, guarded EXIT arguments, and QUIT short-circuit."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Continue-after-error guards, early all-finished break, and recovery."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, missing argument, invalid choice, range, duplicate key, and recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors and recovery, with rollback after corrective updates."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Six hundred deterministic mixed commands at scale."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Interleaved create, tune, advance, remove, rollback, and query churn."
+    }
+  ]
+}

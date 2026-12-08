@@ -1,0 +1,23 @@
+OK DEFINE id=rec_a
+ERR DUPLICATE
+ERR NOT_FOUND
+OK DEFINE id=rec_b
+ERR NOT_FOUND
+FILTER count=2
+ITEM id=rec_a blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=50 seed=1
+ITEM id=rec_b blend=NORMAL tiling=CLAMP scale=4 octaves=3 contrast=50 seed=5
+ERR ROLLBACK
+OK UPDATE id=rec_b
+OK ROLLBACK steps=1 restored=2
+REPORT id=rec_b blend=NORMAL tiling=CLAMP
+METRICS mean=140 median=142 min=83 max=207 spread=124 energy=21252 coverage_bp=6250 unique=30 checksum=75788
+HISTOGRAM b0=0 b1=0 b2=1562 b3=2187 b4=2812 b5=2500 b6=937 b7=0
+REPORT ALL count=2
+STATS avg_contrast=50 avg_scale=4 avg_octaves=3 seam_bp=0 checksum=150504
+ERR ARG
+LEADERBOARD key=seed top=1
+RANK pos=1 id=rec_b value=5
+OK REMOVE id=rec_a
+OK REMOVE id=rec_b
+ERR EMPTY
+ERR EMPTY

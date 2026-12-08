@@ -1,0 +1,20 @@
+INIT budget=300
+RECRUIT id=s1 skill=40 stealth=30 weapon=light
+RECRUIT id=s1 skill=40 stealth=30 weapon=light
+RECRUIT id=s9 skill=100 stealth=100 weapon=heavy
+MISSION id=m1 threat=70 difficulty=2 reward=100
+ASSIGN sniper=s1 mission=m2
+ASSIGN sniper=s9 mission=m1
+ASSIGN sniper=s1 mission=m1
+FIRE mission=m1
+ASSIGN sniper=s1 mission=m1
+FIRE mission=m2
+ROLLBACK steps=99
+ROLLBACK steps=0
+ROLLBACK steps=1
+REPORT mode=query id=s9
+RECRUIT id=s2 skill=30 stealth=20 weapon=light
+MISSION id=m2 threat=40 difficulty=1 reward=50
+ASSIGN sniper=s2 mission=m2
+FIRE mission=m2
+REPORT mode=mission id=m2

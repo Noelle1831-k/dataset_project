@@ -1,0 +1,16 @@
+OK REGISTER ds=edge label=Edge
+OK ADD ds=edge value=-1000000000 n=1
+OK ADD ds=edge value=1000000000 n=2
+OK ADD ds=edge value=0 n=3
+FILTER ds=edge lo=-1000000000 hi=1000000000 in=3 below=0 above=0 ratio10000=10000
+FILTER ds=edge lo=0 hi=0 in=1 below=1 above=1 ratio10000=3333
+LEADERBOARD ds=edge k=1
+RANK rank=1 value=-1000000000 count=1 share10000=3333
+LEADERBOARD ds=edge k=64
+RANK rank=1 value=-1000000000 count=1 share10000=3333
+RANK rank=2 value=0 count=1 share10000=3333
+RANK rank=3 value=1000000000 count=1 share10000=3333
+ERR RANGE
+ROLLBACK undone=0 version=4
+ERR RANGE
+STATS ds=edge n=3 distinct=3 sum=0 mean100=0 median100=0 mode=-1000000000 min=-1000000000 max=1000000000

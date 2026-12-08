@@ -1,0 +1,20 @@
+OK INIT budget=60000 capacity=800 weather=75 competition=35
+OK BOOK id=c1 lineup=1
+OK BOOK id=c2 lineup=2
+OK RUN day=1 attendance=700 revenue=28000 cost=5460 profit=22540 budget=82540 satisfaction=95 alert=none
+SUMMARY day=1 lineup=2 active=2 capacity=800 budget=82540 revenue=28000 cost=5460 profit=22540 attendance=700 satisfaction=95 genres=2
+STATS fee_mean=2000 fee_median=2000 draw_mean=675 draw_median=675 draw_p90=700 draw_outliers=0
+OK UPDATE id=c1 fee=2200 draw=700 status=inactive
+OK UPDATE id=c2 fee=1800 draw=650 status=inactive
+ERR EMPTY
+OK UPDATE id=c1 fee=2200 draw=700 status=active
+OK RUN day=2 attendance=600 revenue=33000 cost=3520 profit=29480 budget=112020 satisfaction=87 alert=none
+SUMMARY day=2 lineup=2 active=1 capacity=800 budget=112020 revenue=61000 cost=8980 profit=52020 attendance=600 satisfaction=87 genres=1
+STATS fee_mean=2200 fee_median=2200 draw_mean=700 draw_median=700 draw_p90=700 draw_outliers=0
+JOURNAL entries=8
+LOG seq=3 action=BOOK detail=id=c2
+LOG seq=4 action=RUN detail=day=1
+LOG seq=5 action=UPDATE detail=id=c1
+LOG seq=6 action=UPDATE detail=id=c2
+LOG seq=7 action=UPDATE detail=id=c1
+LOG seq=8 action=RUN detail=day=2

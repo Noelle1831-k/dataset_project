@@ -1,0 +1,12 @@
+OK REGISTER ds=reg_a label=Alpha
+OK REGISTER ds=reg_b label=Beta
+OK REGISTER ds=reg_c label=Gamma
+INSPECT ds=reg_a label=Alpha n=0 distinct=0 created=1 version=3 journal=3 last=REGISTER
+INSPECT ds=reg_b label=Beta n=0 distinct=0 created=2 version=3 journal=3 last=REGISTER
+OK ADD ds=reg_b value=6 n=1
+OK ADD ds=reg_b value=2 n=2
+INSPECT ds=reg_b label=Beta n=2 distinct=2 created=2 version=5 journal=5 last=ADD
+ERR DUP_ID
+OK REGISTER ds=reg_d label=Delta
+INSPECT ds=reg_d label=Delta n=0 distinct=0 created=4 version=6 journal=6 last=REGISTER
+STATS ds=reg_b n=2 distinct=2 sum=8 mean100=400 median100=400 mode=2 min=2 max=6

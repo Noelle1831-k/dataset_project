@@ -1,0 +1,13 @@
+DEFINE id=cs_a seed=21 scale=4 octaves=2 contrast=33 tiling=SEAMLESS
+DEFINE id=cs_b seed=22 scale=5 octaves=3 contrast=66
+FILTER min_contrast=40
+UPDATE id=cs_a contrast=77 blend=ADD
+FILTER min_contrast=40 blend=ADD
+LEADERBOARD key=contrast top=2
+REMOVE id=cs_b
+REPORT mode=ALL
+ROLLBACK steps=2
+FILTER sort=id
+REPORT mode=ALL
+LEADERBOARD key=octaves top=1
+EXIT

@@ -1,0 +1,13 @@
+INIT width=7 height=7 budget=60
+PLACE id=one kind=room x=0 y=0 value=10 risk=10
+tokens not=valid
+PLACE id=two kind=corridor x=1 y=0 value=10 risk=10
+LINK from=one to=two
+LINK from=one to=two
+NOPE key=value
+PLACE id=two kind=corridor x=1 y=0 value=10 risk=10
+REMOVE id=one
+REMOVE id=one
+QUERY sort=missing top=3
+REPORT
+EXIT

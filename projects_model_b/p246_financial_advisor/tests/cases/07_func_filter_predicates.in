@@ -1,0 +1,13 @@
+REGISTER client=P1 name=LowCash budget=100000 risk=low
+REGISTER client=P2 name=MidFund budget=250000 risk=mid
+REGISTER client=P3 name=HighEq budget=700000 risk=high
+REGISTER client=P4 name=LowEmpty budget=90000 risk=low
+ADVISE client=P1 product=cash amount=60000
+ADVISE client=P2 product=fund amount=125000
+ADVISE client=P3 product=equity amount=350000
+FILTER risk=low
+FILTER product=fund
+FILTER min_budget=150000 max_budget=500000
+FILTER risk=high product=equity min_budget=500000 limit=1
+FILTER min_budget=800000
+EXIT

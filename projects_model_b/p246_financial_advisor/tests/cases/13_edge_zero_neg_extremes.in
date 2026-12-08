@@ -1,0 +1,11 @@
+REGISTER client=E0 name=ZeroBudget budget=0 risk=low
+ADVISE client=E0 product=cash amount=0
+ADVISE client=E0 product=cash amount=-5
+REGISTER client=E1 name=Bad budget=-1 risk=low
+REGISTER client=E2 name=Huge budget=1000000000001 risk=low
+REGISTER client=E3 name=Lead budget=0005 risk=low
+REGISTER client=MAX name=Limit budget=1000000000000 risk=high
+REPORT client=MAX
+FILTER min_budget=0
+FILTER min_budget=-1
+EXIT

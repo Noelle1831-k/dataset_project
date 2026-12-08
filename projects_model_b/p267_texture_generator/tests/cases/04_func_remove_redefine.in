@@ -1,0 +1,13 @@
+DEFINE id=tile_a seed=1 contrast=10
+DEFINE id=tile_b seed=2 contrast=20
+DEFINE id=tile_c seed=3 contrast=30
+REMOVE id=tile_b
+FILTER sort=id
+REPORT mode=ALL
+DEFINE id=tile_b seed=99 scale=32 contrast=99 tiling=SEAMLESS
+FILTER sort=contrast order=desc
+REPORT id=tile_b
+REMOVE id=tile_c
+REMOVE id=tile_a
+FILTER
+EXIT

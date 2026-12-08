@@ -1,0 +1,18 @@
+OK REGISTER ds=rec label=Rec
+ERR NO_ID
+ERR NO_ID
+ERR NO_ID
+ERR EMPTY
+ERR EMPTY
+OK ADD ds=rec value=4 n=1
+OK ADD ds=rec value=4 n=2
+OK ADD ds=rec value=-1 n=3
+STATS ds=rec n=3 distinct=2 sum=7 mean100=233 median100=400 mode=4 min=-1 max=4
+ERR DUP_ID
+ROLLBACK undone=1 version=3
+INSPECT ds=rec label=Rec n=2 distinct=1 created=1 version=3 journal=3 last=ADD
+OK ADD ds=rec value=100 n=3
+ROLLBACK undone=2 version=2
+INSPECT ds=rec label=Rec n=1 distinct=1 created=1 version=2 journal=2 last=ADD
+FREQ ds=rec rows=1
+ROW value=4 count=1

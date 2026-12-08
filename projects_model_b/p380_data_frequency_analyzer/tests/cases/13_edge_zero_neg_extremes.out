@@ -1,0 +1,17 @@
+OK REGISTER ds=ext label=Ext
+OK ADD ds=ext value=0 n=1
+OK ADD ds=ext value=-1 n=2
+OK ADD ds=ext value=-999999999 n=3
+OK ADD ds=ext value=0 n=4
+OK ADD ds=ext value=-450000000 n=5
+OK ADD ds=ext value=-1 n=6
+STATS ds=ext n=6 distinct=4 sum=-1450000001 mean100=-24166666683 median100=-100 mode=-1 min=-999999999 max=0
+FREQ ds=ext rows=4
+ROW value=-1 count=2
+ROW value=0 count=2
+ROW value=-999999999 count=1
+ROW value=-450000000 count=1
+LEADERBOARD ds=ext k=2
+RANK rank=1 value=-1 count=2 share10000=3333
+RANK rank=2 value=0 count=2 share10000=3333
+FILTER ds=ext lo=-450000000 hi=-1 in=3 below=1 above=2 ratio10000=5000

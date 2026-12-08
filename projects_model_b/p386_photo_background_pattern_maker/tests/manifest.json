@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p386_photo_background_pattern_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "create, pattern, inspect and report"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "workflow with shape, filter and undo"
+    },
+    {
+      "id": "03_func_create_pattern",
+      "tag": "functional",
+      "in_file": "cases/03_func_create_pattern.in",
+      "out_file": "cases/03_func_create_pattern.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pattern attachment and style scoring"
+    },
+    {
+      "id": "04_func_shapes",
+      "tag": "functional",
+      "in_file": "cases/04_func_shapes.in",
+      "out_file": "cases/04_func_shapes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "all shape kinds and coordinate boundaries"
+    },
+    {
+      "id": "05_func_filter_order",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter_order.in",
+      "out_file": "cases/05_func_filter_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score-descending filter order and unpatterned rows"
+    },
+    {
+      "id": "06_func_inspect",
+      "tag": "functional",
+      "in_file": "cases/06_func_inspect.in",
+      "out_file": "cases/06_func_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "inspect before and after a shape rollback"
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "multi-step rollback and bounded replay"
+    },
+    {
+      "id": "08_func_rollback_boundary",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_boundary.in",
+      "out_file": "cases/08_func_rollback_boundary.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty history, zero and negative undo requests"
+    },
+    {
+      "id": "09_func_report_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_report_ties.in",
+      "out_file": "cases/09_func_report_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "score ties resolved by ascending id"
+    },
+    {
+      "id": "10_func_pattern_replace",
+      "tag": "functional",
+      "in_file": "cases/10_func_pattern_replace.in",
+      "out_file": "cases/10_func_pattern_replace.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "pattern replacement and selective undo"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "empty registry, blank lines and inverted filter"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "exact inclusive tone thresholds and bad branches"
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "zero, negative and maximum bounds"
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "single entity, tied top slots and complete undo"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "guard clauses, bad exit arity and recovery"
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "looping shape accumulation and early QUIT"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "wrong arity, lowercase names and unknown commands"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "domain failures followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "large deterministic mixed workload"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "interleaved create, update, remove-by-undo and query cycles"
+    }
+  ]
+}

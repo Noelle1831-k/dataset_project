@@ -1,0 +1,14 @@
+OK REGISTER client=T1 budget=1000 risk=low
+OK ADVISE client=T1 product=cash amount=790 free=210 score=1007
+OK ADVISE client=T1 product=cash amount=10 free=200 score=1008
+ALERT CONCENTRATION pct=80
+OK ADVISE client=T1 product=cash amount=200 free=0 score=1010
+ALERT CONCENTRATION pct=100
+ERR BUDGET
+OK REGISTER client=T0 budget=0 risk=low
+ERR BUDGET
+CLIENT T1 low 1000 1010
+COUNT 1
+EMPTY
+COUNT 0
+BYE

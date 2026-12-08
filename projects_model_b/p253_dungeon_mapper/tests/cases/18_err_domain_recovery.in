@@ -1,0 +1,19 @@
+PLACE id=early kind=room x=0 y=0 value=1 risk=1
+REPORT
+INIT width=8 height=4 budget=14
+PLACE id=room1 kind=room x=0 y=0 value=10 risk=10
+PLACE id=room1 kind=corridor x=1 y=0 value=1 risk=1
+PLACE id=room2 kind=corridor x=0 y=0 value=1 risk=1
+PLACE id=room3 kind=trap x=8 y=0 value=1 risk=1
+PLACE id=room4 kind=treasure x=1 y=0 value=1 risk=1
+LINK from=room1 to=ghost
+LINK from=room1 to=room1
+PLACE id=far kind=room x=5 y=3 value=1 risk=1
+LINK from=room1 to=far
+LINK from=room1 to=room2
+LINK from=room1 to=room2
+REMOVE id=ghost
+ROLLBACK
+REPORT
+QUERY kind=all top=3
+EXIT

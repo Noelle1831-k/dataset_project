@@ -1,0 +1,19 @@
+OK REGISTER ds=sales label=Sales
+OK ADD ds=sales value=4 n=1
+OK ADD ds=sales value=-2 n=2
+OK ADD ds=sales value=4 n=3
+OK ADD ds=sales value=7 n=4
+OK ADD ds=sales value=7 n=5
+OK ADD ds=sales value=1 n=6
+FREQ ds=sales rows=4
+ROW value=4 count=2
+ROW value=7 count=2
+ROW value=-2 count=1
+ROW value=1 count=1
+LEADERBOARD ds=sales k=3
+RANK rank=1 value=4 count=2 share10000=3333
+RANK rank=2 value=7 count=2 share10000=3333
+RANK rank=3 value=-2 count=1 share10000=1666
+FILTER ds=sales lo=-2 hi=4 in=4 below=0 above=2 ratio10000=6666
+ROLLBACK undone=1 version=6
+STATS ds=sales n=5 distinct=3 sum=20 mean100=400 median100=400 mode=4 min=-2 max=7

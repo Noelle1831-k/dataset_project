@@ -1,0 +1,15 @@
+DEFINE id=rb_a seed=1 contrast=10
+DEFINE id=rb_b seed=2 contrast=20
+DEFINE id=rb_c seed=3 contrast=30
+UPDATE id=rb_a contrast=80
+REMOVE id=rb_b
+UPDATE id=rb_c scale=40
+ROLLBACK steps=1
+FILTER sort=id
+REPORT mode=ALL
+ROLLBACK steps=2
+FILTER sort=id
+ROLLBACK steps=2
+FILTER
+ROLLBACK steps=1
+EXIT
