@@ -1,0 +1,10 @@
+REGISTER provider=one mode=taxi base=100 km=50 min=20
+REGISTER provider=two mode=rideshare base=90 km=45 min=18
+UPDATE provider=one discount=1000
+UPDATE provider=one discount=2500
+UPDATE provider=two discount=500
+QUOTE route=r distance_m=4000 duration_s=600
+ROLLBACK steps=1
+QUOTE route=r distance_m=4000 duration_s=600
+ROLLBACK steps=2
+QUOTE route=r distance_m=4000 duration_s=600

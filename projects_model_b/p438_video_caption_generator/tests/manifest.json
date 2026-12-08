@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p438_video_caption_generator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, caption and report one clip"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full create revise rank rollback workflow"
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration variants and duplicate protection"
+    },
+    {
+      "id": "04_func_caption_revise",
+      "tag": "functional",
+      "in_file": "cases/04_func_caption_revise.in",
+      "out_file": "cases/04_func_caption_revise.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Caption insertion order and text revision"
+    },
+    {
+      "id": "05_func_remove_report",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_report.in",
+      "out_file": "cases/05_func_remove_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal changes coverage and gap count"
+    },
+    {
+      "id": "06_func_leader_metrics",
+      "tag": "functional",
+      "in_file": "cases/06_func_leader_metrics.in",
+      "out_file": "cases/06_func_leader_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All metrics and multi-key tie breaks"
+    },
+    {
+      "id": "07_func_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_filters.in",
+      "out_file": "cases/07_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Language and duration filter intersections"
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested inverse snapshots restore older state"
+    },
+    {
+      "id": "09_func_boundaries",
+      "tag": "functional",
+      "in_file": "cases/09_func_boundaries.in",
+      "out_file": "cases/09_func_boundaries.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Adjacent cues and exact containment"
+    },
+    {
+      "id": "10_func_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_state.in",
+      "out_file": "cases/10_func_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state and independent videos"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty registry, zero rollback"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact limit, duration and boundary sweeps"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and over-max scalar rejection"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single record, identical metrics, alphabet tie"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT and QUIT short-circuit remaining input"
+    },
+    {
+      "id": "16_cf_loop_filters",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_filters.in",
+      "out_file": "cases/16_cf_loop_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate guards, continue paths and alternation"
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Bad verbs, keys, types and duplicate scalars"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures recover with valid commands"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "610 deterministic commands over 90 videos"
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/revise/remove/rollback/query cycles"
+    }
+  ]
+}

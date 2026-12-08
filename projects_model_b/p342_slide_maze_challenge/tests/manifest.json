@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p342_slide_maze_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single slide, state readout and exit"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Collect, inspect, undo and quit"
+    },
+    {
+      "id": "03_func_slide",
+      "tag": "functional",
+      "in_file": "cases/03_func_slide.in",
+      "out_file": "cases/03_func_slide.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long slides stop exactly before walls"
+    },
+    {
+      "id": "04_func_stars",
+      "tag": "functional",
+      "in_file": "cases/04_func_stars.in",
+      "out_file": "cases/04_func_stars.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-star sweeping and exact base score"
+    },
+    {
+      "id": "05_func_trap",
+      "tag": "functional",
+      "in_file": "cases/05_func_trap.in",
+      "out_file": "cases/05_func_trap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trap termination, penalty and locked state"
+    },
+    {
+      "id": "06_func_clear",
+      "tag": "functional",
+      "in_file": "cases/06_func_clear.in",
+      "out_file": "cases/06_func_clear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exit terminates the slide and records a clear"
+    },
+    {
+      "id": "07_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_undo_chain.in",
+      "out_file": "cases/07_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cascading undo restores every prior position"
+    },
+    {
+      "id": "08_func_rank",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank.in",
+      "out_file": "cases/08_func_rank.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Leaderboard score and tick tie-breaks"
+    },
+    {
+      "id": "09_func_filters",
+      "tag": "functional",
+      "in_file": "cases/09_func_filters.in",
+      "out_file": "cases/09_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive score window and top-k clipping"
+    },
+    {
+      "id": "10_func_reinit",
+      "tag": "functional",
+      "in_file": "cases/10_func_reinit.in",
+      "out_file": "cases/10_func_reinit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A new INIT resets the undo journal and counters"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Read-only commands before any INIT"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact range walls for board, steps, top"
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and oversized numeric atoms"
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical scores resolved by ticks, id, run"
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT rejects junk then terminates cleanly"
+    },
+    {
+      "id": "16_cf_loops",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loops.in",
+      "out_file": "cases/16_cf_loops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated blocked slides and guard short circuits"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, unknown commands and args"
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery"
+    },
+    {
+      "id": "21_func_undo_clear",
+      "tag": "functional",
+      "in_file": "cases/21_func_undo_clear.in",
+      "out_file": "cases/21_func_undo_clear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Undoing a clear revokes its leaderboard row"
+    },
+    {
+      "id": "22_func_mixed_order",
+      "tag": "functional",
+      "in_file": "cases/22_func_mixed_order.in",
+      "out_file": "cases/22_func_mixed_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved queries keep tick accounting exact"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixty levels with interleaved moves and queries"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create-move-undo-report cycles across 45 levels"
+    }
+  ]
+}

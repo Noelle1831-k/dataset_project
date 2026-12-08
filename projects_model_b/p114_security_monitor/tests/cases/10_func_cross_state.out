@@ -1,0 +1,13 @@
+OK registered id=c1 rev=1
+OK registered id=c2 rev=2
+ALERT id=c2 level=HIGH risk=780
+OK updated id=c1 risk=640 state=SUPPRESSED rev=3
+OK updated id=c2 risk=780 state=ACKED rev=4
+ALERT id=c2 level=HIGH risk=780
+FILTER matched=1 shown=1
+NODE id=c2 ip=10.7.0.2 zone=mix kind=DB risk=780 state=ACKED alert=HIGH
+REPORT nodes=2 active=1 suppressed=1 critical=0 high=1 mean=780 median=780 p90=780 min=780 max=780 rev=4
+OK rollback rev=3 nodes=2
+FILTER matched=2 shown=2
+NODE id=c1 ip=10.7.0.1 zone=mix kind=EDGE risk=640 state=SUPPRESSED alert=NONE
+NODE id=c2 ip=10.7.0.2 zone=mix kind=DB risk=780 state=OPEN alert=HIGH

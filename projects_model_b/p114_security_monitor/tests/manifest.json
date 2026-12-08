@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p114_security_monitor",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one node, inspect it, report, and exit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Short register-update-filter-report workflow."
+    },
+    {
+      "id": "03_func_register_inspect",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_inspect.in",
+      "out_file": "cases/03_func_register_inspect.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration fields and canonical inspection."
+    },
+    {
+      "id": "04_func_update_policy",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_policy.in",
+      "out_file": "cases/04_func_update_policy.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Risk/state updates, threshold alerts, and active metrics."
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal and empty registry transitions."
+    },
+    {
+      "id": "06_func_filter_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_filter_sort_ties.in",
+      "out_file": "cases/06_func_filter_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key sort, descending primary keys, and limits."
+    },
+    {
+      "id": "07_func_filter_predicates",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_predicates.in",
+      "out_file": "cases/07_func_filter_predicates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Predicate combinations and range boundaries."
+    },
+    {
+      "id": "08_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_stats.in",
+      "out_file": "cases/08_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Odd/even median, percentile, and suppression statistics."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback each revision and restore empty state."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state and rollback recovery."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries and initial snapshot."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact 749/750 and 899/900 threshold sweeps."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero/extreme risks and invalid extremes recover."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-node limits and equal-key tie breaking."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Early exit leaves later commands unread."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated scans, blank-line continue, and terminating quit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax/field failures followed by a valid sequence."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors, duplicate id, and rollback recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600 deterministic commands over 40 nodes."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/remove/rollback/query churn."
+    }
+  ]
+}

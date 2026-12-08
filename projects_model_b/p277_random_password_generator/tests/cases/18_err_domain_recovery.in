@@ -1,0 +1,13 @@
+CREATE id=d1 len=8 upper=1 lower=1 digits=0 symbols=0 ambiguous=0 seed=131
+CREATE id=d1 len=8 upper=1 lower=1 digits=0 symbols=0 ambiguous=0 seed=132
+UPDATE id=missing len=9
+REMOVE id=missing
+GENERATE id=missing
+CREATE id=bad len=3 upper=1 lower=1 digits=1 symbols=1 ambiguous=1 seed=133
+CREATE id=d2 len=9 upper=1 lower=1 digits=1 symbols=0 ambiguous=0 seed=134
+UPDATE id=d2 upper=0 lower=0 digits=0 symbols=0
+ROLLBACK steps=99
+GENERATE id=d1
+FILTER
+ROLLBACK steps=1
+FILTER id=d1

@@ -1,0 +1,9 @@
+REGISTER provider=limit mode=taxi base=100 km=100 min=60
+UPDATE provider=limit discount=9000
+QUOTE route=max distance_m=1000000 duration_s=86400
+FILTER mode=taxi max_fare=100000000
+UPDATE provider=limit discount=0
+QUOTE route=exact distance_m=1000 duration_s=60
+FILTER mode=taxi max_fare=260
+FILTER mode=taxi max_fare=259
+ROLLBACK steps=1000

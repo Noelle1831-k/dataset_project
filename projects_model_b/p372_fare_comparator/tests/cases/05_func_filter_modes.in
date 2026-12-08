@@ -1,0 +1,10 @@
+REGISTER provider=busB mode=bus base=30 km=10 min=5
+REGISTER provider=railB mode=rail base=60 km=50 min=20
+REGISTER provider=taxiB mode=taxi base=90 km=100 min=40
+QUOTE route=a distance_m=10000 duration_s=900
+QUOTE route=b distance_m=2500 duration_s=300
+UPDATE provider=taxiB discount=3000
+QUOTE route=c distance_m=1000 duration_s=60
+FILTER mode=bus max_fare=160
+FILTER mode=taxi max_fare=300
+FILTER mode=rail max_fare=0

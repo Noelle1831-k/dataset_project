@@ -1,0 +1,8 @@
+REGISTER id=p1 ip=10.4.0.1 zone=alpha kind=EDGE risk=100
+REGISTER id=p2 ip=10.4.0.2 zone=alpha kind=DB risk=500
+REGISTER id=p3 ip=10.4.0.3 zone=beta kind=DB risk=850
+UPDATE id=p1 state=ACKED
+FILTER zone=alpha
+FILTER kind=DB minrisk=500 maxrisk=1000
+FILTER state=ACKED order=asc
+FILTER minrisk=900

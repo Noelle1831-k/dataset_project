@@ -1,0 +1,10 @@
+UPDATE id=ghost risk=500
+REMOVE id=ghost
+INSPECT id=ghost
+REGISTER id=x1 ip=10.20.0.1 zone=z kind=EDGE risk=300
+REGISTER id=x1 ip=10.20.0.2 zone=z kind=EDGE risk=300
+UPDATE id=x1 state=BROKEN
+UPDATE id=x1 risk=700
+ROLLBACK rev=999
+ROLLBACK rev=1
+REPORT

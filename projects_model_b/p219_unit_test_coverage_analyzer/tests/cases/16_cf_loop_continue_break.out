@@ -1,0 +1,18 @@
+OK REGISTERED skip1 1000
+OK REGISTERED keep1 9100
+OK REGISTERED skip2 2000
+OK REGISTERED keep2 8100
+OK REGISTERED skip3 3000
+UNIT id=keep1 path=x.c total=100 covered=91 bps=9100 threshold=9000 status=PASS
+UNIT id=keep2 path=x.c total=100 covered=81 bps=8100 threshold=8000 status=PASS
+UNIT id=skip1 path=x.c total=100 covered=10 bps=1000 threshold=9000 status=GAP
+UNIT id=skip2 path=x.c total=100 covered=20 bps=2000 threshold=7000 status=GAP
+UNIT id=skip3 path=x.c total=100 covered=30 bps=3000 threshold=6000 status=GAP
+RANK 1 keep1 9100
+RANK 1 keep1 9100
+RANK 2 keep2 8100
+REPORT count=5 gaps=3
+TOTAL lines=500 covered=232 bps=4640
+MEAN bps=4640 MEDIAN bps=3000 P90 bps=9100
+BEST id=keep1 bps=9100
+WORST id=skip1 bps=1000

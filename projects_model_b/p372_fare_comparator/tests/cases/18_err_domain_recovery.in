@@ -1,0 +1,13 @@
+REGISTER provider=d1 mode=bus base=5 km=5 min=5
+REGISTER provider=d1 mode=taxi base=9 km=9 min=9
+UPDATE provider=ghost discount=100
+QUOTE route=a distance_m=1000 duration_s=60
+UPDATE provider=d1 discount=9000
+QUOTE route=a distance_m=1000 duration_s=60
+ROLLBACK steps=1
+ROLLBACK steps=1
+ROLLBACK steps=1
+REGISTER provider=d2 mode=rail base=20 km=20 min=20
+UPDATE provider=d2 discount=500
+QUOTE route=recovered distance_m=2000 duration_s=120
+REPORT

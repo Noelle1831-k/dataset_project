@@ -1,0 +1,10 @@
+REGISTER provider=free mode=bus base=0 km=0 min=0
+UPDATE provider=free discount=9000
+QUOTE route=zero distance_m=1 duration_s=1
+REGISTER provider=neg mode=rail base=-1 km=0 min=0
+REGISTER provider=big mode=taxi base=100000001 km=0 min=0
+UPDATE provider=free discount=9001
+QUOTE route=bad distance_m=-1 duration_s=1
+QUOTE route=bad2 distance_m=1 duration_s=0
+FILTER mode=bus max_fare=-5
+REPORT

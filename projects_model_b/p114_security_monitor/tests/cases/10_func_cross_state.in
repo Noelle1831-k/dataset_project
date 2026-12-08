@@ -1,0 +1,8 @@
+REGISTER id=c1 ip=10.7.0.1 zone=mix kind=EDGE risk=640
+REGISTER id=c2 ip=10.7.0.2 zone=mix kind=DB risk=780
+UPDATE id=c1 state=SUPPRESSED
+UPDATE id=c2 state=ACKED
+FILTER state=ACKED sort=zone
+REPORT
+ROLLBACK rev=3
+FILTER

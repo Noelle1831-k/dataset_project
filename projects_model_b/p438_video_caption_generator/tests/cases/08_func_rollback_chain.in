@@ -1,0 +1,14 @@
+REGISTER vid=rb dur_ms=1000 lang=en
+CAPTION vid=rb start_ms=100 dur_ms=200 text=One
+REVISE vid=rb start_ms=100 text=Changed
+CAPTION vid=rb start_ms=400 dur_ms=100 text=Two
+REMOVE vid=rb start_ms=100
+REPORT vid=rb
+ROLLBACK steps=1
+REPORT vid=rb
+ROLLBACK steps=2
+REPORT vid=rb
+ROLLBACK steps=1
+REPORT vid=rb
+ROLLBACK steps=0
+EXIT

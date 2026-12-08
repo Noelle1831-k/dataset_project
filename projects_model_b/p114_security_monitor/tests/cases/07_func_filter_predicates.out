@@ -1,0 +1,14 @@
+OK registered id=p1 rev=1
+OK registered id=p2 rev=2
+OK registered id=p3 rev=3
+ALERT id=p3 level=HIGH risk=850
+OK updated id=p1 risk=100 state=ACKED rev=4
+FILTER matched=2 shown=2
+NODE id=p1 ip=10.4.0.1 zone=alpha kind=EDGE risk=100 state=ACKED alert=NONE
+NODE id=p2 ip=10.4.0.2 zone=alpha kind=DB risk=500 state=OPEN alert=NONE
+FILTER matched=2 shown=2
+NODE id=p2 ip=10.4.0.2 zone=alpha kind=DB risk=500 state=OPEN alert=NONE
+NODE id=p3 ip=10.4.0.3 zone=beta kind=DB risk=850 state=OPEN alert=HIGH
+FILTER matched=1 shown=1
+NODE id=p1 ip=10.4.0.1 zone=alpha kind=EDGE risk=100 state=ACKED alert=NONE
+FILTER matched=0 shown=0

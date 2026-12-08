@@ -1,0 +1,20 @@
+OK PLAN id=K1 sport=RUN goal=ENDURANCE weeks=4 weekly=3 capacity=12
+OK PLAN id=K2 sport=RUN goal=POWER weeks=4 weekly=4 capacity=16
+OK PLAN id=K3 sport=RUN goal=RECOVERY weeks=2 weekly=2 capacity=4
+OK PLAN id=K4 sport=SWIM goal=POWER weeks=3 weekly=3 capacity=9
+OK LOG id=K1 seq=1 volume=400 strain=2000 total=2000
+OK LOG id=K1 seq=2 volume=720 strain=4320 total=6320
+OK LOG id=K2 seq=1 volume=900 strain=6300 total=6300
+ALERT HIGH_STRAIN id=K2 strain=6300
+OK LOG id=K3 seq=1 volume=200 strain=1800 total=1800
+OK LOG id=K4 seq=1 volume=1000 strain=4000 total=4000
+OK RANK sport=RUN metric=VOLUME count=2
+RANK pos=1 id=K1 value=1120
+RANK pos=2 id=K2 value=900
+OK RANK sport=RUN metric=STRAIN count=3
+RANK pos=1 id=K1 value=6320
+RANK pos=2 id=K2 value=6300
+RANK pos=3 id=K3 value=1800
+OK RANK sport=SWIM metric=SESSIONS count=1
+RANK pos=1 id=K4 value=1
+ERR ARG

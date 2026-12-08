@@ -1,0 +1,13 @@
+OK REGISTER 30 300 30 2
+OK REGISTER 31 400 50 4
+OK UPDATE 30 320 40 5
+OK REMOVE 31 1
+OK ROLLBACK 1 2
+REPORT tasks=2 minutes=90 mean=45 median=45 p90=50 conflicts=0 utilization_bps=625 top=30
+RESULT 2
+TASK 30 Base 320 40 5
+TASK 31 Other 400 50 4
+OK ROLLBACK 2 1
+REPORT tasks=1 minutes=30 mean=30 median=30 p90=30 conflicts=0 utilization_bps=208 top=30
+OK ROLLBACK 1 0
+REPORT tasks=0 minutes=0 mean=0 median=0 p90=0 conflicts=0 utilization_bps=0 top=-

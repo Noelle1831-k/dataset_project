@@ -1,0 +1,14 @@
+OK REGISTER 70 0 90 2
+RESULT 1
+TASK 70 Plan 0 90 2
+OK UPDATE 70 120 60 5
+OK REGISTER 71 180 30 3
+REPORT tasks=2 minutes=90 mean=45 median=45 p90=60 conflicts=0 utilization_bps=625 top=70
+OK REMOVE 70 1
+RESULT 1
+TASK 71 Sync 180 30 3
+OK ROLLBACK 1 2
+RESULT 1
+TASK 70 Plan 120 60 5
+OK UPDATE 71 300 45 1
+REPORT tasks=2 minutes=105 mean=52 median=52 p90=60 conflicts=0 utilization_bps=729 top=70

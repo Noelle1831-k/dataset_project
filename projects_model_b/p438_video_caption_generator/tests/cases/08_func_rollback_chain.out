@@ -1,0 +1,13 @@
+OK REGISTER rb
+OK CAPTION rb 100 300
+OK REVISE rb 100
+OK CAPTION rb 400 500
+OK REMOVE rb 100
+REPORT vid=rb dur_ms=1000 cues=1 cov_bp=1000 chars=3 gaps=2
+OK ROLLBACK 1
+REPORT vid=rb dur_ms=1000 cues=2 cov_bp=3000 chars=10 gaps=3
+OK ROLLBACK 2
+REPORT vid=rb dur_ms=1000 cues=1 cov_bp=2000 chars=3 gaps=2
+OK ROLLBACK 1
+REPORT vid=rb dur_ms=1000 cues=0 cov_bp=0 chars=0 gaps=0
+OK ROLLBACK 0

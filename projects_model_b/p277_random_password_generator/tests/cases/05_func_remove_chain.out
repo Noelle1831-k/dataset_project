@@ -1,0 +1,11 @@
+OK CREATE id=gone rev=1
+PASSWORD id=gone value=34PP49eApy len=10 entropy=50 score=360 rev=2 version=2
+OK CREATE id=keep rev=3
+OK REMOVE id=gone rev=4
+FILTER count=1 avg_len=10 median_len=10 max_score=0
+REC id=keep len=10 classes=2 generated=0 score=0
+OK ROLLBACK steps=1 rev=3
+FILTER count=1 avg_len=10 median_len=10 max_score=360
+REC id=gone len=10 classes=3 generated=1 score=360
+OK ROLLBACK steps=1 rev=2
+FILTER count=0 avg_len=0 median_len=0 max_score=0

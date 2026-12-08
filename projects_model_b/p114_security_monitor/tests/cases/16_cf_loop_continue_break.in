@@ -1,0 +1,9 @@
+FILTER sort=id order=asc
+REGISTER id=l1 ip=10.13.0.1 zone=z kind=EDGE risk=100
+
+FILTER zone=z kind=EDGE minrisk=0
+REPORT
+FILTER zone=missing
+UPDATE id=l1 state=ACKED
+FILTER state=ACKED order=desc
+QUIT extra=x

@@ -1,0 +1,9 @@
+OK registered id=w1 rev=1
+ALERT id=w1 level=HIGH risk=820
+OK registered id=w2 rev=2
+OK updated id=w1 risk=820 state=ACKED rev=3
+ALERT id=w1 level=HIGH risk=820
+FILTER matched=2 shown=2
+NODE id=w1 ip=10.10.0.5 zone=dmz kind=CORE risk=820 state=ACKED alert=HIGH
+NODE id=w2 ip=10.10.0.6 zone=dmz kind=IOT risk=480 state=OPEN alert=NONE
+REPORT nodes=2 active=2 suppressed=0 critical=0 high=1 mean=650 median=650 p90=820 min=480 max=820 rev=3

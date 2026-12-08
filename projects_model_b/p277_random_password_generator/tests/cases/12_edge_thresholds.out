@@ -1,0 +1,13 @@
+OK CREATE id=t1 rev=1
+ERR E_RANGE
+OK UPDATE id=t1 rev=2 version=2
+OK CREATE id=t2 rev=3
+ERR E_RANGE
+ERR E_ARG
+RANK count=2 total=2
+TOP rank=1 id=t2 score=0 len=128
+TOP rank=2 id=t1 score=0 len=5
+ERR E_RANGE
+OK ROLLBACK steps=1 rev=2
+ERR E_RANGE
+FILTER count=0 avg_len=0 median_len=0 max_score=0

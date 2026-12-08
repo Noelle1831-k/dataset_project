@@ -1,0 +1,28 @@
+OK PLAN id=U1 sport=LIFT goal=POWER weeks=2 weekly=3 capacity=6
+OK LOG id=U1 seq=1 volume=500 strain=4000 total=4000
+OK ADJUST id=U1 weekly=2 goal=ENDURANCE capacity=4
+OK LOG id=U1 seq=2 volume=720 strain=6480 total=10480
+ALERT HIGH_STRAIN id=U1 strain=6480
+OK UNDO action=LOG id=U1
+OK REPORT id=U1 sport=LIFT goal=ENDURANCE weeks=2 weekly=2 sessions=1 capacity=4
+TOTALS volume=500 strain=4000 avg_strain=4000
+BEST seq=1 volume=500 strain=4000
+STATUS PEAK
+TIP DELOAD_AND_MOBILITY
+OK UNDO action=ADJUST id=U1
+OK REPORT id=U1 sport=LIFT goal=POWER weeks=2 weekly=3 sessions=1 capacity=6
+TOTALS volume=500 strain=4000 avg_strain=4000
+BEST seq=1 volume=500 strain=4000
+STATUS PEAK
+TIP DELOAD_AND_MOBILITY
+OK UNDO action=LOG id=U1
+OK REPORT id=U1 sport=LIFT goal=POWER weeks=2 weekly=3 sessions=0 capacity=6
+TOTALS volume=0 strain=0 avg_strain=0
+BEST seq=0 volume=0 strain=0
+STATUS BASE
+TIP FOUNDATION_CONSISTENCY
+ERR DUP_ID
+OK LOG id=U1 seq=1 volume=0 strain=0 total=0
+OK UNDO action=LOG id=U1
+OK UNDO action=PLAN id=U1
+ERR EMPTY

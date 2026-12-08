@@ -1,0 +1,26 @@
+OK PLAN id=C1 sport=RUN goal=POWER weeks=3 weekly=4 capacity=12
+OK PLAN id=C2 sport=RUN goal=ENDURANCE weeks=2 weekly=3 capacity=6
+OK LOG id=C1 seq=1 volume=1000 strain=5000 total=5000
+OK LOG id=C2 seq=1 volume=600 strain=3600 total=3600
+OK LOG id=C1 seq=2 volume=800 strain=5600 total=10600
+OK ADJUST id=C2 weekly=4 goal=POWER capacity=8
+OK RANK sport=RUN metric=STRAIN count=2
+RANK pos=1 id=C1 value=10600
+RANK pos=2 id=C2 value=3600
+OK REPORT id=C2 sport=RUN goal=POWER weeks=2 weekly=4 sessions=1 capacity=8
+TOTALS volume=600 strain=3600 avg_strain=3600
+BEST seq=1 volume=600 strain=3600
+STATUS PEAK
+TIP DELOAD_AND_MOBILITY
+OK ADJUST id=C1 weekly=2 goal=ENDURANCE capacity=6
+OK LOG id=C1 seq=3 volume=0 strain=0 total=10600
+OK RANK sport=RUN metric=VOLUME count=2
+RANK pos=1 id=C1 value=1800
+RANK pos=2 id=C2 value=600
+OK UNDO action=LOG id=C1
+OK ADJUST id=C1 weekly=10 goal=RECOVERY capacity=30
+OK REPORT id=C1 sport=RUN goal=RECOVERY weeks=3 weekly=10 sessions=2 capacity=30
+TOTALS volume=1800 strain=10600 avg_strain=5300
+BEST seq=1 volume=1000 strain=5000
+STATUS PEAK
+TIP DELOAD_AND_MOBILITY

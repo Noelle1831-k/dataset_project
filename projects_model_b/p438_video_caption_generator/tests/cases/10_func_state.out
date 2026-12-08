@@ -1,0 +1,19 @@
+OK REGISTER s1
+OK REGISTER s2
+OK CAPTION s1 0 1000
+OK CAPTION s2 1000 2000
+OK REVISE s1 0
+RANK 1 vid=s1 cues=1 cov_bp=3333 chars=7
+RANK 2 vid=s2 cues=1 cov_bp=3333 chars=6
+END count=2 mean_cov_bp=3333
+OK REMOVE s1 0
+RANK 1 vid=s2 cues=1 cov_bp=3333 chars=6
+RANK 2 vid=s1 cues=0 cov_bp=0 chars=0
+END count=2 mean_cov_bp=1666
+OK REGISTER s3
+OK CAPTION s3 0 3000
+RANK 1 vid=s3 cues=1 cov_bp=10000 chars=10
+RANK 2 vid=s2 cues=1 cov_bp=3333 chars=6
+RANK 3 vid=s1 cues=0 cov_bp=0 chars=0
+END count=3 mean_cov_bp=4444
+REPORT vid=s3 dur_ms=3000 cues=1 cov_bp=10000 chars=10 gaps=0

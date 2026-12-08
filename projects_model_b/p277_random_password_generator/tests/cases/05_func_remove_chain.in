@@ -1,0 +1,9 @@
+CREATE id=gone len=10 upper=1 lower=1 digits=1 symbols=0 ambiguous=1 seed=31
+GENERATE id=gone
+CREATE id=keep len=10 upper=1 lower=1 digits=0 symbols=0 ambiguous=0 seed=32
+REMOVE id=gone
+FILTER
+ROLLBACK steps=1
+FILTER id=gone
+ROLLBACK steps=1
+FILTER id=keep

@@ -1,0 +1,24 @@
+OK provider=a1 mode=taxi
+BEST provider=a1 fare=710
+RANK 1 provider=a1 mode=taxi fare=710
+OK provider=b1 mode=bus
+BEST provider=b1 fare=35
+RANK 1 provider=b1 mode=bus fare=35
+RANK 2 provider=a1 mode=taxi fare=355
+OK provider=a1 discount_bp=9000
+MATCH 2
+QUOTE route=second provider=a1 mode=taxi fare=355
+QUOTE route=first provider=a1 mode=taxi fare=710
+OK rolled_back=2 remaining=3
+RANK 1 provider=a1 wins=1
+COUNT 1
+MIN 710
+MAX 710
+MEAN 710
+MEDIAN 710
+P90 710
+ROUTES 1
+PROVIDERS 2
+BEST provider=b1 fare=17
+RANK 1 provider=b1 mode=bus fare=17
+RANK 2 provider=a1 mode=taxi fare=135

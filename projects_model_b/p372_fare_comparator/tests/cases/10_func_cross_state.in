@@ -1,0 +1,10 @@
+REGISTER provider=a1 mode=taxi base=50 km=60 min=25
+QUOTE route=first distance_m=6000 duration_s=720
+REGISTER provider=b1 mode=bus base=10 km=5 min=2
+QUOTE route=second distance_m=3000 duration_s=300
+UPDATE provider=a1 discount=9000
+FILTER mode=taxi max_fare=100000
+ROLLBACK steps=2
+LEADERBOARD k=5
+REPORT
+QUOTE route=third distance_m=1000 duration_s=60

@@ -1,0 +1,14 @@
+OK CREATE id=x1 rev=1
+OK CREATE id=x2 rev=2
+PASSWORD id=x1 value=A6L3APPHq9s len=11 entropy=55 score=365 rev=3 version=2
+OK UPDATE id=x2 rev=4 version=2
+PASSWORD id=x2 value=K&A3V4_^VT1/465RA len=17 entropy=85 score=420 rev=5 version=3
+OK REMOVE id=x1 rev=6
+OK ROLLBACK steps=2 rev=4
+FILTER count=2 avg_len=14 median_len=14 max_score=365
+REC id=x1 len=11 classes=3 generated=1 score=365
+REC id=x2 len=17 classes=3 generated=0 score=0
+RANK count=2 total=2
+TOP rank=1 id=x1 score=365 len=11
+TOP rank=2 id=x2 score=0 len=17
+OK ROLLBACK steps=1 rev=3

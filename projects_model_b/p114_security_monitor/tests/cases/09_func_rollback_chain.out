@@ -1,0 +1,11 @@
+OK registered id=b1 rev=1
+OK registered id=b2 rev=2
+OK updated id=b1 risk=800 state=OPEN rev=3
+ALERT id=b1 level=HIGH risk=800
+OK updated id=b2 risk=950 state=OPEN rev=4
+ALERT id=b2 level=CRITICAL risk=950
+REPORT nodes=2 active=2 suppressed=0 critical=1 high=1 mean=875 median=875 p90=950 min=800 max=950 rev=4
+OK rollback rev=2 nodes=2
+REPORT nodes=2 active=2 suppressed=0 critical=0 high=0 mean=300 median=300 p90=400 min=200 max=400 rev=2
+OK rollback rev=0 nodes=0
+REPORT nodes=0 active=0 suppressed=0 critical=0 high=0 mean=0 median=0 p90=0 min=0 max=0 rev=0

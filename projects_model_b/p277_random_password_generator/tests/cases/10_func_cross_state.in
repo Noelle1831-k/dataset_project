@@ -1,0 +1,10 @@
+CREATE id=x1 len=11 upper=1 lower=1 digits=1 symbols=0 ambiguous=1 seed=81
+CREATE id=x2 len=11 upper=1 lower=0 digits=1 symbols=1 ambiguous=0 seed=82
+GENERATE id=x1
+UPDATE id=x2 len=17
+GENERATE id=x2
+REMOVE id=x1
+ROLLBACK steps=2
+FILTER
+RANK limit=2
+ROLLBACK steps=1
