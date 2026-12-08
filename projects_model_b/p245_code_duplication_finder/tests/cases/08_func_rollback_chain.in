@@ -1,0 +1,15 @@
+REGISTER file=a tokens=a,b,c
+REGISTER file=b tokens=a,b,c
+SCAN
+REPORT
+UPDATE file=a tokens=x,y,z
+REGISTER file=c tokens=x,y,z
+REMOVE file=b
+SCAN
+ROLLBACK n=2
+SCAN
+METRICS
+ROLLBACK n=2
+SCAN
+ROLLBACK n=1
+SCAN

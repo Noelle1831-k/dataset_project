@@ -1,0 +1,12 @@
+REGISTER file=loop tokens=a,b,c,d,e
+REGISTER file=match tokens=a,b,c,d,e
+SCAN
+UPDATE file=loop tokens=q,a,b,c,d,e
+UPDATE file=loop tokens=r,a,b,c,d,e
+UPDATE file=loop tokens=s,a,b,c,d,e
+SCAN minlen=5
+FILTER file=loop
+METRICS
+ROLLBACK n=1
+SCAN minlen=5
+REPORT top=1

@@ -1,0 +1,13 @@
+REGISTER file=alpha tokens=a,b,c,d,e,f
+REGISTER file=beta tokens=x,a,b,c,d,e,y
+REGISTER file=gamma tokens=a,b,c,d,e,f
+SCAN minlen=3
+FILTER file=alpha
+REPORT top=2
+UPDATE file=gamma tokens=z,a,b,c,d,e
+SCAN
+REPORT top=5
+METRICS
+ROLLBACK n=1
+SCAN
+METRICS

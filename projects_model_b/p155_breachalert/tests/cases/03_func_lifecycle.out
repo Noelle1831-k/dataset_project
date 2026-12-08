@@ -1,0 +1,15 @@
+OK REGISTER id=L010 score=3300 status=OPEN alert=0
+OK UPDATE id=L010 score=3300 status=TRIAGED alert=0
+OK UPDATE id=L010 score=5455 status=TRIAGED alert=1
+RESULT count=1
+ROW id=L010 asset=host1 category=MALWARE severity=5 confidence=9100 score=5455 status=TRIAGED alert=1
+OK UPDATE id=L010 score=5455 status=RESOLVED alert=1
+OK REMOVE id=L010
+OK ROLLBACK steps=1 total=4
+REPORT total=1 open=0 triaged=0 resolved=1 suppressed=0 alerts=1
+SCORE mean=5455 median=5455 p90=5455 min=5455 max=5455
+ERR TRANSITION
+RESULT count=1
+ROW id=L010 asset=host1 category=MALWARE severity=5 confidence=9100 score=5455 status=RESOLVED alert=1
+BOARD count=1
+RANK pos=1 id=L010 score=5455 severity=5

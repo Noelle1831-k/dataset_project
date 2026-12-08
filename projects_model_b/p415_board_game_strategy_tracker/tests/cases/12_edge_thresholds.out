@@ -1,0 +1,22 @@
+OK INIT lo archetype=RUSH risk=0 focus=0
+OK MOVE lo turn=1 score=10 risk=3 focus=0
+EVAL lo archetype=RUSH moves=1 score=10 risk=3 focus=0 grade=C
+OK INIT hi archetype=RUSH risk=100 focus=100
+OK MOVE hi turn=1 score=7 risk=99 focus=100
+OK MOVE hi turn=2 score=15 risk=97 focus=100
+EVAL hi archetype=RUSH moves=2 score=15 risk=97 focus=100 grade=C
+OK INIT fl archetype=CONTROL risk=0 focus=0
+OK MOVE fl turn=1 score=7 risk=0 focus=1
+OK INIT fh archetype=CONTROL risk=0 focus=100
+OK MOVE fh turn=1 score=155 risk=0 focus=100
+EVAL fh archetype=CONTROL moves=1 score=155 risk=0 focus=100 grade=S
+FILTER count=3
+ROW id=fh archetype=CONTROL score=155 moves=1
+ROW id=hi archetype=RUSH score=15 moves=2
+ROW id=lo archetype=RUSH score=10 moves=1
+FILTER count=2
+ROW id=fh archetype=CONTROL score=155 moves=1
+ROW id=hi archetype=RUSH score=15 moves=2
+REPORT strategies=4 moves=5 total_score=187 avg_score=46 median_score=12 max_score=155 min_score=7
+ARCH RUSH count=2 moves=3 score=25 avg=12
+ARCH CONTROL count=2 moves=2 score=162 avg=81

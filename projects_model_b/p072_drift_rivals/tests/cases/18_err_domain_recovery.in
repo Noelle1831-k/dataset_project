@@ -1,0 +1,15 @@
+RUN id=missing points=10 combo=1 clean=0
+ROLLBACK n=1
+ROLLBACK n=0
+REGISTER id=Dup car=AE86 power=10 control=10
+REGISTER id=Dup car=AE86 power=10 control=10
+REGISTER id=BadCar car=boat power=10 control=10
+REGISTER id=BadPower car=AE86 power=0 control=10
+UPDATE id=missing field=power value=10
+UPDATE id=Dup field=car value=10
+REGISTER id=Good car=SUPRA power=600 control=100
+RUN id=Good points=250 combo=100 clean=1
+STATS
+ROLLBACK n=3
+LEADERBOARD
+STATS

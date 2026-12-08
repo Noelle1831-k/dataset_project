@@ -1,0 +1,15 @@
+REGISTER id=a pri=1 start=0 dur=10
+REGISTER id=a pri=2 start=50 dur=10
+REGISTER id=b pri=1 start=5 dur=10
+UPDATE id=missing pri=2
+UPDATE id=a done=7
+ROLLBACK steps=100
+ROLLBACK steps=0
+FILTER pri_min=4 pri_max=2
+FILTER start_from=10 start_to=5
+REMOVE id=a
+FILTER
+REGISTER id=c pri=4 start=100 dur=20
+LEADERBOARD
+REPORT
+EXIT

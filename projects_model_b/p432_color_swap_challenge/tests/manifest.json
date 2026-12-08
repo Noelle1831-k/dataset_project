@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p432_color_swap_challenge",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, render the board, print stats and quit."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A complete initialization and one successful swap workflow."
+    },
+    {
+      "id": "03_func_swap_cascade",
+      "tag": "functional",
+      "in_file": "cases/03_func_swap_cascade.in",
+      "out_file": "cases/03_func_swap_cascade.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Deep cascade clear, gravity and chained score multiplier."
+    },
+    {
+      "id": "04_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/04_func_undo_chain.in",
+      "out_file": "cases/04_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two successful swaps followed by a two-step rollback chain."
+    },
+    {
+      "id": "05_func_filter",
+      "tag": "functional",
+      "in_file": "cases/05_func_filter.in",
+      "out_file": "cases/05_func_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Colour filters including an absent colour and count rollups."
+    },
+    {
+      "id": "06_func_board_after_swap",
+      "tag": "functional",
+      "in_file": "cases/06_func_board_after_swap.in",
+      "out_file": "cases/06_func_board_after_swap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Board rendering before/after gravity and absent-colour filtering."
+    },
+    {
+      "id": "07_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/07_func_stats_rollup.in",
+      "out_file": "cases/07_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Statistical rollups and top-colour leaderboard after two swaps."
+    },
+    {
+      "id": "08_func_multi_swap",
+      "tag": "functional",
+      "in_file": "cases/08_func_multi_swap.in",
+      "out_file": "cases/08_func_multi_swap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Four sequential valid swaps with interleaved state inspection."
+    },
+    {
+      "id": "09_func_game_completion",
+      "tag": "functional",
+      "in_file": "cases/09_func_game_completion.in",
+      "out_file": "cases/09_func_game_completion.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Move/target completion gates, GAME_OVER guard and undo reactivation."
+    },
+    {
+      "id": "10_func_new_game_reset",
+      "tag": "functional",
+      "in_file": "cases/10_func_new_game_reset.in",
+      "out_file": "cases/10_func_new_game_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A second INIT replaces state, clears journal history and preserves game counters."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All commands before a game and an empty-colour filter at minimum size."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equality, one-over and one-under sweeps for target and move limits."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-range legal values with later recovery."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single minimum board, equal colour counts and deterministic tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops consumption immediately, leaving trailing commands unread."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank, unknown and malformed lines continue; QUIT breaks the loop."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, arities and payload sizes followed by valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "NO_GAME, bounds, adjacency, same-colour, NO_MATCH and empty-history recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "About 700 interleaved swaps, filters, stats and board scans at maximum size."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "Repeated new-game, swap, rollback, query and overwrite churn cycles."
+    }
+  ]
+}

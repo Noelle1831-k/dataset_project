@@ -1,0 +1,15 @@
+INIT supply=300 capacity=10
+DEPLOY id=f1 type=infantry power=50 upkeep=4 sector=north
+DEPLOY id=f2 type=infantry power=20 upkeep=2 sector=north
+DEPLOY id=f3 type=cavalry power=50 upkeep=6 sector=east
+DEPLOY id=f4 type=artillery power=10 upkeep=8 sector=south
+DEPLOY id=f5 type=cavalry power=35 upkeep=3 sector=north
+ORDER id=f1 action=fortify
+ORDER id=f3 action=march sector=north
+FRONT type=infantry sort=power order=desc
+FRONT status=fortified
+FRONT sector=north min_power=30 sort=power order=asc limit=2
+FRONT type=artillery min_power=11
+FRONT sort=upkeep order=asc limit=3
+FRONT sort=id order=desc limit=2
+EXIT

@@ -1,0 +1,29 @@
+OK INIT a=BLUE b=RED tick=0
+OK REGISTER id=a1 side=A role=warrior hp=120
+OK REGISTER id=a2 side=A role=mage hp=90
+OK REGISTER id=a3 side=A role=cleric hp=100
+OK REGISTER id=b1 side=B role=rogue hp=95
+OK REGISTER id=b2 side=B role=warrior hp=130
+OK REGISTER id=b3 side=B role=mage hp=85
+OK ACT tick=1 actor=b1 target=a2 skill=strike damage=28 heal=0 hp=62 status=ACTIVE winner=NONE
+STATE tick=1 units=6 activeA=3 activeB=3 winner=NONE journal=1
+UNIT id=a1 side=A role=warrior hp=120/120 energy=0 guard=0 status=ACTIVE
+UNIT id=a2 side=A role=mage hp=62/90 energy=0 guard=0 status=ACTIVE
+UNIT id=a3 side=A role=cleric hp=100/100 energy=0 guard=0 status=ACTIVE
+UNIT id=b1 side=B role=rogue hp=95/95 energy=20 guard=0 status=ACTIVE
+UNIT id=b2 side=B role=warrior hp=130/130 energy=0 guard=0 status=ACTIVE
+UNIT id=b3 side=B role=mage hp=85/85 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=592 hp_mean=98 hp_median=97 hp_p90=120 energy_mean=3
+RANK n=1 id=b2 side=B role=warrior sort=hp value=130 hp=130 energy=0
+RANK n=2 id=a1 side=A role=warrior sort=hp value=120 hp=120 energy=0
+RANK n=3 id=a3 side=A role=cleric sort=hp value=100 hp=100 energy=0
+RANK n=4 id=b1 side=B role=rogue sort=hp value=95 hp=95 energy=20
+OK UNDO tick=0
+STATE tick=0 units=6 activeA=3 activeB=3 winner=NONE journal=0
+UNIT id=a1 side=A role=warrior hp=120/120 energy=0 guard=0 status=ACTIVE
+UNIT id=a2 side=A role=mage hp=62/90 energy=0 guard=0 status=ACTIVE
+UNIT id=a3 side=A role=cleric hp=100/100 energy=0 guard=0 status=ACTIVE
+UNIT id=b1 side=B role=rogue hp=95/95 energy=20 guard=0 status=ACTIVE
+UNIT id=b2 side=B role=warrior hp=130/130 energy=0 guard=0 status=ACTIVE
+UNIT id=b3 side=B role=mage hp=85/85 energy=0 guard=0 status=ACTIVE
+OK BYE

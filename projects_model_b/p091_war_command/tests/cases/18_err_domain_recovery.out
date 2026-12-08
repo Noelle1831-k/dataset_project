@@ -1,0 +1,17 @@
+OK INIT supply=6 capacity=2 units=0 tick=0
+OK DEPLOY id=g1 type=infantry power=10 upkeep=4 sector=north supply_left=2 tick=1
+ERR DUPLICATE
+ERR SUPPLY
+OK DEPLOY id=g3 type=artillery power=10 upkeep=0 sector=south supply_left=2 tick=2
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR BAD_ARG
+ERR BAD_ARG
+UNIT id=g1 type=infantry power=10 upkeep=4 sector=north status=garrison
+UNIT id=g3 type=artillery power=10 upkeep=0 sector=south status=garrison
+OK FRONT count=2
+OK ORDER id=g1 action=disband removed=1 units=1 tick=3
+OK ROLLBACK steps=1 tick=2 units=2
+ERR CAPACITY
+OK REPORT units=2 power_total=20 power_mean=10 power_median=10 power_p90=10 power_max=10 upkeep_total=4 supply_left=2 tick=2 garrison=2 marching=0 fortified=0 engaged=0
+BYE

@@ -1,0 +1,1089 @@
+OK INIT a=CHURN_A b=CHURN_B tick=0
+OK REGISTER id=c0 side=A role=warrior hp=300
+OK REGISTER id=c1 side=B role=mage hp=300
+OK REGISTER id=c2 side=A role=rogue hp=300
+OK REGISTER id=c3 side=B role=cleric hp=300
+OK REGISTER id=c4 side=A role=warrior hp=300
+OK REGISTER id=c5 side=B role=mage hp=300
+OK REGISTER id=c6 side=A role=rogue hp=300
+OK REGISTER id=c7 side=B role=cleric hp=300
+OK REGISTER id=c8 side=A role=warrior hp=300
+OK REGISTER id=c9 side=B role=mage hp=300
+STATE tick=0 units=10 activeA=5 activeB=5 winner=NONE journal=0
+UNIT id=c0 side=A role=warrior hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=300/300 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1500 hp_mean=300 hp_median=300 hp_p90=300 energy_mean=0
+RANK n=1 id=c0 side=A role=warrior sort=spd value=40 hp=300 energy=0
+RANK n=2 id=c2 side=A role=rogue sort=spd value=38 hp=300 energy=0
+RANK n=3 id=c4 side=A role=warrior sort=spd value=36 hp=300 energy=0
+ERR EMPTY
+OK REGISTER id=tmp side=A role=cleric hp=40
+OK ACT tick=1 actor=c0 target=c1 skill=strike damage=21 heal=0 hp=279 status=ACTIVE winner=NONE
+OK ACT tick=2 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+OK ACT tick=3 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+OK ACT tick=4 actor=c3 target=c9 skill=heal damage=0 heal=0 hp=300 status=ACTIVE winner=NONE
+OK ACT tick=5 actor=c1 target=c5 skill=strike damage=24 heal=0 hp=276 status=ACTIVE winner=NONE
+OK ACT tick=6 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+OK ACT tick=7 actor=c6 target=c6 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+STATE tick=7 units=11 activeA=6 activeB=5 winner=NONE journal=7
+UNIT id=c0 side=A role=warrior hp=300/300 energy=50 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=279/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=300/300 energy=55 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=276/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=300/300 energy=30 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=300/300 energy=30 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1455 hp_mean=291 hp_median=300 hp_p90=300 energy_mean=15
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=279 energy=20
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=300 energy=55
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=276 energy=0
+OK UNDO tick=6
+ERR DUPLICATE
+OK ACT tick=7 actor=c3 target=c8 skill=strike damage=10 heal=0 hp=290 status=ACTIVE winner=NONE
+OK ACT tick=8 actor=c5 target=c5 skill=heal damage=0 heal=24 hp=300 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=9 actor=c4 target=c6 skill=strike damage=12 heal=0 hp=288 status=ACTIVE winner=NONE
+OK ACT tick=10 actor=c7 target=c4 skill=strike damage=25 heal=0 hp=275 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=11 actor=c6 target=c2 skill=heal damage=0 heal=0 hp=300 status=ACTIVE winner=NONE
+STATE tick=11 units=11 activeA=6 activeB=5 winner=NONE journal=11
+UNIT id=c0 side=A role=warrior hp=300/300 energy=50 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=279/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=300/300 energy=75 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=275/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=300/300 energy=25 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=288/300 energy=55 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=300/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=290/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1493 hp_mean=248 hp_median=289 hp_p90=300 energy_mean=25
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=300 energy=50
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=300 energy=0
+OK UNDO tick=10
+ERR DUPLICATE
+OK ACT tick=11 actor=c1 target=c4 skill=strike damage=24 heal=0 hp=251 status=ACTIVE winner=NONE
+OK ACT tick=12 actor=c6 target=c6 skill=guard damage=0 heal=0 hp=288 status=GUARD winner=NONE
+OK ACT tick=13 actor=c3 target=c5 skill=heavy damage=39 heal=0 hp=261 status=ACTIVE winner=NONE
+OK ACT tick=14 actor=c0 target=c7 skill=heavy damage=39 heal=0 hp=261 status=ACTIVE winner=NONE
+OK ACT tick=15 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+OK ACT tick=16 actor=c1 target=c8 skill=strike damage=24 heal=0 hp=266 status=ACTIVE winner=NONE
+OK ACT tick=17 actor=c5 target=c1 skill=strike damage=29 heal=0 hp=250 status=ACTIVE winner=NONE
+STATE tick=17 units=11 activeA=6 activeB=5 winner=NONE journal=17
+UNIT id=c0 side=A role=warrior hp=300/300 energy=10 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=250/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=300/300 energy=65 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=251/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=261/300 energy=45 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=288/300 energy=85 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=261/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=266/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=300/300 energy=0 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1372 hp_mean=274 hp_median=261 hp_p90=300 energy_mean=38
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=250 energy=60
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=300 energy=65
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=261 energy=45
+OK UNDO tick=16
+ERR DUPLICATE
+OK ACT tick=17 actor=c3 target=c9 skill=strike damage=21 heal=0 hp=279 status=ACTIVE winner=NONE
+OK ACT tick=18 actor=c1 target=c3 skill=strike damage=12 heal=0 hp=288 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=19 actor=c2 target=c2 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+OK ACT tick=20 actor=c9 target=c9 skill=guard damage=0 heal=0 hp=279 status=GUARD winner=NONE
+OK ACT tick=21 actor=c2 target=c9 skill=strike damage=10 heal=0 hp=269 status=ACTIVE winner=NONE
+OK ACT tick=22 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+STATE tick=22 units=11 activeA=6 activeB=5 winner=NONE journal=22
+UNIT id=c0 side=A role=warrior hp=300/300 energy=40 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=250/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=300/300 energy=50 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=288/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=251/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=261/300 energy=45 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=288/300 energy=85 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=261/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=266/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=269/300 energy=30 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1445 hp_mean=240 hp_median=277 hp_p90=300 energy_mean=37
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=300 energy=40
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=300 energy=50
+OK UNDO tick=21
+ERR DUPLICATE
+OK ACT tick=22 actor=c6 target=c4 skill=heal damage=0 heal=39 hp=290 status=ACTIVE winner=NONE
+OK ACT tick=23 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=266 status=GUARD winner=NONE
+OK ACT tick=24 actor=c7 target=c7 skill=guard damage=0 heal=0 hp=261 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=25 actor=c2 target=c2 skill=heavy damage=19 heal=0 hp=281 status=ACTIVE winner=NONE
+OK ACT tick=26 actor=c1 target=c2 skill=strike damage=24 heal=0 hp=257 status=ACTIVE winner=NONE
+OK ACT tick=27 actor=c0 target=c0 skill=heal damage=0 heal=0 hp=300 status=GUARD winner=NONE
+STATE tick=27 units=11 activeA=6 activeB=5 winner=NONE journal=27
+UNIT id=c0 side=A role=warrior hp=300/300 energy=65 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=250/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=257/300 energy=10 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=288/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=290/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=261/300 energy=45 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=288/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=261/300 energy=50 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=266/300 energy=60 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=269/300 energy=30 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1329 hp_mean=265 hp_median=261 hp_p90=269 energy_mean=62
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=250 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=288 energy=85
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=261 energy=45
+OK UNDO tick=26
+ERR DUPLICATE
+ERR POLICY
+OK ACT tick=27 actor=c6 target=c7 skill=strike damage=12 heal=0 hp=249 status=ACTIVE winner=NONE
+OK ACT tick=28 actor=c8 target=c6 skill=heavy damage=26 heal=0 hp=262 status=ACTIVE winner=NONE
+OK ACT tick=29 actor=c2 target=c8 skill=strike damage=10 heal=0 hp=256 status=ACTIVE winner=NONE
+OK ACT tick=30 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=256 status=GUARD winner=NONE
+OK ACT tick=31 actor=c5 target=c8 skill=heavy damage=25 heal=0 hp=231 status=ACTIVE winner=NONE
+OK ACT tick=32 actor=c6 target=c6 skill=strike damage=25 heal=0 hp=237 status=ACTIVE winner=NONE
+STATE tick=32 units=11 activeA=6 activeB=5 winner=NONE journal=32
+UNIT id=c0 side=A role=warrior hp=300/300 energy=65 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=250/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=257/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=288/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=290/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=261/300 energy=5 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=237/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=249/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=231/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=269/300 energy=30 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1355 hp_mean=225 hp_median=247 hp_p90=290 energy_mean=44
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=300 energy=65
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=257 energy=30
+OK UNDO tick=31
+ERR DUPLICATE
+OK ACT tick=32 actor=c7 target=c9 skill=strike damage=25 heal=0 hp=244 status=ACTIVE winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=33 actor=c8 target=c9 skill=heavy damage=53 heal=0 hp=191 status=ACTIVE winner=NONE
+OK ACT tick=34 actor=c7 target=c6 skill=strike damage=25 heal=0 hp=212 status=ACTIVE winner=NONE
+OK ACT tick=35 actor=c5 target=c7 skill=heal damage=0 heal=44 hp=293 status=ACTIVE winner=NONE
+OK ACT tick=36 actor=c9 target=c8 skill=strike damage=33 heal=0 hp=198 status=ACTIVE winner=NONE
+STATE tick=36 units=11 activeA=6 activeB=5 winner=NONE journal=36
+UNIT id=c0 side=A role=warrior hp=300/300 energy=65 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=250/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=257/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=288/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=290/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=261/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=293/300 energy=90 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=198/300 energy=10 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=191/300 energy=50 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1283 hp_mean=256 hp_median=261 hp_p90=288 energy_mean=71
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=250 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=288 energy=85
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=261 energy=30
+OK UNDO tick=35
+ERR DUPLICATE
+OK ACT tick=36 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=300 status=GUARD winner=NONE
+OK ACT tick=37 actor=c9 target=c5 skill=strike damage=33 heal=0 hp=228 status=ACTIVE winner=NONE
+OK ACT tick=38 actor=c0 target=c2 skill=heavy damage=39 heal=0 hp=218 status=ACTIVE winner=NONE
+OK ACT tick=39 actor=c6 target=c2 skill=heavy damage=45 heal=0 hp=173 status=ACTIVE winner=NONE
+OK ACT tick=40 actor=c3 target=c9 skill=strike damage=21 heal=0 hp=170 status=ACTIVE winner=NONE
+OK ACT tick=41 actor=c9 target=c9 skill=guard damage=0 heal=0 hp=170 status=GUARD winner=NONE
+OK ACT tick=42 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=198 status=GUARD winner=NONE
+STATE tick=42 units=11 activeA=6 activeB=5 winner=NONE journal=42
+UNIT id=c0 side=A role=warrior hp=300/300 energy=55 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=250/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=173/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=288/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=290/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=228/300 energy=30 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=293/300 energy=90 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=198/300 energy=40 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=170/300 energy=100 guard=1 status=GUARD
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1213 hp_mean=202 hp_median=205 hp_p90=290 energy_mean=34
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=300 energy=55
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=173 energy=30
+OK UNDO tick=41
+ERR DUPLICATE
+OK ACT tick=42 actor=c1 target=c1 skill=heal damage=0 heal=37 hp=287 status=ACTIVE winner=NONE
+OK ACT tick=43 actor=c7 target=c3 skill=strike damage=25 heal=0 hp=263 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=44 actor=c2 target=c4 skill=heal damage=0 heal=10 hp=300 status=ACTIVE winner=NONE
+OK ACT tick=45 actor=c5 target=c4 skill=strike damage=29 heal=0 hp=271 status=ACTIVE winner=NONE
+OK ACT tick=46 actor=c0 target=c1 skill=strike damage=21 heal=0 hp=266 status=ACTIVE winner=NONE
+OK ACT tick=47 actor=c9 target=c8 skill=strike damage=16 heal=0 hp=182 status=ACTIVE winner=NONE
+STATE tick=47 units=11 activeA=6 activeB=5 winner=NONE journal=47
+UNIT id=c0 side=A role=warrior hp=300/300 energy=75 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=266/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=173/300 energy=55 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=263/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=271/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=228/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=293/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=182/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=170/300 energy=100 guard=1 status=GUARD
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1220 hp_mean=244 hp_median=263 hp_p90=266 energy_mean=90
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=266 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=263 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=228 energy=50
+OK UNDO tick=46
+ERR DUPLICATE
+OK ACT tick=47 actor=c9 target=c9 skill=strike damage=16 heal=0 hp=154 status=ACTIVE winner=NONE
+OK ACT tick=48 actor=c6 target=c8 skill=heal damage=0 heal=39 hp=221 status=ACTIVE winner=NONE
+OK ACT tick=49 actor=c6 target=c2 skill=heal damage=0 heal=39 hp=212 status=ACTIVE winner=NONE
+OK ACT tick=50 actor=c5 target=c0 skill=heavy damage=25 heal=0 hp=275 status=ACTIVE winner=NONE
+OK ACT tick=51 actor=c8 target=c4 skill=heavy damage=53 heal=0 hp=218 status=ACTIVE winner=NONE
+ERR POLICY
+ERR POLICY
+STATE tick=51 units=11 activeA=6 activeB=5 winner=NONE journal=51
+UNIT id=c0 side=A role=warrior hp=275/300 energy=75 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=266/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=212/300 energy=55 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=263/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=218/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=228/300 energy=10 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=293/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=221/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=154/300 energy=100 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1178 hp_mean=196 hp_median=215 hp_p90=221 energy_mean=41
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=275 energy=75
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=212 energy=55
+OK UNDO tick=50
+ERR DUPLICATE
+OK ACT tick=51 actor=c1 target=c9 skill=strike damage=24 heal=0 hp=130 status=ACTIVE winner=NONE
+OK ACT tick=52 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=266 status=GUARD winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=53 actor=c5 target=c9 skill=heal damage=0 heal=44 hp=174 status=ACTIVE winner=NONE
+OK ACT tick=54 actor=c9 target=c9 skill=guard damage=0 heal=0 hp=174 status=GUARD winner=NONE
+OK ACT tick=55 actor=c3 target=c5 skill=heavy damage=39 heal=0 hp=189 status=ACTIVE winner=NONE
+STATE tick=55 units=11 activeA=6 activeB=5 winner=NONE journal=55
+UNIT id=c0 side=A role=warrior hp=275/300 energy=75 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=266/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=212/300 energy=55 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=263/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=218/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=189/300 energy=35 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=293/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=221/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=174/300 energy=100 guard=1 status=GUARD
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1185 hp_mean=237 hp_median=263 hp_p90=266 energy_mean=79
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=266 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=263 energy=60
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=189 energy=35
+OK UNDO tick=54
+ERR DUPLICATE
+OK ACT tick=55 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=263 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=56 actor=c3 target=c1 skill=heavy damage=19 heal=0 hp=247 status=ACTIVE winner=NONE
+OK ACT tick=57 actor=c6 target=c6 skill=guard damage=0 heal=0 hp=212 status=GUARD winner=NONE
+OK ACT tick=58 actor=c2 target=c2 skill=strike damage=21 heal=0 hp=191 status=ACTIVE winner=NONE
+OK ACT tick=59 actor=c4 target=c8 skill=strike damage=25 heal=0 hp=196 status=ACTIVE winner=NONE
+OK ACT tick=60 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=275 status=GUARD winner=NONE
+STATE tick=60 units=11 activeA=6 activeB=5 winner=NONE journal=60
+UNIT id=c0 side=A role=warrior hp=275/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=247/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=191/300 energy=75 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=263/300 energy=50 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=218/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=189/300 energy=35 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=293/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=196/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=174/300 energy=100 guard=1 status=GUARD
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1132 hp_mean=188 hp_median=204 hp_p90=218 energy_mean=52
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=275 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=191 energy=75
+OK UNDO tick=59
+ERR DUPLICATE
+OK ACT tick=60 actor=c6 target=c1 skill=strike damage=25 heal=0 hp=222 status=ACTIVE winner=NONE
+OK ACT tick=61 actor=c1 target=c5 skill=heavy damage=43 heal=0 hp=146 status=ACTIVE winner=NONE
+OK ACT tick=62 actor=c7 target=c7 skill=guard damage=0 heal=0 hp=293 status=GUARD winner=NONE
+OK ACT tick=63 actor=c9 target=c9 skill=strike damage=16 heal=0 hp=158 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=64 actor=c2 target=c8 skill=heavy damage=39 heal=0 hp=157 status=ACTIVE winner=NONE
+ERR POLICY
+STATE tick=64 units=11 activeA=6 activeB=5 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=275/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=222/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=191/300 energy=35 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=263/300 energy=50 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=218/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=146/300 energy=35 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=293/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=157/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=158/300 energy=100 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=1082 hp_mean=216 hp_median=222 hp_p90=263 energy_mean=69
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=222 energy=60
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=263 energy=50
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=146 energy=35
+OK UNDO tick=63
+ERR DUPLICATE
+OK ACT tick=64 actor=c7 target=c3 skill=strike damage=12 heal=0 hp=251 status=ACTIVE winner=NONE
+OK ACT tick=65 actor=c1 target=c3 skill=strike damage=24 heal=0 hp=227 status=ACTIVE winner=NONE
+OK ACT tick=66 actor=c0 target=c9 skill=strike damage=21 heal=0 hp=137 status=ACTIVE winner=NONE
+OK ACT tick=67 actor=c7 target=c9 skill=strike damage=25 heal=0 hp=112 status=ACTIVE winner=NONE
+OK ACT tick=68 actor=c1 target=c3 skill=strike damage=24 heal=0 hp=203 status=ACTIVE winner=NONE
+OK ACT tick=69 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=222 status=GUARD winner=NONE
+OK ACT tick=70 actor=c5 target=c5 skill=guard damage=0 heal=0 hp=146 status=GUARD winner=NONE
+STATE tick=70 units=11 activeA=6 activeB=5 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=275/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=222/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=191/300 energy=35 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=203/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=218/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=146/300 energy=65 guard=1 status=GUARD
+UNIT id=c6 side=A role=rogue hp=212/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=293/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=157/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=112/300 energy=100 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1093 hp_mean=182 hp_median=201 hp_p90=218 energy_mean=45
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=275 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=191 energy=35
+OK UNDO tick=69
+ERR DUPLICATE
+OK ACT tick=70 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=275 status=GUARD winner=NONE
+OK ACT tick=71 actor=c9 target=c9 skill=strike damage=33 heal=0 hp=79 status=ACTIVE winner=NONE
+OK ACT tick=72 actor=c7 target=c0 skill=strike damage=12 heal=0 hp=263 status=ACTIVE winner=NONE
+OK ACT tick=73 actor=c2 target=c8 skill=heal damage=0 heal=33 hp=190 status=ACTIVE winner=NONE
+OK ACT tick=74 actor=c1 target=c9 skill=heavy damage=43 heal=0 hp=36 status=ACTIVE winner=NONE
+OK ACT tick=75 actor=c7 target=c5 skill=heavy damage=22 heal=0 hp=124 status=ACTIVE winner=NONE
+OK ACT tick=76 actor=c6 target=c8 skill=heavy damage=45 heal=0 hp=145 status=ACTIVE winner=NONE
+STATE tick=76 units=11 activeA=6 activeB=5 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=263/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=222/300 energy=60 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=191/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=203/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=218/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=124/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=60 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=293/300 energy=60 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=145/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=36/300 energy=100 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=878 hp_mean=175 hp_median=203 hp_p90=222 energy_mean=67
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=222 energy=60
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=203 energy=50
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=124 energy=65
+OK UNDO tick=75
+ERR DUPLICATE
+OK ACT tick=76 actor=c3 target=c1 skill=heal damage=0 heal=33 hp=255 status=GUARD winner=NONE
+OK ACT tick=77 actor=c0 target=c4 skill=heal damage=0 heal=33 hp=251 status=ACTIVE winner=NONE
+OK ACT tick=78 actor=c2 target=c0 skill=heal damage=0 heal=33 hp=296 status=ACTIVE winner=NONE
+OK ACT tick=79 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=203 status=GUARD winner=NONE
+OK ACT tick=80 actor=c5 target=c7 skill=strike damage=14 heal=0 hp=279 status=ACTIVE winner=NONE
+OK ACT tick=81 actor=c3 target=c3 skill=strike damage=10 heal=0 hp=193 status=ACTIVE winner=NONE
+OK ACT tick=82 actor=c4 target=c3 skill=strike damage=25 heal=0 hp=168 status=ACTIVE winner=NONE
+STATE tick=82 units=11 activeA=6 activeB=5 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=296/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=255/300 energy=60 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=191/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=168/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=251/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=124/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=60 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=279/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=145/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=36/300 energy=100 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1135 hp_mean=189 hp_median=201 hp_p90=251 energy_mean=50
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=296 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=191 energy=85
+OK UNDO tick=81
+ERR DUPLICATE
+OK ACT tick=82 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=255 status=GUARD winner=NONE
+OK ACT tick=83 actor=c7 target=c5 skill=strike damage=25 heal=0 hp=99 status=ACTIVE winner=NONE
+OK ACT tick=84 actor=c5 target=c5 skill=guard damage=0 heal=0 hp=99 status=GUARD winner=NONE
+OK ACT tick=85 actor=c7 target=c1 skill=heal damage=0 heal=39 hp=294 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=86 actor=c0 target=c3 skill=strike damage=21 heal=0 hp=147 status=ACTIVE winner=NONE
+OK ACT tick=87 actor=c3 target=c1 skill=strike damage=10 heal=0 hp=284 status=ACTIVE winner=NONE
+STATE tick=87 units=11 activeA=6 activeB=5 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=296/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=90 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=191/300 energy=85 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=147/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=251/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=99/300 energy=100 guard=1 status=GUARD
+UNIT id=c6 side=A role=rogue hp=212/300 energy=60 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=279/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=145/300 energy=0 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=36/300 energy=100 guard=0 status=ACTIVE
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=845 hp_mean=169 hp_median=147 hp_p90=279 energy_mean=98
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=284 energy=90
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=147 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=99 energy=100
+OK UNDO tick=86
+ERR DUPLICATE
+OK ACT tick=87 actor=c0 target=c0 skill=strike damage=21 heal=0 hp=275 status=ACTIVE winner=NONE
+OK ACT tick=88 actor=c7 target=c9 skill=heavy damage=45 heal=0 hp=0 status=DOWN winner=NONE
+OK ACT tick=89 actor=c8 target=c7 skill=strike damage=30 heal=0 hp=249 status=ACTIVE winner=NONE
+OK ACT tick=90 actor=c2 target=c2 skill=strike damage=21 heal=0 hp=170 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=91 actor=c2 target=c5 skill=strike damage=10 heal=0 hp=89 status=ACTIVE winner=NONE
+OK ACT tick=92 actor=c6 target=c4 skill=heavy damage=45 heal=0 hp=206 status=ACTIVE winner=NONE
+STATE tick=92 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=275/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=90 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=170/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=147/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=206/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=89/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=20 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=249/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=145/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=1048 hp_mean=174 hp_median=188 hp_p90=212 energy_mean=50
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=275 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=170 energy=100
+OK UNDO tick=91
+ERR DUPLICATE
+OK ACT tick=92 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=145 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=93 actor=c0 target=c2 skill=strike damage=21 heal=0 hp=149 status=ACTIVE winner=NONE
+OK ACT tick=94 actor=c6 target=c4 skill=heal damage=0 heal=39 hp=245 status=ACTIVE winner=NONE
+OK ACT tick=95 actor=c4 target=c8 skill=strike damage=12 heal=0 hp=133 status=ACTIVE winner=NONE
+OK ACT tick=96 actor=c6 target=c8 skill=strike damage=25 heal=0 hp=108 status=ACTIVE winner=NONE
+ERR POLICY
+STATE tick=96 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=275/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=90 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=149/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=147/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=245/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=89/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=212/300 energy=65 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=249/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=108/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=769 hp_mean=153 hp_median=147 hp_p90=249 energy_mean=90
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=284 energy=90
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=147 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=89 energy=100
+OK UNDO tick=95
+ERR DUPLICATE
+OK ACT tick=96 actor=c2 target=c8 skill=heavy damage=39 heal=0 hp=69 status=ACTIVE winner=NONE
+OK ACT tick=97 actor=c0 target=c7 skill=heavy damage=39 heal=0 hp=210 status=ACTIVE winner=NONE
+OK ACT tick=98 actor=c3 target=c6 skill=strike damage=10 heal=0 hp=202 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=99 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=275 status=GUARD winner=NONE
+OK ACT tick=100 actor=c1 target=c0 skill=strike damage=12 heal=0 hp=263 status=ACTIVE winner=NONE
+ERR POLICY
+STATE tick=100 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=263/300 energy=90 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=149/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=147/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=245/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=89/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=202/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=210/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=69/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=968 hp_mean=161 hp_median=175 hp_p90=245 energy_mean=57
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=263 energy=90
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=149 energy=60
+OK UNDO tick=99
+ERR DUPLICATE
+OK ACT tick=100 actor=c0 target=c0 skill=heavy damage=39 heal=0 hp=224 status=ACTIVE winner=NONE
+OK ACT tick=101 actor=c0 target=c0 skill=heal damage=0 heal=33 hp=257 status=ACTIVE winner=NONE
+ERR POLICY
+ERR TARGET
+OK ACT tick=102 actor=c7 target=c7 skill=strike damage=25 heal=0 hp=185 status=ACTIVE winner=NONE
+OK ACT tick=103 actor=c7 target=c7 skill=guard damage=0 heal=0 hp=185 status=GUARD winner=NONE
+OK ACT tick=104 actor=c7 target=c3 skill=strike damage=25 heal=0 hp=122 status=ACTIVE winner=NONE
+STATE tick=104 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=257/300 energy=75 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=149/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=122/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=245/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=89/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=202/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=185/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=69/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=680 hp_mean=136 hp_median=122 hp_p90=185 energy_mean=100
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=284 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=122 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=89 energy=100
+OK UNDO tick=103
+ERR DUPLICATE
+OK ACT tick=104 actor=c0 target=c6 skill=strike damage=21 heal=0 hp=181 status=ACTIVE winner=NONE
+OK ACT tick=105 actor=c0 target=c0 skill=heavy damage=39 heal=0 hp=218 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=106 actor=c7 target=c4 skill=heavy damage=45 heal=0 hp=200 status=ACTIVE winner=NONE
+OK ACT tick=107 actor=c0 target=c2 skill=heal damage=0 heal=33 hp=182 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=108 actor=c5 target=c7 skill=strike damage=14 heal=0 hp=171 status=ACTIVE winner=NONE
+STATE tick=108 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=218/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=182/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=122/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=200/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=89/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=181/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=171/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=69/300 energy=50 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=890 hp_mean=148 hp_median=181 hp_p90=200 energy_mean=55
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=218 energy=80
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=182 energy=60
+OK UNDO tick=107
+ERR DUPLICATE
+ERR POLICY
+OK ACT tick=108 actor=c2 target=c2 skill=guard damage=0 heal=0 hp=182 status=GUARD winner=NONE
+OK ACT tick=109 actor=c5 target=c0 skill=heavy damage=51 heal=0 hp=167 status=ACTIVE winner=NONE
+OK ACT tick=110 actor=c4 target=c4 skill=guard damage=0 heal=0 hp=200 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=111 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=69 status=GUARD winner=NONE
+ERR TARGET
+STATE tick=111 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=167/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=284/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=182/300 energy=90 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=122/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=200/300 energy=100 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=89/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=181/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=171/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=69/300 energy=80 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=666 hp_mean=133 hp_median=122 hp_p90=171 energy_mean=84
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=284 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=122 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=89 energy=60
+OK UNDO tick=110
+ERR DUPLICATE
+ERR POLICY
+ERR POLICY
+OK ACT tick=111 actor=c2 target=c4 skill=heavy damage=19 heal=0 hp=181 status=ACTIVE winner=NONE
+OK ACT tick=112 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=69 status=GUARD winner=NONE
+OK ACT tick=113 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=167 status=GUARD winner=NONE
+OK ACT tick=114 actor=c4 target=c5 skill=strike damage=25 heal=0 hp=64 status=ACTIVE winner=NONE
+OK ACT tick=115 actor=c8 target=c7 skill=strike damage=30 heal=0 hp=141 status=ACTIVE winner=NONE
+STATE tick=115 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=167/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=284/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=182/300 energy=50 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=122/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=181/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=64/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=181/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=141/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=69/300 energy=100 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=820 hp_mean=136 hp_median=174 hp_p90=181 energy_mean=69
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=167 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=182 energy=50
+OK UNDO tick=114
+ERR DUPLICATE
+OK ACT tick=115 actor=c3 target=c1 skill=heal damage=0 heal=16 hp=300 status=ACTIVE winner=NONE
+OK ACT tick=116 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=69 status=GUARD winner=NONE
+OK ACT tick=117 actor=c3 target=c8 skill=heavy damage=19 heal=0 hp=50 status=ACTIVE winner=NONE
+OK ACT tick=118 actor=c4 target=c2 skill=strike damage=12 heal=0 hp=170 status=ACTIVE winner=NONE
+OK ACT tick=119 actor=c2 target=c2 skill=guard damage=0 heal=0 hp=170 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=120 actor=c4 target=c6 skill=heavy damage=45 heal=0 hp=136 status=ACTIVE winner=NONE
+STATE tick=120 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=167/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=300/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=170/300 energy=80 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=122/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=181/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=64/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=136/300 energy=65 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=141/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=50/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=627 hp_mean=125 hp_median=122 hp_p90=141 energy_mean=76
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=300 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=122 energy=60
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=64 energy=60
+OK UNDO tick=119
+ERR DUPLICATE
+OK ACT tick=120 actor=c1 target=c1 skill=heavy damage=43 heal=0 hp=257 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=121 actor=c6 target=c8 skill=strike damage=25 heal=0 hp=25 status=ACTIVE winner=NONE
+OK ACT tick=122 actor=c5 target=c0 skill=strike damage=14 heal=0 hp=153 status=ACTIVE winner=NONE
+OK ACT tick=123 actor=c8 target=c1 skill=strike damage=30 heal=0 hp=227 status=ACTIVE winner=NONE
+OK ACT tick=124 actor=c6 target=c6 skill=strike damage=25 heal=0 hp=111 status=ACTIVE winner=NONE
+OK ACT tick=125 actor=c0 target=c1 skill=strike damage=21 heal=0 hp=206 status=ACTIVE winner=NONE
+STATE tick=125 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=153/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=206/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=170/300 energy=80 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=122/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=181/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=64/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=111/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=141/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=25/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=680 hp_mean=113 hp_median=132 hp_p90=170 energy_mean=73
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=153 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=170 energy=80
+OK UNDO tick=124
+ERR DUPLICATE
+ERR POLICY
+OK ACT tick=125 actor=c3 target=c4 skill=strike damage=21 heal=0 hp=160 status=ACTIVE winner=NONE
+OK ACT tick=126 actor=c8 target=c1 skill=strike damage=30 heal=0 hp=176 status=ACTIVE winner=NONE
+OK ACT tick=127 actor=c8 target=c8 skill=guard damage=0 heal=0 hp=25 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=128 actor=c0 target=c7 skill=strike damage=21 heal=0 hp=120 status=ACTIVE winner=NONE
+ERR POLICY
+STATE tick=128 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=153/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=176/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=170/300 energy=80 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=122/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=160/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=64/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=111/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=120/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=25/300 energy=100 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=482 hp_mean=96 hp_median=120 hp_p90=122 energy_mean=76
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=176 energy=60
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=122 energy=80
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=64 energy=80
+OK UNDO tick=127
+ERR DUPLICATE
+OK ACT tick=128 actor=c2 target=c8 skill=heal damage=0 heal=33 hp=58 status=GUARD winner=NONE
+OK ACT tick=129 actor=c6 target=c6 skill=strike damage=25 heal=0 hp=86 status=ACTIVE winner=NONE
+OK ACT tick=130 actor=c1 target=c6 skill=strike damage=24 heal=0 hp=62 status=ACTIVE winner=NONE
+OK ACT tick=131 actor=c2 target=c2 skill=strike damage=10 heal=0 hp=160 status=ACTIVE winner=NONE
+OK ACT tick=132 actor=c7 target=c5 skill=strike damage=25 heal=0 hp=39 status=ACTIVE winner=NONE
+OK ACT tick=133 actor=c3 target=c7 skill=strike damage=21 heal=0 hp=99 status=ACTIVE winner=NONE
+OK ACT tick=134 actor=c4 target=c4 skill=guard damage=0 heal=0 hp=160 status=GUARD winner=NONE
+STATE tick=134 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=153/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=176/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=160/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=122/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=160/300 energy=90 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=39/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=99/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=58/300 energy=100 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=633 hp_mean=105 hp_median=107 hp_p90=160 energy_mean=81
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=153 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=160 energy=100
+OK UNDO tick=133
+ERR DUPLICATE
+OK ACT tick=134 actor=c1 target=c3 skill=strike damage=24 heal=0 hp=98 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=135 actor=c6 target=c0 skill=heavy damage=45 heal=0 hp=108 status=ACTIVE winner=NONE
+OK ACT tick=136 actor=c0 target=c7 skill=strike damage=21 heal=0 hp=78 status=ACTIVE winner=NONE
+OK ACT tick=137 actor=c4 target=c7 skill=heavy damage=45 heal=0 hp=33 status=ACTIVE winner=NONE
+OK ACT tick=138 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=176 status=GUARD winner=NONE
+OK ACT tick=139 actor=c3 target=c1 skill=heal damage=0 heal=33 hp=209 status=GUARD winner=NONE
+STATE tick=139 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=108/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=209/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=160/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=98/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=160/300 energy=50 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=39/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=62/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=33/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=58/300 energy=100 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=379 hp_mean=75 hp_median=39 hp_p90=98 energy_mean=92
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=209 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=98 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=39 energy=80
+OK UNDO tick=138
+ERR DUPLICATE
+OK ACT tick=139 actor=c0 target=c0 skill=guard damage=0 heal=0 hp=108 status=GUARD winner=NONE
+OK ACT tick=140 actor=c6 target=c6 skill=guard damage=0 heal=0 hp=62 status=GUARD winner=NONE
+OK ACT tick=141 actor=c2 target=c2 skill=strike damage=21 heal=0 hp=139 status=ACTIVE winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=142 actor=c4 target=c0 skill=heal damage=0 heal=39 hp=147 status=GUARD winner=NONE
+ERR POLICY
+STATE tick=142 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=147/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=209/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=139/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=98/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=160/300 energy=75 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=39/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=62/300 energy=90 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=33/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=58/300 energy=100 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=606 hp_mean=101 hp_median=100 hp_p90=147 energy_mean=77
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=147 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=139 energy=100
+OK UNDO tick=141
+ERR DUPLICATE
+ERR POLICY
+OK ACT tick=142 actor=c4 target=c1 skill=heavy damage=22 heal=0 hp=187 status=ACTIVE winner=NONE
+OK ACT tick=143 actor=c6 target=c0 skill=heal damage=0 heal=39 hp=186 status=GUARD winner=NONE
+ERR TARGET
+OK ACT tick=144 actor=c8 target=c2 skill=heavy damage=53 heal=0 hp=86 status=ACTIVE winner=NONE
+OK ACT tick=145 actor=c4 target=c4 skill=strike damage=12 heal=0 hp=148 status=ACTIVE winner=NONE
+OK ACT tick=146 actor=c3 target=c4 skill=heavy damage=39 heal=0 hp=109 status=ACTIVE winner=NONE
+STATE tick=146 units=11 activeA=6 activeB=4 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=186/300 energy=100 guard=1 status=GUARD
+UNIT id=c1 side=B role=mage hp=187/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=86/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=98/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=109/300 energy=55 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=39/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=33/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=58/300 energy=60 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=357 hp_mean=71 hp_median=39 hp_p90=98 energy_mean=84
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=187 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=98 energy=60
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=39 energy=80
+OK UNDO tick=145
+ERR DUPLICATE
+ERR POLICY
+ERR TARGET
+ERR TARGET
+OK ACT tick=146 actor=c3 target=c0 skill=strike damage=10 heal=0 hp=176 status=ACTIVE winner=NONE
+OK ACT tick=147 actor=c2 target=c5 skill=heavy damage=39 heal=0 hp=0 status=DOWN winner=NONE
+OK ACT tick=148 actor=c2 target=c0 skill=heavy damage=39 heal=0 hp=137 status=ACTIVE winner=NONE
+OK ACT tick=149 actor=c4 target=c1 skill=strike damage=25 heal=0 hp=162 status=ACTIVE winner=NONE
+STATE tick=149 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=137/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=162/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=86/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=98/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=109/300 energy=75 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=33/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=58/300 energy=60 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=492 hp_mean=82 hp_median=74 hp_p90=109 energy_mean=59
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=137 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=86 energy=20
+OK UNDO tick=148
+ERR DUPLICATE
+OK ACT tick=149 actor=c7 target=c1 skill=strike damage=25 heal=0 hp=137 status=ACTIVE winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=150 actor=c6 target=c6 skill=guard damage=0 heal=0 hp=62 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=151 actor=c0 target=c2 skill=strike damage=21 heal=0 hp=65 status=ACTIVE winner=NONE
+ERR TARGET
+STATE tick=151 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=137/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=137/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=65/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=98/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=109/300 energy=75 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=33/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=58/300 energy=60 guard=1 status=GUARD
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=268 hp_mean=53 hp_median=33 hp_p90=98 energy_mean=92
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=137 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=98 energy=80
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=0 energy=80
+OK UNDO tick=150
+ERR DUPLICATE
+OK ACT tick=151 actor=c4 target=c0 skill=heal damage=0 heal=39 hp=176 status=ACTIVE winner=NONE
+OK ACT tick=152 actor=c6 target=c8 skill=strike damage=12 heal=0 hp=46 status=ACTIVE winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=153 actor=c8 target=c3 skill=heavy damage=53 heal=0 hp=45 status=ACTIVE winner=NONE
+OK ACT tick=154 actor=c7 target=c7 skill=heal damage=0 heal=39 hp=72 status=ACTIVE winner=NONE
+OK ACT tick=155 actor=c1 target=c6 skill=heavy damage=21 heal=0 hp=41 status=ACTIVE winner=NONE
+STATE tick=155 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=176/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=137/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=65/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=45/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=109/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=41/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=46/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=477 hp_mean=79 hp_median=55 hp_p90=109 energy_mean=56
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=176 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=65 energy=20
+OK UNDO tick=154
+ERR DUPLICATE
+ERR POLICY
+ERR POLICY
+ERR POLICY
+ERR POLICY
+ERR POLICY
+ERR TARGET
+ERR POLICY
+STATE tick=154 units=11 activeA=6 activeB=3 winner=NONE journal=63
+UNIT id=c0 side=A role=warrior hp=176/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=137/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=65/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=45/300 energy=80 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=109/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=41/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=46/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=254 hp_mean=50 hp_median=45 hp_p90=72 energy_mean=84
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=137 energy=60
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=45 energy=80
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=0 energy=80
+OK UNDO tick=153
+ERR DUPLICATE
+ERR TARGET
+OK ACT tick=154 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=45 status=GUARD winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=155 actor=c3 target=c4 skill=strike damage=21 heal=0 hp=88 status=ACTIVE winner=NONE
+OK ACT tick=156 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=45 status=GUARD winner=NONE
+OK ACT tick=157 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=137 status=GUARD winner=NONE
+STATE tick=157 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=176/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=137/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=65/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=45/300 energy=100 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=88/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c8 side=A role=warrior hp=46/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=477 hp_mean=79 hp_median=63 hp_p90=88 energy_mean=56
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=176 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=65 energy=20
+OK UNDO tick=156
+ERR DUPLICATE
+ERR POLICY
+OK ACT tick=157 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=45 status=GUARD winner=NONE
+OK ACT tick=158 actor=c7 target=c7 skill=guard damage=0 heal=0 hp=72 status=GUARD winner=NONE
+ERR TARGET
+OK ACT tick=159 actor=c0 target=c2 skill=heal damage=0 heal=33 hp=98 status=ACTIVE winner=NONE
+OK ACT tick=160 actor=c6 target=c1 skill=strike damage=12 heal=0 hp=125 status=ACTIVE winner=NONE
+OK ACT tick=161 actor=c4 target=c4 skill=guard damage=0 heal=0 hp=88 status=GUARD winner=NONE
+STATE tick=161 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=176/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=125/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=98/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=45/300 energy=100 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=88/300 energy=100 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=46/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=242 hp_mean=48 hp_median=45 hp_p90=72 energy_mean=96
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=125 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=45 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=0 energy=80
+OK UNDO tick=160
+ERR DUPLICATE
+OK ACT tick=161 actor=c8 target=c8 skill=strike damage=30 heal=0 hp=16 status=ACTIVE winner=NONE
+OK ACT tick=162 actor=c7 target=c0 skill=strike damage=25 heal=0 hp=151 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=163 actor=c1 target=c3 skill=heavy damage=21 heal=0 hp=24 status=ACTIVE winner=NONE
+OK ACT tick=164 actor=c3 target=c3 skill=guard damage=0 heal=0 hp=24 status=GUARD winner=NONE
+OK ACT tick=165 actor=c7 target=c4 skill=strike damage=12 heal=0 hp=76 status=ACTIVE winner=NONE
+OK ACT tick=166 actor=c7 target=c1 skill=strike damage=25 heal=0 hp=100 status=ACTIVE winner=NONE
+STATE tick=166 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=151/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=100/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=98/300 energy=20 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=24/300 energy=100 guard=1 status=GUARD
+UNIT id=c4 side=A role=warrior hp=76/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=16/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=443 hp_mean=73 hp_median=69 hp_p90=98 energy_mean=60
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=151 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=98 energy=20
+OK UNDO tick=165
+ERR DUPLICATE
+OK ACT tick=166 actor=c7 target=c7 skill=guard damage=0 heal=0 hp=72 status=GUARD winner=NONE
+ERR POLICY
+OK ACT tick=167 actor=c4 target=c4 skill=guard damage=0 heal=0 hp=76 status=GUARD winner=NONE
+OK ACT tick=168 actor=c7 target=c2 skill=strike damage=25 heal=0 hp=73 status=ACTIVE winner=NONE
+OK ACT tick=169 actor=c2 target=c3 skill=strike damage=10 heal=0 hp=14 status=ACTIVE winner=NONE
+ERR TARGET
+ERR POLICY
+STATE tick=169 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=151/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=100/300 energy=60 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=73/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c3 side=B role=cleric hp=14/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=76/300 energy=100 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=16/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=186 hp_mean=37 hp_median=14 hp_p90=72 energy_mean=88
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=100 energy=60
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=14 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=0 energy=80
+OK UNDO tick=168
+ERR DUPLICATE
+OK ACT tick=169 actor=c1 target=c4 skill=strike damage=12 heal=0 hp=64 status=ACTIVE winner=NONE
+OK ACT tick=170 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=100 status=GUARD winner=NONE
+OK ACT tick=171 actor=c7 target=c0 skill=strike damage=25 heal=0 hp=126 status=ACTIVE winner=NONE
+OK ACT tick=172 actor=c4 target=c4 skill=guard damage=0 heal=0 hp=64 status=GUARD winner=NONE
+ERR POLICY
+ERR TARGET
+OK ACT tick=173 actor=c2 target=c2 skill=guard damage=0 heal=0 hp=73 status=GUARD winner=NONE
+STATE tick=173 units=11 activeA=6 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=126/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=100/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=73/300 energy=70 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=14/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=64/300 energy=100 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=16/300 energy=40 guard=0 status=ACTIVE
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=381 hp_mean=63 hp_median=63 hp_p90=73 energy_mean=68
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=126 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=73 energy=70
+OK UNDO tick=172
+ERR DUPLICATE
+OK ACT tick=173 actor=c6 target=c1 skill=strike damage=12 heal=0 hp=88 status=ACTIVE winner=NONE
+ERR POLICY
+OK ACT tick=174 actor=c8 target=c8 skill=strike damage=30 heal=0 hp=0 status=DOWN winner=NONE
+ERR POLICY
+ERR TARGET
+ERR POLICY
+OK ACT tick=175 actor=c1 target=c1 skill=guard damage=0 heal=0 hp=88 status=GUARD winner=NONE
+STATE tick=175 units=11 activeA=5 activeB=3 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=126/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=88/300 energy=100 guard=1 status=GUARD
+UNIT id=c2 side=A role=rogue hp=73/300 energy=70 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=14/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c4 side=A role=warrior hp=64/300 energy=100 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=0/300 energy=60 guard=0 status=DOWN
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=5 hp_total=174 hp_mean=34 hp_median=14 hp_p90=72 energy_mean=96
+RANK n=1 id=c1 side=B role=mage sort=spd value=39 hp=88 energy=100
+RANK n=2 id=c3 side=B role=cleric sort=spd value=37 hp=14 energy=100
+RANK n=3 id=c5 side=B role=mage sort=spd value=35 hp=0 energy=80
+OK UNDO tick=174
+ERR DUPLICATE
+ERR POLICY
+ERR POLICY
+OK ACT tick=175 actor=c2 target=c2 skill=guard damage=0 heal=0 hp=73 status=GUARD winner=NONE
+ERR POLICY
+ERR POLICY
+OK ACT tick=176 actor=c2 target=c3 skill=heavy damage=39 heal=0 hp=0 status=DOWN winner=NONE
+OK ACT tick=177 actor=c2 target=c1 skill=strike damage=10 heal=0 hp=78 status=ACTIVE winner=NONE
+STATE tick=177 units=11 activeA=5 activeB=2 winner=NONE journal=64
+UNIT id=c0 side=A role=warrior hp=126/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c1 side=B role=mage hp=78/300 energy=100 guard=0 status=ACTIVE
+UNIT id=c2 side=A role=rogue hp=73/300 energy=80 guard=1 status=GUARD
+UNIT id=c3 side=B role=cleric hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=c4 side=A role=warrior hp=64/300 energy=100 guard=1 status=GUARD
+UNIT id=c5 side=B role=mage hp=0/300 energy=80 guard=0 status=DOWN
+UNIT id=c6 side=A role=rogue hp=62/300 energy=100 guard=1 status=GUARD
+UNIT id=c7 side=B role=cleric hp=72/300 energy=100 guard=1 status=GUARD
+UNIT id=c8 side=A role=warrior hp=0/300 energy=60 guard=0 status=DOWN
+UNIT id=c9 side=B role=mage hp=0/300 energy=100 guard=0 status=DOWN
+UNIT id=tmp side=A role=cleric hp=40/40 energy=0 guard=0 status=ACTIVE
+REPORT units=6 hp_total=365 hp_mean=60 hp_median=63 hp_p90=73 energy_mean=73
+RANK n=1 id=tmp side=A role=cleric sort=spd value=99 hp=40 energy=0
+RANK n=2 id=c0 side=A role=warrior sort=spd value=40 hp=126 energy=100
+RANK n=3 id=c2 side=A role=rogue sort=spd value=38 hp=73 energy=80
+OK UNDO tick=176
+ERR DUPLICATE
+ERR TARGET
+ERR TARGET
+OK ACT tick=177 actor=c1 target=c7 skill=heavy damage=21 heal=0 hp=51 status=ACTIVE winner=NONE
+OK ACT tick=178 actor=c4 target=c7 skill=strike damage=25 heal=0 hp=26 status=ACTIVE winner=NONE
+REPORT units=11 hp_total=469 hp_mean=42 hp_median=40 hp_p90=78 energy_mean=80
+RANK n=1 id=c0 side=A role=warrior sort=hp value=126 hp=126 energy=100
+RANK n=2 id=c1 side=B role=mage sort=hp value=78 hp=78 energy=60
+RANK n=3 id=c2 side=A role=rogue sort=hp value=73 hp=73 energy=80
+RANK n=4 id=c4 side=A role=warrior sort=hp value=64 hp=64 energy=100
+RANK n=5 id=c6 side=A role=rogue sort=hp value=62 hp=62 energy=100
+OK BYE

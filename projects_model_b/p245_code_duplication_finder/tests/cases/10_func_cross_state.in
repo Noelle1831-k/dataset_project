@@ -1,0 +1,14 @@
+REGISTER file=a tokens=p,q,r,s,t
+REGISTER file=b tokens=p,q,r,s,t,u
+REGISTER file=c tokens=v,p,q,r,s,t
+REGISTER file=d tokens=w,x,y,z
+SCAN minlen=4
+METRICS
+REMOVE file=d
+UPDATE file=a tokens=p,q,r,s,t,u
+SCAN minlen=5
+FILTER file=a
+REPORT top=3
+ROLLBACK n=2
+SCAN
+METRICS

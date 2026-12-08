@@ -1,0 +1,20 @@
+OK REGISTER file=alpha tokens=6
+OK REGISTER file=beta tokens=7
+OK REGISTER file=gamma tokens=6
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK FILTER file=alpha minlen=3 blocks=2
+BLOCK len=6 a=alpha:1 b=gamma:1 first=a
+BLOCK len=5 a=alpha:1 b=beta:2 first=a
+OK REPORT top=2 blocks=2 total=3
+BLOCK len=6 a=alpha:1 b=gamma:1 first=a
+BLOCK len=5 a=alpha:1 b=beta:2 first=a
+OK UPDATE file=gamma tokens=6
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK REPORT top=5 blocks=3 total=3
+BLOCK len=5 a=alpha:1 b=beta:2 first=a
+BLOCK len=5 a=alpha:1 b=gamma:2 first=a
+BLOCK len=5 a=beta:2 b=gamma:2 first=a
+OK METRICS files=3 tokens=19 blocks=3 dup_tokens=15 rate=7894 mean=500 median=500 p95=500 maxlen=5 files_hit=3
+OK ROLLBACK reverted=1 remaining=3 files=3
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK METRICS files=3 tokens=19 blocks=3 dup_tokens=16 rate=8421 mean=533 median=500 p95=600 maxlen=6 files_hit=3

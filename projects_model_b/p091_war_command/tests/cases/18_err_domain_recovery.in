@@ -1,0 +1,15 @@
+INIT supply=6 capacity=2
+DEPLOY id=g1 type=infantry power=10 upkeep=4 sector=north
+DEPLOY id=g1 type=infantry power=11 upkeep=1 sector=north
+DEPLOY id=g2 type=cavalry power=10 upkeep=3 sector=east
+DEPLOY id=g3 type=artillery power=10 upkeep=0 sector=south
+ORDER id=ghost action=march sector=east
+ORDER id=g1 action=assault target=ghost
+ORDER id=g1 action=assault target=g1
+ROLLBACK steps=99
+FRONT
+ORDER id=g1 action=disband
+ROLLBACK steps=1
+DEPLOY id=g2 type=cavalry power=15 upkeep=2 sector=west
+REPORT
+EXIT

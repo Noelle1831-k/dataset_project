@@ -1,0 +1,12 @@
+OK REGISTER file=f1 tokens=4
+OK REGISTER file=f2 tokens=5
+OK REGISTER file=f3 tokens=5
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK REPORT top=2 blocks=2 total=3
+BLOCK len=4 a=f1:1 b=f2:2 first=a
+BLOCK len=4 a=f1:1 b=f3:1 first=a
+OK REPORT top=10 blocks=3 total=3
+BLOCK len=4 a=f1:1 b=f2:2 first=a
+BLOCK len=4 a=f1:1 b=f3:1 first=a
+BLOCK len=4 a=f2:2 b=f3:1 first=a
+OK METRICS files=3 tokens=14 blocks=3 dup_tokens=12 rate=8571 mean=400 median=400 p95=400 maxlen=4 files_hit=3

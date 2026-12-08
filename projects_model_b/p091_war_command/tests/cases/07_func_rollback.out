@@ -1,0 +1,18 @@
+OK INIT supply=180 capacity=8 units=0 tick=0
+OK DEPLOY id=r1 type=infantry power=20 upkeep=3 sector=north supply_left=177 tick=1
+OK DEPLOY id=r2 type=cavalry power=30 upkeep=5 sector=east supply_left=172 tick=2
+OK DEPLOY id=r3 type=artillery power=40 upkeep=7 sector=south supply_left=165 tick=3
+OK ORDER id=r1 action=march sector=center status=marching tick=4
+OK ORDER id=r2 action=fortify status=fortified tick=5
+OK ORDER id=r3 action=disband removed=1 units=2 tick=6
+OK ROLLBACK steps=1 tick=5 units=3
+OK REPORT units=3 power_total=90 power_mean=30 power_median=30 power_p90=30 power_max=40 upkeep_total=15 supply_left=165 tick=5 garrison=1 marching=1 fortified=1 engaged=0
+OK ROLLBACK steps=2 tick=3 units=3
+UNIT id=r1 type=infantry power=20 upkeep=3 sector=north status=garrison
+UNIT id=r2 type=cavalry power=30 upkeep=5 sector=east status=garrison
+UNIT id=r3 type=artillery power=40 upkeep=7 sector=south status=garrison
+OK FRONT count=3
+OK ROLLBACK steps=1 tick=2 units=2
+OK ORDER id=r1 action=rally power=30 upkeep=5 supply_left=170 tick=3
+OK REPORT units=2 power_total=60 power_mean=30 power_median=30 power_p90=30 power_max=30 upkeep_total=10 supply_left=170 tick=3 garrison=2 marching=0 fortified=0 engaged=0
+BYE

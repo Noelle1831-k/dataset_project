@@ -1,0 +1,18 @@
+OK INIT a=BLUE b=RED tick=0
+OK REGISTER id=solo side=A role=cleric hp=1
+REPORT units=1 hp_total=1 hp_mean=1 hp_median=1 hp_p90=1 energy_mean=0
+RANK n=1 id=solo side=A role=cleric sort=hp value=1 hp=1 energy=0
+STATE tick=0 units=1 activeA=1 activeB=0 winner=A journal=0
+UNIT id=solo side=A role=cleric hp=1/1 energy=0 guard=0 status=ACTIVE
+OK REGISTER id=b1 side=B role=warrior hp=1
+OK REGISTER id=b2 side=B role=warrior hp=1
+REPORT units=3 hp_total=3 hp_mean=1 hp_median=1 hp_p90=1 energy_mean=0
+RANK n=1 id=b1 side=B role=warrior sort=spd value=1 hp=1 energy=0
+RANK n=2 id=b2 side=B role=warrior sort=spd value=1 hp=1 energy=0
+RANK n=3 id=solo side=A role=cleric sort=spd value=1 hp=1 energy=0
+OK ACT tick=1 actor=solo target=b1 skill=strike damage=1 heal=0 hp=0 status=DOWN winner=NONE
+STATE tick=1 units=3 activeA=1 activeB=1 winner=NONE journal=1
+UNIT id=b1 side=B role=warrior hp=0/1 energy=0 guard=0 status=DOWN
+UNIT id=b2 side=B role=warrior hp=1/1 energy=0 guard=0 status=ACTIVE
+UNIT id=solo side=A role=cleric hp=1/1 energy=20 guard=0 status=ACTIVE
+OK BYE

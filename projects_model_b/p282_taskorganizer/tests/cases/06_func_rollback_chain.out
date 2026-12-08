@@ -1,0 +1,11 @@
+OK REGISTER id=a score=798
+OK REGISTER id=b score=676
+OK UPDATE id=a score=318
+OK REMOVE id=b
+OK ROLLBACK steps=1 count=2
+REPORT count=2 pending=2 done=0 dur_total=20 avg_score=497 median_score=318 p90_score=318 earliest=a latest=b
+OK ROLLBACK steps=2 count=1
+REPORT count=1 pending=1 done=0 dur_total=10 avg_score=798 median_score=798 p90_score=798 earliest=a latest=a
+ERR RANGE
+REPORT count=1 pending=1 done=0 dur_total=10 avg_score=798 median_score=798 p90_score=798 earliest=a latest=a
+ERR RANGE

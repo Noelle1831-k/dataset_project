@@ -1,0 +1,19 @@
+OK REGISTER file=a tokens=5
+OK REGISTER file=b tokens=6
+OK REGISTER file=c tokens=6
+OK REGISTER file=d tokens=4
+OK SCAN files=4 pairs=6 blocks=3 truncated=0
+OK METRICS files=4 tokens=21 blocks=3 dup_tokens=15 rate=7142 mean=500 median=500 p95=500 maxlen=5 files_hit=3
+OK REMOVE file=d
+OK UPDATE file=a tokens=6
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK FILTER file=a minlen=5 blocks=2
+BLOCK len=6 a=a:1 b=b:1 first=p
+BLOCK len=5 a=a:1 b=c:2 first=p
+OK REPORT top=3 blocks=3 total=3
+BLOCK len=6 a=a:1 b=b:1 first=p
+BLOCK len=5 a=a:1 b=c:2 first=p
+BLOCK len=5 a=b:1 b=c:2 first=p
+OK ROLLBACK reverted=2 remaining=4 files=4
+OK SCAN files=4 pairs=6 blocks=3 truncated=0
+OK METRICS files=4 tokens=21 blocks=3 dup_tokens=15 rate=7142 mean=500 median=500 p95=500 maxlen=5 files_hit=3

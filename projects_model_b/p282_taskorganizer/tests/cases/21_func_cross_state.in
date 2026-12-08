@@ -1,0 +1,12 @@
+REGISTER id=k1 pri=2 start=0 dur=20
+REGISTER id=k2 pri=1 start=25 dur=20
+FILTER status=pending sort=score
+UPDATE id=k2 done=1
+ROLLBACK steps=1
+LEADERBOARD limit=2
+UPDATE id=k1 start=24
+REGISTER id=k3 pri=3 start=60 dur=10
+ROLLBACK steps=2
+REPORT
+FILTER sort=start
+EXIT

@@ -1,0 +1,14 @@
+REGISTER id=One car=GT86 power=150 control=55
+REGISTER id=Two car=GT86 power=250 control=65
+REGISTER id=Three car=SUPRA power=350 control=75
+RUN id=One points=120 combo=30 clean=1
+RUN id=Two points=220 combo=40 clean=0
+RUN id=Three points=320 combo=50 clean=1
+UPDATE id=Two field=control value=99
+RUN id=Two points=500 combo=100 clean=1
+REMOVE id=One
+LEADERBOARD top=2
+ROLLBACK n=2
+STATS
+LEADERBOARD car=GT86
+EXIT

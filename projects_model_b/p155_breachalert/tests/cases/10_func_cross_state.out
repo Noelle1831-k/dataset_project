@@ -1,0 +1,15 @@
+OK REGISTER id=X001 score=2050 status=OPEN alert=0
+OK REGISTER id=X002 score=4400 status=OPEN alert=1
+OK REGISTER id=X003 score=5450 status=OPEN alert=1
+OK UPDATE id=X001 score=2050 status=TRIAGED alert=0
+OK UPDATE id=X001 score=2050 status=RESOLVED alert=0
+OK REMOVE id=X001
+OK UPDATE id=X002 score=5500 status=OPEN alert=1
+OK UPDATE id=X003 score=5450 status=SUPPRESSED alert=1
+RESULT count=1
+ROW id=X002 asset=x2 category=NETWORK severity=5 confidence=10000 score=5500 status=OPEN alert=1
+REPORT total=2 open=1 triaged=0 resolved=0 suppressed=1 alerts=2
+SCORE mean=5475 median=5475 p90=5500 min=5450 max=5500
+BOARD count=2
+RANK pos=1 id=X002 score=5500 severity=5
+RANK pos=2 id=X003 score=5450 severity=5

@@ -1,0 +1,12 @@
+OK REGISTER file=f1 tokens=5
+OK REGISTER file=f2 tokens=5
+OK REGISTER file=f3 tokens=6
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK FILTER file=f2 minlen=4 blocks=2
+BLOCK len=4 a=f1:1 b=f2:2 first=core
+BLOCK len=4 a=f2:2 b=f3:1 first=core
+OK FILTER file=f1 minlen=5 blocks=1
+BLOCK len=5 a=f1:1 b=f3:1 first=core
+OK FILTER file=f3 minlen=3 blocks=2
+BLOCK len=5 a=f1:1 b=f3:1 first=core
+BLOCK len=4 a=f2:2 b=f3:1 first=core

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p072_drift_rivals",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two rivals, one run each, leaderboard and stats."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register-run-update-remove-rollback workflow."
+    },
+    {
+      "id": "03_func_register",
+      "tag": "functional",
+      "in_file": "cases/03_func_register.in",
+      "out_file": "cases/03_func_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "REGISTER validation, duplicate rejection, and recovery."
+    },
+    {
+      "id": "04_func_run",
+      "tag": "functional",
+      "in_file": "cases/04_func_run.in",
+      "out_file": "cases/04_func_run.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "RUN scoring branches, missing id, and clean flags."
+    },
+    {
+      "id": "05_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_update_remove.in",
+      "out_file": "cases/05_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "UPDATE fields, range checks, and removal."
+    },
+    {
+      "id": "06_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/06_func_rollback_chain.in",
+      "out_file": "cases/06_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Consecutive rollback snapshots and empty history."
+    },
+    {
+      "id": "07_func_leaderboard_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_leaderboard_sort.in",
+      "out_file": "cases/07_func_leaderboard_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tie-breaking by best then identifier."
+    },
+    {
+      "id": "08_func_filter_range",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_range.in",
+      "out_file": "cases/08_func_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Car and minimum-total leaderboard filters."
+    },
+    {
+      "id": "09_func_stats",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats.in",
+      "out_file": "cases/09_func_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty and even-sized metric distributions."
+    },
+    {
+      "id": "10_func_multi_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_multi_state.in",
+      "out_file": "cases/10_func_multi_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state with update, remove, and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty menus, and early EXIT."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum/maximum boundaries and invalid top values."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero scores and rejected negatives."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Identical totals, total ordering, and empty filter."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits later commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank continue paths and repeated guarded cycles."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, missing, duplicate, and unknown-option errors recover."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain and rollback failures followed by valid recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Thirty rivals with 600 deterministic mixed commands."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 3000,
+      "description": "Seven hundred interleaved churn and rollback commands."
+    }
+  ]
+}

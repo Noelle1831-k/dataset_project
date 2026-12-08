@@ -1,0 +1,59 @@
+OK INIT supply=500 capacity=10 units=0 tick=0
+OK DEPLOY id=k01 type=cavalry power=13 upkeep=2 sector=s1 supply_left=498 tick=1
+OK DEPLOY id=k02 type=artillery power=16 upkeep=3 sector=s2 supply_left=495 tick=2
+OK DEPLOY id=k03 type=infantry power=19 upkeep=4 sector=s3 supply_left=491 tick=3
+OK DEPLOY id=k04 type=cavalry power=22 upkeep=1 sector=s0 supply_left=490 tick=4
+OK DEPLOY id=k05 type=artillery power=25 upkeep=2 sector=s1 supply_left=488 tick=5
+OK DEPLOY id=k06 type=infantry power=28 upkeep=3 sector=s2 supply_left=485 tick=6
+OK DEPLOY id=k07 type=cavalry power=31 upkeep=4 sector=s3 supply_left=481 tick=7
+OK DEPLOY id=k08 type=artillery power=34 upkeep=1 sector=s0 supply_left=480 tick=8
+OK DEPLOY id=k09 type=infantry power=37 upkeep=2 sector=s1 supply_left=478 tick=9
+OK DEPLOY id=k10 type=cavalry power=40 upkeep=3 sector=s2 supply_left=475 tick=10
+OK ORDER id=k01 action=march sector=s0 status=marching tick=11
+UNIT id=k10 type=cavalry power=40 upkeep=3 sector=s2 status=garrison
+UNIT id=k09 type=infantry power=37 upkeep=2 sector=s1 status=garrison
+UNIT id=k08 type=artillery power=34 upkeep=1 sector=s0 status=garrison
+OK FRONT count=3
+OK ROLLBACK steps=1 tick=10 units=10
+OK ORDER id=k02 action=fortify status=fortified tick=11
+OK ORDER id=k03 action=rally power=29 upkeep=6 supply_left=473 tick=12
+OK ORDER id=k04 action=assault winner=k06 loser=k04 power=17 sector=s2 tick=13
+OK ORDER id=k05 action=march sector=s1 status=marching tick=14
+OK ORDER id=k06 action=fortify status=fortified tick=15
+UNIT id=k10 type=cavalry power=40 upkeep=3 sector=s2 status=garrison
+UNIT id=k09 type=infantry power=37 upkeep=2 sector=s1 status=garrison
+UNIT id=k08 type=artillery power=34 upkeep=1 sector=s0 status=garrison
+OK FRONT count=3
+OK ORDER id=k01 action=rally power=23 upkeep=4 supply_left=472 tick=16
+ERR NOT_FOUND
+OK ROLLBACK steps=1 tick=15 units=9
+OK ORDER id=k03 action=march sector=s2 status=marching tick=16
+ERR NOT_FOUND
+OK ORDER id=k05 action=rally power=35 upkeep=4 supply_left=472 tick=17
+UNIT id=k10 type=cavalry power=40 upkeep=3 sector=s2 status=garrison
+UNIT id=k09 type=infantry power=37 upkeep=2 sector=s1 status=garrison
+UNIT id=k05 type=artillery power=35 upkeep=4 sector=s1 status=garrison
+OK FRONT count=3
+OK ORDER id=k06 action=assault winner=k06 loser=k02 power=9 sector=s2 tick=18
+OK ORDER id=k01 action=march sector=s0 status=marching tick=19
+ERR NOT_FOUND
+OK ORDER id=k03 action=rally power=39 upkeep=8 supply_left=473 tick=20
+OK ROLLBACK steps=1 tick=19 units=8
+ERR NOT_FOUND
+UNIT id=k10 type=cavalry power=40 upkeep=3 sector=s2 status=garrison
+UNIT id=k09 type=infantry power=37 upkeep=2 sector=s1 status=garrison
+UNIT id=k05 type=artillery power=35 upkeep=4 sector=s1 status=garrison
+OK FRONT count=3
+OK ORDER id=k05 action=march sector=s1 status=marching tick=20
+OK ORDER id=k06 action=fortify status=fortified tick=21
+OK REPORT units=8 power_total=228 power_mean=28 power_median=32 power_p90=37 power_max=40 upkeep_total=25 supply_left=475 tick=21 garrison=4 marching=3 fortified=1 engaged=0
+UNIT id=k01 type=cavalry power=13 upkeep=2 sector=s0 status=marching
+UNIT id=k03 type=infantry power=29 upkeep=6 sector=s2 status=marching
+UNIT id=k05 type=artillery power=35 upkeep=4 sector=s1 status=marching
+UNIT id=k06 type=infantry power=9 upkeep=3 sector=s2 status=fortified
+UNIT id=k07 type=cavalry power=31 upkeep=4 sector=s3 status=garrison
+UNIT id=k08 type=artillery power=34 upkeep=1 sector=s0 status=garrison
+UNIT id=k09 type=infantry power=37 upkeep=2 sector=s1 status=garrison
+UNIT id=k10 type=cavalry power=40 upkeep=3 sector=s2 status=garrison
+OK FRONT count=8
+BYE

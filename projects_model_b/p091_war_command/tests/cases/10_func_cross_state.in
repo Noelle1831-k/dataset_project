@@ -1,0 +1,39 @@
+INIT supply=500 capacity=10
+DEPLOY id=k01 type=cavalry power=13 upkeep=2 sector=s1
+DEPLOY id=k02 type=artillery power=16 upkeep=3 sector=s2
+DEPLOY id=k03 type=infantry power=19 upkeep=4 sector=s3
+DEPLOY id=k04 type=cavalry power=22 upkeep=1 sector=s0
+DEPLOY id=k05 type=artillery power=25 upkeep=2 sector=s1
+DEPLOY id=k06 type=infantry power=28 upkeep=3 sector=s2
+DEPLOY id=k07 type=cavalry power=31 upkeep=4 sector=s3
+DEPLOY id=k08 type=artillery power=34 upkeep=1 sector=s0
+DEPLOY id=k09 type=infantry power=37 upkeep=2 sector=s1
+DEPLOY id=k10 type=cavalry power=40 upkeep=3 sector=s2
+ORDER id=k01 action=march sector=s0
+FRONT sort=power order=desc limit=3
+ROLLBACK steps=1
+ORDER id=k02 action=fortify
+ORDER id=k03 action=rally
+ORDER id=k04 action=assault target=k06
+ORDER id=k05 action=march sector=s1
+ORDER id=k06 action=fortify
+FRONT sort=power order=desc limit=3
+ORDER id=k01 action=rally
+ORDER id=k02 action=assault target=k04
+ROLLBACK steps=1
+ORDER id=k03 action=march sector=s2
+ORDER id=k04 action=fortify
+ORDER id=k05 action=rally
+FRONT sort=power order=desc limit=3
+ORDER id=k06 action=assault target=k02
+ORDER id=k01 action=march sector=s0
+ORDER id=k02 action=fortify
+ORDER id=k03 action=rally
+ROLLBACK steps=1
+ORDER id=k04 action=assault target=k06
+FRONT sort=power order=desc limit=3
+ORDER id=k05 action=march sector=s1
+ORDER id=k06 action=fortify
+REPORT
+FRONT sort=id
+EXIT

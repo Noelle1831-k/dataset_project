@@ -1,0 +1,703 @@
+REGISTER file=churn001 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn001 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+REMOVE file=churn001
+SCAN minlen=2
+REPORT top=3
+ROLLBACK n=1
+METRICS
+REGISTER file=churn002 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn002 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn002
+ROLLBACK n=2
+METRICS
+REGISTER file=churn003 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn003 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn003
+ROLLBACK n=1
+METRICS
+REGISTER file=churn004 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn004 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+REMOVE file=churn002
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn004
+ROLLBACK n=2
+METRICS
+REGISTER file=churn005 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn005 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn004
+ROLLBACK n=1
+METRICS
+REGISTER file=churn006 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn006 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn005
+ROLLBACK n=2
+METRICS
+REGISTER file=churn007 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn007 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+REMOVE file=churn004
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn006
+ROLLBACK n=1
+METRICS
+REGISTER file=churn008 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn008 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn006
+ROLLBACK n=2
+METRICS
+REGISTER file=churn009 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn009 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn007
+ROLLBACK n=1
+METRICS
+REGISTER file=churn010 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn010 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+REMOVE file=churn006
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn008
+ROLLBACK n=2
+METRICS
+REGISTER file=churn011 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn011 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn008
+ROLLBACK n=1
+METRICS
+REGISTER file=churn012 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn012 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn009
+ROLLBACK n=2
+METRICS
+REGISTER file=churn013 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+UPDATE file=churn013 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+REMOVE file=churn008
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn010
+ROLLBACK n=1
+METRICS
+REGISTER file=churn014 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+UPDATE file=churn014 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn010
+ROLLBACK n=2
+METRICS
+REGISTER file=churn015 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn015 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn011
+ROLLBACK n=1
+METRICS
+REGISTER file=churn016 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn016 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+REMOVE file=churn010
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn012
+ROLLBACK n=2
+METRICS
+REGISTER file=churn017 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn017 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn012
+ROLLBACK n=1
+METRICS
+REGISTER file=churn018 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn018 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn013
+ROLLBACK n=2
+METRICS
+REGISTER file=churn019 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn019 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+REMOVE file=churn012
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn014
+ROLLBACK n=1
+METRICS
+REGISTER file=churn020 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn020 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn014
+ROLLBACK n=2
+METRICS
+REGISTER file=churn021 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn021 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn015
+ROLLBACK n=1
+METRICS
+REGISTER file=churn022 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn022 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+REMOVE file=churn014
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn016
+ROLLBACK n=2
+METRICS
+REGISTER file=churn023 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn023 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn016
+ROLLBACK n=1
+METRICS
+REGISTER file=churn024 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn024 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn017
+ROLLBACK n=2
+METRICS
+REGISTER file=churn025 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn025 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+REMOVE file=churn016
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn018
+ROLLBACK n=1
+METRICS
+REGISTER file=churn026 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn026 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn018
+ROLLBACK n=2
+METRICS
+REGISTER file=churn027 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+UPDATE file=churn027 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn019
+ROLLBACK n=1
+METRICS
+REGISTER file=churn028 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+UPDATE file=churn028 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+REMOVE file=churn018
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn020
+ROLLBACK n=2
+METRICS
+REGISTER file=churn029 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn029 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn020
+ROLLBACK n=1
+METRICS
+REGISTER file=churn030 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn030 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn021
+ROLLBACK n=2
+METRICS
+REGISTER file=churn031 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn031 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+REMOVE file=churn020
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn022
+ROLLBACK n=1
+METRICS
+REGISTER file=churn032 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn032 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn022
+ROLLBACK n=2
+METRICS
+REGISTER file=churn033 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn033 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn023
+ROLLBACK n=1
+METRICS
+REGISTER file=churn034 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn034 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+REMOVE file=churn022
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn024
+ROLLBACK n=2
+METRICS
+REGISTER file=churn035 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn035 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn024
+ROLLBACK n=1
+METRICS
+REGISTER file=churn036 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn036 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn025
+ROLLBACK n=2
+METRICS
+REGISTER file=churn037 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn037 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+REMOVE file=churn024
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn026
+ROLLBACK n=1
+METRICS
+REGISTER file=churn038 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn038 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn026
+ROLLBACK n=2
+METRICS
+REGISTER file=churn039 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn039 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn027
+ROLLBACK n=1
+METRICS
+REGISTER file=churn040 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn040 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+REMOVE file=churn026
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn028
+ROLLBACK n=2
+METRICS
+REGISTER file=churn041 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+UPDATE file=churn041 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn028
+ROLLBACK n=1
+METRICS
+REGISTER file=churn042 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+UPDATE file=churn042 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn029
+ROLLBACK n=2
+METRICS
+REGISTER file=churn043 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn043 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+REMOVE file=churn028
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn030
+ROLLBACK n=1
+METRICS
+REGISTER file=churn044 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn044 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn030
+ROLLBACK n=2
+METRICS
+REGISTER file=churn045 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn045 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn031
+ROLLBACK n=1
+METRICS
+REGISTER file=churn046 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn046 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+REMOVE file=churn030
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn032
+ROLLBACK n=2
+METRICS
+REGISTER file=churn047 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn047 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn032
+ROLLBACK n=1
+METRICS
+REGISTER file=churn048 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn048 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn033
+ROLLBACK n=2
+METRICS
+REGISTER file=churn049 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn049 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+REMOVE file=churn032
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn034
+ROLLBACK n=1
+METRICS
+REGISTER file=churn050 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn050 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn034
+ROLLBACK n=2
+METRICS
+REGISTER file=churn051 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn051 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn035
+ROLLBACK n=1
+METRICS
+REGISTER file=churn052 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn052 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+REMOVE file=churn034
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn036
+ROLLBACK n=2
+METRICS
+REGISTER file=churn053 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn053 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn036
+ROLLBACK n=1
+METRICS
+REGISTER file=churn054 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn054 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn037
+ROLLBACK n=2
+METRICS
+REGISTER file=churn055 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+UPDATE file=churn055 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+REMOVE file=churn036
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn038
+ROLLBACK n=1
+METRICS
+REGISTER file=churn056 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+UPDATE file=churn056 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn038
+ROLLBACK n=2
+METRICS
+REGISTER file=churn057 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn057 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn039
+ROLLBACK n=1
+METRICS
+REGISTER file=churn058 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn058 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+REMOVE file=churn038
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn040
+ROLLBACK n=2
+METRICS
+REGISTER file=churn059 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn059 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn040
+ROLLBACK n=1
+METRICS
+REGISTER file=churn060 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn060 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn041
+ROLLBACK n=2
+METRICS
+REGISTER file=churn061 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn061 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+REMOVE file=churn040
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn042
+ROLLBACK n=1
+METRICS
+REGISTER file=churn062 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn062 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn042
+ROLLBACK n=2
+METRICS
+REGISTER file=churn063 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn063 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn043
+ROLLBACK n=1
+METRICS
+REGISTER file=churn064 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn064 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+REMOVE file=churn042
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn044
+ROLLBACK n=2
+METRICS
+REGISTER file=churn065 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn065 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn044
+ROLLBACK n=1
+METRICS
+REGISTER file=churn066 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn066 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn045
+ROLLBACK n=2
+METRICS
+REGISTER file=churn067 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn067 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+REMOVE file=churn044
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn046
+ROLLBACK n=1
+METRICS
+REGISTER file=churn068 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn068 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn046
+ROLLBACK n=2
+METRICS
+REGISTER file=churn069 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+UPDATE file=churn069 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn047
+ROLLBACK n=1
+METRICS
+REGISTER file=churn070 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+UPDATE file=churn070 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+REMOVE file=churn046
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn048
+ROLLBACK n=2
+METRICS
+REGISTER file=churn071 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn071 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn048
+ROLLBACK n=1
+METRICS
+REGISTER file=churn072 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn072 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn049
+ROLLBACK n=2
+METRICS
+REGISTER file=churn073 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn073 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+REMOVE file=churn048
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn050
+ROLLBACK n=1
+METRICS
+REGISTER file=churn074 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn074 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn050
+ROLLBACK n=2
+METRICS
+REGISTER file=churn075 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn075 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn051
+ROLLBACK n=1
+METRICS
+REGISTER file=churn076 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn076 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+REMOVE file=churn050
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn052
+ROLLBACK n=2
+METRICS
+REGISTER file=churn077 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn077 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn052
+ROLLBACK n=1
+METRICS
+REGISTER file=churn078 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn078 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn053
+ROLLBACK n=2
+METRICS
+REGISTER file=churn079 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn079 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+REMOVE file=churn052
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn054
+ROLLBACK n=1
+METRICS
+REGISTER file=churn080 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn080 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn054
+ROLLBACK n=2
+METRICS
+REGISTER file=churn081 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn081 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn055
+ROLLBACK n=1
+METRICS
+REGISTER file=churn082 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn082 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+REMOVE file=churn054
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn056
+ROLLBACK n=2
+METRICS
+REGISTER file=churn083 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+UPDATE file=churn083 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn056
+ROLLBACK n=1
+METRICS
+REGISTER file=churn084 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+UPDATE file=churn084 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn057
+ROLLBACK n=2
+METRICS
+REGISTER file=churn085 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+UPDATE file=churn085 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+REMOVE file=churn056
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn058
+ROLLBACK n=1
+METRICS
+REGISTER file=churn086 tokens=beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+UPDATE file=churn086 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn058
+ROLLBACK n=2
+METRICS
+REGISTER file=churn087 tokens=gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+UPDATE file=churn087 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn059
+ROLLBACK n=1
+METRICS
+REGISTER file=churn088 tokens=delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha
+UPDATE file=churn088 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+REMOVE file=churn058
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn060
+ROLLBACK n=2
+METRICS
+REGISTER file=churn089 tokens=omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta
+UPDATE file=churn089 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn060
+ROLLBACK n=1
+METRICS
+REGISTER file=churn090 tokens=kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma
+UPDATE file=churn090 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn061
+ROLLBACK n=2
+METRICS
+REGISTER file=churn091 tokens=sigma,theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta
+UPDATE file=churn091 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+REMOVE file=churn060
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn062
+ROLLBACK n=1
+METRICS
+REGISTER file=churn092 tokens=theta,lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega
+UPDATE file=churn092 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn062
+ROLLBACK n=2
+METRICS
+REGISTER file=churn093 tokens=lambda,zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa
+UPDATE file=churn093 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu
+SCAN minlen=2
+REPORT top=3
+FILTER file=churn063
+ROLLBACK n=1
+METRICS
+REGISTER file=churn094 tokens=zeta,mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma
+UPDATE file=churn094 tokens=rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu
+REMOVE file=churn062
+SCAN minlen=3
+REPORT top=3
+FILTER file=churn064
+ROLLBACK n=2
+METRICS
+REGISTER file=churn095 tokens=mu,nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta
+UPDATE file=churn095 tokens=tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho
+SCAN minlen=4
+REPORT top=3
+FILTER file=churn064
+ROLLBACK n=1
+METRICS
+REGISTER file=churn096 tokens=nu,rho,tau,alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda
+UPDATE file=churn096 tokens=alpha,beta,gamma,delta,omega,kappa,sigma,theta,lambda,zeta,mu,nu,rho,tau
+SCAN minlen=5
+REPORT top=3
+FILTER file=churn065
+ROLLBACK n=2
+METRICS

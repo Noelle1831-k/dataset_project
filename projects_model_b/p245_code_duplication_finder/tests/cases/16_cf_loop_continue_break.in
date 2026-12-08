@@ -1,0 +1,12 @@
+REPORT top=2
+
+REGISTER file=flow tokens=a,b,c,d
+  
+NONSENSE arg=1
+FILTER file=flow
+REGISTER file=flow2 tokens=a,b,c,d
+SCAN
+FILTER file=flow minlen=4
+REPORT top=1
+QUIT
+METRICS

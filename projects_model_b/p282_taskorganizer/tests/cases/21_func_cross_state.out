@@ -1,0 +1,16 @@
+OK REGISTER id=k1 score=676
+OK REGISTER id=k2 score=793
+RESULT count=2
+TASK id=k2 pri=1 start=25 dur=20 done=0 score=793
+TASK id=k1 pri=2 start=0 dur=20 done=0 score=676
+OK UPDATE id=k2 score=793
+OK ROLLBACK steps=1 count=2
+LEADERBOARD count=2
+RANK n=1 id=k2 score=793
+RANK n=2 id=k1 score=676
+ERR OVERLAP
+OK REGISTER id=k3 score=552
+OK ROLLBACK steps=2 count=1
+REPORT count=1 pending=1 done=0 dur_total=20 avg_score=676 median_score=676 p90_score=676 earliest=k1 latest=k1
+RESULT count=1
+TASK id=k1 pri=2 start=0 dur=20 done=0 score=676

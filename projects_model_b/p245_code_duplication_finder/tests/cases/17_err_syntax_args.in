@@ -1,0 +1,17 @@
+REGISTER file=x
+REGISTER file=y tokens=a,b,c
+REGISTER file=z tokens=A,B
+REGISTER file=-bad tokens=a,b
+REGISTER file=ok tokens=a,,b
+REGISTER file=ok extra=1 tokens=a,b
+REGISTER file=ok tokens=a,b
+UPDATE file=missing tokens=a
+REMOVE file=missing
+REGISTER File=ok tokens=a,b
+REGISTER file=ok tokens=a,b file=dup
+SCAN bogus=1
+FILTER file=ok minlen=abc
+REPORT top=xyz
+SCAN
+REPORT top=2
+METRICS

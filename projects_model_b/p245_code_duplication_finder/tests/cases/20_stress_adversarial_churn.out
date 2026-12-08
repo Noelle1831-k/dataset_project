@@ -1,0 +1,1962 @@
+OK REGISTER file=churn001 tokens=12
+OK UPDATE file=churn001 tokens=14
+OK REMOVE file=churn001
+OK SCAN files=0 pairs=0 blocks=0 truncated=0
+OK REPORT top=3 blocks=0 total=0
+OK ROLLBACK reverted=1 remaining=2 files=1
+ERR NO_SCAN
+OK REGISTER file=churn002 tokens=12
+OK UPDATE file=churn002 tokens=14
+OK SCAN files=2 pairs=1 blocks=1 truncated=0
+OK REPORT top=3 blocks=1 total=1
+BLOCK len=13 a=churn001:2 b=churn002:1 first=omega
+OK FILTER file=churn002 minlen=3 blocks=1
+BLOCK len=13 a=churn001:2 b=churn002:1 first=omega
+OK ROLLBACK reverted=2 remaining=2 files=1
+ERR NO_SCAN
+OK REGISTER file=churn003 tokens=12
+OK UPDATE file=churn003 tokens=14
+OK SCAN files=2 pairs=1 blocks=1 truncated=0
+OK REPORT top=3 blocks=1 total=1
+BLOCK len=12 a=churn001:3 b=churn003:1 first=kappa
+OK FILTER file=churn003 minlen=4 blocks=1
+BLOCK len=12 a=churn001:3 b=churn003:1 first=kappa
+OK ROLLBACK reverted=1 remaining=3 files=2
+ERR NO_SCAN
+OK REGISTER file=churn004 tokens=12
+OK UPDATE file=churn004 tokens=14
+ERR NOT_FOUND
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK REPORT top=3 blocks=3 total=3
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=11 a=churn001:4 b=churn004:1 first=sigma
+BLOCK len=8 a=churn003:5 b=churn004:1 first=sigma
+OK FILTER file=churn004 minlen=5 blocks=2
+BLOCK len=11 a=churn001:4 b=churn004:1 first=sigma
+BLOCK len=8 a=churn003:5 b=churn004:1 first=sigma
+OK ROLLBACK reverted=2 remaining=3 files=2
+ERR NO_SCAN
+OK REGISTER file=churn005 tokens=12
+OK UPDATE file=churn005 tokens=14
+OK SCAN files=3 pairs=3 blocks=5 truncated=0
+OK REPORT top=3 blocks=3 total=5
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=10 a=churn001:5 b=churn005:1 first=theta
+BLOCK len=7 a=churn003:6 b=churn005:1 first=theta
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=4 files=3
+ERR NO_SCAN
+OK REGISTER file=churn006 tokens=12
+OK UPDATE file=churn006 tokens=14
+OK SCAN files=4 pairs=6 blocks=9 truncated=0
+OK REPORT top=3 blocks=3 total=9
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=10 a=churn003:3 b=churn005:1 first=omega
+OK FILTER file=churn005 minlen=3 blocks=4
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=10 a=churn003:3 b=churn005:1 first=omega
+BLOCK len=8 a=churn005:5 b=churn006:1 first=lambda
+BLOCK len=4 a=churn005:1 b=churn006:11 first=omega
+OK ROLLBACK reverted=2 remaining=4 files=3
+ERR NO_SCAN
+OK REGISTER file=churn007 tokens=12
+OK UPDATE file=churn007 tokens=14
+ERR NOT_FOUND
+OK SCAN files=4 pairs=6 blocks=9 truncated=0
+OK REPORT top=3 blocks=3 total=9
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=10 a=churn003:3 b=churn005:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=5 files=4
+ERR NO_SCAN
+OK REGISTER file=churn008 tokens=12
+OK UPDATE file=churn008 tokens=14
+OK SCAN files=5 pairs=10 blocks=12 truncated=0
+OK REPORT top=3 blocks=3 total=12
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=11 a=churn001:4 b=churn007:1 first=sigma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=5 files=4
+ERR NO_SCAN
+OK REGISTER file=churn009 tokens=12
+OK UPDATE file=churn009 tokens=14
+OK SCAN files=5 pairs=10 blocks=15 truncated=0
+OK REPORT top=3 blocks=3 total=15
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=11 a=churn001:4 b=churn007:1 first=sigma
+OK FILTER file=churn007 minlen=2 blocks=6
+BLOCK len=11 a=churn001:4 b=churn007:1 first=sigma
+BLOCK len=10 a=churn005:3 b=churn007:1 first=sigma
+BLOCK len=8 a=churn003:5 b=churn007:1 first=sigma
+BLOCK len=7 a=churn007:6 b=churn009:1 first=nu
+BLOCK len=5 a=churn007:1 b=churn009:10 first=sigma
+BLOCK len=2 a=churn003:1 b=churn007:11 first=gamma
+OK ROLLBACK reverted=1 remaining=6 files=5
+ERR NO_SCAN
+OK REGISTER file=churn010 tokens=12
+OK UPDATE file=churn010 tokens=14
+ERR NOT_FOUND
+OK SCAN files=6 pairs=15 blocks=21 truncated=0
+OK REPORT top=3 blocks=3 total=21
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=11 a=churn001:4 b=churn007:1 first=sigma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=6 files=5
+ERR NO_SCAN
+OK REGISTER file=churn011 tokens=12
+OK UPDATE file=churn011 tokens=14
+OK SCAN files=6 pairs=15 blocks=19 truncated=0
+OK REPORT top=3 blocks=3 total=19
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+BLOCK len=11 a=churn001:4 b=churn007:1 first=sigma
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=7 files=6
+ERR NO_SCAN
+OK REGISTER file=churn012 tokens=12
+OK UPDATE file=churn012 tokens=14
+OK SCAN files=7 pairs=21 blocks=23 truncated=0
+OK REPORT top=3 blocks=3 total=23
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn012:3 first=gamma
+BLOCK len=11 a=churn001:1 b=churn003:2 first=delta
+OK FILTER file=churn009 minlen=5 blocks=7
+BLOCK len=10 a=churn007:3 b=churn009:1 first=lambda
+BLOCK len=10 a=churn009:3 b=churn011:1 first=mu
+BLOCK len=9 a=churn001:6 b=churn009:1 first=lambda
+BLOCK len=8 a=churn005:5 b=churn009:1 first=lambda
+BLOCK len=6 a=churn003:7 b=churn009:1 first=lambda
+BLOCK len=6 a=churn009:1 b=churn012:9 first=lambda
+BLOCK len=6 a=churn009:7 b=churn012:1 first=alpha
+OK ROLLBACK reverted=2 remaining=7 files=6
+ERR NO_SCAN
+OK REGISTER file=churn013 tokens=12
+OK UPDATE file=churn013 tokens=14
+ERR NOT_FOUND
+OK SCAN files=7 pairs=21 blocks=33 truncated=0
+OK REPORT top=3 blocks=3 total=33
+BLOCK len=12 a=churn001:1 b=churn013:3 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn013:2 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=8 files=7
+ERR NO_SCAN
+OK REGISTER file=churn014 tokens=12
+OK UPDATE file=churn014 tokens=14
+OK SCAN files=8 pairs=28 blocks=39 truncated=0
+OK REPORT top=3 blocks=3 total=39
+BLOCK len=13 a=churn001:1 b=churn014:2 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn014:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=8 files=7
+ERR NO_SCAN
+OK REGISTER file=churn015 tokens=12
+OK UPDATE file=churn015 tokens=14
+OK SCAN files=8 pairs=28 blocks=37 truncated=0
+OK REPORT top=3 blocks=3 total=37
+BLOCK len=14 a=churn001:1 b=churn015:1 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn005:1 b=churn015:2 first=omega
+OK FILTER file=churn011 minlen=4 blocks=11
+BLOCK len=10 a=churn009:3 b=churn011:1 first=mu
+BLOCK len=10 a=churn011:3 b=churn013:1 first=rho
+BLOCK len=8 a=churn007:5 b=churn011:1 first=mu
+BLOCK len=7 a=churn001:8 b=churn011:1 first=mu
+BLOCK len=7 a=churn011:1 b=churn015:8 first=mu
+BLOCK len=6 a=churn003:1 b=churn011:7 first=gamma
+BLOCK len=6 a=churn005:7 b=churn011:1 first=mu
+BLOCK len=5 a=churn001:1 b=churn011:8 first=delta
+BLOCK len=5 a=churn011:8 b=churn015:1 first=delta
+BLOCK len=4 a=churn003:9 b=churn011:1 first=mu
+BLOCK len=4 a=churn005:1 b=churn011:9 first=omega
+OK ROLLBACK reverted=1 remaining=9 files=8
+ERR NO_SCAN
+OK REGISTER file=churn016 tokens=12
+OK UPDATE file=churn016 tokens=14
+ERR NOT_FOUND
+OK SCAN files=9 pairs=36 blocks=39 truncated=0
+OK REPORT top=3 blocks=3 total=39
+BLOCK len=13 a=churn001:2 b=churn016:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn005:1 b=churn016:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=9 files=8
+ERR NO_SCAN
+OK REGISTER file=churn017 tokens=12
+OK UPDATE file=churn017 tokens=14
+OK SCAN files=9 pairs=36 blocks=59 truncated=0
+OK REPORT top=3 blocks=3 total=59
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:3 b=churn017:1 first=kappa
+BLOCK len=12 a=churn007:1 b=churn017:2 first=sigma
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=10 files=9
+ERR NO_SCAN
+OK REGISTER file=churn018 tokens=12
+OK UPDATE file=churn018 tokens=14
+OK SCAN files=10 pairs=45 blocks=63 truncated=0
+OK REPORT top=3 blocks=3 total=63
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+BLOCK len=12 a=churn007:1 b=churn018:1 first=sigma
+OK FILTER file=churn013 minlen=3 blocks=13
+BLOCK len=10 a=churn011:3 b=churn013:1 first=rho
+BLOCK len=10 a=churn013:3 b=churn015:1 first=alpha
+BLOCK len=8 a=churn003:1 b=churn013:5 first=gamma
+BLOCK len=8 a=churn009:5 b=churn013:1 first=rho
+BLOCK len=8 a=churn013:1 b=churn018:7 first=rho
+BLOCK len=8 a=churn013:5 b=churn017:1 first=gamma
+BLOCK len=7 a=churn001:1 b=churn013:6 first=delta
+BLOCK len=6 a=churn005:1 b=churn013:7 first=omega
+BLOCK len=6 a=churn007:7 b=churn013:1 first=rho
+BLOCK len=5 a=churn001:10 b=churn013:1 first=rho
+BLOCK len=4 a=churn005:9 b=churn013:1 first=rho
+BLOCK len=4 a=churn007:1 b=churn013:9 first=sigma
+BLOCK len=4 a=churn013:9 b=churn018:1 first=sigma
+OK ROLLBACK reverted=2 remaining=10 files=9
+ERR NO_SCAN
+OK REGISTER file=churn019 tokens=12
+OK UPDATE file=churn019 tokens=14
+ERR NOT_FOUND
+OK SCAN files=10 pairs=45 blocks=60 truncated=0
+OK REPORT top=3 blocks=3 total=60
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+BLOCK len=12 a=churn009:1 b=churn019:2 first=lambda
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=11 files=10
+ERR NO_SCAN
+OK REGISTER file=churn020 tokens=12
+OK UPDATE file=churn020 tokens=14
+OK SCAN files=11 pairs=55 blocks=60 truncated=0
+OK REPORT top=3 blocks=3 total=60
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=11 files=10
+ERR NO_SCAN
+OK REGISTER file=churn021 tokens=12
+OK UPDATE file=churn021 tokens=14
+OK SCAN files=11 pairs=55 blocks=88 truncated=0
+OK REPORT top=3 blocks=3 total=88
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+OK FILTER file=churn015 minlen=2 blocks=17
+BLOCK len=10 a=churn003:1 b=churn015:3 first=gamma
+BLOCK len=10 a=churn013:3 b=churn015:1 first=alpha
+BLOCK len=10 a=churn015:3 b=churn017:1 first=gamma
+BLOCK len=9 a=churn001:1 b=churn015:4 first=delta
+BLOCK len=9 a=churn015:1 b=churn021:6 first=alpha
+BLOCK len=8 a=churn005:1 b=churn015:5 first=omega
+BLOCK len=8 a=churn011:5 b=churn015:1 first=alpha
+BLOCK len=8 a=churn015:5 b=churn019:1 first=omega
+BLOCK len=6 a=churn007:1 b=churn015:7 first=sigma
+BLOCK len=6 a=churn009:7 b=churn015:1 first=alpha
+BLOCK len=4 a=churn007:9 b=churn015:1 first=alpha
+BLOCK len=4 a=churn009:1 b=churn015:9 first=lambda
+BLOCK len=3 a=churn001:12 b=churn015:1 first=alpha
+BLOCK len=3 a=churn015:10 b=churn021:1 first=zeta
+BLOCK len=2 a=churn005:11 b=churn015:1 first=alpha
+BLOCK len=2 a=churn011:1 b=churn015:11 first=mu
+BLOCK len=2 a=churn015:1 b=churn019:11 first=alpha
+OK ROLLBACK reverted=1 remaining=12 files=11
+ERR NO_SCAN
+OK REGISTER file=churn022 tokens=12
+OK UPDATE file=churn022 tokens=14
+ERR NOT_FOUND
+OK SCAN files=12 pairs=66 blocks=90 truncated=0
+OK REPORT top=3 blocks=3 total=90
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=12 files=11
+ERR NO_SCAN
+OK REGISTER file=churn023 tokens=12
+OK UPDATE file=churn023 tokens=14
+OK SCAN files=12 pairs=66 blocks=86 truncated=0
+OK REPORT top=3 blocks=3 total=86
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=13 files=12
+ERR NO_SCAN
+OK REGISTER file=churn024 tokens=12
+OK UPDATE file=churn024 tokens=14
+OK SCAN files=13 pairs=78 blocks=83 truncated=0
+OK REPORT top=3 blocks=3 total=83
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+OK FILTER file=churn017 minlen=5 blocks=12
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+BLOCK len=11 a=churn001:1 b=churn017:2 first=delta
+BLOCK len=10 a=churn005:1 b=churn017:3 first=omega
+BLOCK len=10 a=churn015:3 b=churn017:1 first=gamma
+BLOCK len=10 a=churn017:1 b=churn024:5 first=gamma
+BLOCK len=10 a=churn017:3 b=churn019:1 first=omega
+BLOCK len=8 a=churn007:1 b=churn017:5 first=sigma
+BLOCK len=8 a=churn013:5 b=churn017:1 first=gamma
+BLOCK len=8 a=churn017:5 b=churn021:1 first=sigma
+BLOCK len=6 a=churn009:1 b=churn017:7 first=lambda
+BLOCK len=6 a=churn011:7 b=churn017:1 first=gamma
+BLOCK len=6 a=churn017:7 b=churn023:1 first=lambda
+OK ROLLBACK reverted=2 remaining=13 files=12
+ERR NO_SCAN
+OK REGISTER file=churn025 tokens=12
+OK UPDATE file=churn025 tokens=14
+ERR NOT_FOUND
+OK SCAN files=13 pairs=78 blocks=124 truncated=0
+OK REPORT top=3 blocks=3 total=124
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=14 files=13
+ERR NO_SCAN
+OK REGISTER file=churn026 tokens=12
+OK UPDATE file=churn026 tokens=14
+OK SCAN files=14 pairs=91 blocks=124 truncated=0
+OK REPORT top=3 blocks=3 total=124
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=14 files=13
+ERR NO_SCAN
+OK REGISTER file=churn027 tokens=12
+OK UPDATE file=churn027 tokens=14
+OK SCAN files=14 pairs=91 blocks=118 truncated=0
+OK REPORT top=3 blocks=3 total=118
+BLOCK len=12 a=churn001:1 b=churn027:3 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+OK FILTER file=churn019 minlen=4 blocks=16
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn005:1 b=churn019:1 first=omega
+BLOCK len=11 a=churn019:1 b=churn027:4 first=omega
+BLOCK len=10 a=churn003:3 b=churn019:1 first=omega
+BLOCK len=10 a=churn007:1 b=churn019:3 first=sigma
+BLOCK len=10 a=churn017:3 b=churn019:1 first=omega
+BLOCK len=10 a=churn019:3 b=churn021:1 first=sigma
+BLOCK len=8 a=churn009:1 b=churn019:5 first=lambda
+BLOCK len=8 a=churn015:5 b=churn019:1 first=omega
+BLOCK len=8 a=churn019:5 b=churn023:1 first=lambda
+BLOCK len=6 a=churn011:1 b=churn019:7 first=mu
+BLOCK len=6 a=churn013:7 b=churn019:1 first=omega
+BLOCK len=6 a=churn019:7 b=churn025:1 first=mu
+BLOCK len=4 a=churn011:9 b=churn019:1 first=omega
+BLOCK len=4 a=churn013:1 b=churn019:9 first=rho
+BLOCK len=4 a=churn019:1 b=churn025:9 first=omega
+OK ROLLBACK reverted=1 remaining=15 files=14
+ERR NO_SCAN
+OK REGISTER file=churn028 tokens=12
+OK UPDATE file=churn028 tokens=14
+ERR NOT_FOUND
+OK SCAN files=15 pairs=105 blocks=111 truncated=0
+OK REPORT top=3 blocks=3 total=111
+BLOCK len=13 a=churn001:1 b=churn028:2 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=15 files=14
+ERR NO_SCAN
+OK REGISTER file=churn029 tokens=12
+OK UPDATE file=churn029 tokens=14
+OK SCAN files=15 pairs=105 blocks=167 truncated=0
+OK REPORT top=3 blocks=3 total=167
+BLOCK len=14 a=churn001:1 b=churn029:1 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=16 files=15
+ERR NO_SCAN
+OK REGISTER file=churn030 tokens=12
+OK UPDATE file=churn030 tokens=14
+OK SCAN files=16 pairs=120 blocks=162 truncated=0
+OK REPORT top=3 blocks=3 total=162
+BLOCK len=13 a=churn001:2 b=churn030:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+OK FILTER file=churn021 minlen=3 blocks=19
+BLOCK len=12 a=churn007:1 b=churn021:1 first=sigma
+BLOCK len=12 a=churn021:1 b=churn030:3 first=sigma
+BLOCK len=11 a=churn001:4 b=churn021:1 first=sigma
+BLOCK len=10 a=churn005:3 b=churn021:1 first=sigma
+BLOCK len=10 a=churn009:1 b=churn021:3 first=lambda
+BLOCK len=10 a=churn019:3 b=churn021:1 first=sigma
+BLOCK len=10 a=churn021:3 b=churn023:1 first=lambda
+BLOCK len=8 a=churn003:5 b=churn021:1 first=sigma
+BLOCK len=8 a=churn011:1 b=churn021:5 first=mu
+BLOCK len=8 a=churn017:5 b=churn021:1 first=sigma
+BLOCK len=8 a=churn021:5 b=churn025:1 first=mu
+BLOCK len=6 a=churn013:1 b=churn021:7 first=rho
+BLOCK len=6 a=churn015:7 b=churn021:1 first=sigma
+BLOCK len=6 a=churn021:1 b=churn029:7 first=sigma
+BLOCK len=6 a=churn021:7 b=churn027:1 first=rho
+BLOCK len=4 a=churn013:9 b=churn021:1 first=sigma
+BLOCK len=4 a=churn015:1 b=churn021:9 first=alpha
+BLOCK len=4 a=churn021:1 b=churn027:9 first=sigma
+BLOCK len=4 a=churn021:9 b=churn029:1 first=alpha
+OK ROLLBACK reverted=2 remaining=16 files=15
+ERR NO_SCAN
+OK REGISTER file=churn031 tokens=12
+OK UPDATE file=churn031 tokens=14
+ERR NOT_FOUND
+OK SCAN files=16 pairs=120 blocks=156 truncated=0
+OK REPORT top=3 blocks=3 total=156
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:3 b=churn031:1 first=kappa
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=17 files=16
+ERR NO_SCAN
+OK REGISTER file=churn032 tokens=12
+OK UPDATE file=churn032 tokens=14
+OK SCAN files=17 pairs=136 blocks=142 truncated=0
+OK REPORT top=3 blocks=3 total=142
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=17 files=16
+ERR NO_SCAN
+OK REGISTER file=churn033 tokens=12
+OK UPDATE file=churn033 tokens=14
+OK SCAN files=17 pairs=136 blocks=218 truncated=0
+OK REPORT top=3 blocks=3 total=218
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn003:1 b=churn017:1 first=gamma
+OK FILTER file=churn023 minlen=2 blocks=26
+BLOCK len=12 a=churn009:1 b=churn023:1 first=lambda
+BLOCK len=12 a=churn023:1 b=churn033:2 first=lambda
+BLOCK len=10 a=churn007:3 b=churn023:1 first=lambda
+BLOCK len=10 a=churn011:1 b=churn023:3 first=mu
+BLOCK len=10 a=churn021:3 b=churn023:1 first=lambda
+BLOCK len=10 a=churn023:3 b=churn025:1 first=mu
+BLOCK len=9 a=churn001:6 b=churn023:1 first=lambda
+BLOCK len=8 a=churn005:5 b=churn023:1 first=lambda
+BLOCK len=8 a=churn013:1 b=churn023:5 first=rho
+BLOCK len=8 a=churn019:5 b=churn023:1 first=lambda
+BLOCK len=8 a=churn023:5 b=churn027:1 first=rho
+BLOCK len=6 a=churn003:7 b=churn023:1 first=lambda
+BLOCK len=6 a=churn015:1 b=churn023:7 first=alpha
+BLOCK len=6 a=churn017:7 b=churn023:1 first=lambda
+BLOCK len=6 a=churn023:1 b=churn031:7 first=lambda
+BLOCK len=6 a=churn023:7 b=churn029:1 first=alpha
+BLOCK len=4 a=churn003:1 b=churn023:9 first=gamma
+BLOCK len=4 a=churn015:9 b=churn023:1 first=lambda
+BLOCK len=4 a=churn017:1 b=churn023:9 first=gamma
+BLOCK len=4 a=churn023:1 b=churn029:9 first=lambda
+BLOCK len=4 a=churn023:9 b=churn031:1 first=gamma
+BLOCK len=3 a=churn001:1 b=churn023:10 first=delta
+BLOCK len=2 a=churn005:1 b=churn023:11 first=omega
+BLOCK len=2 a=churn013:11 b=churn023:1 first=lambda
+BLOCK len=2 a=churn019:1 b=churn023:11 first=omega
+BLOCK len=2 a=churn023:1 b=churn027:11 first=lambda
+OK ROLLBACK reverted=1 remaining=18 files=17
+ERR NO_SCAN
+OK REGISTER file=churn034 tokens=12
+OK UPDATE file=churn034 tokens=14
+ERR NOT_FOUND
+OK SCAN files=18 pairs=153 blocks=206 truncated=0
+OK REPORT top=3 blocks=3 total=206
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=18 files=17
+ERR NO_SCAN
+OK REGISTER file=churn035 tokens=12
+OK UPDATE file=churn035 tokens=14
+OK SCAN files=18 pairs=153 blocks=200 truncated=0
+OK REPORT top=3 blocks=3 total=200
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=19 files=18
+ERR NO_SCAN
+OK REGISTER file=churn036 tokens=12
+OK UPDATE file=churn036 tokens=14
+OK SCAN files=19 pairs=171 blocks=179 truncated=0
+OK REPORT top=3 blocks=3 total=179
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn025 minlen=5 blocks=19
+BLOCK len=12 a=churn011:1 b=churn025:1 first=mu
+BLOCK len=12 a=churn025:1 b=churn036:1 first=mu
+BLOCK len=10 a=churn009:3 b=churn025:1 first=mu
+BLOCK len=10 a=churn013:1 b=churn025:3 first=rho
+BLOCK len=10 a=churn023:3 b=churn025:1 first=mu
+BLOCK len=10 a=churn025:3 b=churn027:1 first=rho
+BLOCK len=8 a=churn007:5 b=churn025:1 first=mu
+BLOCK len=8 a=churn015:1 b=churn025:5 first=alpha
+BLOCK len=8 a=churn021:5 b=churn025:1 first=mu
+BLOCK len=8 a=churn025:1 b=churn035:5 first=mu
+BLOCK len=8 a=churn025:5 b=churn029:1 first=alpha
+BLOCK len=7 a=churn001:8 b=churn025:1 first=mu
+BLOCK len=6 a=churn003:1 b=churn025:7 first=gamma
+BLOCK len=6 a=churn005:7 b=churn025:1 first=mu
+BLOCK len=6 a=churn017:1 b=churn025:7 first=gamma
+BLOCK len=6 a=churn019:7 b=churn025:1 first=mu
+BLOCK len=6 a=churn025:1 b=churn033:7 first=mu
+BLOCK len=6 a=churn025:7 b=churn031:1 first=gamma
+BLOCK len=5 a=churn001:1 b=churn025:8 first=delta
+OK ROLLBACK reverted=2 remaining=19 files=18
+ERR NO_SCAN
+OK REGISTER file=churn037 tokens=12
+OK UPDATE file=churn037 tokens=14
+ERR NOT_FOUND
+OK SCAN files=19 pairs=171 blocks=272 truncated=0
+OK REPORT top=3 blocks=3 total=272
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=20 files=19
+ERR NO_SCAN
+OK REGISTER file=churn038 tokens=12
+OK UPDATE file=churn038 tokens=14
+OK SCAN files=20 pairs=190 blocks=254 truncated=0
+OK REPORT top=3 blocks=3 total=254
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=20 files=19
+ERR NO_SCAN
+OK REGISTER file=churn039 tokens=12
+OK UPDATE file=churn039 tokens=14
+OK SCAN files=20 pairs=190 blocks=246 truncated=0
+OK REPORT top=3 blocks=3 total=246
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn027 minlen=4 blocks=26
+BLOCK len=12 a=churn013:1 b=churn027:1 first=rho
+BLOCK len=11 a=churn027:2 b=churn039:1 first=tau
+BLOCK len=10 a=churn011:3 b=churn027:1 first=rho
+BLOCK len=10 a=churn015:1 b=churn027:3 first=alpha
+BLOCK len=10 a=churn025:3 b=churn027:1 first=rho
+BLOCK len=10 a=churn027:3 b=churn029:1 first=alpha
+BLOCK len=8 a=churn003:1 b=churn027:5 first=gamma
+BLOCK len=8 a=churn009:5 b=churn027:1 first=rho
+BLOCK len=8 a=churn017:1 b=churn027:5 first=gamma
+BLOCK len=8 a=churn023:5 b=churn027:1 first=rho
+BLOCK len=8 a=churn027:1 b=churn037:5 first=rho
+BLOCK len=8 a=churn027:5 b=churn031:1 first=gamma
+BLOCK len=7 a=churn001:1 b=churn027:6 first=delta
+BLOCK len=6 a=churn005:1 b=churn027:7 first=omega
+BLOCK len=6 a=churn007:7 b=churn027:1 first=rho
+BLOCK len=6 a=churn019:1 b=churn027:7 first=omega
+BLOCK len=6 a=churn021:7 b=churn027:1 first=rho
+BLOCK len=6 a=churn027:1 b=churn035:7 first=rho
+BLOCK len=6 a=churn027:7 b=churn033:1 first=omega
+BLOCK len=5 a=churn001:10 b=churn027:1 first=rho
+BLOCK len=4 a=churn005:9 b=churn027:1 first=rho
+BLOCK len=4 a=churn007:1 b=churn027:9 first=sigma
+BLOCK len=4 a=churn019:9 b=churn027:1 first=rho
+BLOCK len=4 a=churn021:1 b=churn027:9 first=sigma
+BLOCK len=4 a=churn027:1 b=churn033:9 first=rho
+BLOCK len=4 a=churn027:9 b=churn035:1 first=sigma
+OK ROLLBACK reverted=1 remaining=21 files=20
+ERR NO_SCAN
+OK REGISTER file=churn040 tokens=12
+OK UPDATE file=churn040 tokens=14
+ERR NOT_FOUND
+OK SCAN files=21 pairs=210 blocks=218 truncated=0
+OK REPORT top=3 blocks=3 total=218
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=21 files=20
+ERR NO_SCAN
+OK REGISTER file=churn041 tokens=12
+OK UPDATE file=churn041 tokens=14
+OK SCAN files=21 pairs=210 blocks=334 truncated=0
+OK REPORT top=3 blocks=3 total=334
+BLOCK len=12 a=churn001:1 b=churn041:3 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=22 files=21
+ERR NO_SCAN
+OK REGISTER file=churn042 tokens=12
+OK UPDATE file=churn042 tokens=14
+OK SCAN files=22 pairs=231 blocks=308 truncated=0
+OK REPORT top=3 blocks=3 total=308
+BLOCK len=13 a=churn001:1 b=churn042:2 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+OK FILTER file=churn029 minlen=3 blocks=28
+BLOCK len=12 a=churn015:1 b=churn029:1 first=alpha
+BLOCK len=10 a=churn003:1 b=churn029:3 first=gamma
+BLOCK len=10 a=churn013:3 b=churn029:1 first=alpha
+BLOCK len=10 a=churn017:1 b=churn029:3 first=gamma
+BLOCK len=10 a=churn027:3 b=churn029:1 first=alpha
+BLOCK len=10 a=churn029:1 b=churn041:3 first=alpha
+BLOCK len=10 a=churn029:3 b=churn031:1 first=gamma
+BLOCK len=10 a=churn029:3 b=churn042:1 first=gamma
+BLOCK len=9 a=churn001:1 b=churn029:4 first=delta
+BLOCK len=8 a=churn005:1 b=churn029:5 first=omega
+BLOCK len=8 a=churn011:5 b=churn029:1 first=alpha
+BLOCK len=8 a=churn019:1 b=churn029:5 first=omega
+BLOCK len=8 a=churn025:5 b=churn029:1 first=alpha
+BLOCK len=8 a=churn029:1 b=churn039:5 first=alpha
+BLOCK len=8 a=churn029:5 b=churn033:1 first=omega
+BLOCK len=6 a=churn007:1 b=churn029:7 first=sigma
+BLOCK len=6 a=churn009:7 b=churn029:1 first=alpha
+BLOCK len=6 a=churn021:1 b=churn029:7 first=sigma
+BLOCK len=6 a=churn023:7 b=churn029:1 first=alpha
+BLOCK len=6 a=churn029:1 b=churn037:7 first=alpha
+BLOCK len=6 a=churn029:7 b=churn035:1 first=sigma
+BLOCK len=4 a=churn007:9 b=churn029:1 first=alpha
+BLOCK len=4 a=churn009:1 b=churn029:9 first=lambda
+BLOCK len=4 a=churn021:9 b=churn029:1 first=alpha
+BLOCK len=4 a=churn023:1 b=churn029:9 first=lambda
+BLOCK len=4 a=churn029:1 b=churn035:9 first=alpha
+BLOCK len=4 a=churn029:9 b=churn037:1 first=lambda
+BLOCK len=3 a=churn001:12 b=churn029:1 first=alpha
+OK ROLLBACK reverted=2 remaining=22 files=21
+ERR NO_SCAN
+OK REGISTER file=churn043 tokens=12
+OK UPDATE file=churn043 tokens=14
+ERR NOT_FOUND
+OK SCAN files=22 pairs=231 blocks=300 truncated=0
+OK REPORT top=3 blocks=3 total=300
+BLOCK len=14 a=churn001:1 b=churn043:1 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=23 files=22
+ERR NO_SCAN
+OK REGISTER file=churn044 tokens=12
+OK UPDATE file=churn044 tokens=14
+OK SCAN files=23 pairs=253 blocks=262 truncated=0
+OK REPORT top=3 blocks=3 total=262
+BLOCK len=13 a=churn001:2 b=churn044:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=23 files=22
+ERR NO_SCAN
+OK REGISTER file=churn045 tokens=12
+OK UPDATE file=churn045 tokens=14
+OK SCAN files=23 pairs=253 blocks=404 truncated=0
+OK REPORT top=3 blocks=3 total=404
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn031 minlen=2 blocks=35
+BLOCK len=12 a=churn003:1 b=churn031:1 first=gamma
+BLOCK len=12 a=churn017:1 b=churn031:1 first=gamma
+BLOCK len=11 a=churn001:1 b=churn031:2 first=delta
+BLOCK len=10 a=churn005:1 b=churn031:3 first=omega
+BLOCK len=10 a=churn015:3 b=churn031:1 first=gamma
+BLOCK len=10 a=churn019:1 b=churn031:3 first=omega
+BLOCK len=10 a=churn029:3 b=churn031:1 first=gamma
+BLOCK len=10 a=churn031:1 b=churn043:3 first=gamma
+BLOCK len=10 a=churn031:3 b=churn033:1 first=omega
+BLOCK len=9 a=churn031:4 b=churn045:1 first=kappa
+BLOCK len=8 a=churn007:1 b=churn031:5 first=sigma
+BLOCK len=8 a=churn013:5 b=churn031:1 first=gamma
+BLOCK len=8 a=churn021:1 b=churn031:5 first=sigma
+BLOCK len=8 a=churn027:5 b=churn031:1 first=gamma
+BLOCK len=8 a=churn031:1 b=churn041:5 first=gamma
+BLOCK len=8 a=churn031:5 b=churn035:1 first=sigma
+BLOCK len=6 a=churn009:1 b=churn031:7 first=lambda
+BLOCK len=6 a=churn011:7 b=churn031:1 first=gamma
+BLOCK len=6 a=churn023:1 b=churn031:7 first=lambda
+BLOCK len=6 a=churn025:7 b=churn031:1 first=gamma
+BLOCK len=6 a=churn031:1 b=churn039:7 first=gamma
+BLOCK len=6 a=churn031:7 b=churn037:1 first=lambda
+BLOCK len=4 a=churn009:9 b=churn031:1 first=gamma
+BLOCK len=4 a=churn011:1 b=churn031:9 first=mu
+BLOCK len=4 a=churn023:9 b=churn031:1 first=gamma
+BLOCK len=4 a=churn025:1 b=churn031:9 first=mu
+BLOCK len=4 a=churn031:1 b=churn037:9 first=gamma
+BLOCK len=4 a=churn031:9 b=churn039:1 first=mu
+BLOCK len=3 a=churn031:1 b=churn045:12 first=gamma
+BLOCK len=2 a=churn007:11 b=churn031:1 first=gamma
+BLOCK len=2 a=churn013:1 b=churn031:11 first=rho
+BLOCK len=2 a=churn021:11 b=churn031:1 first=gamma
+BLOCK len=2 a=churn027:1 b=churn031:11 first=rho
+BLOCK len=2 a=churn031:1 b=churn035:11 first=gamma
+BLOCK len=2 a=churn031:11 b=churn041:1 first=rho
+OK ROLLBACK reverted=1 remaining=24 files=23
+ERR NO_SCAN
+OK REGISTER file=churn046 tokens=12
+OK UPDATE file=churn046 tokens=14
+ERR NOT_FOUND
+OK SCAN files=24 pairs=276 blocks=368 truncated=0
+OK REPORT top=3 blocks=3 total=368
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=24 files=23
+ERR NO_SCAN
+OK REGISTER file=churn047 tokens=12
+OK UPDATE file=churn047 tokens=14
+OK SCAN files=24 pairs=276 blocks=359 truncated=0
+OK REPORT top=3 blocks=3 total=359
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=25 files=24
+ERR NO_SCAN
+OK REGISTER file=churn048 tokens=12
+OK UPDATE file=churn048 tokens=14
+OK SCAN files=25 pairs=300 blocks=311 truncated=0
+OK REPORT top=3 blocks=3 total=311
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn033 minlen=5 blocks=24
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+BLOCK len=12 a=churn005:1 b=churn033:1 first=omega
+BLOCK len=12 a=churn019:1 b=churn033:1 first=omega
+BLOCK len=12 a=churn033:1 b=churn047:1 first=omega
+BLOCK len=10 a=churn003:3 b=churn033:1 first=omega
+BLOCK len=10 a=churn007:1 b=churn033:3 first=sigma
+BLOCK len=10 a=churn017:3 b=churn033:1 first=omega
+BLOCK len=10 a=churn021:1 b=churn033:3 first=sigma
+BLOCK len=10 a=churn031:3 b=churn033:1 first=omega
+BLOCK len=10 a=churn033:1 b=churn045:3 first=omega
+BLOCK len=10 a=churn033:3 b=churn035:1 first=sigma
+BLOCK len=8 a=churn009:1 b=churn033:5 first=lambda
+BLOCK len=8 a=churn015:5 b=churn033:1 first=omega
+BLOCK len=8 a=churn023:1 b=churn033:5 first=lambda
+BLOCK len=8 a=churn029:5 b=churn033:1 first=omega
+BLOCK len=8 a=churn033:1 b=churn043:5 first=omega
+BLOCK len=8 a=churn033:5 b=churn037:1 first=lambda
+BLOCK len=8 a=churn033:5 b=churn048:1 first=lambda
+BLOCK len=6 a=churn011:1 b=churn033:7 first=mu
+BLOCK len=6 a=churn013:7 b=churn033:1 first=omega
+BLOCK len=6 a=churn025:1 b=churn033:7 first=mu
+BLOCK len=6 a=churn027:7 b=churn033:1 first=omega
+BLOCK len=6 a=churn033:1 b=churn041:7 first=omega
+BLOCK len=6 a=churn033:7 b=churn039:1 first=mu
+OK ROLLBACK reverted=2 remaining=25 files=24
+ERR NO_SCAN
+OK REGISTER file=churn049 tokens=12
+OK UPDATE file=churn049 tokens=14
+ERR NOT_FOUND
+OK SCAN files=25 pairs=300 blocks=477 truncated=0
+OK REPORT top=3 blocks=3 total=477
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=26 files=25
+ERR NO_SCAN
+OK REGISTER file=churn050 tokens=12
+OK UPDATE file=churn050 tokens=14
+OK SCAN files=26 pairs=325 blocks=431 truncated=0
+OK REPORT top=3 blocks=3 total=431
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=26 files=25
+ERR NO_SCAN
+OK REGISTER file=churn051 tokens=12
+OK UPDATE file=churn051 tokens=14
+OK SCAN files=26 pairs=325 blocks=421 truncated=0
+OK REPORT top=3 blocks=3 total=421
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn035 minlen=4 blocks=32
+BLOCK len=12 a=churn007:1 b=churn035:1 first=sigma
+BLOCK len=12 a=churn021:1 b=churn035:1 first=sigma
+BLOCK len=12 a=churn035:1 b=churn049:1 first=sigma
+BLOCK len=11 a=churn001:4 b=churn035:1 first=sigma
+BLOCK len=10 a=churn005:3 b=churn035:1 first=sigma
+BLOCK len=10 a=churn009:1 b=churn035:3 first=lambda
+BLOCK len=10 a=churn019:3 b=churn035:1 first=sigma
+BLOCK len=10 a=churn023:1 b=churn035:3 first=lambda
+BLOCK len=10 a=churn033:3 b=churn035:1 first=sigma
+BLOCK len=10 a=churn035:1 b=churn047:3 first=sigma
+BLOCK len=10 a=churn035:3 b=churn037:1 first=lambda
+BLOCK len=8 a=churn003:5 b=churn035:1 first=sigma
+BLOCK len=8 a=churn011:1 b=churn035:5 first=mu
+BLOCK len=8 a=churn017:5 b=churn035:1 first=sigma
+BLOCK len=8 a=churn025:1 b=churn035:5 first=mu
+BLOCK len=8 a=churn031:5 b=churn035:1 first=sigma
+BLOCK len=8 a=churn035:1 b=churn045:5 first=sigma
+BLOCK len=8 a=churn035:5 b=churn039:1 first=mu
+BLOCK len=7 a=churn035:6 b=churn051:1 first=nu
+BLOCK len=6 a=churn013:1 b=churn035:7 first=rho
+BLOCK len=6 a=churn015:7 b=churn035:1 first=sigma
+BLOCK len=6 a=churn027:1 b=churn035:7 first=rho
+BLOCK len=6 a=churn029:7 b=churn035:1 first=sigma
+BLOCK len=6 a=churn035:1 b=churn043:7 first=sigma
+BLOCK len=6 a=churn035:7 b=churn041:1 first=rho
+BLOCK len=5 a=churn035:1 b=churn051:10 first=sigma
+BLOCK len=4 a=churn013:9 b=churn035:1 first=sigma
+BLOCK len=4 a=churn015:1 b=churn035:9 first=alpha
+BLOCK len=4 a=churn027:9 b=churn035:1 first=sigma
+BLOCK len=4 a=churn029:1 b=churn035:9 first=alpha
+BLOCK len=4 a=churn035:1 b=churn041:9 first=sigma
+BLOCK len=4 a=churn035:9 b=churn043:1 first=alpha
+OK ROLLBACK reverted=1 remaining=27 files=26
+ERR NO_SCAN
+OK REGISTER file=churn052 tokens=12
+OK UPDATE file=churn052 tokens=14
+ERR NOT_FOUND
+OK SCAN files=27 pairs=351 blocks=362 truncated=0
+OK REPORT top=3 blocks=3 total=362
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=27 files=26
+ERR NO_SCAN
+OK REGISTER file=churn053 tokens=12
+OK UPDATE file=churn053 tokens=14
+OK SCAN files=27 pairs=351 blocks=557 truncated=0
+OK REPORT top=3 blocks=3 total=557
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=28 files=27
+ERR NO_SCAN
+OK REGISTER file=churn054 tokens=12
+OK UPDATE file=churn054 tokens=14
+OK SCAN files=28 pairs=378 blocks=501 truncated=0
+OK REPORT top=3 blocks=3 total=501
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn037 minlen=3 blocks=36
+BLOCK len=12 a=churn009:1 b=churn037:1 first=lambda
+BLOCK len=12 a=churn023:1 b=churn037:1 first=lambda
+BLOCK len=12 a=churn037:1 b=churn051:1 first=lambda
+BLOCK len=10 a=churn007:3 b=churn037:1 first=lambda
+BLOCK len=10 a=churn011:1 b=churn037:3 first=mu
+BLOCK len=10 a=churn021:3 b=churn037:1 first=lambda
+BLOCK len=10 a=churn025:1 b=churn037:3 first=mu
+BLOCK len=10 a=churn035:3 b=churn037:1 first=lambda
+BLOCK len=10 a=churn037:1 b=churn049:3 first=lambda
+BLOCK len=10 a=churn037:3 b=churn039:1 first=mu
+BLOCK len=10 a=churn037:3 b=churn053:1 first=mu
+BLOCK len=9 a=churn001:6 b=churn037:1 first=lambda
+BLOCK len=8 a=churn005:5 b=churn037:1 first=lambda
+BLOCK len=8 a=churn013:1 b=churn037:5 first=rho
+BLOCK len=8 a=churn019:5 b=churn037:1 first=lambda
+BLOCK len=8 a=churn027:1 b=churn037:5 first=rho
+BLOCK len=8 a=churn033:5 b=churn037:1 first=lambda
+BLOCK len=8 a=churn037:1 b=churn047:5 first=lambda
+BLOCK len=8 a=churn037:5 b=churn041:1 first=rho
+BLOCK len=6 a=churn003:7 b=churn037:1 first=lambda
+BLOCK len=6 a=churn015:1 b=churn037:7 first=alpha
+BLOCK len=6 a=churn017:7 b=churn037:1 first=lambda
+BLOCK len=6 a=churn029:1 b=churn037:7 first=alpha
+BLOCK len=6 a=churn031:7 b=churn037:1 first=lambda
+BLOCK len=6 a=churn037:1 b=churn045:7 first=lambda
+BLOCK len=6 a=churn037:1 b=churn054:9 first=lambda
+BLOCK len=6 a=churn037:7 b=churn043:1 first=alpha
+BLOCK len=6 a=churn037:7 b=churn054:1 first=alpha
+BLOCK len=4 a=churn003:1 b=churn037:9 first=gamma
+BLOCK len=4 a=churn015:9 b=churn037:1 first=lambda
+BLOCK len=4 a=churn017:1 b=churn037:9 first=gamma
+BLOCK len=4 a=churn029:9 b=churn037:1 first=lambda
+BLOCK len=4 a=churn031:1 b=churn037:9 first=gamma
+BLOCK len=4 a=churn037:1 b=churn043:9 first=lambda
+BLOCK len=4 a=churn037:9 b=churn045:1 first=gamma
+BLOCK len=3 a=churn001:1 b=churn037:10 first=delta
+OK ROLLBACK reverted=2 remaining=28 files=27
+ERR NO_SCAN
+OK REGISTER file=churn055 tokens=12
+OK UPDATE file=churn055 tokens=14
+ERR NOT_FOUND
+OK SCAN files=28 pairs=378 blocks=489 truncated=0
+OK REPORT top=3 blocks=3 total=489
+BLOCK len=12 a=churn001:1 b=churn055:3 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=29 files=28
+ERR NO_SCAN
+OK REGISTER file=churn056 tokens=12
+OK UPDATE file=churn056 tokens=14
+OK SCAN files=29 pairs=406 blocks=418 truncated=0
+OK REPORT top=3 blocks=3 total=418
+BLOCK len=13 a=churn001:1 b=churn056:2 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=29 files=28
+ERR NO_SCAN
+OK REGISTER file=churn057 tokens=12
+OK UPDATE file=churn057 tokens=14
+OK SCAN files=29 pairs=406 blocks=644 truncated=0
+OK REPORT top=3 blocks=3 total=644
+BLOCK len=14 a=churn001:1 b=churn057:1 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+OK FILTER file=churn039 minlen=2 blocks=45
+BLOCK len=12 a=churn011:1 b=churn039:1 first=mu
+BLOCK len=12 a=churn025:1 b=churn039:1 first=mu
+BLOCK len=12 a=churn039:1 b=churn053:1 first=mu
+BLOCK len=10 a=churn009:3 b=churn039:1 first=mu
+BLOCK len=10 a=churn013:1 b=churn039:3 first=rho
+BLOCK len=10 a=churn023:3 b=churn039:1 first=mu
+BLOCK len=10 a=churn027:1 b=churn039:3 first=rho
+BLOCK len=10 a=churn037:3 b=churn039:1 first=mu
+BLOCK len=10 a=churn039:1 b=churn051:3 first=mu
+BLOCK len=10 a=churn039:3 b=churn041:1 first=rho
+BLOCK len=10 a=churn039:3 b=churn055:1 first=rho
+BLOCK len=8 a=churn007:5 b=churn039:1 first=mu
+BLOCK len=8 a=churn015:1 b=churn039:5 first=alpha
+BLOCK len=8 a=churn021:5 b=churn039:1 first=mu
+BLOCK len=8 a=churn029:1 b=churn039:5 first=alpha
+BLOCK len=8 a=churn035:5 b=churn039:1 first=mu
+BLOCK len=8 a=churn039:1 b=churn049:5 first=mu
+BLOCK len=8 a=churn039:5 b=churn043:1 first=alpha
+BLOCK len=7 a=churn001:8 b=churn039:1 first=mu
+BLOCK len=7 a=churn039:1 b=churn057:8 first=mu
+BLOCK len=6 a=churn003:1 b=churn039:7 first=gamma
+BLOCK len=6 a=churn005:7 b=churn039:1 first=mu
+BLOCK len=6 a=churn017:1 b=churn039:7 first=gamma
+BLOCK len=6 a=churn019:7 b=churn039:1 first=mu
+BLOCK len=6 a=churn031:1 b=churn039:7 first=gamma
+BLOCK len=6 a=churn033:7 b=churn039:1 first=mu
+BLOCK len=6 a=churn039:1 b=churn047:7 first=mu
+BLOCK len=6 a=churn039:7 b=churn045:1 first=gamma
+BLOCK len=5 a=churn001:1 b=churn039:8 first=delta
+BLOCK len=5 a=churn039:8 b=churn057:1 first=delta
+BLOCK len=4 a=churn003:9 b=churn039:1 first=mu
+BLOCK len=4 a=churn005:1 b=churn039:9 first=omega
+BLOCK len=4 a=churn017:9 b=churn039:1 first=mu
+BLOCK len=4 a=churn019:1 b=churn039:9 first=omega
+BLOCK len=4 a=churn031:9 b=churn039:1 first=mu
+BLOCK len=4 a=churn033:1 b=churn039:9 first=omega
+BLOCK len=4 a=churn039:1 b=churn045:9 first=mu
+BLOCK len=4 a=churn039:9 b=churn047:1 first=omega
+BLOCK len=2 a=churn007:1 b=churn039:11 first=sigma
+BLOCK len=2 a=churn015:11 b=churn039:1 first=mu
+BLOCK len=2 a=churn021:1 b=churn039:11 first=sigma
+BLOCK len=2 a=churn029:11 b=churn039:1 first=mu
+BLOCK len=2 a=churn035:1 b=churn039:11 first=sigma
+BLOCK len=2 a=churn039:1 b=churn043:11 first=mu
+BLOCK len=2 a=churn039:11 b=churn049:1 first=sigma
+OK ROLLBACK reverted=1 remaining=30 files=29
+ERR NO_SCAN
+OK REGISTER file=churn058 tokens=12
+OK UPDATE file=churn058 tokens=14
+ERR NOT_FOUND
+OK SCAN files=30 pairs=435 blocks=575 truncated=0
+OK REPORT top=3 blocks=3 total=575
+BLOCK len=13 a=churn001:2 b=churn058:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=30 files=29
+ERR NO_SCAN
+OK REGISTER file=churn059 tokens=12
+OK UPDATE file=churn059 tokens=14
+OK SCAN files=30 pairs=435 blocks=563 truncated=0
+OK REPORT top=3 blocks=3 total=563
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=31 files=30
+ERR NO_SCAN
+OK REGISTER file=churn060 tokens=12
+OK UPDATE file=churn060 tokens=14
+OK SCAN files=31 pairs=465 blocks=477 truncated=0
+OK REPORT top=3 blocks=3 total=477
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn041 minlen=5 blocks=31
+BLOCK len=12 a=churn013:1 b=churn041:1 first=rho
+BLOCK len=12 a=churn027:1 b=churn041:1 first=rho
+BLOCK len=12 a=churn041:1 b=churn055:1 first=rho
+BLOCK len=10 a=churn011:3 b=churn041:1 first=rho
+BLOCK len=10 a=churn015:1 b=churn041:3 first=alpha
+BLOCK len=10 a=churn025:3 b=churn041:1 first=rho
+BLOCK len=10 a=churn029:1 b=churn041:3 first=alpha
+BLOCK len=10 a=churn039:3 b=churn041:1 first=rho
+BLOCK len=10 a=churn041:1 b=churn053:3 first=rho
+BLOCK len=10 a=churn041:3 b=churn043:1 first=alpha
+BLOCK len=10 a=churn041:3 b=churn057:1 first=alpha
+BLOCK len=8 a=churn003:1 b=churn041:5 first=gamma
+BLOCK len=8 a=churn009:5 b=churn041:1 first=rho
+BLOCK len=8 a=churn017:1 b=churn041:5 first=gamma
+BLOCK len=8 a=churn023:5 b=churn041:1 first=rho
+BLOCK len=8 a=churn031:1 b=churn041:5 first=gamma
+BLOCK len=8 a=churn037:5 b=churn041:1 first=rho
+BLOCK len=8 a=churn041:1 b=churn051:5 first=rho
+BLOCK len=8 a=churn041:1 b=churn060:7 first=rho
+BLOCK len=8 a=churn041:5 b=churn045:1 first=gamma
+BLOCK len=8 a=churn041:5 b=churn059:1 first=gamma
+BLOCK len=7 a=churn001:1 b=churn041:6 first=delta
+BLOCK len=6 a=churn005:1 b=churn041:7 first=omega
+BLOCK len=6 a=churn007:7 b=churn041:1 first=rho
+BLOCK len=6 a=churn019:1 b=churn041:7 first=omega
+BLOCK len=6 a=churn021:7 b=churn041:1 first=rho
+BLOCK len=6 a=churn033:1 b=churn041:7 first=omega
+BLOCK len=6 a=churn035:7 b=churn041:1 first=rho
+BLOCK len=6 a=churn041:1 b=churn049:7 first=rho
+BLOCK len=6 a=churn041:7 b=churn047:1 first=omega
+BLOCK len=5 a=churn001:10 b=churn041:1 first=rho
+OK ROLLBACK reverted=2 remaining=31 files=30
+ERR NO_SCAN
+OK REGISTER file=churn061 tokens=12
+OK UPDATE file=churn061 tokens=14
+ERR NOT_FOUND
+OK SCAN files=31 pairs=465 blocks=739 truncated=0
+OK REPORT top=3 blocks=3 total=739
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=32 files=31
+ERR NO_SCAN
+OK REGISTER file=churn062 tokens=12
+OK UPDATE file=churn062 tokens=14
+OK SCAN files=32 pairs=496 blocks=655 truncated=0
+OK REPORT top=3 blocks=3 total=655
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=32 files=31
+ERR NO_SCAN
+OK REGISTER file=churn063 tokens=12
+OK UPDATE file=churn063 tokens=14
+OK SCAN files=32 pairs=496 blocks=643 truncated=0
+OK REPORT top=3 blocks=3 total=643
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn043 minlen=4 blocks=39
+BLOCK len=12 a=churn015:1 b=churn043:1 first=alpha
+BLOCK len=12 a=churn029:1 b=churn043:1 first=alpha
+BLOCK len=12 a=churn043:1 b=churn057:1 first=alpha
+BLOCK len=10 a=churn003:1 b=churn043:3 first=gamma
+BLOCK len=10 a=churn013:3 b=churn043:1 first=alpha
+BLOCK len=10 a=churn017:1 b=churn043:3 first=gamma
+BLOCK len=10 a=churn027:3 b=churn043:1 first=alpha
+BLOCK len=10 a=churn031:1 b=churn043:3 first=gamma
+BLOCK len=10 a=churn041:3 b=churn043:1 first=alpha
+BLOCK len=10 a=churn043:1 b=churn055:3 first=alpha
+BLOCK len=10 a=churn043:3 b=churn045:1 first=gamma
+BLOCK len=10 a=churn043:3 b=churn059:1 first=gamma
+BLOCK len=9 a=churn001:1 b=churn043:4 first=delta
+BLOCK len=9 a=churn043:1 b=churn063:6 first=alpha
+BLOCK len=8 a=churn005:1 b=churn043:5 first=omega
+BLOCK len=8 a=churn011:5 b=churn043:1 first=alpha
+BLOCK len=8 a=churn019:1 b=churn043:5 first=omega
+BLOCK len=8 a=churn025:5 b=churn043:1 first=alpha
+BLOCK len=8 a=churn033:1 b=churn043:5 first=omega
+BLOCK len=8 a=churn039:5 b=churn043:1 first=alpha
+BLOCK len=8 a=churn043:1 b=churn053:5 first=alpha
+BLOCK len=8 a=churn043:5 b=churn047:1 first=omega
+BLOCK len=8 a=churn043:5 b=churn061:1 first=omega
+BLOCK len=6 a=churn007:1 b=churn043:7 first=sigma
+BLOCK len=6 a=churn009:7 b=churn043:1 first=alpha
+BLOCK len=6 a=churn021:1 b=churn043:7 first=sigma
+BLOCK len=6 a=churn023:7 b=churn043:1 first=alpha
+BLOCK len=6 a=churn035:1 b=churn043:7 first=sigma
+BLOCK len=6 a=churn037:7 b=churn043:1 first=alpha
+BLOCK len=6 a=churn043:1 b=churn051:7 first=alpha
+BLOCK len=6 a=churn043:7 b=churn049:1 first=sigma
+BLOCK len=4 a=churn007:9 b=churn043:1 first=alpha
+BLOCK len=4 a=churn009:1 b=churn043:9 first=lambda
+BLOCK len=4 a=churn021:9 b=churn043:1 first=alpha
+BLOCK len=4 a=churn023:1 b=churn043:9 first=lambda
+BLOCK len=4 a=churn035:9 b=churn043:1 first=alpha
+BLOCK len=4 a=churn037:1 b=churn043:9 first=lambda
+BLOCK len=4 a=churn043:1 b=churn049:9 first=alpha
+BLOCK len=4 a=churn043:9 b=churn051:1 first=lambda
+OK ROLLBACK reverted=1 remaining=33 files=32
+ERR NO_SCAN
+OK REGISTER file=churn064 tokens=12
+OK UPDATE file=churn064 tokens=14
+ERR NOT_FOUND
+OK SCAN files=33 pairs=528 blocks=542 truncated=0
+OK REPORT top=3 blocks=3 total=542
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=33 files=32
+ERR NO_SCAN
+OK REGISTER file=churn065 tokens=12
+OK UPDATE file=churn065 tokens=14
+OK SCAN files=33 pairs=528 blocks=837 truncated=0
+OK REPORT top=3 blocks=3 total=837
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=34 files=33
+ERR NO_SCAN
+OK REGISTER file=churn066 tokens=12
+OK UPDATE file=churn066 tokens=14
+OK SCAN files=34 pairs=561 blocks=739 truncated=0
+OK REPORT top=3 blocks=3 total=739
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn045 minlen=3 blocks=42
+BLOCK len=12 a=churn003:1 b=churn045:1 first=gamma
+BLOCK len=12 a=churn017:1 b=churn045:1 first=gamma
+BLOCK len=12 a=churn031:1 b=churn045:1 first=gamma
+BLOCK len=12 a=churn045:1 b=churn059:1 first=gamma
+BLOCK len=11 a=churn001:1 b=churn045:2 first=delta
+BLOCK len=10 a=churn005:1 b=churn045:3 first=omega
+BLOCK len=10 a=churn015:3 b=churn045:1 first=gamma
+BLOCK len=10 a=churn019:1 b=churn045:3 first=omega
+BLOCK len=10 a=churn029:3 b=churn045:1 first=gamma
+BLOCK len=10 a=churn033:1 b=churn045:3 first=omega
+BLOCK len=10 a=churn043:3 b=churn045:1 first=gamma
+BLOCK len=10 a=churn045:1 b=churn057:3 first=gamma
+BLOCK len=10 a=churn045:1 b=churn066:5 first=gamma
+BLOCK len=10 a=churn045:3 b=churn047:1 first=omega
+BLOCK len=10 a=churn045:3 b=churn061:1 first=omega
+BLOCK len=8 a=churn007:1 b=churn045:5 first=sigma
+BLOCK len=8 a=churn013:5 b=churn045:1 first=gamma
+BLOCK len=8 a=churn021:1 b=churn045:5 first=sigma
+BLOCK len=8 a=churn027:5 b=churn045:1 first=gamma
+BLOCK len=8 a=churn035:1 b=churn045:5 first=sigma
+BLOCK len=8 a=churn041:5 b=churn045:1 first=gamma
+BLOCK len=8 a=churn045:1 b=churn055:5 first=gamma
+BLOCK len=8 a=churn045:5 b=churn049:1 first=sigma
+BLOCK len=8 a=churn045:5 b=churn063:1 first=sigma
+BLOCK len=6 a=churn009:1 b=churn045:7 first=lambda
+BLOCK len=6 a=churn011:7 b=churn045:1 first=gamma
+BLOCK len=6 a=churn023:1 b=churn045:7 first=lambda
+BLOCK len=6 a=churn025:7 b=churn045:1 first=gamma
+BLOCK len=6 a=churn037:1 b=churn045:7 first=lambda
+BLOCK len=6 a=churn039:7 b=churn045:1 first=gamma
+BLOCK len=6 a=churn045:1 b=churn053:7 first=gamma
+BLOCK len=6 a=churn045:7 b=churn051:1 first=lambda
+BLOCK len=6 a=churn045:7 b=churn065:1 first=lambda
+BLOCK len=4 a=churn009:9 b=churn045:1 first=gamma
+BLOCK len=4 a=churn011:1 b=churn045:9 first=mu
+BLOCK len=4 a=churn023:9 b=churn045:1 first=gamma
+BLOCK len=4 a=churn025:1 b=churn045:9 first=mu
+BLOCK len=4 a=churn037:9 b=churn045:1 first=gamma
+BLOCK len=4 a=churn039:1 b=churn045:9 first=mu
+BLOCK len=4 a=churn045:1 b=churn051:9 first=gamma
+BLOCK len=4 a=churn045:1 b=churn065:9 first=gamma
+BLOCK len=4 a=churn045:9 b=churn053:1 first=mu
+OK ROLLBACK reverted=2 remaining=34 files=33
+ERR NO_SCAN
+OK REGISTER file=churn067 tokens=12
+OK UPDATE file=churn067 tokens=14
+ERR NOT_FOUND
+OK SCAN files=34 pairs=561 blocks=725 truncated=0
+OK REPORT top=3 blocks=3 total=725
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=35 files=34
+ERR NO_SCAN
+OK REGISTER file=churn068 tokens=12
+OK UPDATE file=churn068 tokens=14
+OK SCAN files=35 pairs=595 blocks=609 truncated=0
+OK REPORT top=3 blocks=3 total=609
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=35 files=34
+ERR NO_SCAN
+OK REGISTER file=churn069 tokens=12
+OK UPDATE file=churn069 tokens=14
+OK SCAN files=35 pairs=595 blocks=943 truncated=0
+OK REPORT top=3 blocks=3 total=943
+BLOCK len=12 a=churn001:1 b=churn069:3 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+OK FILTER file=churn047 minlen=2 blocks=52
+BLOCK len=12 a=churn001:2 b=churn047:1 first=omega
+BLOCK len=12 a=churn005:1 b=churn047:1 first=omega
+BLOCK len=12 a=churn019:1 b=churn047:1 first=omega
+BLOCK len=12 a=churn033:1 b=churn047:1 first=omega
+BLOCK len=12 a=churn047:1 b=churn061:1 first=omega
+BLOCK len=11 a=churn047:1 b=churn069:4 first=omega
+BLOCK len=10 a=churn003:3 b=churn047:1 first=omega
+BLOCK len=10 a=churn007:1 b=churn047:3 first=sigma
+BLOCK len=10 a=churn017:3 b=churn047:1 first=omega
+BLOCK len=10 a=churn021:1 b=churn047:3 first=sigma
+BLOCK len=10 a=churn031:3 b=churn047:1 first=omega
+BLOCK len=10 a=churn035:1 b=churn047:3 first=sigma
+BLOCK len=10 a=churn045:3 b=churn047:1 first=omega
+BLOCK len=10 a=churn047:1 b=churn059:3 first=omega
+BLOCK len=10 a=churn047:3 b=churn049:1 first=sigma
+BLOCK len=10 a=churn047:3 b=churn063:1 first=sigma
+BLOCK len=8 a=churn009:1 b=churn047:5 first=lambda
+BLOCK len=8 a=churn015:5 b=churn047:1 first=omega
+BLOCK len=8 a=churn023:1 b=churn047:5 first=lambda
+BLOCK len=8 a=churn029:5 b=churn047:1 first=omega
+BLOCK len=8 a=churn037:1 b=churn047:5 first=lambda
+BLOCK len=8 a=churn043:5 b=churn047:1 first=omega
+BLOCK len=8 a=churn047:1 b=churn057:5 first=omega
+BLOCK len=8 a=churn047:5 b=churn051:1 first=lambda
+BLOCK len=8 a=churn047:5 b=churn065:1 first=lambda
+BLOCK len=6 a=churn011:1 b=churn047:7 first=mu
+BLOCK len=6 a=churn013:7 b=churn047:1 first=omega
+BLOCK len=6 a=churn025:1 b=churn047:7 first=mu
+BLOCK len=6 a=churn027:7 b=churn047:1 first=omega
+BLOCK len=6 a=churn039:1 b=churn047:7 first=mu
+BLOCK len=6 a=churn041:7 b=churn047:1 first=omega
+BLOCK len=6 a=churn047:1 b=churn055:7 first=omega
+BLOCK len=6 a=churn047:7 b=churn053:1 first=mu
+BLOCK len=6 a=churn047:7 b=churn067:1 first=mu
+BLOCK len=4 a=churn011:9 b=churn047:1 first=omega
+BLOCK len=4 a=churn013:1 b=churn047:9 first=rho
+BLOCK len=4 a=churn025:9 b=churn047:1 first=omega
+BLOCK len=4 a=churn027:1 b=churn047:9 first=rho
+BLOCK len=4 a=churn039:9 b=churn047:1 first=omega
+BLOCK len=4 a=churn041:1 b=churn047:9 first=rho
+BLOCK len=4 a=churn047:1 b=churn053:9 first=omega
+BLOCK len=4 a=churn047:1 b=churn067:9 first=omega
+BLOCK len=4 a=churn047:9 b=churn055:1 first=rho
+BLOCK len=2 a=churn009:11 b=churn047:1 first=omega
+BLOCK len=2 a=churn015:1 b=churn047:11 first=alpha
+BLOCK len=2 a=churn023:11 b=churn047:1 first=omega
+BLOCK len=2 a=churn029:1 b=churn047:11 first=alpha
+BLOCK len=2 a=churn037:11 b=churn047:1 first=omega
+BLOCK len=2 a=churn043:1 b=churn047:11 first=alpha
+BLOCK len=2 a=churn047:1 b=churn051:11 first=omega
+BLOCK len=2 a=churn047:1 b=churn065:11 first=omega
+BLOCK len=2 a=churn047:11 b=churn057:1 first=alpha
+OK ROLLBACK reverted=1 remaining=36 files=35
+ERR NO_SCAN
+OK REGISTER file=churn070 tokens=12
+OK UPDATE file=churn070 tokens=14
+ERR NOT_FOUND
+OK SCAN files=36 pairs=630 blocks=829 truncated=0
+OK REPORT top=3 blocks=3 total=829
+BLOCK len=13 a=churn001:1 b=churn070:2 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=36 files=35
+ERR NO_SCAN
+OK REGISTER file=churn071 tokens=12
+OK UPDATE file=churn071 tokens=14
+OK SCAN files=36 pairs=630 blocks=815 truncated=0
+OK REPORT top=3 blocks=3 total=815
+BLOCK len=14 a=churn001:1 b=churn071:1 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=37 files=36
+ERR NO_SCAN
+OK REGISTER file=churn072 tokens=12
+OK UPDATE file=churn072 tokens=14
+OK SCAN files=37 pairs=666 blocks=681 truncated=0
+OK REPORT top=3 blocks=3 total=681
+BLOCK len=13 a=churn001:2 b=churn072:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+OK FILTER file=churn049 minlen=5 blocks=36
+BLOCK len=12 a=churn007:1 b=churn049:1 first=sigma
+BLOCK len=12 a=churn021:1 b=churn049:1 first=sigma
+BLOCK len=12 a=churn035:1 b=churn049:1 first=sigma
+BLOCK len=12 a=churn049:1 b=churn063:1 first=sigma
+BLOCK len=12 a=churn049:1 b=churn072:3 first=sigma
+BLOCK len=11 a=churn001:4 b=churn049:1 first=sigma
+BLOCK len=10 a=churn005:3 b=churn049:1 first=sigma
+BLOCK len=10 a=churn009:1 b=churn049:3 first=lambda
+BLOCK len=10 a=churn019:3 b=churn049:1 first=sigma
+BLOCK len=10 a=churn023:1 b=churn049:3 first=lambda
+BLOCK len=10 a=churn033:3 b=churn049:1 first=sigma
+BLOCK len=10 a=churn037:1 b=churn049:3 first=lambda
+BLOCK len=10 a=churn047:3 b=churn049:1 first=sigma
+BLOCK len=10 a=churn049:1 b=churn061:3 first=sigma
+BLOCK len=10 a=churn049:3 b=churn051:1 first=lambda
+BLOCK len=10 a=churn049:3 b=churn065:1 first=lambda
+BLOCK len=8 a=churn003:5 b=churn049:1 first=sigma
+BLOCK len=8 a=churn011:1 b=churn049:5 first=mu
+BLOCK len=8 a=churn017:5 b=churn049:1 first=sigma
+BLOCK len=8 a=churn025:1 b=churn049:5 first=mu
+BLOCK len=8 a=churn031:5 b=churn049:1 first=sigma
+BLOCK len=8 a=churn039:1 b=churn049:5 first=mu
+BLOCK len=8 a=churn045:5 b=churn049:1 first=sigma
+BLOCK len=8 a=churn049:1 b=churn059:5 first=sigma
+BLOCK len=8 a=churn049:5 b=churn053:1 first=mu
+BLOCK len=8 a=churn049:5 b=churn067:1 first=mu
+BLOCK len=6 a=churn013:1 b=churn049:7 first=rho
+BLOCK len=6 a=churn015:7 b=churn049:1 first=sigma
+BLOCK len=6 a=churn027:1 b=churn049:7 first=rho
+BLOCK len=6 a=churn029:7 b=churn049:1 first=sigma
+BLOCK len=6 a=churn041:1 b=churn049:7 first=rho
+BLOCK len=6 a=churn043:7 b=churn049:1 first=sigma
+BLOCK len=6 a=churn049:1 b=churn057:7 first=sigma
+BLOCK len=6 a=churn049:1 b=churn071:7 first=sigma
+BLOCK len=6 a=churn049:7 b=churn055:1 first=rho
+BLOCK len=6 a=churn049:7 b=churn069:1 first=rho
+OK ROLLBACK reverted=2 remaining=37 files=36
+ERR NO_SCAN
+OK REGISTER file=churn073 tokens=12
+OK UPDATE file=churn073 tokens=14
+ERR NOT_FOUND
+OK SCAN files=37 pairs=666 blocks=1057 truncated=0
+OK REPORT top=3 blocks=3 total=1057
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=38 files=37
+ERR NO_SCAN
+OK REGISTER file=churn074 tokens=12
+OK UPDATE file=churn074 tokens=14
+OK SCAN files=38 pairs=703 blocks=925 truncated=0
+OK REPORT top=3 blocks=3 total=925
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=38 files=37
+ERR NO_SCAN
+OK REGISTER file=churn075 tokens=12
+OK UPDATE file=churn075 tokens=14
+OK SCAN files=38 pairs=703 blocks=910 truncated=0
+OK REPORT top=3 blocks=3 total=910
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn051 minlen=4 blocks=48
+BLOCK len=12 a=churn009:1 b=churn051:1 first=lambda
+BLOCK len=12 a=churn023:1 b=churn051:1 first=lambda
+BLOCK len=12 a=churn037:1 b=churn051:1 first=lambda
+BLOCK len=12 a=churn051:1 b=churn065:1 first=lambda
+BLOCK len=12 a=churn051:1 b=churn075:2 first=lambda
+BLOCK len=10 a=churn007:3 b=churn051:1 first=lambda
+BLOCK len=10 a=churn011:1 b=churn051:3 first=mu
+BLOCK len=10 a=churn021:3 b=churn051:1 first=lambda
+BLOCK len=10 a=churn025:1 b=churn051:3 first=mu
+BLOCK len=10 a=churn035:3 b=churn051:1 first=lambda
+BLOCK len=10 a=churn039:1 b=churn051:3 first=mu
+BLOCK len=10 a=churn049:3 b=churn051:1 first=lambda
+BLOCK len=10 a=churn051:1 b=churn063:3 first=lambda
+BLOCK len=10 a=churn051:3 b=churn053:1 first=mu
+BLOCK len=10 a=churn051:3 b=churn067:1 first=mu
+BLOCK len=9 a=churn001:6 b=churn051:1 first=lambda
+BLOCK len=8 a=churn005:5 b=churn051:1 first=lambda
+BLOCK len=8 a=churn013:1 b=churn051:5 first=rho
+BLOCK len=8 a=churn019:5 b=churn051:1 first=lambda
+BLOCK len=8 a=churn027:1 b=churn051:5 first=rho
+BLOCK len=8 a=churn033:5 b=churn051:1 first=lambda
+BLOCK len=8 a=churn041:1 b=churn051:5 first=rho
+BLOCK len=8 a=churn047:5 b=churn051:1 first=lambda
+BLOCK len=8 a=churn051:1 b=churn061:5 first=lambda
+BLOCK len=8 a=churn051:5 b=churn055:1 first=rho
+BLOCK len=8 a=churn051:5 b=churn069:1 first=rho
+BLOCK len=6 a=churn003:7 b=churn051:1 first=lambda
+BLOCK len=6 a=churn015:1 b=churn051:7 first=alpha
+BLOCK len=6 a=churn017:7 b=churn051:1 first=lambda
+BLOCK len=6 a=churn029:1 b=churn051:7 first=alpha
+BLOCK len=6 a=churn031:7 b=churn051:1 first=lambda
+BLOCK len=6 a=churn043:1 b=churn051:7 first=alpha
+BLOCK len=6 a=churn045:7 b=churn051:1 first=lambda
+BLOCK len=6 a=churn051:1 b=churn059:7 first=lambda
+BLOCK len=6 a=churn051:1 b=churn073:7 first=lambda
+BLOCK len=6 a=churn051:7 b=churn057:1 first=alpha
+BLOCK len=6 a=churn051:7 b=churn071:1 first=alpha
+BLOCK len=4 a=churn003:1 b=churn051:9 first=gamma
+BLOCK len=4 a=churn015:9 b=churn051:1 first=lambda
+BLOCK len=4 a=churn017:1 b=churn051:9 first=gamma
+BLOCK len=4 a=churn029:9 b=churn051:1 first=lambda
+BLOCK len=4 a=churn031:1 b=churn051:9 first=gamma
+BLOCK len=4 a=churn043:9 b=churn051:1 first=lambda
+BLOCK len=4 a=churn045:1 b=churn051:9 first=gamma
+BLOCK len=4 a=churn051:1 b=churn057:9 first=lambda
+BLOCK len=4 a=churn051:1 b=churn071:9 first=lambda
+BLOCK len=4 a=churn051:9 b=churn059:1 first=gamma
+BLOCK len=4 a=churn051:9 b=churn073:1 first=gamma
+OK ROLLBACK reverted=1 remaining=39 files=38
+ERR NO_SCAN
+OK REGISTER file=churn076 tokens=12
+OK UPDATE file=churn076 tokens=14
+ERR NOT_FOUND
+OK SCAN files=39 pairs=741 blocks=758 truncated=0
+OK REPORT top=3 blocks=3 total=758
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=39 files=38
+ERR NO_SCAN
+OK REGISTER file=churn077 tokens=12
+OK UPDATE file=churn077 tokens=14
+OK SCAN files=39 pairs=741 blocks=1174 truncated=0
+OK REPORT top=3 blocks=3 total=1174
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn078 tokens=12
+OK UPDATE file=churn078 tokens=14
+OK SCAN files=40 pairs=780 blocks=1024 truncated=0
+OK REPORT top=3 blocks=3 total=1024
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn053 minlen=3 blocks=52
+BLOCK len=12 a=churn011:1 b=churn053:1 first=mu
+BLOCK len=12 a=churn025:1 b=churn053:1 first=mu
+BLOCK len=12 a=churn039:1 b=churn053:1 first=mu
+BLOCK len=12 a=churn053:1 b=churn067:1 first=mu
+BLOCK len=12 a=churn053:1 b=churn078:1 first=mu
+BLOCK len=10 a=churn009:3 b=churn053:1 first=mu
+BLOCK len=10 a=churn013:1 b=churn053:3 first=rho
+BLOCK len=10 a=churn023:3 b=churn053:1 first=mu
+BLOCK len=10 a=churn027:1 b=churn053:3 first=rho
+BLOCK len=10 a=churn037:3 b=churn053:1 first=mu
+BLOCK len=10 a=churn041:1 b=churn053:3 first=rho
+BLOCK len=10 a=churn051:3 b=churn053:1 first=mu
+BLOCK len=10 a=churn053:1 b=churn065:3 first=mu
+BLOCK len=10 a=churn053:3 b=churn055:1 first=rho
+BLOCK len=10 a=churn053:3 b=churn069:1 first=rho
+BLOCK len=8 a=churn007:5 b=churn053:1 first=mu
+BLOCK len=8 a=churn015:1 b=churn053:5 first=alpha
+BLOCK len=8 a=churn021:5 b=churn053:1 first=mu
+BLOCK len=8 a=churn029:1 b=churn053:5 first=alpha
+BLOCK len=8 a=churn035:5 b=churn053:1 first=mu
+BLOCK len=8 a=churn043:1 b=churn053:5 first=alpha
+BLOCK len=8 a=churn049:5 b=churn053:1 first=mu
+BLOCK len=8 a=churn053:1 b=churn063:5 first=mu
+BLOCK len=8 a=churn053:1 b=churn077:5 first=mu
+BLOCK len=8 a=churn053:5 b=churn057:1 first=alpha
+BLOCK len=8 a=churn053:5 b=churn071:1 first=alpha
+BLOCK len=7 a=churn001:8 b=churn053:1 first=mu
+BLOCK len=6 a=churn003:1 b=churn053:7 first=gamma
+BLOCK len=6 a=churn005:7 b=churn053:1 first=mu
+BLOCK len=6 a=churn017:1 b=churn053:7 first=gamma
+BLOCK len=6 a=churn019:7 b=churn053:1 first=mu
+BLOCK len=6 a=churn031:1 b=churn053:7 first=gamma
+BLOCK len=6 a=churn033:7 b=churn053:1 first=mu
+BLOCK len=6 a=churn045:1 b=churn053:7 first=gamma
+BLOCK len=6 a=churn047:7 b=churn053:1 first=mu
+BLOCK len=6 a=churn053:1 b=churn061:7 first=mu
+BLOCK len=6 a=churn053:1 b=churn075:7 first=mu
+BLOCK len=6 a=churn053:7 b=churn059:1 first=gamma
+BLOCK len=6 a=churn053:7 b=churn073:1 first=gamma
+BLOCK len=5 a=churn001:1 b=churn053:8 first=delta
+BLOCK len=4 a=churn003:9 b=churn053:1 first=mu
+BLOCK len=4 a=churn005:1 b=churn053:9 first=omega
+BLOCK len=4 a=churn017:9 b=churn053:1 first=mu
+BLOCK len=4 a=churn019:1 b=churn053:9 first=omega
+BLOCK len=4 a=churn031:9 b=churn053:1 first=mu
+BLOCK len=4 a=churn033:1 b=churn053:9 first=omega
+BLOCK len=4 a=churn045:9 b=churn053:1 first=mu
+BLOCK len=4 a=churn047:1 b=churn053:9 first=omega
+BLOCK len=4 a=churn053:1 b=churn059:9 first=mu
+BLOCK len=4 a=churn053:1 b=churn073:9 first=mu
+BLOCK len=4 a=churn053:9 b=churn061:1 first=omega
+BLOCK len=4 a=churn053:9 b=churn075:1 first=omega
+OK ROLLBACK reverted=2 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn079 tokens=12
+OK UPDATE file=churn079 tokens=14
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=1008 truncated=0
+OK REPORT top=3 blocks=3 total=1008
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=41 files=40
+ERR NO_SCAN
+ERR RANGE
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=790 truncated=0
+OK REPORT top=3 blocks=3 total=790
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=39 files=38
+ERR NO_SCAN
+OK REGISTER file=churn081 tokens=12
+OK UPDATE file=churn081 tokens=14
+OK SCAN files=39 pairs=741 blocks=1173 truncated=0
+OK REPORT top=3 blocks=3 total=1173
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn055 minlen=2 blocks=61
+BLOCK len=12 a=churn013:1 b=churn055:1 first=rho
+BLOCK len=12 a=churn027:1 b=churn055:1 first=rho
+BLOCK len=12 a=churn041:1 b=churn055:1 first=rho
+BLOCK len=12 a=churn055:1 b=churn069:1 first=rho
+BLOCK len=11 a=churn055:2 b=churn081:1 first=tau
+BLOCK len=10 a=churn011:3 b=churn055:1 first=rho
+BLOCK len=10 a=churn015:1 b=churn055:3 first=alpha
+BLOCK len=10 a=churn025:3 b=churn055:1 first=rho
+BLOCK len=10 a=churn029:1 b=churn055:3 first=alpha
+BLOCK len=10 a=churn039:3 b=churn055:1 first=rho
+BLOCK len=10 a=churn043:1 b=churn055:3 first=alpha
+BLOCK len=10 a=churn053:3 b=churn055:1 first=rho
+BLOCK len=10 a=churn055:1 b=churn067:3 first=rho
+BLOCK len=10 a=churn055:3 b=churn057:1 first=alpha
+BLOCK len=10 a=churn055:3 b=churn071:1 first=alpha
+BLOCK len=8 a=churn003:1 b=churn055:5 first=gamma
+BLOCK len=8 a=churn009:5 b=churn055:1 first=rho
+BLOCK len=8 a=churn017:1 b=churn055:5 first=gamma
+BLOCK len=8 a=churn023:5 b=churn055:1 first=rho
+BLOCK len=8 a=churn031:1 b=churn055:5 first=gamma
+BLOCK len=8 a=churn037:5 b=churn055:1 first=rho
+BLOCK len=8 a=churn045:1 b=churn055:5 first=gamma
+BLOCK len=8 a=churn051:5 b=churn055:1 first=rho
+BLOCK len=8 a=churn055:1 b=churn065:5 first=rho
+BLOCK len=8 a=churn055:5 b=churn059:1 first=gamma
+BLOCK len=8 a=churn055:5 b=churn073:1 first=gamma
+BLOCK len=7 a=churn001:1 b=churn055:6 first=delta
+BLOCK len=6 a=churn005:1 b=churn055:7 first=omega
+BLOCK len=6 a=churn007:7 b=churn055:1 first=rho
+BLOCK len=6 a=churn019:1 b=churn055:7 first=omega
+BLOCK len=6 a=churn021:7 b=churn055:1 first=rho
+BLOCK len=6 a=churn033:1 b=churn055:7 first=omega
+BLOCK len=6 a=churn035:7 b=churn055:1 first=rho
+BLOCK len=6 a=churn047:1 b=churn055:7 first=omega
+BLOCK len=6 a=churn049:7 b=churn055:1 first=rho
+BLOCK len=6 a=churn055:1 b=churn063:7 first=rho
+BLOCK len=6 a=churn055:7 b=churn061:1 first=omega
+BLOCK len=6 a=churn055:7 b=churn075:1 first=omega
+BLOCK len=5 a=churn001:10 b=churn055:1 first=rho
+BLOCK len=4 a=churn005:9 b=churn055:1 first=rho
+BLOCK len=4 a=churn007:1 b=churn055:9 first=sigma
+BLOCK len=4 a=churn019:9 b=churn055:1 first=rho
+BLOCK len=4 a=churn021:1 b=churn055:9 first=sigma
+BLOCK len=4 a=churn033:9 b=churn055:1 first=rho
+BLOCK len=4 a=churn035:1 b=churn055:9 first=sigma
+BLOCK len=4 a=churn047:9 b=churn055:1 first=rho
+BLOCK len=4 a=churn049:1 b=churn055:9 first=sigma
+BLOCK len=4 a=churn055:1 b=churn061:9 first=rho
+BLOCK len=4 a=churn055:1 b=churn075:9 first=rho
+BLOCK len=4 a=churn055:9 b=churn063:1 first=sigma
+BLOCK len=2 a=churn003:11 b=churn055:1 first=rho
+BLOCK len=2 a=churn009:1 b=churn055:11 first=lambda
+BLOCK len=2 a=churn017:11 b=churn055:1 first=rho
+BLOCK len=2 a=churn023:1 b=churn055:11 first=lambda
+BLOCK len=2 a=churn031:11 b=churn055:1 first=rho
+BLOCK len=2 a=churn037:1 b=churn055:11 first=lambda
+BLOCK len=2 a=churn045:11 b=churn055:1 first=rho
+BLOCK len=2 a=churn051:1 b=churn055:11 first=lambda
+BLOCK len=2 a=churn055:1 b=churn059:11 first=rho
+BLOCK len=2 a=churn055:1 b=churn073:11 first=rho
+BLOCK len=2 a=churn055:11 b=churn065:1 first=lambda
+OK ROLLBACK reverted=1 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn082 tokens=12
+OK UPDATE file=churn082 tokens=14
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=1025 truncated=0
+OK REPORT top=3 blocks=3 total=1025
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn083 tokens=12
+OK UPDATE file=churn083 tokens=14
+OK SCAN files=40 pairs=780 blocks=1009 truncated=0
+OK REPORT top=3 blocks=3 total=1009
+BLOCK len=12 a=churn001:1 b=churn083:3 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=41 files=40
+ERR NO_SCAN
+ERR RANGE
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=792 truncated=0
+OK REPORT top=3 blocks=3 total=792
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn057 minlen=5 blocks=39
+BLOCK len=12 a=churn015:1 b=churn057:1 first=alpha
+BLOCK len=12 a=churn029:1 b=churn057:1 first=alpha
+BLOCK len=12 a=churn043:1 b=churn057:1 first=alpha
+BLOCK len=12 a=churn057:1 b=churn071:1 first=alpha
+BLOCK len=10 a=churn003:1 b=churn057:3 first=gamma
+BLOCK len=10 a=churn013:3 b=churn057:1 first=alpha
+BLOCK len=10 a=churn017:1 b=churn057:3 first=gamma
+BLOCK len=10 a=churn027:3 b=churn057:1 first=alpha
+BLOCK len=10 a=churn031:1 b=churn057:3 first=gamma
+BLOCK len=10 a=churn041:3 b=churn057:1 first=alpha
+BLOCK len=10 a=churn045:1 b=churn057:3 first=gamma
+BLOCK len=10 a=churn055:3 b=churn057:1 first=alpha
+BLOCK len=10 a=churn057:1 b=churn069:3 first=alpha
+BLOCK len=10 a=churn057:1 b=churn083:3 first=alpha
+BLOCK len=10 a=churn057:3 b=churn059:1 first=gamma
+BLOCK len=10 a=churn057:3 b=churn073:1 first=gamma
+BLOCK len=9 a=churn001:1 b=churn057:4 first=delta
+BLOCK len=8 a=churn005:1 b=churn057:5 first=omega
+BLOCK len=8 a=churn011:5 b=churn057:1 first=alpha
+BLOCK len=8 a=churn019:1 b=churn057:5 first=omega
+BLOCK len=8 a=churn025:5 b=churn057:1 first=alpha
+BLOCK len=8 a=churn033:1 b=churn057:5 first=omega
+BLOCK len=8 a=churn039:5 b=churn057:1 first=alpha
+BLOCK len=8 a=churn047:1 b=churn057:5 first=omega
+BLOCK len=8 a=churn053:5 b=churn057:1 first=alpha
+BLOCK len=8 a=churn057:1 b=churn067:5 first=alpha
+BLOCK len=8 a=churn057:1 b=churn081:5 first=alpha
+BLOCK len=8 a=churn057:5 b=churn061:1 first=omega
+BLOCK len=8 a=churn057:5 b=churn075:1 first=omega
+BLOCK len=6 a=churn007:1 b=churn057:7 first=sigma
+BLOCK len=6 a=churn009:7 b=churn057:1 first=alpha
+BLOCK len=6 a=churn021:1 b=churn057:7 first=sigma
+BLOCK len=6 a=churn023:7 b=churn057:1 first=alpha
+BLOCK len=6 a=churn035:1 b=churn057:7 first=sigma
+BLOCK len=6 a=churn037:7 b=churn057:1 first=alpha
+BLOCK len=6 a=churn049:1 b=churn057:7 first=sigma
+BLOCK len=6 a=churn051:7 b=churn057:1 first=alpha
+BLOCK len=6 a=churn057:1 b=churn065:7 first=alpha
+BLOCK len=6 a=churn057:7 b=churn063:1 first=sigma
+OK ROLLBACK reverted=2 remaining=39 files=38
+ERR NO_SCAN
+OK REGISTER file=churn085 tokens=12
+OK UPDATE file=churn085 tokens=14
+ERR NOT_FOUND
+OK SCAN files=39 pairs=741 blocks=1171 truncated=0
+OK REPORT top=3 blocks=3 total=1171
+BLOCK len=14 a=churn001:1 b=churn085:1 first=delta
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn086 tokens=12
+OK UPDATE file=churn086 tokens=14
+OK SCAN files=40 pairs=780 blocks=1022 truncated=0
+OK REPORT top=3 blocks=3 total=1022
+BLOCK len=13 a=churn001:2 b=churn086:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn087 tokens=12
+OK UPDATE file=churn087 tokens=14
+OK SCAN files=40 pairs=780 blocks=1006 truncated=0
+OK REPORT top=3 blocks=3 total=1006
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn059 minlen=4 blocks=49
+BLOCK len=12 a=churn003:1 b=churn059:1 first=gamma
+BLOCK len=12 a=churn017:1 b=churn059:1 first=gamma
+BLOCK len=12 a=churn031:1 b=churn059:1 first=gamma
+BLOCK len=12 a=churn045:1 b=churn059:1 first=gamma
+BLOCK len=12 a=churn059:1 b=churn073:1 first=gamma
+BLOCK len=11 a=churn001:1 b=churn059:2 first=delta
+BLOCK len=10 a=churn005:1 b=churn059:3 first=omega
+BLOCK len=10 a=churn015:3 b=churn059:1 first=gamma
+BLOCK len=10 a=churn019:1 b=churn059:3 first=omega
+BLOCK len=10 a=churn029:3 b=churn059:1 first=gamma
+BLOCK len=10 a=churn033:1 b=churn059:3 first=omega
+BLOCK len=10 a=churn043:3 b=churn059:1 first=gamma
+BLOCK len=10 a=churn047:1 b=churn059:3 first=omega
+BLOCK len=10 a=churn057:3 b=churn059:1 first=gamma
+BLOCK len=10 a=churn059:1 b=churn071:3 first=gamma
+BLOCK len=10 a=churn059:1 b=churn085:3 first=gamma
+BLOCK len=10 a=churn059:3 b=churn061:1 first=omega
+BLOCK len=10 a=churn059:3 b=churn075:1 first=omega
+BLOCK len=9 a=churn059:4 b=churn087:1 first=kappa
+BLOCK len=8 a=churn007:1 b=churn059:5 first=sigma
+BLOCK len=8 a=churn013:5 b=churn059:1 first=gamma
+BLOCK len=8 a=churn021:1 b=churn059:5 first=sigma
+BLOCK len=8 a=churn027:5 b=churn059:1 first=gamma
+BLOCK len=8 a=churn035:1 b=churn059:5 first=sigma
+BLOCK len=8 a=churn041:5 b=churn059:1 first=gamma
+BLOCK len=8 a=churn049:1 b=churn059:5 first=sigma
+BLOCK len=8 a=churn055:5 b=churn059:1 first=gamma
+BLOCK len=8 a=churn059:1 b=churn069:5 first=gamma
+BLOCK len=8 a=churn059:5 b=churn063:1 first=sigma
+BLOCK len=6 a=churn009:1 b=churn059:7 first=lambda
+BLOCK len=6 a=churn011:7 b=churn059:1 first=gamma
+BLOCK len=6 a=churn023:1 b=churn059:7 first=lambda
+BLOCK len=6 a=churn025:7 b=churn059:1 first=gamma
+BLOCK len=6 a=churn037:1 b=churn059:7 first=lambda
+BLOCK len=6 a=churn039:7 b=churn059:1 first=gamma
+BLOCK len=6 a=churn051:1 b=churn059:7 first=lambda
+BLOCK len=6 a=churn053:7 b=churn059:1 first=gamma
+BLOCK len=6 a=churn059:1 b=churn067:7 first=gamma
+BLOCK len=6 a=churn059:7 b=churn065:1 first=lambda
+BLOCK len=4 a=churn009:9 b=churn059:1 first=gamma
+BLOCK len=4 a=churn011:1 b=churn059:9 first=mu
+BLOCK len=4 a=churn023:9 b=churn059:1 first=gamma
+BLOCK len=4 a=churn025:1 b=churn059:9 first=mu
+BLOCK len=4 a=churn037:9 b=churn059:1 first=gamma
+BLOCK len=4 a=churn039:1 b=churn059:9 first=mu
+BLOCK len=4 a=churn051:9 b=churn059:1 first=gamma
+BLOCK len=4 a=churn053:1 b=churn059:9 first=mu
+BLOCK len=4 a=churn059:1 b=churn065:9 first=gamma
+BLOCK len=4 a=churn059:9 b=churn067:1 first=mu
+OK ROLLBACK reverted=1 remaining=41 files=40
+ERR NO_SCAN
+ERR RANGE
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=790 truncated=0
+OK REPORT top=3 blocks=3 total=790
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=39 files=38
+ERR NO_SCAN
+OK REGISTER file=churn089 tokens=12
+OK UPDATE file=churn089 tokens=14
+OK SCAN files=39 pairs=741 blocks=1174 truncated=0
+OK REPORT top=3 blocks=3 total=1174
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn090 tokens=12
+OK UPDATE file=churn090 tokens=14
+OK SCAN files=40 pairs=780 blocks=1024 truncated=0
+OK REPORT top=3 blocks=3 total=1024
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn061 minlen=3 blocks=50
+BLOCK len=12 a=churn001:2 b=churn061:1 first=omega
+BLOCK len=12 a=churn005:1 b=churn061:1 first=omega
+BLOCK len=12 a=churn019:1 b=churn061:1 first=omega
+BLOCK len=12 a=churn033:1 b=churn061:1 first=omega
+BLOCK len=12 a=churn047:1 b=churn061:1 first=omega
+BLOCK len=12 a=churn061:1 b=churn075:1 first=omega
+BLOCK len=12 a=churn061:1 b=churn089:1 first=omega
+BLOCK len=10 a=churn003:3 b=churn061:1 first=omega
+BLOCK len=10 a=churn007:1 b=churn061:3 first=sigma
+BLOCK len=10 a=churn017:3 b=churn061:1 first=omega
+BLOCK len=10 a=churn021:1 b=churn061:3 first=sigma
+BLOCK len=10 a=churn031:3 b=churn061:1 first=omega
+BLOCK len=10 a=churn035:1 b=churn061:3 first=sigma
+BLOCK len=10 a=churn045:3 b=churn061:1 first=omega
+BLOCK len=10 a=churn049:1 b=churn061:3 first=sigma
+BLOCK len=10 a=churn059:3 b=churn061:1 first=omega
+BLOCK len=10 a=churn061:1 b=churn073:3 first=omega
+BLOCK len=10 a=churn061:3 b=churn063:1 first=sigma
+BLOCK len=8 a=churn009:1 b=churn061:5 first=lambda
+BLOCK len=8 a=churn015:5 b=churn061:1 first=omega
+BLOCK len=8 a=churn023:1 b=churn061:5 first=lambda
+BLOCK len=8 a=churn029:5 b=churn061:1 first=omega
+BLOCK len=8 a=churn037:1 b=churn061:5 first=lambda
+BLOCK len=8 a=churn043:5 b=churn061:1 first=omega
+BLOCK len=8 a=churn051:1 b=churn061:5 first=lambda
+BLOCK len=8 a=churn057:5 b=churn061:1 first=omega
+BLOCK len=8 a=churn061:1 b=churn071:5 first=omega
+BLOCK len=8 a=churn061:5 b=churn065:1 first=lambda
+BLOCK len=8 a=churn061:5 b=churn090:1 first=lambda
+BLOCK len=6 a=churn011:1 b=churn061:7 first=mu
+BLOCK len=6 a=churn013:7 b=churn061:1 first=omega
+BLOCK len=6 a=churn025:1 b=churn061:7 first=mu
+BLOCK len=6 a=churn027:7 b=churn061:1 first=omega
+BLOCK len=6 a=churn039:1 b=churn061:7 first=mu
+BLOCK len=6 a=churn041:7 b=churn061:1 first=omega
+BLOCK len=6 a=churn053:1 b=churn061:7 first=mu
+BLOCK len=6 a=churn055:7 b=churn061:1 first=omega
+BLOCK len=6 a=churn061:1 b=churn069:7 first=omega
+BLOCK len=6 a=churn061:7 b=churn067:1 first=mu
+BLOCK len=4 a=churn011:9 b=churn061:1 first=omega
+BLOCK len=4 a=churn013:1 b=churn061:9 first=rho
+BLOCK len=4 a=churn025:9 b=churn061:1 first=omega
+BLOCK len=4 a=churn027:1 b=churn061:9 first=rho
+BLOCK len=4 a=churn039:9 b=churn061:1 first=omega
+BLOCK len=4 a=churn041:1 b=churn061:9 first=rho
+BLOCK len=4 a=churn053:9 b=churn061:1 first=omega
+BLOCK len=4 a=churn055:1 b=churn061:9 first=rho
+BLOCK len=4 a=churn061:1 b=churn067:9 first=omega
+BLOCK len=4 a=churn061:1 b=churn090:11 first=omega
+BLOCK len=4 a=churn061:9 b=churn069:1 first=rho
+OK ROLLBACK reverted=2 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn091 tokens=12
+OK UPDATE file=churn091 tokens=14
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=1009 truncated=0
+OK REPORT top=3 blocks=3 total=1009
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=41 files=40
+ERR NO_SCAN
+ERR RANGE
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=790 truncated=0
+OK REPORT top=3 blocks=3 total=790
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=39 files=38
+ERR NO_SCAN
+OK REGISTER file=churn093 tokens=12
+OK UPDATE file=churn093 tokens=14
+OK SCAN files=39 pairs=741 blocks=1174 truncated=0
+OK REPORT top=3 blocks=3 total=1174
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn063 minlen=2 blocks=60
+BLOCK len=12 a=churn007:1 b=churn063:1 first=sigma
+BLOCK len=12 a=churn021:1 b=churn063:1 first=sigma
+BLOCK len=12 a=churn035:1 b=churn063:1 first=sigma
+BLOCK len=12 a=churn049:1 b=churn063:1 first=sigma
+BLOCK len=11 a=churn001:4 b=churn063:1 first=sigma
+BLOCK len=10 a=churn005:3 b=churn063:1 first=sigma
+BLOCK len=10 a=churn009:1 b=churn063:3 first=lambda
+BLOCK len=10 a=churn019:3 b=churn063:1 first=sigma
+BLOCK len=10 a=churn023:1 b=churn063:3 first=lambda
+BLOCK len=10 a=churn033:3 b=churn063:1 first=sigma
+BLOCK len=10 a=churn037:1 b=churn063:3 first=lambda
+BLOCK len=10 a=churn047:3 b=churn063:1 first=sigma
+BLOCK len=10 a=churn051:1 b=churn063:3 first=lambda
+BLOCK len=10 a=churn061:3 b=churn063:1 first=sigma
+BLOCK len=10 a=churn063:1 b=churn075:3 first=sigma
+BLOCK len=10 a=churn063:3 b=churn065:1 first=lambda
+BLOCK len=8 a=churn003:5 b=churn063:1 first=sigma
+BLOCK len=8 a=churn011:1 b=churn063:5 first=mu
+BLOCK len=8 a=churn017:5 b=churn063:1 first=sigma
+BLOCK len=8 a=churn025:1 b=churn063:5 first=mu
+BLOCK len=8 a=churn031:5 b=churn063:1 first=sigma
+BLOCK len=8 a=churn039:1 b=churn063:5 first=mu
+BLOCK len=8 a=churn045:5 b=churn063:1 first=sigma
+BLOCK len=8 a=churn053:1 b=churn063:5 first=mu
+BLOCK len=8 a=churn059:5 b=churn063:1 first=sigma
+BLOCK len=8 a=churn063:1 b=churn073:5 first=sigma
+BLOCK len=8 a=churn063:5 b=churn067:1 first=mu
+BLOCK len=7 a=churn063:6 b=churn093:1 first=nu
+BLOCK len=6 a=churn013:1 b=churn063:7 first=rho
+BLOCK len=6 a=churn015:7 b=churn063:1 first=sigma
+BLOCK len=6 a=churn027:1 b=churn063:7 first=rho
+BLOCK len=6 a=churn029:7 b=churn063:1 first=sigma
+BLOCK len=6 a=churn041:1 b=churn063:7 first=rho
+BLOCK len=6 a=churn043:7 b=churn063:1 first=sigma
+BLOCK len=6 a=churn055:1 b=churn063:7 first=rho
+BLOCK len=6 a=churn057:7 b=churn063:1 first=sigma
+BLOCK len=6 a=churn063:1 b=churn071:7 first=sigma
+BLOCK len=6 a=churn063:7 b=churn069:1 first=rho
+BLOCK len=5 a=churn063:1 b=churn093:10 first=sigma
+BLOCK len=4 a=churn013:9 b=churn063:1 first=sigma
+BLOCK len=4 a=churn015:1 b=churn063:9 first=alpha
+BLOCK len=4 a=churn027:9 b=churn063:1 first=sigma
+BLOCK len=4 a=churn029:1 b=churn063:9 first=alpha
+BLOCK len=4 a=churn041:9 b=churn063:1 first=sigma
+BLOCK len=4 a=churn043:1 b=churn063:9 first=alpha
+BLOCK len=4 a=churn055:9 b=churn063:1 first=sigma
+BLOCK len=4 a=churn057:1 b=churn063:9 first=alpha
+BLOCK len=4 a=churn063:1 b=churn069:9 first=sigma
+BLOCK len=4 a=churn063:9 b=churn071:1 first=alpha
+BLOCK len=2 a=churn003:1 b=churn063:11 first=gamma
+BLOCK len=2 a=churn011:11 b=churn063:1 first=sigma
+BLOCK len=2 a=churn017:1 b=churn063:11 first=gamma
+BLOCK len=2 a=churn025:11 b=churn063:1 first=sigma
+BLOCK len=2 a=churn031:1 b=churn063:11 first=gamma
+BLOCK len=2 a=churn039:11 b=churn063:1 first=sigma
+BLOCK len=2 a=churn045:1 b=churn063:11 first=gamma
+BLOCK len=2 a=churn053:11 b=churn063:1 first=sigma
+BLOCK len=2 a=churn059:1 b=churn063:11 first=gamma
+BLOCK len=2 a=churn063:1 b=churn067:11 first=sigma
+BLOCK len=2 a=churn063:11 b=churn073:1 first=gamma
+OK ROLLBACK reverted=1 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn094 tokens=12
+OK UPDATE file=churn094 tokens=14
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=1025 truncated=0
+OK REPORT top=3 blocks=3 total=1025
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=2 remaining=40 files=39
+ERR NO_SCAN
+OK REGISTER file=churn095 tokens=12
+OK UPDATE file=churn095 tokens=14
+OK SCAN files=40 pairs=780 blocks=1008 truncated=0
+OK REPORT top=3 blocks=3 total=1008
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+ERR NOT_FOUND
+OK ROLLBACK reverted=1 remaining=41 files=40
+ERR NO_SCAN
+ERR RANGE
+ERR NOT_FOUND
+OK SCAN files=40 pairs=780 blocks=791 truncated=0
+OK REPORT top=3 blocks=3 total=791
+BLOCK len=12 a=churn001:2 b=churn005:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn019:1 first=omega
+BLOCK len=12 a=churn001:2 b=churn033:1 first=omega
+OK FILTER file=churn065 minlen=5 blocks=39
+BLOCK len=12 a=churn009:1 b=churn065:1 first=lambda
+BLOCK len=12 a=churn023:1 b=churn065:1 first=lambda
+BLOCK len=12 a=churn037:1 b=churn065:1 first=lambda
+BLOCK len=12 a=churn051:1 b=churn065:1 first=lambda
+BLOCK len=12 a=churn065:1 b=churn093:1 first=lambda
+BLOCK len=10 a=churn007:3 b=churn065:1 first=lambda
+BLOCK len=10 a=churn011:1 b=churn065:3 first=mu
+BLOCK len=10 a=churn021:3 b=churn065:1 first=lambda
+BLOCK len=10 a=churn025:1 b=churn065:3 first=mu
+BLOCK len=10 a=churn035:3 b=churn065:1 first=lambda
+BLOCK len=10 a=churn039:1 b=churn065:3 first=mu
+BLOCK len=10 a=churn049:3 b=churn065:1 first=lambda
+BLOCK len=10 a=churn053:1 b=churn065:3 first=mu
+BLOCK len=10 a=churn063:3 b=churn065:1 first=lambda
+BLOCK len=10 a=churn065:3 b=churn067:1 first=mu
+BLOCK len=10 a=churn065:3 b=churn095:1 first=mu
+BLOCK len=9 a=churn001:6 b=churn065:1 first=lambda
+BLOCK len=8 a=churn005:5 b=churn065:1 first=lambda
+BLOCK len=8 a=churn013:1 b=churn065:5 first=rho
+BLOCK len=8 a=churn019:5 b=churn065:1 first=lambda
+BLOCK len=8 a=churn027:1 b=churn065:5 first=rho
+BLOCK len=8 a=churn033:5 b=churn065:1 first=lambda
+BLOCK len=8 a=churn041:1 b=churn065:5 first=rho
+BLOCK len=8 a=churn047:5 b=churn065:1 first=lambda
+BLOCK len=8 a=churn055:1 b=churn065:5 first=rho
+BLOCK len=8 a=churn061:5 b=churn065:1 first=lambda
+BLOCK len=8 a=churn065:1 b=churn075:5 first=lambda
+BLOCK len=8 a=churn065:5 b=churn069:1 first=rho
+BLOCK len=6 a=churn003:7 b=churn065:1 first=lambda
+BLOCK len=6 a=churn015:1 b=churn065:7 first=alpha
+BLOCK len=6 a=churn017:7 b=churn065:1 first=lambda
+BLOCK len=6 a=churn029:1 b=churn065:7 first=alpha
+BLOCK len=6 a=churn031:7 b=churn065:1 first=lambda
+BLOCK len=6 a=churn043:1 b=churn065:7 first=alpha
+BLOCK len=6 a=churn045:7 b=churn065:1 first=lambda
+BLOCK len=6 a=churn057:1 b=churn065:7 first=alpha
+BLOCK len=6 a=churn059:7 b=churn065:1 first=lambda
+BLOCK len=6 a=churn065:1 b=churn073:7 first=lambda
+BLOCK len=6 a=churn065:7 b=churn071:1 first=alpha
+OK ROLLBACK reverted=2 remaining=39 files=38
+ERR NO_SCAN

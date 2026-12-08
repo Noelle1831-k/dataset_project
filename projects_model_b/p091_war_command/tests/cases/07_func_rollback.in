@@ -1,0 +1,15 @@
+INIT supply=180 capacity=8
+DEPLOY id=r1 type=infantry power=20 upkeep=3 sector=north
+DEPLOY id=r2 type=cavalry power=30 upkeep=5 sector=east
+DEPLOY id=r3 type=artillery power=40 upkeep=7 sector=south
+ORDER id=r1 action=march sector=center
+ORDER id=r2 action=fortify
+ORDER id=r3 action=disband
+ROLLBACK steps=1
+REPORT
+ROLLBACK steps=2
+FRONT sort=id
+ROLLBACK steps=1
+ORDER id=r1 action=rally
+REPORT
+EXIT

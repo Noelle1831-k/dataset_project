@@ -1,0 +1,14 @@
+OK REGISTER file=solo tokens=5
+OK SCAN files=1 pairs=0 blocks=0 truncated=0
+OK REPORT top=5 blocks=0 total=0
+OK METRICS files=1 tokens=5 blocks=0 dup_tokens=0 rate=0 mean=0 median=0 p95=0 maxlen=0 files_hit=0
+OK REGISTER file=copy1 tokens=5
+OK REGISTER file=copy2 tokens=5
+OK SCAN files=3 pairs=3 blocks=3 truncated=0
+OK REPORT top=4 blocks=3 total=3
+BLOCK len=5 a=copy1:1 b=copy2:1 first=a
+BLOCK len=5 a=copy1:1 b=solo:1 first=a
+BLOCK len=5 a=copy2:1 b=solo:1 first=a
+OK FILTER file=solo minlen=3 blocks=2
+BLOCK len=5 a=copy1:1 b=solo:1 first=a
+BLOCK len=5 a=copy2:1 b=solo:1 first=a

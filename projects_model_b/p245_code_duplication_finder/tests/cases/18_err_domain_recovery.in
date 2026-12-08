@@ -1,0 +1,16 @@
+REGISTER file=alpha tokens=a,b,c,d
+REGISTER file=alpha tokens=a,b,c,d
+SCAN
+UPDATE file=ghost tokens=a,b,c
+REMOVE file=ghost
+ROLLBACK n=1
+ROLLBACK n=0
+ROLLBACK n=999
+FILTER file=ghost
+FILTER file=alpha
+REGISTER file=beta tokens=a,b,c,d
+REMOVE file=beta
+ROLLBACK n=1
+SCAN
+REPORT top=9
+METRICS
