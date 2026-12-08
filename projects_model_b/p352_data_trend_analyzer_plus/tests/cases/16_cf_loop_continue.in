@@ -1,0 +1,12 @@
+
+
+REGISTER id=loop label=Loop
+INGEST id=loop value=1
+FILTER min=0 max=5 sort=id top=0
+INGEST id=loop value=3
+REVISE id=loop point=1 value=4
+ROLLBACK steps=2
+FILTER min=0 max=5 sort=mean top=1
+FILTER min=0 max=5 sort=id top=64
+  
+EXIT

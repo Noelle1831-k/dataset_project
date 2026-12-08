@@ -1,0 +1,12 @@
+REGISTER id=j1 label=J1
+INGEST id=j1 value=1
+INGEST id=j1 value=2
+INGEST id=j1 value=3
+REVISE id=j1 point=2 value=8
+REVISE id=j1 point=3 value=9
+FILTER min=0 max=20 sort=id
+ROLLBACK steps=4
+FILTER min=0 max=20 sort=id
+REVISE id=j1 point=1 value=6
+ROLLBACK steps=2
+EXIT

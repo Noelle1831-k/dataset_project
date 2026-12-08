@@ -1,0 +1,23 @@
+INIT
+REGISTER id=A role=STRIKER
+REGISTER id=B role=GUARDIAN
+REGISTER id=C role=RAVAGER
+REGISTER id=D role=STRIKER
+EQUIP id=A item=BLADE
+EQUIP id=B item=CORE
+EQUIP id=C item=AEGIS
+STRIKE attacker=B target=C
+STRIKE attacker=D target=A
+STRIKE attacker=A target=C
+STRIKE attacker=A target=C
+STRIKE attacker=A target=C
+STRIKE attacker=A target=C
+STRIKE attacker=A target=C
+STRIKE attacker=A target=C
+STRIKE attacker=A target=C
+REPORT mode=filter status=ko sort=kos
+REPORT mode=filter role=RAVAGER
+REPORT mode=filter min_score=100 sort=score top=2
+REPORT mode=filter min_hp=80 max_hp=90 sort=hp top=3
+REPORT mode=filter sort=id
+EXIT

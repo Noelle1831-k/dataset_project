@@ -1,0 +1,15 @@
+REGISTER
+REGISTER id=bad! name=Broken category=PUZZLE difficulty=2 objectives=2
+REGISTER id=q1 name=Okay category=WRONG difficulty=2 objectives=2
+REGISTER id=q2 name=Missing category=COMBAT difficulty=2
+REGISTER id=q3 name=Duplicate category=COMBAT difficulty=2 objectives=2 id=q4
+REGISTER id=q4 name=Equal category=COMBAT difficulty=2 objectives=2 tags=a=b
+UPDATE id=q4 done=abc
+UPDATE id=q4 done=0 nope=1
+ROLLBACK id=q4
+FILTER limit=0
+LEADERBOARD
+REGISTER id=q5 name=Recovered category=COMBAT difficulty=2 objectives=3 tags=safe
+UPDATE id=q5 done=1
+INSPECT id=q5
+EXIT

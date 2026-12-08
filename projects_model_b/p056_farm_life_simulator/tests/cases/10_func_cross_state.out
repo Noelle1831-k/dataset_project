@@ -1,0 +1,24 @@
+OK INIT cash=4000 plots=4 pens=4 tick=0 season=spring weather=cloudy
+OK PLANT plot=1 crop=barley cost=40 progress=0 tick=0 cash=3960
+OK RAISE pen=1 animal=chicken cost=120 tick=0 cash=3840
+OK TEND pen=1 amount=5 cost=25 feed=5 cash=3815
+OK ADVANCE tick=3 season=spring weather=cloudy harvested=1 produced=9 cash=3815
+OK SELL item=barley qty=6 unit=80 total=480 cash=4295
+OK PLANT plot=1 crop=pumpkin cost=180 progress=0 tick=3 cash=4115
+OK RAISE pen=2 animal=cow cost=360 tick=3 cash=3755
+OK TEND pen=2 amount=4 cost=20 feed=4 cash=3735
+OK ADVANCE tick=8 season=spring weather=sunny harvested=1 produced=16 cash=3735
+ROW id=1 kind=animal name=chicken value=15
+ROW id=2 kind=animal name=cow value=10
+END count=2 total=25
+REPORT tick=8 season=spring weather=sunny cash=3735
+STAT plots=4 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=2 starved=6 produced=25
+STAT items=3 qty=29 value=5710 top=egg
+END
+OK ROLLBACK steps=1 depth=9 tick=3 cash=3735
+REPORT tick=3 season=spring weather=cloudy cash=3735
+STAT plots=4 planted=1 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=2 starved=0 produced=9
+STAT items=1 qty=9 value=810 top=egg
+END

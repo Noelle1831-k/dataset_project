@@ -1,0 +1,10 @@
+DEFINE id=x motif=grid scale=25 rotation=-170 opacity=200 blend=multiply tiles=2
+DEFINE id=y motif=wave scale=620 rotation=95 opacity=7800 blend=screen tiles=12
+DEFINE id=z motif=stripe scale=140 rotation=0 opacity=4400 blend=normal tiles=6
+UPDATE id=x scale=500 rotation=170 opacity=9999
+REMOVE id=y
+ROLLBACK steps=2
+FILTER sort=rotation order=desc
+UPDATE id=z motif=dot blend=multiply tiles=1
+REPORT
+LEADERBOARD k=3

@@ -1,0 +1,15 @@
+OK REGISTER id=t1 name=Ten.Steps category=COMBAT difficulty=1 objectives=10 tags=edge done=0 status=ACTIVE progress=0 score=1000 history=1
+OK REGISTER id=t2 name=Five.Steps category=COMBAT difficulty=5 objectives=5 tags=edge done=0 status=ACTIVE progress=0 score=5000 history=1
+OK UPDATE id=t1 done=9 status=ACTIVE progress=9000 score=10000 history=2
+OK UPDATE id=t2 done=5 status=COMPLETE progress=10000 score=15000 history=2
+OK FILTER count=1
+MATCH id=t1 progress=9000 status=ACTIVE category=COMBAT score=10000
+OK FILTER count=1
+MATCH id=t2 progress=10000 status=COMPLETE category=COMBAT score=15000
+OK FILTER count=0
+OK FILTER count=1
+MATCH id=t1 progress=9000 status=ACTIVE category=COMBAT score=10000
+OK FILTER count=1
+MATCH id=t2 progress=10000 status=COMPLETE category=COMBAT score=15000
+OK FILTER count=1
+MATCH id=t2 progress=10000 status=COMPLETE category=COMBAT score=15000

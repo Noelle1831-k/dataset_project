@@ -1,0 +1,15 @@
+REGISTER id=r1 name=Three.Steps category=PUZZLE difficulty=3 objectives=6 tags=chain
+REGISTER id=r2 name=Backup.Run category=SOCIAL difficulty=2 objectives=4
+UPDATE id=r1 done=1
+UPDATE id=r1 done=2 status=PAUSED
+UPDATE id=r1 done=3
+UPDATE id=r2 status=PAUSED
+ROLLBACK id=r1 steps=1
+INSPECT id=r1
+ROLLBACK id=r1 steps=2
+INSPECT id=r1
+UPDATE id=r1 done=4
+ROLLBACK id=r1 steps=1
+ROLLBACK id=r2 steps=1
+INSPECT id=r2
+EXIT

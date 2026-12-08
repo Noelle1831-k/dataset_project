@@ -1,0 +1,14 @@
+REGISTER id=bottom label=Bottom
+INGEST id=bottom value=-1000000
+INGEST id=bottom value=-999999
+REGISTER id=top label=Top
+INGEST id=top value=1000000
+INGEST id=top value=999999
+REGISTER id=zero label=Zero
+INGEST id=zero value=-1
+INGEST id=zero value=1
+INGEST id=zero value=0
+FILTER min=-1000000 max=1000000 sort=mean
+FILTER min=1000000 max=1000000 sort=id
+FORECAST id=zero horizon=2
+EXIT

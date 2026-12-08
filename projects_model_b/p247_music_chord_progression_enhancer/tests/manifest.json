@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p247_music_chord_progression_enhancer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Define one chord, query, and leave via EOF"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Small progression with update and rollback"
+    },
+    {
+      "id": "03_func_qualities",
+      "tag": "functional",
+      "in_file": "cases/03_func_qualities.in",
+      "out_file": "cases/03_func_qualities.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All six qualities and score ordering"
+    },
+    {
+      "id": "04_func_updates",
+      "tag": "functional",
+      "in_file": "cases/04_func_updates.in",
+      "out_file": "cases/04_func_updates.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Root, quality, and duration updates"
+    },
+    {
+      "id": "05_func_remove",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove.in",
+      "out_file": "cases/05_func_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal closes the progression gap"
+    },
+    {
+      "id": "06_func_ranges",
+      "tag": "functional",
+      "in_file": "cases/06_func_ranges.in",
+      "out_file": "cases/06_func_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Root, quality, and duration predicates"
+    },
+    {
+      "id": "07_func_sort",
+      "tag": "functional",
+      "in_file": "cases/07_func_sort.in",
+      "out_file": "cases/07_func_sort.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties fall back to ID ordering"
+    },
+    {
+      "id": "08_func_rollback",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback.in",
+      "out_file": "cases/08_func_rollback.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-step rollback followed by new work"
+    },
+    {
+      "id": "09_func_suggest",
+      "tag": "functional",
+      "in_file": "cases/09_func_suggest.in",
+      "out_file": "cases/09_func_suggest.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Enhancement formulas across all qualities"
+    },
+    {
+      "id": "10_func_report",
+      "tag": "functional",
+      "in_file": "cases/10_func_report.in",
+      "out_file": "cases/10_func_report.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Aggregate refresh after update and removal"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries and rollback against an empty registry"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact lower and upper beat boundaries"
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative, oversized, and limit sweeps"
+    },
+    {
+      "id": "14_edge_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties.in",
+      "out_file": "cases/14_edge_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single chord, equal scores, and top-K cuts"
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits all following input"
+    },
+    {
+      "id": "16_cf_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_continue.in",
+      "out_file": "cases/16_cf_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines and recoverable errors do not stop the loop"
+    },
+    {
+      "id": "17_err_syntax",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax.in",
+      "out_file": "cases/17_err_syntax.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Arity, identifier, root, quality, and field errors"
+    },
+    {
+      "id": "18_err_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_recovery.in",
+      "out_file": "cases/18_err_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery"
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "640 seeded definitions and interleaved operations"
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "700 interleaved create, mutate, remove, rollback, and query cycles"
+    }
+  ]
+}

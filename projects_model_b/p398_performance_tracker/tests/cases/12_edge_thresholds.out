@@ -1,0 +1,17 @@
+OK REGISTER name=zero sport=track
+OK REGISTER name=edge sport=track
+OK REGISTER name=below sport=track
+OK REGISTER name=elite sport=track
+OK UPDATE player=edge metric=speed value=100 total=100
+OK UPDATE player=edge metric=agility value=80 total=180
+OK UPDATE player=below metric=speed value=59 total=59
+OK UPDATE player=elite metric=speed value=80 total=80
+OK UPDATE player=elite metric=agility value=80 total=160
+OK UPDATE player=elite metric=accuracy value=80 total=240
+OK FILTER metric=speed min=0 sport=* limit=5 matched=4 entries=edge:100,elite:80,below:59,zero:0
+OK FILTER metric=speed min=80 sport=* limit=5 matched=2 entries=edge:100,elite:80
+OK FILTER metric=speed min=100 sport=* limit=5 matched=1 entries=edge:100
+OK REPORT player=edge sport=track speed=100 agility=80 accuracy=0 total=180 mean=60 median=80 spread=100 best=speed band=steady updates=2
+OK REPORT player=elite sport=track speed=80 agility=80 accuracy=80 total=240 mean=80 median=80 spread=0 best=accuracy band=elite updates=3
+OK REPORT player=zero sport=track speed=0 agility=0 accuracy=0 total=0 mean=0 median=0 spread=0 best=accuracy band=developing updates=0
+OK EXIT

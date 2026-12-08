@@ -1,0 +1,11 @@
+OK REGISTER name=gus sport=rowing
+OK UPDATE player=gus metric=speed value=30 total=30
+OK UPDATE player=gus metric=agility value=50 total=80
+OK UPDATE player=gus metric=accuracy value=70 total=150
+OK UPDATE player=gus metric=speed value=90 total=210
+OK REPORT player=gus sport=rowing speed=90 agility=50 accuracy=70 total=210 mean=70 median=70 spread=40 best=speed band=steady updates=4
+OK ROLLBACK player=gus steps=2 total=80
+OK REPORT player=gus sport=rowing speed=30 agility=50 accuracy=0 total=80 mean=26 median=30 spread=50 best=agility band=developing updates=2
+OK ROLLBACK player=gus steps=2 total=0
+OK REPORT player=gus sport=rowing speed=0 agility=0 accuracy=0 total=0 mean=0 median=0 spread=0 best=accuracy band=developing updates=0
+OK EXIT

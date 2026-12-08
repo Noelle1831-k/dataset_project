@@ -1,0 +1,18 @@
+OK REGISTER id=bottom label=Bottom
+OK INGEST id=bottom n=1 value=-1000000
+OK INGEST id=bottom n=2 value=-999999
+OK REGISTER id=top label=Top
+OK INGEST id=top n=1 value=1000000
+OK INGEST id=top n=2 value=999999
+OK REGISTER id=zero label=Zero
+OK INGEST id=zero n=1 value=-1
+OK INGEST id=zero n=2 value=1
+OK INGEST id=zero n=3 value=0
+RESULT count=3 total=7
+ROW id=bottom mean=-999999 median=-999999 latest=-999999 n=2 trend=1
+ROW id=zero mean=0 median=0 latest=0 n=3 trend=0
+ROW id=top mean=999999 median=999999 latest=999999 n=2 trend=-1
+RESULT count=0 total=7
+FORECAST id=zero slope=0 base=0 horizon=2
+PREDICT step=1 value=0
+PREDICT step=2 value=0

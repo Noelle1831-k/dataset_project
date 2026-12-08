@@ -1,0 +1,22 @@
+OK REGISTER id=x1 name=Cross.One category=COMBAT difficulty=4 objectives=5 tags=main done=0 status=ACTIVE progress=0 score=4000 history=1
+OK REGISTER id=x2 name=Cross.Two category=COMBAT difficulty=4 objectives=5 tags=main done=0 status=ACTIVE progress=0 score=4000 history=1
+OK UPDATE id=x1 done=2 status=ACTIVE progress=4000 score=8000 history=2
+OK UPDATE id=x2 done=4 status=PAUSED progress=8000 score=12000 history=2
+OK FILTER count=1
+MATCH id=x2 progress=8000 status=PAUSED category=COMBAT score=12000
+OK LEADERBOARD count=2 metric=progress
+RANK rank=1 id=x2 value=8000
+RANK rank=2 id=x1 value=4000
+STATS count=2 active=1 paused=1 complete=0 mean_progress=6000 median_progress=4000 p90_progress=4000 top_score=12000
+OK ROLLBACK id=x1 steps=1 done=0 status=ACTIVE progress=0 score=4000 history=1
+OK FILTER count=2
+MATCH id=x2 progress=8000 status=PAUSED category=COMBAT score=12000
+MATCH id=x1 progress=0 status=ACTIVE category=COMBAT score=4000
+OK UPDATE id=x1 done=5 status=COMPLETE progress=10000 score=14000 history=2
+OK FILTER count=1
+MATCH id=x1 progress=10000 status=COMPLETE category=COMBAT score=14000
+OK LEADERBOARD count=2 metric=score
+RANK rank=1 id=x1 value=14000
+RANK rank=2 id=x2 value=12000
+STATS count=2 active=0 paused=1 complete=1 mean_progress=9000 median_progress=8000 p90_progress=8000 top_score=14000
+QUEST id=x2 name=Cross.Two category=COMBAT difficulty=4 objectives=5 tags=main done=4 status=PAUSED progress=8000 score=12000 history=2

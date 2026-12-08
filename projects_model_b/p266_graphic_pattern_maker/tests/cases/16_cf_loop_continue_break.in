@@ -1,0 +1,10 @@
+DEFINE id=a motif=dot scale=20 rotation=0 opacity=100 blend=normal tiles=1
+FILTER limit=0
+UPDATE id=missing opacity=50
+FILTER sort=score order=desc limit=1
+ROLLBACK steps=9
+UPDATE id=a opacity=10000
+FILTER sort=opacity order=asc limit=1
+LEADERBOARD k=1
+FILTER min_scale=20 max_scale=20 limit=1
+REPORT

@@ -1,0 +1,15 @@
+REGISTER name=sam sport=rowing
+UPDATE player=ghost metric=speed value=10
+REMOVE player=ghost
+ROLLBACK player=ghost steps=1
+REPORT player=ghost
+ROLLBACK player=sam steps=1
+UPDATE player=sam metric=speed value=55
+REGISTER name=sam sport=track
+REMOVE player=sam
+UPDATE player=sam metric=speed value=60
+REGISTER name=sam sport=track
+UPDATE player=sam metric=accuracy value=88
+ROLLBACK player=sam steps=5
+REPORT player=sam
+EXIT

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p312_game_frenzy",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registers two fighters and resolves a basic strike."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full loadout, strike, step and ranked report workflow."
+    },
+    {
+      "id": "03_func_roles_gear",
+      "tag": "functional",
+      "in_file": "cases/03_func_roles_gear.in",
+      "out_file": "cases/03_func_roles_gear.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every role and every gear slot recomputation."
+    },
+    {
+      "id": "04_func_strike_ko",
+      "tag": "functional",
+      "in_file": "cases/04_func_strike_ko.in",
+      "out_file": "cases/04_func_strike_ko.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Damage accumulation, knockout awards and post-KO guard."
+    },
+    {
+      "id": "05_func_equip_swap",
+      "tag": "functional",
+      "in_file": "cases/05_func_equip_swap.in",
+      "out_file": "cases/05_func_equip_swap.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Gear swaps, maximum hp changes and clamp behavior."
+    },
+    {
+      "id": "06_func_step_regen",
+      "tag": "functional",
+      "in_file": "cases/06_func_step_regen.in",
+      "out_file": "cases/06_func_step_regen.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Tick advancement and capped regeneration for living fighters."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Nested rollback frames followed by fresh mutations."
+    },
+    {
+      "id": "08_func_filter_ranges",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_ranges.in",
+      "out_file": "cases/08_func_filter_ranges.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range filters, KO status, role predicates and sort modes."
+    },
+    {
+      "id": "09_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_leaderboard_ties.in",
+      "out_file": "cases/09_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal scores use deterministic id tie-breaking."
+    },
+    {
+      "id": "10_func_state_reset",
+      "tag": "functional",
+      "in_file": "cases/10_func_state_reset.in",
+      "out_file": "cases/10_func_state_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT discards fighters, scores, ticks and journal frames."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry reports, no-history rollback and empty step."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact bounds for step, top-K, hp filters and minimum damage."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed identifiers, zero/negative counters and huge integers."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-value median arithmetic and complete score ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT ends the stream immediately and trailing input is ignored."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continuation, guard errors and alternating filters."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, duplicate key and argument-domain failures with recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing entity, unknown gear, KO and rollback recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "595-command mixed workload with reports, gear, strikes and rewinds."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "470 interleaved create, equip, strike, step, query and rollback cycles."
+    }
+  ]
+}

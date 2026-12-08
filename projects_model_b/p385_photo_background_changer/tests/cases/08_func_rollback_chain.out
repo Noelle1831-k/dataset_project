@@ -1,0 +1,12 @@
+OK REGISTER id=q score=6781 coverage_bp=3125
+OK MASK id=q mask_px=5400 score=2000 state=edited
+ALERT LOW_CONFIDENCE
+OK REFINE id=q radius=2 tolerance=10 score=3733
+ALERT LOW_CONFIDENCE
+OK REPLACE id=q bg_style=color replaced_px=4200 score=3733
+ALERT LOW_CONFIDENCE
+OK ROLLBACK id=q version=2 state=edited score=2000 mask_px=5400
+OK REPORT id=q width=120 height=80 subject_px=3000 mask_px=5400 score=2000 coverage_bp=5625 bg_style=blur radius=0 tolerance=0 state=edited versions=2
+OK ROLLBACK id=q version=1 state=ready score=6781 mask_px=3000
+OK REPORT id=q width=120 height=80 subject_px=3000 mask_px=3000 score=6781 coverage_bp=3125 bg_style=blur radius=0 tolerance=0 state=ready versions=1
+ERR VERSION

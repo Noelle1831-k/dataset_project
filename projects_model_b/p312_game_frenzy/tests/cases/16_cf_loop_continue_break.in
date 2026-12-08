@@ -1,0 +1,20 @@
+
+INIT
+
+REGISTER id=A role=STRIKER
+REGISTER id=B role=RAVAGER
+
+STRIKE attacker=A target=Z
+
+STRIKE attacker=A target=B
+REPORT mode=filter status=alive top=2
+
+STEP n=3
+REPORT mode=filter status=ko top=2
+REGISTER id=B role=RAVAGER
+REPORT mode=filter role=GUARDIAN
+EQUIP id=A item=BLADE
+	
+REPORT mode=filter role=STRIKER sort=score
+EXIT
+REGISTER id=LATE role=STRIKER

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p046_racing_showdown",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two racers, strategy change, two ticks, inspection and leaderboard."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-command workflow with filtered standings and two-step rollback."
+    },
+    {
+      "id": "03_func_init_reset",
+      "tag": "functional",
+      "in_file": "cases/03_func_init_reset.in",
+      "out_file": "cases/03_func_init_reset.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "INIT clears cars and journal, then a fresh registration is rolled back."
+    },
+    {
+      "id": "04_func_register_modes",
+      "tag": "functional",
+      "in_file": "cases/04_func_register_modes.in",
+      "out_file": "cases/04_func_register_modes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercises every drive mode, optional fields and duplicate rejection."
+    },
+    {
+      "id": "05_func_strategy_sweep",
+      "tag": "functional",
+      "in_file": "cases/05_func_strategy_sweep.in",
+      "out_file": "cases/05_func_strategy_sweep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mode and aggression polarity checked across two simulation phases."
+    },
+    {
+      "id": "06_func_energy_laps",
+      "tag": "functional",
+      "in_file": "cases/06_func_energy_laps.in",
+      "out_file": "cases/06_func_energy_laps.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Long run triggers stalls, lap bonuses and eventual finish placement."
+    },
+    {
+      "id": "07_func_standings_sorts",
+      "tag": "functional",
+      "in_file": "cases/07_func_standings_sorts.in",
+      "out_file": "cases/07_func_standings_sorts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "All three sort keys, id tie-break, team filter and top-K truncation."
+    },
+    {
+      "id": "08_func_filters",
+      "tag": "functional",
+      "in_file": "cases/08_func_filters.in",
+      "out_file": "cases/08_func_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Team predicates, a large score floor yielding EMPTY, and top-1 search."
+    },
+    {
+      "id": "09_func_undo_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_undo_chain.in",
+      "out_file": "cases/09_func_undo_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Layered rollback across step and strategy transactions plus exhaustion."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Cross-command state is preserved and replayed after a targeted undo."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines, empty registry, empty filter and absent rollback history."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact minimum and maximum legal configuration, attribute and top bounds."
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero, negative and out-of-range integers all recover into valid execution."
+    },
+    {
+      "id": "14_edge_ties_single",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_ties_single.in",
+      "out_file": "cases/14_edge_ties_single.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal racers finish together; id ascending resolves placement and ranking ties."
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed exit is rejected, then a clean EXIT stops before trailing commands."
+    },
+    {
+      "id": "16_cf_guards_loops",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_guards_loops.in",
+      "out_file": "cases/16_cf_guards_loops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses, case normalization, leading-zero integers and QUIT termination."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed syntax, duplicate keys, missing args and bad types precede recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, absent-id, bad-enum, range and COMPLETE errors all recover."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "600 commands over 30 racers with 420 mixed operations and 149 tail queries."
+    },
+    {
+      "id": "20_stress_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_churn.in",
+      "out_file": "cases/20_stress_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 4000,
+      "description": "560 commands of repeated INIT, duplicate churn, strategy, rollback and query cycles."
+    }
+  ]
+}

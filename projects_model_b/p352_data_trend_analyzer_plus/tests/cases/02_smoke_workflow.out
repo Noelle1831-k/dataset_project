@@ -1,0 +1,12 @@
+OK REGISTER id=zeta label=Zeta
+OK REGISTER id=beta label=Beta
+OK INGEST id=beta n=1 value=5
+OK INGEST id=zeta n=1 value=-2
+OK INGEST id=beta n=2 value=9
+OK REVISE id=beta point=1 value=7 n=2
+RESULT count=1 total=3
+ROW id=beta mean=8 median=8 latest=9 n=2 trend=2
+OK ROLLBACK steps=2 undone=2
+RESULT count=2 total=2
+ROW id=beta mean=5 median=5 latest=5 n=1 trend=0
+ROW id=zeta mean=-2 median=-2 latest=-2 n=1 trend=0

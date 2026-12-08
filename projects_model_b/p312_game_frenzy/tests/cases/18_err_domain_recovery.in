@@ -1,0 +1,24 @@
+INIT
+ROLLBACK n=1
+REGISTER id=A role=STRIKER
+REGISTER id=B role=RAVAGER
+REGISTER id=A role=STRIKER
+EQUIP id=A item=BLADE
+EQUIP id=C item=BLADE
+EQUIP id=B item=NUKE
+ROLLBACK n=99
+STRIKE attacker=A target=A
+STRIKE attacker=A target=Z
+STRIKE attacker=A target=B
+STRIKE attacker=A target=B
+STRIKE attacker=A target=B
+STRIKE attacker=A target=B
+STRIKE attacker=A target=B
+STRIKE attacker=A target=B
+REPORT id=A
+REPORT id=B
+ROLLBACK n=3
+REPORT id=B
+REGISTER id=C role=STRIKER
+REPORT mode=leaderboard top=3
+EXIT

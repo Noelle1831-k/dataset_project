@@ -1,0 +1,18 @@
+OK DEFINE id=x rev=1 score=494 alert=low_opacity
+OK DEFINE id=y rev=1 score=3126 alert=none
+OK DEFINE id=z rev=1 score=798 alert=none
+OK UPDATE id=x rev=2 score=2589 alert=none
+OK REMOVE id=y
+OK ROLLBACK steps=2 remaining=3
+FILTER count=3
+ITEM id=y motif=wave scale=620 rotation=95 opacity=7800 blend=screen tiles=12 rev=1 score=3126
+ITEM id=z motif=stripe scale=140 rotation=0 opacity=4400 blend=normal tiles=6 rev=1 score=798
+ITEM id=x motif=grid scale=25 rotation=-170 opacity=200 blend=multiply tiles=2 rev=1 score=494
+OK UPDATE id=z rev=2 score=673 alert=none
+REPORT total=3
+REPORT scale_mean=261 scale_median=140 opacity_mean=4133 opacity_p90=7800 score_mean=1431 high_impact=0 low_opacity=1
+REPORT top_motif=dot
+LEADERBOARD count=3
+RANK pos=1 id=y score=3126
+RANK pos=2 id=z score=673
+RANK pos=3 id=x score=494

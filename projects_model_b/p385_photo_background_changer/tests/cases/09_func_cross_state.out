@@ -1,0 +1,15 @@
+OK REGISTER id=s1 score=7250 coverage_bp=5000
+OK REGISTER id=s2 score=7000 coverage_bp=4000
+OK MASK id=s1 mask_px=10000 score=0 state=edited
+ALERT LOW_CONFIDENCE
+OK REPLACE id=s1 bg_style=gradient replaced_px=0 score=0
+ALERT LOW_CONFIDENCE
+OK FILTER count=1
+ROW id=s1 state=edited bg_style=gradient score=0 mask_px=10000
+OK FILTER count=1
+ROW id=s2 state=ready bg_style=blur score=7000 mask_px=4000
+OK ROLLBACK id=s1 version=1 state=ready score=7250 mask_px=5000
+OK FILTER count=2
+ROW id=s2 state=ready bg_style=blur score=7000 mask_px=4000
+ROW id=s1 state=ready bg_style=color score=7250 mask_px=5000
+OK SUMMARY count=2 mean_score=7125 median_score=7125 min_score=7000 max_score=7250 color=1 blur=1 gradient=0

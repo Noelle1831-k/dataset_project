@@ -1,0 +1,677 @@
+OK INIT cash=20000 plots=5 pens=4 tick=0 season=spring weather=cloudy
+OK PLANT plot=1 crop=wheat cost=60 progress=0 tick=0 cash=19940
+OK RAISE pen=3 animal=cow cost=360 tick=0 cash=19580
+ERR PEN_EMPTY
+OK ADVANCE tick=2 season=spring weather=storm harvested=0 produced=0 cash=19580
+ERR NO_STOCK
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=3 tick=0 cash=19580
+OK ADVANCE tick=1 season=spring weather=sunny harvested=0 produced=0 cash=19580
+REPORT tick=1 season=spring weather=sunny cash=19580
+STAT plots=5 planted=1 ready=0 mean=2 median=2 max=2
+STAT pens=4 stocked=1 starved=1 produced=0
+STAT items=0 qty=0 value=0 top=-
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=corn cost=110 progress=0 tick=1 cash=19470
+OK RAISE pen=2 animal=cow cost=360 tick=1 cash=19110
+OK TEND pen=2 amount=3 cost=15 feed=3 cash=19095
+OK ADVANCE tick=3 season=spring weather=cloudy harvested=1 produced=5 cash=19095
+ERR NO_STOCK
+ERR RANGE
+ROW id=2 kind=animal name=cow value=5
+END count=1 total=5
+OK ROLLBACK steps=2 depth=6 tick=1 cash=19110
+OK ADVANCE tick=2 season=spring weather=storm harvested=0 produced=0 cash=19110
+REPORT tick=2 season=spring weather=storm cash=19110
+STAT plots=5 planted=2 ready=0 mean=1 median=1 max=2
+STAT pens=4 stocked=2 starved=3 produced=0
+STAT items=0 qty=0 value=0 top=-
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=barley cost=40 progress=0 tick=2 cash=19070
+OK RAISE pen=1 animal=goat cost=240 tick=2 cash=18830
+OK TEND pen=2 amount=3 cost=15 feed=3 cash=18815
+OK ADVANCE tick=3 season=spring weather=cloudy harvested=1 produced=5 cash=18815
+ERR NO_STOCK
+ERR RANGE
+ROW id=2 kind=animal name=cow value=5
+ROW id=3 kind=animal name=cow value=0
+ROW id=1 kind=animal name=goat value=0
+END count=3 total=5
+OK ROLLBACK steps=1 depth=10 tick=2 cash=18815
+OK ADVANCE tick=3 season=spring weather=cloudy harvested=1 produced=5 cash=18815
+REPORT tick=3 season=spring weather=cloudy cash=18815
+STAT plots=5 planted=2 ready=0 mean=1 median=1 max=1
+STAT pens=4 stocked=3 starved=5 produced=5
+STAT items=2 qty=10 value=1850 top=milk
+END
+ERR UNKNOWN_COMMAND
+ERR PLOT_BUSY
+ERR PEN_BUSY
+ERR PEN_EMPTY
+OK ADVANCE tick=5 season=spring weather=sunny harvested=2 produced=0 cash=18815
+ERR NO_STOCK
+ERR RANGE
+ROW id=2 kind=animal name=cow value=5
+END count=1 total=5
+OK ROLLBACK steps=1 depth=11 tick=3 cash=18815
+OK ADVANCE tick=4 season=spring weather=sunny harvested=1 produced=0 cash=18815
+REPORT tick=4 season=spring weather=sunny cash=18815
+STAT plots=5 planted=1 ready=0 mean=3 median=3 max=3
+STAT pens=4 stocked=3 starved=8 produced=5
+STAT items=3 qty=16 value=2444 top=barley
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=pumpkin cost=180 progress=0 tick=4 cash=18635
+ERR PEN_BUSY
+OK TEND pen=3 amount=11 cost=55 feed=11 cash=18580
+OK ADVANCE tick=8 season=spring weather=sunny harvested=1 produced=20 cash=18580
+ERR NO_STOCK
+ERR RANGE
+ROW id=1 kind=crop name=pumpkin value=6
+END count=1 total=6
+OK ROLLBACK steps=1 depth=14 tick=4 cash=18580
+OK ADVANCE tick=5 season=spring weather=sunny harvested=1 produced=5 cash=18580
+REPORT tick=5 season=spring weather=sunny cash=18580
+STAT plots=5 planted=1 ready=0 mean=2 median=2 max=2
+STAT pens=4 stocked=3 starved=10 produced=10
+STAT items=4 qty=29 value=5602 top=milk
+END
+ERR UNKNOWN_COMMAND
+ERR PLOT_BUSY
+ERR PEN_BUSY
+OK TEND pen=1 amount=7 cost=35 feed=7 cash=18545
+OK ADVANCE tick=7 season=spring weather=cloudy harvested=0 produced=18 cash=18545
+ERR NO_STOCK
+ERR RANGE
+ROW id=1 kind=crop name=pumpkin value=4
+END count=1 total=4
+OK ROLLBACK steps=1 depth=16 tick=5 cash=18545
+OK ADVANCE tick=6 season=spring weather=rain harvested=0 produced=9 cash=18545
+REPORT tick=6 season=spring weather=rain cash=18545
+STAT plots=5 planted=1 ready=0 mean=3 median=3 max=3
+STAT pens=4 stocked=3 starved=11 produced=19
+STAT items=5 qty=38 value=6349 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=wheat cost=60 progress=0 tick=6 cash=18485
+ERR PEN_BUSY
+OK TEND pen=3 amount=5 cost=25 feed=12 cash=18460
+OK ADVANCE tick=9 season=spring weather=rain harvested=2 produced=27 cash=18460
+ERR NO_STOCK
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=19 tick=6 cash=18460
+OK ADVANCE tick=7 season=spring weather=cloudy harvested=0 produced=9 cash=18460
+REPORT tick=7 season=spring weather=cloudy cash=18460
+STAT plots=5 planted=2 ready=0 mean=2 median=2 max=4
+STAT pens=4 stocked=3 starved=12 produced=28
+STAT items=5 qty=47 value=9120 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=5 crop=pumpkin cost=180 progress=0 tick=7 cash=18280
+ERR PEN_BUSY
+ERR PEN_EMPTY
+OK ADVANCE tick=11 season=spring weather=sunny harvested=2 produced=36 cash=18280
+ERR NO_STOCK
+ERR RANGE
+ROW id=5 kind=crop name=pumpkin value=6
+END count=1 total=6
+OK ROLLBACK steps=2 depth=20 tick=7 cash=18460
+OK ADVANCE tick=8 season=spring weather=sunny harvested=1 produced=9 cash=18460
+REPORT tick=8 season=spring weather=sunny cash=18460
+STAT plots=5 planted=1 ready=0 mean=6 median=6 max=6
+STAT pens=4 stocked=3 starved=13 produced=37
+STAT items=5 qty=61 value=12178 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=pumpkin cost=180 progress=0 tick=8 cash=18280
+ERR PEN_BUSY
+ERR PEN_EMPTY
+OK ADVANCE tick=11 season=spring weather=sunny harvested=1 produced=27 cash=18280
+OK SELL item=milk qty=13 unit=262 total=3406 cash=21686
+ERR RANGE
+ROW id=1 kind=animal name=goat value=24
+ROW id=2 kind=animal name=cow value=5
+ROW id=3 kind=animal name=cow value=35
+END count=3 total=64
+OK ROLLBACK steps=2 depth=22 tick=8 cash=18280
+OK ADVANCE tick=9 season=spring weather=rain harvested=1 produced=9 cash=18280
+REPORT tick=9 season=spring weather=rain cash=18280
+STAT plots=5 planted=1 ready=0 mean=1 median=1 max=1
+STAT pens=4 stocked=3 starved=14 produced=46
+STAT items=6 qty=74 value=13262 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=pumpkin cost=180 progress=0 tick=9 cash=18100
+ERR PEN_BUSY
+ERR PEN_EMPTY
+OK ADVANCE tick=10 season=spring weather=cloudy harvested=0 produced=9 cash=18100
+ERR NO_STOCK
+ERR RANGE
+ROW id=2 kind=animal name=cow value=5
+ROW id=3 kind=animal name=cow value=30
+ROW id=1 kind=animal name=goat value=20
+END count=3 total=55
+OK ROLLBACK steps=2 depth=23 tick=9 cash=18280
+OK ADVANCE tick=10 season=spring weather=cloudy harvested=0 produced=9 cash=18280
+REPORT tick=10 season=spring weather=cloudy cash=18280
+STAT plots=5 planted=1 ready=0 mean=2 median=2 max=2
+STAT pens=4 stocked=3 starved=15 produced=55
+STAT items=6 qty=83 value=16990 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=5 crop=wheat cost=60 progress=0 tick=10 cash=18220
+OK RAISE pen=4 animal=goat cost=240 tick=10 cash=17980
+OK TEND pen=1 amount=7 cost=35 feed=9 cash=17945
+OK ADVANCE tick=12 season=summer weather=storm harvested=0 produced=18 cash=17945
+OK SELL item=milk qty=22 unit=172 total=3784 cash=21729
+ERR RANGE
+ROW id=2 kind=animal name=cow value=5
+ROW id=3 kind=animal name=cow value=40
+ROW id=1 kind=animal name=goat value=28
+ROW id=4 kind=animal name=goat value=0
+END count=4 total=73
+OK ROLLBACK steps=1 depth=28 tick=12 cash=17945
+OK ADVANCE tick=13 season=summer weather=cloudy harvested=1 produced=4 cash=17945
+REPORT tick=13 season=summer weather=cloudy cash=17945
+STAT plots=5 planted=1 ready=0 mean=5 median=5 max=5
+STAT pens=4 stocked=4 starved=22 produced=77
+STAT items=6 qty=110 value=20230 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=barley cost=40 progress=0 tick=13 cash=17905
+ERR PEN_BUSY
+OK TEND pen=2 amount=8 cost=40 feed=8 cash=17865
+OK ADVANCE tick=15 season=summer weather=sunny harvested=2 produced=18 cash=17865
+ERR NO_STOCK
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=31 tick=13 cash=17865
+OK ADVANCE tick=14 season=summer weather=sunny harvested=2 produced=9 cash=17865
+REPORT tick=14 season=summer weather=sunny cash=17865
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=24 produced=86
+STAT items=6 qty=129 value=25015 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=4 crop=barley cost=40 progress=0 tick=14 cash=17825
+ERR PEN_BUSY
+OK TEND pen=4 amount=9 cost=45 feed=9 cash=17780
+OK ADVANCE tick=18 season=summer weather=sunny harvested=1 produced=47 cash=17780
+ERR NO_STOCK
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=34 tick=14 cash=17780
+OK ADVANCE tick=15 season=summer weather=sunny harvested=1 produced=13 cash=17780
+REPORT tick=15 season=summer weather=sunny cash=17780
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=25 produced=99
+STAT items=6 qty=148 value=27908 top=milk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=wheat cost=60 progress=0 tick=15 cash=17720
+ERR PEN_BUSY
+OK TEND pen=4 amount=11 cost=55 feed=19 cash=17665
+OK ADVANCE tick=17 season=summer weather=cloudy harvested=0 produced=26 cash=17665
+OK SELL item=goatmilk qty=18 unit=147 total=2646 cash=20311
+ERR RANGE
+ROW id=3 kind=crop name=wheat value=2
+END count=1 total=2
+OK ROLLBACK steps=1 depth=38 tick=17 cash=17665
+OK ADVANCE tick=18 season=summer weather=sunny harvested=1 produced=8 cash=17665
+REPORT tick=18 season=summer weather=sunny cash=17665
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=29 produced=133
+STAT items=6 qty=187 value=34589 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=4 crop=barley cost=40 progress=0 tick=18 cash=17625
+ERR PEN_BUSY
+OK TEND pen=1 amount=10 cost=50 feed=11 cash=17575
+OK ADVANCE tick=19 season=summer weather=rain harvested=0 produced=8 cash=17575
+OK SELL item=goatmilk qty=19 unit=129 total=2451 cash=20026
+ERR RANGE
+ROW id=1 kind=animal name=goat value=56
+ROW id=2 kind=animal name=cow value=25
+ROW id=3 kind=animal name=cow value=40
+ROW id=4 kind=animal name=goat value=20
+END count=4 total=141
+OK ROLLBACK steps=1 depth=42 tick=19 cash=17575
+OK ADVANCE tick=20 season=summer weather=cloudy harvested=1 produced=8 cash=17575
+REPORT tick=20 season=summer weather=cloudy cash=17575
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=33 produced=149
+STAT items=6 qty=209 value=35810 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=5 crop=pumpkin cost=180 progress=0 tick=20 cash=17395
+ERR PEN_BUSY
+OK TEND pen=2 amount=5 cost=25 feed=5 cash=17370
+OK ADVANCE tick=24 season=autumn weather=sunny harvested=0 produced=42 cash=17370
+OK SELL item=milk qty=7 unit=309 total=2163 cash=19533
+ERR RANGE
+ROW id=5 kind=crop name=pumpkin value=5
+END count=1 total=5
+OK ROLLBACK steps=2 depth=45 tick=20 cash=17370
+OK ADVANCE tick=21 season=summer weather=sunny harvested=0 produced=13 cash=17370
+REPORT tick=21 season=summer weather=sunny cash=17370
+STAT plots=5 planted=1 ready=0 mean=2 median=2 max=2
+STAT pens=4 stocked=4 starved=34 produced=162
+STAT items=6 qty=222 value=39946 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=barley cost=40 progress=0 tick=21 cash=17330
+ERR PEN_BUSY
+OK TEND pen=3 amount=10 cost=50 feed=10 cash=17280
+OK ADVANCE tick=22 season=summer weather=storm harvested=0 produced=18 cash=17280
+ERR NO_STOCK
+ERR RANGE
+ROW id=3 kind=crop name=barley value=0
+ROW id=5 kind=crop name=pumpkin value=2
+END count=2 total=2
+OK ROLLBACK steps=2 depth=47 tick=21 cash=17330
+OK ADVANCE tick=22 season=summer weather=storm harvested=0 produced=13 cash=17330
+REPORT tick=22 season=summer weather=storm cash=17330
+STAT plots=5 planted=2 ready=0 mean=1 median=1 max=2
+STAT pens=4 stocked=4 starved=35 produced=175
+STAT items=6 qty=235 value=30252 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+ERR PLOT_BUSY
+ERR PEN_BUSY
+OK TEND pen=2 amount=2 cost=10 feed=3 cash=17320
+OK ADVANCE tick=23 season=summer weather=cloudy harvested=0 produced=13 cash=17320
+OK SELL item=wheat qty=7 unit=110 total=770 cash=18090
+ERR RANGE
+ROW id=5 kind=crop name=pumpkin value=3
+ROW id=3 kind=crop name=barley value=1
+END count=2 total=4
+OK ROLLBACK steps=2 depth=49 tick=22 cash=17320
+OK ADVANCE tick=23 season=summer weather=cloudy harvested=0 produced=13 cash=17320
+REPORT tick=23 season=summer weather=cloudy cash=17320
+STAT plots=5 planted=2 ready=0 mean=2 median=2 max=3
+STAT pens=4 stocked=4 starved=36 produced=188
+STAT items=6 qty=248 value=42788 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=pumpkin cost=180 progress=0 tick=23 cash=17140
+ERR PEN_BUSY
+OK TEND pen=3 amount=10 cost=50 feed=10 cash=17090
+OK ADVANCE tick=26 season=autumn weather=rain harvested=2 produced=39 cash=17090
+ERR NO_STOCK
+ERR RANGE
+ROW id=1 kind=crop name=pumpkin value=5
+END count=1 total=5
+OK ROLLBACK steps=1 depth=52 tick=23 cash=17090
+OK ADVANCE tick=24 season=autumn weather=sunny harvested=1 produced=13 cash=17090
+REPORT tick=24 season=autumn weather=sunny cash=17090
+STAT plots=5 planted=2 ready=0 mean=3 median=3 max=5
+STAT pens=4 stocked=4 starved=37 produced=201
+STAT items=6 qty=267 value=61145 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=corn cost=110 progress=0 tick=24 cash=16980
+ERR PEN_BUSY
+OK TEND pen=1 amount=6 cost=30 feed=11 cash=16950
+OK ADVANCE tick=25 season=autumn weather=sunny harvested=1 produced=13 cash=16950
+OK SELL item=goatmilk qty=17 unit=197 total=3349 cash=20299
+ERR RANGE
+ROW id=1 kind=crop name=pumpkin value=4
+ROW id=3 kind=crop name=corn value=2
+END count=2 total=6
+OK ROLLBACK steps=2 depth=55 tick=24 cash=16950
+OK ADVANCE tick=25 season=autumn weather=sunny harvested=1 produced=13 cash=16950
+REPORT tick=25 season=autumn weather=sunny cash=16950
+STAT plots=5 planted=2 ready=0 mean=3 median=3 max=4
+STAT pens=4 stocked=4 starved=38 produced=214
+STAT items=6 qty=284 value=66246 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=5 crop=corn cost=110 progress=0 tick=25 cash=16840
+ERR PEN_BUSY
+OK TEND pen=2 amount=12 cost=60 feed=12 cash=16780
+OK ADVANCE tick=28 season=autumn weather=sunny harvested=2 produced=54 cash=16780
+ERR NO_STOCK
+ERR RANGE
+ROW id=5 kind=crop name=corn value=4
+END count=1 total=4
+OK ROLLBACK steps=2 depth=57 tick=25 cash=16840
+OK ADVANCE tick=26 season=autumn weather=rain harvested=0 produced=13 cash=16840
+REPORT tick=26 season=autumn weather=rain cash=16840
+STAT plots=5 planted=3 ready=0 mean=3 median=3 max=5
+STAT pens=4 stocked=4 starved=39 produced=227
+STAT items=6 qty=297 value=58121 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=wheat cost=60 progress=0 tick=26 cash=16780
+ERR PEN_BUSY
+OK TEND pen=1 amount=6 cost=30 feed=15 cash=16750
+OK ADVANCE tick=28 season=autumn weather=sunny harvested=3 produced=26 cash=16750
+OK SELL item=wheat qty=20 unit=148 total=2960 cash=19710
+ERR RANGE
+ROW id=1 kind=animal name=goat value=92
+ROW id=2 kind=animal name=cow value=40
+ROW id=3 kind=animal name=cow value=65
+ROW id=4 kind=animal name=goat value=56
+END count=4 total=253
+OK ROLLBACK steps=1 depth=61 tick=28 cash=16750
+OK ADVANCE tick=29 season=autumn weather=rain harvested=1 produced=8 cash=16750
+REPORT tick=29 season=autumn weather=rain cash=16750
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=43 produced=261
+STAT items=6 qty=356 value=70583 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=pumpkin cost=180 progress=0 tick=29 cash=16570
+ERR PEN_BUSY
+OK TEND pen=2 amount=7 cost=35 feed=7 cash=16535
+OK ADVANCE tick=33 season=autumn weather=cloudy harvested=0 produced=47 cash=16535
+ERR NO_STOCK
+ERR RANGE
+ROW id=1 kind=animal name=goat value=112
+ROW id=2 kind=animal name=cow value=55
+ROW id=3 kind=animal name=cow value=65
+ROW id=4 kind=animal name=goat value=76
+END count=4 total=308
+OK ROLLBACK steps=1 depth=64 tick=29 cash=16535
+OK ADVANCE tick=30 season=autumn weather=cloudy harvested=0 produced=13 cash=16535
+REPORT tick=30 season=autumn weather=cloudy cash=16535
+STAT plots=5 planted=1 ready=0 mean=1 median=1 max=1
+STAT pens=4 stocked=4 starved=44 produced=274
+STAT items=6 qty=369 value=83395 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=corn cost=110 progress=0 tick=30 cash=16425
+ERR PEN_BUSY
+OK TEND pen=3 amount=1 cost=5 feed=1 cash=16420
+OK ADVANCE tick=31 season=autumn weather=sunny harvested=0 produced=13 cash=16420
+OK SELL item=barley qty=10 unit=98 total=980 cash=17400
+ERR RANGE
+ROW id=1 kind=animal name=goat value=104
+ROW id=4 kind=animal name=goat value=68
+ROW id=3 kind=animal name=cow value=65
+ROW id=2 kind=animal name=cow value=50
+END count=4 total=287
+OK ROLLBACK steps=2 depth=67 tick=30 cash=16420
+OK ADVANCE tick=31 season=autumn weather=sunny harvested=0 produced=13 cash=16420
+REPORT tick=31 season=autumn weather=sunny cash=16420
+STAT plots=5 planted=2 ready=0 mean=2 median=2 max=3
+STAT pens=4 stocked=4 starved=45 produced=287
+STAT items=6 qty=382 value=90483 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+ERR PLOT_BUSY
+ERR PEN_BUSY
+OK TEND pen=3 amount=5 cost=25 feed=5 cash=16395
+OK ADVANCE tick=32 season=autumn weather=storm harvested=0 produced=18 cash=16395
+ERR NO_STOCK
+ERR RANGE
+ROW id=3 kind=crop name=corn value=2
+ROW id=1 kind=crop name=pumpkin value=3
+END count=2 total=5
+OK ROLLBACK steps=1 depth=69 tick=31 cash=16395
+OK ADVANCE tick=32 season=autumn weather=storm harvested=0 produced=18 cash=16395
+REPORT tick=32 season=autumn weather=storm cash=16395
+STAT plots=5 planted=2 ready=0 mean=2 median=2 max=3
+STAT pens=4 stocked=4 starved=45 produced=305
+STAT items=6 qty=400 value=68050 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=5 crop=pumpkin cost=180 progress=0 tick=32 cash=16215
+ERR PEN_BUSY
+OK TEND pen=1 amount=6 cost=30 feed=15 cash=16185
+OK ADVANCE tick=36 season=winter weather=rain harvested=2 produced=29 cash=16185
+OK SELL item=pumpkin qty=14 unit=457 total=6398 cash=22583
+ERR RANGE
+ROW id=1 kind=animal name=goat value=124
+ROW id=4 kind=animal name=goat value=80
+ROW id=3 kind=animal name=cow value=75
+ROW id=2 kind=animal name=cow value=55
+END count=4 total=334
+OK ROLLBACK steps=2 depth=72 tick=32 cash=16185
+OK ADVANCE tick=33 season=autumn weather=cloudy harvested=0 produced=13 cash=16185
+REPORT tick=33 season=autumn weather=cloudy cash=16185
+STAT plots=5 planted=3 ready=0 mean=2 median=3 max=4
+STAT pens=4 stocked=4 starved=46 produced=318
+STAT items=6 qty=413 value=93807 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=corn cost=110 progress=0 tick=33 cash=16075
+ERR PEN_BUSY
+OK TEND pen=4 amount=4 cost=20 feed=5 cash=16055
+OK ADVANCE tick=35 season=autumn weather=sunny harvested=2 produced=16 cash=16055
+OK SELL item=milk qty=3 unit=309 total=927 cash=16982
+ERR RANGE
+ROW id=2 kind=animal name=cow value=55
+ROW id=3 kind=animal name=cow value=75
+ROW id=1 kind=animal name=goat value=120
+ROW id=4 kind=animal name=goat value=84
+END count=4 total=334
+OK ROLLBACK steps=1 depth=76 tick=35 cash=16055
+OK ADVANCE tick=36 season=winter weather=rain harvested=1 produced=8 cash=16055
+REPORT tick=36 season=winter weather=rain cash=16055
+STAT plots=5 planted=1 ready=0 mean=6 median=6 max=6
+STAT pens=4 stocked=4 starved=52 produced=342
+STAT items=6 qty=457 value=101311 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=3 crop=wheat cost=60 progress=0 tick=36 cash=15995
+ERR PEN_BUSY
+OK TEND pen=2 amount=2 cost=10 feed=2 cash=15985
+OK ADVANCE tick=37 season=winter weather=cloudy harvested=1 produced=13 cash=15985
+OK SELL item=corn qty=14 unit=286 total=4004 cash=19989
+ERR RANGE
+ROW id=3 kind=crop name=wheat value=1
+END count=1 total=1
+OK ROLLBACK steps=1 depth=80 tick=37 cash=15985
+OK ADVANCE tick=38 season=winter weather=sunny harvested=1 produced=8 cash=15985
+REPORT tick=38 season=winter weather=sunny cash=15985
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=55 produced=363
+STAT items=6 qty=487 value=129003 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=wheat cost=60 progress=0 tick=38 cash=15925
+ERR PEN_BUSY
+OK TEND pen=2 amount=12 cost=60 feed=12 cash=15865
+OK ADVANCE tick=42 season=winter weather=storm harvested=1 produced=36 cash=15865
+OK SELL item=goatmilk qty=2 unit=156 total=312 cash=16177
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=2 depth=83 tick=38 cash=15865
+OK ADVANCE tick=39 season=winter weather=rain harvested=0 produced=9 cash=15865
+REPORT tick=39 season=winter weather=rain cash=15865
+STAT plots=5 planted=1 ready=0 mean=1 median=1 max=1
+STAT pens=4 stocked=4 starved=57 produced=372
+STAT items=6 qty=496 value=110344 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=4 crop=wheat cost=60 progress=0 tick=39 cash=15805
+ERR PEN_BUSY
+OK TEND pen=2 amount=4 cost=20 feed=14 cash=15785
+OK ADVANCE tick=42 season=winter weather=storm harvested=2 produced=27 cash=15785
+OK SELL item=milk qty=14 unit=243 total=3402 cash=19187
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=2 depth=86 tick=39 cash=15785
+OK ADVANCE tick=40 season=winter weather=cloudy harvested=0 produced=9 cash=15785
+REPORT tick=40 season=winter weather=cloudy cash=15785
+STAT plots=5 planted=2 ready=0 mean=1 median=1 max=2
+STAT pens=4 stocked=4 starved=59 produced=381
+STAT items=6 qty=505 value=127933 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+ERR PLOT_BUSY
+ERR PEN_BUSY
+OK TEND pen=1 amount=9 cost=45 feed=16 cash=15740
+OK ADVANCE tick=42 season=winter weather=storm harvested=2 produced=18 cash=15740
+OK SELL item=pumpkin qty=8 unit=390 total=3120 cash=18860
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=89 tick=42 cash=15740
+OK ADVANCE tick=43 season=winter weather=cloudy harvested=0 produced=9 cash=15740
+REPORT tick=43 season=winter weather=cloudy cash=15740
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=65 produced=408
+STAT items=6 qty=542 value=136864 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=4 crop=corn cost=110 progress=0 tick=43 cash=15630
+ERR PEN_BUSY
+OK TEND pen=1 amount=7 cost=35 feed=20 cash=15595
+OK ADVANCE tick=46 season=winter weather=rain harvested=1 produced=27 cash=15595
+OK SELL item=milk qty=6 unit=286 total=1716 cash=17311
+ERR RANGE
+ROW id=1 kind=animal name=goat value=164
+ROW id=2 kind=animal name=cow value=100
+ROW id=4 kind=animal name=goat value=96
+ROW id=3 kind=animal name=cow value=75
+END count=4 total=435
+OK ROLLBACK steps=1 depth=93 tick=46 cash=15595
+OK ADVANCE tick=47 season=winter weather=cloudy harvested=0 produced=4 cash=15595
+REPORT tick=47 season=winter weather=cloudy cash=15595
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=74 produced=439
+STAT items=6 qty=581 value=147355 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=wheat cost=60 progress=0 tick=47 cash=15535
+ERR PEN_BUSY
+OK TEND pen=3 amount=11 cost=55 feed=11 cash=15480
+OK ADVANCE tick=49 season=spring weather=rain harvested=1 produced=18 cash=15480
+OK SELL item=wheat qty=8 unit=105 total=840 cash=16320
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=2 depth=94 tick=47 cash=15480
+OK ADVANCE tick=48 season=spring weather=sunny harvested=0 produced=9 cash=15480
+REPORT tick=48 season=spring weather=sunny cash=15480
+STAT plots=5 planted=1 ready=0 mean=2 median=2 max=2
+STAT pens=4 stocked=4 starved=76 produced=448
+STAT items=6 qty=590 value=120912 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=barley cost=40 progress=0 tick=48 cash=15440
+ERR PEN_BUSY
+OK TEND pen=2 amount=1 cost=5 feed=1 cash=15435
+OK ADVANCE tick=52 season=spring weather=storm harvested=2 produced=36 cash=15435
+OK SELL item=wheat qty=4 unit=90 total=360 cash=15795
+ERR RANGE
+ROW id=2 kind=animal name=cow value=100
+ROW id=3 kind=animal name=cow value=100
+ROW id=1 kind=animal name=goat value=188
+ROW id=4 kind=animal name=goat value=96
+END count=4 total=484
+OK ROLLBACK steps=2 depth=94 tick=48 cash=15435
+OK ADVANCE tick=49 season=spring weather=rain harvested=1 produced=9 cash=15435
+REPORT tick=49 season=spring weather=rain cash=15435
+STAT plots=5 planted=1 ready=0 mean=1 median=1 max=1
+STAT pens=4 stocked=4 starved=78 produced=457
+STAT items=6 qty=604 value=103317 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=corn cost=110 progress=0 tick=49 cash=15325
+ERR PEN_BUSY
+OK TEND pen=2 amount=3 cost=15 feed=3 cash=15310
+OK ADVANCE tick=50 season=spring weather=cloudy harvested=1 produced=14 cash=15310
+OK SELL item=barley qty=8 unit=80 total=640 cash=15950
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=95 tick=50 cash=15310
+OK ADVANCE tick=51 season=spring weather=sunny harvested=0 produced=9 cash=15310
+REPORT tick=51 season=spring weather=sunny cash=15310
+STAT plots=5 planted=1 ready=0 mean=3 median=3 max=3
+STAT pens=4 stocked=4 starved=81 produced=480
+STAT items=6 qty=633 value=129302 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+ERR PLOT_BUSY
+ERR PEN_BUSY
+OK TEND pen=4 amount=12 cost=60 feed=12 cash=15250
+OK ADVANCE tick=53 season=spring weather=cloudy harvested=0 produced=21 cash=15250
+OK SELL item=barley qty=25 unit=80 total=2000 cash=17250
+ERR RANGE
+ROW id=2 kind=crop name=corn value=4
+END count=1 total=4
+OK ROLLBACK steps=2 depth=94 tick=51 cash=15250
+OK ADVANCE tick=52 season=spring weather=storm harvested=0 produced=13 cash=15250
+REPORT tick=52 season=spring weather=storm cash=15250
+STAT plots=5 planted=1 ready=0 mean=3 median=3 max=3
+STAT pens=4 stocked=4 starved=82 produced=493
+STAT items=6 qty=646 value=94225 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=5 crop=barley cost=40 progress=0 tick=52 cash=15210
+ERR PEN_BUSY
+OK TEND pen=2 amount=8 cost=40 feed=8 cash=15170
+OK ADVANCE tick=54 season=spring weather=sunny harvested=2 produced=26 cash=15170
+OK SELL item=goatmilk qty=4 unit=168 total=672 cash=15842
+ERR RANGE
+END count=0 total=0
+OK ROLLBACK steps=1 depth=95 tick=54 cash=15170
+OK ADVANCE tick=55 season=spring weather=sunny harvested=0 produced=13 cash=15170
+REPORT tick=55 season=spring weather=sunny cash=15170
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=85 produced=532
+STAT items=6 qty=699 value=142270 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=2 crop=barley cost=40 progress=0 tick=55 cash=15130
+ERR PEN_BUSY
+OK TEND pen=3 amount=4 cost=20 feed=4 cash=15110
+OK ADVANCE tick=57 season=spring weather=cloudy harvested=1 produced=31 cash=15110
+OK SELL item=milk qty=15 unit=250 total=3750 cash=18860
+ERR RANGE
+ROW id=1 kind=animal name=goat value=208
+ROW id=2 kind=animal name=cow value=125
+ROW id=4 kind=animal name=goat value=120
+ROW id=3 kind=animal name=cow value=110
+END count=4 total=563
+OK ROLLBACK steps=1 depth=95 tick=57 cash=15110
+OK ADVANCE tick=58 season=spring weather=sunny harvested=0 produced=8 cash=15110
+REPORT tick=58 season=spring weather=sunny cash=15110
+STAT plots=5 planted=0 ready=0 mean=0 median=0 max=0
+STAT pens=4 stocked=4 starved=88 produced=571
+STAT items=6 qty=744 value=150736 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=4 crop=pumpkin cost=180 progress=0 tick=58 cash=14930
+ERR PEN_BUSY
+OK TEND pen=3 amount=8 cost=40 feed=8 cash=14890
+OK ADVANCE tick=62 season=summer weather=storm harvested=0 produced=52 cash=14890
+OK SELL item=pumpkin qty=20 unit=276 total=5520 cash=20410
+ERR RANGE
+ROW id=1 kind=animal name=goat value=228
+ROW id=4 kind=animal name=goat value=140
+ROW id=3 kind=animal name=cow value=130
+ROW id=2 kind=animal name=cow value=125
+END count=4 total=623
+OK ROLLBACK steps=1 depth=95 tick=62 cash=14890
+OK ADVANCE tick=63 season=summer weather=cloudy harvested=0 produced=8 cash=14890
+REPORT tick=63 season=summer weather=cloudy cash=14890
+STAT plots=5 planted=1 ready=0 mean=5 median=5 max=5
+STAT pens=4 stocked=4 starved=94 produced=631
+STAT items=6 qty=804 value=142520 top=goatmilk
+END
+ERR UNKNOWN_COMMAND
+OK PLANT plot=1 crop=wheat cost=60 progress=0 tick=63 cash=14830
+ERR PEN_BUSY
+OK TEND pen=1 amount=5 cost=25 feed=5 cash=14805
+OK ADVANCE tick=65 season=summer weather=sunny harvested=2 produced=8 cash=14805
+OK SELL item=wheat qty=25 unit=115 total=2875 cash=17680
+ERR RANGE
+ROW id=1 kind=animal name=goat value=240
+ROW id=4 kind=animal name=goat value=144
+ROW id=3 kind=animal name=cow value=130
+ROW id=2 kind=animal name=cow value=125
+END count=4 total=639
+OK ROLLBACK steps=2 depth=94 tick=63 cash=14805
+OK ADVANCE tick=64 season=summer weather=sunny harvested=1 produced=4 cash=14805
+REPORT tick=64 season=summer weather=sunny cash=14805
+STAT plots=5 planted=1 ready=0 mean=2 median=2 max=2
+STAT pens=4 stocked=4 starved=97 produced=635
+STAT items=6 qty=812 value=151478 top=goatmilk
+END
+ERR UNKNOWN_COMMAND

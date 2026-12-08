@@ -1,0 +1,35 @@
+OK INIT track=1400 laps=2 grip=70 tick=0 cars=0
+OK REGISTER id=one team=x speed=80 grip=80 boost=80 mode=PACE aggression=0
+OK REGISTER id=two team=y speed=80 grip=80 boost=80 mode=PACE aggression=0
+OK STRATEGY id=one mode=PACE aggression=0
+OK STRATEGY id=two mode=ATTACK aggression=100
+TICK t=1
+CAR id=one dist=149 lap=0 energy=94 score=74 status=ACTIVE
+CAR id=two dist=176 lap=0 energy=91 score=88 status=ACTIVE
+END t=1 active=2 finished=0 total=2800
+TICK t=2
+CAR id=one dist=298 lap=0 energy=88 score=148 status=ACTIVE
+CAR id=two dist=352 lap=0 energy=82 score=176 status=ACTIVE
+END t=2 active=2 finished=0 total=2800
+TICK t=3
+CAR id=one dist=447 lap=0 energy=82 score=222 status=ACTIVE
+CAR id=two dist=528 lap=0 energy=73 score=264 status=ACTIVE
+END t=3 active=2 finished=0 total=2800
+OK STRATEGY id=one mode=ATTACK aggression=100
+OK STRATEGY id=two mode=CONSERVE aggression=0
+TICK t=4
+EVENT id=one kind=BOOST gain=13
+CAR id=one dist=636 lap=0 energy=73 score=316 status=ACTIVE
+CAR id=two dist=656 lap=0 energy=70 score=328 status=ACTIVE
+END t=4 active=2 finished=0 total=2800
+TICK t=5
+EVENT id=two kind=OBSTACLE loss=10
+CAR id=one dist=812 lap=0 energy=64 score=404 status=ACTIVE
+CAR id=two dist=774 lap=0 energy=67 score=387 status=ACTIVE
+END t=5 active=2 finished=0 total=2800
+CAR id=one team=x speed=80 grip=80 boost=80 mode=ATTACK aggression=100 dist=812 lap=0 energy=64 score=404 status=ACTIVE pos=0
+CAR id=two team=y speed=80 grip=80 boost=80 mode=CONSERVE aggression=0 dist=774 lap=0 energy=67 score=387 status=ACTIVE pos=0
+LEADERBOARD count=2 shown=2 sort=score
+RANK n=1 id=one team=x score=404 dist=812 lap=0 energy=64 status=ACTIVE pos=0
+RANK n=2 id=two team=y score=387 dist=774 lap=0 energy=67 status=ACTIVE pos=0
+METRIC count=2 mean_score=395 median_score=387 p90_score=404 mean_distance=793

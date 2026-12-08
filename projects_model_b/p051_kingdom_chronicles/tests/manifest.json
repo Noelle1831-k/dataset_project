@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p051_kingdom_chronicles",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two realms, one construction step, a single sheet and a ranking."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Full cycle: build, recruit, march, roll back and summarise."
+    },
+    {
+      "id": "03_func_develop_chain",
+      "tag": "functional",
+      "in_file": "cases/03_func_develop_chain.in",
+      "out_file": "cases/03_func_develop_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential construction costs, zero balance and level growth."
+    },
+    {
+      "id": "04_func_recruit_batch",
+      "tag": "functional",
+      "in_file": "cases/04_func_recruit_batch.in",
+      "out_file": "cases/04_func_recruit_batch.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Recruitment batches exhaust gold and grain in order."
+    },
+    {
+      "id": "05_func_march_victory",
+      "tag": "functional",
+      "in_file": "cases/05_func_march_victory.in",
+      "out_file": "cases/05_func_march_victory.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Barracks and wall power carry three victorious marches."
+    },
+    {
+      "id": "06_func_march_defeat",
+      "tag": "functional",
+      "in_file": "cases/06_func_march_defeat.in",
+      "out_file": "cases/06_func_march_defeat.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Underpowered armies lose troops and gain no territory."
+    },
+    {
+      "id": "07_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/07_func_rollback_chain.in",
+      "out_file": "cases/07_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Journal replay across one, two and ninety-nine steps."
+    },
+    {
+      "id": "08_func_rank_sorting",
+      "tag": "functional",
+      "in_file": "cases/08_func_rank_sorting.in",
+      "out_file": "cases/08_func_rank_sorting.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Score ties break on ascending id and alternate sort keys hold."
+    },
+    {
+      "id": "09_func_filter_range",
+      "tag": "functional",
+      "in_file": "cases/09_func_filter_range.in",
+      "out_file": "cases/09_func_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive min/max windows select and reject realms."
+    },
+    {
+      "id": "10_func_report_stats",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_stats.in",
+      "out_file": "cases/10_func_report_stats.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Global distribution over six realms with mixed development."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty registry queries, blank lines and an empty journal."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact cost, capacity, garrison-equality and minimum-army thresholds."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero treasuries, negative decimals, resource ceilings and level caps."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single realm, over-sized K, identical scores and exact-window ties."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT with arguments errors, QUIT with arguments errors, then clean EXIT."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid lines are skipped and the loop keeps applying valid work."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, missing keys, duplicates, types and bounds."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Funds, limits and duplicates followed by successful recovery."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "760 deterministic commands spanning forty realms."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved creation, mutation, rollback and query cycles."
+    }
+  ]
+}

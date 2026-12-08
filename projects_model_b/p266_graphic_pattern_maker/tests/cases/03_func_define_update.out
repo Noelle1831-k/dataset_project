@@ -1,0 +1,10 @@
+OK DEFINE id=low rev=1 score=425 alert=low_opacity
+OK DEFINE id=high rev=1 score=6160 alert=high_impact
+OK UPDATE id=low rev=2 score=6160 alert=high_impact
+OK UPDATE id=high rev=2 score=5780 alert=high_impact+low_opacity
+FILTER count=2
+ITEM id=low motif=grid scale=1000 rotation=180 opacity=10000 blend=screen tiles=64 rev=2 score=6160
+ITEM id=high motif=grid scale=1000 rotation=-90 opacity=1 blend=screen tiles=64 rev=2 score=5780
+REPORT total=2
+REPORT scale_mean=1000 scale_median=1000 opacity_mean=5000 opacity_p90=10000 score_mean=5970 high_impact=2 low_opacity=1
+REPORT top_motif=grid

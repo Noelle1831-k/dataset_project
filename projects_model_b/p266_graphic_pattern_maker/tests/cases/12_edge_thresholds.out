@@ -1,0 +1,16 @@
+OK DEFINE id=floor rev=1 score=425 alert=low_opacity
+OK DEFINE id=ceil rev=1 score=6160 alert=high_impact
+OK DEFINE id=edge rev=1 score=1119 alert=low_opacity
+FILTER count=1
+ITEM id=floor motif=dot scale=10 rotation=-180 opacity=0 blend=normal tiles=1 rev=1 score=425
+FILTER count=1
+ITEM id=ceil motif=grid scale=1000 rotation=180 opacity=10000 blend=screen tiles=64 rev=1 score=6160
+FILTER count=1
+ITEM id=floor motif=dot scale=10 rotation=-180 opacity=0 blend=normal tiles=1 rev=1 score=425
+REPORT total=3
+REPORT scale_mean=420 scale_median=250 opacity_mean=3666 opacity_p90=10000 score_mean=2568 high_impact=1 low_opacity=2
+REPORT top_motif=dot
+OK ROLLBACK steps=1 remaining=2
+FILTER count=2
+ITEM id=ceil motif=grid scale=1000 rotation=180 opacity=10000 blend=screen tiles=64 rev=1 score=6160
+ITEM id=floor motif=dot scale=10 rotation=-180 opacity=0 blend=normal tiles=1 rev=1 score=425

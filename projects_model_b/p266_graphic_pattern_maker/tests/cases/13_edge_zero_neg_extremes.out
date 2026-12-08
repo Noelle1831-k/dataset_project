@@ -1,0 +1,18 @@
+OK DEFINE id=neg rev=1 score=425 alert=low_opacity
+OK DEFINE id=maxed rev=1 score=6160 alert=high_impact
+OK DEFINE id=zeroish rev=1 score=65 alert=low_opacity
+FILTER count=2
+ITEM id=zeroish motif=dot scale=10 rotation=0 opacity=0 blend=normal tiles=1 rev=1 score=65
+ITEM id=neg motif=wave scale=10 rotation=-180 opacity=0 blend=multiply tiles=1 rev=1 score=425
+OK UPDATE id=neg rev=2 score=425 alert=low_opacity
+FILTER count=3
+ITEM id=zeroish motif=dot scale=10 rotation=0 opacity=0 blend=normal tiles=1 rev=1 score=65
+ITEM id=maxed motif=grid scale=1000 rotation=180 opacity=10000 blend=screen tiles=64 rev=1 score=6160
+REPORT total=3
+REPORT scale_mean=340 scale_median=10 opacity_mean=3333 opacity_p90=10000 score_mean=2216 high_impact=1 low_opacity=2
+REPORT top_motif=dot
+OK REMOVE id=maxed
+OK ROLLBACK steps=2 remaining=3
+REPORT total=3
+REPORT scale_mean=340 scale_median=10 opacity_mean=3333 opacity_p90=10000 score_mean=2216 high_impact=1 low_opacity=2
+REPORT top_motif=dot

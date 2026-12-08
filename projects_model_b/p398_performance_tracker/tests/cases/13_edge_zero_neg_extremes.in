@@ -1,0 +1,14 @@
+REGISTER name=zero sport=track
+UPDATE player=zero metric=speed value=-1
+UPDATE player=zero metric=speed value=101
+UPDATE player=zero metric=speed value=999999999999
+ROLLBACK player=zero steps=0
+ROLLBACK player=zero steps=1000
+FILTER metric=speed min=-1
+FILTER metric=speed limit=0
+UPDATE player=zero metric=speed value=0
+UPDATE player=zero metric=agility value=100
+REPORT player=zero
+ROLLBACK player=zero steps=100
+REPORT player=zero
+EXIT

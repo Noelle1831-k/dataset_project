@@ -1,0 +1,15 @@
+OK REGISTER name=sam sport=rowing
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK ROLLBACK player=sam steps=0 total=0
+OK UPDATE player=sam metric=speed value=55 total=55
+ERR EXISTS
+OK REMOVE player=sam
+ERR NOT_FOUND
+OK REGISTER name=sam sport=track
+OK UPDATE player=sam metric=accuracy value=88 total=88
+OK ROLLBACK player=sam steps=1 total=0
+OK REPORT player=sam sport=track speed=0 agility=0 accuracy=0 total=0 mean=0 median=0 spread=0 best=accuracy band=developing updates=0
+OK EXIT

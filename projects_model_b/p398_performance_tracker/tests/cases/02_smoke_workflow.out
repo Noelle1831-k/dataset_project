@@ -1,0 +1,11 @@
+OK REGISTER name=leo sport=swim
+OK REGISTER name=mia sport=track
+OK UPDATE player=leo metric=agility value=64 total=64
+OK UPDATE player=mia metric=speed value=91 total=91
+OK FILTER metric=speed min=50 sport=* limit=4 matched=1 entries=mia:91
+OK LEADERBOARD metric=speed top=2 available=2 entries=mia:91,leo:0
+OK ROLLBACK player=mia steps=1 total=0
+OK REPORT player=mia sport=track speed=0 agility=0 accuracy=0 total=0 mean=0 median=0 spread=0 best=accuracy band=developing updates=0
+OK REMOVE player=leo
+OK LEADERBOARD metric=agility top=3 available=1 entries=mia:0
+OK EXIT

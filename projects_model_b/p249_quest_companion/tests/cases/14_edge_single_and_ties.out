@@ -1,0 +1,19 @@
+OK REGISTER id=Upper name=Upper.One category=SOCIAL difficulty=3 objectives=4 tags=tie done=0 status=ACTIVE progress=0 score=3000 history=1
+OK REGISTER id=lower name=Lower.One category=SOCIAL difficulty=3 objectives=4 tags=tie done=0 status=ACTIVE progress=0 score=3000 history=1
+OK REGISTER id=Middle name=Middle.One category=SOCIAL difficulty=3 objectives=4 tags=tie done=0 status=ACTIVE progress=0 score=3000 history=1
+OK UPDATE id=Upper done=2 status=ACTIVE progress=5000 score=8000 history=2
+OK UPDATE id=lower done=2 status=ACTIVE progress=5000 score=8000 history=2
+OK UPDATE id=Middle done=2 status=ACTIVE progress=5000 score=8000 history=2
+OK FILTER count=1
+MATCH id=Middle progress=5000 status=ACTIVE category=SOCIAL score=8000
+OK FILTER count=1
+MATCH id=Middle progress=5000 status=ACTIVE category=SOCIAL score=8000
+OK LEADERBOARD count=1 metric=score
+RANK rank=1 id=Middle value=8000
+STATS count=3 active=3 paused=0 complete=0 mean_progress=5000 median_progress=5000 p90_progress=5000 top_score=8000
+OK LEADERBOARD count=3 metric=progress
+RANK rank=1 id=Middle value=5000
+RANK rank=2 id=Upper value=5000
+RANK rank=3 id=lower value=5000
+STATS count=3 active=3 paused=0 complete=0 mean_progress=5000 median_progress=5000 p90_progress=5000 top_score=8000
+QUEST id=Middle name=Middle.One category=SOCIAL difficulty=3 objectives=4 tags=tie done=2 status=ACTIVE progress=5000 score=8000 history=2

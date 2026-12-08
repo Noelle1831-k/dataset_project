@@ -1,0 +1,15 @@
+OK REGISTER id=alpha label=Alpha
+OK INGEST id=alpha n=1 value=10
+OK INGEST id=alpha n=2 value=14
+OK INGEST id=alpha n=3 value=18
+RESULT count=1 total=3
+ROW id=alpha mean=14 median=14 latest=18 n=3 trend=4
+FORECAST id=alpha slope=4 base=18 horizon=3
+PREDICT step=1 value=22
+PREDICT step=2 value=26
+PREDICT step=3 value=30
+OK ROLLBACK steps=1 undone=1
+OK REVISE id=alpha point=1 value=11 n=2
+OK ROLLBACK steps=1 undone=1
+RESULT count=1 total=2
+ROW id=alpha mean=12 median=12 latest=14 n=2 trend=4

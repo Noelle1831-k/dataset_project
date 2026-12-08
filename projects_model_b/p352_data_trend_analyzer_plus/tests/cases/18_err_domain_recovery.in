@@ -1,0 +1,13 @@
+INGEST id=missing value=4
+REGISTER id=rec label=Recovery
+REGISTER id=rec label=Duplicate
+INGEST id=rec value=5
+FORECAST id=rec horizon=2
+REVISE id=rec point=3 value=9
+FILTER min=5 max=1 sort=id
+ROLLBACK steps=99
+INGEST id=rec value=7
+FILTER min=0 max=7 sort=mean
+REVISE id=rec point=1 value=1
+FORECAST id=rec horizon=1
+EXIT

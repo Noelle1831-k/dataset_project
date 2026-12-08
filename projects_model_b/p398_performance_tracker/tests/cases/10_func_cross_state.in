@@ -1,0 +1,13 @@
+REGISTER name=moe sport=court
+REGISTER name=nina sport=track
+UPDATE player=moe metric=accuracy value=85
+UPDATE player=nina metric=speed value=92
+UPDATE player=moe metric=speed value=61
+ROLLBACK player=moe steps=1
+FILTER metric=speed min=60 limit=3
+REMOVE player=nina
+LEADERBOARD metric=speed top=2
+REPORT player=moe
+ROLLBACK player=moe steps=1
+REPORT player=moe
+EXIT

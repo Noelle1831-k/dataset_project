@@ -1,0 +1,11 @@
+OK REGISTER name=hal sport=track
+OK REGISTER name=iris sport=track
+OK REGISTER name=jo sport=swim
+OK UPDATE player=hal metric=speed value=88 total=88
+OK UPDATE player=iris metric=speed value=74 total=74
+OK UPDATE player=jo metric=speed value=88 total=88
+OK FILTER metric=speed min=80 sport=* limit=1 matched=2 entries=hal:88
+OK FILTER metric=speed min=80 sport=track limit=9 matched=1 entries=hal:88
+OK FILTER metric=speed min=60 sport=swim limit=9 matched=1 entries=jo:88
+OK FILTER metric=speed min=100 sport=* limit=5 matched=0 entries=-
+OK EXIT

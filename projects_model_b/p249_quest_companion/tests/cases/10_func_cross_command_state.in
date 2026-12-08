@@ -1,0 +1,13 @@
+REGISTER id=x1 name=Cross.One category=COMBAT difficulty=4 objectives=5 tags=main
+REGISTER id=x2 name=Cross.Two category=COMBAT difficulty=4 objectives=5 tags=main
+UPDATE id=x1 done=2
+UPDATE id=x2 done=4 status=PAUSED
+FILTER category=COMBAT status=PAUSED
+LEADERBOARD metric=progress top=2
+ROLLBACK id=x1 steps=1
+FILTER category=COMBAT sort=progress order=desc
+UPDATE id=x1 done=5
+FILTER status=COMPLETE
+LEADERBOARD metric=score top=2
+INSPECT id=x2
+EXIT

@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p352_data_trend_analyzer_plus",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, ingest, filter, forecast, and one-step undo."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two streams, revision, ranking, and a rollback chain."
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, append, revise, and inspect a three-point stream."
+    },
+    {
+      "id": "04_func_mean_range",
+      "tag": "functional",
+      "in_file": "cases/04_func_mean_range.in",
+      "out_file": "cases/04_func_mean_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Inclusive means at internal and exterior boundaries."
+    },
+    {
+      "id": "05_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/05_func_sort_ties.in",
+      "out_file": "cases/05_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every sort mode uses the series ID as its final tie-break."
+    },
+    {
+      "id": "06_func_topk",
+      "tag": "functional",
+      "in_file": "cases/06_func_topk.in",
+      "out_file": "cases/06_func_topk.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Stable top-K truncation after full multi-key ordering."
+    },
+    {
+      "id": "07_func_forecast_up",
+      "tag": "functional",
+      "in_file": "cases/07_func_forecast_up.in",
+      "out_file": "cases/07_func_forecast_up.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Positive and irregular slopes are truncated integers."
+    },
+    {
+      "id": "08_func_forecast_neg",
+      "tag": "functional",
+      "in_file": "cases/08_func_forecast_neg.in",
+      "out_file": "cases/08_func_forecast_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative, flat, and falling continuations."
+    },
+    {
+      "id": "09_func_rollback_register",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_register.in",
+      "out_file": "cases/09_func_rollback_register.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Rollback removes registered entities in reverse order."
+    },
+    {
+      "id": "10_func_rollback_mixed",
+      "tag": "functional",
+      "in_file": "cases/10_func_rollback_mixed.in",
+      "out_file": "cases/10_func_rollback_mixed.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Replay inverses restore point values and counts exactly."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty repository queries and empty journal behavior."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds, exterior values, and reversed range."
+    },
+    {
+      "id": "13_edge_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_extremes.in",
+      "out_file": "cases/13_edge_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed extremes and toward-zero means and medians."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-point streams tie on trend and reject forecasts."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are skipped and EXIT short-circuits trailing input."
+    },
+    {
+      "id": "16_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue.in",
+      "out_file": "cases/16_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Invalid branches continue the loop; recovery resumes state."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, unknown keys, and numeric bounds."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by clean recovery commands."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "650 deterministic mixed operations over twenty streams."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create/update/query/rollback churn."
+    }
+  ]
+}

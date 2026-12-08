@@ -1,0 +1,12 @@
+REGISTER name=loop sport=track
+
+UPDATE player=loop metric=speed value=33
+UPDATE player=loop metric=power value=12
+UPDATE player=loop metric=agility value=67
+  
+FILTER metric=agility min=60 limit=2
+LEADERBOARD metric=agility top=1
+ROLLBACK player=loop steps=1
+REPORT player=loop
+QUIT
+UPDATE player=loop metric=speed value=99

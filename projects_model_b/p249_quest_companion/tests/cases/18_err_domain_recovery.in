@@ -1,0 +1,14 @@
+REGISTER id=d1 name=Domain.One category=SOCIAL difficulty=3 objectives=4 tags=main
+REGISTER id=d1 name=Domain.Copy category=SOCIAL difficulty=3 objectives=4
+UPDATE id=missing done=1
+UPDATE id=d1 done=5
+UPDATE id=d1 status=COMPLETE
+ROLLBACK id=d1 steps=1
+UPDATE id=d1 done=2
+ROLLBACK id=d1 steps=5
+UPDATE id=d1 done=4
+ROLLBACK id=d1 steps=2
+INSPECT id=d1
+UPDATE id=d1 status=PAUSED
+INSPECT id=d1
+EXIT

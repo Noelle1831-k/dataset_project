@@ -1,0 +1,22 @@
+OK INIT cash=3000 plots=3 pens=2 tick=0 season=spring weather=cloudy
+OK PLANT plot=1 crop=wheat cost=60 progress=0 tick=0 cash=2940
+OK PLANT plot=2 crop=corn cost=110 progress=0 tick=0 cash=2830
+OK RAISE pen=1 animal=goat cost=240 tick=0 cash=2590
+OK TEND pen=1 amount=8 cost=40 feed=8 cash=2550
+OK ADVANCE tick=3 season=spring weather=cloudy harvested=1 produced=12 cash=2550
+OK ROLLBACK steps=2 depth=4 tick=0 cash=2590
+REPORT tick=0 season=spring weather=cloudy cash=2590
+STAT plots=3 planted=2 ready=0 mean=0 median=0 max=0
+STAT pens=2 stocked=1 starved=0 produced=0
+STAT items=0 qty=0 value=0 top=-
+END
+OK PLANT plot=3 crop=pumpkin cost=180 progress=0 tick=0 cash=2410
+OK ADVANCE tick=4 season=spring weather=sunny harvested=2 produced=0 cash=2410
+OK ROLLBACK steps=1 depth=5 tick=0 cash=2410
+OK ROLLBACK steps=3 depth=2 tick=0 cash=2940
+ERR NO_STOCK
+REPORT tick=0 season=spring weather=cloudy cash=2940
+STAT plots=3 planted=1 ready=0 mean=0 median=0 max=0
+STAT pens=2 stocked=0 starved=0 produced=0
+STAT items=0 qty=0 value=0 top=-
+END

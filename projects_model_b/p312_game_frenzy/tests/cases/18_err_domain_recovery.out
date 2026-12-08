@@ -1,0 +1,27 @@
+OK INIT
+ERR NO_HISTORY
+OK REGISTER id=A role=STRIKER hp=100 atk=14 def=4
+OK REGISTER id=B role=RAVAGER hp=90 atk=16 def=3
+ERR DUP_ID
+OK EQUIP id=A item=BLADE atk=20 def=4 hp=100 max=100
+ERR NO_PLAYER
+ERR UNKNOWN_ITEM
+ERR ROLLBACK_RANGE
+ERR SELF_TARGET
+ERR NO_TARGET
+OK STRIKE tick=1 atk=A tgt=B dmg=19 hp=71 ko=0 score=19
+OK STRIKE tick=2 atk=A tgt=B dmg=19 hp=52 ko=0 score=38
+OK STRIKE tick=3 atk=A tgt=B dmg=19 hp=33 ko=0 score=57
+OK STRIKE tick=4 atk=A tgt=B dmg=19 hp=14 ko=0 score=76
+OK STRIKE tick=5 atk=A tgt=B dmg=19 hp=0 ko=1 score=195
+ERR KO
+REPORT id=A role=STRIKER hp=100 max=100 atk=20 def=4 item=BLADE score=195 wins=1 losses=0 kos=1
+REPORT id=B role=RAVAGER hp=0 max=90 atk=16 def=3 item=- score=0 wins=0 losses=1 kos=0
+OK ROLLBACK n=3 tick=2 players=2
+REPORT id=B role=RAVAGER hp=52 max=90 atk=16 def=3 item=- score=0 wins=0 losses=0 kos=0
+OK REGISTER id=C role=STRIKER hp=100 atk=14 def=4
+REPORT mode=leaderboard count=3 shown=3
+RANK rank=1 id=A score=38 kos=0 wins=0 losses=0
+RANK rank=2 id=B score=0 kos=0 wins=0 losses=0
+RANK rank=3 id=C score=0 kos=0 wins=0 losses=0
+BYE

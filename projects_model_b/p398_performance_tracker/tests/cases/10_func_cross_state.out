@@ -1,0 +1,13 @@
+OK REGISTER name=moe sport=court
+OK REGISTER name=nina sport=track
+OK UPDATE player=moe metric=accuracy value=85 total=85
+OK UPDATE player=nina metric=speed value=92 total=92
+OK UPDATE player=moe metric=speed value=61 total=146
+OK ROLLBACK player=moe steps=1 total=85
+OK FILTER metric=speed min=60 sport=* limit=3 matched=1 entries=nina:92
+OK REMOVE player=nina
+OK LEADERBOARD metric=speed top=2 available=1 entries=moe:0
+OK REPORT player=moe sport=court speed=0 agility=0 accuracy=85 total=85 mean=28 median=0 spread=85 best=accuracy band=developing updates=1
+OK ROLLBACK player=moe steps=1 total=0
+OK REPORT player=moe sport=court speed=0 agility=0 accuracy=0 total=0 mean=0 median=0 spread=0 best=accuracy band=developing updates=0
+OK EXIT

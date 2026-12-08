@@ -1,0 +1,12 @@
+OK REGISTER name=solo sport=field
+OK UPDATE player=solo metric=speed value=50 total=50
+OK UPDATE player=solo metric=agility value=50 total=100
+OK UPDATE player=solo metric=accuracy value=50 total=150
+OK REPORT player=solo sport=field speed=50 agility=50 accuracy=50 total=150 mean=50 median=50 spread=0 best=accuracy band=developing updates=3
+OK FILTER metric=speed min=50 sport=* limit=1 matched=1 entries=solo:50
+OK FILTER metric=speed min=51 sport=* limit=1 matched=0 entries=-
+OK LEADERBOARD metric=speed top=1 available=1 entries=solo:50
+OK LEADERBOARD metric=speed top=20 available=1 entries=solo:50
+OK UPDATE player=solo metric=speed value=50 total=150
+OK REPORT player=solo sport=field speed=50 agility=50 accuracy=50 total=150 mean=50 median=50 spread=0 best=accuracy band=developing updates=4
+OK EXIT

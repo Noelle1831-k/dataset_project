@@ -1,0 +1,27 @@
+OK REGISTER id=a_low name=Low.One category=COMBAT difficulty=1 objectives=4 tags=base done=0 status=ACTIVE progress=0 score=1000 history=1
+OK REGISTER id=b_high name=High.One category=PUZZLE difficulty=3 objectives=4 tags=base done=0 status=ACTIVE progress=0 score=3000 history=1
+OK REGISTER id=c_tie name=Tie.One category=SOCIAL difficulty=3 objectives=4 tags=base done=0 status=ACTIVE progress=0 score=3000 history=1
+OK REGISTER id=d_top name=Top.One category=EXPLORATION difficulty=2 objectives=2 tags=base done=0 status=ACTIVE progress=0 score=2000 history=1
+OK UPDATE id=a_low done=2 status=ACTIVE progress=5000 score=6000 history=2
+OK UPDATE id=b_high done=2 status=ACTIVE progress=5000 score=8000 history=2
+OK UPDATE id=c_tie done=2 status=ACTIVE progress=5000 score=8000 history=2
+OK UPDATE id=d_top done=2 status=COMPLETE progress=10000 score=12000 history=2
+OK FILTER count=3
+MATCH id=d_top progress=10000 status=COMPLETE category=EXPLORATION score=12000
+MATCH id=a_low progress=5000 status=ACTIVE category=COMBAT score=6000
+MATCH id=b_high progress=5000 status=ACTIVE category=PUZZLE score=8000
+OK FILTER count=3
+MATCH id=a_low progress=5000 status=ACTIVE category=COMBAT score=6000
+MATCH id=b_high progress=5000 status=ACTIVE category=PUZZLE score=8000
+MATCH id=c_tie progress=5000 status=ACTIVE category=SOCIAL score=8000
+OK FILTER count=2
+MATCH id=d_top progress=10000 status=COMPLETE category=EXPLORATION score=12000
+MATCH id=b_high progress=5000 status=ACTIVE category=PUZZLE score=8000
+OK FILTER count=4
+MATCH id=a_low progress=5000 status=ACTIVE category=COMBAT score=6000
+MATCH id=d_top progress=10000 status=COMPLETE category=EXPLORATION score=12000
+MATCH id=b_high progress=5000 status=ACTIVE category=PUZZLE score=8000
+MATCH id=c_tie progress=5000 status=ACTIVE category=SOCIAL score=8000
+OK FILTER count=2
+MATCH id=d_top progress=10000 status=COMPLETE category=EXPLORATION score=12000
+MATCH id=c_tie progress=5000 status=ACTIVE category=SOCIAL score=8000

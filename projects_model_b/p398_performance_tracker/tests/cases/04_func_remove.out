@@ -1,0 +1,11 @@
+OK REGISTER name=dot sport=track
+OK REGISTER name=eve sport=swim
+OK REGISTER name=finn sport=track
+OK UPDATE player=eve metric=speed value=70 total=70
+OK REMOVE player=dot
+OK REMOVE player=eve
+OK FILTER metric=speed min=0 sport=* limit=10 matched=1 entries=finn:0
+OK LEADERBOARD metric=speed top=5 available=1 entries=finn:0
+OK REMOVE player=finn
+ERR NOT_FOUND
+OK EXIT

@@ -1,0 +1,18 @@
+OK INIT cash=100000 plots=6 pens=6 tick=0 season=spring weather=cloudy
+OK PLANT plot=1 crop=barley cost=40 progress=0 tick=0 cash=99960
+OK ADVANCE tick=1 season=spring weather=sunny harvested=1 produced=0 cash=99960
+ERR RANGE
+OK ADVANCE tick=61 season=summer weather=sunny harvested=0 produced=0 cash=99960
+ERR RANGE
+OK PLANT plot=6 crop=pumpkin cost=180 progress=0 tick=61 cash=99780
+ERR RANGE
+ERR PEN_EMPTY
+ERR PEN_EMPTY
+ERR PEN_EMPTY
+ROW id=6 kind=crop name=pumpkin value=0
+END count=1 total=0
+ERR RANGE
+OK SELL item=barley qty=1 unit=76 total=76 cash=99856
+ERR NO_STOCK
+OK ROLLBACK steps=1 depth=5 tick=61 cash=99780
+ERR ROLLBACK_RANGE

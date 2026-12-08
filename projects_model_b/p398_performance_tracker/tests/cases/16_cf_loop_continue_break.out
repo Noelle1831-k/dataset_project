@@ -1,0 +1,9 @@
+OK REGISTER name=loop sport=track
+OK UPDATE player=loop metric=speed value=33 total=33
+ERR ARG
+OK UPDATE player=loop metric=agility value=67 total=100
+OK FILTER metric=agility min=60 sport=* limit=2 matched=1 entries=loop:67
+OK LEADERBOARD metric=agility top=1 available=1 entries=loop:67
+OK ROLLBACK player=loop steps=1 total=33
+OK REPORT player=loop sport=track speed=33 agility=0 accuracy=0 total=33 mean=11 median=0 spread=33 best=speed band=developing updates=1
+OK EXIT

@@ -1,0 +1,19 @@
+OK REGISTER id=f1 name=First.Light category=COMBAT difficulty=2 objectives=4 tags=main,fast done=0 status=ACTIVE progress=0 score=2000 history=1
+OK REGISTER id=f2 name=Second.Wind category=COMBAT difficulty=4 objectives=4 tags=main done=0 status=ACTIVE progress=0 score=4000 history=1
+OK REGISTER id=f3 name=Third.Ember category=PUZZLE difficulty=1 objectives=8 tags=logic,fast done=0 status=ACTIVE progress=0 score=1000 history=1
+OK UPDATE id=f1 done=2 status=ACTIVE progress=5000 score=7000 history=2
+OK UPDATE id=f2 done=4 status=COMPLETE progress=10000 score=14000 history=2
+OK UPDATE id=f3 done=6 status=PAUSED progress=7500 score=8500 history=2
+OK FILTER count=2
+MATCH id=f1 progress=5000 status=ACTIVE category=COMBAT score=7000
+MATCH id=f2 progress=10000 status=COMPLETE category=COMBAT score=14000
+OK FILTER count=1
+MATCH id=f2 progress=10000 status=COMPLETE category=COMBAT score=14000
+OK FILTER count=2
+MATCH id=f1 progress=5000 status=ACTIVE category=COMBAT score=7000
+MATCH id=f3 progress=7500 status=PAUSED category=PUZZLE score=8500
+OK FILTER count=2
+MATCH id=f1 progress=5000 status=ACTIVE category=COMBAT score=7000
+MATCH id=f3 progress=7500 status=PAUSED category=PUZZLE score=8500
+OK FILTER count=1
+MATCH id=f2 progress=10000 status=COMPLETE category=COMBAT score=14000

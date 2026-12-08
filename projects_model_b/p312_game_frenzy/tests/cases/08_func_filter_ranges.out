@@ -1,0 +1,31 @@
+OK INIT
+OK REGISTER id=A role=STRIKER hp=100 atk=14 def=4
+OK REGISTER id=B role=GUARDIAN hp=120 atk=10 def=7
+OK REGISTER id=C role=RAVAGER hp=90 atk=16 def=3
+OK REGISTER id=D role=STRIKER hp=100 atk=14 def=4
+OK EQUIP id=A item=BLADE atk=20 def=4 hp=100 max=100
+OK EQUIP id=B item=CORE atk=10 def=7 hp=120 max=140
+OK EQUIP id=C item=AEGIS atk=16 def=7 hp=90 max=90
+OK STRIKE tick=1 atk=B tgt=C dmg=3 hp=87 ko=0 score=3
+OK STRIKE tick=2 atk=D tgt=A dmg=12 hp=88 ko=0 score=12
+OK STRIKE tick=3 atk=A tgt=C dmg=15 hp=72 ko=0 score=15
+OK STRIKE tick=4 atk=A tgt=C dmg=15 hp=57 ko=0 score=30
+OK STRIKE tick=5 atk=A tgt=C dmg=15 hp=42 ko=0 score=45
+OK STRIKE tick=6 atk=A tgt=C dmg=15 hp=27 ko=0 score=60
+OK STRIKE tick=7 atk=A tgt=C dmg=15 hp=12 ko=0 score=75
+OK STRIKE tick=8 atk=A tgt=C dmg=15 hp=0 ko=1 score=190
+ERR KO
+REPORT mode=filter count=1 shown=1
+ROW pos=1 id=C role=RAVAGER hp=0 score=0 kos=0 item=AEGIS
+REPORT mode=filter count=1 shown=1
+ROW pos=1 id=C role=RAVAGER hp=0 score=0 kos=0 item=AEGIS
+REPORT mode=filter count=1 shown=1
+ROW pos=1 id=A role=STRIKER hp=88 score=190 kos=1 item=BLADE
+REPORT mode=filter count=1 shown=1
+ROW pos=1 id=A role=STRIKER hp=88 score=190 kos=1 item=BLADE
+REPORT mode=filter count=4 shown=4
+ROW pos=1 id=A role=STRIKER hp=88 score=190 kos=1 item=BLADE
+ROW pos=2 id=B role=GUARDIAN hp=120 score=3 kos=0 item=CORE
+ROW pos=3 id=C role=RAVAGER hp=0 score=0 kos=0 item=AEGIS
+ROW pos=4 id=D role=STRIKER hp=100 score=12 kos=0 item=-
+BYE

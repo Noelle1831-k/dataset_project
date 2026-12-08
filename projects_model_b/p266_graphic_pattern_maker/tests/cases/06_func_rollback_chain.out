@@ -1,0 +1,16 @@
+OK DEFINE id=a rev=1 score=550 alert=none
+OK UPDATE id=a rev=2 score=470 alert=none
+OK REMOVE id=a
+OK DEFINE id=b rev=1 score=343 alert=low_opacity
+OK ROLLBACK steps=2 remaining=2
+FILTER count=1
+ITEM id=a motif=wave scale=80 rotation=30 opacity=2000 blend=normal tiles=2 rev=2 score=470
+OK ROLLBACK steps=1 remaining=1
+FILTER count=1
+ITEM id=a motif=wave scale=80 rotation=30 opacity=6000 blend=normal tiles=2 rev=1 score=550
+REPORT total=1
+REPORT scale_mean=80 scale_median=80 opacity_mean=6000 opacity_p90=6000 score_mean=550 high_impact=0 low_opacity=0
+REPORT top_motif=wave
+OK ROLLBACK steps=1 remaining=0
+FILTER count=0
+ERR ROLLBACK_RANGE

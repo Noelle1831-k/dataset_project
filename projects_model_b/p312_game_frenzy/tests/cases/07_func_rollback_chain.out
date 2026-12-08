@@ -1,0 +1,15 @@
+OK INIT
+OK REGISTER id=A role=STRIKER hp=100 atk=14 def=4
+OK REGISTER id=B role=STRIKER hp=100 atk=14 def=4
+OK EQUIP id=A item=BLADE atk=20 def=4 hp=100 max=100
+OK STRIKE tick=1 atk=A tgt=B dmg=18 hp=82 ko=0 score=18
+OK STEP n=3 tick=4 healed=6 alive=2
+OK ROLLBACK n=1 tick=1 players=2
+REPORT id=A role=STRIKER hp=100 max=100 atk=20 def=4 item=BLADE score=18 wins=0 losses=0 kos=0
+OK ROLLBACK n=2 tick=0 players=2
+REPORT id=A role=STRIKER hp=100 max=100 atk=14 def=4 item=- score=0 wins=0 losses=0 kos=0
+REPORT id=B role=STRIKER hp=100 max=100 atk=14 def=4 item=- score=0 wins=0 losses=0 kos=0
+OK REGISTER id=C role=STRIKER hp=100 atk=14 def=4
+OK ROLLBACK n=1 tick=0 players=2
+REPORT mode=summary tick=0 players=2 alive=2 kos=0 mean_score=0 median_score=0 top=A
+BYE

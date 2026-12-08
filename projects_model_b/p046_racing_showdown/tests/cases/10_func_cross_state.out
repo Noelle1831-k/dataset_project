@@ -1,0 +1,54 @@
+OK INIT track=1600 laps=2 grip=85 tick=0 cars=0
+OK REGISTER id=r1 team=red speed=95 grip=65 boost=85 mode=ATTACK aggression=60
+OK REGISTER id=r2 team=blue speed=82 grip=90 boost=55 mode=CONSERVE aggression=20
+OK REGISTER id=r3 team=green speed=88 grip=75 boost=70 mode=PACE aggression=40
+TICK t=1
+CAR id=r1 dist=192 lap=0 energy=91 score=96 status=ACTIVE
+CAR id=r2 dist=135 lap=0 energy=97 score=67 status=ACTIVE
+CAR id=r3 dist=162 lap=0 energy=94 score=81 status=ACTIVE
+END t=1 active=3 finished=0 total=3200
+TICK t=2
+CAR id=r1 dist=384 lap=0 energy=82 score=192 status=ACTIVE
+CAR id=r2 dist=270 lap=0 energy=94 score=134 status=ACTIVE
+CAR id=r3 dist=324 lap=0 energy=88 score=162 status=ACTIVE
+END t=2 active=3 finished=0 total=3200
+TICK t=3
+CAR id=r1 dist=576 lap=0 energy=73 score=288 status=ACTIVE
+CAR id=r2 dist=405 lap=0 energy=91 score=201 status=ACTIVE
+CAR id=r3 dist=486 lap=0 energy=82 score=243 status=ACTIVE
+END t=3 active=3 finished=0 total=3200
+OK STRATEGY id=r2 mode=ATTACK aggression=100
+TICK t=4
+EVENT id=r1 kind=BOOST gain=13
+EVENT id=r2 kind=BOOST gain=10
+EVENT id=r3 kind=OBSTACLE loss=10
+CAR id=r1 dist=781 lap=0 energy=64 score=390 status=ACTIVE
+CAR id=r2 dist=598 lap=0 energy=82 score=297 status=ACTIVE
+CAR id=r3 dist=638 lap=0 energy=76 score=319 status=ACTIVE
+END t=4 active=3 finished=0 total=3200
+TICK t=5
+EVENT id=r2 kind=OBSTACLE loss=9
+CAR id=r1 dist=973 lap=0 energy=55 score=486 status=ACTIVE
+CAR id=r2 dist=772 lap=0 energy=73 score=384 status=ACTIVE
+CAR id=r3 dist=800 lap=0 energy=70 score=400 status=ACTIVE
+END t=5 active=3 finished=0 total=3200
+LEADERBOARD count=3 shown=3 sort=dist
+RANK n=1 id=r1 team=red score=486 dist=973 lap=0 energy=55 status=ACTIVE pos=0
+RANK n=2 id=r3 team=green score=400 dist=800 lap=0 energy=70 status=ACTIVE pos=0
+RANK n=3 id=r2 team=blue score=384 dist=772 lap=0 energy=73 status=ACTIVE pos=0
+METRIC count=3 mean_score=423 median_score=400 p90_score=486 mean_distance=848
+OK UNDO steps=1 tick=3 cars=3
+TICK t=4
+EVENT id=r1 kind=BOOST gain=13
+EVENT id=r2 kind=BOOST gain=10
+EVENT id=r3 kind=OBSTACLE loss=10
+CAR id=r1 dist=781 lap=0 energy=64 score=390 status=ACTIVE
+CAR id=r2 dist=598 lap=0 energy=82 score=297 status=ACTIVE
+CAR id=r3 dist=638 lap=0 energy=76 score=319 status=ACTIVE
+END t=4 active=3 finished=0 total=3200
+CAR id=r2 team=blue speed=82 grip=90 boost=55 mode=ATTACK aggression=100 dist=598 lap=0 energy=82 score=297 status=ACTIVE pos=0
+LEADERBOARD count=3 shown=3 sort=energy
+RANK n=1 id=r2 team=blue score=297 dist=598 lap=0 energy=82 status=ACTIVE pos=0
+RANK n=2 id=r3 team=green score=319 dist=638 lap=0 energy=76 status=ACTIVE pos=0
+RANK n=3 id=r1 team=red score=390 dist=781 lap=0 energy=64 status=ACTIVE pos=0
+METRIC count=3 mean_score=335 median_score=319 p90_score=390 mean_distance=672

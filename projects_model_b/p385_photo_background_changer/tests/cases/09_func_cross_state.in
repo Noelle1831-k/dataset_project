@@ -1,0 +1,9 @@
+REGISTER id=s1 width=100 height=100 subject_px=5000 bg_style=color
+REGISTER id=s2 width=100 height=100 subject_px=4000 bg_style=blur
+MASK id=s1 x=0 y=0 w=100 h=100 op=add
+REPLACE id=s1 bg_style=gradient
+FILTER state=edited
+FILTER state=ready
+ROLLBACK id=s1 steps=2
+FILTER state=ready sort=score
+REPORT

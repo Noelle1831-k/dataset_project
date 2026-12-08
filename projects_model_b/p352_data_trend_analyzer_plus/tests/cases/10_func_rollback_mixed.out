@@ -1,0 +1,13 @@
+OK REGISTER id=j1 label=J1
+OK INGEST id=j1 n=1 value=1
+OK INGEST id=j1 n=2 value=2
+OK INGEST id=j1 n=3 value=3
+OK REVISE id=j1 point=2 value=8 n=3
+OK REVISE id=j1 point=3 value=9 n=3
+RESULT count=1 total=3
+ROW id=j1 mean=6 median=8 latest=9 n=3 trend=4
+OK ROLLBACK steps=4 undone=4
+RESULT count=1 total=1
+ROW id=j1 mean=1 median=1 latest=1 n=1 trend=0
+OK REVISE id=j1 point=1 value=6 n=1
+OK ROLLBACK steps=2 undone=2

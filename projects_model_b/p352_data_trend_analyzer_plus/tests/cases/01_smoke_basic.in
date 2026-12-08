@@ -1,0 +1,11 @@
+REGISTER id=alpha label=Alpha
+INGEST id=alpha value=10
+INGEST id=alpha value=14
+INGEST id=alpha value=18
+FILTER min=0 max=20 sort=id
+FORECAST id=alpha horizon=3
+ROLLBACK steps=1
+REVISE id=alpha point=1 value=11
+ROLLBACK steps=1
+FILTER min=0 max=20 sort=mean top=2
+EXIT
