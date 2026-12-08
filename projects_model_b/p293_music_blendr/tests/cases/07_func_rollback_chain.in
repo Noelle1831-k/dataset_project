@@ -1,0 +1,12 @@
+LOAD id=a bpm=100 gain=400 beats=8
+LOAD id=b bpm=120 gain=600 beats=16
+UPDATE id=a bpm=110 gain=450
+BLEND out=m a=a b=b fade=500 shift=2
+REMOVE id=b
+UPDATE id=m bpm=130 gain=700
+ROLLBACK steps=2
+INSPECT id=m
+INSPECT id=b
+REMOVE id=a
+ROLLBACK steps=3
+LEADERBOARD metric=bpm n=4

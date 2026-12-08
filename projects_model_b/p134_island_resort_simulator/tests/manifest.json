@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p134_island_resort_simulator",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Initialize, construct, report, and run one service tick."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise update, tick, leaderboard, and rollback in sequence."
+    },
+    {
+      "id": "03_func_construct_kinds",
+      "tag": "functional",
+      "in_file": "cases/03_func_construct_kinds.in",
+      "out_file": "cases/03_func_construct_kinds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Construct every facility kind plus duplicate and invalid-kind rejects."
+    },
+    {
+      "id": "04_func_update_remove",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_remove.in",
+      "out_file": "cases/04_func_update_remove.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Update attributes, remove facilities, and recover from missing IDs."
+    },
+    {
+      "id": "05_func_tick_arithmetic",
+      "tag": "functional",
+      "in_file": "cases/05_func_tick_arithmetic.in",
+      "out_file": "cases/05_func_tick_arithmetic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Check served, revenue, upkeep, and reputation floor arithmetic."
+    },
+    {
+      "id": "06_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_sort_ties.in",
+      "out_file": "cases/06_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Verify identifier tie-breaking for appeal, capacity, and cost sorts."
+    },
+    {
+      "id": "07_func_filter_leaderboard",
+      "tag": "functional",
+      "in_file": "cases/07_func_filter_leaderboard.in",
+      "out_file": "cases/07_func_filter_leaderboard.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Filter by kind and slice deterministic leaderboards."
+    },
+    {
+      "id": "08_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/08_func_rollback_chain.in",
+      "out_file": "cases/08_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Walk snapshot history, truncate it, and reject over-deep rollback."
+    },
+    {
+      "id": "09_func_stats_even",
+      "tag": "functional",
+      "in_file": "cases/09_func_stats_even.in",
+      "out_file": "cases/09_func_stats_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise integer mean, lower median, p90, and outlier counting."
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Carry state across construction, update, tick, removal, and rollback."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty portfolio statistics, zero budget, and empty tick rejection."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact cost, capacity, satisfaction, target, and zero limits."
+    },
+    {
+      "id": "13_edge_zero_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_extremes.in",
+      "out_file": "cases/13_edge_zero_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative and over-range values fail safely before zero-value ticks."
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single zero-cost facility, maximal target, and one-step replay."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Guard clauses and exit validation leave the loop running until QUIT."
+    },
+    {
+      "id": "16_cf_loop_branching",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_branching.in",
+      "out_file": "cases/16_cf_loop_branching.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines continue, branches alternate, and QUIT stops later input."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys, missing fields, and bad report args."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain failures followed by valid recovery and successful rollback."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Large deterministic construction, ticks, updates, and reports."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, update, remove, rollback, and query cycles."
+    }
+  ]
+}

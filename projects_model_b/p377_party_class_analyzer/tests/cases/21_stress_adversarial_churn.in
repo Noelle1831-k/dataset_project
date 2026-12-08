@@ -1,0 +1,56 @@
+REGISTER id=c0 class=WARRIOR atk=20 def=30 sup=15
+REGISTER id=c1 class=PALADIN atk=29 def=35 sup=22
+REGISTER id=c2 class=PRIEST atk=38 def=40 sup=29
+REGISTER id=c3 class=MAGE atk=47 def=45 sup=36
+REGISTER id=c4 class=ROGUE atk=56 def=50 sup=43
+REGISTER id=c5 class=RANGER atk=65 def=55 sup=50
+REGISTER id=c2 class=ROGUE atk=41 def=59 sup=49
+UPDATE id=c1 field=atk value=53
+REMOVE id=c6
+ROLLBACK steps=3
+FILTER role=heal
+PARTY size=2
+REGISTER id=c7 class=RANGER atk=56 def=25 sup=34
+UPDATE id=c7 field=atk value=11
+REMOVE id=c7
+ROLLBACK steps=1
+FILTER role=tank
+PARTY size=2
+REGISTER id=c4 class=WARRIOR atk=24 def=3 sup=28
+UPDATE id=c6 field=atk value=61
+REMOVE id=c6
+ROLLBACK steps=1
+FILTER role=dps
+PARTY size=2
+REGISTER id=c7 class=ROGUE atk=25 def=48 sup=85
+UPDATE id=c7 field=atk value=68
+REMOVE id=c1
+ROLLBACK steps=3
+FILTER role=heal
+PARTY size=2
+REGISTER id=c7 class=RANGER atk=56 def=9 sup=96
+UPDATE id=c3 field=atk value=35
+REMOVE id=c6
+ROLLBACK steps=1
+FILTER role=dps
+PARTY size=2
+REGISTER id=c5 class=PALADIN atk=3 def=56 sup=85
+UPDATE id=c6 field=atk value=21
+REMOVE id=c0
+ROLLBACK steps=3
+FILTER role=dps
+PARTY size=2
+REGISTER id=c4 class=PALADIN atk=68 def=100 sup=66
+UPDATE id=c2 field=atk value=36
+REMOVE id=c6
+ROLLBACK steps=3
+FILTER role=dps
+PARTY size=2
+REGISTER id=c4 class=PALADIN atk=9 def=43 sup=19
+UPDATE id=c4 field=atk value=26
+REMOVE id=c1
+ROLLBACK steps=3
+FILTER role=dps
+PARTY size=2
+REPORT
+EXIT

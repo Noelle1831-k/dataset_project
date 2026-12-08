@@ -1,0 +1,15 @@
+OK REGISTER id=m1 total=100
+OK REGISTER id=m2 total=110
+OK UPDATE id=m1 field=atk value=90
+OK REMOVE id=m2 total=1
+ROLLBACK undone=1 depth=3 last=REMOVE
+FILTER count=2
+MEMBER id=m1 class=MAGE role=dps atk=90 def=20 sup=30 total=140
+MEMBER id=m2 class=WARRIOR role=tank atk=40 def=60 sup=10 total=110
+ROLLBACK undone=1 depth=2 last=UPDATE
+REPORT count=2 atk_mean=45 def_mean=40 sup_mean=20 atk_median=40 sd_total=5 balance=444 top=m2
+ROLLBACK undone=2 depth=0 last=REGISTER
+FILTER count=0
+ERR JOURNAL_EMPTY
+ERR JOURNAL_EMPTY
+BYE

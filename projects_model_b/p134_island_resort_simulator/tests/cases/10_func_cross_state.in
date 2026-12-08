@@ -1,0 +1,12 @@
+INIT budget=10000 target=3000
+BUILD id=H1 kind=hotel cost=2000 appeal=700 capacity=30
+BUILD id=R1 kind=restaurant cost=1000 appeal=400 capacity=20
+UPDATE id=H1 appeal=900 capacity=40
+TICK guests=50 spend=30
+REMOVE R1
+REPORT mode=top sort=appeal limit=3
+ROLLBACK n=2
+REPORT mode=state
+TICK guests=12 spend=4
+REPORT mode=stats
+EXIT

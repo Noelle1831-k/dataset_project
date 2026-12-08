@@ -1,0 +1,24 @@
+OK DEFINE d category=WARM strength=9000 delta=1,2,3 updated=0
+OK DEFINE b category=COOL strength=9000 delta=-1,-2,-3 updated=0
+OK DEFINE a category=MONO strength=9000 delta=0,0,0 updated=0
+OK DEFINE c category=VIVID strength=5500 delta=4,4,4 updated=0
+OK DEFINE e category=WARM strength=1000 delta=0,0,0 updated=0
+OK LOAD search_img size=20x20 base=10,20,30
+OK APPLY search_img slot=1 filter=d mix=10000
+OK APPLY search_img slot=2 filter=a mix=5000
+SEARCH count=3 mean=9000 median=9000 max=9000
+FILTER id=a category=MONO strength=9000 delta=0,0,0 uses=1
+FILTER id=b category=COOL strength=9000 delta=-1,-2,-3 uses=0
+FILTER id=d category=WARM strength=9000 delta=1,2,3 uses=1
+SEARCH count=4 mean=8125 median=9000 max=9000
+FILTER id=a category=MONO strength=9000 delta=0,0,0 uses=1
+FILTER id=b category=COOL strength=9000 delta=-1,-2,-3 uses=0
+FILTER id=d category=WARM strength=9000 delta=1,2,3 uses=1
+FILTER id=c category=VIVID strength=5500 delta=4,4,4 uses=0
+SEARCH count=0 mean=0 median=0 max=0
+EMPTY
+SEARCH count=2 mean=5000 median=5000 max=9000
+FILTER id=d category=WARM strength=9000 delta=1,2,3 uses=1
+FILTER id=e category=WARM strength=1000 delta=0,0,0 uses=0
+SEARCH count=1 mean=9000 median=9000 max=9000
+FILTER id=b category=COOL strength=9000 delta=-1,-2,-3 uses=0

@@ -1,0 +1,25 @@
+OK REGISTER id=a
+OK REGISTER id=b
+OK REGISTER id=c
+OK REGISTER id=d
+OK APPEND id=a period=1 value=10 count=1
+OK APPEND id=a period=2 value=30 count=2
+OK APPEND id=a period=3 value=20 count=3
+OK APPEND id=b period=1 value=5 count=1
+OK APPEND id=b period=2 value=5 count=2
+OK APPEND id=c period=1 value=100 count=1
+OK APPEND id=c period=2 value=-100 count=2
+OK APPEND id=d period=1 value=7 count=1
+OK RANK metric=volatility n=3
+RANK pos=1 id=c value=200 points=2
+RANK pos=2 id=a value=20 points=3
+RANK pos=3 id=b value=0 points=2
+OK RANK metric=mean n=4
+RANK pos=1 id=a value=20 points=3
+RANK pos=2 id=d value=7 points=1
+RANK pos=3 id=b value=5 points=2
+RANK pos=4 id=c value=0 points=2
+OK RANK metric=growth n=3
+RANK pos=1 id=a value=10 points=3
+RANK pos=2 id=b value=0 points=2
+RANK pos=3 id=c value=-200 points=2

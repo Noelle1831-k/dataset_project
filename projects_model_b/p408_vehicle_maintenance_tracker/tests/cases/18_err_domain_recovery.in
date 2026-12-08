@@ -1,0 +1,16 @@
+REGISTER id=d1 make=Domain year=2020 mileage=5000 interval=3000
+REGISTER id=d1 make=Domain year=2020 mileage=5000 interval=3000
+SERVICE id=missing type=oil km=1 cost=1
+HISTORY id=missing
+SERVICE id=d1 type=oil km=9000 cost=40
+SERVICE id=d1 type=brake km=7000 cost=20
+SERVICE id=d1 type=spark km=9500 cost=10
+REGISTER id=d2 make=Bad year=1960 mileage=0 interval=3000
+REGISTER id=bad! make=Bad year=2020 mileage=0 interval=3000
+REPORT year_min=2025 year_max=2010
+REPORT type=spark
+ROLLBACK steps=99
+DUE id=missing
+SERVICE id=d1 type=tire km=9500 cost=0
+REPORT
+EXIT

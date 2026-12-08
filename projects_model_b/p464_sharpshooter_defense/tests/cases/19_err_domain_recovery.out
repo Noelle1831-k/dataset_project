@@ -1,0 +1,38 @@
+OK INIT base_hp=500 max_ticks=20
+OK REGISTER id=s1 lane=1 rifle=M24 ammo=12 damage=18
+ERR DUP_ID
+OK SPAWN id=e1 lane=2 hp=40 speed=2 reward=20
+ERR DUP_ID
+ERR LANE_MISMATCH
+ERR NOT_FOUND
+ERR NOT_FOUND
+OK REGISTER id=s2 lane=2 rifle=M24 ammo=12 damage=36
+OK ENGAGE sniper=s2 enemy=e1 damage=36 hp_left=4 killed=0 score=0 ammo=11
+OK ENGAGE sniper=s2 enemy=e1 damage=36 hp_left=0 killed=1 score=20 ammo=10
+OK SPAWN id=e2 lane=2 hp=300 speed=1 reward=20
+OK REGISTER id=dry lane=2 rifle=M24 ammo=12 damage=18
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=282 killed=0 score=0 ammo=11
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=264 killed=0 score=0 ammo=10
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=246 killed=0 score=0 ammo=9
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=228 killed=0 score=0 ammo=8
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=210 killed=0 score=0 ammo=7
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=192 killed=0 score=0 ammo=6
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=174 killed=0 score=0 ammo=5
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=156 killed=0 score=0 ammo=4
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=138 killed=0 score=0 ammo=3
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=120 killed=0 score=0 ammo=2
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=102 killed=0 score=0 ammo=1
+OK ENGAGE sniper=dry enemy=e2 damage=18 hp_left=84 killed=0 score=0 ammo=0
+ERR NO_AMMO
+OK SPAWN id=mover lane=2 hp=100 speed=30 reward=30
+OK STEP ticks=2 breaches=0 base_hp=500 enemies=2
+ERR NO_AMMO
+ERR OUT_OF_RANGE
+OK ROLLBACK restored=1 ticks=0 snipers=3 enemies=2
+OK ENGAGE sniper=s2 enemy=mover damage=36 hp_left=64 killed=0 score=20 ammo=9
+OK STEP ticks=19 breaches=1 base_hp=489 enemies=1
+OK STEP ticks=20 breaches=0 base_hp=489 enemies=1
+ERR ROLLBACK_RANGE
+OK REGISTER id=late lane=5 rifle=BARRETT ammo=5 damage=84
+REPORT SUMMARY base_hp=489 ticks=20 snipers=4 enemies_active=1 eliminated=1 breached=1 shots=15 kills=1 mean_score=5 median_score=0 p90_score=20 outliers=1
+REPORT RANK count=4 entries=[s2:20:1,dry:0:0,late:0:0,s1:0:0]

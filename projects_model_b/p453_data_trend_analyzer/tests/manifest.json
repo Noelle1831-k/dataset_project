@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p453_data_trend_analyzer",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register, append and inspect a simple series"
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two series, rank and a rollback"
+    },
+    {
+      "id": "03_func_crud",
+      "tag": "functional",
+      "in_file": "cases/03_func_crud.in",
+      "out_file": "cases/03_func_crud.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Create, append, remove point and remove series"
+    },
+    {
+      "id": "04_func_trend_windows",
+      "tag": "functional",
+      "in_file": "cases/04_func_trend_windows.in",
+      "out_file": "cases/04_func_trend_windows.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Trailing windows and span arithmetic"
+    },
+    {
+      "id": "05_func_directions",
+      "tag": "functional",
+      "in_file": "cases/05_func_directions.in",
+      "out_file": "cases/05_func_directions.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Up, down and flat trend classifications"
+    },
+    {
+      "id": "06_func_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/06_func_rank_ties.in",
+      "out_file": "cases/06_func_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Growth ranking with deterministic id ties"
+    },
+    {
+      "id": "07_func_rank_metrics",
+      "tag": "functional",
+      "in_file": "cases/07_func_rank_metrics.in",
+      "out_file": "cases/07_func_rank_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Volatility and mean leaderboards"
+    },
+    {
+      "id": "08_func_report_even",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_even.in",
+      "out_file": "cases/08_func_report_even.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Even-count median and percentile rules"
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sequential rollback past the journal start"
+    },
+    {
+      "id": "10_func_cross_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_state.in",
+      "out_file": "cases/10_func_cross_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Remove, re-register and replay across rollback"
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Queries against an empty series and empty rank"
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Numeric and command argument boundaries"
+    },
+    {
+      "id": "13_edge_zero_neg",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg.in",
+      "out_file": "cases/13_edge_zero_neg.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Negative means and zero-delta series"
+    },
+    {
+      "id": "14_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_ties.in",
+      "out_file": "cases/14_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-point series and identical means"
+    },
+    {
+      "id": "15_cf_early_exit",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exit.in",
+      "out_file": "cases/15_cf_early_exit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops processing immediately"
+    },
+    {
+      "id": "16_cf_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_continue_break.in",
+      "out_file": "cases/16_cf_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank lines are skipped and later lines recover"
+    },
+    {
+      "id": "17_cf_guards",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_guards.in",
+      "out_file": "cases/17_cf_guards.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Optional arguments and default top-k guards"
+    },
+    {
+      "id": "18_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_syntax_args.in",
+      "out_file": "cases/18_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Syntax, argument and duplicate errors"
+    },
+    {
+      "id": "19_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/19_err_domain_recovery.in",
+      "out_file": "cases/19_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain errors followed by valid recovery"
+    },
+    {
+      "id": "20_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/20_stress_scale.in",
+      "out_file": "cases/20_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "600+ deterministic appends and queries"
+    },
+    {
+      "id": "21_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/21_stress_adversarial_churn.in",
+      "out_file": "cases/21_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Repeated append/rollback/query cycles"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+OK REGISTER id=x
+OK APPEND id=x period=1 value=4 count=1
+OK REMOVE id=x scope=series
+OK REGISTER id=x
+OK APPEND id=x period=2 value=8 count=1
+OK REPORT id=x count=1 min=8 max=8 mean=8 median=8 p25=8 p75=8 first=2:8 last=2:8 delta=0
+OK ROLLBACK steps=2 remaining=3 series=0
+ERR NOTFOUND
+OK ROLLBACK steps=1 remaining=2 series=1
+ERR EMPTY

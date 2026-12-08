@@ -1,0 +1,23 @@
+OK DEFINE base category=WARM strength=5000 delta=10,10,10 updated=0
+OK LOAD shot size=10x10 base=50,50,50
+OK APPLY shot slot=1 filter=base mix=10000
+OK ADJUST shot slot=1 mix=2500
+OK DEFINE base category=COOL strength=9000 delta=-10,-10,20 updated=1
+IMAGE shot size=10x10 base=50,50,50 layers=1 revision=2
+RESULT rgb=47,47,54 luma=47
+MIX count=1 mean=2500 median=2500 max=2500 spread=0
+LAYER slot=1 filter=base mix=2500 effect=-3,-3,4
+ROLLBACK undone=2 remaining=3
+IMAGE shot size=10x10 base=50,50,50 layers=1 revision=1
+RESULT rgb=55,55,55 luma=55
+MIX count=1 mean=10000 median=10000 max=10000 spread=0
+LAYER slot=1 filter=base mix=10000 effect=5,5,5
+ROLLBACK undone=1 remaining=2
+SEARCH count=1 mean=5000 median=5000 max=5000
+FILTER id=base category=WARM strength=5000 delta=10,10,10 uses=0
+IMAGE shot size=10x10 base=50,50,50 layers=0 revision=0
+RESULT rgb=50,50,50 luma=50
+MIX count=0 mean=0 median=0 max=0 spread=0
+ROLLBACK undone=2 remaining=0
+SEARCH count=0 mean=0 median=0 max=0
+EMPTY

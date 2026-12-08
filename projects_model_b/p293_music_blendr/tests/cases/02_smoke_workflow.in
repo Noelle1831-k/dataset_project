@@ -1,0 +1,9 @@
+LOAD id=alpha bpm=118 gain=420 beats=24
+LOAD id=beta bpm=126 gain=780 beats=16
+BLEND out=gamma a=alpha b=beta fade=600 shift=1
+UPDATE id=alpha bpm=124 gain=500
+INSPECT id=gamma
+ROLLBACK steps=1
+REMOVE id=beta
+LEADERBOARD metric=bpm n=3
+QUIT

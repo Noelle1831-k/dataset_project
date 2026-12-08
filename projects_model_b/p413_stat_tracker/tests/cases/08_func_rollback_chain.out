@@ -1,0 +1,17 @@
+OK REGISTER id=r1 name=Rae sport=soccer role=forward score=0
+OK REGISTER id=r2 name=Rio sport=soccer role=midfielder score=0
+OK RECORD id=r1 goals=2 assists=1 saves=0 score=13
+OK RECORD id=r2 goals=0 assists=2 saves=1 score=8
+OK UPDATE id=r1 name=Rae role=goalie
+OK ROLLBACK steps=1 seq=5 players=2
+OK FILTER matched=2 shown=2
+PLAYER id=r2 name=Rio sport=soccer role=midfielder goals=0 assists=2 saves=1 score=8
+PLAYER id=r1 name=Rae sport=soccer role=forward goals=2 assists=1 saves=0 score=13
+SUMMARY count=2 goals=2 assists=3 saves=1 mean_score=10 median_score=10 p90_score=13 outliers=0
+OK ROLLBACK steps=2 seq=3 players=2
+OK REGISTER id=r3 name=Remy sport=hockey role=goalie score=0
+OK ROLLBACK steps=1 seq=3 players=2
+OK FILTER matched=2 shown=2
+PLAYER id=r2 name=Rio sport=soccer role=midfielder goals=0 assists=0 saves=0 score=0
+PLAYER id=r1 name=Rae sport=soccer role=forward goals=0 assists=0 saves=0 score=0
+SUMMARY count=2 goals=0 assists=0 saves=0 mean_score=0 median_score=0 p90_score=0 outliers=0

@@ -1,0 +1,41 @@
+OK REGISTER id=c0 year=2018 due=3000
+OK REGISTER id=c1 year=2019 due=4500
+OK REGISTER id=c2 year=2020 due=6000
+OK REGISTER id=c3 year=2021 due=7500
+OK REGISTER id=c4 year=2022 due=9000
+OK REGISTER id=c5 year=2023 due=10500
+OK SERVICE id=c0 type=oil km=2000 cost=10 count=1 due=6000
+OK SERVICE id=c1 type=tire km=3000 cost=11 count=1 due=8000
+OK SERVICE id=c2 type=brake km=4000 cost=12 count=1 due=10000
+OK SERVICE id=c3 type=oil km=5000 cost=13 count=1 due=12000
+OK SERVICE id=c4 type=tire km=6000 cost=14 count=1 due=14000
+OK SERVICE id=c5 type=brake km=7000 cost=15 count=1 due=16000
+OK SERVICE id=c0 type=oil km=8000 cost=16 count=2 due=9000
+OK SERVICE id=c1 type=tire km=9000 cost=17 count=2 due=11500
+OK SERVICE id=c2 type=brake km=10000 cost=18 count=2 due=14000
+OK SERVICE id=c3 type=oil km=11000 cost=19 count=2 due=16500
+OK SERVICE id=c4 type=tire km=12000 cost=20 count=2 due=19000
+OK SERVICE id=c5 type=brake km=13000 cost=21 count=2 due=21500
+DUE id=c0 remaining=1000 status=OK due=9000 mileage=8000 interval=3000 services=2 cost=26
+DUE id=c1 remaining=2500 status=OK due=11500 mileage=9000 interval=3500 services=2 cost=28
+DUE id=c2 remaining=4000 status=OK due=14000 mileage=10000 interval=4000 services=2 cost=30
+DUE id=c3 remaining=5500 status=OK due=16500 mileage=11000 interval=4500 services=2 cost=32
+DUE id=c4 remaining=7000 status=OK due=19000 mileage=12000 interval=5000 services=2 cost=34
+DUE id=c5 remaining=8500 status=OK due=21500 mileage=13000 interval=5500 services=2 cost=36
+DUE_SUMMARY total=6 overdue=0 soon=0 ok=6
+REPORT vehicles=6 services=12 cost=186 avg=15 median=15 p90=20
+RANK 1 id=c5 services=2 cost=36
+RANK 2 id=c4 services=2 cost=34
+RANK 3 id=c3 services=2 cost=32
+RANK 4 id=c2 services=2 cost=30
+HISTORY id=c0 seq=2 type=oil km=8000 cost=16
+HISTORY id=c0 seq=1 type=oil km=2000 cost=10
+HISTORY_END id=c0 records=2 cost=26
+OK ROLLBACK steps=2 reverted=2 depth=16
+DUE id=c0 remaining=1000 status=OK due=9000 mileage=8000 interval=3000 services=2 cost=26
+DUE id=c1 remaining=2500 status=OK due=11500 mileage=9000 interval=3500 services=2 cost=28
+DUE id=c2 remaining=4000 status=OK due=14000 mileage=10000 interval=4000 services=2 cost=30
+DUE id=c3 remaining=5500 status=OK due=16500 mileage=11000 interval=4500 services=2 cost=32
+DUE id=c4 remaining=8000 status=OK due=14000 mileage=6000 interval=5000 services=1 cost=14
+DUE id=c5 remaining=9000 status=OK due=16000 mileage=7000 interval=5500 services=1 cost=15
+DUE_SUMMARY total=6 overdue=0 soon=0 ok=6

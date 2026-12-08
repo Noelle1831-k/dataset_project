@@ -1,0 +1,12 @@
+
+LOAD id=keep bpm=111 gain=222 beats=3
+UNKNOWN arg=1
+LOAD id=keep bpm=111 gain=222 beats=3
+
+INSPECT id=missing
+UPDATE id=keep bpm=222 gain=333
+ROLLBACK steps=1
+INSPECT id=keep
+BLEND out=next a=keep b=keep fade=1000 shift=2
+LEADERBOARD metric=bpm n=1
+QUIT

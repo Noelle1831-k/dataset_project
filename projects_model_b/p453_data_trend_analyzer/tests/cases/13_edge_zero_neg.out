@@ -1,0 +1,11 @@
+OK REGISTER id=neg
+OK REGISTER id=zero
+OK APPEND id=neg period=1 value=-5 count=1
+OK APPEND id=neg period=2 value=-9 count=2
+OK APPEND id=neg period=3 value=0 count=3
+OK APPEND id=zero period=1 value=0 count=1
+OK APPEND id=zero period=4 value=0 count=2
+OK REPORT id=neg count=3 min=-9 max=0 mean=-4 median=-5 p25=-9 p75=0 first=1:-5 last=3:0 delta=5
+OK TREND id=neg n=3 first=1:-5 last=3:0 delta=5 span=2 slope_bp=25000 direction=up
+OK REPORT id=zero count=2 min=0 max=0 mean=0 median=0 p25=0 p75=0 first=1:0 last=4:0 delta=0
+OK TREND id=zero n=2 first=1:0 last=4:0 delta=0 span=3 slope_bp=0 direction=flat

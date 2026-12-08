@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p334_superhero_showdown",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single hero registers, spawns a villain and lands one combo strike."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-hero squad, two villains, rollback and a ranked leaderboard."
+    },
+    {
+      "id": "03_func_roster_summon",
+      "tag": "functional",
+      "in_file": "cases/03_func_roster_summon.in",
+      "out_file": "cases/03_func_roster_summon.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate hero and villain identifiers are rejected while valid ones register."
+    },
+    {
+      "id": "04_func_combo_damage",
+      "tag": "functional",
+      "in_file": "cases/04_func_combo_damage.in",
+      "out_file": "cases/04_func_combo_damage.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combo ladder exercises every raw-power term including critical scaling."
+    },
+    {
+      "id": "05_func_armor_sweep",
+      "tag": "functional",
+      "in_file": "cases/05_func_armor_sweep.in",
+      "out_file": "cases/05_func_armor_sweep.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Basis-point armor sweep from zero mitigation to the maximum 9000."
+    },
+    {
+      "id": "06_func_crit_threshold",
+      "tag": "functional",
+      "in_file": "cases/06_func_crit_threshold.in",
+      "out_file": "cases/06_func_crit_threshold.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Combo sizes 4 versus 5 pin the critical-hit threshold exactly."
+    },
+    {
+      "id": "07_func_energy_cost",
+      "tag": "functional",
+      "in_file": "cases/07_func_energy_cost.in",
+      "out_file": "cases/07_func_energy_cost.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Energy cost 3+2*combo drains a small pool and blocks a second strike."
+    },
+    {
+      "id": "08_func_leaderboard_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_leaderboard_ties.in",
+      "out_file": "cases/08_func_leaderboard_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal damage ties break by power then identifier; min filters zero-damage heroes."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Two-stage rollback restores energy and hp, then history empties out."
+    },
+    {
+      "id": "10_func_report_metrics",
+      "tag": "functional",
+      "in_file": "cases/10_func_report_metrics.in",
+      "out_file": "cases/10_func_report_metrics.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Five uneven damages drive integer mean, lower median and p90 rollups."
+    },
+    {
+      "id": "21_func_topk_min_filter",
+      "tag": "functional",
+      "in_file": "cases/21_func_topk_min_filter.in",
+      "out_file": "cases/21_func_topk_min_filter.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Top-K truncation combined with damage-floor predicate filtering."
+    },
+    {
+      "id": "22_func_duplicate_capacity",
+      "tag": "functional",
+      "in_file": "cases/22_func_duplicate_capacity.in",
+      "out_file": "cases/22_func_duplicate_capacity.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Capacity ceilings of 64 heroes and 32 villains reject the next registration."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty state answers aggregate queries without fabricating records."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Every inclusive bound sits exactly on its limit or one unit beyond it."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Zero energy, negative inputs and oversized integers are rejected cleanly."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A single entity pair plus three zero-damage heroes exercise tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "QUIT short-circuits the loop so trailing commands never execute."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Alternating branches, chained rollbacks and repeated queries across ticks."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed, duplicated and missing arguments are followed by a valid recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Defeated, missing and short-history errors all recover into live play."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twelve heroes and eight villains absorb a 520-tick deterministic campaign."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twenty-six interleaved create, strike, rollback and query cycles."
+    }
+  ]
+}

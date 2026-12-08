@@ -1,0 +1,16 @@
+OK INIT base_hp=900 max_ticks=120
+OK REGISTER id=a lane=3 rifle=M24 ammo=12 damage=27
+OK REGISTER id=b lane=4 rifle=AWM ammo=8 damage=57
+OK SPAWN id=e1 lane=3 hp=55 speed=8 reward=25
+OK SPAWN id=e2 lane=4 hp=120 speed=6 reward=40
+OK ENGAGE sniper=a enemy=e1 damage=27 hp_left=28 killed=0 score=0 ammo=11
+OK ENGAGE sniper=b enemy=e2 damage=57 hp_left=63 killed=0 score=0 ammo=7
+OK STEP ticks=4 breaches=0 base_hp=900 enemies=2
+REPORT FILTER role=ENEMY count=1 entries=[E:e1:3:28:32]
+REPORT FILTER role=ENEMY count=1 entries=[E:e2:4:63:24]
+OK ROLLBACK restored=2 ticks=0 snipers=2 enemies=2
+OK ENGAGE sniper=b enemy=e2 damage=57 hp_left=63 killed=0 score=0 ammo=7
+OK SPAWN id=e3 lane=3 hp=40 speed=2 reward=15
+OK STEP ticks=2 breaches=0 base_hp=900 enemies=3
+REPORT SUMMARY base_hp=900 ticks=2 snipers=2 enemies_active=3 eliminated=0 breached=0 shots=2 kills=0 mean_score=0 median_score=0 p90_score=0 outliers=0
+REPORT FILTER role=ENEMY count=3 entries=[E:e1:3:28:16,E:e2:4:63:12,E:e3:3:40:4]

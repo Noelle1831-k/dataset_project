@@ -1,0 +1,12 @@
+INIT budget=5000 target=300
+BUILD id=A kind=hotel cost=1000 appeal=500 capacity=10
+BUILD id=B kind=spa cost=1000 appeal=700 capacity=5
+TICK guests=10 spend=20
+ROLLBACK n=1
+REPORT mode=state
+ROLLBACK n=0
+ROLLBACK n=9
+UPDATE id=A appeal=1000 capacity=10
+ROLLBACK n=2
+REPORT mode=top sort=appeal limit=5
+EXIT

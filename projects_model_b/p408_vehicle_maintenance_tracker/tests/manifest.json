@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p408_vehicle_maintenance_tracker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register one vehicle and inspect its initial due point."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Registration, service, history, report, and clean quit."
+    },
+    {
+      "id": "03_func_register_service",
+      "tag": "functional",
+      "in_file": "cases/03_func_register_service.in",
+      "out_file": "cases/03_func_register_service.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Register a fleet and log every supported service category."
+    },
+    {
+      "id": "04_func_due_alerts",
+      "tag": "functional",
+      "in_file": "cases/04_func_due_alerts.in",
+      "out_file": "cases/04_func_due_alerts.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exercise OK, SOON, and OVERDUE transitions across late services."
+    },
+    {
+      "id": "05_func_due_ordering",
+      "tag": "functional",
+      "in_file": "cases/05_func_due_ordering.in",
+      "out_file": "cases/05_func_due_ordering.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Fleet due ordering uses remaining mileage then lexical id."
+    },
+    {
+      "id": "06_func_history_order",
+      "tag": "functional",
+      "in_file": "cases/06_func_history_order.in",
+      "out_file": "cases/06_func_history_order.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Newest service record is emitted first with a closing total."
+    },
+    {
+      "id": "07_func_report_filters",
+      "tag": "functional",
+      "in_file": "cases/07_func_report_filters.in",
+      "out_file": "cases/07_func_report_filters.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Year window, service filter, statistics, and top-K limit."
+    },
+    {
+      "id": "08_func_report_rank_ties",
+      "tag": "functional",
+      "in_file": "cases/08_func_report_rank_ties.in",
+      "out_file": "cases/08_func_report_rank_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Equal service counts and costs are broken by lexical vehicle id."
+    },
+    {
+      "id": "09_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/09_func_rollback_chain.in",
+      "out_file": "cases/09_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single and multi-step rollbacks restore prior snapshots."
+    },
+    {
+      "id": "10_func_cross_command_state",
+      "tag": "functional",
+      "in_file": "cases/10_func_cross_command_state.in",
+      "out_file": "cases/10_func_cross_command_state.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "A rollback must be visible to history and subsequent mutation."
+    },
+    {
+      "id": "11_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/11_edge_empty.in",
+      "out_file": "cases/11_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Empty fleet queries and blank-line handling produce zero summaries."
+    },
+    {
+      "id": "12_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_thresholds.in",
+      "out_file": "cases/12_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact quarter-interval SOON boundary and zero-remaining OVERDUE."
+    },
+    {
+      "id": "13_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_zero_neg_extremes.in",
+      "out_file": "cases/13_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Valid zero, maximum, and deeply negative remaining values."
+    },
+    {
+      "id": "14_edge_single_and_ties",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_single_and_ties.in",
+      "out_file": "cases/14_edge_single_and_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-vehicle aggregates and equal-due tie ordering."
+    },
+    {
+      "id": "15_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/15_cf_early_exits.in",
+      "out_file": "cases/15_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT stops immediately and ignores malformed trailing commands."
+    },
+    {
+      "id": "16_cf_loop_continue_break",
+      "tag": "control_flow",
+      "in_file": "cases/16_cf_loop_continue_break.in",
+      "out_file": "cases/16_cf_loop_continue_break.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank-line continue, alternating branches, looped mutations, and quit."
+    },
+    {
+      "id": "17_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/17_err_syntax_args.in",
+      "out_file": "cases/17_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed tokens, duplicate keys, extra args, and later recovery."
+    },
+    {
+      "id": "18_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/18_err_domain_recovery.in",
+      "out_file": "cases/18_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Domain conflicts followed by valid commands in the same session."
+    },
+    {
+      "id": "19_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/19_stress_scale.in",
+      "out_file": "cases/19_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Hundreds of deterministic services across a 45-vehicle fleet."
+    },
+    {
+      "id": "20_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/20_stress_adversarial_churn.in",
+      "out_file": "cases/20_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Interleaved create, service, rollback, and query cycles."
+    }
+  ]
+}

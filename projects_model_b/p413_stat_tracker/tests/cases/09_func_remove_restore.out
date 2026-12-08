@@ -1,0 +1,19 @@
+OK REGISTER id=d1 name=Dana sport=soccer role=forward score=0
+OK REGISTER id=d2 name=Eli sport=soccer role=forward score=0
+OK RECORD id=d1 goals=3 assists=1 saves=0 score=18
+OK RECORD id=d2 goals=1 assists=2 saves=0 score=11
+OK REMOVE id=d1
+OK FILTER matched=1 shown=1
+PLAYER id=d2 name=Eli sport=soccer role=forward goals=1 assists=2 saves=0 score=11
+SUMMARY count=1 goals=1 assists=2 saves=0 mean_score=11 median_score=11 p90_score=11 outliers=0
+OK ROLLBACK steps=1 seq=5 players=2
+OK FILTER matched=2 shown=2
+PLAYER id=d2 name=Eli sport=soccer role=forward goals=1 assists=2 saves=0 score=11
+PLAYER id=d1 name=Dana sport=soccer role=forward goals=3 assists=1 saves=0 score=18
+SUMMARY count=2 goals=4 assists=3 saves=0 mean_score=14 median_score=14 p90_score=18 outliers=0
+OK REMOVE id=d2
+OK ROLLBACK steps=2 seq=4 players=2
+OK LEADERBOARD metric=score count=2
+RANK n=1 id=d1 name=Dana value=18
+RANK n=2 id=d2 name=Eli value=0
+SUMMARY count=2 goals=3 assists=1 saves=0 mean_score=9 median_score=9 p90_score=18 outliers=0

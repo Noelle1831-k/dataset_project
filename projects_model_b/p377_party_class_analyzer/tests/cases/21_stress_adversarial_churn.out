@@ -1,0 +1,65 @@
+OK REGISTER id=c0 total=65
+OK REGISTER id=c1 total=86
+OK REGISTER id=c2 total=107
+OK REGISTER id=c3 total=128
+OK REGISTER id=c4 total=149
+OK REGISTER id=c5 total=170
+ERR DUPLICATE
+OK UPDATE id=c1 field=atk value=53
+ERR NOT_FOUND
+ROLLBACK undone=3 depth=4 last=REGISTER
+FILTER count=1
+MEMBER id=c2 class=PRIEST role=heal atk=38 def=40 sup=29 total=107
+OK PARTY size=2 score=217 ids=c2,c3
+OK REGISTER id=c7 total=115
+OK UPDATE id=c7 field=atk value=11
+OK REMOVE id=c7 total=4
+ROLLBACK undone=1 depth=6 last=REMOVE
+FILTER count=2
+MEMBER id=c0 class=WARRIOR role=tank atk=20 def=30 sup=15 total=65
+MEMBER id=c1 class=PALADIN role=tank atk=29 def=35 sup=22 total=86
+OK PARTY size=2 score=217 ids=c2,c3
+OK REGISTER id=c4 total=55
+ERR NOT_FOUND
+ERR NOT_FOUND
+ROLLBACK undone=1 depth=6 last=REGISTER
+FILTER count=2
+MEMBER id=c3 class=MAGE role=dps atk=47 def=45 sup=36 total=128
+MEMBER id=c7 class=RANGER role=dps atk=11 def=25 sup=34 total=70
+OK PARTY size=2 score=217 ids=c2,c3
+ERR DUPLICATE
+OK UPDATE id=c7 field=atk value=68
+OK REMOVE id=c1 total=4
+ROLLBACK undone=3 depth=5 last=UPDATE
+FILTER count=1
+MEMBER id=c2 class=PRIEST role=heal atk=38 def=40 sup=29 total=107
+OK PARTY size=2 score=217 ids=c2,c3
+ERR DUPLICATE
+OK UPDATE id=c3 field=atk value=35
+ERR NOT_FOUND
+ROLLBACK undone=1 depth=5 last=UPDATE
+FILTER count=2
+MEMBER id=c3 class=MAGE role=dps atk=47 def=45 sup=36 total=128
+MEMBER id=c7 class=RANGER role=dps atk=56 def=25 sup=34 total=115
+OK PARTY size=2 score=217 ids=c2,c3
+OK REGISTER id=c5 total=144
+ERR NOT_FOUND
+OK REMOVE id=c0 total=5
+ROLLBACK undone=3 depth=4 last=REGISTER
+FILTER count=1
+MEMBER id=c3 class=MAGE role=dps atk=47 def=45 sup=36 total=128
+OK PARTY size=2 score=217 ids=c2,c3
+OK REGISTER id=c4 total=234
+OK UPDATE id=c2 field=atk value=36
+ERR NOT_FOUND
+ROLLBACK undone=3 depth=3 last=REGISTER
+FILTER count=0
+OK PARTY size=2 score=188 ids=c1,c2
+OK REGISTER id=c4 total=71
+OK UPDATE id=c4 field=atk value=26
+OK REMOVE id=c1 total=3
+ROLLBACK undone=3 depth=3 last=REGISTER
+FILTER count=0
+OK PARTY size=2 score=188 ids=c1,c2
+REPORT count=3 atk_mean=29 def_mean=35 sup_mean=22 atk_median=29 sd_total=17 balance=628 top=c2
+BYE

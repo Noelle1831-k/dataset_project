@@ -1,0 +1,11 @@
+OK REGISTER id=low year=1980 due=1000
+OK REGISTER id=high year=2100 due=10100000
+OK SERVICE id=low type=tire km=0 cost=0 count=1 due=2000
+OK SERVICE id=low type=brake km=9999999 cost=1000000 count=2 due=3000
+OK SERVICE id=high type=inspection km=10000000 cost=0 count=1 due=10200000
+REPORT vehicles=2 services=3 cost=1000000 avg=333333 median=0 p90=1000000
+RANK 1 id=low services=2 cost=1000000
+RANK 2 id=high services=1 cost=0
+DUE id=low remaining=-9996999 status=OVERDUE due=3000 mileage=9999999 interval=1000 services=2 cost=1000000
+DUE id=high remaining=200000 status=OK due=10200000 mileage=10000000 interval=100000 services=1 cost=0
+DUE_SUMMARY total=2 overdue=1 soon=0 ok=1

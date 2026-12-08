@@ -1,0 +1,22 @@
+OK DEFINE zeta category=WARM strength=5000 delta=1,2,3 updated=0
+OK DEFINE alpha category=WARM strength=5000 delta=-1,-2,-3 updated=0
+OK DEFINE middle category=COOL strength=5000 delta=0,0,0 updated=0
+OK LOAD only size=1x1 base=64,64,64
+OK APPLY only slot=1 filter=alpha mix=10000
+IMAGE only size=1x1 base=64,64,64 layers=1 revision=1
+RESULT rgb=63,63,62 luma=62
+MIX count=1 mean=10000 median=10000 max=10000 spread=0
+LAYER slot=1 filter=alpha mix=10000 effect=-1,-1,-2
+SEARCH count=3 mean=5000 median=5000 max=5000
+FILTER id=alpha category=WARM strength=5000 delta=-1,-2,-3 uses=1
+FILTER id=middle category=COOL strength=5000 delta=0,0,0 uses=0
+FILTER id=zeta category=WARM strength=5000 delta=1,2,3 uses=0
+OK ADJUST only slot=1 removed=1
+IMAGE only size=1x1 base=64,64,64 layers=0 revision=2
+RESULT rgb=64,64,64 luma=64
+MIX count=0 mean=0 median=0 max=0 spread=0
+ROLLBACK undone=1 remaining=5
+IMAGE only size=1x1 base=64,64,64 layers=1 revision=1
+RESULT rgb=63,63,62 luma=62
+MIX count=1 mean=10000 median=10000 max=10000 spread=0
+LAYER slot=1 filter=alpha mix=10000 effect=-1,-1,-2

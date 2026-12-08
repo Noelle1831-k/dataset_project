@@ -1,0 +1,16 @@
+LOAD id=minT bpm=40 gain=0 beats=1
+LOAD id=maxT bpm=300 gain=2000 beats=512
+LOAD id=bad1 bpm=39 gain=0 beats=1
+LOAD id=bad2 bpm=301 gain=2000 beats=512
+LOAD id=bad3 bpm=40 gain=-1 beats=1
+LOAD id=bad4 bpm=40 gain=2001 beats=1
+LOAD id=bad5 bpm=40 gain=0 beats=0
+LOAD id=bad6 bpm=40 gain=0 beats=513
+UPDATE id=minT bpm=40 gain=0
+INSPECT id=minT
+INSPECT id=maxT
+BLEND out=low a=minT b=maxT fade=0 shift=-12
+BLEND out=high a=minT b=maxT fade=1000 shift=12
+BLEND out=badF a=minT b=maxT fade=1001 shift=0
+BLEND out=badS a=minT b=maxT fade=0 shift=13
+LEADERBOARD metric=energy n=20

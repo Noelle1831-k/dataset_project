@@ -1,0 +1,13 @@
+OK INIT budget=10000 target=3000 reputation=0 facilities=0 version=0
+OK BUILD id=H1 budget=8000 facilities=1
+OK BUILD id=R1 budget=7000 facilities=2
+OK UPDATE id=H1 appeal=900 capacity=40
+OK TICK served=50 revenue=1500 profit=1468 budget=8468 reputation=741 status=OPEN
+ERR SYNTAX
+TOP n=2
+FACILITY rank=1 id=H1 kind=hotel appeal=900 capacity=40 cost=2000
+FACILITY rank=2 id=R1 kind=restaurant appeal=400 capacity=20 cost=1000
+OK ROLLBACK n=2 version=2 facilities=2 budget=7000
+STATE budget=7000 target=3000 reputation=0 ticks=0 facilities=2 guests=0 revenue=0 version=2 status=OPEN
+OK TICK served=12 revenue=48 profit=16 budget=7016 reputation=395 status=OPEN
+STATS count=2 capacity=50 appeal_mean=550 appeal_median=550 appeal_p90=400 appeal_min=400 appeal_max=700 outliers=0 cost_total=3000 top_id=H1

@@ -1,0 +1,19 @@
+OK DEFINE ice category=COOL strength=7000 delta=-10,5,25 updated=0
+OK DEFINE pop category=VIVID strength=4000 delta=20,15,10 updated=0
+OK LOAD hero size=800x600 base=40,70,110
+OK APPLY hero slot=1 filter=ice mix=6000
+OK APPLY hero slot=2 filter=pop mix=3500
+IMAGE hero size=800x600 base=40,70,110 layers=2 revision=2
+RESULT rgb=37,74,121 luma=68
+MIX count=2 mean=4750 median=4750 max=6000 spread=2500
+LAYER slot=1 filter=ice mix=6000 effect=-5,2,10
+LAYER slot=2 filter=pop mix=3500 effect=2,2,1
+OK ADJUST hero slot=2 mix=8000
+SEARCH count=1 mean=7000 median=7000 max=7000
+FILTER id=ice category=COOL strength=7000 delta=-10,5,25 uses=1
+ROLLBACK undone=1 remaining=5
+IMAGE hero size=800x600 base=40,70,110 layers=2 revision=2
+RESULT rgb=37,74,121 luma=68
+MIX count=2 mean=4750 median=4750 max=6000 spread=2500
+LAYER slot=1 filter=ice mix=6000 effect=-5,2,10
+LAYER slot=2 filter=pop mix=3500 effect=2,2,1

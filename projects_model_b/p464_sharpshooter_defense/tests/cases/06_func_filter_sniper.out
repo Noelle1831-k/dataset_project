@@ -1,0 +1,16 @@
+OK INIT base_hp=500 max_ticks=100
+OK REGISTER id=zeta lane=1 rifle=M24 ammo=12 damage=19
+OK REGISTER id=alpha lane=1 rifle=BARRETT ammo=5 damage=84
+OK REGISTER id=beta lane=2 rifle=AWM ammo=8 damage=45
+OK REGISTER id=gamma lane=1 rifle=M24 ammo=12 damage=34
+OK SPAWN id=q1 lane=1 hp=80 speed=4 reward=30
+OK SPAWN id=q2 lane=2 hp=80 speed=4 reward=20
+OK SPAWN id=q3 lane=1 hp=80 speed=4 reward=30
+OK ENGAGE sniper=alpha enemy=q1 damage=84 hp_left=0 killed=1 score=30 ammo=4
+OK ENGAGE sniper=alpha enemy=q3 damage=84 hp_left=0 killed=1 score=60 ammo=3
+OK ENGAGE sniper=beta enemy=q2 damage=45 hp_left=35 killed=0 score=0 ammo=7
+REPORT FILTER role=SNIPER count=4 entries=[S:alpha:1:60:2:3,S:beta:2:0:0:7,S:gamma:1:0:0:12,S:zeta:1:0:0:12]
+REPORT FILTER role=SNIPER count=1 entries=[S:alpha:1:60:2:3]
+REPORT FILTER role=SNIPER count=1 entries=[S:beta:2:0:0:7]
+REPORT RANK count=3 entries=[alpha:60:2,beta:0:0,gamma:0:0]
+REPORT SUMMARY base_hp=500 ticks=0 snipers=4 enemies_active=1 eliminated=2 breached=0 shots=3 kills=2 mean_score=15 median_score=0 p90_score=60 outliers=1

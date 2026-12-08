@@ -1,0 +1,21 @@
+OK REGISTER id=t0 total=0
+OK REGISTER id=t1 total=100
+OK REGISTER id=t2 total=200
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+FILTER count=3
+MEMBER id=t0 class=RANGER role=dps atk=0 def=0 sup=0 total=0
+MEMBER id=t1 class=MAGE role=dps atk=100 def=0 sup=0 total=100
+MEMBER id=t2 class=PRIEST role=heal atk=0 def=100 sup=100 total=200
+FILTER count=1
+MEMBER id=t1 class=MAGE role=dps atk=100 def=0 sup=0 total=100
+FILTER count=2
+MEMBER id=t0 class=RANGER role=dps atk=0 def=0 sup=0 total=0
+MEMBER id=t2 class=PRIEST role=heal atk=0 def=100 sup=100 total=200
+ERR BAD_ARG
+FILTER count=1
+MEMBER id=t1 class=MAGE role=dps atk=100 def=0 sup=0 total=100
+OK PARTY size=2 score=274 ids=t1,t2
+REPORT count=3 atk_mean=33 def_mean=33 sup_mean=33 atk_median=0 sd_total=81 balance=1000 top=t2
+BYE

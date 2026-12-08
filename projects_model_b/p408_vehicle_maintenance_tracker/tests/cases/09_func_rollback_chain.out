@@ -1,0 +1,13 @@
+OK REGISTER id=r1 year=2019 due=14000
+OK SERVICE id=r1 type=oil km=17000 cost=100 count=1 due=18000
+OK SERVICE id=r1 type=tire km=20000 cost=50 count=2 due=22000
+OK ROLLBACK steps=1 reverted=1 depth=2
+DUE id=r1 remaining=1000 status=SOON due=18000 mileage=17000 interval=4000 services=1 cost=100
+REPORT vehicles=1 services=1 cost=100 avg=100 median=100 p90=100
+RANK 1 id=r1 services=1 cost=100
+OK SERVICE id=r1 type=brake km=23000 cost=75 count=2 due=22000
+OK ROLLBACK steps=2 reverted=2 depth=1
+DUE id=r1 remaining=4000 status=OK due=14000 mileage=10000 interval=4000 services=0 cost=0
+DUE_SUMMARY total=1 overdue=0 soon=0 ok=1
+REPORT vehicles=1 services=0 cost=0 avg=0 median=0 p90=0
+RANK 1 id=r1 services=0 cost=0

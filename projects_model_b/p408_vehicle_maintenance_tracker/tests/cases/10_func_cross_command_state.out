@@ -1,0 +1,13 @@
+OK REGISTER id=xa year=2019 due=26000
+OK REGISTER id=xb year=2021 due=15000
+OK SERVICE id=xa type=oil km=23000 cost=80 count=1 due=32000
+OK SERVICE id=xb type=brake km=12000 cost=300 count=1 due=20000
+REPORT vehicles=1 services=1 cost=300 avg=300 median=300 p90=300
+RANK 1 id=xb services=1 cost=300
+OK ROLLBACK steps=1 reverted=1 depth=3
+HISTORY_END id=xb records=0 cost=0
+OK SERVICE id=xb type=tire km=14000 cost=120 count=1 due=20000
+DUE id=xb remaining=6000 status=OK due=20000 mileage=14000 interval=5000 services=1 cost=120
+REPORT vehicles=2 services=2 cost=200 avg=100 median=80 p90=120
+RANK 1 id=xb services=1 cost=120
+RANK 2 id=xa services=1 cost=80

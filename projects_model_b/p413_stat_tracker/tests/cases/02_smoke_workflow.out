@@ -1,0 +1,14 @@
+OK REGISTER id=g1 name=Zoe sport=basketball role=guard score=0
+OK UPDATE id=g1 name=Zoe_Star role=guard
+OK RECORD id=g1 goals=3 assists=4 saves=1 score=29
+OK REGISTER id=h1 name=Ivan sport=hockey role=goalie score=0
+OK RECORD id=h1 goals=0 assists=1 saves=5 score=13
+OK FILTER matched=1 shown=1
+PLAYER id=g1 name=Zoe_Star sport=basketball role=guard goals=3 assists=4 saves=1 score=29
+SUMMARY count=1 goals=3 assists=4 saves=1 mean_score=29 median_score=29 p90_score=29 outliers=0
+OK REMOVE id=h1
+OK ROLLBACK steps=2 seq=5 players=2
+OK LEADERBOARD metric=score count=2
+RANK n=1 id=g1 name=Zoe_Star value=29
+RANK n=2 id=h1 name=Ivan value=0
+SUMMARY count=2 goals=3 assists=4 saves=1 mean_score=14 median_score=14 p90_score=29 outliers=1

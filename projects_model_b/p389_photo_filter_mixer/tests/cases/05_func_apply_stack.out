@@ -1,0 +1,17 @@
+OK DEFINE cool category=COOL strength=10000 delta=-12,-4,20 updated=0
+OK DEFINE mono category=MONO strength=5000 delta=12,12,12 updated=0
+OK DEFINE punch category=VIVID strength=7500 delta=30,-15,-20 updated=0
+OK LOAD scene size=1920x1080 base=90,110,130
+OK APPLY scene slot=1 filter=cool mix=10000
+OK APPLY scene slot=2 filter=mono mix=4000
+OK APPLY scene slot=3 filter=punch mix=2500
+IMAGE scene size=1920x1080 base=90,110,130 layers=3 revision=3
+RESULT rgb=85,105,148 luma=103
+MIX count=3 mean=5500 median=4000 max=10000 spread=7500
+LAYER slot=1 filter=cool mix=10000 effect=-12,-4,20
+LAYER slot=2 filter=mono mix=4000 effect=2,2,2
+LAYER slot=3 filter=punch mix=2500 effect=5,-3,-4
+SEARCH count=3 mean=7500 median=7500 max=10000
+FILTER id=cool category=COOL strength=10000 delta=-12,-4,20 uses=1
+FILTER id=punch category=VIVID strength=7500 delta=30,-15,-20 uses=1
+FILTER id=mono category=MONO strength=5000 delta=12,12,12 uses=1

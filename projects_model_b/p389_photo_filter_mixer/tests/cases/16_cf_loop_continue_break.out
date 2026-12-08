@@ -1,0 +1,17 @@
+OK DEFINE a category=WARM strength=1 delta=1,1,1 updated=0
+OK DEFINE b category=COOL strength=2 delta=2,2,2 updated=0
+OK LOAD loop size=3x3 base=0,0,0
+OK APPLY loop slot=1 filter=a mix=2000
+OK ADJUST loop slot=1 mix=7000
+IMAGE loop size=3x3 base=0,0,0 layers=1 revision=2
+RESULT rgb=0,0,0 luma=0
+MIX count=1 mean=7000 median=7000 max=7000 spread=0
+LAYER slot=1 filter=a mix=7000 effect=0,0,0
+SEARCH count=2 mean=1 median=1 max=2
+FILTER id=b category=COOL strength=2 delta=2,2,2 uses=0
+FILTER id=a category=WARM strength=1 delta=1,1,1 uses=1
+ROLLBACK undone=1 remaining=4
+ROLLBACK undone=1 remaining=3
+IMAGE loop size=3x3 base=0,0,0 layers=0 revision=0
+RESULT rgb=0,0,0 luma=0
+MIX count=0 mean=0 median=0 max=0 spread=0

@@ -1,0 +1,11 @@
+OK INIT base_hp=400 max_ticks=30
+OK SPAWN id=fast lane=1 hp=40 speed=30 reward=10
+OK SPAWN id=slow lane=1 hp=70 speed=5 reward=15
+OK SPAWN id=dead lane=2 hp=10 speed=20 reward=20
+OK REGISTER id=kill lane=2 rifle=M24 ammo=12 damage=36
+OK ENGAGE sniper=kill enemy=dead damage=36 hp_left=0 killed=1 score=20 ammo=11
+OK STEP ticks=4 breaches=1 base_hp=391 enemies=1
+REPORT FILTER role=ENEMY count=1 entries=[E:slow:1:70:20]
+REPORT FILTER role=ENEMY count=0 entries=[]
+ERR TICK_LIMIT
+REPORT SUMMARY base_hp=391 ticks=4 snipers=1 enemies_active=1 eliminated=1 breached=1 shots=1 kills=1 mean_score=20 median_score=20 p90_score=20 outliers=0

@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "task_id": "p287_gradient_maker",
+  "default_timeout_ms": 2000,
+  "float_tol": null,
+  "cases": [
+    {
+      "id": "01_smoke_basic",
+      "tag": "smoke",
+      "in_file": "cases/01_smoke_basic.in",
+      "out_file": "cases/01_smoke_basic.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Define one linear gradient, two stops, samples and listing."
+    },
+    {
+      "id": "02_smoke_workflow",
+      "tag": "smoke",
+      "in_file": "cases/02_smoke_workflow.in",
+      "out_file": "cases/02_smoke_workflow.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Radial gradient patched to linear, sampled, listed, rolled back."
+    },
+    {
+      "id": "03_func_define_stops",
+      "tag": "functional",
+      "in_file": "cases/03_func_define_stops.in",
+      "out_file": "cases/03_func_define_stops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Upsert semantics: a repeated position replaces colour instead of growing the stop list."
+    },
+    {
+      "id": "04_func_update_paths",
+      "tag": "functional",
+      "in_file": "cases/04_func_update_paths.in",
+      "out_file": "cases/04_func_update_paths.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single and combined attribute patches with opacity rollups."
+    },
+    {
+      "id": "05_func_remove_lookup",
+      "tag": "functional",
+      "in_file": "cases/05_func_remove_lookup.in",
+      "out_file": "cases/05_func_remove_lookup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Removal removes lookups; identifiers may be reused afterwards."
+    },
+    {
+      "id": "06_func_sample_interp",
+      "tag": "functional",
+      "in_file": "cases/06_func_sample_interp.in",
+      "out_file": "cases/06_func_sample_interp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Three-stop interpolation across even spans including exact hits."
+    },
+    {
+      "id": "07_func_sample_clamp",
+      "tag": "functional",
+      "in_file": "cases/07_func_sample_clamp.in",
+      "out_file": "cases/07_func_sample_clamp.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Clamping outside the first and last stop plus exact endpoints."
+    },
+    {
+      "id": "08_func_filter_range",
+      "tag": "functional",
+      "in_file": "cases/08_func_filter_range.in",
+      "out_file": "cases/08_func_filter_range.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Type, stop-count and angle predicates combined with limits."
+    },
+    {
+      "id": "09_func_sort_ties",
+      "tag": "functional",
+      "in_file": "cases/09_func_sort_ties.in",
+      "out_file": "cases/09_func_sort_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Multi-key ordering with identifier tie-breaks and truncation."
+    },
+    {
+      "id": "10_func_stats_rollup",
+      "tag": "functional",
+      "in_file": "cases/10_func_stats_rollup.in",
+      "out_file": "cases/10_func_stats_rollup.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Mean, median, p90 and opacity rollups over four gradients."
+    },
+    {
+      "id": "11_func_rollback_chain",
+      "tag": "functional",
+      "in_file": "cases/11_func_rollback_chain.in",
+      "out_file": "cases/11_func_rollback_chain.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Snapshot stack: successive rollbacks, clamped depth and non-mutating reads."
+    },
+    {
+      "id": "12_edge_empty",
+      "tag": "boundary",
+      "in_file": "cases/12_edge_empty.in",
+      "out_file": "cases/12_edge_empty.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Blank input lines only; no domain state is ever created."
+    },
+    {
+      "id": "13_edge_thresholds",
+      "tag": "boundary",
+      "in_file": "cases/13_edge_thresholds.in",
+      "out_file": "cases/13_edge_thresholds.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Exact inclusive bounds versus one-step violations."
+    },
+    {
+      "id": "14_edge_zero_neg_extremes",
+      "tag": "boundary",
+      "in_file": "cases/14_edge_zero_neg_extremes.in",
+      "out_file": "cases/14_edge_zero_neg_extremes.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Signed, empty, oversized and zero-padded numeric tokens."
+    },
+    {
+      "id": "15_edge_single_ties",
+      "tag": "boundary",
+      "in_file": "cases/15_edge_single_ties.in",
+      "out_file": "cases/15_edge_single_ties.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Single-stop sampling degenerates to exact and clamp modes."
+    },
+    {
+      "id": "16_edge_max_stops",
+      "tag": "boundary",
+      "in_file": "cases/16_edge_max_stops.in",
+      "out_file": "cases/16_edge_max_stops.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Sixteen stops fill the policy budget; a seventeenth is rejected while replacement succeeds."
+    },
+    {
+      "id": "17_cf_early_exits",
+      "tag": "control_flow",
+      "in_file": "cases/17_cf_early_exits.in",
+      "out_file": "cases/17_cf_early_exits.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "EXIT short-circuits the loop; trailing junk is never parsed."
+    },
+    {
+      "id": "18_cf_guard_shortcircuit",
+      "tag": "control_flow",
+      "in_file": "cases/18_cf_guard_shortcircuit.in",
+      "out_file": "cases/18_cf_guard_shortcircuit.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Range guards short-circuit inverted bounds before equality sweeps."
+    },
+    {
+      "id": "19_cf_loop_continue",
+      "tag": "control_flow",
+      "in_file": "cases/19_cf_loop_continue.in",
+      "out_file": "cases/19_cf_loop_continue.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Errors and blank lines are skipped while later commands still execute."
+    },
+    {
+      "id": "20_err_syntax_args",
+      "tag": "error_handling",
+      "in_file": "cases/20_err_syntax_args.in",
+      "out_file": "cases/20_err_syntax_args.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Malformed keywords, arity, keys, colour tokens and numeric tokens."
+    },
+    {
+      "id": "21_err_domain_recovery",
+      "tag": "error_handling",
+      "in_file": "cases/21_err_domain_recovery.in",
+      "out_file": "cases/21_err_domain_recovery.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Duplicate, missing and empty-state failures followed by successful recovery."
+    },
+    {
+      "id": "22_stress_scale",
+      "tag": "stress",
+      "in_file": "cases/22_stress_scale.in",
+      "out_file": "cases/22_stress_scale.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Six hundred deterministic commands across twelve gradients."
+    },
+    {
+      "id": "23_stress_adversarial_churn",
+      "tag": "stress",
+      "in_file": "cases/23_stress_adversarial_churn.in",
+      "out_file": "cases/23_stress_adversarial_churn.out",
+      "expected_exit_code": 0,
+      "timeout_ms": 2000,
+      "description": "Twenty-four churn cycles mixing creation, removal and rollback."
+    }
+  ]
+}

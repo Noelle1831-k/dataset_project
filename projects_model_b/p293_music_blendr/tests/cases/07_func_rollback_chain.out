@@ -1,0 +1,14 @@
+OK LOAD id=a bpm=100 gain=400 beats=8 energy=320
+OK LOAD id=b bpm=120 gain=600 beats=16 energy=1152
+OK UPDATE id=a bpm=110 gain=450 beats=8 energy=396
+OK BLEND id=m bpm=115 gain=575 beats=12 energy=793
+OK REMOVE id=b
+OK UPDATE id=m bpm=130 gain=700 beats=12 energy=1092
+OK ROLLBACK undone=2 active=3
+TRACK id=m bpm=115 gain=575 beats=12 energy=793
+TRACK id=b bpm=120 gain=600 beats=16 energy=1152
+OK REMOVE id=a
+OK ROLLBACK undone=3 active=2
+RANK 1 id=b value=120
+RANK 2 id=a value=100
+SUMMARY count=2 mean=736 median=736 max=1152

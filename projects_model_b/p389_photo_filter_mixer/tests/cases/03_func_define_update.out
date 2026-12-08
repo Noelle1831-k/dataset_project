@@ -1,0 +1,12 @@
+OK DEFINE warm_a category=WARM strength=8000 delta=20,-10,5 updated=0
+OK DEFINE cool_b category=COOL strength=8000 delta=-5,0,15 updated=0
+OK DEFINE warm_c category=WARM strength=3000 delta=10,10,10 updated=0
+OK DEFINE warm_a category=WARM strength=6000 delta=25,-15,8 updated=1
+SEARCH count=2 mean=7000 median=7000 max=8000
+FILTER id=cool_b category=COOL strength=8000 delta=-5,0,15 uses=0
+FILTER id=warm_a category=WARM strength=6000 delta=25,-15,8 uses=0
+SEARCH count=2 mean=4500 median=4500 max=6000
+FILTER id=warm_a category=WARM strength=6000 delta=25,-15,8 uses=0
+FILTER id=warm_c category=WARM strength=3000 delta=10,10,10 uses=0
+SEARCH count=0 mean=0 median=0 max=0
+EMPTY

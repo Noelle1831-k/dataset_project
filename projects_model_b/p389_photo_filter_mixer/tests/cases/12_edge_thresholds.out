@@ -1,0 +1,35 @@
+OK DEFINE zero category=WARM strength=0 delta=10,20,30 updated=0
+OK DEFINE max category=COOL strength=10000 delta=-30,-20,-10 updated=0
+SEARCH count=2 mean=5000 median=5000 max=10000
+FILTER id=max category=COOL strength=10000 delta=-30,-20,-10 uses=0
+FILTER id=zero category=WARM strength=0 delta=10,20,30 uses=0
+SEARCH count=1 mean=10000 median=10000 max=10000
+FILTER id=max category=COOL strength=10000 delta=-30,-20,-10 uses=0
+SEARCH count=1 mean=10000 median=10000 max=10000
+FILTER id=max category=COOL strength=10000 delta=-30,-20,-10 uses=0
+OK LOAD t size=8x8 base=128,128,128
+OK APPLY t slot=1 filter=zero mix=10000
+OK APPLY t slot=2 filter=max mix=1
+IMAGE t size=8x8 base=128,128,128 layers=2 revision=2
+RESULT rgb=127,127,127 luma=127
+MIX count=2 mean=5000 median=5000 max=10000 spread=9999
+LAYER slot=1 filter=zero mix=10000 effect=0,0,0
+LAYER slot=2 filter=max mix=1 effect=-1,-1,-1
+OK ADJUST t slot=1 mix=1
+OK ADJUST t slot=2 mix=9999
+IMAGE t size=8x8 base=128,128,128 layers=2 revision=4
+RESULT rgb=98,108,118 luma=106
+MIX count=2 mean=5000 median=5000 max=9999 spread=9998
+LAYER slot=1 filter=zero mix=1 effect=0,0,0
+LAYER slot=2 filter=max mix=9999 effect=-30,-20,-10
+OK ADJUST t slot=1 removed=1
+OK ADJUST t slot=1 mix=10000
+IMAGE t size=8x8 base=128,128,128 layers=1 revision=6
+RESULT rgb=98,108,118 luma=106
+MIX count=1 mean=10000 median=10000 max=10000 spread=0
+LAYER slot=1 filter=max mix=10000 effect=-30,-20,-10
+ROLLBACK undone=1 remaining=8
+IMAGE t size=8x8 base=128,128,128 layers=1 revision=5
+RESULT rgb=98,108,118 luma=106
+MIX count=1 mean=9999 median=9999 max=9999 spread=0
+LAYER slot=1 filter=max mix=9999 effect=-30,-20,-10

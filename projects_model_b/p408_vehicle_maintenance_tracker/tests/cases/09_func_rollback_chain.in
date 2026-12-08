@@ -1,0 +1,11 @@
+REGISTER id=r1 make=Fiat year=2019 mileage=10000 interval=4000
+SERVICE id=r1 type=oil km=17000 cost=100
+SERVICE id=r1 type=tire km=20000 cost=50
+ROLLBACK steps=1
+DUE id=r1
+REPORT
+SERVICE id=r1 type=brake km=23000 cost=75
+ROLLBACK steps=2
+DUE
+REPORT
+EXIT

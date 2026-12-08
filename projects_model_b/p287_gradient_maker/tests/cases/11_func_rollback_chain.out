@@ -1,0 +1,15 @@
+OK DEFINE id=R1 type=linear angle=0 stops=0
+OK STOP id=R1 at=0 stops=1
+OK STOP id=R1 at=5000 stops=2
+OK UPDATE id=R1 type=linear angle=180 opacity=100
+OK SAMPLE id=R1 at=2500 color=010101 alpha=1 mode=between
+OK ROLLBACK applied=1 depth=3
+OK FILTER count=1
+ROW id=R1 type=linear angle=0 stops=2 opacity=100
+OK ROLLBACK applied=1 depth=2
+OK SAMPLE id=R1 at=2500 color=010101 alpha=1 mode=clamp_hi
+OK ROLLBACK applied=1 depth=1
+OK FILTER count=1
+ROW id=R1 type=linear angle=0 stops=0 opacity=100
+OK ROLLBACK applied=1 depth=0
+OK ROLLBACK applied=0 depth=0

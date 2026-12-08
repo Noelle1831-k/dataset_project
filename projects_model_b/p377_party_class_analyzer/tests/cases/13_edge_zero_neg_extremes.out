@@ -1,0 +1,20 @@
+OK REGISTER id=z1 total=0
+OK REGISTER id=z2 total=0
+OK REGISTER id=z3 total=100
+OK REGISTER id=z4 total=100
+OK PARTY size=2 score=124 ids=z3,z4
+OK PARTY size=4 score=126 ids=z1,z2,z3,z4
+FILTER count=3
+MEMBER id=z1 class=WARRIOR role=tank atk=0 def=0 sup=0 total=0
+MEMBER id=z2 class=WARRIOR role=tank atk=0 def=0 sup=0 total=0
+MEMBER id=z3 class=PRIEST role=heal atk=0 def=0 sup=100 total=100
+REPORT count=4 atk_mean=25 def_mean=0 sup_mean=25 atk_median=0 sd_total=50 balance=0 top=z3
+OK UPDATE id=z1 field=sup value=100
+ERR BAD_ARG
+ERR BAD_ARG
+FILTER count=4
+MEMBER id=z1 class=WARRIOR role=tank atk=0 def=0 sup=100 total=100
+MEMBER id=z2 class=WARRIOR role=tank atk=0 def=0 sup=0 total=0
+MEMBER id=z3 class=PRIEST role=heal atk=0 def=0 sup=100 total=100
+MEMBER id=z4 class=MAGE role=dps atk=100 def=0 sup=0 total=100
+BYE

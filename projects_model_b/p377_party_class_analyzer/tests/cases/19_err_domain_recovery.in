@@ -1,0 +1,17 @@
+REGISTER id=a class=MAGE atk=10 def=10 sup=10
+REGISTER id=a class=PRIEST atk=20 def=20 sup=20
+REGISTER id=b class=SORCERER atk=30 def=30 sup=30
+REGISTER id=c class=WARRIOR atk=101 def=0 sup=0
+UPDATE id=zz field=atk value=10
+UPDATE id=a field=luck value=5
+UPDATE id=a field=atk value=999
+UPDATE id=a field=class value=BARD
+REMOVE id=zz
+ROLLBACK steps=99
+REGISTER id=b class=PRIEST atk=20 def=40 sup=80
+UPDATE id=a field=atk value=60
+FILTER
+REPORT
+ROLLBACK steps=2
+FILTER
+EXIT

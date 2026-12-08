@@ -1,0 +1,11 @@
+LOAD id=ok bpm=120 gain=500 beats=10
+LOAD id=ok bpm=80 gain=200 beats=4
+UPDATE id=ghost bpm=90 gain=300
+REMOVE id=ghost
+INSPECT id=ghost
+BLEND out=ok a=ok b=ghost fade=500 shift=0
+BLEND out=fresh a=ghost b=ok fade=500 shift=0
+BLEND out=ok a=ok b=ok fade=500 shift=0
+UPDATE id=ok bpm=131 gain=700
+INSPECT id=ok
+LEADERBOARD metric=gain n=1

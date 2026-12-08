@@ -1,0 +1,20 @@
+OK REGISTER id=a total=30
+ERR DUPLICATE
+ERR BAD_VALUE
+ERR BAD_ARG
+ERR NOT_FOUND
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_VALUE
+ERR NOT_FOUND
+ERR BAD_ARG
+OK REGISTER id=b total=140
+OK UPDATE id=a field=atk value=60
+FILTER count=2
+MEMBER id=a class=MAGE role=dps atk=60 def=10 sup=10 total=80
+MEMBER id=b class=PRIEST role=heal atk=20 def=40 sup=80 total=140
+REPORT count=2 atk_mean=40 def_mean=25 sup_mean=45 atk_median=20 sd_total=30 balance=555 top=b
+ROLLBACK undone=2 depth=1 last=REGISTER
+FILTER count=1
+MEMBER id=a class=MAGE role=dps atk=10 def=10 sup=10 total=30
+BYE

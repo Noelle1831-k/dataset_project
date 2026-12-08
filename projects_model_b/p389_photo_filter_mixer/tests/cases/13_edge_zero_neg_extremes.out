@@ -1,0 +1,22 @@
+OK DEFINE neg category=WARM strength=10000 delta=-255,-1,-2 updated=0
+OK DEFINE pos category=COOL strength=10000 delta=255,1,2 updated=0
+OK LOAD dark size=1x1 base=0,0,0
+OK LOAD bright size=1x1 base=255,255,255
+OK APPLY dark slot=1 filter=neg mix=3333
+OK APPLY bright slot=1 filter=pos mix=10000
+IMAGE dark size=1x1 base=0,0,0 layers=1 revision=1
+RESULT rgb=0,0,0 luma=0
+MIX count=1 mean=3333 median=3333 max=3333 spread=0
+LAYER slot=1 filter=neg mix=3333 effect=-85,-1,-1
+IMAGE bright size=1x1 base=255,255,255 layers=1 revision=1
+RESULT rgb=255,255,255 luma=255
+MIX count=1 mean=10000 median=10000 max=10000 spread=0
+LAYER slot=1 filter=pos mix=10000 effect=255,1,2
+OK ADJUST dark slot=1 mix=10000
+IMAGE dark size=1x1 base=0,0,0 layers=1 revision=2
+RESULT rgb=0,0,0 luma=0
+MIX count=1 mean=10000 median=10000 max=10000 spread=0
+LAYER slot=1 filter=neg mix=10000 effect=-255,-1,-2
+SEARCH count=2 mean=10000 median=10000 max=10000
+FILTER id=neg category=WARM strength=10000 delta=-255,-1,-2 uses=1
+FILTER id=pos category=COOL strength=10000 delta=255,1,2 uses=1

@@ -1,0 +1,17 @@
+ERR BAD_ARG
+OK INIT base_hp=1 max_ticks=500
+ERR BAD_ID
+ERR BAD_ARG
+ERR BAD_ARG
+ERR BAD_ARG
+OK SPAWN id=big lane=5 hp=300 speed=30 reward=500
+OK REGISTER id=max lane=1 rifle=BARRETT ammo=5 damage=84
+ERR LANE_MISMATCH
+OK SPAWN id=edge lane=1 hp=1 speed=30 reward=1
+OK ENGAGE sniper=max enemy=edge damage=84 hp_left=0 killed=1 score=1 ammo=4
+OK STEP ticks=50 breaches=1 base_hp=0 enemies=0
+REPORT FILTER role=SNIPER count=1 entries=[S:max:1:1:1:4]
+REPORT FILTER role=ENEMY count=0 entries=[]
+REPORT SUMMARY base_hp=0 ticks=50 snipers=1 enemies_active=0 eliminated=1 breached=1 shots=1 kills=1 mean_score=1 median_score=1 p90_score=1 outliers=0
+OK ROLLBACK restored=1 ticks=0 snipers=1 enemies=1
+REPORT SUMMARY base_hp=1 ticks=0 snipers=1 enemies_active=1 eliminated=1 breached=0 shots=1 kills=1 mean_score=1 median_score=1 p90_score=1 outliers=0

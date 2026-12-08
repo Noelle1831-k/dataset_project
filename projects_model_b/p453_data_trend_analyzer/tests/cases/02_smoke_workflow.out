@@ -1,0 +1,15 @@
+OK REGISTER id=alpha
+OK REGISTER id=beta
+OK APPEND id=alpha period=1 value=10 count=1
+OK APPEND id=beta period=1 value=5 count=1
+OK APPEND id=alpha period=2 value=12 count=2
+OK APPEND id=beta period=2 value=9 count=2
+OK APPEND id=beta period=3 value=7 count=3
+OK TREND id=alpha n=2 first=1:10 last=2:12 delta=2 span=1 slope_bp=20000 direction=up
+OK TREND id=beta n=3 first=1:5 last=3:7 delta=2 span=2 slope_bp=10000 direction=up
+OK RANK metric=growth n=2
+RANK pos=1 id=alpha value=2 points=2
+RANK pos=2 id=beta value=2 points=3
+OK REPORT id=beta count=3 min=5 max=9 mean=7 median=7 p25=5 p75=9 first=1:5 last=3:7 delta=2
+OK ROLLBACK steps=2 remaining=5 series=2
+OK REPORT id=beta count=1 min=5 max=5 mean=5 median=5 p25=5 p75=5 first=1:5 last=1:5 delta=0

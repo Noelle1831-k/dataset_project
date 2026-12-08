@@ -1,0 +1,204 @@
+REGISTER id=base00 name=Base00 sport=soccer role=forward
+RECORD id=base00 goals=2 assists=2 saves=1
+REGISTER id=base01 name=Base01 sport=basketball role=guard
+RECORD id=base01 goals=4 assists=0 saves=1
+REGISTER id=base02 name=Base02 sport=hockey role=goalie
+RECORD id=base02 goals=4 assists=0 saves=2
+REGISTER id=base03 name=Base03 sport=soccer role=midfielder
+RECORD id=base03 goals=5 assists=3 saves=2
+REGISTER id=base04 name=Base04 sport=basketball role=center
+RECORD id=base04 goals=4 assists=1 saves=1
+REGISTER id=base05 name=Base05 sport=hockey role=winger
+RECORD id=base05 goals=4 assists=0 saves=1
+REGISTER id=base06 name=Base06 sport=soccer role=forward
+RECORD id=base06 goals=5 assists=1 saves=1
+REGISTER id=base07 name=Base07 sport=basketball role=guard
+RECORD id=base07 goals=3 assists=3 saves=2
+REGISTER id=base08 name=Base08 sport=hockey role=goalie
+RECORD id=base08 goals=3 assists=0 saves=0
+REGISTER id=base09 name=Base09 sport=soccer role=midfielder
+RECORD id=base09 goals=1 assists=1 saves=2
+REGISTER id=base10 name=Base10 sport=basketball role=center
+RECORD id=base10 goals=4 assists=3 saves=2
+REGISTER id=base11 name=Base11 sport=hockey role=winger
+RECORD id=base11 goals=4 assists=3 saves=0
+REGISTER id=c00 name=Churn00 sport=soccer role=goalie
+UPDATE id=c00 name=Churn_00 role=midfielder
+RECORD id=c00 goals=0 assists=0 saves=1
+REMOVE id=base00
+ROLLBACK steps=1
+FILTER sport=soccer limit=3 sort=score order=desc
+LEADERBOARD metric=score limit=4
+FILTER role=forward min_score=0 limit=2
+REGISTER id=c01 name=Churn01 sport=basketball role=midfielder
+UPDATE id=c01 name=Churn_01 role=center
+RECORD id=c01 goals=3 assists=2 saves=0
+REGISTER id=c02 name=Churn02 sport=hockey role=center
+UPDATE id=c02 name=Churn_02 role=winger
+RECORD id=c02 goals=3 assists=2 saves=1
+FILTER sport=hockey limit=3 sort=score order=desc
+REGISTER id=c03 name=Churn03 sport=soccer role=winger
+UPDATE id=c03 name=Churn_03 role=forward
+RECORD id=c03 goals=0 assists=1 saves=2
+REMOVE id=base03
+REGISTER id=c04 name=Churn04 sport=basketball role=forward
+UPDATE id=c04 name=Churn_04 role=guard
+RECORD id=c04 goals=0 assists=2 saves=0
+ROLLBACK steps=1
+FILTER sport=basketball limit=3 sort=score order=desc
+REGISTER id=c05 name=Churn05 sport=hockey role=guard
+UPDATE id=c05 name=Churn_05 role=goalie
+RECORD id=c05 goals=3 assists=2 saves=1
+LEADERBOARD metric=goals limit=4
+REGISTER id=c06 name=Churn06 sport=soccer role=goalie
+UPDATE id=c06 name=Churn_06 role=midfielder
+RECORD id=c06 goals=0 assists=2 saves=0
+REMOVE id=base06
+FILTER sport=soccer limit=3 sort=score order=desc
+REGISTER id=c07 name=Churn07 sport=basketball role=midfielder
+UPDATE id=c07 name=Churn_07 role=center
+RECORD id=c07 goals=2 assists=1 saves=1
+FILTER role=guard min_score=0 limit=2
+REGISTER id=c08 name=Churn08 sport=hockey role=center
+UPDATE id=c08 name=Churn_08 role=winger
+RECORD id=c08 goals=0 assists=2 saves=2
+ROLLBACK steps=1
+FILTER sport=hockey limit=3 sort=score order=desc
+REGISTER id=c09 name=Churn09 sport=soccer role=winger
+UPDATE id=c09 name=Churn_09 role=forward
+RECORD id=c09 goals=2 assists=0 saves=0
+REMOVE id=base09
+REGISTER id=c10 name=Churn10 sport=basketball role=forward
+UPDATE id=c10 name=Churn_10 role=guard
+RECORD id=c10 goals=2 assists=0 saves=0
+FILTER sport=basketball limit=3 sort=score order=desc
+LEADERBOARD metric=assists limit=4
+REGISTER id=c11 name=Churn11 sport=hockey role=guard
+UPDATE id=c11 name=Churn_11 role=goalie
+RECORD id=c11 goals=3 assists=2 saves=2
+REGISTER id=c12 name=Churn12 sport=soccer role=goalie
+UPDATE id=c12 name=Churn_12 role=midfielder
+RECORD id=c12 goals=3 assists=0 saves=0
+REMOVE id=base00
+ROLLBACK steps=1
+FILTER sport=soccer limit=3 sort=score order=desc
+REGISTER id=c13 name=Churn13 sport=basketball role=midfielder
+UPDATE id=c13 name=Churn_13 role=center
+RECORD id=c13 goals=1 assists=2 saves=2
+REGISTER id=c14 name=Churn14 sport=hockey role=center
+UPDATE id=c14 name=Churn_14 role=winger
+RECORD id=c14 goals=1 assists=0 saves=1
+FILTER sport=hockey limit=3 sort=score order=desc
+FILTER role=goalie min_score=0 limit=2
+REGISTER id=c15 name=Churn15 sport=soccer role=winger
+UPDATE id=c15 name=Churn_15 role=forward
+RECORD id=c15 goals=2 assists=0 saves=2
+REMOVE id=base03
+LEADERBOARD metric=saves limit=4
+REGISTER id=c16 name=Churn16 sport=basketball role=forward
+UPDATE id=c16 name=Churn_16 role=guard
+RECORD id=c16 goals=1 assists=1 saves=1
+ROLLBACK steps=1
+FILTER sport=basketball limit=3 sort=score order=desc
+REGISTER id=c17 name=Churn17 sport=hockey role=guard
+UPDATE id=c17 name=Churn_17 role=goalie
+RECORD id=c17 goals=1 assists=2 saves=0
+REGISTER id=c18 name=Churn18 sport=soccer role=goalie
+UPDATE id=c18 name=Churn_18 role=midfielder
+RECORD id=c18 goals=0 assists=0 saves=1
+REMOVE id=base06
+FILTER sport=soccer limit=3 sort=score order=desc
+REGISTER id=c19 name=Churn19 sport=basketball role=midfielder
+UPDATE id=c19 name=Churn_19 role=center
+RECORD id=c19 goals=1 assists=0 saves=1
+REGISTER id=c20 name=Churn20 sport=hockey role=center
+UPDATE id=c20 name=Churn_20 role=winger
+RECORD id=c20 goals=1 assists=1 saves=0
+ROLLBACK steps=1
+FILTER sport=hockey limit=3 sort=score order=desc
+LEADERBOARD metric=score limit=4
+REGISTER id=c21 name=Churn21 sport=soccer role=winger
+UPDATE id=c21 name=Churn_21 role=forward
+RECORD id=c21 goals=0 assists=2 saves=1
+REMOVE id=base09
+FILTER role=midfielder min_score=0 limit=2
+REGISTER id=c22 name=Churn22 sport=basketball role=forward
+UPDATE id=c22 name=Churn_22 role=guard
+RECORD id=c22 goals=3 assists=0 saves=2
+FILTER sport=basketball limit=3 sort=score order=desc
+REGISTER id=c23 name=Churn23 sport=hockey role=guard
+UPDATE id=c23 name=Churn_23 role=goalie
+RECORD id=c23 goals=3 assists=1 saves=2
+REGISTER id=c24 name=Churn24 sport=soccer role=goalie
+UPDATE id=c24 name=Churn_24 role=midfielder
+RECORD id=c24 goals=1 assists=2 saves=2
+REMOVE id=base00
+ROLLBACK steps=1
+FILTER sport=soccer limit=3 sort=score order=desc
+REGISTER id=c25 name=Churn25 sport=basketball role=midfielder
+UPDATE id=c25 name=Churn_25 role=center
+RECORD id=c25 goals=1 assists=0 saves=1
+LEADERBOARD metric=goals limit=4
+REGISTER id=c26 name=Churn26 sport=hockey role=center
+UPDATE id=c26 name=Churn_26 role=winger
+RECORD id=c26 goals=2 assists=0 saves=0
+FILTER sport=hockey limit=3 sort=score order=desc
+REGISTER id=c27 name=Churn27 sport=soccer role=winger
+UPDATE id=c27 name=Churn_27 role=forward
+RECORD id=c27 goals=1 assists=0 saves=0
+REMOVE id=base03
+REGISTER id=c28 name=Churn28 sport=basketball role=forward
+UPDATE id=c28 name=Churn_28 role=guard
+RECORD id=c28 goals=0 assists=2 saves=2
+ROLLBACK steps=1
+FILTER sport=basketball limit=3 sort=score order=desc
+FILTER role=center min_score=0 limit=2
+REGISTER id=c29 name=Churn29 sport=hockey role=guard
+UPDATE id=c29 name=Churn_29 role=goalie
+RECORD id=c29 goals=0 assists=2 saves=0
+REGISTER id=c30 name=Churn30 sport=soccer role=goalie
+UPDATE id=c30 name=Churn_30 role=midfielder
+RECORD id=c30 goals=0 assists=2 saves=0
+REMOVE id=base06
+FILTER sport=soccer limit=3 sort=score order=desc
+LEADERBOARD metric=assists limit=4
+REGISTER id=c31 name=Churn31 sport=basketball role=midfielder
+UPDATE id=c31 name=Churn_31 role=center
+RECORD id=c31 goals=2 assists=2 saves=2
+REGISTER id=c32 name=Churn32 sport=hockey role=center
+UPDATE id=c32 name=Churn_32 role=winger
+RECORD id=c32 goals=3 assists=2 saves=0
+ROLLBACK steps=1
+FILTER sport=hockey limit=3 sort=score order=desc
+REGISTER id=c33 name=Churn33 sport=soccer role=winger
+UPDATE id=c33 name=Churn_33 role=forward
+RECORD id=c33 goals=3 assists=0 saves=0
+REMOVE id=base09
+REGISTER id=c34 name=Churn34 sport=basketball role=forward
+UPDATE id=c34 name=Churn_34 role=guard
+RECORD id=c34 goals=1 assists=0 saves=0
+FILTER sport=basketball limit=3 sort=score order=desc
+REGISTER id=c35 name=Churn35 sport=hockey role=guard
+UPDATE id=c35 name=Churn_35 role=goalie
+RECORD id=c35 goals=3 assists=2 saves=2
+LEADERBOARD metric=saves limit=4
+FILTER role=winger min_score=0 limit=2
+REGISTER id=c36 name=Churn36 sport=soccer role=goalie
+UPDATE id=c36 name=Churn_36 role=midfielder
+RECORD id=c36 goals=1 assists=1 saves=2
+REMOVE id=base00
+ROLLBACK steps=1
+FILTER sport=soccer limit=3 sort=score order=desc
+REGISTER id=c37 name=Churn37 sport=basketball role=midfielder
+UPDATE id=c37 name=Churn_37 role=center
+RECORD id=c37 goals=1 assists=0 saves=1
+REGISTER id=c38 name=Churn38 sport=hockey role=center
+UPDATE id=c38 name=Churn_38 role=winger
+RECORD id=c38 goals=3 assists=1 saves=0
+FILTER sport=hockey limit=3 sort=score order=desc
+REGISTER id=c39 name=Churn39 sport=soccer role=winger
+UPDATE id=c39 name=Churn_39 role=forward
+RECORD id=c39 goals=2 assists=0 saves=1
+REMOVE id=base03
+LEADERBOARD limit=5
+EXIT
